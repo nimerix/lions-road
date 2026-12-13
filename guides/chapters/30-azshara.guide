@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/azshara
 title The Legashi camps and the ruins of Eldarath
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 4
+version 5
 faction Alliance
 levels 51-52
 zone The Barrens
@@ -111,8 +111,8 @@ step Southridge Beach below Saria's camp
 
 step Spitelash naga by the power stones
   along until ravencrest
-  kill 7885 x5 quest 88812.1 @66.04,77.08 era
-  kill 7886 x5 quest 88812.2 @66.21,77.80 era
+  kill 7885 x5 quest 88812 @66.04,77.08 era
+  kill 7886 x5 quest 88812 @66.21,77.80 era
 
 step The first power stone
   use 238449 quest 88812.3 @66.10,77.20 -- Turn left before the bridge and use the Nullifying Ward at the stone.
@@ -122,14 +122,13 @@ step The bridge to Ravencrest
 
 step Ravencrest Monument
   label ravencrest
-  kill 7885 x5 quest 88812.1
-  kill 7886 x5 quest 88812.2
+  kill 7885 x5 quest 88812
+  kill 7886 x5 quest 88812
   use 238449 quest 88812.5 @66.00,91.00
   collect 238517 quest 89038.1 @71.24,89.51
 
 step The island landing pad
-  goto 77.81,91.40 "Xiggs's landing pad"
-  use 10444 anywhere -- Signal the pilot from the helipad.
+  use 10444 @77.81,91.40 map 1447 era -- Signal the pilot from the helipad.
   turnin 3449
   accept 3461
 
@@ -138,7 +137,7 @@ step The Shattered Strand
   accept 89053
 
 step Saria's last discovery
-  kill 239831 quest 89053.1 @50.56,42.70 -- Stay with Saria. Defeat her when she turns hostile, then inspect the knapsack.
+  kill 239831 quest 89053 @50.56,42.70 -- Stay with Saria. Defeat her when she turns hostile, then inspect the knapsack.
   turnin 89053
   accept 89470
 
@@ -151,21 +150,22 @@ step One last pass through Eldarath
   when turnedin 88809
   when turnedin 88812
   when turnedin 89470
-  way krellian "Return to Eldarath for Warlord Krellian" either
-  way felwood "Leave for Felwood now" either
+  label pick-krellian
+  task "Return to Eldarath for Warlord Krellian" -- Check this task to take this route.
+  note "If you skip this step, leave for Felwood now."
   note "Krellian is level 55. Skip the return trip if you struggle with enemies three levels above you."
 
 step The Head of the Serpent
-  when way krellian
+  when done pick-krellian
   accept 88813
 
 step Warlord Krellian
-  when way krellian
+  when done pick-krellian
   when onquest 88813
   collect 238057 quest 88813.1 npc 8408
   tip Clear one side of the ruins before pulling the warlord.
 
 step Commander Truesong
-  when way krellian
+  when done pick-krellian
   when onquest 88813
   turnin 88813

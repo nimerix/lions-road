@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/searing-gorge
 title Thorium Point, the Slag Pit and Suntara
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 4
+version 5
 faction Alliance
 levels 47-48
 zone Azshara
@@ -23,7 +23,7 @@ step Flight from Gadgetzan
 
 step Theramore docks
   zone Dustwallow Marsh
-  keep boarding Take the ferry across to the Wetlands.
+  note "Take the ferry across to the Wetlands."
   goto 71.73,56.66 "Menethil ferry" era
 
 step Menethil Harbor

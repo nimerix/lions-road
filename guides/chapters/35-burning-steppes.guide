@@ -4,7 +4,7 @@ levels 57-58
 zone The Barrens
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 4
+version 5
 next lions-road/alliance/human-solo/chillwind
 
 step Ratchet flight master
@@ -13,7 +13,7 @@ step Ratchet flight master
 
 step Theramore docks
   zone Dustwallow Marsh
-  keep boarding Take the ferry across to the Wetlands.
+  note "Take the ferry across to the Wetlands."
   goto 71.73,56.66 "Menethil ferry" era
 
 step Menethil Harbor

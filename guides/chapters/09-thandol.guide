@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/thandol
 title The Thandol Span and Southshore
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 5
+version 6
 faction Alliance
 levels 28-30
 zone Wetlands
@@ -45,7 +45,7 @@ step Back at the bridge
   accept 634
 
 step Cross the intact Thandol Span
-  keep safety Use the intact eastern bridge.
+  note "Use the intact eastern bridge."
   zone Arathi Highlands
   goto 45.45,89.06 "Cross the intact Thandol Span into Arathi" era
 
@@ -132,7 +132,7 @@ step The shore east of town
 step Dun Garok
   zone Hillsbrad Foothills
   complete 98071 @72.03,80.43 era -- Deliver the case of Fallrook Varietal at Dun Garok.
-  collect 279389 quest 98071.2
+  collect 279389 quest 98071.2 @72.03,80.43 map 1424 era
 
 step Brewmeister Bilger
   zone Hillsbrad Foothills

@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/duskwood
 title Darkshire and Raven Hill
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 5
+version 6
 faction Alliance
 levels 20-24
 zone Duskwood
@@ -539,21 +539,27 @@ step Gryan at Sentinel Hill
 step The water totem journey
   only Dwarf,Shaman
   zone Westfall
-  way water "Earn the Water Totem during the Wetlands circuit" either
-  way train "Train with Eldrun and skip the Water Totem trip" either
-  way continue "Continue straight to Thelsamar" either
+  label pick-water
+  task "Earn the Water Totem during the Wetlands circuit" -- Check this task to take this route.
+  note "If you skip this step, choose between training and flying straight to Thelsamar."
   note "The water trial includes journeys to Redridge, Ashenvale and Westfall and teaches Healing Stream Totem."
+
+step Training or Thelsamar
+  only Dwarf,Shaman
+  when !done pick-water
+  label pick-train
+  task "Train with Eldrun and skip the Water Totem trip" -- Skip this step to fly straight to Thelsamar.
 
 step Sentinel Hill to the water totem trainer
   only Dwarf,Shaman
-  when way water
+  when done pick-water
   zone Westfall
   goto 56.57,52.67 "Sentinel Hill flight master" era
   fly "Ironforge"
 
 step Eldrun’s call of water
   only Dwarf,Shaman
-  when way water
+  when done pick-water
   zone Ironforge
   accept 94494 npc 258098
   train 258098 optional
@@ -562,14 +568,14 @@ step Eldrun’s call of water
 
 step Sentinel Hill to the shaman trainer
   only Dwarf,Shaman
-  when way train
+  when done pick-train
   zone Westfall
   goto 56.57,52.67 "Sentinel Hill flight master" era
   fly "Ironforge"
 
 step Eldrun’s training stop
   only Dwarf,Shaman
-  when way train
+  when done pick-train
   zone Ironforge
   train 258098
   goto 55.89,47.87 "Ironforge flight master" era
@@ -577,7 +583,8 @@ step Eldrun’s training stop
 
 step Thelsamar from Sentinel Hill
   only Dwarf,Shaman
-  when way continue
+  when !done pick-water
+  when !done pick-train
   zone Westfall
   goto 56.57,52.67 "Sentinel Hill flight master" era
   fly "Thelsamar"

@@ -1,14 +1,14 @@
 guide lions-road/alliance/human-solo/loch-modan
 title The Deeprun Tram and Loch Modan
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 5
+version 6
 faction Alliance
 levels 13-16
 zone Stormwind City
 next lions-road/alliance/human-solo/westfall-coast
 
 step The Dwarven District tram station
-  keep boarding Board the tram on the Stormwind platform for Ironforge.
+  note "Board the tram on the Stormwind platform for Ironforge."
   tip Ride the tram to Tinker Town. Gnoarn is by the exit.
   enter "Deeprun Tram"
 
@@ -109,7 +109,7 @@ step Ylva at Stonesplinter Valley
   accept 86585
 
 step Call out Headsplitter
-  use 253247 "Banner of Ironforge" anywhere
+  use 253247 "Banner of Ironforge" @31.81,86.49 map 1432 era
   kill 269185 quest 86585.1
   tip Clear space around the banner first. Headsplitter can be level 17.
 
@@ -289,7 +289,7 @@ step Magmar's idols and the road west
 step The southern cave if you still have Gravelgaw's orders
   when onquest 263
   accept 86585 only Alliance
-  use 253247 "Banner of Ironforge" anywhere only Alliance
+  use 253247 "Banner of Ironforge" @31.81,86.49 map 1432 era only Alliance
   kill 269185 quest 86585.1 only Alliance
   kill 1197 x10 quest 263.1 only Alliance
   kill 1164 x10 quest 263.2 only Alliance

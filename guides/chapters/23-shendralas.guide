@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/shendralas
 title The pylons of Shen'dralas
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 4
+version 5
 faction Alliance
 levels 45-46
 zone Feralas
@@ -23,7 +23,7 @@ step The western pylon
 step The eastern pylon at Bristleback Retreat
   when onquest 92914
   when !complete 92914
-  keep phasing Approaching the eastern pylon gives credit for Strange Pylons.
+  note "Approaching the eastern pylon gives credit for Strange Pylons."
   goto 73.01,23.64 "Eastern pylon" live r 15
   tip Check that both the western and eastern pylons count before heading south to the temple.
 
@@ -67,7 +67,7 @@ step The journal at Evenshade's Overlook
   turnin 93644
 
 step The sieve on the temple's upper floor
-  collect 255662 quest 96018.1 @46.02,78.06 live
+  collect 255662 quest 96018 @46.02,78.06 live
 
 step Mana from the rifts
   goto 47.24,64.18 "Unstable Mana Rift" live

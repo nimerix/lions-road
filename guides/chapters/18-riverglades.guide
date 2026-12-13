@@ -4,11 +4,11 @@ levels 41-43
 zone Tanaris
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 5
+version 6
 next lions-road/alliance/human-solo/badlands
 
 step Steamwheedle's eastern dock
-  keep boarding The Powderfuse ship crosses to the Eastern Kingdoms.
+  note "The Powderfuse ship crosses to the Eastern Kingdoms."
   goto 68.58,22.99 "Boat to Powderfuse Port"
 
 step Powderfuse wharf
@@ -87,7 +87,7 @@ step Gelinda's claim
 step Cinderscale cavern
   kill 262473 x8 quest 95792.1
   kill 262477 x4 quest 95792.2
-  collect 271611 quest 95934.1
+  collect 271611 quest 95934.1 @30.14,73.35 map 2548 live
   tip Give Scaldaron room if the rare dragon is present.
 
 step Gelinda Coppergleam
@@ -143,7 +143,7 @@ step The hunting grounds
   kill 259052 x12 quest 94924.1
   collect 266888 x8 quest 94925.1
   collect 271778 quest 95984.1
-  collect 272004 x8 quest 96063.1
+  collect 272004 x8 quest 96063.1 @59.52,59.22 map 2548 live
 
 step Terral's Watch
   turnin 94924
@@ -172,7 +172,7 @@ step The ogre gate
 step Sleebo's machine
   turnin 96063
   accept 96067
-  kill 263369 quest 96067.1
+  kill 263369 quest 96067
   turnin 96067
 
 step Terral's Watch
@@ -313,7 +313,7 @@ step Wharfmaster Whizzbuzz
 
 step Wildflowers on the way back to Farholde
   along until flowers
-  collect 271823 x20 quest 95975.1
+  collect 271823 x20 quest 95975.1 @75.20,52.30 map 2548 live
 
 step The floating bait site
   use 268647 quest 95267.1 @74.39,72.38 live -- Lure the threshadon and loot its head.

@@ -4,7 +4,7 @@ levels 58-60
 zone Eastern Plaguelands
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 5
+version 6
 
 step Marlene’s cottage at Sorrow Hill
   zone Western Plaguelands
@@ -38,7 +38,7 @@ step Carrion grubs on the southern road
 
 step The rocks below the falls
   turnin 7790 object 668183 @4.04,32.99 live
-  accept 8152 object 668183 @4.04,32.99 live
+  accept 8152 "Rapid Escape" object 668183 @4.04,32.99 live
   tip A plague eater may rise from the water. Hunt Tirion's runts, plaguebats and grubs on the way to the falls and back south.
 
 step The SI:7 agents at Marris Stead
@@ -115,7 +115,7 @@ step Plaguehounds on the way to the chapel
 step Light's Hope Chapel
   getfp "Light's Hope Chapel"
   sethome "Light's Hope Chapel"
-  turnin 8152 npc 16284 @70.88,48.21 live
+  turnin 8152 "Rapid Escape" npc 16284 @70.88,48.21 live
   accept 97986 npc 16284 @70.88,48.21 live
   turnin 6030
   turnin 5241
@@ -219,18 +219,19 @@ step The Undercroft
   turnin 6024
 
 step The grave robbers
-  way hammer "Recover the hammer from Mercutio and follow Tirion’s chain" either
-  way pass "Leave the grave robbers and continue to Chillwind" either
+  label pick-hammer
+  task "Recover the hammer from Mercutio and follow Tirion’s chain" -- Check this task to take this route.
+  note "If you skip this step, leave the grave robbers and continue to Chillwind."
   note "Mercutio arrives with three smaller robbers. Take the fight only if you can control the group."
 
 step Mercutio's hammer
-  when way hammer
+  when done pick-hammer
   interact 177240 -- Search the loose dirt mound to draw out the grave robbers.
   collect 14613 quest 5781.1 -- Mercutio Filthgorger carries the hammer.
   tip Mercutio is level 57 and comes with level 54-55 crypt robbers, none of them elite. Clear the ghouls near the mound first.
 
 step The road out of the Undercroft
-  when way pass
+  when !done pick-hammer
   abandon 5781
 
 step Tirion's cottage
@@ -362,7 +363,7 @@ step Artist Renfray on Caer Darrow
   tip Renfray is in a building on the western side of the island, outside the Scholomance.
 
 step Finish near the chapel
-  when way pass
+  when !done pick-hammer
   when zone "Eastern Plaguelands"
   zone Eastern Plaguelands
   level 60 grind 8532

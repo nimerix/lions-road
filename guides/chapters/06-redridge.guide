@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/redridge
 title Lake Everstill and the eastern camps
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 5
+version 6
 faction Alliance
 levels 18-21
 zone Redridge Mountains
@@ -177,20 +177,21 @@ step Dockmaster Baren
 
 step The Cenarion excursion
   only Druid
-  way claws "Learn Cat Form in Moonglade" either
-  way hunt "Continue the Redridge hunt" either
+  label pick-claws
+  task "Learn Cat Form in Moonglade" -- Check this task to take this route.
+  note "If you skip this step, continue the Redridge hunt."
   note "The excursion uses Teleport: Moonglade and your Lakeshire hearthstone."
 
 step Teleport from Lakeshire
   only Druid
-  when way claws
+  when done pick-claws
   zone Redridge Mountains
   cast 18960 "Teleport: Moonglade"
   enter "Moonglade"
 
 step Silva at Nighthaven
   only Druid
-  when way claws
+  when done pick-claws
   zone Moonglade
   goto 56.26,32.46 "Nighthaven teleport landing" era
   talk 11800 -- Ask for the druid flight to Rut’theran Village.
@@ -198,14 +199,14 @@ step Silva at Nighthaven
 
 step The portal to the Cenarion Enclave
   only Druid
-  when way claws
+  when done pick-claws
   zone Teldrassil
   goto 55.87,89.34 "Portal to Darnassus above the landing" era
   enter "Darnassus"
 
 step Mathrengyl at the Cenarion Enclave
   only Druid
-  when way claws
+  when done pick-claws
   zone Darnassus
   accept 98393
   train class optional
@@ -214,7 +215,7 @@ step Mathrengyl at the Cenarion Enclave
 
 step Dendrite in Nighthaven
   only Druid
-  when way claws
+  when done pick-claws
   zone Moonglade
   turnin 98393
   accept 98394 only NightElf
@@ -222,72 +223,72 @@ step Dendrite in Nighthaven
 
 step The Great Cat Spirit
   only NightElf,Druid
-  when way claws
+  when done pick-claws
   turnin 98394
   accept 98396
 
 step The Avatar of Saeyleenan
   only Skyborne,Druid
-  when way claws
+  when done pick-claws
   turnin 98341
   accept 98404
 
 step The statue at the entrance to the dens
   only Druid
-  when way claws
+  when done pick-claws
   task "Leave Bear Form before using the statue."
   interact 673394 -- Take the stealth blessing and pass the spirit patrols.
 
 step The three relics in Stormrage Barrow Dens
   only NightElf,Druid
-  when way claws
+  when done pick-claws
   collect 280679 quest 98396.2 -- Cross the middle bridge to the small room.
   collect 280680 quest 98396.3 -- Descend to the railing overlooking the next level.
   collect 280502 quest 98396.1 -- Follow the passage to the lowest relic.
 
 step The three relics in Stormrage Barrow Dens
   only Skyborne,Druid
-  when way claws
+  when done pick-claws
   collect 280679 quest 98404.2 -- Cross the middle bridge to the small room.
   collect 280680 quest 98404.3 -- Descend to the railing overlooking the next level.
   collect 280502 quest 98404.1 -- Follow the passage to the lowest relic.
 
 step The blessing of the Great Cat Spirit
   only NightElf,Druid
-  when way claws
+  when done pick-claws
   turnin 98396
   accept 98731
 
 step The blessing of the Windborne Cat Spirit
   only Skyborne,Druid
-  when way claws
+  when done pick-claws
   turnin 98404
   accept 98738
 
 step Dendrite’s return letter
   only Druid
-  when way claws
+  when done pick-claws
   turnin 98731 only NightElf
   turnin 98738 only Skyborne
   accept 98397
 
 step The druid flight back to the city
   only Druid
-  when way claws
+  when done pick-claws
   zone Moonglade
   talk 11800 -- Ask for the flight to Rut’theran Village.
   enter "Teldrassil"
 
 step The portal from Rut’theran Village
   only Druid
-  when way claws
+  when done pick-claws
   zone Teldrassil
   goto 55.87,89.34 "Portal to Darnassus" era
   enter "Darnassus"
 
 step Mathrengyl’s last lesson
   only Druid
-  when way claws
+  when done pick-claws
   zone Darnassus
   turnin 98397
   hearth "Lakeshire"

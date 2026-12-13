@@ -4,7 +4,7 @@ levels 49-51
 zone Un'Goro Crater
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 5
+version 6
 next lions-road/alliance/human-solo/azshara
 
 step The western Tanaris ramp
@@ -213,7 +213,7 @@ step Ringo on the first circuit
 
 step North to the refuge with Ringo
   when onquest 4491
-  use 11804 anywhere optional -- Revive Ringo whenever he collapses.
+  use 11804 optional -- Revive Ringo whenever he collapses.
   complete 4491
   turnin 4491
 
@@ -337,7 +337,7 @@ step Start the return to Marshal's Refuge
 
 step Return with Ringo
   when onquest 4491
-  use 11804 anywhere optional -- Revive Ringo whenever he collapses.
+  use 11804 optional -- Revive Ringo whenever he collapses.
   complete 4491
 
 step Spraggle with Ringo

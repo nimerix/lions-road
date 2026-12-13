@@ -4,7 +4,7 @@ levels 56-57
 zone Tanaris
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 5
+version 6
 next lions-road/alliance/human-solo/burning-steppes
 
 step Lost Rigger Cove
@@ -31,7 +31,7 @@ step A scale from the last crater circuit
 
 step Torwa's last hunt
   accept 4301
-  use 11568 anywhere -- Open Torwa's pouch for the meat and pheromone mixture.
+  use 11568 @71.64,75.96 map 1449 era -- Open Torwa's pouch for the meat and pheromone mixture.
 
 step The stone above the eastern pylon
   goto 79.65,49.83 "Lar'korwi's stone" era

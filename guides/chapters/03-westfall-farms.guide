@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/westfall-farms
 title Sentinel Hill and the northern farms
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 5
+version 6
 faction Alliance
 levels 10-13
 zone Westfall
@@ -168,7 +168,7 @@ step Hearth to Alba at Sentinel Hill
   when onquest 12
   when bound "Sentinel Hill"
   when has 6948
-  use 6948 anywhere optional
+  use 6948 optional
   enter "Sentinel Hill"
   tip Use your Hearthstone or skip this step to walk.
 
@@ -209,7 +209,7 @@ step Alba's water samples on foot
 step Flight for Stormwind
   when !zone "Stormwind City"
   when !turnedin 6281
-  keep boarding Fly from Sentinel Hill to Stormwind after both sets of reports.
+  note "Fly from Sentinel Hill to Stormwind after both sets of reports."
   fly "Stormwind"
 
 step Osric in Old Town
@@ -246,7 +246,7 @@ step Gakin's choker
 step The summoning circle below the Slaughtered Lamb
   only Warlock
   when onquest 1689
-  use 6928 anywhere
+  use 6928 @39.09,84.37 map 1453 era
   kill 5676 quest 1689.1 @39.09,84.37
 
 step Gakin's voidwalker lesson

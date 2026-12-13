@@ -1,7 +1,7 @@
 guide lions-road/alliance/solo-starts/zephras-to-westfall
 title Skyborne: Zephras Isle to Westfall
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 4
+version 5
 faction Alliance
 race Skyborne
 levels 10-11
@@ -10,7 +10,7 @@ coords live
 next lions-road/alliance/human-solo/westfall-farms
 
 step The skycutter to Dalaran
-  keep boarding the skycutter leaves from the eastern Valanaar skydock
+  note "the skycutter leaves from the eastern Valanaar skydock"
   goto 65.7,83.24 "Valanaar Skydocks"
   zone Alterac Mountains
   goto 13.01,52.01 era "Ride the skycutter to Dalaran"
@@ -20,7 +20,7 @@ step Druid: Alfina Nightgaze in Dalaran
   accept 94912
 
 step The portal to Stormwind
-  keep boarding the Skyborne portal is in Dalaran, south of the skycutter's landing
+  note "the Skyborne portal is in Dalaran, south of the skycutter's landing"
   goto 12.04,56.21 era "Portal to Stormwind"
   enter "Stormwind City"
 
@@ -54,6 +54,6 @@ step Stormwind flight master
   getfp "Stormwind"
 
 step West through Elwynn to Westfall
-  keep safety the road west through Elwynn crosses into Westfall at the bridge
+  note "the road west through Elwynn crosses into Westfall at the bridge"
   zone Westfall
   enter "Westfall"

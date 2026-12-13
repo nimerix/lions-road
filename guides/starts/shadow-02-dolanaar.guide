@@ -1,7 +1,7 @@
 guide lions-road/alliance/solo-starts/dolanaar
 title Dolanaar and the Teldrassil glades
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 5
+version 6
 faction Alliance
 race NightElf
 levels 6-10
@@ -119,7 +119,7 @@ step Oben's fallen body
   turnin 2541
   accept 2561
   kill 7318 quest 2561.1
-  use 8149 anywhere -- Use the charm on Rageclaw's body before returning to Oben.
+  use 8149 @45.53,58.58 map 1438 era -- Use the charm on Rageclaw's body before returning to Oben.
   turnin 2561
 
 step The Pools of Arlithrien
@@ -160,8 +160,13 @@ step Class callers in Dolanaar
   accept 1684 only Warrior
   accept 2241 only Rogue
   accept 5629 only Priest
-  accept 94775 only Priest
   accept 6063 only Hunter
+
+step Divine Grace for priests
+  only Priest
+  when !onquest 94775
+  when !turnedin 94775
+  task "Accept Divine Grace from Laurna Morninglight if offered." @55.56,56.75 map 1438 era -- Skip this step if the quest is unavailable.
 
 step Webwood Lurker
   only Hunter

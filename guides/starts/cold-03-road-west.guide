@@ -1,7 +1,7 @@
 guide lions-road/alliance/solo-starts/cold-road-west
 title Ironforge, the tram and the road to Westfall
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 4
+version 5
 faction Alliance
 race Dwarf, Gnome
 levels 10-11
@@ -31,8 +31,13 @@ step Class trainers in Ironforge
   accept 1715 only Warlock
   accept 5639 only Dwarf,Priest
   accept 94817 only Priest
-  accept 94778 only Priest
   train class optional
+
+step Divine Grace for priests
+  only Priest
+  when !onquest 94778
+  when !turnedin 94778
+  task "Accept Divine Grace from High Priest Rohan if offered." @24.73,8.16 map 1455 era -- Skip this step if the quest is unavailable.
 
 step Vejrek
   only Warrior
@@ -59,7 +64,7 @@ step Senator Barin Redstone if you still have the report
   turnin 291
 
 step The Tinker Town tram station
-  keep boarding Board the tram in Tinker Town for Stormwind.
+  note "Board the tram in Tinker Town for Stormwind."
   tip Leave the tram in the Dwarven District.
   enter "Deeprun Tram"
 
@@ -69,7 +74,8 @@ step Stormwind
 step High Priestess Laurena
   only Priest
   zone Stormwind City
-  turnin 94778
+  when onquest 94778
+  task "Turn in Divine Grace to High Priestess Laurena." @49.53,44.60 map 1453 live
 
 step Dungar Longdrink
   zone Stormwind City

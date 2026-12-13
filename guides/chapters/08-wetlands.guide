@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/wetlands
 title Menethil and Raven Hill
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 5
+version 6
 faction Alliance
 levels 24-28
 zone Wetlands
@@ -166,7 +166,7 @@ step The ship for Darkshore
   zone Wetlands
   goto 4.49,56.66 "Auberdine ship" era
   tip From level 24, loot lone Dragonmaw raiders for banners. Loot young crocolisks for James on the road. Gather timber and iron at the docks.
-  keep boarding Leave the ship when it docks at Auberdine.
+  note "Leave the ship when it docks at Auberdine."
   enter "Darkshore"
 
 step The south road from Auberdine
@@ -193,7 +193,7 @@ step The ship back to Menethil
   when onquest 94500
   zone Darkshore
   goto 32.34,44.13 "Menethil ship" era
-  keep boarding Leave the ship in Menethil Harbor.
+  note "Leave the ship in Menethil Harbor."
   enter "Wetlands"
 
 step Crocolisk skins on the way back to Hervdana
@@ -265,7 +265,7 @@ step Timber, iron and crocolisks around Menethil
   collect 3397 x4 quest 484.1
 
 step Nord'el in Menethil Harbor
-  collect 279915 quest 98208.1
+  collect 279915 quest 98208.1 @12.17,63.76 map 1437 era
 
 step Caitlin on the way to the tavern
   only Dwarf,Shaman
@@ -449,7 +449,7 @@ step Fen creepers on the eastern circuit
 
 step The razormaw nesting grounds
   collect 280103 x10 quest 98245.1
-  collect 280132 x12 quest 98246.1
+  collect 280132 x12 quest 98246.1 @66.69,37.80 map 1437 era
   tip Gather the eggs as you clear the raptors. Finish both before heading down.
 
 step Whelps on the return west

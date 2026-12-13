@@ -4,11 +4,11 @@ levels 41-42
 zone Stranglethorn Vale
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 4
+version 5
 next lions-road/alliance/human-solo/riverglades
 
 step The Ratchet boat
-  keep boarding The ship crosses to Kalimdor.
+  note "The ship crosses to Kalimdor."
   goto 25.67,73.08 "Boat to Ratchet"
 
 step Ratchet wharf

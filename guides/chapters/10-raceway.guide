@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/raceway
 title Theramore and the Shimmering Flats
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 5
+version 6
 faction Alliance
 levels 30-34
 zone Wetlands
@@ -24,7 +24,7 @@ step Menethil docks
 
 step The Theramore ferry
   zone Wetlands
-  keep boarding The southern dock serves Theramore.
+  note "The southern dock serves Theramore."
   goto 4.74,63.76 "Theramore ferry" era r 25
 
 step Across the Great Sea
@@ -205,13 +205,13 @@ step Private Hendel
   turnin 1266
 
 step The marsh patrol
-  way hendel "Confront Hendel and skip the escort" either
-  way escort "Confront Hendel and escort Stinky" either
-  way harbor "Return to Theramore via the manor" either
+  label pick-hendel
+  task "Confront Hendel" -- Check this task to take this route.
+  note "If you skip this step, return to Theramore via the manor."
   note "Hendel is level 35 and sentries stand nearby. Take the escort only if Stinky is ready and the path is clear."
 
 step Confront Private Hendel
-  when !way harbor
+  when done pick-hendel
   zone Dustwallow Marsh
   accept 1324
 
@@ -220,8 +220,13 @@ step Subdue Hendel
   kill 4966 quest 1324.1
   tip If Archmage Tervosh appears here, hand in The Missing Diplomat and take the follow-up.
 
+step Stinky’s escort
+  when done pick-hendel
+  label pick-escort
+  task "Escort Stinky" -- Skip this step to leave out the escort.
+
 step Stinky north of the manor
-  when way escort
+  when done pick-escort
   zone Dustwallow Marsh
   accept 1222
 
@@ -425,7 +430,7 @@ step The swim back to Ratchet
 
 step The Booty Bay boat
   zone The Barrens
-  keep boarding This ship crosses to Stranglethorn Vale.
+  note "This ship crosses to Stranglethorn Vale."
   goto 63.80,38.75 "Booty Bay boat" era r 25
 
 step The Blackwater docks

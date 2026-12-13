@@ -4,7 +4,7 @@ levels 43-44
 zone Loch Modan
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 4
+version 5
 next lions-road/alliance/human-solo/lost-rigger
 
 step Ironforge
@@ -67,11 +67,11 @@ step Aerie Peak
   train class optional only Warrior,Hunter
 
 step The satchel in Wildhammer Keep
-  collect 279171 quest 86615.1
+  collect 279171 quest 86615.1 @13.53,42.59 map 1425 era
   turnin 86615
 
 step Gryphon eggs below the peak
-  collect 279229 x6 quest 86620.1
+  collect 279229 x6 quest 86620.1 @12.17,51.32 map 1425 era
   tip The eggs lie in the grass south and east of the keep.
 
 step The first two cages

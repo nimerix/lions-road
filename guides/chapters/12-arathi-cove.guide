@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/arathi-cove
 title Alterac and Faldir's Cove
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 4
+version 5
 faction Alliance
 levels 35-37
 zone Stranglethorn Vale
@@ -76,12 +76,13 @@ step Quae near Go'Shek Farm
   turnin 659
 
 step The road patrol
-  way courier "Hunt the courier and escort Kinelory" either
-  way shards "Skip the courier and Kinelory's escort" either
+  label pick-courier
+  task "Hunt the courier and escort Kinelory" -- Check this task to take this route.
+  note "If you skip this step, leave out the courier and Kinelory's escort."
   note "Watch for bodyguards near the courier. Skip the patrol if you cannot handle several enemies at once."
 
 step Quae's assignment
-  when way courier
+  when done pick-courier
   accept 658
 
 step The Witherbark villages
@@ -193,7 +194,7 @@ step Phin Odelic
   turnin 661
 
 step Southshore flight master
-  when way courier
+  when done pick-courier
   when zone "Hillsbrad Foothills"
   zone Hillsbrad Foothills
   goto 49.44,52.10 "Southshore flight master" era

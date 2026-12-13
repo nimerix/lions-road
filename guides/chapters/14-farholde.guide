@@ -4,7 +4,7 @@ levels 37-39
 zone Redridge Mountains
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 5
+version 6
 next lions-road/alliance/human-solo/gurubashi
 
 step The northern Redridge pass
@@ -19,7 +19,7 @@ step Southern Watch
   accept 95148
 
 step Farholde Keep
-  getfp "Farholde Keep"
+  getfp "Farholde Keep" @60.62,81.51 map 2548 live
   accept 95943
   accept 95156
   turnin 95148
@@ -104,7 +104,7 @@ step Robbie and Eleanor Holmsby
 
 step Mudfin riverbank
   label mudfin
-  collect 266884 quest 94923.1
+  collect 266884 quest 94923.1 @49.28,78.65 map 2548 live
   kill 258574 x8 quest 94614.1 @50.13,79.55 live
   kill 258573 x8 quest 94614.2
   collect 267266 x8 quest 94842.3

@@ -4,7 +4,7 @@ levels 45-46
 zone Tanaris
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 5
+version 6
 next lions-road/alliance/human-solo/shendralas
 
 step From Tanaris into Thousand Needles
@@ -39,7 +39,7 @@ step Jer'kai Moonweaver
   turnin 2970
 
 step The Feathermoon ferry
-  keep boarding The island stronghold is across the strait.
+  note "The island stronghold is across the strait."
   goto 43.13,42.76 "Feathermoon ferry"
   tip On the way west, use the bramble on each dead Rogue Vale Screecher and speak to its spirit. Finish any missing spirits on the way back to the docks.
 
@@ -87,7 +87,7 @@ step Courier records
   accept 4125
 
 step Mainland shore
-  keep boarding The ferry returns to the Forgotten Coast.
+  note "The ferry returns to the Forgotten Coast."
   goto 31.01,39.51 "Mainland ferry"
 
 step Zorbin at the mainland dock
@@ -125,7 +125,7 @@ step Last screecher spirits on the way to Zorbin
   when onquest 3520
   skipto zorbin when complete 3520
   kill 5308 "Rogue Vale Screecher" @46.55,47.61 era
-  use 10699 anywhere -- Use the bramble on a fresh corpse.
+  use 10699 @46.55,47.61 map 1444 era -- Use the bramble on a fresh corpse.
   talk 8612 quest 3520.1 @46.55,47.61 era -- Speak with each spirit until three count.
 
 step Zorbin before the ferry
@@ -134,7 +134,7 @@ step Zorbin before the ferry
   turnin 7003
 
 step Return ferry from the Forgotten Coast
-  keep boarding The next stop is Feathermoon Stronghold.
+  note "The next stop is Feathermoon Stronghold."
   goto 43.13,42.76 "Feathermoon ferry" era r 25
 
 step Feathermoon quartermasters
@@ -149,7 +149,7 @@ step Feathermoon quartermasters
   accept 4131
 
 step Mainland ferry for Rockbiter
-  keep boarding The trail to Rockbiter runs north from the mainland shore.
+  note "The trail to Rockbiter runs north from the mainland shore."
   goto 31.01,39.51 "Forgotten Coast ferry" era r 25
 
 step Rockbiter
@@ -161,6 +161,6 @@ step Shay Leafrunner
   collect 9189 quest 2845.1
 
 step Bring Shay back to Rockbiter
-  use 9189 anywhere optional -- Ring Shay's bell when she wanders away.
+  use 9189 optional -- Ring Shay's bell when she wanders away.
   complete 2845 @42.33,21.85
   turnin 2845

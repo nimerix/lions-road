@@ -1,7 +1,7 @@
 guide lions-road/alliance/solo-starts/shadow-voyage
 title Darnassus, Auberdine and the boat to Stormwind
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 4
+version 5
 faction Alliance
 race NightElf
 levels 10-11
@@ -103,7 +103,7 @@ step Mydrannul if you missed the delivery
 
 step The portal to Rut'theran Village
   zone Darnassus
-  keep door The portal at the city's western edge drops you to the coast.
+  note "The portal at the city's western edge drops you to the coast."
   goto 29.13,41.21 "Portal to Rut'theran Village"
 
 step Nessa Shadowsong
@@ -118,7 +118,7 @@ step Vesprystus
 
 step The Auberdine boat
   zone Teldrassil
-  keep boarding The ship crosses to Darkshore.
+  note "The ship crosses to Darkshore."
   goto 54.79,97.17 "Boat to Auberdine" r 25
 
 step Laird in Auberdine
@@ -143,7 +143,7 @@ step Back to Rut'theran
 step The portal to Darnassus again
   only Druid
   zone Teldrassil
-  keep door The glowing tree in Rut'theran lifts you to the city.
+  note "The glowing tree in Rut'theran lifts you to the city."
   goto 55.87,89.34 "Portal to Darnassus"
 
 step Bear Form from Mathrengyl
@@ -154,7 +154,7 @@ step Bear Form from Mathrengyl
 step The portal down
   only Druid
   zone Darnassus
-  keep door The portal at the city's western edge drops you to the coast.
+  note "The portal at the city's western edge drops you to the coast."
   goto 29.13,41.21 "Portal to Rut'theran Village"
 
 step The flight back to Auberdine
@@ -165,7 +165,7 @@ step The flight back to Auberdine
 
 step The Stormwind ship
   zone Darkshore
-  keep boarding Forever's ship sails from here to Stormwind Harbor.
+  note "Forever's ship sails from here to Stormwind Harbor."
   goto 30.53,40.88 "Boat to Stormwind Harbor" r 25
 
 step Stormwind Harbor
@@ -176,7 +176,8 @@ step Stormwind Harbor
 step High Priestess Laurena
   only Priest
   zone Stormwind City
-  turnin 94775
+  when onquest 94775
+  task "Turn in Divine Grace to High Priestess Laurena." @49.53,44.60 map 1453 live
 
 step Dungar Longdrink
   zone Stormwind City
