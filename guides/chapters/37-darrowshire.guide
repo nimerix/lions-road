@@ -1,0 +1,374 @@
+guide lions-road/alliance/human-solo/darrowshire
+title Darrowshire and the level 60 finish
+levels 58-60
+zone Eastern Plaguelands
+faction Alliance
+folder Lion's Road 3.0 - Alliance solo 1-60
+version 5
+
+step Marlene’s cottage at Sorrow Hill
+  zone Western Plaguelands
+  when !turnedin 5142
+  when !onquest 5142
+  accept 5142 only Alliance
+
+step The Thondroril crossing
+  zone Western Plaguelands
+  goto 69.67,50.24 "Bridge to Eastern Plaguelands"
+
+step The fallen Skyborne by the river
+  zone Eastern Plaguelands
+  enter "Eastern Plaguelands"
+  accept 7790 npc 270191 @8.00,55.47 live
+
+step Tirion by the river
+  accept 5542
+  accept 5543
+  accept 5544
+  tip Follow the eastern bank north to Tirion's cottage.
+
+step Runts and bats along the Darrowshire road
+  along until southern
+  kill 8596 x20 quest 5542.1
+  kill 8600 x30 quest 5543.1
+
+step Carrion grubs on the southern road
+  along until southern
+  collect 13853 x15 npc 8603 @14.31,67.88 live
+
+step The rocks below the falls
+  turnin 7790 object 668183 @4.04,32.99 live
+  accept 8152 object 668183 @4.04,32.99 live
+  tip A plague eater may rise from the water. Hunt Tirion's runts, plaguebats and grubs on the way to the falls and back south.
+
+step The SI:7 agents at Marris Stead
+  collect 16001 quest 6185.2 @22.79,63.72 live
+  collect 16002 quest 6185.3 @24.28,63.65 live
+  collect 16003 quest 6185.1 @24.28,68.11 live
+  complete 6185 @22.49,63.58 live -- Approach the farm from outside the buildings to identify the Blightcaller.
+  tip Recover the three insignias while keeping clear of Nathanos and his dogs.
+
+step Darrowshire
+  turnin 5142 only Alliance
+  accept 5149
+
+step The ruined houses
+  collect 12886 x1
+  collect 12887 x1
+  collect 12888 x1
+  use 12886 quest 5149.1 @32.58,79.56 -- Assemble the three parts of the doll.
+
+step Pamela Redpath
+  turnin 5149
+  accept 5241
+  accept 5152
+
+step The Undercroft
+  accept 6024
+
+step Last plaguebats and runts on the way back to the river
+  label southern
+  when !turnedin 5152
+  kill 8600 x30 quest 5543.1 @13.48,67.43 live
+  kill 8596 x20 quest 5542.1 @13.19,67.12 live
+  tip Loot any grubs you pass. The devourers to the north also drop meat for Tirion.
+
+step The bridge back from Darrowshire
+  zone Western Plaguelands
+  goto 69.67,50.24 "The western bridgehead"
+
+step Mulgris on the way to Sorrow Hill
+  when onquest 4985
+  turnin 4985
+
+step Marlene at Sorrow Hill
+  turnin 5152
+  accept 5153
+  collect 12894 quest 5153.1
+
+step Chromie at the Andorhal inn
+  turnin 5153
+  accept 5154
+
+step Andorhal town hall
+  collect 12900 quest 5154.1
+  tip The decoy tomes summon enemies. Compare the markings before opening one.
+
+step Chromie
+  turnin 5154
+  accept 5210
+
+step The bridge back to the Eastern Plaguelands
+  zone Western Plaguelands
+  goto 69.67,50.24 "The Thondroril bridge"
+  enter "Eastern Plaguelands"
+
+step Carrion meat along the road to Plaguewood
+  zone Eastern Plaguelands
+  along until worms
+  collect 13853 x15 quest 5544.1
+
+step Plaguehounds on the way to the chapel
+  along until crossing
+  kill 8597 x20 quest 5542.2
+
+step Light's Hope Chapel
+  getfp "Light's Hope Chapel"
+  sethome "Light's Hope Chapel"
+  turnin 8152 npc 16284 @70.88,48.21 live
+  accept 97986 npc 16284 @70.88,48.21 live
+  turnin 6030
+  turnin 5241
+  turnin 5210
+  accept 5181
+  accept 5211
+  accept 5281
+  accept 6021
+
+step Spirits in the Pestilent Scar and Plaguewood
+  along until spirits
+  talk 11064 quest 5211.1
+
+step The shattered sword
+  collect 12957 quest 5181.2
+
+step Last plaguehounds south of Blackwood Lake
+  label crossing
+  kill 8597 x20 quest 5542.2
+
+step Frenzied hounds on the northern circuit
+  along until northern
+  kill 8598 x5 quest 5542.3
+
+step Horgus at the lake
+  collect 12956 quest 5181.1
+
+step The Argent field camp
+  turnin 97986 npc 2614 @40.60,35.40 live
+  accept 98109 npc 2614 @40.60,35.40 live
+
+step Termite mounds along the northern road
+  along until termites
+  use 15042 quest 5903.1 @39.62,19.30 live -- Use the empty jar at large mounds.
+
+step Aurora at Northpass and Adon on the road to Quel'Thalas
+  turnin 5245
+  turnin 98109
+  accept 97987
+
+step The Infiltrator at Zul'Mashar
+  collect 15767 quest 6024.1
+
+step Aurora on the way west if you still have the report
+  when onquest 5245
+  turnin 5245 only Alliance
+
+step Last frenzied plaguehounds on the way west
+  label northern
+  kill 8598 x5 quest 5542.3
+  tip Carrion devourers in the same hills drop meat for Tirion.
+
+step Termites in Plaguewood
+  label termites
+  use 15042 quest 5903.1 @18.49,17.67 live -- Fill the jar at the remaining mounds.
+
+step Last carrion meat on the way to Terrordale
+  label worms
+  collect 13853 x15 quest 5544.1 npc 8605
+
+step Egan and Augustus at Terrordale
+  turnin 5281
+  accept 6164
+  collect 15884 quest 6164.1
+  turnin 6164
+
+step Darrowshire spirits
+  label spirits
+  kill 8530 optional -- Each cannibal ghoul can release a spirit.
+  talk 11064 quest 5211.1 -- Speak with each freed spirit.
+
+# Players already at the chapel in 3.0.1 can have all three hunts open.
+step The last termites in Plaguewood
+  when onquest 5903
+  when !complete 5903
+  collect 15043 x100 quest 5903.1 @18.49,17.67 live -- Use the empty jar on the termite mounds.
+
+step Any remaining northern plaguehounds
+  kill 8597 x20 quest 5542.2
+  kill 8598 x5 quest 5542.3
+
+step Any remaining wildlife before reporting to Tirion
+  kill 8596 x20 quest 5542.1
+  kill 8600 x30 quest 5543.1
+  collect 13853 x15 quest 5544.1
+
+step Tirion's cottage
+  turnin 5542
+  turnin 5543
+  turnin 5544
+  accept 5742
+
+step Tirion's account
+  task "Sit beside Tirion before asking to hear his story."
+  talk 1855 quest 5742.1
+  turnin 5742
+  accept 5781
+
+step The Undercroft
+  collect 15785 quest 6021.1
+  turnin 6024
+
+step The grave robbers
+  way hammer "Recover the hammer from Mercutio and follow Tirion’s chain" either
+  way pass "Leave the grave robbers and continue to Chillwind" either
+  note "Mercutio arrives with three smaller robbers. Take the fight only if you can control the group."
+
+step Mercutio's hammer
+  when way hammer
+  interact 177240 -- Search the loose dirt mound to draw out the grave robbers.
+  collect 14613 quest 5781.1 -- Mercutio Filthgorger carries the hammer.
+  tip Mercutio is level 57 and comes with level 54-55 crypt robbers, none of them elite. Clear the ghouls near the mound first.
+
+step The road out of the Undercroft
+  when way pass
+  abandon 5781
+
+step Tirion's cottage
+  when complete 5781
+  turnin 5781
+  accept 5845
+
+step The bridge to Chillwind
+  zone Western Plaguelands
+  goto 69.67,50.24 "Western bridgehead"
+  turnin 6185
+  accept 6186
+  turnin 5903
+  accept 5904
+
+step The last cauldron report at Chillwind
+  when onquest 5226
+  turnin 5226
+
+step The commander's reward
+  when turnedin 5226
+  when !turnedin 5237
+  accept 5237 only Alliance
+  turnin 5237 only Alliance
+
+step The Stormwind flight
+  goto 42.95,84.95 "Chillwind flight master"
+  fly "Stormwind"
+
+step Saera Wirraway and Highlord Bolvar
+  zone Stormwind City
+  turnin 97987
+  turnin 6186
+
+step The Stormwind census office
+  turnin 5022
+  accept 5048
+
+step Ol' Emma
+  turnin 5048
+  accept 5050
+
+# A save inside the census office can predate the hand-in at the keep.
+step Bolvar if the report is still in your log
+  when onquest 6186
+  turnin 6186 only Alliance
+
+step The flight to Chillwind
+  goto 66.30,62.67 "Stormwind flight master"
+  fly "Chillwind Camp"
+
+step Janice in the Felstone farmhouse
+  zone Western Plaguelands
+  turnin 5050
+  accept 5051
+
+step Felstone Field
+  collect 12722 x1 -- The jabbering ghoul patrols between the buildings.
+  use 12722 quest 5051.1 @38.00,56.40 era -- Combine the ghoul's half-charm with Janice's.
+  turnin 5051
+
+step Northridge Lumber Camp
+  turnin 5904
+  accept 6389
+
+step Kirsta Deepshadow
+  accept 6004
+
+step The Scarlet camps
+  kill 10605 x2 quest 6004.1
+  kill 1831 x2 quest 6004.2
+  kill 1826 x2 quest 6004.3
+  kill 1833 x2 quest 6004.4
+
+step Kirsta Deepshadow
+  turnin 6004
+  accept 6023
+
+step The huntsman and the cavalier
+  kill 11613 quest 6023.1
+  kill 11611 quest 6023.2
+
+step Kirsta Deepshadow
+  turnin 6023
+  accept 6025
+
+step Hearthglen overlook
+  complete 6025 @45.81,18.25 era -- Reach the overlook on the hill. Stay outside the town and clear of the elite guards.
+
+step Kirsta at the lumber camp
+  turnin 6025
+
+step Chillwind Camp
+  turnin 6389
+
+step Hearth to the chapel
+  when bound "Light's Hope Chapel"
+  when !cooldown item 6948
+  hearth "Light's Hope Chapel"
+
+step Flight from Chillwind if the hearthstone is cooling
+  when zone "Western Plaguelands"
+  goto 42.95,84.95 "Chillwind flight master"
+  fly "Light's Hope Chapel"
+
+step Final supplies at the chapel
+  zone Eastern Plaguelands
+  turnin 5181
+  turnin 5211
+  turnin 6021
+
+step The lake at Northdale
+  when onquest 5845
+  zone Eastern Plaguelands
+  collect 14625 quest 5845.1 -- The symbol lies in the lake.
+  tip The undead around the lake are regular level 57-59 enemies.
+
+step Tirion's cottage
+  when onquest 5845
+  zone Eastern Plaguelands
+  turnin 5845 npc 1855 @5.16,35.57 live
+  accept 5846 npc 1855 @5.16,35.57 live
+
+step Artist Renfray on Caer Darrow
+  when onquest 5846
+  zone Western Plaguelands
+  goto 69.67,50.24 "Western bridgehead"
+  turnin 5846
+  tip Renfray is in a building on the western side of the island, outside the Scholomance.
+
+step Finish near the chapel
+  when way pass
+  when zone "Eastern Plaguelands"
+  zone Eastern Plaguelands
+  level 60 grind 8532
+  tip Pull single diseased flayers near the chapel if you still need XP.
+
+step The spirits of Gahrron's Withering
+  zone Western Plaguelands
+  level 60 grind 4472
+  tip Haunting visions are regular level 57-58 enemies. Continue only for the XP still needed.

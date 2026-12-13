@@ -1,0 +1,579 @@
+guide lions-road/alliance/human-solo/felwood
+title Felwood and Timbermaw Hold
+levels 52-54
+zone Azshara
+faction Alliance
+folder Lion's Road 3.0 - Alliance solo 1-60
+version 5
+next lions-road/alliance/human-solo/winterspring
+
+step The road west from Talrendis Point
+  goto 10.72,75.27 "Road into Ashenvale"
+  enter "Ashenvale"
+
+step The north road out of Ashenvale
+  zone Ashenvale
+  goto 55.85,31.70 "Road into Felwood"
+
+step Arathandris and Grazle at the Felwood border
+  zone Felwood
+  accept 4101
+  accept 8460
+
+step Deadwood Village
+  kill 7153 x6 quest 8460.1
+  kill 7155 x6 quest 8460.2
+  kill 7154 x6 quest 8460.3
+
+step Grazle
+  turnin 8460
+  accept 8462
+
+step Emerald Sanctuary on the way north
+  accept 4421
+  accept 5155
+  accept 86577
+  accept 5156
+  tip Loot bears and wolves as you travel. You can finish the hunt later while collecting silvery claws.
+
+step Bear and wolf organs on the way to Jaedenar and back
+  when onquest 86577
+  along until firstvisit
+  collect 277958 x8 npc 8956 @45.55,82.04 era
+  collect 277959 x10 npc 8959 @45.00,81.18 era
+
+step Jadefire Glen
+  kill 7109 x11 quest 4421.1 @42.94,83.89 era
+  tip Take Felsworn in the glen, then work northwest through the ruins for the remaining satyrs.
+
+step Ruins of Constellas
+  kill 7110 x9 quest 4421.2
+  kill 7106 x9 quest 4421.3
+  kill 9454 quest 4421.4
+
+step Jaedenar
+  kill 7125 x4 quest 5155.1
+  kill 7113 x4 quest 5155.2
+  kill 7115 x6 quest 5155.3
+  kill 7112 x6 quest 5155.4
+
+step First reports at Emerald Sanctuary
+  turnin 4421
+  accept 4906
+  turnin 5155
+  accept 5157
+
+step Kelek if you have both sets of organs
+  label firstvisit
+  when onquest 86577
+  skipto jaedenar when !complete 86577
+  turnin 86577
+
+step Bear and wolf organs on both legs of the moonwell trip
+  label jaedenar
+  when onquest 86577
+  along until secondvisit
+  collect 277958 x8 npc 8958 @42.30,62.53 era
+  collect 277959 x10 npc 8959 @49.62,81.94 era
+
+step Return to Jaedenar
+  use 12922 quest 5157.1 @35.17,59.79 -- Fill the canteen at the moonwell.
+
+step The moonwell water
+  turnin 5157
+  accept 5158
+
+step Kelek on the return from the moonwell
+  label secondvisit
+  when onquest 86577
+  skipto scar when !complete 86577
+  turnin 86577
+
+step Wolf and bear organs on the north road
+  label scar
+  when onquest 86577
+  along until talonbranch
+  collect 277959 x10 npc 8959 @49.62,81.94 era
+  collect 277958 x8 npc 8958 @46.25,15.59 era
+
+step Shatter Scar Vale
+  kill 9878 x2 quest 5156.1
+  kill 9879 x2 quest 5156.2
+  complete 5156 @41.03,41.96 -- Cross the corrupted craters to finish the exploration.
+  tip Loot wolves and bears as you head north. Finish any missing organs with the silvery claws on the next trip.
+
+step The statue on the hillside
+  accept 86611 object 661778
+
+step Jadefire Run and Xavaric
+  kill 10648 quest 4906.4
+  collect 11668 x1
+  accept 939 item 11668
+  kill 7111 x8 quest 4906.1
+  kill 7108 x8 quest 4906.2
+  kill 7107 x8 quest 4906.3
+  collect 11674 x5 quest 939.1
+
+step Irontree Woods
+  collect 11503 x15 quest 4101.1
+  tip The Warpwood moss flayers and shredders both carry blood amber.
+
+step Talonbranch Glade
+  label talonbranch
+  getfp "Talonbranch Glade"
+  turnin 86611
+  train class optional only Hunter
+
+step The north road to Timbermaw Hold
+  turnin 8462
+  accept 8461
+
+step Felpaw Village
+  kill 7156 x6 quest 8461.1
+  kill 7157 x6 quest 8461.2
+  kill 7158 x6 quest 8461.3
+  tip Save the headdress feathers. Trade them to Nafien in sets of five when you report back.
+
+step Finish the hunt before returning to Nafien
+  when level<53
+  level 53 grind 7156
+  tip Leave as soon as the Deadwood hand-in covers the XP you need for level 53.
+
+step Nafien
+  turnin 8461
+  accept 8465
+
+step Feathers for Nafien
+  when has 21377 x5
+  accept 8467
+  collect 21377 x5 quest 8467.1
+  turnin 8467
+  tip Trade any remaining sets of five feathers for Timbermaw standing.
+
+step If the hand-ins left you short
+  when level<53
+  level 53 grind 7156
+
+step Combine the next level with Timbermaw standing
+  when !rep "Timbermaw Hold" Neutral
+  when level<54
+  level 54 grind 7156
+  tip Stop as soon as you reach Neutral or level 54. Trade feathers to Nafien in sets of five as you go. Neutral opens another quest circuit on the way back through Azshara.
+  tip If Felpaw Village is crowded, skip this step. The Winterspring checkpoints will cover any missing XP.
+
+step Timbermaw passage
+  when !rep "Timbermaw Hold" Unfriendly
+  rep "Timbermaw Hold" Unfriendly
+  tip Deadwood kills in Felpaw Village improve Timbermaw reputation.
+
+step Kernda in the tunnel
+  when rep "Timbermaw Hold" Neutral
+  when has 20741
+  accept 8470 item 20741
+
+step The Deadwood totem
+  when onquest 8470
+  turnin 8470
+
+step The Winterspring exit
+  zone Winterspring
+  turnin 8465
+  accept 8464
+
+step Frostfire Hot Springs
+  zone Winterspring
+  turnin 3908
+  turnin 980
+  accept 4842
+  accept 3909
+
+step Everlook
+  zone Winterspring
+  getfp "Everlook"
+  sethome "Everlook"
+  accept 6603
+  accept 6604
+  accept 3783
+
+step The Feathermoon flight
+  zone Winterspring
+  fly "Feathermoon"
+
+step Gregan at the Twin Colossals
+  zone Feralas
+  turnin 4142
+  accept 4041
+  buy 11141 x1 npc 7775
+
+step Miblon's doorway
+  zone Feralas
+  use 11141 quest 4041.1 @44.62,10.52 era
+  collect 11242 quest 4041.1
+  tip The bait draws Miblon away from the Evoroot.
+
+step Gregan's elixir
+  zone Feralas
+  turnin 4041
+  collect 11243 quest 3909.1 npc 7775
+  collect 11243 x3 anywhere
+  tip Gregan gives three elixirs. Keep the spares for Gadgetzan.
+  tip If your Everlook hearth is cooling, cross from the Forgotten Coast to Feathermoon Stronghold and fly back.
+
+step Hearth back across Kalimdor
+  zone Feralas
+  when !cooldown item 6948
+  when bound "Everlook"
+  hearth "Everlook"
+
+step The return flight
+  zone Feralas
+  when zone "Feralas"
+  goto 30.26,43.32 "Feathermoon flight master" era
+  fly "Everlook"
+
+step Yeti fur on the road to Donova
+  zone Winterspring
+  along until fur
+  collect 12366 x10 quest 3783.1 npc 7457 @51.35,37.85 era
+
+step Back to Donova
+  zone Winterspring
+  turnin 3909
+  accept 3912
+  tip Loot the rogue yetis you pass on both legs of the Everlook road.
+
+step The report from Everlook
+  when onquest 6603
+  turnin 6603
+
+step The Winterfall hunt
+  when turnedin 6603
+  accept 5082
+
+step Winterfall camps above the springs
+  when onquest 5082
+  kill 7442 x8 quest 5082.1 @30.88,36.73 era
+  kill 7440 x8 quest 5082.2 @30.50,36.92 era
+  kill 7441 x8 quest 5082.3 @30.01,36.23 era
+  tip Save the Empty Firewater Flask. The den watchers also count for Salfa.
+
+step A discarded firewater flask
+  collect 12771 x1 -- Loot Winterfall furbolgs for the flask.
+  accept 5083 item 12771
+
+step Donova if you still have The New Springs
+  zone Winterspring
+  when onquest 980
+  turnin 980
+  accept 4842
+
+step The Winterfall hunt at the springs
+  when onquest 5082
+  turnin 5082
+
+step Donova's clue
+  turnin 5083
+  accept 5084
+
+step The cauldron in Felpaw Village
+  zone Felwood
+  goto 67.93,4.70 "Timbermaw tunnel exit" era
+  turnin 5084
+  accept 5085
+
+step A Winterfall totem for Kernda
+  when rep "Timbermaw Hold" Neutral
+  when has 20742
+  accept 8471 item 20742
+
+step The Winterfall totem
+  when onquest 8471
+  turnin 8471
+
+step Donova at Frostfire Hot Springs
+  zone Winterspring
+  goto 27.96,34.56 "Winterspring exit" era
+  turnin 5085
+  accept 5086
+  tip Keep Toxic Horrors for the Irontree Woods trip with Eridan's hunt.
+
+step The last yetis on the way back to Umi in Everlook
+  label fur
+  collect 12366 x10 quest 3783.1 npc 7457 @53.19,35.95 era
+  tip Rogue Ice Thistles along the road and yetis north of it drop the fur.
+  turnin 3783
+  accept 977
+
+step Gadgetzan flight
+  zone Winterspring
+  goto 62.33,36.64 "Everlook flight master" era
+  fly "Gadgetzan"
+
+step The graveyard beside Gadgetzan
+  zone Tanaris
+  use 11243 @53.81,29.06 era
+  tip On a normal realm the elixir kills you. Release and speak to Gaeriyan north of the graveyard before reclaiming your body.
+
+step Gaeriyan north of the graveyard
+  zone Tanaris
+  turnin 3912
+  accept 3913
+
+step The conspicuous grave
+  zone Tanaris
+  tip Return to the graveyard, resurrect at your body and examine the gravestone.
+  turnin 3913
+  accept 3914
+
+step Marshal's Refuge
+  zone Tanaris
+  fly "Marshal's Refuge"
+
+step Linken and J.D. Collie
+  zone Un'Goro Crater
+  turnin 3914
+  accept 3941
+  turnin 3941
+  accept 3942
+
+step Ratchet hearth
+  zone Un'Goro Crater
+  when !cooldown item 6948
+  when bound "Ratchet"
+  hearth "Ratchet"
+
+step Ratchet flight
+  zone Un'Goro Crater
+  when zone "Un'Goro Crater"
+  goto 45.30,5.97 "Marshal's Refuge flight master" era
+  fly "Ratchet"
+
+step Restore the Ratchet hearth
+  zone The Barrens
+  when !bound "Ratchet"
+  sethome "Ratchet"
+
+step Islen Waterseer on the coast
+  zone The Barrens
+  turnin 5158
+  accept 5159
+
+step The Ratchet flight master
+  goto 63.12,37.11 "Ratchet flight master" era
+  fly "Talrendis Point"
+
+step Ekkal's report for Ursolan
+  zone Azshara
+  skipto ashenvaleroad when !rep "Timbermaw Hold" Neutral
+  accept 86752
+
+step Furze on the road to Ursolan
+  accept 86799
+
+step Ursolan
+  turnin 86752
+  accept 86791
+  turnin 86799
+  accept 86804
+
+step The cauldron in the Legashi Encampment
+  turnin 86804
+  accept 86925
+
+step Korsa outside Legashi Stronghold
+  turnin 86791
+  accept 86777
+  accept 86792
+
+step Legashi Stronghold
+  kill 236874 x6 quest 86792.1
+  kill 236867 x4 quest 86792.2
+  kill 236876 x2 quest 86792.3
+  collect 235645 quest 86925.1
+  tip Any Legashi satyr can drop the firewater recipe.
+
+step Graal's cage
+  accept 86796
+  tip Clear the path near the tents and wooden gate before freeing him. Pairs of satyrs can ambush the escort.
+  complete 86796 -- Stay beside Graal until he is clear of the stronghold.
+
+step Master Feardred in the encampment
+  collect 235334 quest 86777.1
+
+step Korsa
+  turnin 86796
+  turnin 86777
+  turnin 86792
+  accept 86797
+
+step The firewater recipe
+  turnin 86925
+  accept 86926
+
+step Satyrweed and the fel mote
+  collect 235470 x5 quest 86926.1
+  collect 235471 quest 86926.2
+
+step The Legashi cauldron
+  turnin 86926
+  accept 86927
+
+step Ursolan
+  turnin 86927
+  accept 86812
+  turnin 86797
+  accept 86798
+
+step The stags and hippogryphs below Ursolan
+  complete 86812 @46.18,18.59 -- Weaken a green-glowing Mosshoof Courser or Thunderhead Skystormer, then use the Satyrweed Tincture. Do this three times.
+
+step Elder Bramblesnap
+  turnin 86812
+  accept 86813
+
+step Furze
+  complete 86813 @45.27,22.34 -- Give Furze Bramblesnap's Panacea.
+
+step Elder Bramblesnap
+  turnin 86813
+
+step The Ashenvale road
+  label ashenvaleroad
+  zone Azshara
+  goto 10.72,75.27 "Road back to Ashenvale"
+
+step The Felwood border
+  zone Ashenvale
+  goto 55.85,31.70 "Road into Felwood"
+
+step Emerald Sanctuary
+  zone Felwood
+  turnin 4101
+  task "Ask Arathandris for a Cenarion Beacon and keep it in your bags while hunting."
+  accept 5882
+  turnin 939
+  turnin 4906
+  turnin 3942
+  accept 4084
+  turnin 5159
+  accept 5165
+  turnin 5156
+
+step Kelek on the return from Azshara
+  when onquest 86577
+  skipto claws when !complete 86577
+  turnin 86577
+
+step Claws on the road through Felwood
+  label claws
+  zone Felwood
+  when onquest 4084
+  along until samples
+  collect 11172 x11 quest 4084.1 npc 8959
+
+step Organs while hunting for claws
+  when onquest 86577
+  along until organs
+  collect 277958 x8 quest 86577.1 npc 8956
+  collect 277959 x10 quest 86577.2 npc 8959
+
+step Soul shards from Felwood creatures
+  when onquest 5882
+  along until irontree
+  collect 11515 x6 quest 5882.1 npc 8959
+
+step Felpaw wolves around the sanctuary
+  zone Felwood
+  when level<53
+  level 53 grind 8959
+  tip To Winterspring! needs level 53. Loot wolves and bears for silvery claws and any missing organs.
+
+step Ivy Leafrunner at Emerald Sanctuary
+  zone Felwood
+  accept 5249
+  tip Loot bears and wolves for claws and any missing organs on the way north and back.
+
+step Kelek if you finished while hunting to level 53
+  when onquest 86577
+  skipto braziers when !complete 86577
+  turnin 86577
+
+step The Shadow Hold braziers
+  label braziers
+  zone Felwood
+  interact 176158 quest 5165.1 -- Douse the Brazier of Pain.
+  interact 176161 quest 5165.4 -- Douse the Brazier of Hatred.
+  interact 176160 quest 5165.3 -- Douse the Brazier of Suffering.
+  interact 176159 quest 5165.2 -- Douse the Brazier of Malice.
+  tip Keep the Cenarion Beacon in your bags and loot soul shards as you clear Shadow Hold.
+
+step Droplets on the way to the Irontree Heart
+  when onquest 5086
+  along until droplets
+  collect 12822 x3 quest 5086.1 npc 7132 @49.76,27.40 era
+
+step Irontree Woods
+  label irontree
+  zone Felwood
+  collect 11173 quest 4084.2 npc 7139 @49.83,29.10 era
+  collect 11515 x6 quest 5882.1 npc 7139 @49.83,29.10 era
+  tip Both Irontree Wanderers and Stompers can drop the heart.
+
+step Toxic horrors in Irontree Woods
+  label droplets
+  when onquest 5086
+  collect 12822 x3 quest 5086.1 npc 7132 @49.76,27.40 era
+
+step The last bears and wolves
+  label organs
+  when onquest 86577
+  collect 277958 x8 quest 86577.1 npc 8956 @48.43,78.77 era
+  collect 277959 x10 quest 86577.2 npc 8959 @49.73,80.21 era
+
+step Last claws on the way back to Eridan
+  label samples
+  collect 11172 x11 quest 4084.1 npc 8959 @49.73,80.21 era
+  tip Both bears and wolves carry silvery claws.
+
+step Greta and Kelek at Emerald Sanctuary
+  zone Felwood
+  when onquest 86577
+  turnin 5165
+  turnin 86577
+
+step Greta if you gave Kelek the samples earlier
+  when onquest 5165
+  turnin 5165
+
+step Eridan's supplies
+  turnin 4084
+  accept 4005
+  use 11617 anywhere
+  collect 11169 x1 npc 9116 -- Take the book from the supplies Eridan gives you.
+  tip Open Eridan’s Supplies and keep the Book of Aquor with the claws and heart.
+
+step Arathandris Silversky
+  zone Felwood
+  turnin 5882
+
+step Gorn One Eye inside Timbermaw Hold
+  when onquest 86798
+  zone Felwood
+  turnin 86798
+  accept 87346
+
+step Chieftain Bloodmaw
+  when onquest 87346
+  collect 236631 quest 87346.1 -- Isolate Chieftain Bloodmaw in the middle of Felpaw Village.
+
+step Gorn One Eye
+  when onquest 87346
+  turnin 87346
+
+step Through Timbermaw Hold
+  zone Felwood
+  goto 67.93,4.70 "Eastern exit of Timbermaw Hold" era
+
+step Frostfire Hot Springs
+  zone Winterspring
+  enter "Winterspring"

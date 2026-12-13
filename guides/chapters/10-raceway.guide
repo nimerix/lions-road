@@ -1,0 +1,564 @@
+guide lions-road/alliance/human-solo/raceway
+title Theramore and the Shimmering Flats
+folder Lion's Road 3.0 - Alliance solo 1-60
+version 5
+faction Alliance
+levels 30-34
+zone Wetlands
+next lions-road/alliance/human-solo/rebel-camp
+
+step The Deepwater Tavern
+  zone Wetlands
+  turnin 1248
+  accept 1249
+  kill 4962 quest 1249.1
+  turnin 1249
+  accept 1250
+  turnin 1250
+  accept 1264
+
+step Menethil docks
+  zone Wetlands
+  turnin 98459
+  accept 1132
+
+step The Theramore ferry
+  zone Wetlands
+  keep boarding The southern dock serves Theramore.
+  goto 4.74,63.76 "Theramore ferry" era r 25
+
+step Across the Great Sea
+  zone Dustwallow Marsh
+  goto 71.73,56.66 "Disembark at Theramore" era
+  enter "Dustwallow Marsh"
+
+step Theramore Isle
+  zone Dustwallow Marsh
+  getfp "Theramore"
+  turnin 1132
+  accept 1135
+  accept 1282
+  turnin 1282
+  turnin 1264
+  accept 1265
+  train class optional only Warrior,Paladin
+
+step Sentry Point
+  zone Dustwallow Marsh
+  complete 1265 @59.92,40.90 era
+  turnin 1265
+  accept 1266
+  tip Enter the tower. Take the next quest from Archmage Tervosh as soon as he appears. If he leaves, speak to him in Theramore.
+
+step Swamplight Manor
+  zone Dustwallow Marsh
+  accept 1218
+  turnin 1218
+  accept 1206
+  accept 1219
+
+step Shady Rest Inn
+  zone Dustwallow Marsh
+  accept 1252
+  accept 1253
+  accept 1284
+
+step The Gold Road
+  zone Dustwallow Marsh
+  enter "The Barrens"
+
+step Ratchet flight master
+  zone The Barrens
+  tip Follow the main road west through the marsh into the Barrens.
+  getfp "Ratchet"
+
+step The Great Lift
+  zone The Barrens
+  enter "Thousand Needles"
+
+step Highperch
+  zone Thousand Needles
+  tip Follow the Gold Road south and use the lift into Thousand Needles.
+  collect 5809 x10 quest 1135.1
+
+step Mirage Raceway
+  zone Thousand Needles
+  turnin 1179
+  accept 1104
+  accept 1105
+  accept 1110
+
+step Pit row
+  zone Thousand Needles
+  accept 1176
+  accept 1175
+
+step Rocket parts and vulture bones across the flats
+  zone Thousand Needles
+  along until bones
+  collect 5798 x30 quest 1110.1
+  collect 5848 x10 quest 1176.1
+
+step Basilisks and crystalhides among the tortoises
+  along until basilisks
+  kill 4147 x10 quest 1175.1
+  kill 4151 x10 quest 1175.2
+
+step Tortoises and scorpids
+  zone Thousand Needles
+  collect 5795 x9 quest 1105.1 npc 4142 @75.38,63.11 era
+  collect 5794 x6 quest 1104.1 npc 4140 @73.92,61.02 era
+  tip Loot the scavengers for bones as you clear the north end of the flats.
+
+step The last basilisks
+  label basilisks
+  kill 4147 x10 quest 1175.1 @75.35,61.47 era
+
+step Crystalhides on the way back to the stands
+  kill 4151 x10 quest 1175.2 @76.92,64.67 era
+
+step The Brassbolts on the way south
+  when !complete 1175
+  turnin 1105
+  turnin 1104
+  accept 1106
+
+step Kravel if you already have all 30 parts
+  when !complete 1175
+  when level>=30
+  when onquest 1110
+  skipto gazers when !complete 1110
+  turnin 1110
+  accept 1111
+  accept 5762
+
+step Saltstone gazers south of the stands
+  label gazers
+  kill 4150 x6 quest 1175.3 @79.40,87.17 era
+
+step The last bones on the southern flats
+  label bones
+  zone Thousand Needles
+  when onquest 1176
+  collect 5848 x10 quest 1176.1
+  tip Both the vultures and the scavengers drop the bones.
+
+step Last rocket parts on the way to Trackmaster Zherin
+  zone Thousand Needles
+  collect 5798 x30 quest 1110.1
+  turnin 1175
+
+step Pozzik on the return to the stands
+  turnin 1176
+  accept 1178
+
+step Kravel and any remaining reports at the stands
+  zone Thousand Needles
+  turnin 1105
+  turnin 1104
+  accept 1106
+  turnin 1110
+  accept 1111
+  accept 5762
+
+step Finish level 32 in the Flats
+  zone Thousand Needles
+  when level<32
+  level 32 grind 4151
+  tip The next spiders are level 35-36. If you struggle against higher levels, stay on crystalhides until 33.
+
+step Gadgetzan
+  zone Tanaris
+  goto 50.68,24.29 "Cross the southern pass from the Flats into Tanaris" era
+  tip The southern pass out of the Flats leads straight to Gadgetzan.
+  getfp "Gadgetzan"
+
+step Back to Theramore
+  zone Tanaris
+  fly "Theramore"
+
+step Theramore barracks
+  zone Dustwallow Marsh
+  turnin 1219
+  accept 1220
+  turnin 1220
+  turnin 1252
+  accept 1259
+  turnin 1259
+  accept 1285
+  turnin 1285
+  turnin 1284
+  turnin 1253
+  accept 1319
+
+step Fiora on the docks
+  zone Dustwallow Marsh
+  turnin 1135
+
+step The darkmist spiders
+  zone Dustwallow Marsh
+  collect 5884 x40 quest 1206.1
+  tip Pull level 35 spiders one at a time from the edge of the brood.
+
+step Private Hendel
+  zone Dustwallow Marsh
+  turnin 1266
+
+step The marsh patrol
+  way hendel "Confront Hendel and skip the escort" either
+  way escort "Confront Hendel and escort Stinky" either
+  way harbor "Return to Theramore via the manor" either
+  note "Hendel is level 35 and sentries stand nearby. Take the escort only if Stinky is ready and the path is clear."
+
+step Confront Private Hendel
+  when !way harbor
+  zone Dustwallow Marsh
+  accept 1324
+
+step Subdue Hendel
+  when onquest 1324
+  kill 4966 quest 1324.1
+  tip If Archmage Tervosh appears here, hand in The Missing Diplomat and take the follow-up.
+
+step Stinky north of the manor
+  when way escort
+  zone Dustwallow Marsh
+  accept 1222
+
+step The bogbean leaves
+  when onquest 1222
+  complete 1222 @46.88,17.52 era -- Escort Stinky while he looks for bogbean leaves.
+  tip If the escort fails, abandon it and head back to Theramore.
+
+step The manor
+  zone Dustwallow Marsh
+  turnin 1206
+
+step Morgan Stern at Theramore
+  when onquest 1222
+  zone Dustwallow Marsh
+  turnin 1222
+
+step Archmage Tervosh at Theramore
+  when onquest 1324
+  zone Dustwallow Marsh
+  turnin 1324
+
+step Jaina at Theramore
+  when turnedin 1324
+  zone Dustwallow Marsh
+  accept 1267
+  turnin 1267
+
+step Caz and Captain Vimes on the way to the flight master
+  zone Dustwallow Marsh
+  turnin 1319
+  accept 1320
+  turnin 1320
+
+step Ratchet flight
+  zone Dustwallow Marsh
+  goto 67.46,51.20 "Theramore flight master" era
+  fly "Ratchet"
+
+step The road to Stonetalon
+  zone The Barrens
+  enter "Stonetalon Mountains"
+
+step The Charred Vale
+  zone Stonetalon Mountains
+  enter "Desolace"
+
+step Nijel's Point
+  zone Desolace
+  tip Take the westbound road north of the Crossroads into Stonetalon. Cross the Charred Vale to the southwest pass into Desolace.
+  getfp "Nijel's Point"
+  turnin 1453
+  accept 1454
+  accept 1458
+  accept 1437
+  accept 1387
+  accept 93224
+
+step The stranded wagon
+  zone Desolace
+  turnin 1437
+  accept 1465
+
+step Sargeron satyrs
+  zone Desolace
+  collect 6246 x10 quest 1458.1
+  collect 6247 x10 quest 1458.2
+
+step Nijel's Point
+  zone Desolace
+  turnin 1465
+  accept 1438
+  accept 97284
+  turnin 1458
+  accept 1459
+
+step Venom and hides on the way through Desolace
+  zone Desolace
+  along until reagents
+  collect 6248 x7 quest 1459.1 npc 4696
+  collect 6249 x3 quest 1459.2 npc 4700
+
+step Ethel Rethor
+  zone Desolace
+  accept 5741
+
+step The wreck on the western shore
+  zone Desolace
+  turnin 1454
+  accept 1455
+
+step Burning Blade patrols
+  zone Desolace
+  along until vengeance
+  kill 4663 x4 quest 97284.1
+  kill 4664 x4 quest 97284.2
+  kill 4665 x4 quest 97284.3
+  kill 4666 x4 quest 97284.4
+
+step Thunder Axe Fortress
+  zone Desolace
+  collect 15750 quest 5741.1
+  turnin 1438
+  accept 1439
+  collect 6767 quest 1439.1
+  turnin 1439
+  accept 1440
+
+step Finish Vahlarriel's Vengeance
+  zone Desolace
+  label vengeance
+  kill 4663 x4 quest 97284.1
+  kill 4664 x4 quest 97284.2
+  kill 4665 x4 quest 97284.3
+  kill 4666 x4 quest 97284.4
+
+step Escort Dalinda from the fortress
+  zone Desolace
+  complete 1440 @58.27,30.91 era
+
+step Return the sceptre to Azore
+  zone Desolace
+  turnin 5741
+
+step Scorpashi on the way to the graveyard
+  zone Desolace
+  collect 6248 x7 quest 1459.1 npc 4697 @40.39,40.83 era
+
+step The campfire by the graveyard
+  zone Desolace
+  accept 79229
+
+step Aged kodos below the campfire
+  zone Desolace
+  label reagents
+  collect 6249 x3 quest 1459.2 npc 4700 @50.51,56.63 era
+
+step Scrabblescrew's camp
+  zone Desolace
+  accept 5561
+
+step Kodos at the graveyard
+  zone Desolace
+  tip Lead each tamed kodo back to Smeed and speak to it for credit.
+  use 13892 quest 5561.1 @48.29,60.25 era
+
+step Smeed at the camp
+  zone Desolace
+  turnin 5561
+
+step Bibbly's hut
+  zone Desolace
+  turnin 79229
+  accept 79235
+
+step Kolkar Village
+  zone Desolace
+  collect 6067 x15 quest 1387.1
+  collect 254432 x5 quest 93224.1
+
+step Nijel's Point reports
+  zone Desolace
+  turnin 1440
+  turnin 97284
+  turnin 1387
+  turnin 93224
+  turnin 1459
+  turnin 1455
+
+step The Ratchet flight from Nijel's Point
+  zone Desolace
+  fly "Ratchet"
+
+step Ratchet's docks
+  zone The Barrens
+  turnin 1178
+  accept 1180
+  turnin 1111
+
+step Fray Island
+  only Warrior
+  when onquest 1718
+  zone The Barrens
+  turnin 1718 -- Swim east from the Ratchet docks to the island.
+  accept 1719
+
+step The Affray
+  only Warrior
+  when onquest 1719
+  zone The Barrens
+  tip Step on the grate in the ring to call the challengers. Big Will comes last.
+  kill 6238 quest 1719.1
+  complete 1719 @68.61,48.72
+  turnin 1719 -- This hand-in teaches Berserker Stance.
+
+step The swim back to Ratchet
+  only Warrior
+  when turnedin 1719
+  zone The Barrens
+  goto 63.80,38.75 "Ratchet docks" era r 25
+
+step The Booty Bay boat
+  zone The Barrens
+  keep boarding This ship crosses to Stranglethorn Vale.
+  goto 63.80,38.75 "Booty Bay boat" era r 25
+
+step The Blackwater docks
+  zone Stranglethorn Vale
+  goto 25.67,73.08 "Disembark at Booty Bay" era
+  enter "Booty Bay"
+
+step Wharfmaster Lozgil
+  zone Stranglethorn Vale
+  turnin 1180
+  accept 1181
+
+step The Salty Sailor Tavern
+  zone Stranglethorn Vale
+  turnin 98463
+  turnin 1181
+  accept 1182
+  accept 198
+  accept 201
+  accept 616
+  turnin 616
+  accept 578
+  accept 189
+  accept 213
+  accept 605
+
+step Tokal at the tavern
+  zone Stranglethorn Vale
+  turnin 79235
+  accept 79236
+  buy 4600 npc 2832
+  turnin 79236
+
+step Drizzlik's shop and the gryphon
+  zone Stranglethorn Vale
+  accept 575
+  getfp "Booty Bay"
+
+step The shortcut back to Darkshire
+  zone Stranglethorn Vale
+  when !cooldown item 6948
+  hearth "Darkshire"
+
+step Darkshire flight if still in Booty Bay
+  zone Stranglethorn Vale
+  when subzone "Booty Bay"
+  fly "Darkshire"
+
+step Mistmantle Manor
+  zone Duskwood
+  collect 3629 quest 98.1
+
+step Madame Eva in Darkshire
+  turnin 98
+
+step The road south to the Rebel Camp
+  zone Stranglethorn Vale
+  enter "Stranglethorn Vale"
+
+step The Rebel Camp
+  zone Stranglethorn Vale
+  turnin 198
+  accept 203
+  accept 204
+  accept 210
+
+step Nesingwary's expedition
+  zone Stranglethorn Vale
+  turnin 5762
+  accept 583
+  turnin 583
+  accept 185
+  accept 190
+  accept 194
+  complete 201 @35.65,10.59 era
+
+step The river above camp
+  zone Stranglethorn Vale
+  collect 4053 x2 quest 575.1
+
+step The young tigers
+  zone Stranglethorn Vale
+  kill 681 x10 quest 185.1
+
+step Tiger Mastery on the way back through camp
+  zone Stranglethorn Vale
+  turnin 185
+  accept 186
+
+step Cats on the road to Kurzen's compound
+  along until huntwest
+  kill 683 x10 quest 190.1 @41.39,10.46 era
+  kill 682 x10 quest 186.1 @40.2,10 era
+
+step Kurzen's compound
+  zone Stranglethorn Vale
+  tip Hunt young panthers and adult tigers as you go. Finish the tigers west of camp later.
+  tip The medicine men drop remedies. The fern extract is in a supply crate.
+  kill 937 x15 quest 203.1
+  collect 2633 x7 quest 204.1
+  collect 2634 quest 204.2
+
+step Panthers near the compound
+  zone Stranglethorn Vale
+  kill 683 x10 quest 190.1 @42.47,9.56 era
+  kill 682 x10 quest 186.1 @40.2,10 era optional
+
+step Report to the Rebel Camp
+  zone Stranglethorn Vale
+  turnin 203
+  turnin 204
+  accept 574
+  accept 207
+
+step Ajeck if you still have the young tiger hunt
+  zone Stranglethorn Vale
+  when onquest 185
+  kill 681 x10 quest 185.1
+  turnin 185
+
+step Ajeck's next hunt before leaving the expedition
+  when turnedin 185
+  when !onquest 186
+  when !turnedin 186
+  accept 186 only Alliance
+
+step Return to the expedition
+  zone Stranglethorn Vale
+  turnin 190
+  accept 191
+
+step Finish level 34 west of the expedition
+  label huntwest
+  zone Stranglethorn Vale
+  when level<34
+  level 34 grind 682

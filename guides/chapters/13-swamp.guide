@@ -1,0 +1,114 @@
+guide lions-road/alliance/human-solo/swamp
+title Fallow Sanctuary and Nethergarde
+folder Lion's Road 3.0 - Alliance solo 1-60
+version 5
+faction Alliance
+levels 37-38
+zone Duskwood
+next lions-road/alliance/human-solo/farholde
+
+step Deadwind Pass
+  zone Duskwood
+  goto 89.88,41.25 "Take the eastern road into Deadwind Pass" era
+
+step The northern road
+  zone Deadwind Pass
+  goto 58.29,41.44 "Stay on the northern road to the Swamp of Sorrows" era
+  enter "Swamp of Sorrows"
+
+step Watcher Biggs
+  zone Swamp of Sorrows
+  accept 1396
+
+step The western swamp
+  zone Swamp of Sorrows
+  kill 1084 x8 quest 1396.1
+  kill 858 x10 quest 1396.2
+  kill 767 x10 quest 1396.3
+
+step Return to Biggs
+  zone Swamp of Sorrows
+  turnin 1396
+  accept 1421
+
+step Father Tuttle
+  zone Swamp of Sorrows
+  accept 93585
+
+step The Harborage trail
+  complete 93585 @26.00,31.70 era -- Escort Father Tuttle north to the Harborage.
+
+step The Harborage
+  zone Swamp of Sorrows
+  turnin 93585
+  accept 1389
+  accept 93429
+  accept 93430
+
+step The lure among the Lost Ones
+  along until lure
+  collect 258530 quest 93430.1 npc 757 @48.66,30.44 era
+
+step Crystals and Lost Ones on the way to Noboru
+  along until huts
+  collect 6071 x6 quest 1389.1 @55.09,30.08 era
+  kill 759 x10 quest 93429.1 @55.13,30.32 era
+
+step Noboru near Fallow Sanctuary
+  zone Swamp of Sorrows
+  collect 6196 x1
+  accept 1392 item 6196
+
+step Clear a path to Galen
+  label huts
+  zone Swamp of Sorrows
+  kill 759 x10 quest 93429.1 @64.75,23.02 era
+  tip Work northeast through the huts. Hunters, muckdwellers, seers and riftseekers all count. Check the fishermen for Pelluk's lure.
+
+step Last crystals and the caravan supplies
+  zone Swamp of Sorrows
+  collect 6071 x6 quest 1389.1 @65.37,20.35 era
+  collect 6170 quest 1421.1
+
+step Galen Goodward
+  zone Swamp of Sorrows
+  accept 1393
+
+step Galen's escape
+  zone Swamp of Sorrows
+  complete 1393 @53.08,29.55 era
+  turnin 1393
+
+step Lost One fishermen on the way back to the Harborage
+  label lure
+  zone Swamp of Sorrows
+  collect 258530 quest 93430.1 npc 757 @43.36,38.54 era
+  turnin 93430
+  turnin 1389
+  turnin 1392
+  turnin 93429
+
+step Watcher Biggs
+  zone Swamp of Sorrows
+  turnin 1421
+  accept 1398
+
+step The eastern shore
+  zone Swamp of Sorrows
+  collect 6146 x8 quest 1398.1
+
+step Return to Biggs
+  zone Swamp of Sorrows
+  turnin 1398
+  accept 1425
+  accept 94929
+
+step Nethergarde Keep
+  zone Blasted Lands
+  goto 52.03,5.60 "Follow the south road into the Blasted Lands" era
+  turnin 1425
+  getfp "Nethergarde Keep"
+
+step The Lakeshire flight
+  goto 65.49,24.43 "Nethergarde Keep flight master" era
+  fly "Lakeshire"

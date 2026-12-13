@@ -1,0 +1,91 @@
+guide lions-road/alliance/human-solo/lost-rigger
+title Lost Rigger Cove
+levels 44-45
+zone Tanaris
+faction Alliance
+folder Lion's Road 3.0 - Alliance solo 1-60
+version 4
+next lions-road/alliance/human-solo/feralas
+
+step Friz's shipment
+  when onquest 95296
+  turnin 95296
+  accept 95383
+  turnin 95383
+  accept 95312
+
+step Steamwheedle Port
+  accept 2873
+  accept 97530
+  accept 8366
+  accept 2781
+  accept 2875 object 142122
+  accept 3520
+  accept 8365
+
+# Keep the 3.0.1 pickup order here so a save at Friz's shipment
+# does not reopen at the Wastewander camps. The port stop above covers it.
+step Any missed pickups at Steamwheedle Port
+  when !turnedin 2875
+  when !onquest 2875
+  accept 2781
+  accept 2873
+  accept 97530
+  accept 8366
+  accept 8365
+  accept 3520
+  accept 2875 object 142122
+
+step Rogues and assassins on the road to the cove
+  along until camps
+  kill 5615 x8 quest 1691.1 @65.15,37.01 era
+  kill 5623 x6 quest 1691.2 @65.21,37.89 era
+
+step Shadow mages by the cove road
+  along until camps
+  kill 5617 x10 quest 1691.3 @65.44,36.95 era
+
+step Hats throughout Lost Rigger Cove
+  when onquest 8365
+  along until hats
+  collect 20519 x20
+
+step Lost Rigger Cove
+  kill 7855 x10 quest 8366.1
+  kill 7856 x10 quest 8366.2
+  kill 7857 x10 quest 8366.3
+  kill 7858 x10 quest 8366.4
+  collect 9244 quest 2873.1
+  collect 9246 quest 2875.1
+  tip The four pirate types also drop hats. Stoley's cargo is upstairs in the compound.
+
+step Last hats before leaving the cove
+  label hats
+  collect 20519 x20 quest 8365.1
+
+step Deliver the cargo and hats
+  turnin 2873
+  turnin 2875
+  turnin 8366
+  turnin 8365
+
+step Caliph Scorpidsting at Waterspring Field
+  collect 8723 quest 2781.1
+  tip Kill Wastewanders as you approach. The caliph walks with two guards. Pull them away from the camp.
+
+step The last Wastewanders on the way back to Gadgetzan
+  label camps
+  kill 5615 x8 quest 1691.1 @61.66,38.23 era
+  kill 5623 x6 quest 1691.2 @60.09,37.41 era
+  kill 5617 x10 quest 1691.3 @58.93,35.85 era
+
+step Gadgetzan
+  turnin 1691
+  turnin 2781
+  vendor nearest
+
+step Fizbuz on the way out of Gadgetzan
+  when onquest 95312
+  turnin 95312
+  accept 95321
+  tip Confront Tazzik when you return to Steamwheedle after Feralas.

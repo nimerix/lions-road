@@ -1,0 +1,345 @@
+guide lions-road/alliance/human-solo/elwynn
+title Goldshire and eastern Elwynn
+folder Lion's Road 3.0 - Alliance solo 1-60
+version 5
+faction Alliance
+race Human
+levels 6-11
+zone Elwynn Forest
+next lions-road/alliance/human-solo/westfall-farms
+
+step Work around Fargodeep
+  accept 60
+  accept 47
+  accept 62
+
+step The fishing families at Crystal Lake
+  accept 99127
+  accept 99143
+
+step Jason's traps at the lake edge
+  collect 286205 x7 quest 99127.1
+
+step Jason's murlocs
+  turnin 99127
+  accept 99128
+
+step East shore of Crystal Lake
+  kill 285 x7 quest 99128.1
+  kill 735 x4 quest 99128.2
+  collect 286209 x6 quest 99143.1
+
+step The fishermen's catch
+  turnin 99143
+  turnin 99128
+  accept 99129
+
+step Bait for the farms
+  turnin 99129
+  accept 99130
+
+step Blood and petals along the farm fences
+  along until bait
+  collect 286215 x6 quest 99130.1
+  collect 286214 x18 quest 99130.2
+
+step Kobolds between the farms
+  along until tunnels
+  collect 772 x8 quest 60.1
+  collect 773 x10 quest 47.1
+
+step Bernice at Stonefield Farm
+  tip Loot kobolds as you pass. Wait for Billy's lead before going into the mine.
+  accept 85
+
+step Billy and Maybell Maclure
+  turnin 85
+  accept 86
+  accept 106
+
+step Boars between the farms
+  collect 769 x4 quest 86.1
+
+step Tommy Joe at the river
+  turnin 106
+  accept 111
+
+step Two deliveries at Stonefield Farm
+  turnin 111
+  turnin 86
+  accept 84
+
+step Billy's necklace lead
+  turnin 84
+  accept 87
+
+step Fargodeep tunnels
+  label tunnels
+  complete 62
+  collect 772 x8 quest 60.1
+  collect 773 x10 quest 47.1
+  collect 981 quest 87.1
+  tip Goldtooth and the candle-bearing kobolds share the mine.
+
+step Lost books in Fargodeep
+  when onquest 91775
+  collect 248002 quest 91775.1
+  collect 248001 x6 quest 91775.2
+
+step The last bait at the farms
+  label bait
+  collect 286215 x6 quest 99130.1 @40.95,85.03 era
+  collect 286214 x18 quest 99130.2
+
+step Bernice's necklace
+  turnin 87
+
+step Remy's errands on the way into Goldshire
+  turnin 47
+  turnin 99130
+  accept 99131
+  accept 40
+
+step Marshal Dughan
+  turnin 40
+  accept 35
+  turnin 62
+  accept 76
+
+step Dughan's book collection
+  when complete 91775
+  turnin 91775
+
+step William Pestle at the inn
+  turnin 60
+  accept 61
+
+step Return to Jason
+  turnin 99131
+
+step The Tower of Azora
+  accept 91723
+  accept 91725
+
+step Geomancers in Jasperlode
+  complete 76
+  kill 476 x8 quest 91723.1
+
+step Hamish's next request
+  turnin 91723
+  accept 91724
+
+step Guard Thomas at the bridge
+  turnin 35
+  accept 37
+  accept 52
+
+step Wildlife around the logging camp
+  along until wildlife
+  kill 118 x8 quest 52.1
+  kill 822 x5 quest 52.2
+
+step The first missing guard
+  turnin 37
+  accept 45
+
+step Sara and Raelen at Eastvale
+  accept 83
+  accept 5545
+
+step Red linen on the way to Rolf
+  along until linen
+  collect 1019 x6 quest 83.1
+
+step Wood from the clearing
+  collect 13872 x8 quest 5545.1
+
+step Rolf in the murloc camp
+  turnin 45
+  accept 71
+
+step The wizards beside Stone Cairn Lake
+  label linen
+  kill 474 x8 quest 91724.1
+  collect 1019 x6 quest 83.1
+  tip The rogue wizards also drop Sara's red linen.
+
+step The gnoll camps by Stone Cairn Lake
+  collect 247805 x5 quest 91725.1
+
+step Hamish at the tower
+  turnin 91724
+  turnin 91725
+
+step The last prowlers and bears
+  label wildlife
+  kill 118 x8 quest 52.1
+  kill 822 x5 quest 52.2
+
+step Guard Thomas's report
+  turnin 52
+  turnin 71
+  accept 39
+
+step Eastvale deliveries
+  turnin 5545
+  turnin 83
+
+step The eastern tree line
+  level 10 grind 118
+
+step The east road to Redridge
+  zone Redridge Mountains
+  enter "Redridge Mountains"
+  getfp "Lakeshire"
+  tip Learning the flight here saves the walk from Westfall later.
+
+step Return to Goldshire
+  hearth "Goldshire"
+
+step Back at the Lion's Pride
+  zone Elwynn Forest
+  turnin 39
+  turnin 76
+  accept 239
+  accept 109 npc 240
+  accept 1097 npc 514
+  train class optional
+
+step The Goldshire trainers
+  accept 1638 npc 913 only Warrior
+  accept 1685 only Warlock
+  accept 94774 only Priest
+  accept 2205 only Rogue
+  accept 1860 only Mage
+
+step Josephine Carson
+  only Hunter
+  accept 94792
+
+step Rockhide Boar
+  only Hunter
+  use 266158 quest 94792.1 @43.32,77.87 "Tame a Rockhide Boar"
+
+step Josephine Carson
+  only Hunter
+  turnin 94792
+  accept 94863
+
+step Gray Forest Wolf
+  only Hunter
+  use 266253 quest 94863.1 @58.44,62.13 "Tame a Gray Forest Wolf"
+
+step Josephine Carson
+  only Hunter
+  turnin 94863
+  accept 94864
+
+step Young Forest Bear
+  only Hunter
+  use 266254 quest 94864.1 @45.60,76.00 era "Tame a Young Forest Bear"
+
+step Josephine Carson
+  only Hunter
+  turnin 94864
+  accept 94793
+
+step Isaac Chan
+  only Hunter
+  turnin 94793
+
+step First hunting pet
+  only Hunter
+  task "Use Tame Beast on a nearby beast of your level or lower."
+
+step Stock for Westfall
+  vendor nearest
+
+step Stormwind supplies
+  zone Stormwind City
+  enter "Stormwind City"
+  turnin 61
+  getfp "Stormwind"
+
+step Grimand in the Dwarven District
+  turnin 1097
+  accept 353
+
+step High Priestess Laurena
+  only Priest
+  turnin 94774
+
+step Mathias Shaw at SI:7
+  only Rogue
+  turnin 2205
+  accept 2206
+
+step Jennea Cannon in the Mage Quarter
+  only Mage
+  turnin 1860
+  accept 1861
+
+step Harry Burlguard at the Pig and Whistle
+  only Warrior
+  turnin 1638
+  accept 1639
+
+step Spar with Bartleby
+  only Warrior
+  turnin 1639
+  accept 1640
+  kill 6090 quest 1640.1 "Beat Bartleby in the tavern"
+  turnin 1640
+  accept 1665
+
+step Bartleby's mug
+  only Warrior
+  turnin 1665
+
+step Gakin in the Slaughtered Lamb
+  only Warlock
+  turnin 1685
+  accept 1688
+
+step Stormwind's south gate
+  only Warlock
+  zone Elwynn Forest
+  enter "Elwynn Forest"
+
+step Surena at the pumpkin patch
+  only Warlock
+  zone Elwynn Forest
+  tip Take the Goldshire road to Brackwell Pumpkin Patch.
+  collect 6810 quest 1688.1 @71.01,80.77
+  tip Keep the choker for your next Stormwind visit.
+
+step Back from Brackwell
+  only Warlock
+  when !cooldown item 6948
+  hearth "Goldshire"
+
+step The waterfall at Mirror Lake
+  only Mage
+  zone Elwynn Forest
+  enter "Elwynn Forest"
+  collect 7206 quest 1861.1
+  tip Jennea takes the sample on your next Stormwind visit.
+
+step The dock house at Jerod's Landing
+  only Rogue
+  zone Elwynn Forest
+  enter "Elwynn Forest"
+  collect 7675 quest 2206.1 -- Pick the Defias Dockmaster's pocket from stealth.
+  tip Mathias takes the schedule on your next Stormwind visit.
+
+step Westbrook Garrison
+  zone Elwynn Forest
+  enter "Elwynn Forest"
+  turnin 239
+  accept 11
+
+step Riverpaw camps below the garrison
+  collect 782 x8 quest 11.1
+
+step Westbrook and the road into Westfall
+  turnin 11

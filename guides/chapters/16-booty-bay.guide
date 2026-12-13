@@ -1,0 +1,459 @@
+guide lions-road/alliance/human-solo/booty-bay
+title Booty Bay and the Bloodsail coast
+levels 40-41
+zone Stranglethorn Vale
+faction Alliance
+folder Lion's Road 3.0 - Alliance solo 1-60
+version 4
+next lions-road/alliance/human-solo/steamwheedle
+
+step Booty Bay contracts
+  accept 617
+  getfp "Booty Bay"
+  train class optional only Rogue
+
+step Your level 40 mount
+  way mount "Make the trip for my first mount" either
+  way coast "Continue along the coast" either
+  note "Eastvale riding training costs up to 100 gold and includes your first horse." only Warrior,Hunter,Rogue,Priest,Mage,Human
+  note "Your class mount starts in Stormwind." only Paladin,Warlock
+  note "Ram riding starts at Amberstill Ranch." only Dwarf,Warrior,Hunter,Rogue,Priest,Shaman
+  note "Mechanostrider training is at the depot north of Kharanos." only Gnome,Warrior,Rogue,Priest,Mage
+  note "Jartsam trains riding in the Cenarion Enclave in Darnassus." only NightElf
+  note "For Elune's Grace, turn off Skip grey quests and visit Priestess Alathea before Jartsam." only NightElf,Priest
+  note "Genn Fairweather trains riding on Zephras Isle. The Valanaar airship leaves from Dalaran." only Skyborne
+
+step Flight to Lakeshire
+  when way mount
+  only Warrior,Hunter,Rogue,Priest,Mage,Human
+  zone Stranglethorn Vale
+  goto 27.53,77.67 "Booty Bay flight master"
+  fly "Lakeshire"
+
+step Eastvale Logging Camp
+  when way mount
+  only Warrior,Hunter,Rogue,Priest,Mage,Human
+  zone Elwynn Forest
+  enter "Elwynn Forest"
+  accept 97170
+  talk 4732 quest 97170.1 -- Ask Randal about riding.
+  train 4732 -- Learn Apprentice Riding.
+
+step Katie Hunter's stable
+  when way mount
+  only Warrior,Hunter,Rogue,Priest,Mage,Human
+  turnin 97170
+  accept 97045
+  talk 267678 quest 97045.1
+  talk 267674 quest 97045.2
+  talk 267677 quest 97045.3
+  turnin 97045
+  task "Use the bridle you chose."
+
+step Return flight from Lakeshire
+  when way mount
+  only Warrior,Hunter,Rogue,Priest,Mage,Human
+  zone Redridge Mountains
+  goto 30.43,58.99 "Lakeshire flight master"
+  fly "Booty Bay"
+
+step The flight to Ironforge
+  only Dwarf,Gnome,Warrior,Hunter,Rogue,Priest,Shaman,Mage
+  when way mount
+  zone Stranglethorn Vale
+  goto 27.53,77.67 "Booty Bay flight master" era
+  fly "Ironforge"
+
+step The mountain road from Ironforge
+  only Dwarf,Gnome,Warrior,Hunter,Rogue,Priest,Shaman,Mage
+  when way mount
+  zone Ironforge
+  goto 21.62,77.79 "Main gate into Dun Morogh" era
+  enter "Dun Morogh"
+
+step Ultham at Amberstill Ranch
+  only Dwarf,Warrior,Hunter,Rogue,Priest,Shaman
+  when way mount
+  zone Dun Morogh
+  accept 97018
+  talk 4772 quest 97018.1
+  train 4772 -- Learn Apprentice Riding.
+
+step Veron and the riding rams
+  only Dwarf,Warrior,Hunter,Rogue,Priest,Shaman
+  when way mount
+  zone Dun Morogh
+  turnin 97018
+  accept 97017
+  talk 267474 quest 97017.1
+  talk 267473 quest 97017.2
+  talk 267475 quest 97017.3
+  turnin 97017
+  task "Use the mount you chose."
+
+step Binjy at the mechanostrider depot
+  only Gnome,Warrior,Rogue,Priest,Mage
+  when way mount
+  zone Dun Morogh
+  accept 97188
+  talk 7954 quest 97188.1
+  train 7954 -- Learn Apprentice Riding.
+
+step Milli and the mechanostriders
+  only Gnome,Warrior,Rogue,Priest,Mage
+  when way mount
+  zone Dun Morogh
+  turnin 97188
+  accept 97046
+  talk 267688 quest 97046.1
+  talk 267684 quest 97046.2
+  talk 267687 quest 97046.3
+  talk 267683 quest 97046.4
+  turnin 97046
+  task "Use the mount you chose."
+
+step The climb back to Ironforge
+  only Dwarf,Gnome,Warrior,Hunter,Rogue,Priest,Shaman,Mage
+  when way mount
+  zone Dun Morogh
+  goto 53.40,35.01 "Road up to Ironforge" era
+  enter "Ironforge"
+
+step Return from Ironforge
+  only Dwarf,Gnome,Warrior,Hunter,Rogue,Priest,Shaman,Mage
+  when way mount
+  zone Ironforge
+  goto 55.89,47.87 "Ironforge flight master" era
+  fly "Booty Bay"
+
+step The flight to Stormwind Harbor
+  only NightElf
+  when way mount
+  zone Stranglethorn Vale
+  goto 27.53,77.67 "Booty Bay flight master" era
+  fly "Stormwind"
+
+step The Auberdine ship
+  only NightElf
+  when way mount
+  zone Stormwind City
+  goto 21.78,56.86 "Auberdine ship" live
+  keep boarding This ship crosses to Darkshore.
+  enter "Darkshore"
+
+step The north pier at Auberdine
+  only NightElf
+  when way mount
+  zone Darkshore
+  goto 33.31,39.82 "Rut’theran Village ship" era
+  keep boarding This ship crosses to Teldrassil.
+  enter "Teldrassil"
+
+step The portal above the pier
+  only NightElf
+  when way mount
+  zone Teldrassil
+  goto 55.87,89.34 "Portal to Darnassus above the landing" era
+  enter "Darnassus"
+
+step Priestess Alathea at the Temple of the Moon
+  only NightElf,Priest
+  when way mount
+  zone Darnassus
+  accept 5672
+  turnin 5672
+
+step Jartsam in the Cenarion Enclave
+  only NightElf
+  when way mount
+  zone Darnassus
+  accept 97074
+  talk 4753 quest 97074.1
+  train 4753 -- Learn Apprentice Riding.
+
+step Lelanai and the riding cats
+  only NightElf
+  when way mount
+  zone Darnassus
+  turnin 97074
+  accept 95511
+  talk 261529 quest 95511.1
+  talk 261578 quest 95511.2
+  talk 261579 quest 95511.3
+  talk 265472 quest 95511.4
+  turnin 95511
+  task "Use the mount you chose."
+
+step Hearth from Darnassus
+  only NightElf
+  when way mount
+  when bound "Booty Bay"
+  when has 6948
+  when !cooldown item 6948
+  zone Darnassus
+  hearth "Booty Bay"
+  enter "Stranglethorn Vale"
+
+step The village portal behind the bank
+  only NightElf
+  when way mount
+  when !zone "Stranglethorn Vale"
+  when !subzone "Booty Bay"
+  zone Darnassus
+  goto 29.13,41.21 "Portal behind the bank to Rut’theran Village" era
+  enter "Teldrassil"
+
+step The Auberdine ship at Rut’theran
+  only NightElf
+  when way mount
+  when !zone "Stranglethorn Vale"
+  when !subzone "Booty Bay"
+  zone Teldrassil
+  goto 54.79,97.17 "Ship to Auberdine" era
+  keep boarding The ship returns to the mainland.
+  enter "Darkshore"
+
+step The Stormwind ship at Auberdine
+  only NightElf
+  when way mount
+  when !zone "Stranglethorn Vale"
+  when !subzone "Booty Bay"
+  zone Darkshore
+  goto 30.53,40.88 "Stormwind ship" era
+  keep boarding This ship returns to Stormwind.
+  enter "Stormwind City"
+
+step Stormwind gryphon back to the cape
+  only NightElf
+  when way mount
+  when !zone "Stranglethorn Vale"
+  when !subzone "Booty Bay"
+  zone Stormwind City
+  goto 66.30,62.67 "Stormwind flight master" era
+  fly "Booty Bay"
+
+step The Southshore flight for Dalaran
+  only Skyborne
+  when way mount
+  zone Stranglethorn Vale
+  goto 27.53,77.67 "Booty Bay flight master" era
+  fly "Southshore"
+
+step The lakeshore road to Dalaran
+  only Skyborne
+  when way mount
+  zone Alterac Mountains
+  goto 23.50,86.00 "Lake shore path from Southshore up to Dalaran" era r 30
+
+step The Valanaar skyship
+  only Skyborne
+  when way mount
+  zone Alterac Mountains
+  goto 13.01,52.01 "Dalaran skyship dock" era
+  keep boarding This ship crosses to Valanaar.
+  enter "Zephras Isle"
+
+step Fairweather Stables west of Valanaar
+  only Skyborne
+  when way mount
+  zone Zephras Isle
+  accept 97205
+  talk 265756 quest 97205.1
+  train 265756 -- Learn Apprentice Riding.
+
+step Genn and the riding galestriders
+  only Skyborne
+  when way mount
+  zone Zephras Isle
+  turnin 97205
+  accept 96996
+  talk 267304 quest 96996.1
+  talk 267305 quest 96996.2
+  talk 267306 quest 96996.3
+  turnin 96996
+  task "Use the mount you chose."
+
+step Hearth from Zephras Isle
+  only Skyborne
+  when way mount
+  when bound "Booty Bay"
+  when has 6948
+  when !cooldown item 6948
+  zone Zephras Isle
+  hearth "Booty Bay"
+  enter "Stranglethorn Vale"
+
+step The Dalaran return ship
+  only Skyborne
+  when way mount
+  when !zone "Stranglethorn Vale"
+  when !subzone "Booty Bay"
+  zone Zephras Isle
+  goto 65.70,83.24 "Dalaran airship at Valanaar Skydocks" live
+  keep boarding The eastern dock serves Dalaran.
+  enter "Alterac Mountains"
+
+step Back down the lake road
+  only Skyborne
+  when way mount
+  when !zone "Stranglethorn Vale"
+  when !subzone "Booty Bay"
+  zone Alterac Mountains
+  goto 23.50,86.00 "Lake shore road to Southshore" era r 30
+  enter "Hillsbrad Foothills"
+
+step Southshore gryphon to the cape
+  only Skyborne
+  when way mount
+  when !zone "Stranglethorn Vale"
+  when !subzone "Booty Bay"
+  zone Hillsbrad Foothills
+  goto 49.44,52.10 "Southshore flight master" era
+  fly "Booty Bay"
+
+step Flight to Stormwind
+  when way mount
+  only Paladin,Warlock
+  zone Stranglethorn Vale
+  goto 27.53,77.67 "Booty Bay flight master"
+  fly "Stormwind"
+
+step Duthorian Rall in the Cathedral of Light
+  when way mount
+  only Paladin
+  zone Stormwind City
+  accept 1661
+  turnin 1661
+  train class optional
+
+step Demisette Cloyce in the Slaughtered Lamb
+  when way mount
+  only Warlock
+  zone Stormwind City
+  accept 4488
+  train class optional
+  tip Your next crossing brings you to Strahad near Ratchet.
+
+step Return flight from Stormwind
+  when way mount
+  only Paladin,Warlock
+  zone Stormwind City
+  goto 66.30,62.67 "Stormwind flight master"
+  fly "Booty Bay"
+
+step Dizzy One-Eye if you missed him on the docks
+  zone Stranglethorn Vale
+  when !onquest 576
+  when !turnedin 576
+  accept 576 only Alliance
+
+step Fleet Master Seahorn if you missed his orders
+  zone Stranglethorn Vale
+  when !turnedin 604
+  when !onquest 604
+  accept 604 only Alliance
+
+step Krazek if you reached level 40 after leaving the inn
+  when !turnedin 2864
+  when !onquest 2864
+  accept 2864 only Alliance
+
+step Deeg if you missed his request
+  when !turnedin 587
+  when !onquest 587
+  accept 587 only Alliance
+
+step Crank Fizzlebub if you missed him at the inn
+  when !turnedin 621
+  when !onquest 621
+  accept 621 only Alliance
+
+step Stoley's debt at the docks
+  zone Stranglethorn Vale
+  when !turnedin 2872
+  when !onquest 2872
+  accept 2872 only Alliance
+
+step Voodoo dues if you missed Sea Wolf MacKinley
+  when !turnedin 609
+  when !onquest 609
+  accept 609 only Alliance
+
+step Swashbucklers guarding the charts
+  along until swashbucklers
+  kill 1563 x10 quest 604.1 @26.53,83.51 era
+  collect 3910 x15 quest 587.1 npc 1563 @26.53,83.51 era
+  collect 3897 quest 576.1 npc 1563 @26.53,83.51 era
+
+step The Bloodsail beach camps
+  collect 3920 quest 604.2
+  collect 3921 quest 604.3
+  tip Loot the pirates for snuff and Dizzy's eye as you search for the charts and orders.
+
+step The last pirates on the south coast
+  label swashbucklers
+  kill 1563 x10 quest 604.1 @26.53,83.51 era
+  collect 3910 x15 quest 587.1 npc 1563 @26.53,83.51 era
+  collect 3897 quest 576.1 npc 1563 @26.53,83.51 era
+
+step Deliver the orders and snuff
+  turnin 604
+  turnin 587
+  turnin 576
+
+step Akiris reeds on the way north
+  collect 4029 x10 quest 617.1 npc 1907 @25.67,61.32 era
+  tip Work north along the shore. Pull the naga one at a time.
+
+step Mistvale on the way to the ruins
+  when level<41
+  goto 32.42,57.97 "Elder Mistvale gorillas" era
+  level 41 grind 1557
+
+step Zanzil's mixture from both camps
+  along until mixture
+  collect 4016 x12 quest 621.1
+
+step Maury and Jon-Jon in the western ruins
+  collect 3924 quest 609.1
+  collect 3925 quest 609.2
+  tip Pull the named pirates away from the zombies. Loot both for mixture.
+
+step Chucky in the eastern ruins
+  collect 3926 quest 609.3
+
+step The last mixture before leaving the ruins
+  label mixture
+  collect 4016 x12 quest 621.1 npc 1488 @39.55,58.29 era
+
+# The cooldown can start before the game reports the new location.
+step Hearthstone for Booty Bay
+  label ready
+  when !cooldown item 6948
+  note "If you hearth, start with Crank. On foot, start with Sea Wolf MacKinley."
+
+step Hearth back from the ruins
+  label landed
+  when done ready
+  when onquest 621
+  when bound "Booty Bay"
+  when has 6948
+  use 6948 anywhere optional
+  enter "Booty Bay"
+  tip Use your Hearthstone or skip this step to walk.
+
+step Crank Fizzlebub if you hearthed to the inn
+  skipto seawolf when !done landed
+  turnin 621
+
+step Sea Wolf MacKinley
+  label seawolf
+  turnin 609
+
+step Crank Fizzlebub if you walked into town
+  when onquest 621
+  turnin 621
+
+step Privateer Bloads before the Ratchet boat
+  turnin 617
+  accept 623

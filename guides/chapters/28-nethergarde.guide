@@ -1,0 +1,190 @@
+guide lions-road/alliance/human-solo/nethergarde
+title Aerie Peak, Nethergarde and the return to Tanaris
+levels 47-49
+zone Hillsbrad Foothills
+faction Alliance
+folder Lion's Road 3.0 - Alliance solo 1-60
+version 4
+next lions-road/alliance/human-solo/ungoro
+
+step The orphan matron in Dalaran
+  zone Alterac Mountains
+  goto 23.50,86.00 "Lake shore path from Southshore up to Dalaran" era r 30
+  accept 96797
+
+step Southshore flight master
+  zone Hillsbrad Foothills
+  goto 49.44,52.10 "Southshore flight master" era
+  fly "Aerie Peak"
+
+step Aerie Peak
+  zone The Hinterlands
+  accept 2989
+  accept 86616
+  accept 2877
+
+step The Witherbark pool
+  when onquest 2641
+  collect 8526 quest 2641.1
+
+step The Altar of Zul
+  complete 2989 @48.98,68.66 -- Follow the path to the top of the altar.
+
+step Shadra'Alor
+  collect 279225 x12 quest 86616.1
+  tip Take the standing totems around the altar and loot the Vilebranch Soothsayers for the rest.
+
+step Skulk Rock
+  kill 2655 x10 quest 2877.1
+  kill 2656 x10 quest 2877.2
+
+step Back at Aerie Peak
+  turnin 2877
+  turnin 86616
+  turnin 2989
+  accept 2990
+  fly "Nethergarde Keep"
+
+step Nethergarde Keep
+  zone Blasted Lands
+  turnin 2990
+  turnin 96797
+  accept 96798
+  accept 87295
+
+step The bloodmages' camp
+  accept 2581
+  accept 2583
+  accept 2585
+  accept 2601
+  accept 2603
+
+step Animal parts across the Blasted Lands
+  along until parts
+  collect 8391 x5
+  collect 8392 x6
+  collect 8393 x6
+  collect 8394 x11
+  collect 8396 x14
+  collect 280181 x10 quest 87295.1
+
+step The western flats
+  loop
+  tip The totals in the reminder cover all five bloodmage hand-ins. Basilisks drop both brains and scales.
+  tip If an Imperfect Draenethyst Fragment or Flawless Draenethyst Sphere drops, trade it to Kum'isha on the way back. Leave as soon as the bloodmage parts are complete.
+  goto 46.00,19.00 "Western flats"
+  goto 48.00,23.00 "Western flats"
+  goto 44.00,26.00 "Western flats"
+  collect 8391 x5
+  collect 8393 x6
+  tip Starving Snickerfangs and Scorpok Stingers share the flats west of the camp.
+
+step The redstone basin
+  label parts
+  collect 8392 x6
+  collect 8394 x11
+  collect 8396 x14
+  collect 280181 x10 quest 87295.1
+  tip Ashmane Boars, Redstone Basilisks and Black Slayers range between the road and Serpent's Coil.
+
+step The bloodmages
+  collect 8391 quest 2581.1
+  collect 8392 quest 2581.2
+  collect 8393 quest 2581.3
+  turnin 2581
+  collect 8392 quest 2583.1
+  collect 8393 quest 2583.2
+  collect 8394 quest 2583.3
+  turnin 2583
+  collect 8393 quest 2585.1
+  collect 8396 quest 2585.2
+  collect 8392 quest 2585.3
+  turnin 2585
+  collect 8394 quest 2601.1
+  collect 8396 quest 2601.2
+  turnin 2601
+  collect 8396 quest 2603.1
+  collect 8391 quest 2603.2
+  turnin 2603
+
+step The quartermaster at Nethergarde Keep
+  turnin 87295
+
+step The approach to Serpent's Coil
+  when level<49
+  level 49 grind 5992
+  tip After the five hand-ins, finish the level on Ashmane Boars and Redstone Basilisks. This prepares you for the escort and opens Volcanic Activity at Ratchet.
+
+step Sergeant Danneth in the Serpent's Coil caves
+  zone Blasted Lands
+  turnin 96798
+  accept 96811
+
+step Lieutenant Connar at the keep
+  tip Stay close to the sergeant on the way out of the caves. He must reach the keep alive.
+  turnin 96811
+  accept 96799
+
+step Danneth inside the keep
+  turnin 96799
+  accept 96812
+
+step Nethergarde flight tower
+  goto 65.49,24.43 "Nethergarde flight master"
+  fly "Southshore"
+
+step Back to the orphan matron
+  zone Alterac Mountains
+  goto 23.50,86.00 "Lake shore path from Southshore up to Dalaran" era r 30
+  turnin 96812
+
+step Ratchet inn
+  hearth "Ratchet"
+
+step Liv Rizzlefix near the Ratchet inn
+  zone The Barrens
+  when level>=49
+  accept 4502
+
+step Ratchet flight master
+  zone The Barrens
+  goto 63.12,37.11 "Ratchet flight master"
+  fly "Gadgetzan"
+
+step Sprinkle and Marin Noggenfogger
+  zone Tanaris
+  when onquest 2641
+  turnin 2641
+  accept 2661
+  turnin 2661
+  accept 2662
+  turnin 2662
+
+step Tran'rek in Gadgetzan
+  zone Tanaris
+  when !turnedin 3362
+  when !onquest 3362
+  accept 3362
+
+step Thistleshrub Valley
+  when onquest 3362
+  kill 5490 x8 quest 3362.1
+  kill 5485 x8 quest 3362.2
+
+step Tooga near Thistleshrub Valley
+  when onquest 3362
+  when !turnedin 1560
+  accept 1560
+  tip Clear the nearby thistleshrubs before starting the escort.
+
+step Escort Tooga to Steamwheedle
+  when onquest 1560
+  complete 1560 @66.58,25.67 -- Stay with Tooga. Skirt the ogres and Wastewander camps to the north, then turn east to Torta.
+  turnin 1560
+
+step Back at Gadgetzan
+  when onquest 3362
+  turnin 3362
+
+step The last Gadgetzan commission
+  accept 4504

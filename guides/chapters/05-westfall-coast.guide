@@ -1,0 +1,275 @@
+guide lions-road/alliance/human-solo/westfall-coast
+title Moonbrook and the Lakeshire road
+folder Lion's Road 3.0 - Alliance solo 1-60
+version 5
+faction Alliance
+levels 16-19
+zone Westfall
+next lions-road/alliance/human-solo/redridge
+
+step Lewis at Sentinel Hill
+  only Human
+  turnin 6285
+
+step Wiley's delivery for Lakeshire
+  accept 65
+
+step Bandanas still needed for Scout Galiaan
+  when onquest 153
+  along until scout
+  collect 829 x15 quest 153.1
+
+step Spare parts from the harvest watchers
+  when onquest 92909
+  along until harvest
+  collect 255007 x14 quest 92909.1
+  collect 255010 x5 quest 92909.2
+
+step Harvest watchers at the fields
+  when onquest 9
+  kill 114 x20 quest 9.1
+
+step Oil still needed for the lighthouse
+  collect 814 x5 npc 114 -- Keep the oil for Captain Grayson.
+
+step Farmer Saldean
+  label harvest
+  when onquest 9
+  turnin 9
+
+step Ozwin at the workshop
+  when onquest 92909
+  when complete 92909
+  turnin 92909
+
+step Leave unfinished harvester parts
+  when onquest 92909
+  abandon 92909
+
+step Kobold diggers at Jangolode Mine
+  kill 1236 x4 quest 92745.1
+
+step Defias around Gold Coast Quarry
+  along until moonbrook
+  kill 589 x15 quest 13.1
+  kill 590 x15 quest 13.2
+
+step Riverpaw miners at Gold Coast Quarry
+  kill 1426 x6 quest 92745.2
+
+step Scout Galiaan on the way to Alba
+  when onquest 153
+  skipto alba when !complete 153
+  turnin 153
+
+step Alba's next lead
+  label alba
+  turnin 92745
+  accept 92747
+
+step Moonbrook
+  label moonbrook
+  kill 589 x15 quest 13.1
+  kill 590 x15 quest 13.2
+  collect 254676 x8 quest 92747.1
+  tip Clear the outdoor pillagers individually while searching the crates.
+
+step Last bandanas in Moonbrook and the report to Scout Galiaan
+  label scout
+  when onquest 153
+  collect 829 x15 quest 153.1
+  turnin 153
+
+step Report from Moonbrook
+  turnin 92747
+  accept 92748
+  turnin 13
+  accept 14
+
+step Southern Defias camps
+  kill 122 x15 quest 14.1
+  kill 121 x5 quest 14.2
+  kill 449 x5 quest 14.3
+
+step The coast road to the lighthouse
+  level 17 grind 122
+
+step The lighthouse keeper
+  accept 103
+  turnin 103
+  accept 104
+
+step Old Murk-Eye on the beach
+  collect 3636 quest 104.1
+
+step Captain Grayson's reward
+  turnin 104
+
+step Return to Sentinel Hill
+  turnin 14
+
+step Flight to Lakeshire
+  when taxi "Lakeshire"
+  fly "Lakeshire"
+
+step The flight toward the east road
+  when !taxi "Lakeshire"
+  fly "Stormwind"
+
+step The east road through Elwynn
+  when !taxi "Lakeshire"
+  zone Elwynn Forest
+  enter "Elwynn Forest"
+
+step Guard Parker as you enter Redridge
+  when !taxi "Lakeshire"
+  zone Redridge Mountains
+  tip The road forks in Goldshire. The east road runs past Eastvale Logging Camp to Redridge.
+  enter "Redridge Mountains"
+  accept 244
+
+step Deputy Feldon before crossing the bridge
+  when onquest 244
+  zone Redridge Mountains
+  turnin 244
+
+step Both gnoll hunts before entering Lakeshire
+  when turnedin 244
+  zone Redridge Mountains
+  accept 246
+  accept 98407
+
+step The first visit to Lakeshire
+  when !taxi "Lakeshire"
+  zone Redridge Mountains
+  getfp "Lakeshire"
+
+step The inn at Lakeshire
+  zone Redridge Mountains
+  turnin 65
+  accept 132
+  accept 129
+  sethome "Lakeshire"
+
+step Chef Breanna above the lake
+  accept 92
+
+step Lakeshire's town hall and smithy
+  accept 120
+  accept 118
+
+step Shawn by the dock
+  accept 3741
+
+step Mud patches near the dock
+  collect 10958 quest 3741.1
+
+step Hilary's necklace
+  turnin 3741
+
+step Stew ingredients along the Elwynn road
+  along until stew
+  collect 2296 x5 quest 92.1
+  collect 1080 x5 quest 92.2
+  collect 1081 x5 quest 92.3
+
+step Gnolls on the way to Guard Parker
+  when onquest 98407
+  along until collars
+  kill 423 x10 quest 246.1 @10.48,66.59 live
+  collect 280911 x5 quest 98407.1 npc 712 @9.98,67.19 live
+
+step Guard Parker on the Elwynn road
+  turnin 129
+  accept 130
+
+# Walkers already spoke to both guards. Their early pickups must not
+# place a reloaded character past the inn and the dock.
+step Parker's warning if you flew to Lakeshire
+  when !turnedin 244
+  accept 244 only Alliance
+
+step Deputy Feldon near the flight master
+  when onquest 244
+  turnin 244 only Alliance
+
+step Feldon's two hunts
+  only Alliance
+  accept 246
+  accept 98407
+
+step The camp just north of Parker
+  label collars
+  collect 280911 x5 quest 98407.1 npc 712 @9.98,67.19 live
+  kill 423 x10 quest 246.1 @10.48,66.59 live optional -- Take mongrels with the thrashers. Finish with the poachers to the southeast.
+
+step The southern gnoll camps
+  kill 423 x10 quest 246.1 @25.26,81.20 live
+  kill 424 x6 quest 246.2 @26.21,81.14 live
+
+step Stew ingredients on the way back to the bridge
+  label stew
+  collect 2296 x5 quest 92.1 npc 547 @23.92,73.33 live
+  collect 1081 x5 quest 92.3 npc 442 @29.93,75.08 live
+  collect 1080 x5 quest 92.2 npc 428 @30.37,70.23 live
+
+step Deputy Feldon's report
+  turnin 246
+  turnin 98407
+
+step Martie's flowers
+  turnin 130
+  accept 131
+
+step Martie's boar hunt before leaving the farm
+  when onquest 131
+  when level>=18
+  accept 34
+  tip Save Bellygrub for the return from Eastvale after Duskwood.
+
+step Breanna and Darcy
+  turnin 92
+  turnin 131
+
+step Dockmaster Baren on the way to the flight master
+  when onquest 120
+  when !zone "Stormwind City"
+  when level>=16
+  accept 127
+
+step Flight to Stormwind
+  goto 30.43,58.99 "Lakeshire flight master" era
+  fly "Stormwind"
+
+step The city gate
+  zone Stormwind City
+  turnin 120
+  accept 121
+
+step Renzik at SI:7
+  only Rogue
+  accept 2281
+  buy 5060 npc 1326 optional -- Pick Lock needs Thieves' Tools.
+  tip Learn Pick Lock at level 16. The Redridge chests train it for the level 20 poison quest.
+
+step Furen and Sprite in the Dwarven District
+  turnin 1338
+  turnin 92748
+  train class optional
+
+step Smith Argus in Goldshire
+  zone Elwynn Forest
+  enter "Elwynn Forest"
+  turnin 118
+  accept 119
+
+step Back to the Lakeshire inn
+  hearth "Lakeshire"
+
+step Solomon at the town hall
+  zone Redridge Mountains
+  turnin 121
+  accept 143
+
+step Back to Verner at the smithy
+  turnin 119

@@ -1,0 +1,890 @@
+guide lions-road/alliance/human-solo/wetlands
+title Menethil and Raven Hill
+folder Lion's Road 3.0 - Alliance solo 1-60
+version 5
+faction Alliance
+levels 24-28
+zone Wetlands
+next lions-road/alliance/human-solo/thandol
+
+step Mountaineer Kadrell
+  zone Loch Modan
+  accept 468
+
+step The north road
+  zone Loch Modan
+  turnin 468
+  accept 455
+
+step Norric beneath Stonewrought Dam
+  only Dwarf,Shaman
+  when onquest 94494
+  zone Loch Modan
+  turnin 94494
+  accept 94495
+
+step Chief Engineer Hinderweir at the dam
+  zone Loch Modan
+  accept 250
+
+step The suspicious barrel at Stonewrought Dam
+  turnin 250
+  accept 199
+
+step Hinderweir's warning
+  turnin 199
+  accept 161
+
+step Dun Algaz
+  zone Loch Modan
+  enter "Wetlands"
+
+step The Dragonmaw pass
+  zone Wetlands
+  tip Take the tunnels north of Thelsamar. Kill Dragonmaw scouts and grunts as you descend toward the Wetlands.
+  kill 2103 x8 quest 455.1
+  kill 2102 x6 quest 455.2
+  complete 455 @53.72,70.33 era
+
+step The waterfall cave
+  only Dwarf,Shaman
+  when onquest 94495
+  zone Wetlands
+  turnin 94495
+  accept 94497
+
+step The pool below the waterfall cave
+  only Dwarf,Shaman
+  when onquest 94497
+  zone Wetlands
+  use 265732 quest 94497.1 @65.0,74.9 live -- Walk down from Hervdana’s cave and wade into the pool at the foot of the falls.
+
+step The full brown waterskin
+  only Dwarf,Shaman
+  when onquest 94497
+  zone Wetlands
+  turnin 94497
+  accept 94499
+
+step The crocolisk trapper
+  zone Wetlands
+  accept 469
+
+step Menethil Harbor
+  turnin 469
+  accept 484
+  accept 98208
+
+# Earlier versions picked up 279 before the Water Totem trip. Finish that trip first.
+step Menethil Keep
+  skipto sida when onquest 279
+  turnin 455
+  accept 98197
+  accept 473
+  turnin 473
+  accept 464
+  accept 98221
+
+step Sida and Caitlin
+  label sida
+  accept 470
+  accept 98282
+  tip Pick up Khaz Modan Timber and Iron around the harbor for Valstag.
+
+step The Menethil flight path for the Water Totem
+  only Dwarf,Shaman
+  when onquest 94499
+  when !onquest 279
+  zone Wetlands
+  getfp "Menethil Harbor"
+
+step The gryphon for Stonewatch Falls
+  only Dwarf,Shaman
+  when onquest 94499
+  zone Wetlands
+  goto 9.52,59.66 "Menethil flight master" era
+  fly "Lakeshire"
+
+step The waterfall east of Lakeshire
+  only Dwarf,Shaman
+  when onquest 94499
+  zone Redridge Mountains
+  use 265747 quest 94499.1 @68.6,60.6 live -- Wade into the water below Stonewatch Falls to fill the red waterskin.
+  goto 30.43,58.99 "Lakeshire flight master" era
+  fly "Thelsamar"
+
+step Dun Algaz back to the falls
+  only Dwarf,Shaman
+  when onquest 94499
+  zone Loch Modan
+  goto 25.57,10.47 "Dun Algaz tunnel to the Wetlands" era
+  enter "Wetlands"
+
+step Hervdana and the red waterskin
+  only Dwarf,Shaman
+  when onquest 94499
+  zone Wetlands
+  goto 53.97,70.33 "Eastern end of Dun Algaz" era
+  turnin 94499
+  accept 94500
+
+step Thelgen Rock on the way to the ship
+  only Dwarf,Shaman
+  when onquest 94500
+  when !onquest 279
+  when onquest 98282
+  zone Wetlands
+  collect 280319 quest 98282.1
+  collect 3397 x4 quest 484.1 optional
+
+step Banners on the road from Thelgen Rock
+  only Dwarf,Shaman
+  when onquest 94500
+  when onquest 464
+  when level>=24
+  along until darkshore
+  collect 3337 x8 npc 1034 @52.14,44.84 era
+
+step Timber and iron on the way to the ship
+  only Dwarf,Shaman
+  when onquest 94500
+  when onquest 98197
+  along until darkshore
+  collect 279821 x6
+  collect 279822 x30
+
+step Young crocolisks on the road to Menethil
+  only Dwarf,Shaman
+  when onquest 94500
+  when onquest 484
+  along until darkshore
+  collect 3397 x4 npc 1417 @37.31,37.11 era
+
+step The ship for Darkshore
+  only Dwarf,Shaman
+  when onquest 94500
+  zone Wetlands
+  goto 4.49,56.66 "Auberdine ship" era
+  tip From level 24, loot lone Dragonmaw raiders for banners. Loot young crocolisks for James on the road. Gather timber and iron at the docks.
+  keep boarding Leave the ship when it docks at Auberdine.
+  enter "Darkshore"
+
+step The south road from Auberdine
+  label darkshore
+  only Dwarf,Shaman
+  when onquest 94500
+  zone Darkshore
+  goto 32.34,44.13 "Auberdine ship landing" era
+  getfp "Auberdine"
+  goto 43.69,94.70 "Road south into Ashenvale" era
+  enter "Ashenvale"
+
+step The lake at Astranaar
+  only Dwarf,Shaman
+  when onquest 94500
+  zone Ashenvale
+  getfp "Astranaar"
+  use 265772 quest 94500.1 @32.7,50.6 live -- Fill the blue waterskin in the lake beside the island.
+  goto 34.50,48.02 "Astranaar flight master" era
+  fly "Auberdine"
+
+step The ship back to Menethil
+  only Dwarf,Shaman
+  when onquest 94500
+  zone Darkshore
+  goto 32.34,44.13 "Menethil ship" era
+  keep boarding Leave the ship in Menethil Harbor.
+  enter "Wetlands"
+
+step Crocolisk skins on the way back to Hervdana
+  zone Wetlands
+  only Dwarf,Shaman
+  when onquest 94500
+  when onquest 484
+  along until tunnel
+  collect 3397 x4 npc 1417 @64.13,75.30 era
+
+step The finished waterskins
+  only Dwarf,Shaman
+  when onquest 94500
+  zone Wetlands
+  goto 4.49,56.66 "Menethil ship landing" era
+  tip Collect any missing timber and iron as you leave the docks. From level 24, loot lone Dragonmaw raiders for banners on the way to the falls.
+  turnin 94500
+  accept 94501
+
+step The road up through Dun Algaz
+  label tunnel
+  only Dwarf,Shaman
+  when onquest 94501
+  zone Wetlands
+  goto 53.97,70.33 "Tunnel back to Loch Modan" era
+  enter "Loch Modan"
+
+step Norric and the remaining drops
+  only Dwarf,Shaman
+  when onquest 94501
+  zone Loch Modan
+  turnin 94501
+  accept 94502
+  goto 33.94,50.79 "Thelsamar flight master" era
+  fly "Sentinel Hill"
+
+step The forgotten water shrine
+  only Dwarf,Shaman
+  when onquest 94502
+  zone Westfall
+  use 7811 quest 94502.1 @45.70,60.10 live -- Drink the Water Sapta by Stendel’s Pond.
+  collect 7812 quest 94502.1 npc 5894 @45.70,60.10 live
+  turnin 94502 object 619896
+  accept 94503 object 619896
+  turnin 94503 npc 5895 @46.40,59.20 live
+  accept 94505 npc 5895 @46.40,59.20 live
+
+step Westfall to Thelsamar
+  only Dwarf,Shaman
+  when onquest 94505
+  zone Westfall
+  goto 56.57,52.67 "Sentinel Hill flight master" era
+  fly "Thelsamar"
+
+step Norric’s Water Totem
+  only Dwarf,Shaman
+  when onquest 94505
+  zone Loch Modan
+  turnin 94505
+  goto 33.94,50.79 "Thelsamar flight master" era
+  fly "Menethil Harbor"
+
+# Keep this reminder distinct from the old two-item stores step on saved routes.
+step Timber, iron and crocolisks around Menethil
+  zone Wetlands
+  along until stores
+  collect 279821 x6 quest 98197.1
+  collect 279822 x30 quest 98197.2
+  collect 3397 x4 quest 484.1
+
+step Nord'el in Menethil Harbor
+  collect 279915 quest 98208.1
+
+step Caitlin on the way to the tavern
+  only Dwarf,Shaman
+  when onquest 98282
+  skipto tavern when !complete 98282
+  turnin 98282
+
+step Deepwater Tavern
+  label tavern
+  accept 463
+  accept 288
+  buy 2594 x1 nearest
+  turnin 288
+  accept 289
+
+step The flight master on the way to Karl
+  when !taxi "Menethil Harbor"
+  getfp "Menethil Harbor"
+
+# Taking 279 on the old route does not put a Shaman past the Water Totem trip.
+step Karl Boran and Sylessa Duskwhisper
+  accept 279 only Alliance
+  turnin 98208
+
+# A 3.0.1 save on the Water Totem trip can still have the Algaz report.
+step Menethil Keep if you still have the report
+  when onquest 455
+  turnin 455 only Alliance
+  accept 98197 only Alliance
+  accept 473 only Alliance
+  turnin 473 only Alliance
+  accept 464 only Alliance
+  accept 98221 only Alliance
+
+step The last harbor stores on the way to the marsh
+  label stores
+  collect 279822 x30 quest 98197.2
+  collect 279821 x6 quest 98197.1
+
+step Crocolisks along the water
+  collect 3397 x4 quest 484.1
+
+step Bluegill Marsh
+  kill 1024 x12 quest 279.1
+  collect 3618 quest 279.2
+
+step Quartermaster supplies on the way back into Menethil
+  turnin 98197
+
+step Back at Menethil
+  turnin 484
+  accept 471
+  turnin 279
+  accept 281
+
+step The murloc camp containers
+  turnin 281
+  accept 284
+  turnin 284
+  accept 285
+  turnin 285
+  accept 286
+
+step The giant crocolisks
+  collect 3348 x6 quest 471.1 npc 2089 @15.25,29.22 era
+  kill 1157 x13 quest 289.1 optional
+  kill 1158 x5 quest 289.2 optional
+  tip Take isolated crew by the crocolisks as you go. Leave Snellig for level 26 or later.
+
+step The shipwrecks north of the murlocs
+  skipto harbor when level<26
+  kill 1157 x13 quest 289.1
+  kill 1158 x5 quest 289.2
+  collect 3619 quest 289.3
+
+step James at the harbor
+  label harbor
+  turnin 471
+  accept 98072
+
+step Karl before taking the road east
+  when !turnedin 305
+  turnin 286
+
+step First Mate Fitzsimmons
+  when !turnedin 305
+  skipto eastroad when !complete 289
+  turnin 289
+  accept 290
+
+step Tarrel on the way out of Menethil
+  label eastroad
+  accept 305 only Alliance
+
+step The eastern road
+  turnin 305
+  accept 306
+
+step Whelgar's excavation
+  accept 299
+  accept 294
+
+step Fragments among Whelgar's raptors
+  along until excavation
+  collect 2658 quest 299.1
+  collect 2659 quest 299.2
+  collect 2660 quest 299.3
+  collect 2661 quest 299.4
+
+step Raptors below the excavation
+  kill 1020 x10 quest 294.1
+  kill 1021 x10 quest 294.2
+
+step The quarry ramp
+  turnin 294
+  accept 295
+
+step Inside the excavation
+  label excavation
+  tip The fragments are in four kinds of containers among the raptors.
+  kill 1022 x10 quest 295.1
+  kill 1023 x10 quest 295.2
+  collect 2658 quest 299.1
+  collect 2659 quest 299.2
+  collect 2660 quest 299.3
+  collect 2661 quest 299.4
+
+step Return to Whelgar and Ormer
+  turnin 299
+  turnin 295
+  accept 296
+
+step Sarltooth while you are at the excavation
+  when level>=26
+  when onquest 296
+  collect 3638 quest 296.1
+  turnin 296
+
+step Dragonmaw banners on the road to Howin
+  along until banners
+  collect 3337 x8 quest 464.1
+
+step Howin on the road
+  accept 98245
+  accept 98246
+
+step The Greenwarden
+  turnin 463
+  accept 276
+
+step Sida's bag from oozes on the way
+  along until oozes
+  collect 3349 quest 470.1
+
+step Whelp scales on the eastern roads
+  along until scales
+  collect 279385 x8 quest 98072.1
+
+step Mosshide Fen
+  kill 1007 x15 quest 276.1
+  kill 1008 x10 quest 276.2
+
+step Thelgen Rock
+  when onquest 98282
+  collect 280319 quest 98282.1
+
+step Rethiel
+  turnin 276
+  accept 277
+
+step The gnoll camps
+  collect 2611 x9 quest 277.1
+
+step The Greenwarden
+  turnin 277
+  accept 275
+
+step Fen creepers on the eastern circuit
+  along until creepers
+  kill 1040 x12 quest 275.1
+
+step The razormaw nesting grounds
+  collect 280103 x10 quest 98245.1
+  collect 280132 x12 quest 98246.1
+  tip Gather the eggs as you clear the raptors. Finish both before heading down.
+
+step Whelps on the return west
+  label scales
+  collect 279385 x8 quest 98072.1
+
+step Oozes on the way back to Rethiel
+  label oozes
+  collect 3349 quest 470.1
+
+step Fen creepers
+  label creepers
+  kill 1040 x12 quest 275.1
+
+step Rethiel
+  turnin 275
+
+step The last Dragonmaw banners
+  label banners
+  collect 3337 x8 quest 464.1
+
+step Return to Howin
+  turnin 98246
+  turnin 98245
+
+step The Dragonmaw attack plans
+  interact 671486 quest 98221.2
+  interact 671481 quest 98221.1
+  interact 671483 quest 98221.3
+  interact 671487 quest 98221.4
+
+step The shipwrecks on the return to Menethil
+  when onquest 289
+  kill 1157 x13 quest 289.1
+  kill 1158 x5 quest 289.2
+  collect 3619 quest 289.3
+
+step The Intrepid on the return from the Dragonmaw camps
+  when onquest 290
+  skipto tarrel when level<27
+  collect 2629 quest 290.1
+  turnin 290
+  accept 292
+
+step Tarrel on the harbor road
+  label tarrel
+  turnin 306
+
+step Sida and Caitlin on the tavern road
+  turnin 470
+  turnin 98282
+
+step Glorin at the tavern if you have the eye
+  when onquest 292
+  turnin 292
+
+step Glorin's delivery for Stormwind
+  when turnedin 292
+  accept 293
+
+step Menethil Keep
+  turnin 464
+  turnin 98221
+
+step James at the harbor
+  turnin 98072
+
+step First Mate Fitzsimmons
+  when !onquest 286
+  when onquest 289
+  turnin 289
+  accept 290
+
+# Match the two 3.0.1 delivery steps so that a save at the wrecks keeps
+# all its hand-ins. On a new run they are done by the time you get here.
+step Any remaining deliveries at Menethil Keep
+  when onquest 464,98221,98282,306
+  turnin 464
+  turnin 98221
+  turnin 98282
+  turnin 306
+
+step Any remaining harbor deliveries
+  when !turnedin 290
+  when !onquest 290
+  turnin 286
+  turnin 98072
+  turnin 470
+  turnin 289
+  accept 290
+
+step Sailors on the way to the Intrepid
+  when level<27
+  level 27 grind 1157
+  tip Captain Halyndor is level 30. Clear the cursed sailors at the southern wreck first.
+
+step The Intrepid
+  when onquest 290
+  collect 2629 quest 290.1
+  turnin 290
+
+step The Eye of Paleth
+  when !turnedin 292
+  when !onquest 292
+  accept 292
+
+step Deepwater Tavern
+  when onquest 292
+  turnin 292
+  accept 293
+
+step The road north
+  accept 472
+
+step Return to Darkshire
+  when !cooldown item 6948
+  hearth "Darkshire"
+
+step Darkshire flight from the harbor
+  when zone "Wetlands"
+  fly "Darkshire"
+
+step The Scarlet Raven Tavern
+  zone Duskwood
+  turnin 156
+  accept 159
+
+# Once the hermit has the Zombie Juice, finish Raven Hill before heading back to town.
+step Ready fangs on the way out of Darkshire
+  when !turnedin 159
+  when onquest 101
+  skipto firstwatch when !complete 101
+  collect 1129 x10 quest 101.1
+  turnin 101
+
+# A player who finished the skeletons early can already have the
+# mausoleum quest. Its progress must not put them past the dam on load.
+step Althea's report before heading west
+  when !turnedin 159
+  label firstwatch
+  when onquest 58
+  skipto carevin when !complete 58
+  kill 604 x20 quest 58.1 only Alliance
+  turnin 58 only Alliance
+
+step Althea's skeletons before leaving town
+  when onquest 57
+  turnin 57 only Alliance
+
+step The mausoleum hunt
+  when turnedin 57
+  when !turnedin 58
+  when !onquest 58
+  accept 58 only Alliance
+
+# Either hunt can carry over from Duskwood. Filter its goals so that
+# partial progress cannot place the player past Stonewrought Dam on load.
+step Calor if the dark runners are done
+  label carevin
+  when onquest 221
+  skipto runners when !complete 221
+  turnin 221 only Alliance
+
+step The southern hunt from Calor
+  when turnedin 221
+  when !turnedin 222
+  accept 222
+
+step Calor if the shadow weavers are done
+  when onquest 173
+  skipto weavers when !complete 173
+  turnin 173
+
+step The next hunt before heading west
+  when turnedin 173
+  when !turnedin 221
+  accept 221 only Alliance
+
+step Dark runners on the way to the hermit
+  label runners
+  when level>=26
+  when onquest 221
+  kill 205 x12 quest 221.1 only Alliance
+
+step Calor and the shadow weavers on the way out of Darkshire
+  when !turnedin 159
+  label weavers
+  when !turnedin 173
+  accept 173 only Alliance
+  kill 533 x6 quest 173.1 only Alliance
+
+step Fangs for Madame Eva
+  when onquest 101
+  along until fangs
+  collect 1129 x10 quest 101.1
+
+step The hermit above Raven Hill
+  zone Duskwood
+  tip Take the rib quest before clearing the burial plots. Loot plague spreaders for ribs and any missing fangs.
+  turnin 159
+  accept 133
+
+step Ghoul ribs and plague spreaders on both trips to Sven
+  along until spreaders
+  collect 884 x7 quest 133.1
+  kill 604 x20 quest 58.1 @23.71,34.07 era only Alliance
+
+step The western burial plots
+  zone Duskwood
+  kill 1110 x15 quest 323.1
+  kill 787 x3 quest 323.2
+  kill 785 x3 quest 323.3
+  tip Take plague spreaders outside the tomb. Report to Sven before finishing the hunt on the east side.
+
+step Return to Sven
+  zone Duskwood
+  turnin 323
+  accept 269
+
+step Last plague spreaders at the eastern mausoleum
+  label spreaders
+  when onquest 58
+  zone Duskwood
+  kill 604 x20 quest 58.1 @24.14,36.05 era only Alliance
+  tip Work east toward the hermit. Loot the ghouls outside before going inside for any remaining kills.
+
+step Fangs and ribs from the same Flesh Eaters
+  label fangs
+  when onquest 101
+  zone Duskwood
+  collect 1129 x10 quest 101.1 npc 3 @25.37,36.04 era
+  collect 884 x7 quest 133.1 npc 3 @25.37,36.04 era
+
+step Last ribs on the way back to the hermit
+  when !onquest 101
+  zone Duskwood
+  collect 884 x7 quest 133.1 npc 3 @25.37,36.04 era
+
+step The hermit's crate
+  zone Duskwood
+  turnin 133
+  accept 134
+
+step The ogre mound south of Raven Hill
+  zone Duskwood
+  collect 1349 quest 134.1
+
+step Back with the crate
+  zone Duskwood
+  turnin 134
+  accept 160
+
+step Agent Kearnen across the Westfall bridge
+  only Rogue
+  when onquest 2360
+  zone Westfall
+  enter "Westfall"
+  turnin 2360
+  accept 2359
+
+step Klaven's Tower
+  only Rogue
+  when onquest 2359
+  zone Westfall
+  tip Stay in stealth. Sap the drone before you pick its pocket, and avoid Klaven on the top floor.
+  collect 7923 quest 2359.2 -- Pick the Malformed Defias Drone's pocket for the key.
+  collect 7908 quest 2359.1 -- The Duskwood Chest is upstairs and needs Lockpicking.
+  note The chest poisons you with the Touch of Zanzil. Stormwind has the cure.
+  note If you can't hearth to Darkshire, the flight from Sentinel Hill costs up to 3s 30c.
+
+step Darkshire hearth
+  only !Rogue
+  zone Duskwood
+  when !cooldown item 6948
+  hearth "Darkshire"
+
+step Hearth from Klaven's Tower to Darkshire
+  only Rogue
+  when zone "Westfall"
+  when bound "Darkshire"
+  when has 6948
+  when !cooldown item 6948
+  hearth "Darkshire"
+  enter "Duskwood"
+
+step Sentinel Hill flight from the tower
+  label towerflight
+  only Rogue
+  when zone "Westfall"
+  when taxi "Sentinel Hill"
+  when taxi "Darkshire"
+  when money>=3s30c
+  zone Westfall
+  goto 56.57,52.67 "Sentinel Hill flight master" era
+  fly "Darkshire"
+
+step The road back from Westfall
+  only Rogue
+  when zone "Westfall"
+  when !done towerflight
+  zone Duskwood
+  goto 10.60,63.80 "Cross the bridge to Raven Hill" era
+
+step The mayor's letter
+  zone Duskwood
+  turnin 160
+  accept 251
+  turnin 251
+  accept 401
+  turnin 401
+  accept 252
+  turnin 252
+
+step Althea's report
+  when onquest 58
+  zone Duskwood
+  turnin 58 only Alliance
+
+step Madame Eva's totem
+  when onquest 101
+  zone Duskwood
+  turnin 101
+
+step Calor's request if you missed him before Raven Hill
+  when !turnedin 173
+  when !onquest 173
+  accept 173 only Alliance
+
+step Shadow weavers outside Darkshire
+  when onquest 173
+  kill 533 x6 quest 173.1 only Alliance
+
+step Calor
+  when onquest 173
+  turnin 173 only Alliance
+  accept 221 only Alliance
+
+step Finish the dark runners and take Calor's last hunt
+  when turnedin 173
+  when !turnedin 222
+  kill 205 x12 quest 221.1 only Alliance
+  turnin 221 only Alliance
+  accept 222
+
+step The southern worgen dens
+  kill 206 x8 quest 222.1
+  kill 920 x8 quest 222.2
+
+step Calor at the Carevin house
+  when onquest 222
+  turnin 222
+
+step Calor's report to Jonathan Carevin
+  when turnedin 222
+  accept 223
+  turnin 223
+
+step Stormwind from Darkshire
+  zone Duskwood
+  fly "Stormwind"
+
+step Glorin's errand at Cathedral Square
+  zone Stormwind City
+  when onquest 293
+  turnin 293
+
+step Cathedral Square
+  zone Stormwind City
+  turnin 269
+  accept 270
+  train class optional only !Shaman
+
+step Thomas in Cathedral Square
+  zone Stormwind City
+  when onquest 270
+  when level>=28
+  when !turnedin 1274
+  when !onquest 1274
+  level 28
+  accept 1274 only Alliance
+  tip Keep the message for the visit to Stormwind Keep after Southshore.
+
+step The journal for Mathias Shaw
+  only Rogue
+  when onquest 2359
+  zone Stormwind City
+  tip For the cure, turn off "Skip grey quests" before giving Shaw the journal. Keep it off through Doc Mixilpixil's shopping list.
+  turnin 2359 -- This hand-in teaches Poisons.
+  accept 2607
+
+step Doc Mixilpixil below SI:7
+  only Rogue
+  when onquest 2607
+  zone Stormwind City
+  turnin 2607
+  accept 2608
+  complete 2608 -- Wait while the doctor examines you.
+  turnin 2608
+  accept 2609
+  collect 3372 quest 2609.2 npc 1326 -- Sloan McCoy sells the vial upstairs.
+
+step The doctor's shopping list
+  only Rogue
+  when onquest 2609
+  zone Stormwind City
+  collect 3421 quest 2609.1 npc 1302 -- Bernard Gump sells the flowers.
+  collect 8431 quest 2609.4 -- The spool lies in The Finest Thread on the canals.
+  collect 4371 quest 2609.3 npc 5519 -- Billibub stocks one tube at a time. The Auction House is the fallback.
+
+step The cure for the Touch of Zanzil
+  only Rogue
+  when onquest 2609
+  zone Stormwind City
+  turnin 2609
+
+step Back to Menethil
+  zone Stormwind City
+  goto 66.30,62.67 "Stormwind flight master" era
+  fly "Menethil Harbor"
+
+step The tavern's shipment
+  turnin 270
+  accept 321
+
+step The Flying Osprey
+  turnin 321
+  accept 324
+
+step The ingots at the wreck
+  collect 2702 x5 quest 324.1
+
+step Glorin at Deepwater Tavern
+  turnin 324
+  accept 322
+
+step At the harbor
+  when level<28
+  level 28 grind 1158

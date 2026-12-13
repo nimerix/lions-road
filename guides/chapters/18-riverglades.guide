@@ -1,0 +1,332 @@
+guide lions-road/alliance/human-solo/riverglades
+title Powderfuse Port and the western front
+levels 41-43
+zone Tanaris
+faction Alliance
+folder Lion's Road 3.0 - Alliance solo 1-60
+version 5
+next lions-road/alliance/human-solo/badlands
+
+step Steamwheedle's eastern dock
+  keep boarding The Powderfuse ship crosses to the Eastern Kingdoms.
+  goto 68.58,22.99 "Boat to Powderfuse Port"
+
+step Powderfuse wharf
+  zone Riverglades
+  goto 80.60,54.61 "Arrive from Steamwheedle" live
+  enter "Powderfuse Port"
+  accept 95118
+  accept 95121
+  accept 95059
+  accept 95219
+
+step Fizzgrimble's crate
+  when onquest 95144
+  turnin 95144
+
+step Murlocs on the way to the hide
+  along until shore
+  kill 256801 x8 quest 95118.1
+  kill 255898 x8 quest 95118.2
+
+step Eyes and meat on the way south
+  along until shore
+  collect 268344 x12 quest 95121.1
+  collect 268345 x6 quest 95121.2
+
+step The painted hide
+  accept 95260
+
+step The southern shore
+  label shore
+  kill 256801 x8 quest 95118.1
+  kill 255898 x8 quest 95118.2
+  collect 268344 x12 quest 95121.1
+  collect 268345 x6 quest 95121.2
+
+# Keep the new shore work ahead of Argo when loading a save at the hide.
+step Argo at Powderfuse Port
+  turnin 95260
+
+step Argo's bait
+  accept 95261
+
+step Entrails from local beasts
+  along until bait
+  collect 268632 x15 quest 95261.1
+
+step The wharfmaster and Fimbo
+  when !turnedin 95059
+  turnin 95118
+  turnin 95121
+  tip Loot shore crawlers for Beast Entrails on the way to Fimbo.
+
+step Farholde Keep
+  turnin 95059
+  accept 94886
+  accept 95329
+  accept 94907
+  accept 96009
+  accept 95561
+
+step Farholde's orchard
+  collect 271431 x6 quest 95561.1 @62.99,83.77 live
+  turnin 95561
+  accept 95913
+
+step The coyote grounds
+  collect 271432 x3 quest 95913.1 @52.52,80.61 live
+
+step Turner's Logging Camp
+  collect 271877 x10 quest 96009.1 @39.56,62.22 live
+
+step Gelinda's claim
+  accept 95792
+  accept 95934
+
+step Cinderscale cavern
+  kill 262473 x8 quest 95792.1
+  kill 262477 x4 quest 95792.2
+  collect 271611 quest 95934.1
+  tip Give Scaldaron room if the rare dragon is present.
+
+step Gelinda Coppergleam
+  turnin 95792
+  turnin 95934
+
+step Sergeant Riftan at the western front
+  turnin 94886
+  accept 94888
+  accept 94889
+  accept 96015
+
+step Twilight patrols on the way to the conduit
+  along until patrols
+  kill 256795 x8 quest 94889.1
+  kill 256797 x8 quest 94889.2
+  kill 256799 x8 quest 94889.3
+
+step The twilight conduit
+  use 268646 quest 94907.1 @26.61,47.77 live -- Summon the thrall at the conduit and use the soulstone on it.
+  tip Take the patrols on the way in. Free scouts as you work north toward the mine.
+
+step The Twilight's Shroud prisoners
+  label patrols
+  kill 256795 x8 quest 94889.1
+  kill 256797 x8 quest 94889.2
+  kill 256799 x8 quest 94889.3
+  complete 94888 @27.60,40.50 live -- Free five scouts along the camp paths.
+
+step The mine behind the camp
+  kill 260995 x5 quest 96015.1
+  kill 260996 x5 quest 96015.2
+
+step Sergeant Riftan
+  turnin 94888
+  turnin 94889
+  turnin 96015
+
+step Sleebo in the marsh
+  accept 96063
+
+step The picked carcass
+  accept 95983
+
+step Terral's Watch
+  turnin 95329
+  turnin 95983
+  accept 94924
+  accept 94925
+  accept 95984
+
+step The hunting grounds
+  kill 259052 x12 quest 94924.1
+  collect 266888 x8 quest 94925.1
+  collect 271778 quest 95984.1
+  collect 272004 x8 quest 96063.1
+
+step Terral's Watch
+  turnin 94924
+  turnin 94925
+  turnin 95984
+  accept 94928
+  accept 95064
+  accept 95426
+  accept 96125
+
+step The training camps north of Rog'mar
+  kill 256749 x12 quest 95064.1 @62.03,35.17 live
+  collect 274975 x8 quest 95426.1 @62.38,34.79 live
+  tip Go around the east side of Rog'mar to avoid the level 55 grunts. Loot supply crates among the trainees before heading north to the captive.
+
+step The Bolder'ok captive
+  turnin 96125
+  accept 96126
+  collect 272190 quest 96126.1
+  turnin 96126
+  accept 94927
+
+step The ogre gate
+  complete 94927 @68.50,12.85 live -- Escort Dunston out of Bolder'ok. Clear the nearby patrols before starting.
+
+step Sleebo's machine
+  turnin 96063
+  accept 96067
+  kill 263369 quest 96067.1
+  turnin 96067
+
+step Terral's Watch
+  turnin 94927
+  turnin 95064
+  turnin 95426
+  accept 95066
+
+step Farholde Keep
+  turnin 96009
+  turnin 95913
+  accept 95961
+  turnin 94907
+  turnin 95066
+
+step Supplies for Brother Lowley
+  when has 4338 x20
+  accept 96081
+
+step Wound dressings
+  when onquest 96081
+  collect 4338 x20 anywhere
+  turnin 96081
+
+step Doctor's orderly
+  when turnedin 96081
+  accept 96082
+
+step The infirmary
+  when onquest 96082
+  use 272126 quest 96082.1 @65.47,79.22 live -- Bandage three wounded soldiers.
+  turnin 96082
+  accept 96083
+
+step Sister Rowland at the chapel
+  when onquest 96083
+  turnin 96083
+  accept 96084
+
+step Freshwater sample
+  when onquest 96084
+  use 281229 quest 96084.1 @61.97,56.24 live -- Fill the phial on the bank.
+
+# A save at Farholde can still have one or both shore deliveries.
+step The wharfmaster if you still have the murloc report
+  when onquest 95118
+  turnin 95118 only Alliance
+
+step Fimbo if you still have the catches
+  when onquest 95121
+  turnin 95121 only Alliance
+
+step Friz, Fimbo and the innkeeper
+  turnin 94928
+  accept 95288
+  turnin 95961
+  accept 95988
+  collect 271657 quest 95988.2 npc 260487 -- Buy Fresh Chum from Gritta Chumwater.
+  accept 95254
+  accept 95119
+
+step Crawlers on the way up the coast
+  along until crawlers
+  collect 271650 x3 quest 95988.1
+
+step Trapclaw near the port
+  collect 268586 quest 95254.1
+
+step The Eastsea beachheads
+  kill 257901 x10 quest 95119.1
+  kill 257910 x10 quest 95119.2
+  collect 268796 x8 quest 95288.1
+  tip Loot both types of pirate for the goods. Return to the wharf for the gun crew quests before going farther north.
+
+step Crawlers on the way back to the merchants
+  label crawlers
+  collect 271650 x3 quest 95988.1 npc 256807 @79.92,49.90 live
+  tip Loot the crawlers for both the innkeeper and Argo.
+
+step Entrails before leaving the beach
+  label bait
+  collect 268632 x15 quest 95261.1 npc 256807 @79.92,49.90 live
+
+step The port merchants
+  collect 271653 quest 95988.3 npc 260565 -- Buy Goblin Degreaser from Kor'gar.
+  collect 271654 quest 95988.4 npc 260560 -- Buy Expired Poison from Krikshank.
+
+step Friz, Fimbo and the innkeeper
+  turnin 95288
+  accept 95293
+  turnin 95254
+  turnin 95988
+  accept 95957
+
+step Gray by the inn
+  turnin 95957
+  accept 95975
+
+step The wharfmaster before heading north
+  turnin 95119
+  accept 95122
+  accept 95123
+
+step The Eastsea gun crews
+  kill 257915 x8 quest 95122.1
+  kill 257916 x8 quest 95122.2 @78.79,33.40 live
+  collect 268346 x5 quest 95123.1 @78.64,33.03 live
+
+step Rotflesh mushrooms north of the gun crews
+  collect 268664 x8 quest 95261.2 @74.80,25.86 live
+
+step The wharfmaster and Argo
+  turnin 95122
+  turnin 95123
+  accept 95165
+  accept 95124
+  turnin 95261
+  accept 95267
+
+step The southern Eastsea ship
+  turnin 95293
+  accept 95294
+  use 268505 quest 95165.3 @90.91,39.46 live -- Plant the southern charge.
+
+step The admiral's ship
+  kill 257861 quest 95124.1
+  collect 268506 quest 95124.2 @90.54,29.20 live
+  use 268505 quest 95165.2 @90.58,29.54 live -- Plant the middle charge.
+
+step The northern Eastsea ship
+  use 268505 quest 95165.1 @88.36,25.80 live -- Plant the northern charge.
+
+step Wharfmaster Whizzbuzz
+  turnin 95165
+  turnin 95124
+  turnin 95294
+  accept 95296
+
+step Wildflowers on the way back to Farholde
+  along until flowers
+  collect 271823 x20 quest 95975.1
+
+step The floating bait site
+  use 268647 quest 95267.1 @74.39,72.38 live -- Lure the threshadon and loot its head.
+  turnin 95267
+
+step Wildflowers on the way to Tessa
+  label flowers
+  collect 271823 x20 quest 95975.1 @65.18,69.01 live
+  turnin 95975
+
+step Farholde Keep
+  when onquest 96084
+  turnin 96084
+
+step Farholde flight master
+  goto 60.59,81.57 "Farholde flight master" live

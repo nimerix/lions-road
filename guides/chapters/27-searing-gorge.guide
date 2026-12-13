@@ -1,0 +1,182 @@
+guide lions-road/alliance/human-solo/searing-gorge
+title Thorium Point, the Slag Pit and Suntara
+folder Lion's Road 3.0 - Alliance solo 1-60
+version 4
+faction Alliance
+levels 47-48
+zone Azshara
+next lions-road/alliance/human-solo/nethergarde
+
+step Talrendis Point flight master
+  skipto thorium-point when zone Searing Gorge
+  skipto gadgetzan-flight when zone Tanaris
+  zone Azshara
+  goto 11.90,77.48 "Talrendis flight master"
+  fly "Theramore"
+
+step Flight from Gadgetzan
+  label gadgetzan-flight
+  when zone Tanaris
+  zone Tanaris
+  goto 50.95,29.33 "Gadgetzan flight master"
+  fly "Theramore"
+
+step Theramore docks
+  zone Dustwallow Marsh
+  keep boarding Take the ferry across to the Wetlands.
+  goto 71.73,56.66 "Menethil ferry" era
+
+step Menethil Harbor
+  zone Wetlands
+  goto 9.52,59.66 "Menethil Harbor flight master" era
+  fly "Thorium Point"
+
+step Thorium Point
+  label thorium-point
+  zone Searing Gorge
+  getfp "Thorium Point"
+  accept 7723
+  accept 7724
+  accept 7727
+
+step The job board
+  accept 7728
+  accept 7729
+
+step Golems and lava spiders on the rim
+  along until spiders
+  kill 5854 x20 quest 7723.1
+  kill 5858 x20 quest 7724.1
+
+step Dark Iron patrols on the descent
+  along until pit
+  kill 5846 x15 quest 7729.1
+  kill 5844 x15 quest 7729.2
+
+step Windblade's story
+  accept 3441
+  talk 8479 quest 3441.1
+  turnin 3441
+  accept 3442
+
+step Oil and hearts around Windblade's camp
+  collect 10509 x4 quest 3442.1
+  collect 10511 x4 quest 3442.2
+  tip Magma elementals drop both. Heavy war golems also drop oil and count toward Hansel's hunt.
+
+step Windblade's flame
+  turnin 3442
+  accept 3443
+
+step Daggers from the Dark Iron camps
+  along until pit
+  collect 10551 x8 quest 3443.1
+
+step Lookouts on the way to the towers
+  along until lookout
+  collect 18960 quest 7728.2
+
+step Searing lava spiders on the west slopes
+  label spiders
+  kill 5858 x20 quest 7724.1
+  tip Follow the spiders west, then south toward the towers. The golems patrol just east of them.
+
+step From the lookouts through the golems to the steamsmiths
+  label lookout
+  collect 18960 quest 7728.2
+  kill 5854 x20 quest 7723.1
+  collect 18959 quest 7728.1
+  tip Steamsmiths can drop both the tuyere and plated daggers.
+
+step Slavers and taskmasters in the Cauldron
+  label pit
+  kill 5846 x15 quest 7729.1
+  kill 5844 x15 quest 7729.2
+  collect 10551 x8 quest 3443.1
+  tip Both carry daggers. Follow the ledges down and keep fights away from the sentries.
+
+step The incendosaur caverns
+  kill 9318 x20 quest 7727.1
+  tip Before climbing out, take the lower opening on the east wall's metal walkway. Turn right inside for the lava pools.
+
+step Any missing daggers on the way out of the pit
+  when onquest 3443
+  collect 10551 x8 quest 3443.1
+
+step A key among the Dark Iron spoils
+  when has 11818
+  accept 4451
+
+step Grimesilt at the outhouse
+  when onquest 4451
+  turnin 4451
+
+step The geologists at Grimesilt's dig
+  when has 4306 x15
+  accept 4449
+
+step Eight geologists for Grimesilt
+  when onquest 4449
+  kill 5839 x8 quest 4449.1
+  collect 4306 x15 quest 4449.2
+
+step Grimesilt's supplies
+  when complete 4449
+  turnin 4449
+
+step Returning from the original Searing Gorge route
+  when onquest 3449
+  when !turnedin 88807
+  task "If you came here from Aerie Peak in 2.0, hand in finished quests at Thorium Point first. Hearth to Ratchet, fly to Gadgetzan and select Lost Rigger Cove. Resume here after Talrendis Point."
+
+step Dorius Stonetender
+  accept 3367
+
+step Walk Dorius north
+  complete 3367 @74.47,19.44 -- Stay beside Dorius and clear the Dark Iron ambushes on the way.
+  turnin 3367
+  accept 3368
+
+step Windblade and the finished shaft
+  turnin 3443
+
+step Hansel and Taskmaster Scrange
+  turnin 7723
+  turnin 7724
+  turnin 7727
+  turnin 7728
+  turnin 7729
+  vendor nearest
+
+step Thorium Point flight master
+  fly "Ironforge"
+
+step Curator Thorius in the Hall of Explorers
+  zone Ironforge
+  turnin 3368
+  accept 3371
+  train class optional
+
+step Tymor's expedition
+  accept 3448
+  turnin 3448
+  accept 3449
+  accept 3450
+
+step Xiggs Fuselighter
+  turnin 3450
+  accept 3451
+  turnin 3451
+  collect 10444 x1 npc 8517 -- Request the flare gun for the Azshara pickup.
+
+step Ironforge flight master
+  goto 55.89,47.87 "Ironforge flight master"
+  fly "Thorium Point"
+
+step The dying archaeologist
+  zone Searing Gorge
+  turnin 3371
+
+step Thorium Point flight master
+  goto 37.89,30.43 "Thorium Point flight master"
+  fly "Southshore"

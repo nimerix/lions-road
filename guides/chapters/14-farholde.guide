@@ -1,0 +1,228 @@
+guide lions-road/alliance/human-solo/farholde
+title Farholde and the Riverglades farms
+levels 37-39
+zone Redridge Mountains
+faction Alliance
+folder Lion's Road 3.0 - Alliance solo 1-60
+version 5
+next lions-road/alliance/human-solo/gurubashi
+
+step The northern Redridge pass
+  goto 46.74,14.82 "Pass to the Riverglades"
+
+step Scout Bolain
+  zone Riverglades
+  accept 95147
+
+step Southern Watch
+  turnin 95147
+  accept 95148
+
+step Farholde Keep
+  getfp "Farholde Keep"
+  accept 95943
+  accept 95156
+  turnin 95148
+  turnin 95315
+  turnin 94929
+  accept 94877
+  accept 94613
+  accept 94879
+  accept 94881
+  accept 95330
+  accept 95603
+
+step The belfry
+  kill 262037 x5 quest 95603.1
+  turnin 95603
+  accept 95613
+
+step Cathedral supplies
+  buy 17028 x5 npc 272437
+  collect 17028 x5 quest 95613.1 @62.22,85.95 live
+  turnin 95613
+  accept 95615
+
+step Farholde cemetery
+  use 269997 quest 95615.1 @61.91,83.74 live -- Light three graves in the chapel yard.
+  turnin 95615
+
+step Wheeler's Grange
+  turnin 94613
+  accept 94614
+  accept 94615
+  collect 268536 x3 quest 95156.1 @54.80,75.35 live
+  collect 267223 quest 94615.1 @54.53,78.08 live -- Inspect the track beside the stables.
+  turnin 94615
+  accept 94617
+  accept 94618
+
+step The coyote den
+  collect 265738 quest 94617.1
+
+step Benjy Wheeler on the way north to the escaped horse
+  turnin 94617
+  turnin 94618
+  accept 94992
+
+step Escort back to the stables
+  complete 94992 @54.53,78.08 live -- Stay with the horse until it reaches the grange.
+  turnin 94992
+
+step Mudfins along the river
+  along until mudfin
+  kill 258574 x8 quest 94614.1 @50.13,79.55 live
+  kill 258573 x8 quest 94614.2
+
+step Curly at the fallen tree
+  accept 94857
+
+step Turner's logging camp
+  turnin 95330
+  accept 94842
+  accept 94931
+  turnin 94857
+  accept 94861
+
+step Hurley's rescue
+  tip Stay with Hurley through both pairs of crocolisks. Gather shells and heads after the rescue.
+  complete 94861 @46.10,71.02 live -- Stay with Hurley until Curly is safe.
+  turnin 94861
+
+step Crawfish and Mudfin heads along the river
+  along until mudfin
+  collect 266157 x4 quest 94842.1 npc 258588 @44.31,67.02 live
+  collect 267266 x8 quest 94842.3
+
+step Through the pasture to Robbie
+  along until pasture
+  collect 266156 x4 quest 94842.2 @45.50,80.15 live
+
+step Robbie and Eleanor Holmsby
+  accept 94923
+  accept 94999
+
+step Mudfin riverbank
+  label mudfin
+  collect 266884 quest 94923.1
+  kill 258574 x8 quest 94614.1 @50.13,79.55 live
+  kill 258573 x8 quest 94614.2
+  collect 267266 x8 quest 94842.3
+  collect 266157 x4 quest 94842.1 npc 258588 @50.29,76.71 live
+  tip Loot heads from both kinds of Mudfin as you look for the hat.
+
+step Finish in the pasture on the way back to Robbie
+  label pasture
+  collect 266156 x4 quest 94842.2 @45.50,80.15 live
+
+step Robbie's hat
+  turnin 94923
+
+step Southern Watch
+  turnin 94999
+  accept 94678
+
+step Bristle Hills
+  kill 255770 x8 quest 94678.1
+  kill 255772 x8 quest 94678.2
+  kill 255769 x6 quest 94678.3
+  collect 266897 x8 quest 94931.1 @21.59,65.08 live
+
+step Southern Watch
+  turnin 94678
+
+step The lumber camp
+  turnin 94842
+  turnin 94931
+  accept 94843
+
+step Tree planting
+  use 266161 quest 94843.1 @38.32,61.24 live -- Plant five saplings around the camp.
+
+step Halligan Turner
+  turnin 94843
+
+step Foreman's crate
+  collect 271620 quest 95943.1 @51.14,57.20 live
+
+step Twilight cultists on the way into Sunnyglade
+  along until ruins
+  collect 266424 x5 quest 94879.1 @48.12,47.25 live
+  kill 254560 x8 quest 94877.2
+  kill 256798 x8 quest 94877.3
+  collect 266425 x25 quest 94881.1
+
+step Fuzzle on the edge of Sunnyglade
+  accept 94961
+
+step Finger bones on the way north
+  along until ruins
+  collect 267073 x20 quest 94961.1
+
+step Elbrim's farm
+  accept 94829
+  tip Loot shadowmancers and neophytes on the way. Take Elbrim's quest before clearing the raiders.
+
+step Sunnyglade ruins
+  label ruins
+  kill 256952 x8 quest 94877.1
+  collect 266148 x5 -- The Twilight Raiders carry the farmers' mementos.
+  kill 254560 x8 quest 94877.2
+  kill 256798 x8 quest 94877.3
+  collect 266424 x5 quest 94879.1 @46.18,48.01 live
+  collect 266425 x25 quest 94881.1
+  collect 267073 x20 quest 94961.1
+
+step Apprentice Claire
+  accept 95642
+  accept 95643
+
+step Caves below Sunnyglade
+  use 269990 quest 95642.1 @47.68,49.94 live -- Absorb magic from the ritual circles and cultists.
+  kill 261711 x5 quest 95643.1 @48.07,50.69 live
+  kill 262169 x5 quest 95643.2 @47.30,49.97 live
+
+step Apprentice Claire
+  turnin 95642
+  turnin 95643
+
+step Fuzzle
+  turnin 94961
+  accept 94963
+
+step The western bridge
+  complete 94963 @41.60,47.70 live -- Follow Fuzzle to his buried treasure, clearing cultists ahead of him.
+  turnin 94963
+
+step The graveyard on the way back to Elbrim
+  interact 621813 quest 94829.1 -- Leave a memento in each patch of loose soil.
+
+step Elbrim's farm
+  turnin 94829
+  accept 94858
+
+step The family barn
+  collect 266251 quest 94858.1 @53.68,44.84 live
+  collect 266252 quest 94858.2 @53.54,44.95 live
+
+step Farmer Elbrim
+  turnin 94858
+
+step Wheeler's Grange
+  turnin 94614
+
+step Farholde Keep
+  turnin 95943
+  turnin 95156
+  turnin 94879
+  turnin 94881
+  turnin 94877
+
+step Return to Booty Bay
+  when !cooldown item 6948
+  hearth "Booty Bay"
+
+step Return flight to Booty Bay
+  when zone "Riverglades"
+  goto 60.59,81.57 "Farholde flight master" live
+  fly "Booty Bay"

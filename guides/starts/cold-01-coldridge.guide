@@ -1,0 +1,177 @@
+guide lions-road/alliance/solo-starts/coldridge
+title Lion's Road 3.0 - Coldridge Valley
+folder Lion's Road 3.0 - Alliance solo 1-60
+version 4
+faction Alliance
+race Dwarf, Gnome
+levels 1-6
+zone Dun Morogh
+next lions-road/alliance/solo-starts/kharanos
+
+# Original route from the CI reference data (quests.json, npcs.json,
+# objects.json) and the public Forever catalog's Coldridge Valley quest list
+# (https://www.wowhead.com/forever/zone=132).
+
+step Sten Stoutarm
+  accept 179
+
+step Wolves around the camp
+  collect 750 x8 quest 179.1
+  tip Both wolf kinds near the camp drop meat.
+
+step Sten and Balir
+  turnin 179
+  accept 233
+  accept 3106 only Dwarf,Warrior
+  accept 3112 only Gnome,Warrior
+  accept 3107 only Paladin
+  accept 3108 only Hunter
+  accept 3109 only Dwarf,Rogue
+  accept 3113 only Gnome,Rogue
+  accept 3110 only Dwarf,Priest
+  accept 98574 only Gnome,Priest
+  accept 3114 only Mage
+  accept 3115 only Warlock
+  accept 98581 only Shaman
+  accept 170
+
+step Trainers in Anvilmar
+  turnin 3106 only Dwarf,Warrior
+  turnin 3112 only Gnome,Warrior
+  turnin 3107 only Paladin
+  turnin 3108 only Hunter
+  turnin 3109 only Dwarf,Rogue
+  turnin 3113 only Gnome,Rogue
+  turnin 3110 only Dwarf,Priest
+  turnin 98574 only Gnome,Priest
+  turnin 3114 only Mage
+  turnin 3115 only Warlock
+  turnin 98581 only Shaman
+  accept 1599 only Warlock
+  train class optional
+
+step Talin Keeneye
+  turnin 233
+  accept 234
+  accept 183
+
+step Troggs and boars west of the camp
+  kill 707 x6 quest 170.1
+  kill 724 x6 quest 170.2
+  kill 708 x12 quest 183.1
+  tip Troggs and boars share the slopes around Talin's camp.
+
+step Talin's boar count
+  turnin 183
+
+step Grelin Whitebeard
+  turnin 234
+  accept 182
+
+step Whelps outside the troll cave
+  kill 706 x14 quest 182.1 @25.86,78.26 era
+  tip Work the outdoor camps. Save the cave for Grelin's journal.
+
+step Grelin's journal
+  turnin 182
+  accept 218
+
+step Whelps near Grelin if you still need level 4
+  when level<4
+  level 4 grind 706
+
+step Nori's delivery
+  accept 3364
+  tip The brew lasts five minutes. Stop at Balir, then go straight to Durnan in Anvilmar.
+
+step Balir on the way into Anvilmar
+  turnin 170
+
+step Durnan inside Anvilmar
+  turnin 3364
+  accept 3365
+
+step Alamar if you already have the charms
+  only Warlock
+  when onquest 1599
+  skipto camps when !complete 1599
+  collect 6753 x3 quest 1599.1 npc 946 @29.05,81.17 era
+  turnin 1599
+
+step Pickups before the troll camps
+  label camps
+  accept 94373 only Shaman
+  accept 97277
+  accept 3361
+  train class optional
+
+step Bear pendants in the troll camps
+  only Shaman
+  along until pendants
+  collect 264356 x2 quest 94373.1 npc 706 @21.29,76.03 era
+
+step Felix's box in the western camp
+  collect 10438 quest 3361.1
+
+step Felix's chest in the next camp
+  collect 16313 quest 3361.2
+
+step The bucket of bolts on the way to Grik'nir
+  collect 16314 quest 3361.3
+
+step The last pendants by the cave
+  label pendants
+  only Shaman
+  collect 264356 x2 quest 94373.1 npc 706 @26.42,79.37 era
+
+step Feather charms on the way to Grik'nir
+  only Warlock
+  when onquest 1599
+  collect 6753 x3 quest 1599.1 npc 946 @29.05,81.17 era
+
+step Grik'nir in the cave
+  collect 2004 quest 218.1
+  tip Grik'nir waits at the back of the cave.
+
+step Nori and Grelin on the way north
+  turnin 3365
+  turnin 218
+  accept 282
+
+step Felix and Teo before the spirit stone
+  only Shaman
+  turnin 3361
+  turnin 94373
+  accept 94374
+
+step Gozwin's camp in the northern hills
+  collect 277976 quest 97277.1
+  kill 269075 quest 97277.2
+
+step The spirit stone
+  only Shaman
+  use 6635 @24.84,61.86 "Drink the Earth Sapta"
+  turnin 94374
+  accept 94375
+
+step Alamar's feather charms
+  only Warlock
+  when onquest 1599
+  turnin 1599
+
+step Grund in Anvilmar
+  turnin 94375 only Shaman
+  turnin 97277
+
+step Felix's belongings
+  when onquest 3361
+  turnin 3361
+
+step Training before the pass
+  train class optional
+
+step Mountaineer Thalos at the pass
+  turnin 282
+  accept 420
+  accept 96628
+  accept 2160

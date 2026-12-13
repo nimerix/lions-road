@@ -1,0 +1,115 @@
+guide lions-road/alliance/human-solo/aerie-peak
+title Alterac and the Aerie Peak circuit
+levels 43-44
+zone Loch Modan
+faction Alliance
+folder Lion's Road 3.0 - Alliance solo 1-60
+version 4
+next lions-road/alliance/human-solo/lost-rigger
+
+step Ironforge
+  fly "Ironforge"
+
+step Prospector Stormpike
+  zone Ironforge
+  accept 525
+  train class optional
+
+step Flight to Southshore
+  goto 55.89,47.87 "Gryth Thurden"
+  fly "Southshore"
+
+step The Southshore magistrate
+  zone Hillsbrad Foothills
+  turnin 525
+  accept 537
+  accept 512
+  accept 500
+  turnin 95786
+
+step North road to Alterac
+  goto 55.50,16.60 "Pass into the mountains"
+
+step The Crushridge foothills
+  zone Alterac Mountains
+  collect 2843 x9 quest 500.1
+  tip The ordinary ogres and brutes carry knucklebones outside the fortified ruins.
+
+step Strahnbrad and the Syndicate camps
+  collect 3505 x7 quest 512.1
+  kill 2318 x4 quest 537.1
+  collect 3672 quest 537.2
+  tip Save 15 Silk Cloth for the outhouse quest in Searing Gorge. Pick up any missing pieces from the pirates at Lost Rigger Cove.
+
+step Perenolde's chest
+  collect 3706 x1 -- Search the chest behind Nagaz in the house.
+  accept 551 item 3706
+
+step Southshore
+  zone Hillsbrad Foothills
+  goto 55.50,16.60 "Road back to Southshore"
+  turnin 537
+  turnin 512
+  turnin 500
+  turnin 551
+  accept 554
+
+step The Hinterlands pass
+  goto 85.06,31.27 "Pass to Aerie Peak"
+
+step Aerie Peak
+  zone The Hinterlands
+  getfp "Aerie Peak"
+  accept 2988
+  accept 86620
+  accept 86615
+  accept 2880
+  train class optional only Warrior,Hunter
+
+step The satchel in Wildhammer Keep
+  collect 279171 quest 86615.1
+  turnin 86615
+
+step Gryphon eggs below the peak
+  collect 279229 x6 quest 86620.1
+  tip The eggs lie in the grass south and east of the keep.
+
+step The first two cages
+  interact 144066 quest 2988.1
+  interact 144067 quest 2988.2
+  collect 9259 x5 quest 2880.1
+
+step The third cage
+  interact 144068 quest 2988.3
+
+step Return to Aerie Peak
+  turnin 2880
+  turnin 2988
+  turnin 86620
+
+step Flight to Ironforge
+  fly "Ironforge"
+
+step Prospector Stormpike
+  zone Ironforge
+  turnin 554
+  train class optional
+
+step Return to the Ratchet inn
+  hearth "Ratchet"
+
+step Ratchet flight master
+  zone The Barrens
+  goto 63.12,37.11 "Ratchet flight master"
+  fly "Gadgetzan"
+
+step Water pouches on arrival in Gadgetzan
+  zone Tanaris
+  when onquest 1707
+  turnin 1707
+
+step Chief Engineer Bilgewhizzle
+  zone Tanaris
+  when onquest 1690
+  turnin 1690
+  accept 1691 only Alliance

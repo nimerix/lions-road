@@ -1,0 +1,152 @@
+guide lions-road/alliance/human-solo/shendralas
+title The pylons of Shen'dralas
+folder Lion's Road 3.0 - Alliance solo 1-60
+version 4
+faction Alliance
+levels 45-46
+zone Feralas
+next lions-road/alliance/human-solo/woodpaw
+
+step The northern road into Desolace
+  goto 45.45,2.82 "Road into Desolace" live
+  enter "Desolace"
+
+step The Valley of Bones
+  zone Desolace
+  goto 58.39,88.23 "Western entrance to the Valley of Bones" live
+  enter "Shen'dralas"
+
+step The western pylon
+  zone Shen'dralas
+  accept 92914 object 577959 -- Stay beside it until the western pylon counts.
+
+step The eastern pylon at Bristleback Retreat
+  when onquest 92914
+  when !complete 92914
+  keep phasing Approaching the eastern pylon gives credit for Strange Pylons.
+  goto 73.01,23.64 "Eastern pylon" live r 15
+  tip Check that both the western and eastern pylons count before heading south to the temple.
+
+step The temple pylon
+  complete 92914 @47.60,76.66 live -- Pass the central pylon on the temple's ground floor.
+
+step Liranne on the way to the overlook
+  when onquest 92914
+  when has 259461
+  accept 93568
+  turnin 93568
+
+step Evenshade's Overlook
+  turnin 92914
+  accept 96010
+
+step The north exit to Magram Village
+  goto 32.98,5.85 "Northern exit to Desolace" live
+  enter "Desolace"
+
+step The centaur fragments
+  zone Desolace
+  collect 255656 quest 96010.1 @68.06,78.90
+  collect 255657 quest 96010.2 @36.19,85.65
+
+step The pass back to the overlook
+  goto 58.39,88.23 "Western entrance to Shen'dralas" live
+  enter "Shen'dralas"
+
+step The recovered fragments
+  zone Shen'dralas
+  turnin 96010
+  accept 96018
+
+step Mordent's lost journal
+  when has 260347
+  accept 93644
+
+step The journal at Evenshade's Overlook
+  when onquest 93644
+  turnin 93644
+
+step The sieve on the temple's upper floor
+  collect 255662 quest 96018.1 @46.02,78.06 live
+
+step Mana from the rifts
+  goto 47.24,64.18 "Unstable Mana Rift" live
+  task "Carry the Mana Sieve through arcane bursts from the rifts until there are eight Coalesced Mana Crystals in your bags. Each pylon needs four."
+
+step Repair the eastern pylon first
+  use 271882 quest 96018.3 @73.62,23.07 live
+
+step The western pylon on the way back to Mordent
+  use 271882 quest 96018.2 @43.68,34.74 live
+
+step Mordent's account at the overlook
+  turnin 96018
+  accept 93016
+  talk 253471 quest 93016.1
+  turnin 93016
+  accept 93394
+
+step Liranne on the way back to the temple
+  when onquest 93394
+  when !turnedin 93568
+  when has 259461
+  accept 93568
+  turnin 93568
+
+step The magister in the temple
+  turnin 93394
+
+step The historian and the gardener
+  accept 99257
+  accept 93341
+
+step The Forlorn Gardens
+  complete 93341 @70.30,79.71 live -- Approach the pedestal in the stone shrine.
+
+step Mithera at the temple
+  turnin 93341
+  accept 93362
+  accept 93594
+
+step Flowers on the way to Woodwyrd
+  along until flowers
+  kill 254566 x4 quest 93362.1 @61.03,74.56 live
+  kill 254567 x4 quest 93362.2 @62.42,75.33 live
+  kill 254572 x20 quest 93362.3 @64.89,72.26 live
+
+step Woodwyrd in the gardens
+  turnin 93594
+  tip Cut through the flower beds on the way in. Walk over the marigolds to trample them.
+
+step The last flowers near Woodwyrd
+  label flowers
+  kill 254566 x4 quest 93362.1
+  kill 254567 x4 quest 93362.2
+  kill 254572 x20 quest 93362.3 -- Walk over the marigolds.
+
+step The guardian's heart at the western pylon
+  collect 286647 quest 99257.1 npc 252711 @46.38,39.13 live
+  tip Head northwest from the gardens. Bring both reports back to the temple together.
+
+step A collar from the prowlers
+  when !turnedin 93568
+  when has 259461
+  accept 93568
+
+step Liranne on the temple grounds
+  when onquest 93568
+  turnin 93568
+
+step Mithera at the temple
+  turnin 93362
+
+step Historian Biraxas inside the temple
+  turnin 99257
+
+step Leave the Valley of Bones by its western pass
+  goto 21.02,22.39 "Western exit to Desolace" live
+  enter "Desolace"
+
+step The road back to Feralas
+  zone Desolace
+  goto 40.91,90.72 "Southern road to Feralas" live

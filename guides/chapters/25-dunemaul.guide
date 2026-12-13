@@ -1,0 +1,163 @@
+guide lions-road/alliance/human-solo/dunemaul
+title The Dunemaul and Thistleshrub circuit
+levels 46-47
+zone Tanaris
+faction Alliance
+folder Lion's Road 3.0 - Alliance solo 1-60
+version 5
+next lions-road/alliance/human-solo/talrendis
+
+step Gadgetzan commissions
+  accept 992
+  accept 2605
+  accept 5863
+  accept 97536
+
+step Discard the experimental refuse
+  along until survey
+  use 278194 quest 97536.1 @39,29 -- Drop a load in open sand as you ride. Move clear of the pile before the next use.
+
+step Sandsorrow Watch
+  use 8584 quest 992.1 @39,29 -- Sample the pool and move away from the water.
+
+step Finish the refuse as you return to town
+  label survey
+  use 278194 quest 97536.1 @39,29 -- Empty all five loads away from town and other trash.
+
+step Survey results
+  turnin 97536
+  turnin 992
+  accept 82
+
+step The Noxious Lair
+  collect 8587 x5 quest 82.1
+
+step Pestlezugg and Fizzledowser
+  turnin 82
+  accept 10
+
+step A late report for Fizbuz
+  when onquest 95312
+  turnin 95312
+
+step Tazzik's dues if you still need the assignment
+  when turnedin 95312
+  when !onquest 95321
+  accept 95321 only Alliance
+
+step Tran'rek before leaving Gadgetzan
+  when level>=46
+  accept 3362
+
+step The Broken Pillar
+  turnin 3445
+  accept 3161
+  tip Wear the Gahz'ridian Detector while searching for ornaments.
+
+step Gahz'ridian ornaments
+  along until ruins
+  collect 8443 x30 quest 3161.1
+
+step The Gaping Chasm
+  collect 8593 quest 10.1 -- The surveying gear is inside the southern hive.
+
+step Dunemaul Compound
+  collect 278186 quest 97530.1 npc 5474 optional
+  kill 5474 x10 quest 5863.1
+  kill 5472 x10 quest 5863.2
+  tip Check the brutes and enforcers for the bangle as you go.
+
+step Gor'marok in the cave and the last ornaments in the ruins
+  label ruins
+  kill 12046 quest 5863.3
+  collect 8443 x30 quest 3161.1
+
+step Thistleshrubs among the dew collectors
+  when onquest 3362
+  along until thistles
+  kill 5490 x8 quest 3362.1
+  kill 5485 x8 quest 3362.2
+
+step Thistleshrub Valley
+  collect 8428 quest 2605.1
+  tip Loot the dew collectors for the gland. At level 46, favor level 49 rootshapers over level 50s.
+
+step The last thistleshrubs
+  label thistles
+  when onquest 3362
+  kill 5490 x8 quest 3362.1
+  kill 5485 x8 quest 3362.2
+  tip If the pulls are too hard, skip this step and keep the quest. Finish on the return from Nethergarde.
+
+step Tooga on the way to the port
+  when complete 3362
+  accept 1560
+
+step Escort Tooga past the Broken Pillar
+  when onquest 1560
+  turnin 3161 optional -- Give Marvon the ornaments as you pass. If the way is blocked, finish the escort first.
+  complete 1560 @66.58,25.67 -- Stay close to Tooga until he reaches Torta.
+  turnin 1560
+  tip Go north of the ogres, then east to Marvon at the Broken Pillar. Swing north of the Wastewander camps before heading east to Torta.
+
+step Tazzik on the way off the beach
+  when turnedin 1560
+  when onquest 95321
+  talk 260857 quest 95321.1
+  turnin 95321
+
+step The bangle at the port
+  when turnedin 1560
+  when complete 97530
+  collect 278186 x1 anywhere
+  turnin 97530
+
+step Steamwheedle with Tooga
+  when turnedin 1560
+  turnin 3520
+
+step Marvon's camp before the return to Gadgetzan
+  turnin 3161
+  collect 8593 quest 10.1 -- If you missed the surveying gear, check the southern hive before going back to town.
+
+step Gadgetzan
+  turnin 5863
+  turnin 2605
+  accept 2606
+  turnin 2606
+  accept 2641
+  vendor nearest
+
+step Tran'rek in Gadgetzan
+  when complete 3362
+  turnin 3362
+
+step Gadgetzan analysis
+  turnin 10
+  accept 110
+  turnin 110
+  accept 113
+  turnin 113
+
+step Speak to Tazzik
+  when !turnedin 1560
+  when onquest 95321
+  talk 260857 quest 95321.1
+
+step Tazzik's dues
+  when !turnedin 1560
+  when onquest 95321
+  turnin 95321
+
+step The ogres' bangle
+  when !turnedin 1560
+  when complete 97530
+  turnin 97530
+
+step Steamwheedle without the escort
+  when !turnedin 1560
+  turnin 3520
+
+step Leave the unfinished bounty
+  when onquest 97530
+  abandon 97530

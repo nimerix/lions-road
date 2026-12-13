@@ -1,0 +1,51 @@
+guide lions-road/alliance/human-solo/woodpaw
+title Rage Scar Vale and the Woodpaw hills
+levels 46-47
+zone Feralas
+faction Alliance
+folder Lion's Road 3.0 - Alliance solo 1-60
+version 4
+next lions-road/alliance/human-solo/dunemaul
+
+step The road south from Desolace
+  enter "Feralas"
+
+step Rage Scar hides
+  collect 18947 x10 quest 7733.1
+
+step The Woodpaw camp
+  turnin 4131
+  accept 4135
+
+step The Writhing Deep
+  turnin 4135
+  accept 4265
+  complete 4265 @72.13,63.84 -- Wait for Raschal to speak after the pod opens.
+
+step Thalanaar
+  goto 89.46,45.87 "Thalanaar flight master"
+  fly "Feathermoon"
+
+step Feathermoon Stronghold
+  turnin 7733
+
+step Ginro Hearthkindle
+  turnin 4265
+  accept 4266
+
+step Angelas and Shandris at level 46
+  when level>=46
+  accept 3445
+  turnin 4266
+
+step Shandris Feathermoon
+  when onquest 4266
+  turnin 4266
+
+step Angelas if the report brought you to 46
+  when !onquest 3445
+  when !turnedin 3445
+  accept 3445 only Alliance
+
+step Fly to Gadgetzan
+  fly "Gadgetzan"

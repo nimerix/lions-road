@@ -1,0 +1,63 @@
+guide lions-road/alliance/human-solo/talrendis
+title Talrendis Point and the western ruins
+folder Lion's Road 3.0 - Alliance solo 1-60
+version 5
+faction Alliance
+levels 46-47
+zone Tanaris
+next lions-road/alliance/human-solo/searing-gorge
+
+step The Ratchet inn
+  hearth "Ratchet"
+
+step Take the road north from Ratchet
+  zone The Barrens
+  goto 48.44,11.33 "Road into Ashenvale"
+
+step The bridge into Azshara
+  zone Ashenvale
+  goto 94.56,47.60 "Bridge into Azshara"
+
+step Talrendis Point
+  zone Azshara
+  tip From Ratchet, take the road north to the Mor'shan Rampart. Cross Ashenvale to the bridge into Azshara.
+  enter "Azshara"
+  getfp "Talrendis Point"
+  accept 88807
+  accept 89001
+
+step Loh'atu at the border
+  accept 5535
+  accept 5536
+
+step Mosshoof Runners between the ruins
+  along until mosshoof
+  collect 238463 x5 quest 89001.1 @20.40,65.15
+
+step The Shadowsong ruins
+  kill 6116 x6 quest 5535.1 @16.55,72.73
+  kill 6117 x6 quest 5535.2 @17.11,66.61
+  tip Loot Mosshoof Runners as you cross the grass between the ruins.
+
+step The western Spitelash camps
+  kill 6190 x8 quest 88807.1 @25.60,54.93
+  kill 6193 x8 quest 88807.2 @26.07,57.19
+  tip Pull a Screamer back from the next naga before it flees.
+
+step Mosshoof hides on the way into the Haldarr camp
+  label mosshoof
+  collect 238463 x5 quest 89001.1 @20.40,65.15
+  kill 6125 x6 quest 5536.1 @20.40,63.69
+  kill 6126 x2 quest 5536.2 @20.27,62.23
+  kill 6127 x2 quest 5536.3 @20.16,60.57
+
+step Sentinel Keldara
+  accept 88857
+  task "Protect Keldara as she leaves the Haldarr camp. Continue when Saving a Sentinel is complete in the quest log."
+
+step Berdun, Commander Truesong and Loh'atu
+  turnin 89001
+  turnin 88857
+  turnin 88807
+  turnin 5535
+  turnin 5536

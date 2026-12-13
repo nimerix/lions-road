@@ -1,0 +1,194 @@
+guide lions-road/alliance/solo-starts/shadow-voyage
+title Darnassus, Auberdine and the boat to Stormwind
+folder Lion's Road 3.0 - Alliance solo 1-60
+version 4
+faction Alliance
+race NightElf
+levels 10-11
+zone Teldrassil
+next lions-road/alliance/human-solo/westfall-farms
+
+# The bridge from Dolanaar to the Westfall border: Darnassus, the Rut'theran
+# and Auberdine boats, Forever's Stormwind Harbor ship, Stormwind's flight
+# path and Marshal Dughan's Westfall report.
+
+step Mydrannul at the Darnassus gates
+  zone Darnassus
+  enter "Darnassus"
+  accept 6344
+  tip The road west from Dolanaar ends at the city gates.
+
+step Class trainers in Darnassus
+  zone Darnassus
+  turnin 1684 only Warrior
+  accept 1683 only Warrior
+  turnin 2241 only Rogue
+  turnin 5629 only Priest
+  turnin 6103 only Hunter
+  turnin 922
+  train class optional
+
+step Hearth to Dolanaar for Vorlus
+  only Warrior
+  when onquest 1683
+  when bound "Dolanaar"
+  when !cooldown item 6948
+  hearth "Dolanaar"
+
+step Vorlus Vilehoof
+  only Warrior
+  zone Teldrassil
+  tip If your hearth is ready, start from Dolanaar and head west. Otherwise leave Darnassus by the east gate.
+  enter "Teldrassil"
+  collect 6805 quest 1683.1 npc 6128 @47.25,63.60
+
+step Return for Defensive Stance
+  only Warrior
+  zone Darnassus
+  enter "Darnassus"
+  turnin 1683
+  train class optional
+
+step Mathrengyl Bearwalker
+  only Druid
+  zone Darnassus
+  turnin 5925
+  accept 5921
+  tip Taking Moonglade teaches Teleport: Moonglade.
+
+step Teleport: Moonglade
+  only Druid
+  cast 18960 "Teleport: Moonglade"
+  enter "Moonglade"
+
+step Dendrite Starblaze in Nighthaven
+  only Druid
+  zone Moonglade
+  turnin 5921
+  accept 5929
+  tip Dendrite stands upstairs beside where the teleport lands.
+
+step The Great Bear Spirit
+  only Druid
+  zone Moonglade
+  complete 5929 @39.11,27.50
+  tip Talk the spirit through every line: the talk is the objective.
+
+step Back to Dendrite
+  only Druid
+  zone Moonglade
+  turnin 5929
+  accept 5931
+
+step Back to Dolanaar
+  only Druid
+  hearth "Dolanaar"
+
+step Darnassus for Mathrengyl
+  only Druid
+  zone Darnassus
+  enter "Darnassus"
+
+step Mathrengyl's next lesson
+  only Druid
+  zone Darnassus
+  turnin 5931
+  accept 6001
+
+step Mydrannul if you missed the delivery
+  zone Darnassus
+  when !onquest 6344
+  when !turnedin 6344
+  accept 6344
+
+step The portal to Rut'theran Village
+  zone Darnassus
+  keep door The portal at the city's western edge drops you to the coast.
+  goto 29.13,41.21 "Portal to Rut'theran Village"
+
+step Nessa Shadowsong
+  zone Teldrassil
+  turnin 6344
+  accept 6341
+
+step Vesprystus
+  zone Teldrassil
+  turnin 6341
+  accept 6342
+
+step The Auberdine boat
+  zone Teldrassil
+  keep boarding The ship crosses to Darkshore.
+  goto 54.79,97.17 "Boat to Auberdine" r 25
+
+step Laird in Auberdine
+  zone Darkshore
+  turnin 6342
+  getfp "Auberdine"
+
+step Lunaclaw at the Moonkin Stone
+  only Druid
+  zone Darkshore
+  use 15208 @43.50,45.97 "Sprinkle the Cenarion Moondust on the Moonkin Stone"
+  kill 12138
+  talk 12144 quest 6001.1
+  tip The stone sits in the nearer moonkin cave east of Auberdine; the spirit appears once Lunaclaw falls.
+
+step Back to Rut'theran
+  only Druid
+  zone Darkshore
+  goto 36.40,45.62 "Auberdine flight master"
+  fly "Rut'theran Village"
+
+step The portal to Darnassus again
+  only Druid
+  zone Teldrassil
+  keep door The glowing tree in Rut'theran lifts you to the city.
+  goto 55.87,89.34 "Portal to Darnassus"
+
+step Bear Form from Mathrengyl
+  only Druid
+  zone Darnassus
+  turnin 6001
+
+step The portal down
+  only Druid
+  zone Darnassus
+  keep door The portal at the city's western edge drops you to the coast.
+  goto 29.13,41.21 "Portal to Rut'theran Village"
+
+step The flight back to Auberdine
+  only Druid
+  zone Teldrassil
+  goto 58.40,93.93 "Rut'theran flight master"
+  fly "Auberdine"
+
+step The Stormwind ship
+  zone Darkshore
+  keep boarding Forever's ship sails from here to Stormwind Harbor.
+  goto 30.53,40.88 "Boat to Stormwind Harbor" r 25
+
+step Stormwind Harbor
+  zone Stormwind City
+  goto 21.78,56.86 "Arrive at Stormwind Harbor" live
+  enter "Stormwind City"
+
+step High Priestess Laurena
+  only Priest
+  zone Stormwind City
+  turnin 94775
+
+step Dungar Longdrink
+  zone Stormwind City
+  getfp "Stormwind"
+
+step Marshal Dughan in Goldshire
+  zone Elwynn Forest
+  enter "Elwynn Forest"
+  accept 109 npc 240
+  train class optional
+
+step The Westfall border
+  zone Westfall
+  goto 60.90,19.00 "The Elwynn border"
+  enter "Westfall"

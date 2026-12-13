@@ -1,0 +1,351 @@
+guide lions-road/alliance/human-solo/loch-modan
+title The Deeprun Tram and Loch Modan
+folder Lion's Road 3.0 - Alliance solo 1-60
+version 5
+faction Alliance
+levels 13-16
+zone Stormwind City
+next lions-road/alliance/human-solo/westfall-coast
+
+step The Dwarven District tram station
+  keep boarding Board the tram on the Stormwind platform for Ironforge.
+  tip Ride the tram to Tinker Town. Gnoarn is by the exit.
+  enter "Deeprun Tram"
+
+step The other end of the tram
+  enter "Ironforge"
+
+step Gnoarn by the tram exit
+  zone Ironforge
+  accept 2039
+
+step The Great Forge
+  getfp "Ironforge"
+
+step Eldrun in the Mystic Ward
+  only Dwarf,Shaman
+  zone Ironforge
+  accept 94449 npc 258098
+  train 258098 optional
+
+step The road out of Ironforge
+  zone Dun Morogh
+  enter "Dun Morogh"
+
+step Gol'Bolar Quarry
+  accept 432
+  accept 433
+
+step Rockjaws in the quarry
+  kill 1115 x6 quest 432.1
+  kill 1117 x10 quest 433.1
+
+step The quarry foremen
+  turnin 432
+  turnin 433
+
+step Bruegs at South Gate Outpost
+  only Dwarf,Shaman
+  when onquest 94449
+  zone Dun Morogh
+  turnin 94449 npc 257597
+  accept 94465 npc 257597
+
+step South Gate Pass to Loch Modan
+  zone Loch Modan
+  enter "Loch Modan"
+
+step The southern guard tower
+  tip Take the southern tunnel from Dun Morogh to the Valley of Kings.
+  accept 224
+  accept 267
+
+step Braldir on the hill
+  only Dwarf,Shaman
+  when onquest 94465
+  zone Loch Modan
+  turnin 94465 npc 257808
+  accept 94466 npc 257808
+
+step Stonesplinters in the valley
+  kill 1161 x10 quest 224.1
+  kill 1162 x10 quest 224.2
+  collect 2536 x8 quest 267.1
+
+step Return to the tower
+  turnin 224
+  turnin 267
+  accept 237
+
+step Skullthumpers and seers
+  collect 6652 quest 94466.2 npc 1166 @34.37,81.78 era optional only Dwarf,Shaman
+  kill 1163 x10 quest 237.1
+  kill 1166 x10 quest 237.2
+
+step A pouch from the Stonesplinter seers
+  only Dwarf,Shaman
+  when onquest 94466
+  zone Loch Modan
+  collect 6652 quest 94466.2 npc 1166 @34.37,81.78 era
+
+step Skullthumpers before returning to the tower
+  when level<14
+  level 14 grind 1163
+  tip The next cave has level 15-16 troggs. Count the report to Gravelgaw toward level 14.
+
+step Mountaineer Gravelgaw
+  turnin 237
+  accept 263
+
+step Before the deeper cave
+  when !onquest 418
+  when level<14
+  level 14 grind 1163
+
+# Earlier routes left the cave until after the excavation. Stay on the lake circuit
+# if you have already visited Thelsamar, especially during Daryl's timers.
+step Ylva at Stonesplinter Valley
+  skipto thelsamar when onquest 418
+  accept 86585
+
+step Call out Headsplitter
+  use 253247 "Banner of Ironforge" anywhere
+  kill 269185 quest 86585.1
+  tip Clear space around the banner first. Headsplitter can be level 17.
+
+step The southern cave at Stonesplinter Valley
+  kill 1197 x10 quest 263.1
+  kill 1164 x10 quest 263.2
+
+step The southern tower
+  turnin 263
+  turnin 86585
+
+step Thelsamar
+  label thelsamar
+  getfp "Thelsamar"
+  accept 418
+  accept 416
+  accept 1339
+  accept 436
+
+step Meat for the inn
+  along until sausages
+  collect 3172 x3 quest 418.1
+  collect 3173 x3 quest 418.2
+
+step Forest lurkers on the north road
+  along until ichor
+  collect 3174 x3 quest 418.3 npc 1195
+
+step Tunnel rats on the north road
+  along until silverstream
+  collect 3110 x12 quest 416.1
+
+step Grimand’s delivery at the northern guard tower
+  when onquest 353
+  turnin 353
+
+step Stormpike at the northern guard tower
+  turnin 1339
+  accept 1338
+  accept 307
+
+step Silver Stream Mine
+  label silverstream
+  collect 5026 quest 94466.1 npc 1174 @35.55,27.92 era optional only Dwarf,Shaman
+  collect 2640 x4 quest 307.1
+  collect 3110 x12 quest 416.1
+  tip The tunnel rats guarding the equipment also drop the ears.
+
+step Fire tar in Silver Stream Mine
+  only Dwarf,Shaman
+  when onquest 94466
+  zone Loch Modan
+  collect 5026 quest 94466.1 npc 1174 @35.55,27.92 era
+
+step Return the equipment to Stormpike
+  turnin 307
+
+step Spider ichor on the road down to the loch
+  label ichor
+  when !onquest 86614
+  when !turnedin 86614
+  collect 3174 x3 quest 418.3 npc 1195 @29.90,22.63 era
+
+step The fishing toolbox below the dam
+  accept 86614
+
+step Bingles east of the loch
+  turnin 2039
+  accept 2038
+
+# A 3.0.1 save with the wrench is already on the islands.
+step Marek at Farstrider Lodge before the islands
+  when onquest 2038
+  when !has 7343
+  accept 385
+  accept 86758
+  tip Leave Daryl's timed hunts for your return to the lodge.
+
+step Crocolisks and Daggerfang on the way to the tools
+  when onquest 2038
+  when onquest 385,86758
+  along until crocs
+  collect 2924 x5 quest 385.1 npc 1693
+  collect 2925 x6 quest 385.2 npc 1693
+  collect 279591 quest 86758.1 npc 270693
+
+step The trogg islands
+  collect 7376 quest 2038.4
+  collect 7346 quest 2038.3
+  collect 7345 quest 2038.2
+  collect 7343 quest 2038.1
+  tip Work from the blastencapper back to the wrench. If you took Marek's quests, loot crocolisks as you cross the water and watch for Daggerfang.
+
+step The last crocolisks on the way back to Bingles
+  label crocs
+  when onquest 2038
+  when onquest 385,86758
+  collect 2924 x5 quest 385.1 npc 1693 @51.19,34.87 era
+  collect 2925 x6 quest 385.2 npc 1693 @51.19,34.87 era
+  collect 279591 quest 86758.1 npc 270693 @55.77,38.98 era
+  tip Follow the water southeast to Bingles. Look for Daggerfang along the eastern shore.
+
+step Bingles' lost tools
+  turnin 2038
+
+step Marek's knife and skins before the timed hunts
+  when !onquest 257
+  when !turnedin 257
+  when complete 385
+  when complete 86758
+  turnin 385
+  turnin 86758
+
+step Marek if you missed the hunts before the islands
+  when !turnedin 385
+  when !onquest 86758
+  accept 385 only Alliance
+  accept 86758 only Alliance
+
+step Daryl at Farstrider Lodge
+  accept 257
+  tip You have 15 minutes to kill six buzzards and return.
+
+step Buzzards above the lodge
+  kill 1194 x6 quest 257.1
+
+step Daryl's timed challenge
+  turnin 257
+  accept 258
+  tip Daryl gives you 12 minutes to kill the boars and return. Save the shoreline for afterward.
+
+step Boars near the lodge
+  kill 1192 x5 quest 258.1
+  tip Loot the boars for Vidra as you go. Return to Daryl after five kills.
+
+step Daryl's five boars
+  turnin 258
+
+step Crocolisks if you took Marek's quests after the islands
+  when onquest 385,86758
+  collect 2924 x5 quest 385.1
+  collect 2925 x6 quest 385.2
+  collect 279591 quest 86758.1
+
+step Marek after the timed hunts
+  when onquest 385,86758
+  turnin 385 only Alliance
+  turnin 86758 only Alliance
+
+step Black bears on the way to the excavation
+  when level<15
+  level 15 grind 1188
+
+step Ironband's excavation
+  turnin 436
+  accept 297
+  accept 298
+
+step The lost excavation tools
+  collect 278049 x1
+  accept 86613
+
+step Stonesplinter diggers at the excavation
+  collect 2636 x8 quest 297.1
+  collect 278398 x6 quest 86613.1
+
+step Return the excavation tools
+  turnin 86613
+
+step Magmar's idols and the road west
+  label sausages
+  when onquest 297
+  turnin 297
+  collect 3172 x3 quest 418.1 npc 1191 @60.24,65.58 era
+  collect 3173 x3 quest 418.2 npc 1188 @58.44,69.06 era
+
+step The southern cave if you still have Gravelgaw's orders
+  when onquest 263
+  accept 86585 only Alliance
+  use 253247 "Banner of Ironforge" anywhere only Alliance
+  kill 269185 quest 86585.1 only Alliance
+  kill 1197 x10 quest 263.1 only Alliance
+  kill 1164 x10 quest 263.2 only Alliance
+  tip Clear space for the banner, then finish the troggs inside the cave.
+
+step The southern tower on the way back to Thelsamar
+  when onquest 263,86585
+  turnin 263 only Alliance
+  turnin 86585 only Alliance
+
+step Bears on the road back to Thelsamar
+  when level<16
+  level 16 grind 1188
+  tip Leave when the ready hand-ins cover the rest of the level.
+
+step Khara by the loch
+  turnin 86614
+
+step Last ingredients and Thelsamar deliveries
+  collect 3172 x3 quest 418.1 npc 1190 @37.19,39.90 era
+  collect 3174 x3 quest 418.3 npc 1195 @33.92,40.86 era
+  collect 3173 x3 quest 418.2 npc 1186 @37.21,52.83 era
+  turnin 418
+  turnin 416
+  turnin 298
+
+step Braldir’s fire sapta
+  only Dwarf,Shaman
+  when onquest 94466
+  zone Loch Modan
+  turnin 94466 npc 257808
+  accept 94467 npc 257808
+
+step The shrine above Braldir
+  only Dwarf,Shaman
+  when onquest 94467
+  zone Loch Modan
+  collect 6636 x1 anywhere -- Braldir gives you Fire Sapta when you hand him the pouch and tar.
+  use 6636 quest 94467.1 @31.96,64.42 era -- Drink the Fire Sapta at the shrine so you can see the elemental.
+  collect 6655 quest 94467.1 npc 5893 @31.96,64.42 era
+  turnin 94467 object 61934 @31.79,64.52 era
+  accept 94468 object 61934 @31.79,64.52 era
+
+step South Gate Pass to Bruegs
+  only Dwarf,Shaman
+  when onquest 94468
+  zone Loch Modan
+  goto 19.61,62.81 "Southern pass to Dun Morogh" era
+  enter "Dun Morogh"
+
+step The fire totem
+  only Dwarf,Shaman
+  when onquest 94468
+  zone Dun Morogh
+  goto 86.13,51.16 "South Gate Pass" era
+  turnin 94468 npc 257597
+
+step Back to Westfall
+  hearth "Sentinel Hill"

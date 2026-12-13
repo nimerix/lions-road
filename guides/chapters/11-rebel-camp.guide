@@ -1,0 +1,174 @@
+guide lions-road/alliance/human-solo/rebel-camp
+title Raven Hill to Nesingwary's expedition
+folder Lion's Road 3.0 - Alliance solo 1-60
+version 5
+faction Alliance
+levels 34-35
+zone Stranglethorn Vale
+next lions-road/alliance/human-solo/arathi-cove
+
+step Tigers and panthers on the way to the supplies
+  along until cats
+  kill 682 x10 quest 186.1
+  kill 736 x10 quest 191.1
+
+step Ears from both Bloodscalp camps
+  along until ears
+  collect 1519 x15 quest 189.1
+
+step The scavenged supplies
+  accept 97328
+  tip Loot Bloodscalp scavengers for ears as you approach.
+
+step The western cats
+  label cats
+  kill 682 x10 quest 186.1
+  kill 736 x10 quest 191.1
+
+step Crystal shards on the way to the coast
+  along until basilisks
+  collect 3918 x10 quest 605.1 npc 689
+
+step Raptors west of the river
+  kill 685 x10 quest 194.1
+
+step The first tablet at the southern ruins
+  collect 2005 quest 207.1
+  tip The axe throwers and shamans here also drop Bloodscalp ears.
+
+step Crystal Spine Basilisks
+  label basilisks
+  collect 3918 x10 quest 605.1 npc 689 @27.09,18.55 era
+
+step The second tablet on the shore
+  collect 2006 quest 207.2
+
+step The haunted island
+  complete 578 @20.79,23.15 era
+
+step The third tablet on the way to Zimmix
+  collect 2007 quest 207.3
+  accept 97329
+
+step The northern Bloodscalp ruins
+  zone Stranglethorn Vale
+  collect 277953 x8 quest 97328.1
+  collect 277957 quest 97329.1
+  tip Loot the trolls for the key and ears as you collect the shipments.
+
+step The last tablet and ears north of Zimmix
+  label ears
+  collect 2008 quest 207.4
+  collect 1519 x15 quest 189.1 npc 588 @23.43,12.37 era
+
+step Zimmix
+  turnin 97329
+  accept 97331
+
+step Out of the ruins
+  complete 97331 @26.80,11.40 era -- Escort Zimmix along the path you cleared.
+
+step Unfinished island and tablet work after the northern ruins
+  when onquest 207,578
+  complete 578 @20.79,23.15 era
+  collect 2006 quest 207.2
+  collect 2005 quest 207.1
+
+step Nesingwary's expedition
+  zone Stranglethorn Vale
+  turnin 194
+  accept 195
+  turnin 186
+  accept 187
+  turnin 191
+  accept 192
+
+step Wendel in the compound
+  accept 97047
+
+step Kurzen's cave
+  zone Stranglethorn Vale
+  kill 938 x10 quest 574.1
+  kill 941 x6 quest 574.2
+  collect 216616 quest 97047.1 npc 978
+  collect 216617 quest 97047.2
+  tip Subchiefs carry the cage key. Look for the uniform in a supply crate.
+
+step Wendel
+  turnin 97047
+  accept 97048
+
+step The Rebel Camp
+  zone Stranglethorn Vale
+  turnin 574
+  turnin 207
+  accept 205
+
+step Geologists on the way to Cozzle
+  collect 4106 x8 quest 213.1 npc 1096 @44.44,16.42 era
+
+step Level 35 before the lumber camp
+  when level<35
+  level 35 grind 1096
+  tip Foreman Cozzle is level 38. Stay with the geologists until 35.
+
+step The Venture Company lumber camp
+  collect 5851 x1 -- Foreman Cozzle carries the key to his footlocker.
+  collect 5852 quest 1182.1
+
+step Shadowmaw panthers south of the lumber camp
+  kill 684 x10 quest 192.1 @46.45,22.54 era
+
+step Lashtail raptors and elder tigers on the way back to camp
+  kill 686 x10 quest 195.1 @38.28,19.16 era
+  kill 1085 x10 quest 187.1
+  tip Hunt west through the raptors. Take any elder tigers as you go.
+
+step Nesingwary's expedition
+  turnin 195
+  accept 196
+  turnin 192
+  turnin 187
+  accept 188
+
+step Sin'Dall
+  collect 3879 quest 188.1
+
+step Cat mastery
+  turnin 188
+
+step Darkshire return
+  zone Stranglethorn Vale
+  when !cooldown item 6948
+  hearth "Darkshire"
+
+step Booty Bay flight from Darkshire
+  zone Duskwood
+  when zone "Duskwood"
+  goto 77.59,44.38 "Darkshire flight master" era
+  fly "Booty Bay"
+
+step Southern road to Booty Bay
+  zone Stranglethorn Vale
+  enter "Booty Bay"
+
+step Booty Bay hand-ins
+  zone Stranglethorn Vale
+  turnin 97328
+  turnin 97331
+  turnin 97048
+  turnin 575
+  accept 577
+  turnin 189
+  turnin 213
+  turnin 201
+  turnin 210
+  turnin 1182
+  turnin 578
+  accept 601
+  turnin 605
+  accept 600
+
+step The Salty Sailor Tavern
+  zone Stranglethorn Vale
+  sethome "Booty Bay"

@@ -1,0 +1,589 @@
+guide lions-road/alliance/human-solo/duskwood
+title Darkshire and Raven Hill
+folder Lion's Road 3.0 - Alliance solo 1-60
+version 5
+faction Alliance
+levels 20-24
+zone Duskwood
+next lions-road/alliance/human-solo/wetlands
+
+step The Darkshire flight master
+  getfp "Darkshire"
+
+step Scarlet Raven Tavern
+  sethome "Darkshire"
+  vendor nearest optional
+
+step The town hall
+  accept 56
+  accept 96139
+
+step Madame Eva's cottage
+  accept 101
+
+step The Carevin house
+  accept 163
+  accept 164
+  accept 165
+
+# This floor belongs only to the early pickup. Keep moving below 23.
+step Calor by the Carevin house
+  when level>=23
+  when !turnedin 173
+  when !onquest 173
+  level 23
+  accept 173
+
+step Skeleton fingers at Tranquil Gardens and on the way back
+  when onquest 101
+  along until cemetery
+  collect 2378 x10 npc 48
+
+step Black widow hatchlings on the cemetery road
+  when level>=22
+  along until cemetery
+  collect 1130 x5 npc 930 @77.81,58.35 era
+  collect 2251 x6 npc 930 @77.81,58.35 era
+
+step Tranquil Gardens Cemetery
+  kill 48 x8 quest 56.1
+  kill 203 x6 quest 56.2
+  tip Loot both kinds of skeleton for fingers. From level 22, loot hatchlings on the way out and back. Keep six legs for Chef Grual.
+
+step The night watch commander
+  turnin 56
+  accept 57
+
+step Calor if the cemetery brought you to level 23
+  label cemetery
+  when level>=23
+  when !turnedin 173
+  when !onquest 173
+  accept 173
+
+step Shadow weavers on the way to Watcher Dodds
+  when onquest 173
+  skipto dodds when level<25
+  kill 533 x6 quest 173.1 @61.94,52.05 era
+
+step Watcher Dodds
+  label dodds
+  kill 533 x6 quest 173.1 @61.94,52.05 era optional -- At 24, take lone shadow weavers on the road if you have Calor's quest.
+  accept 245
+
+step Black widow hatchlings on the road to Jitters
+  when level>=22
+  along until river
+  collect 1130 x5 npc 930 @34.65,59.10 era
+  collect 2251 x6 npc 930 @34.65,59.10 era
+
+step Raven Hill village
+  tip From level 22, loot lone black widow hatchlings on the way west for venom and legs. Save six legs for Chef Grual.
+  collect 281046 quest 96139.1
+  turnin 163
+  accept 5
+
+step Spiders on the way to Sven's camp
+  label river
+  along until spiders
+  collect 1130 x5 quest 101.2 npc 569 @13.02,50.98 era
+  collect 2251 x6 npc 569 @13.02,50.98 era
+  kill 539 x15 quest 245.1 @12.00,51.24 era
+
+step Skeleton fingers on both trips past Raven Hill
+  when onquest 101
+  along until shack
+  collect 2378 x10 npc 202 @14.53,47.91 era
+
+step Sven and Lars
+  tip From Jitters, head west to the river. Work north through the pygmy spiders and Green Recluses to Sven. Take Lars's quest before hunting wolves.
+  kill 202 x15 quest 57.2 optional -- From level 22, take lone skeletons on your path. Leave the rest for the Rot Blossoms.
+  kill 531 x15 quest 57.1 optional
+  turnin 164
+  accept 95
+  accept 226
+
+step Wolves around Raven Hill
+  kill 213 x12 quest 226.1
+  kill 565 x8 quest 226.2
+  tip Both kinds of spider drop venom and legs. Pick off any you pass while hunting wolves.
+
+step Lars's report
+  turnin 226
+
+step Last spiders along the river
+  label spiders
+  kill 539 x15 quest 245.1 @7.86,40.81 era
+
+step Any missing venom and legs east of the river
+  collect 1130 x5 quest 101.2 npc 569 @11.04,41.94 era
+  collect 2251 x6 npc 569 @11.04,41.94 era
+
+step Wolves outside Raven Hill
+  when level<22
+  level 22 grind 565
+
+step The hermit's shack
+  kill 531 x15 quest 57.1 optional
+  kill 202 x15 quest 57.2 optional
+  collect 1129 x10 quest 101.1 npc 3 @22.20,36.96 era optional
+  turnin 165
+  accept 148
+  tip Loot Flesh Eaters for fangs and any skeletons in your path for fingers. Save the main skeleton hunt for Smitts' Rot Blossoms.
+
+step Darkshire hearth
+  label shack
+  when !cooldown item 6948
+  hearth "Darkshire"
+
+step Chef Grual at the tavern
+  turnin 5
+  accept 93
+  turnin 93
+  accept 240
+
+step Madame Eva's thread and ledger
+  turnin 148
+  accept 149
+  accept 66
+
+step The totem if the ghouls dropped enough fangs
+  when onquest 101
+  skipto calor when !complete 101
+  turnin 101
+
+step Calor on the way to Blind Mary
+  label calor
+  when onquest 173
+  skipto mary when !complete 173
+  turnin 173
+  accept 221
+
+step Calor if the tavern or Madame Eva brought you to level 23
+  when onquest 149
+  when level>=23
+  when !turnedin 173
+  when !onquest 173
+  accept 173
+
+step Blind Mary's house
+  label mary
+  kill 202 x15 quest 57.2 @81.15,58.01 era optional -- Take any Skeletal Horrors you pass. Save the rest for the Rot Blossoms.
+  turnin 149
+  accept 154
+
+step Back to Madame Eva
+  kill 202 x15 quest 57.2 @81.15,58.01 era optional -- Loot any Skeletal Horrors in your path for fingers.
+  turnin 154
+  accept 157
+
+step The totem if you found the last fingers
+  when onquest 101
+  skipto farmhouse when !complete 101
+  turnin 101
+
+step Calor if you finished on the way back from Blind Mary
+  label farmhouse
+  when onquest 173
+  skipto returnwatch when !complete 173
+  kill 533 x6 quest 173.1 only Alliance
+  turnin 173
+  accept 221
+
+step Calor after returning the comb
+  when level>=23
+  when !turnedin 173
+  when !onquest 173
+  accept 173
+
+step Althea if the skeletons are done
+  label returnwatch
+  when onquest 57
+  skipto clerk when !complete 57
+  turnin 57
+  accept 58
+
+step Darkshire town hall on the way west
+  label clerk
+  turnin 96139
+  turnin 66
+  accept 67
+
+step Shadow weavers near the southern road
+  skipto stump when level<25
+  when onquest 173
+  kill 533 x6 quest 173.1 @65.48,69.13 era
+
+step Dark runners on the way to Sven's farm
+  when onquest 221
+  skipto stump when level<26
+  kill 205 x12 quest 221.1 @65.44,67.71 era
+
+step The farm south of the crossroads
+  label stump
+  kill 533 x6 quest 173.1 @65.48,69.13 era optional -- From level 24, take isolated shadow weavers by the road if you have Calor's quest.
+  turnin 95
+  accept 230
+
+step Watcher Dodds on the road west
+  turnin 245
+
+step Raven Hill village
+  turnin 240
+
+step Fingers and fangs from Jitters to Sven
+  when onquest 101
+  along until sentinelfirst
+  collect 2378 x10 npc 202 @20.56,47.92 era
+  collect 1129 x10 npc 3 @22.20,36.96 era
+
+step The hermit's thread
+  kill 202 x15 quest 57.2 @20.56,47.92 era optional
+  kill 531 x15 quest 57.1 @20.65,46.40 era optional
+  tip From Jitters, take lone skeletons on the way north, then loot Flesh Eaters for fangs. Finish the skeletons with the Rot Blossoms.
+  turnin 157
+  accept 158
+
+step Sven's book before crossing to Westfall
+  kill 604 x20 quest 58.1 @17.86,34.21 era optional
+  tip Loot Flesh Eaters for fangs on the way to Sven. From level 24, take lone plague spreaders for Althea. Leave the mausoleum for the next visit.
+  turnin 230
+  accept 262
+
+step Sentinel Hill before Moonbrook
+  when bound "Darkshire"
+  when has 6948
+  when !cooldown item 6948
+  label sentinelfirst
+  zone Westfall
+  tip Cross the river west of Sven's camp. You can hearth from the schoolhouse.
+  enter "Westfall"
+  turnin 143
+  accept 144
+  turnin 132
+  accept 135
+
+step The bridge to Moonbrook
+  when onquest 143,132
+  zone Westfall
+  goto 68.90,63.00 "Cross the river west to Westfall" era
+
+step Moonbrook schoolhouse
+  zone Westfall
+  turnin 67
+  accept 68
+
+step Gryan's reply and Wiley's note before the flight
+  skipto home when done sentinelfirst
+  zone Westfall
+  turnin 143
+  accept 144
+  turnin 132
+  accept 135
+
+step Hearth from Westfall to Darkshire
+  label home
+  when zone "Westfall"
+  when bound "Darkshire"
+  when has 6948
+  when !cooldown item 6948
+  hearth "Darkshire"
+  enter "Duskwood"
+
+step Flight from Sentinel Hill if still in Westfall
+  when zone "Westfall"
+  goto 56.57,52.67 "Sentinel Hill flight master" era
+  fly "Darkshire"
+
+step Madame Eva
+  zone Duskwood
+  turnin 262
+  accept 265
+
+step Madame Eva's totem on the return from Westfall
+  when onquest 101
+  skipto secondhunt when !complete 101
+  turnin 101
+
+step Calor if you finished the dark runners at the farm
+  label secondhunt
+  when onquest 221
+  skipto daltry when !complete 221
+  turnin 221
+
+step Calor on the way to the town hall
+  when onquest 173
+  skipto daltry when !complete 173
+  turnin 173
+  accept 221
+
+step Clerk Daltry
+  label daltry
+  turnin 68
+  accept 69
+  turnin 265
+  accept 266
+
+step Althea at the town hall
+  when onquest 58
+  skipto smitts when !complete 58
+  turnin 58
+
+step The Night Watch on the return from Westfall
+  when onquest 57
+  skipto smitts when !complete 57
+  turnin 57
+  accept 58
+
+step The tavern
+  label smitts
+  turnin 266
+  accept 453
+  turnin 158
+  accept 156
+
+step The river north of Darkshire
+  zone Elwynn Forest
+  goto 73.30,89.20 "Cross the river to Elwynn, then follow the road west to Goldshire" era
+  turnin 69
+  accept 70
+  collect 910 quest 70.1
+
+step Stormwind canals
+  zone Stormwind City
+  goto 73.34,90.73 "Enter Stormwind through the Valley of Heroes" era
+  turnin 70
+  accept 72
+  turnin 72
+  accept 74
+  train class optional only !Shaman
+  train 2485 optional only Mage -- Larimaine teaches Teleport: Stormwind from level 20.
+
+step Laurena's lesson in the cathedral
+  only Human,Priest
+  accept 5676
+  turnin 5676
+
+step Shaw in Old Town
+  zone Stormwind City
+  turnin 135
+  accept 141
+
+step Mathias Shaw's Westfall lead
+  only Rogue
+  accept 2360
+  tip Agent Kearnen waits near the Duskwood border. You will pass her from Raven Hill.
+
+step Eastvale Logging Camp
+  zone Elwynn Forest
+  goto 32.33,49.86 "Exit Stormwind through its main gate" era
+  turnin 74
+  accept 75
+  collect 921 quest 75.1
+  turnin 75
+  accept 78
+
+step Lakeshire bridge
+  zone Redridge Mountains
+  goto 8.95,71.90 "Follow the Elwynn road into Redridge" era
+  accept 128 only Alliance
+
+step Solomon and Osgood if you missed the forge
+  zone Redridge Mountains
+  when !onquest 126
+  when !turnedin 126
+  turnin 144
+  accept 145
+  accept 126 only Alliance
+
+step Martie if you missed her boar hunt
+  skipto champions when complete 126
+  accept 34
+
+step The boar west of the farm
+  collect 3631 quest 34.1
+  tip If you took the quest with the flowers, go straight to Bellygrub from the Elwynn road.
+
+step Martie Jainrose
+  turnin 34
+
+step Yowler in the northern hills
+  zone Redridge Mountains
+  collect 3614 quest 126.1
+
+step The Blackrock champions
+  label champions
+  zone Redridge Mountains
+  kill 435 x15 quest 128.1 @25.37,8.81 live
+  tip Leave Yowler’s canyon to the east and turn north into Render’s Camp. Take champions on the way west into Render’s Rock.
+
+step Martie's farm if you were already in the hills
+  when !turnedin 34
+  accept 34 only Alliance
+  collect 3631 quest 34.1 only Alliance
+  turnin 34 only Alliance
+
+step Solomon at Lakeshire town hall
+  turnin 144
+  accept 145
+
+step Verner Osgood
+  turnin 126
+
+step Back at the bridge
+  turnin 128
+
+step The return to Darkshire
+  when !cooldown item 6948
+  hearth "Darkshire"
+
+step Darkshire flight if the hearthstone is cooling
+  zone Redridge Mountains
+  when zone "Redridge Mountains"
+  goto 30.43,58.99 "Lakeshire flight master" era
+  fly "Darkshire"
+
+step The tavern and the town hall
+  zone Duskwood
+  turnin 78
+  accept 79
+
+# The muddy page is in hand only on this visit. Later kills on the road
+# to Raven Hill must not call the player back to town.
+step Madame Eva if the totem is ready
+  when onquest 79
+  when complete 101
+  turnin 101
+
+step Calor if you finished the dark runners
+  when onquest 79
+  when complete 221
+  turnin 221
+
+step Calor if you finished the shadow weavers
+  when onquest 79
+  when complete 173
+  turnin 173
+  accept 221
+
+step Althea if the plague spreaders are done
+  when onquest 79
+  when complete 58
+  turnin 58
+
+step Althea if you finished the skeletons before Redridge
+  when onquest 79
+  when complete 57
+  turnin 57
+  accept 58
+
+step The muddy page at the town hall
+  turnin 79
+  accept 80
+  turnin 145
+  turnin 80
+  accept 97
+  turnin 97
+  accept 98
+
+step Calor before the last trip west
+  when !turnedin 173
+  when !onquest 173
+  when level>=23
+  accept 173
+
+step Shadow weavers west of Darkshire
+  skipto jitters when level<25
+  when onquest 173
+  kill 533 x6 quest 173.1 @64.95,45.75 era
+
+step Dark runners west of Darkshire
+  skipto jitters when level<26
+  when onquest 221
+  kill 205 x12 quest 221.1 @66.31,44.84 era
+
+step Jitters' journal
+  label jitters
+  kill 533 x6 quest 173.1 optional
+  tip At 24, take lone shadow weavers on the road. Leave tough pulls for the return from Menethil.
+  turnin 453
+  accept 268
+
+step Rot Blossoms from the Night Watch skeletons
+  along until blossoms
+  collect 1598 x8 quest 156.1 @14.06,42.20 era
+
+step Raven Hill Cemetery
+  when onquest 57
+  tip Loot both kinds of skeleton for Rot Blossoms and any fingers you still need.
+  kill 531 x15 quest 57.1
+  kill 202 x15 quest 57.2
+
+step Last blossoms on the way to Sven
+  label blossoms
+  collect 1598 x8 quest 156.1 @14.06,42.20 era
+
+step Remaining fingers at Raven Hill
+  when onquest 101
+  collect 2378 x10 quest 101.3 npc 202 @14.06,42.20 era
+
+step Sven's camp
+  turnin 268
+  accept 323
+
+step Gryan at Sentinel Hill
+  zone Westfall
+  turnin 141
+  tip Cross the river west of Sven’s camp, then head to Sentinel Hill.
+
+step The water totem journey
+  only Dwarf,Shaman
+  zone Westfall
+  way water "Earn the Water Totem during the Wetlands circuit" either
+  way train "Train with Eldrun and skip the Water Totem trip" either
+  way continue "Continue straight to Thelsamar" either
+  note "The water trial includes journeys to Redridge, Ashenvale and Westfall and teaches Healing Stream Totem."
+
+step Sentinel Hill to the water totem trainer
+  only Dwarf,Shaman
+  when way water
+  zone Westfall
+  goto 56.57,52.67 "Sentinel Hill flight master" era
+  fly "Ironforge"
+
+step Eldrun’s call of water
+  only Dwarf,Shaman
+  when way water
+  zone Ironforge
+  accept 94494 npc 258098
+  train 258098 optional
+  goto 55.89,47.87 "Ironforge flight master" era
+  fly "Thelsamar"
+
+step Sentinel Hill to the shaman trainer
+  only Dwarf,Shaman
+  when way train
+  zone Westfall
+  goto 56.57,52.67 "Sentinel Hill flight master" era
+  fly "Ironforge"
+
+step Eldrun’s training stop
+  only Dwarf,Shaman
+  when way train
+  zone Ironforge
+  train 258098
+  goto 55.89,47.87 "Ironforge flight master" era
+  fly "Thelsamar"
+
+step Thelsamar from Sentinel Hill
+  only Dwarf,Shaman
+  when way continue
+  zone Westfall
+  goto 56.57,52.67 "Sentinel Hill flight master" era
+  fly "Thelsamar"
+
+step Thelsamar from Sentinel Hill
+  only !Shaman
+  zone Westfall
+  goto 56.57,52.67 "Sentinel Hill flight master" era
+  fly "Thelsamar"

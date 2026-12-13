@@ -1,0 +1,166 @@
+guide lions-road/alliance/human-solo/feralas
+title Feathermoon and the western shore
+levels 45-46
+zone Tanaris
+faction Alliance
+folder Lion's Road 3.0 - Alliance solo 1-60
+version 5
+next lions-road/alliance/human-solo/shendralas
+
+step From Tanaris into Thousand Needles
+  goto 50.68,24.29 "Road to the Shimmering Flats"
+
+step Mirage Raceway
+  zone Thousand Needles
+  turnin 1137
+
+step Scouts at the border
+  zone Feralas
+  goto 89.10,41.14 "Western road from Thousand Needles"
+  getfp "Thalanaar"
+  tip From Gadgetzan, cross the Shimmering Flats and follow the canyon west to Feralas.
+
+step Grimtotem camp
+  accept 2969
+
+step The sprite darter pen
+  use 12301 quest 2969.1 @67.27,46.67 -- Unlock the pen and protect the darters.
+
+step Kindal and Jer'kai
+  turnin 2969
+  accept 2970
+
+step Grimtotem camp
+  kill 7726 x12 quest 2970.1
+  kill 7725 x10 quest 2970.2
+  kill 7727 x6 quest 2970.3
+
+step Jer'kai Moonweaver
+  turnin 2970
+
+step The Feathermoon ferry
+  keep boarding The island stronghold is across the strait.
+  goto 43.13,42.76 "Feathermoon ferry"
+  tip On the way west, use the bramble on each dead Rogue Vale Screecher and speak to its spirit. Finish any missing spirits on the way back to the docks.
+
+step Feathermoon Stronghold
+  getfp "Feathermoon"
+  accept 2821
+
+step The cask from Powderfuse
+  when onquest 95219
+  turnin 95219
+
+step Shandris Feathermoon
+  accept 2866
+
+step Solarsal
+  turnin 2866
+  accept 2867
+
+step Shandris and Latronicus
+  turnin 2867
+  accept 3130
+  turnin 3130
+  accept 2869
+
+step Hatecrest ruins
+  collect 9247 x10 quest 2869.1
+
+step Latronicus Moonspear
+  turnin 2869
+  accept 2870
+
+step Lord Shalzaru's cave
+  collect 9248 quest 2870.1
+  tip The cave lies on the Isle of Dread, south of the stronghold.
+
+step The relic at the stronghold
+  turnin 2870
+  accept 4124
+  accept 2871
+  turnin 2871
+
+step Courier records
+  accept 2982
+  turnin 4124
+  accept 4125
+
+step Mainland shore
+  keep boarding The ferry returns to the Forgotten Coast.
+  goto 31.01,39.51 "Mainland ferry"
+
+step Zorbin at the mainland dock
+  accept 7721
+  accept 7003
+
+step Cores and residue on the way to the rowboat
+  along until shore
+  collect 18958 x10 quest 7721.1 @44.97,46.29 era
+  collect 18956 x15 quest 7003.1 @44.34,46.61 era
+
+step The courier's rowboat
+  use 18904 quest 7003.1 @44.34,46.61 era optional -- Shrink each giant from range before attacking it.
+  turnin 4125
+  accept 4127
+  tip Follow the shore south. Loot Sea Elementals and Sea Sprays for cores and zapped giants for residue.
+
+step Last cores and residue on the way north
+  label shore
+  collect 18958 x10 quest 7721.1 @45.33,63.58
+  use 18904 quest 7003.1 @46.78,57.88 era -- Shrink each giant before combat.
+  collect 18956 x15 quest 7003.1 @46.78,57.88 era
+  tip Turn east for Feral Scar Vale. Hand in both quests on the way to the ferry.
+
+step Feral Scar Vale on the way to the High Wilderness
+  collect 8973 x10 quest 2821.1 @55.48,55.07 era
+
+step High Wilderness ogres
+  kill 5240 x8 quest 2982.1
+  kill 5236 x8 quest 2982.2
+  kill 5232 x8 quest 2982.3
+  tip Save up to 15 Silk Cloth from the ogres for the outhouse in Searing Gorge. Move on after the last kill, even if you're short.
+
+step Last screecher spirits on the way to Zorbin
+  when onquest 3520
+  skipto zorbin when complete 3520
+  kill 5308 "Rogue Vale Screecher" @46.55,47.61 era
+  use 10699 anywhere -- Use the bramble on a fresh corpse.
+  talk 8612 quest 3520.1 @46.55,47.61 era -- Speak with each spirit until three count.
+
+step Zorbin before the ferry
+  label zorbin
+  turnin 7721
+  turnin 7003
+
+step Return ferry from the Forgotten Coast
+  keep boarding The next stop is Feathermoon Stronghold.
+  goto 43.13,42.76 "Feathermoon ferry" era r 25
+
+step Feathermoon quartermasters
+  turnin 2821
+  accept 7733
+  turnin 2982
+  turnin 4127
+  accept 4129
+  turnin 4129
+  accept 4130
+  turnin 4130
+  accept 4131
+
+step Mainland ferry for Rockbiter
+  keep boarding The trail to Rockbiter runs north from the mainland shore.
+  goto 31.01,39.51 "Forgotten Coast ferry" era r 25
+
+step Rockbiter
+  accept 2844
+
+step Shay Leafrunner
+  turnin 2844
+  accept 2845
+  collect 9189 quest 2845.1
+
+step Bring Shay back to Rockbiter
+  use 9189 anywhere optional -- Ring Shay's bell when she wanders away.
+  complete 2845 @42.33,21.85
+  turnin 2845

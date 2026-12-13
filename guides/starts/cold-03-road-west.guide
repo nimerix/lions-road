@@ -1,0 +1,100 @@
+guide lions-road/alliance/solo-starts/cold-road-west
+title Ironforge, the tram and the road to Westfall
+folder Lion's Road 3.0 - Alliance solo 1-60
+version 4
+faction Alliance
+race Dwarf, Gnome
+levels 10-11
+zone Dun Morogh
+next lions-road/alliance/human-solo/westfall-farms
+
+# The bridge from Kharanos to the Westfall border: Ironforge, the Deeprun
+# Tram, Stormwind's flight path and Marshal Dughan's Westfall report.
+
+step From the Ironforge gates to Senator Barin Redstone
+  zone Ironforge
+  enter "Ironforge"
+  turnin 291
+  tip The road north from Kharanos climbs to the city gates.
+
+step Gryth Thurden
+  zone Ironforge
+  getfp "Ironforge"
+
+step Class trainers in Ironforge
+  zone Ironforge
+  turnin 6086 only Hunter
+  turnin 1679 only Warrior
+  accept 1678 only Warrior
+  turnin 2218 only Rogue
+  turnin 1879 only Mage
+  accept 1715 only Warlock
+  accept 5639 only Dwarf,Priest
+  accept 94817 only Priest
+  accept 94778 only Priest
+  train class optional
+
+step Vejrek
+  only Warrior
+  zone Dun Morogh
+  enter "Dun Morogh"
+  collect 6799 quest 1678.1 npc 6113 @27.83,57.96
+
+step Return for Defensive Stance
+  only Warrior
+  zone Ironforge
+  enter "Ironforge"
+  turnin 1678
+  train class optional
+
+step Priest lessons
+  only Priest
+  zone Ironforge
+  turnin 5639 only Dwarf
+  turnin 94817
+
+step Senator Barin Redstone if you still have the report
+  zone Ironforge
+  when onquest 291
+  turnin 291
+
+step The Tinker Town tram station
+  keep boarding Board the tram in Tinker Town for Stormwind.
+  tip Leave the tram in the Dwarven District.
+  enter "Deeprun Tram"
+
+step Stormwind
+  enter "Stormwind City"
+
+step High Priestess Laurena
+  only Priest
+  zone Stormwind City
+  turnin 94778
+
+step Dungar Longdrink
+  zone Stormwind City
+  getfp "Stormwind"
+
+step Gakin in the Slaughtered Lamb
+  only Warlock
+  zone Stormwind City
+  turnin 1715
+  accept 1688
+
+step Surena at the pumpkin patch
+  only Warlock
+  zone Elwynn Forest
+  enter "Elwynn Forest"
+  collect 6810 quest 1688.1 @71.01,80.77
+  tip Keep the choker for your next Stormwind visit.
+
+step Marshal Dughan in Goldshire
+  zone Elwynn Forest
+  enter "Elwynn Forest"
+  accept 109 npc 240
+  train class optional
+
+step The Westfall border
+  zone Westfall
+  goto 60.90,19.00 "The Elwynn border"
+  enter "Westfall"

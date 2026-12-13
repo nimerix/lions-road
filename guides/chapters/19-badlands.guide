@@ -1,0 +1,160 @@
+guide lions-road/alliance/human-solo/badlands
+title Badlands prospectors
+folder Lion's Road 3.0 - Alliance solo 1-60
+version 4
+faction Alliance
+levels 43-44
+zone Riverglades
+next lions-road/alliance/human-solo/aerie-peak
+
+step Farholde Keep flight master
+  goto 60.59,81.57 "Farholde Keep flight master" live
+  fly "Thelsamar"
+
+step Ghak in Thelsamar
+  zone Loch Modan
+  accept 2500
+
+step The pass to the Badlands
+  goto 47.19,80.82 "Badlands pass"
+  enter "Badlands"
+
+step Ghak's fangs and gizzards along the road
+  zone Badlands
+  along until coyotes
+  collect 7846 x10 quest 2500.2
+  collect 7847 x5 quest 2500.1
+
+step Dorgaron on the border
+  accept 97617
+
+step Artifacts on both passes through the dig
+  when onquest 97617
+  along until garek
+  collect 278402 x8 npc 2739 @51.89,31.79
+
+step The crumpled map and the mining helmet
+  accept 720
+  collect 278403 quest 97617.2 @53.07,34.48
+  tip Loot any Shadowforge dwarves in your path. Wait until you have Ryedol's quest to hunt for his pick.
+
+step Ryedol and Sigrun at Hammertoe's dig
+  turnin 720
+  accept 719
+  accept 718
+
+step Ryedol's pick on the way to the crate
+  along until ryedol
+  collect 4616 quest 719.1
+
+step The excavation supply crate
+  collect 4629 quest 718.1
+
+step The dig on the way back to Ryedol
+  label ryedol
+  tip Loot the dwarves all the way back to Ryedol. Finish any missing artifacts with the troggs at Agmond's End.
+  collect 4616 quest 719.1
+
+step The prospectors' camp
+  turnin 719
+  turnin 718
+  accept 733
+
+step Garek above the Dustbelcher camps
+  label garek
+  accept 732
+
+step Martek and Rigglefuzz
+  turnin 1106
+  accept 1108
+  accept 703
+
+step Wings on the way to the western hills
+  along until coyotes
+  collect 3404 x4 quest 703.1
+
+step Ghak's stones during all three tests
+  along until bracers
+  collect 7848 x5 quest 2500.3 npc 2735
+
+step Lotwil's camp
+  accept 710
+
+step Lesser rock elementals west of Lotwil
+  collect 4626 x10 quest 710.1
+
+step Return the small shards to Lotwil
+  turnin 710
+  accept 711
+
+step Stone slabs northwest of Lotwil
+  collect 4627 x3 quest 711.1
+
+step Lotwil's greater elementals
+  turnin 711
+  accept 712
+
+step Coyotes and giant buzzards on the western road
+  label coyotes
+  collect 7846 x10 quest 2500.2 npc 2729 @16.86,65.69 era
+  collect 3404 x4 quest 703.1 @12.21,67.91
+  collect 7847 x5 quest 2500.1 @12.21,67.91
+  tip Giant buzzards drop both the wings for Rigglefuzz and the gizzards for Ghak.
+
+step Scrap from the Dustbelchers around the boss
+  along until scrap
+  collect 4630 x7 quest 733.1 npc 2716
+
+step Boss Tho'grun in the southern Dustbelcher camp
+  collect 4640 quest 732.1
+  tip Loot the wyrmhunters and maulers as you clear a path. Pull the boss away from the camp.
+
+step Finish the scrap before leaving the camp
+  label scrap
+  collect 4630 x7 quest 733.1 npc 2716 @12.20,76.05 era
+
+step The greater rock elementals
+  label bracers
+  collect 4628 x5 quest 712.1
+  collect 7848 x5 quest 2500.3 npc 2736 @13.32,84.08 era
+
+step Indurium at Agmond's End on the way east
+  collect 278404 quest 97617.3 @49.25,68.36
+  collect 278402 x8 quest 97617.1 @48.27,68.28
+  collect 5797 x10 quest 1108.1
+  tip The Stonevault troggs drop both indurium and artifacts.
+
+step Garek's sign
+  turnin 732
+
+step Sigrun's scrap metal
+  turnin 733
+
+step Return the recovered gear to Dorgaron
+  turnin 97617
+
+step Martek's indurium
+  turnin 1108
+  accept 1137
+
+step Rigglefuzz's wings
+  turnin 703
+
+step Lotwil's bracers
+  turnin 712
+
+step The western pass to Searing Gorge
+  goto 1.09,62.92 "Searing Gorge pass"
+  enter "Searing Gorge"
+
+step The road to Thorium Point
+  zone Searing Gorge
+  getfp "Thorium Point"
+  fly "Thelsamar"
+
+step Ghak's reagents
+  zone Loch Modan
+  turnin 2500
+
+step Thelsamar flight master
+  goto 33.94,50.79 "Thelsamar flight master"

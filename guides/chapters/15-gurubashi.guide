@@ -1,0 +1,119 @@
+guide lions-road/alliance/human-solo/gurubashi
+title The Gurubashi ruins and Booty Bay
+folder Lion's Road 3.0 - Alliance solo 1-60
+version 5
+faction Alliance
+levels 39-40
+zone Stranglethorn Vale
+next lions-road/alliance/human-solo/booty-bay
+
+step Booty Bay docks
+  turnin 669
+  accept 209
+  turnin 603
+  accept 610
+  accept 595
+
+step Duncan at the cove
+  turnin 595
+  accept 597
+  collect 4027 quest 610.1
+
+step The Mistvale gorillas
+  collect 3919 x5 quest 606.1
+
+step Phillipe at the docks
+  turnin 606
+  accept 607
+
+step First Mate Crazz
+  turnin 597
+  accept 599
+
+step Fleet Master Seahorn and Deeg
+  turnin 599
+  accept 604
+  accept 587
+  tip Save the pirate hunt for the trip to the Bloodsail charts after your mount decision.
+
+step Catelyn the Blade
+  turnin 610
+  accept 611
+
+# A 3.0.1 save at Catelyn can resume past the new dock visit.
+step Bloodsail reports before leaving Booty Bay
+  when !turnedin 599
+  turnin 597 only Alliance
+  accept 599 only Alliance
+  turnin 599 only Alliance
+
+step Sea Wolf MacKinley
+  turnin 607
+  accept 609
+
+step Stoley's debt before leaving MacKinley
+  when !onquest 576
+  when !turnedin 576
+  when level>=40
+  accept 2872
+
+step Dizzy One-Eye on the way out of town
+  accept 576
+  tip Save the eye hunt for the Bloodsail charts.
+
+step The jungle stalkers
+  kill 687 x10 quest 196.1 @27.60,50.28 era
+
+step The mining camp
+  collect 3917 x10 quest 600.1
+  tip Keep up to 20 Mageweave Cloth for Brother Lowley at Farholde Keep. The Skullsplitters and Bloodsail pirates also drop it.
+
+step Skullsplitter camps
+  tip The mystics and witch doctors can drop both fetishes and tusks.
+  collect 2466 x4 quest 205.1
+  collect 1524 x18 quest 209.1
+
+step Gazban at the Altar of the Tides
+  use 4027 quest 611.1 @24.96,23.58 era -- Use the blade at the underwater altar.
+  collect 4034 quest 611.1
+
+step Nesingwary's expedition
+  turnin 196
+
+step The Rebel Camp
+  turnin 205
+  accept 95786
+
+step Return to Booty Bay
+  when !cooldown item 6948
+  hearth "Booty Bay"
+
+step Baron Revilgaz and Kebok
+  turnin 611
+  turnin 209
+
+step Krazek before going downstairs
+  when level>=40
+  accept 2864
+
+step Crank Fizzlebub
+  turnin 600
+  accept 621
+
+step Mistvale giblets if you still have Shaky's request
+  when onquest 606
+  collect 3919 x5 quest 606.1
+  turnin 606
+
+step Shaky's payment on the way back into town
+  when turnedin 606
+  when !turnedin 607
+  accept 607
+  turnin 607
+
+step The Mistvale clearing
+  when level<40
+  level 40 grind 1557
+
+step Back to Booty Bay
+  enter "Booty Bay"

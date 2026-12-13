@@ -1,0 +1,195 @@
+guide lions-road/alliance/solo-starts/dolanaar
+title Dolanaar and the Teldrassil glades
+folder Lion's Road 3.0 - Alliance solo 1-60
+version 5
+faction Alliance
+race NightElf
+levels 6-10
+zone Teldrassil
+next lions-road/alliance/solo-starts/shadow-voyage
+
+# Original route from the CI reference data and the public Forever catalog's
+# Teldrassil quest list (https://www.wowhead.com/forever/zone=141).
+
+step Dolanaar
+  turnin 928
+  accept 929
+  turnin 2159
+  sethome "Dolanaar"
+  turnin 96630
+  turnin 5622 only Priest
+  accept 475
+  accept 997
+  accept 2438
+  accept 87288
+  train class optional
+
+step Zenn Foulhoof
+  accept 488
+
+step Fangs, feathers, silk and pelts east of Dolanaar
+  along until zennreturn
+  collect 3409 x3 quest 488.1
+  collect 3411 x3 quest 488.2
+  collect 3412 x3 quest 488.3
+  collect 280087 x6 quest 87288.1
+
+step The Starbreeze moonwell
+  collect 5639 quest 929.1
+
+step Gaerolas in Starbreeze Village
+  turnin 475
+  accept 476
+
+step Tallonkai's dresser
+  collect 8048 quest 2438.1
+
+step Fangs, feathers, silk and pelts
+  collect 3409 x3 quest 488.1
+  collect 3411 x3 quest 488.2
+  collect 3412 x3 quest 488.3
+  collect 280087 x6 quest 87288.1
+
+step Zenn's trophies
+  label zennreturn
+  turnin 488
+  accept 489
+
+step Dolanaar hand-ins
+  turnin 476
+  accept 483
+  turnin 2438
+  accept 932
+  turnin 87288
+  accept 487
+  turnin 929
+  accept 933
+
+step Fel cones along the southern roads
+  along until dolanaarreturn
+  collect 3418 x3 quest 489.1
+
+step Denalan at Lake Al'Ameth
+  turnin 997
+  accept 918
+  accept 919
+
+step Timberlings around the lake
+  collect 5168 x8 quest 918.1
+  collect 5169 x12 quest 919.1
+  tip Seeds drop from the timberlings; sprouts grow at the water's edge.
+
+step Denalan's seeds
+  turnin 918
+  turnin 919
+  accept 922
+
+step Lord Melenas in Fel Rock
+  collect 5221 quest 932.1
+
+step Gnarlpine ambushers on the Darnassus road
+  kill 2152 x6 quest 487.1
+
+step Sentinel Shayla Nightbreeze
+  accept 490
+
+step Gnarlpine fangs
+  along until fangsdone
+  collect 5220 x15 quest 490.1
+
+step Oben in Ban'ethil Barrow Den
+  accept 2541
+
+step A charm from the Gnarlpine shamans
+  along until oben
+  collect 8363 quest 2541.1
+
+step The Ban'ethil Barrow Den
+  collect 3405 quest 483.1
+  collect 3406 quest 483.2
+  collect 3407 quest 483.3
+  collect 3408 quest 483.4
+  tip The four chests sit in the den's lower chambers.
+
+step The remaining charm
+  collect 8363 quest 2541.1
+
+step Oben's fallen body
+  label oben
+  turnin 2541
+  accept 2561
+  kill 7318 quest 2561.1
+  use 8149 anywhere -- Use the charm on Rageclaw's body before returning to Oben.
+  turnin 2561
+
+step The Pools of Arlithrien
+  collect 5645 quest 933.1
+
+step Gnarlpine fangs
+  collect 5220 x15 quest 490.1
+
+step Shayla's bounty
+  label fangsdone
+  turnin 490
+
+step Fel cones
+  collect 3418 x3 quest 489.1
+
+step Elder nightsabers before returning to Dolanaar
+  when level<10
+  level 10 grind 2033
+  tip Leave as soon as the Dolanaar hand-ins and Zenn's cones cover the rest of level 9.
+
+step Dolanaar again
+  label dolanaarreturn
+  turnin 487
+  turnin 933
+  turnin 932
+  train class optional
+
+step Bearmantle before Zenn's cones
+  turnin 483
+  turnin 489
+
+step Level 10 if the hand-ins left you short
+  when level<10
+  level 10 grind 2033 -- Hunt Elder Nightsabers northwest of Dolanaar.
+
+step Class callers in Dolanaar
+  accept 5925 only Druid
+  accept 1684 only Warrior
+  accept 2241 only Rogue
+  accept 5629 only Priest
+  accept 94775 only Priest
+  accept 6063 only Hunter
+
+step Webwood Lurker
+  only Hunter
+  use 15921 quest 6063.1 @58.9,61.3
+
+step Dazalar's second beast
+  only Hunter
+  turnin 6063
+  accept 6101
+
+step Nightsaber Stalker
+  only Hunter
+  use 15922 quest 6101.1 @55.79,72.27 era
+
+step Dazalar's third beast
+  only Hunter
+  turnin 6101
+  accept 6102
+
+step Strigid Screecher
+  only Hunter
+  use 15923 quest 6102.1 @64.20,67.23 era
+
+step Dazalar's last lesson
+  only Hunter
+  turnin 6102
+  accept 6103
+
+step A pet of your own
+  only Hunter
+  task "Tame a beast of your level or lower."

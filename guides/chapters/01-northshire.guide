@@ -1,0 +1,179 @@
+guide lions-road/alliance/human-solo/northshire
+title Lion's Road 3.0 - Northshire Abbey
+folder Lion's Road 3.0 - Alliance solo 1-60
+version 4
+faction Alliance
+race Human
+levels 1-6
+zone Elwynn Forest
+next lions-road/alliance/human-solo/elwynn
+
+step Willem at the abbey gate
+  accept 783
+
+step Marshal McBride
+  turnin 783
+  accept 7
+
+step Willem's second errand
+  accept 5261
+
+step Eagan outside the abbey
+  turnin 5261
+  accept 33
+
+step Wolves and kobolds north of the abbey
+  collect 750 x8 quest 33.1
+  kill 6 x10 quest 7.1
+  collect 247834 optional
+  tip The wolf clearing borders the vermin camp.
+
+step Eagan's wolf meat
+  turnin 33
+
+step McBride's report
+  turnin 7
+  accept 15
+
+step A book among the spoils
+  when has 247834
+  accept 91741
+
+step Northshire library
+  when onquest 91741
+  turnin 91741
+  accept 92124
+  turnin 92124
+  accept 91743
+
+step The workers' stolen books
+  when onquest 91743
+  along until workers
+  collect 247839 x8 quest 91743.1
+
+step Workers outside Echo Ridge
+  tip Keep any stolen books that drop during McBride's two kobold hunts.
+  kill 257 x10 quest 15.1
+
+step Paxton's contact at the mine
+  when onquest 91743
+  skipto workers when !complete 91743
+  turnin 91743
+  accept 91745
+
+step McBride's orders for the mine
+  label workers
+  turnin 15
+  accept 21
+
+step Deputy Willem's bounty
+  accept 18
+
+step Kelsey at the mine mouth
+  when onquest 91745
+  turnin 91745
+  accept 91752
+
+step Stolen books inside Echo Ridge
+  when onquest 91743
+  along until mine
+  collect 247839 x8 quest 91743.1
+
+step Shinyfinder in the same tunnels
+  when onquest 91752
+  when level>=4
+  along until mine
+  collect 247886 quest 91752.1
+
+step Echo Ridge Mine
+  tip Shinyfinder Narf is a level 3 elite. For The Big Picture, take him at level 4 if you can isolate him. Otherwise leave after the laborers.
+  kill 80 x12 quest 21.1
+
+step McBride at the abbey
+  label mine
+  turnin 21
+  accept 54
+
+step Books recovered in the mine
+  when onquest 91743
+  when complete 91743
+  turnin 91743
+
+step Leave any missing volumes
+  when onquest 91743
+  abandon 91743
+
+step Leave the unfinished sack
+  when onquest 91752
+  when !complete 91752
+  abandon 91752
+
+step McBride's missing books
+  when complete 91752
+  collect 247886 quest 91752.1
+  turnin 91752
+  accept 91758
+
+step Drusilla at the abbey
+  only Warlock
+  accept 1598
+
+step The vineyard across the bridge
+  collect 752 x12 quest 18.1
+
+step The stolen tome at the vineyard
+  only Warlock
+  collect 6785 quest 1598.1
+
+step Return the tome to Drusilla
+  only Warlock
+  turnin 1598
+
+step Willem's two vineyard errands
+  turnin 18
+  accept 6
+  accept 3903
+
+step Milly by the stables
+  turnin 3903
+  accept 3904
+
+step Tordrin at the stables
+  when onquest 91758
+  turnin 91758
+  accept 91772
+
+step Milly's crates and Garrick's shack
+  collect 11119 x8 quest 3904.1
+  collect 182 quest 6.1
+
+step The last bandits at the vineyard
+  level 5 grind 38
+
+step The vineyard manifest
+  turnin 3904
+  accept 3905
+
+step Brother Neals and Willem at the gate
+  turnin 3905
+  turnin 6
+
+step A bed in Goldshire
+  accept 2158
+
+step The trail towards Goldshire
+  when onquest 91772
+  interact 563442 quest 91772.1
+
+step Marshal Dughan
+  turnin 54
+
+step Dughan's missing books
+  when onquest 91772
+  turnin 91772
+  accept 91775
+
+step The Lion's Pride Inn
+  turnin 2158
+  sethome "Goldshire"
+  train class optional

@@ -1,0 +1,255 @@
+guide lions-road/alliance/human-solo/westfall-farms
+title Sentinel Hill and the northern farms
+folder Lion's Road 3.0 - Alliance solo 1-60
+version 5
+faction Alliance
+levels 10-13
+zone Westfall
+next lions-road/alliance/human-solo/loch-modan
+
+step The Furlbrows at the Elwynn road
+  accept 36
+  accept 64
+  accept 151
+
+step Oats on the road to Saldean's farm
+  along until oats
+  collect 1528 x8 quest 151.1
+
+step Saldean's farm
+  turnin 36
+  accept 38
+  accept 22
+  accept 9
+
+step Okra and meat between farms
+  along until okra
+  collect 723 x8 quest 22.1
+  collect 729 x3 quest 38.1
+  collect 731 x3 quest 38.3
+  collect 732 x3 quest 38.4
+
+step Ozwin's harvester parts
+  accept 92909
+  tip From level 12, take lone watchers on the way to Ozwin. Save the main hunt for his parts quest. Loot okra and keep five Flasks of Oil for the lighthouse.
+
+step Gryan's Elwynn dispatch
+  when onquest 109
+  turnin 109
+
+step The tower on Sentinel Hill
+  accept 12
+  accept 102
+
+step Quartermaster Lewis
+  only Human
+  accept 6181
+
+step Thor's delivery
+  getfp "Sentinel Hill"
+  turnin 6181 only Human
+  accept 6281 only Human
+
+step Scout Galiaan on the way to the inn
+  accept 153
+  sethome "Sentinel Hill"
+
+step Alba at Sentinel Hill
+  accept 92742
+  accept 92744
+
+step Bandanas off the same Defias
+  along until northshore
+  when onquest 153
+  collect 829 x15 npc 504
+
+step Trappers and smugglers around the Molsen Farm well
+  tip Start on the Defias as you leave Sentinel Hill. Loot their red bandanas.
+  use 254545 quest 92742.2 @46.08,38.14 "Sample the Molsen well"
+  kill 504 x15 quest 12.1
+  kill 95 x15 quest 12.2
+
+step Furlbrow's farmhouse
+  collect 841 quest 64.1
+
+step Riverpaw camps north of Jangolode
+  collect 725 x8 quest 102.1
+
+step Murlocs on the north shore
+  label northshore
+  collect 254548 x7 quest 92744.1
+  collect 730 x3 quest 38.2
+  tip The same murlocs drop both the eyes and the gills.
+
+step Young goretusks and fleshrippers on the way to Jansen Stead
+  collect 723 x8 quest 22.1 npc 454 @56.92,16.10 era
+  collect 731 x3 quest 38.3 npc 454 @56.92,16.10 era
+  collect 729 x3 quest 38.1 npc 199 @55.21,17.64 era
+  tip Loot the same young goretusks for both livers and snouts on your way inland from the murlocs.
+
+step Oil from the rusty harvest golems
+  along until reports
+  collect 814 x5 npc 480 @57.09,20.08 era
+
+step Ozwin's springs from the same golems
+  when onquest 92909
+  along until reports
+  collect 255007 x14 npc 480 @57.09,20.08 era
+
+step Bandanas near the Jansen well
+  when onquest 153
+  along until okra
+  collect 829 x15 npc 481 @56.66,18.91 era
+
+step The well at Jansen Stead
+  use 254545 quest 92742.1 @56.62,18.69 "Sample the Jansen well"
+  tip Loot the rusty harvest golems for okra, oil and isosprings as you gather oats. More golems are on the way south.
+
+step The last oats on the way back to the Furlbrows
+  label oats
+  tip Loot any Defias Footpads you pass for missing red bandanas.
+  collect 1528 x8 quest 151.1
+  turnin 64
+  turnin 151
+
+step Last okra on the way south from the Furlbrows
+  label okra
+  collect 732 x3 quest 38.4 npc 480 @55.32,24.57 era
+  tip Sweep west through the rusty golems, then head south to Saldean's farm.
+
+step Gyrostabilizers on the way back to Saldean's farm
+  when onquest 92909
+  when level>=12
+  along until reports
+  collect 255010 x5 npc 114 @53.15,30.63 era
+
+step Harvest watchers if you reached level 14
+  when onquest 9
+  when onquest 22,38
+  skipto salma when level<14
+  kill 114 x20 quest 9.1 @53.15,30.63 era
+  collect 814 x5 npc 114 @53.15,30.63 era
+
+step Salma's stew and pie
+  label salma
+  kill 114 x20 quest 9.1 @53.15,30.63 era optional -- From level 12, take lone watchers on the way south. Finish on the return from Loch Modan.
+  turnin 22
+  turnin 38
+
+step Farmer Saldean beside Salma
+  label reports
+  when onquest 9
+  skipto ozwin when !complete 9
+  turnin 9
+
+step Ozwin if the golems dropped all the parts
+  label ozwin
+  when onquest 92909
+  skipto molsen when !complete 92909
+  collect 255007 x14 quest 92909.1
+  collect 255010 x5 quest 92909.2
+  turnin 92909
+
+step The fields around Molsen Farm
+  label molsen
+  level 12 grind 504
+
+# On this short trip a hearth goal tells the player to walk. The inn
+# puts you beside Alba and the next hearth is after Loch Modan.
+# The cooldown can start before the game reports the new location.
+step Hearthstone for Sentinel Hill
+  label ready
+  when !cooldown item 6948
+  note "If you hearth, start with Alba. On foot, start with Gryan."
+
+step Hearth to Alba at Sentinel Hill
+  label landed
+  when done ready
+  when onquest 12
+  when bound "Sentinel Hill"
+  when has 6948
+  use 6948 anywhere optional
+  enter "Sentinel Hill"
+  tip Use your Hearthstone or skip this step to walk.
+
+step Alba beside the inn
+  label inn
+  when onquest 12
+  skipto scout when !done landed
+  turnin 92742
+  turnin 92744
+  accept 92745
+
+step Scout Galiaan on the way to the tower
+  label scout
+  when done inn
+  skipto tower when !complete 153
+  turnin 153
+
+step Militia report at Sentinel Hill
+  label tower
+  turnin 12
+  accept 13
+  turnin 102
+
+step Bandanas for Scout Galiaan
+  when !done inn
+  skipto alba when !complete 153
+  turnin 153
+
+step Alba's water samples on foot
+  label alba
+  when !done inn
+  turnin 92742
+  turnin 92744
+  accept 92745
+
+# Keep a shared arrival after both sets of reports. Otherwise accepting
+# the mine quest at the inn can end this chapter before the tower.
+step Flight for Stormwind
+  when !zone "Stormwind City"
+  when !turnedin 6281
+  keep boarding Fly from Sentinel Hill to Stormwind after both sets of reports.
+  fly "Stormwind"
+
+step Osric in Old Town
+  only Human
+  zone Stormwind City
+  turnin 6281
+  accept 6261
+
+step The schedule for Mathias Shaw
+  only Rogue
+  when onquest 2206
+  turnin 2206
+
+step Dungar's return crate
+  only Human
+  turnin 6261
+  accept 6285
+
+step Training in Stormwind
+  zone Stormwind City
+  train class optional
+
+step The lake sample for Jennea
+  only Mage
+  when onquest 1861
+  turnin 1861
+
+step Gakin's choker
+  only Warlock
+  when onquest 1688
+  turnin 1688
+  accept 1689
+
+step The summoning circle below the Slaughtered Lamb
+  only Warlock
+  when onquest 1689
+  use 6928 anywhere
+  kill 5676 quest 1689.1 @39.09,84.37
+
+step Gakin's voidwalker lesson
+  only Warlock
+  when onquest 1689
+  turnin 1689

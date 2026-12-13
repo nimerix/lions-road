@@ -1,0 +1,179 @@
+guide lions-road/alliance/human-solo/winterspring
+title Starfall and Winterfall Village
+levels 53-55
+zone Winterspring
+faction Alliance
+folder Lion's Road 3.0 - Alliance solo 1-60
+version 5
+next lions-road/alliance/human-solo/hyjal
+
+step Donova at the hot springs
+  when !onquest 4842
+  when !turnedin 4842
+  turnin 980
+  accept 4842
+
+step The missing parachutist
+  accept 92094
+  tip Wennzut is south of the hot springs. You will find his brother on the mountain.
+
+# A carried hunt from Felwood must not advance the route past Wennzut.
+# Retain the original camp, cauldron and fur steps for older saves.
+step Earlier arrivals in Winterspring
+  when !turnedin 6603
+  when !onquest 5082
+  getfp "Everlook"
+  accept 6603
+  accept 6604
+  accept 3783 only Alliance
+  tip Pick these up here if you reached Winterspring before the new Everlook stop.
+
+step Donova's Winterfall report
+  when onquest 6603
+  turnin 6603
+
+step The western camp assignment
+  when turnedin 6603
+  when !onquest 5082
+  when !turnedin 5082
+  accept 5082 only Alliance
+
+step Western Winterfall camps
+  when onquest 5082
+  kill 7442 x8 quest 5082.1 only Alliance
+  kill 7440 x8 quest 5082.2 only Alliance
+  kill 7441 x8 quest 5082.3 only Alliance
+  tip Den watchers also count for Salfa. Pathfinders and totemics count for Donova.
+
+step A discarded firewater flask
+  when !turnedin 5083
+  when !onquest 5083
+  collect 12771 x1 -- Winterfall furbolgs can drop the empty flask.
+  accept 5083 item 12771 only Alliance
+
+step Donova's Winterfall hunt
+  when onquest 5082
+  turnin 5082 only Alliance
+
+step Donova's hot springs
+  when onquest 5083
+  turnin 5083 only Alliance
+
+step Donova’s errand to the Deadwood cauldron
+  when turnedin 5083
+  when !turnedin 5084
+  when !onquest 5084
+  accept 5084 only Alliance
+
+step Felpaw Village
+  when onquest 5084
+  zone Felwood
+  goto 67.93,4.70 "Timbermaw tunnel exit"
+  turnin 5084 only Alliance
+
+step Mystery Goo from the Deadwood cauldron
+  when turnedin 5084
+  when !turnedin 5085
+  when !onquest 5085
+  accept 5085 only Alliance
+
+step Chieftain Bloodmaw
+  when onquest 87346
+  collect 236631 quest 87346.1 only Alliance -- Isolate Chieftain Bloodmaw in the middle of Felpaw Village.
+
+step Gorn One Eye inside Timbermaw Hold
+  when onquest 87346
+  turnin 87346 only Alliance
+
+step A Winterfall totem for Kernda
+  when rep "Timbermaw Hold" Neutral
+  when has 20742
+  accept 8471 item 20742 only Alliance
+
+step The Winterfall totem
+  when onquest 8471
+  turnin 8471 only Alliance
+
+step Donova at Frostfire Hot Springs
+  when onquest 5085
+  zone Winterspring
+  goto 27.96,34.56 "Timbermaw tunnel exit"
+  turnin 5085 only Alliance
+
+step Toxic Horrors from Donova
+  when turnedin 5085
+  when !turnedin 5086
+  when !onquest 5086
+  accept 5086 only Alliance
+
+step Irontree Woods
+  when onquest 5086
+  skipto droplets when complete 5086
+  zone Felwood
+  goto 67.93,4.70 "Timbermaw tunnel exit"
+  collect 12822 x3 quest 5086.1 only Alliance
+
+step The tunnel back to the springs
+  when zone "Felwood"
+  zone Winterspring
+  goto 27.96,34.56 "Winterspring exit" era
+  enter "Winterspring"
+
+step Donova at Frostfire Hot Springs
+  label droplets
+  when onquest 5086
+  zone Winterspring
+  turnin 5086 only Alliance
+
+step Winterfall Runners from Donova
+  when turnedin 5086
+  when !turnedin 5087
+  when !onquest 5087
+  accept 5087
+
+step Winterfall runners while you are at the springs
+  when level>=54
+  when onquest 5087
+  collect 12829 quest 5087.1
+  turnin 5087
+  tip The runners are level 57. Pull one away from the others.
+
+step Starfall Village
+  turnin 6604
+  accept 4861
+  turnin 5249
+  accept 5244
+  turnin 5244
+  accept 5245
+
+step The Ice Thistle on the Starfall road
+  when onquest 3783
+  collect 12366 x10 quest 3783.1 npc 7458 only Alliance
+  tip Hunt the yetis between Starfall and Everlook. Save the cave for Umi's second trip.
+
+step Everlook
+  when onquest 3783
+  turnin 3783 only Alliance
+
+step Umi’s next yeti hunt
+  when turnedin 3783
+  when !turnedin 977
+  when !onquest 977
+  accept 977 only Alliance
+
+step Shardtooth maulers west of Everlook
+  when level<55
+  level 55 grind 7443
+  tip Alternate level 54-56 maulers with yetis and raging owlbeasts on the Starfall road. Leave the level 58 patriarchs and furbolgs for 55.
+
+step Ice Thistle Hills
+  collect 12367 x2 quest 977.1 only Alliance
+
+step Winterfall Village
+  kill 7439 x8 quest 8464.1
+  kill 7440 x8 quest 8464.2
+  kill 7438 x8 quest 8464.3
+
+step Umi's horns
+  when onquest 977
+  turnin 977 only Alliance

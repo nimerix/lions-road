@@ -1,0 +1,171 @@
+guide lions-road/alliance/human-solo/azshara
+title The Legashi camps and the ruins of Eldarath
+folder Lion's Road 3.0 - Alliance solo 1-60
+version 4
+faction Alliance
+levels 51-52
+zone The Barrens
+next lions-road/alliance/human-solo/felwood
+
+step The Talrendis flight from Ratchet
+  goto 63.12,37.11 "Ratchet flight master"
+  fly "Talrendis Point"
+
+step Commander Truesong at Talrendis Point
+  zone Azshara
+  accept 88821
+  accept 88809
+  accept 88812
+
+step The Blackmaw scout at the edge of Eldarath
+  accept 86746
+
+step Legashi on the way to Kim'jael
+  along until legashi
+  kill 6200 x5 quest 86746.1 @51.42,18.25 era
+  kill 6201 x5 quest 86746.2 @50.79,17.63 era
+  kill 6202 x5 quest 86746.3 @50.07,19.56 era
+
+step Kim'jael above the Thalassian camp
+  accept 3601
+  tip Kill the Legashi you pass going up. Finish the rest when you come back with the equipment.
+
+step The Thalassian supply crates
+  collect 10717 quest 3601.1
+  collect 10715 quest 3601.2
+  collect 10722 quest 3601.3
+  collect 10718 quest 3601.4
+  tip Open the scattered crates for each of the four belongings.
+
+step The ridge over the camp
+  turnin 3601
+  accept 5534
+
+step Finish the western Legashi camp and report to Ekkal
+  label legashi
+  kill 6200 x5 quest 86746.1 @51.42,18.25 era
+  kill 6201 x5 quest 86746.2 @50.79,17.63 era
+  kill 6202 x5 quest 86746.3 @50.07,19.56 era
+  turnin 86746
+  tip Hand Ekkal any sets of five Severed Legashi Horns. His next scout report requires Neutral standing with Timbermaw Hold.
+
+step Naga on the way down to the strand
+  along until runes
+  collect 13815 quest 5534.1 @44.37,53.93
+  collect 280608 x12 quest 88809.1 @39.76,58.60
+
+step Saria on the Shattered Strand
+  turnin 88821
+  accept 88917
+
+step Lady Sesspira's patrol
+  collect 238345 @37.42,51.82 -- Kill Lady Sesspira for the key. Clear the room before opening her hoard.
+
+step Sesspira's hoard
+  collect 238347 quest 88917.1 @40.99,50.56
+  tip Loot sirens and myrmidons for both the rune and relics. Serpent guards also drop relics.
+
+step The runes and the naga
+  label runes
+  use 10445 quest 3449.2 @39.56,50.25 -- Take the rubbing at Jin'yael.
+  use 10445 quest 3449.1 @36.91,53.17 -- Take the rubbing at Beth'Amara.
+  use 10445 quest 3449.3 @39.36,55.48 -- Take the rubbing at Markri.
+  collect 280610 quest 88809.2 @36.57,57.11
+  collect 13815 quest 5534.1 @44.37,53.93
+  collect 280608 x12 quest 88809.1 @39.76,58.60
+
+step Saria's tablets
+  turnin 88917
+  accept 88884
+
+step The three shrines on Southridge Beach
+  collect 238244 quest 88884.1 @49.17,49.58
+  collect 238245 quest 88884.2 @48.85,55.20
+  collect 238246 quest 88884.3 @50.00,63.79
+  use 10445 quest 3449.4 @42.38,64.15 -- Take the rubbing at Sael'hai.
+
+step Back up the beach
+  turnin 88884
+  accept 89037
+  tip Follow the path west of Saria up the cliff, then ride north.
+
+step Ekkal if you still have the Legashi report
+  when onquest 86746
+  turnin 86746
+
+step Kim'jael's rune
+  turnin 5534
+
+step The Tower of Eldara
+  collect 238385 quest 89037.1 @89.23,30.95
+  tip Follow the northern peninsula to the tower. Pull the orange murloc Razorgill away from the others on the beach.
+
+step Saria's expedition to Ravencrest
+  turnin 89037
+  accept 89038
+
+step Southridge Beach below Saria's camp
+  when level<52
+  level 52 grind 247470
+  tip The Ravencrest naga reach level 55, as does the last fight of this chain. The burrowers and Spitelash myrmidons on the beach are level 50-51.
+
+step Spitelash naga by the power stones
+  along until ravencrest
+  kill 7885 x5 quest 88812.1 @66.04,77.08 era
+  kill 7886 x5 quest 88812.2 @66.21,77.80 era
+
+step The first power stone
+  use 238449 quest 88812.3 @66.10,77.20 -- Turn left before the bridge and use the Nullifying Ward at the stone.
+
+step The bridge to Ravencrest
+  use 238449 quest 88812.4 @70.60,81.40
+
+step Ravencrest Monument
+  label ravencrest
+  kill 7885 x5 quest 88812.1
+  kill 7886 x5 quest 88812.2
+  use 238449 quest 88812.5 @66.00,91.00
+  collect 238517 quest 89038.1 @71.24,89.51
+
+step The island landing pad
+  goto 77.81,91.40 "Xiggs's landing pad"
+  use 10444 anywhere -- Signal the pilot from the helipad.
+  turnin 3449
+  accept 3461
+
+step The Shattered Strand
+  turnin 89038
+  accept 89053
+
+step Saria's last discovery
+  kill 239831 quest 89053.1 @50.56,42.70 -- Stay with Saria. Defeat her when she turns hostile, then inspect the knapsack.
+  turnin 89053
+  accept 89470
+
+step Talrendis Point
+  turnin 88812
+  turnin 88809
+  turnin 89470
+
+step One last pass through Eldarath
+  when turnedin 88809
+  when turnedin 88812
+  when turnedin 89470
+  way krellian "Return to Eldarath for Warlord Krellian" either
+  way felwood "Leave for Felwood now" either
+  note "Krellian is level 55. Skip the return trip if you struggle with enemies three levels above you."
+
+step The Head of the Serpent
+  when way krellian
+  accept 88813
+
+step Warlord Krellian
+  when way krellian
+  when onquest 88813
+  collect 238057 quest 88813.1 npc 8408
+  tip Clear one side of the ruins before pulling the warlord.
+
+step Commander Truesong
+  when way krellian
+  when onquest 88813
+  turnin 88813

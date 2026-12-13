@@ -1,0 +1,236 @@
+guide lions-road/alliance/solo-starts/kharanos
+title Kharanos and the Dun Morogh valleys
+folder Lion's Road 3.0 - Alliance solo 1-60
+version 5
+faction Alliance
+race Dwarf, Gnome
+levels 6-10
+zone Dun Morogh
+next lions-road/alliance/solo-starts/cold-road-west
+
+# Original route from the CI reference data and the public Forever catalog's
+# Dun Morogh quest list (https://www.wowhead.com/forever/zone=1).
+
+step Kharanos
+  turnin 420
+  accept 98322
+  turnin 96628
+  accept 98321
+  accept 400
+  accept 384
+  turnin 2160
+  accept 99158
+  buy 2894 npc 1247
+  sethome "Thunderbrew Distillery"
+  train class optional
+
+step Ribs on the way to Steelgrill's Depot
+  along until kharanosribs
+  collect 2886 x6 quest 384.1 -- Save the boar meat too.
+
+step Steelgrill's Depot
+  accept 317
+  accept 313
+  accept 5541
+  turnin 400
+
+step Boar and bear parts on the way east
+  along until kharanosribs
+  collect 769 x4 quest 317.1
+  collect 6952 x2 quest 317.2
+
+step Father Gavin at Misty Pine Refuge
+  turnin 99158
+  accept 99159
+
+step Firewood around the refuge
+  collect 286339 x14 quest 99159.1
+
+step Father Gavin's next tasks
+  turnin 99159
+  accept 99160
+  accept 99162
+
+step Ice elementals near the refuge
+  kill 276003 x10 quest 99160.1
+
+step Father Gavin
+  turnin 99160
+  accept 99161
+
+step Avala
+  collect 286325 quest 99161.1
+
+step Father Gavin on the way back
+  turnin 99161
+
+step The fallen mountaineers
+  collect 286358 quest 99162.3
+  collect 286360 quest 99162.1
+  collect 286359 quest 99162.2
+
+step Back at Misty Pine Refuge
+  turnin 99162
+
+step Boar and bear parts
+  collect 769 x4 quest 317.1
+  collect 6952 x2 quest 317.2
+  collect 2886 x6 quest 384.1
+
+step Pilot Bellowfiz
+  turnin 317
+  accept 318
+
+step Ragnar's ribs
+  label kharanosribs
+  accept 412
+  turnin 384
+  accept 287
+
+step Mountaineer Gretchen and the ammo crate
+  turnin 98322
+  accept 98319
+  collect 13850 quest 5541.1
+
+step Hegnar Rumbleshot
+  turnin 5541
+
+step Brewnall Village
+  accept 98326
+  turnin 318
+  accept 319
+  accept 315
+
+step Bears, boars and leopards west of Kharanos
+  along until brewnallreturn
+  kill 1196 x6 quest 319.1
+  kill 1127 x8 quest 319.2
+  kill 1201 x8 quest 319.3
+
+step Shimmerweed on the way to the den
+  when onquest 315
+  along until ridge
+  collect 2676 x6
+
+step The Grizzled Den
+  collect 2671 x8 quest 313.1
+  collect 280413 x8 quest 98321.1
+  complete 98319
+  collect 280426 quest 98326.1
+  tip Mountaineer Cornelius is inside the den.
+
+step Gretchen's report as you leave the den
+  turnin 98319
+  accept 98323
+
+step Flintfire's shipment on the way to Shimmer Ridge
+  turnin 98321
+
+step Headhunters on the way back to Brewnall
+  along until brewnallreturn
+  kill 1123 x5 quest 287.1 @40.94,43.84 era -- Leave the cave for the trip to Frostmane Hold.
+
+step Shimmer Ridge
+  label ridge
+  collect 2676 x6 quest 315.1
+  tip The baskets and the Frostmane Seers both give Shimmerweed.
+
+step Hunting for Rejold
+  kill 1196 x6 quest 319.1
+  kill 1127 x8 quest 319.2
+  kill 1201 x8 quest 319.3
+
+step Brewnall again
+  label brewnallreturn
+  turnin 319
+  turnin 315
+  accept 320
+  turnin 98326
+
+step Leper gnomes north of Brewnall
+  collect 3083 x8 quest 412.1
+  collect 3084 x8 quest 412.2
+
+step Frostmane Hold
+  kill 1123 x5 quest 287.1
+  complete 287 @21.30,54.20
+  tip Once you've explored the hold and finished the headhunters, hearth to Kharanos if you can.
+
+step Hearth from Frostmane Hold
+  when bound "Thunderbrew Distillery"
+  when has 6948
+  when !cooldown item 6948
+  hearth "Thunderbrew Distillery"
+  enter "Kharanos"
+
+# Polestar needs the objectives here to keep these reports active for 3.0.1
+# saves already at Shimmer Ridge. Completed objectives pass immediately.
+step Gretchen if you still need to report finding Cornelius
+  when onquest 98319
+  complete 98319
+  turnin 98319
+  accept 98323
+
+step Kharanos hand-ins
+  turnin 98323
+  turnin 287
+  accept 291
+  train class optional
+
+step Any undelivered shipment on the way to Razzle
+  when onquest 98321
+  collect 280413 x8 quest 98321.1
+  turnin 98321
+
+step Razzle on the north road
+  turnin 412
+
+step Pilot Bellowfiz and Pilot Stonegear
+  turnin 320
+  turnin 313
+
+step Level 10 if the reports left you short
+  when level<10
+  level 10 grind 1131
+  tip Hunt winter wolves east of the depot.
+
+step Grif Wildheart
+  only Hunter
+  accept 6064
+
+step Large Crag Boar
+  only Hunter
+  use 15911 quest 6064.1 @48.03,56.69 era
+
+step Grif's second beast
+  only Hunter
+  turnin 6064
+  accept 6084
+
+step Snow Leopard
+  only Hunter
+  use 15913 quest 6084.1 @48.0,57.0
+
+step Grif's third beast
+  only Hunter
+  turnin 6084
+  accept 6085
+
+step Ice Claw Bear
+  only Hunter
+  use 15908 quest 6085.1 @50.0,54.0
+
+step Grif's last lesson
+  only Hunter
+  turnin 6085
+  accept 6086
+
+step A pet of your own
+  only Hunter
+  task "Tame a beast of your level or lower."
+
+step Class letters for Ironforge
+  accept 1679 only Warrior
+  accept 2218 only Rogue
+  accept 1879 only Mage
+  train class optional

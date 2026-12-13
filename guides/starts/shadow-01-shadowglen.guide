@@ -1,0 +1,152 @@
+guide lions-road/alliance/solo-starts/shadowglen
+title Lion's Road 3.0 - Shadowglen
+folder Lion's Road 3.0 - Alliance solo 1-60
+version 4
+faction Alliance
+race NightElf
+levels 1-6
+zone Teldrassil
+next lions-road/alliance/solo-starts/dolanaar
+
+# Original route from the CI reference data (quests.json, npcs.json,
+# objects.json) and the public Forever catalog's Shadowglen quest list
+# (https://www.wowhead.com/forever/zone=188).
+
+step Conservator Ilthalaine
+  accept 456
+
+step Melithar Staghelm
+  accept 458
+
+step Young nightsabers and boars
+  kill 2031 x7 quest 456.1
+  kill 1984 x4 quest 456.2
+  tip Both roam the meadow around Aldrassil.
+
+step Ilthalaine's next count
+  turnin 456
+  accept 457
+  accept 3116 only Warrior
+  accept 3117 only Hunter
+  accept 3118 only Rogue
+  accept 3119 only Priest
+  accept 3120 only Druid
+
+step Tarindrella
+  turnin 458
+  accept 459
+  accept 97977
+
+step Trainers in Aldrassil
+  turnin 3116 only Warrior
+  turnin 3117 only Hunter
+  turnin 3118 only Rogue
+  turnin 3119 only Priest
+  turnin 3120 only Druid
+  train class optional
+
+step Thistle boars in the western glade
+  along until hunt
+  kill 1985 x7 quest 457.2 @56.33,38.36 era
+
+step Grells and their totems
+  collect 3297 x8 quest 459.1 npc 1989 @56.16,38.54 era
+  collect 279082 x4 quest 97977.1 @56.26,39.36 era
+  tip The grells and the totems share the western glade.
+
+step Tarindrella if you still need level 3 for Gilshalan
+  when level<3
+  turnin 459
+  turnin 97977
+
+step Thistle boars if you still need level 3
+  when level<3
+  level 3 grind 1985
+
+step Gilshalan and Dirania
+  accept 916
+  accept 4495
+
+step The last nightsabers and boars on the way to the spiders
+  label hunt
+  kill 2032 x7 quest 457.1 @60.31,36.12 era
+  kill 1985 x7 quest 457.2 @59.43,34.61 era
+
+step Webwood spiders on the way to Iverron
+  collect 5166 x10 quest 916.1
+
+step Iverron by the cave
+  turnin 4495
+  accept 3519
+
+step Gilshalan on the way back through Aldrassil
+  turnin 916
+  accept 917
+
+step Fel moss for Tarindrella
+  when onquest 459
+  turnin 459
+
+step Totems for Tarindrella
+  when onquest 97977
+  turnin 97977
+
+step Ilthalaine and Dirania
+  turnin 457
+  turnin 3519
+  accept 3521
+
+step Mushrooms and lilies on the way north
+  along until spidercave
+  collect 10639 x7 quest 3521.1
+  collect 10641 x4 quest 3521.2
+
+step Shadowthread Cave
+  collect 5167 quest 917.1
+  collect 10640 quest 3521.3
+  collect 277190 optional
+  tip Githyiss guards the egg chamber and may drop her fang.
+
+step Mushrooms and lilies
+  label spidercave
+  collect 10639 x7 quest 3521.1 @57.16,35.07 era
+  collect 10641 x4 quest 3521.2
+
+step Githyiss's fang
+  when has 277190
+  accept 97236
+
+step Gilshalan's egg
+  turnin 917
+  accept 920
+
+step Gilshalan takes the fang
+  when onquest 97236
+  turnin 97236
+
+step Tenaron atop Aldrassil
+  turnin 920
+  accept 921
+
+step Dirania's antidote
+  turnin 3521
+  accept 3522
+
+step The antidote and the moonwell
+  turnin 3522
+  collect 5184 quest 921.1
+  tip The antidote is timed: Iverron comes first, the moonwell is on the way back.
+
+step Tenaron's phial
+  turnin 921
+  accept 928
+
+step The lost journal
+  accept 96630
+
+step Shanda in Aldrassil
+  only Priest
+  accept 5622
+
+step Porthannius on the road out
+  accept 2159

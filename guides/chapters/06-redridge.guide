@@ -1,0 +1,306 @@
+guide lions-road/alliance/human-solo/redridge
+title Lake Everstill and the eastern camps
+folder Lion's Road 3.0 - Alliance solo 1-60
+version 5
+faction Alliance
+levels 18-21
+zone Redridge Mountains
+next lions-road/alliance/human-solo/duskwood
+
+step Lakeshire flight master
+  when !taxi "Lakeshire"
+  getfp "Lakeshire"
+
+step Osgood's forge
+  accept 124
+  accept 122
+
+step Selling Fish if you missed the dock
+  when !turnedin 127
+  when !onquest 127
+  accept 127 only Alliance
+
+step Lucius by the lake
+  only Rogue
+  when onquest 2281
+  turnin 2281
+  accept 2282
+
+step Lakeshire bridge
+  accept 125
+  accept 20
+  accept 98387
+
+step Spotted sunfish on both trips between the bridge and the toolbox
+  when onquest 127
+  along until dock
+  collect 1467 x10 npc 422 @35.67,55.64 live
+
+step Murloc fins for Dockmaster Baren
+  when !turnedin 150
+  along until dock
+  collect 1468 x8 npc 422 @35.67,55.64 live
+
+step The sunken toolbox
+  collect 1309 quest 125.1
+  tip Loot murlocs on the way out and back. Keep eight fins. Finish any missing fish or fins after Stonewatch.
+
+step Back at the bridge
+  turnin 125
+  accept 89
+
+step Spotted sunfish on the way into town
+  label dock
+  when onquest 127
+  skipto fins when !complete 127
+  collect 1467 x10 quest 127.1 npc 422 @35.67,55.64 live only Alliance
+  turnin 127 only Alliance
+
+step Eight fins while passing the dock
+  label fins
+  when level>=20
+  when !turnedin 150
+  when has 1468 x8
+  accept 150
+  collect 1468 x8 quest 150.1
+  turnin 150
+
+step Lakeshire town hall
+  accept 91
+
+step Whelp scales around the lake
+  along until axes
+  collect 1221 x6 quest 122.1
+
+step The western gnoll camps
+  tip Brutes and Mystics both drop pikes and rivets.
+  kill 426 x10 quest 124.1
+  kill 430 x8 quest 124.2
+  collect 2856 x5 quest 89.1
+  collect 1013 x5 quest 89.2
+
+step Back to Osgood
+  when onquest 124
+  turnin 124
+  accept 126
+  accept 127 only Alliance
+  tip Save Yowler for the return from Eastvale Logging Camp.
+
+step Foreman Oslow
+  turnin 89
+  accept 98386
+
+step Axes on the road to Alther's Mill
+  along until axes
+  collect 3014 x10 quest 20.1 npc 440 @35.08,40.68 live
+
+step Blackrock grunts east of the bridge
+  when level<19
+  level 19 grind 440
+  tip Loot battleworn axes on the way to the mill. Save the rest for the supply camp.
+
+step The mill clearing
+  kill 505 x12 quest 98386.1
+  interact 673101 quest 98386.2
+
+step The lockbox at Alther's Mill
+  only Rogue
+  when onquest 2282
+  collect 7871 quest 2282.1 -- Pick the lock on Lucius's Lockbox.
+  task "Train Lockpicking on the practice chests around the mill." optional
+
+step East of Stonewatch
+  collect 1075 x10 quest 91.1 npc 434 -- Work the lower camps and leave Stonewatch Keep to the elites.
+
+step The Blackrock camp southeast of Stonewatch
+  collect 280841 x8 quest 98387.1
+  collect 280839 x10 quest 98387.2
+  tip Work south through the tents. Loot axes as you clear the sacks and weapon racks.
+
+step Axes and whelp scales on the southern road
+  label axes
+  collect 3014 x10 quest 20.1 npc 440 @68.76,78.31 live
+  collect 1221 x6 quest 122.1
+
+step Spotted sunfish on the south shore
+  when onquest 127
+  collect 1467 x10 quest 127.1 npc 422 @43.17,67.38 live only Alliance
+  tip Keep the fins from the same murlocs for Baren.
+
+step Murloc fins before crossing the bridge
+  when !available 127
+  when !turnedin 150
+  collect 1468 x8 npc 422 @43.17,67.38 live
+  level 20 grind 422
+  tip The fins drop before you take Murloc Poachers at level 20.
+  tip Leave as soon as your Lakeshire hand-ins cover the rest of level 19.
+
+step Guard Howe on the way back across the bridge
+  when level>=20
+  when onquest 20
+  when !onquest 128
+  when !turnedin 128
+  accept 128
+  tip Save the Blackrock champions for the return from Eastvale.
+
+step The return to Lakeshire
+  turnin 20
+  turnin 98387
+  turnin 98386
+  turnin 122
+  turnin 91
+
+step The token for Lucius
+  only Rogue
+  when onquest 2282
+  turnin 2282
+
+step Baren’s fish at the dock
+  when onquest 127
+  turnin 127 only Alliance
+
+step Whelps if the hand-ins left you short
+  when level<20
+  level 20 grind 441
+
+step Murloc Poachers at Baren’s dock
+  accept 127 only Alliance
+  accept 150
+
+step Any missing fish or fins
+  collect 1467 x10 quest 127.1 only Alliance
+  collect 1468 x8 quest 150.1
+
+step Dockmaster Baren
+  turnin 127 only Alliance
+  turnin 150
+
+step The Cenarion excursion
+  only Druid
+  way claws "Learn Cat Form in Moonglade" either
+  way hunt "Continue the Redridge hunt" either
+  note "The excursion uses Teleport: Moonglade and your Lakeshire hearthstone."
+
+step Teleport from Lakeshire
+  only Druid
+  when way claws
+  zone Redridge Mountains
+  cast 18960 "Teleport: Moonglade"
+  enter "Moonglade"
+
+step Silva at Nighthaven
+  only Druid
+  when way claws
+  zone Moonglade
+  goto 56.26,32.46 "Nighthaven teleport landing" era
+  talk 11800 -- Ask for the druid flight to Rut’theran Village.
+  enter "Teldrassil"
+
+step The portal to the Cenarion Enclave
+  only Druid
+  when way claws
+  zone Teldrassil
+  goto 55.87,89.34 "Portal to Darnassus above the landing" era
+  enter "Darnassus"
+
+step Mathrengyl at the Cenarion Enclave
+  only Druid
+  when way claws
+  zone Darnassus
+  accept 98393
+  train class optional
+  cast 18960 "Teleport: Moonglade"
+  enter "Moonglade"
+
+step Dendrite in Nighthaven
+  only Druid
+  when way claws
+  zone Moonglade
+  turnin 98393
+  accept 98394 only NightElf
+  accept 98341 only Skyborne
+
+step The Great Cat Spirit
+  only NightElf,Druid
+  when way claws
+  turnin 98394
+  accept 98396
+
+step The Avatar of Saeyleenan
+  only Skyborne,Druid
+  when way claws
+  turnin 98341
+  accept 98404
+
+step The statue at the entrance to the dens
+  only Druid
+  when way claws
+  task "Leave Bear Form before using the statue."
+  interact 673394 -- Take the stealth blessing and pass the spirit patrols.
+
+step The three relics in Stormrage Barrow Dens
+  only NightElf,Druid
+  when way claws
+  collect 280679 quest 98396.2 -- Cross the middle bridge to the small room.
+  collect 280680 quest 98396.3 -- Descend to the railing overlooking the next level.
+  collect 280502 quest 98396.1 -- Follow the passage to the lowest relic.
+
+step The three relics in Stormrage Barrow Dens
+  only Skyborne,Druid
+  when way claws
+  collect 280679 quest 98404.2 -- Cross the middle bridge to the small room.
+  collect 280680 quest 98404.3 -- Descend to the railing overlooking the next level.
+  collect 280502 quest 98404.1 -- Follow the passage to the lowest relic.
+
+step The blessing of the Great Cat Spirit
+  only NightElf,Druid
+  when way claws
+  turnin 98396
+  accept 98731
+
+step The blessing of the Windborne Cat Spirit
+  only Skyborne,Druid
+  when way claws
+  turnin 98404
+  accept 98738
+
+step Dendrite’s return letter
+  only Druid
+  when way claws
+  turnin 98731 only NightElf
+  turnin 98738 only Skyborne
+  accept 98397
+
+step The druid flight back to the city
+  only Druid
+  when way claws
+  zone Moonglade
+  talk 11800 -- Ask for the flight to Rut’theran Village.
+  enter "Teldrassil"
+
+step The portal from Rut’theran Village
+  only Druid
+  when way claws
+  zone Teldrassil
+  goto 55.87,89.34 "Portal to Darnassus" era
+  enter "Darnassus"
+
+step Mathrengyl’s last lesson
+  only Druid
+  when way claws
+  zone Darnassus
+  turnin 98397
+  hearth "Lakeshire"
+  tip Your hearthstone is bound beside Lake Everstill.
+
+step Guard Howe if the town reports brought you to 20
+  zone Redridge Mountains
+  when level>=20
+  when !onquest 128
+  when !turnedin 128
+  accept 128
+  tip Hunt the champions after Yowler on the return from Eastvale.
+
+step Darkshire road
+  goto 10.37,71.26 "Turn south at Three Corners" live
+  enter "Duskwood"

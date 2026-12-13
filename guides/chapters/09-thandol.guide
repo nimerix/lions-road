@@ -1,0 +1,341 @@
+guide lions-road/alliance/human-solo/thandol
+title The Thandol Span and Southshore
+folder Lion's Road 3.0 - Alliance solo 1-60
+version 5
+faction Alliance
+levels 28-30
+zone Wetlands
+next lions-road/alliance/human-solo/raceway
+
+step Sarltooth's ledge
+  when !turnedin 296
+  collect 3638 quest 296.1
+
+step Return to Ormer
+  when !turnedin 296
+  turnin 296
+
+step Dun Modr
+  turnin 472
+  accept 631
+
+step Ashlan Stonesmirk
+  turnin 161
+
+step The ruined bridge tower
+  tip Use the stairs down inside the broken span to reach the body.
+  turnin 631
+  accept 632
+
+step The dwarves at the south end
+  turnin 632
+  accept 633
+
+step The Dark Iron cache
+  interact 2704 quest 633.1
+
+step The envelope underwater
+  zone Arathi Highlands
+  tip The letter is under the western span beside the dwarven remains.
+  collect 4433 x1
+  accept 637
+
+step Back at the bridge
+  turnin 633
+  accept 634
+
+step Cross the intact Thandol Span
+  keep safety Use the intact eastern bridge.
+  zone Arathi Highlands
+  goto 45.45,89.06 "Cross the intact Thandol Span into Arathi" era
+
+step MacKreel at the far end of the bridge
+  zone Arathi Highlands
+  accept 647
+  tip The moonshine lasts 15 minutes. Learn the flight path at Refuge Pointe and head straight to Southshore. If the timer runs out, abandon the delivery and continue in town.
+
+step Refuge Pointe
+  zone Arathi Highlands
+  getfp "Refuge Pointe"
+  turnin 634
+
+step The road to Southshore
+  zone Hillsbrad Foothills
+  goto 81.96,56.91 "Follow the west road from Arathi into Hillsbrad" era
+  getfp "Southshore"
+
+step MacKreel's delivery
+  when onquest 647
+  zone Hillsbrad Foothills
+  turnin 647
+
+step Bilger’s brewing supplies
+  zone Hillsbrad Foothills
+  accept 98071
+
+step Southshore market
+  zone Hillsbrad Foothills
+  accept 536
+  accept 555
+  accept 98463
+  buy 3713 x4 npc 2381
+
+step The river turtles
+  zone Hillsbrad Foothills
+  collect 3712 x10 quest 555.1
+
+step Chef Jessen
+  zone Hillsbrad Foothills
+  turnin 555
+
+step The western shore
+  zone Hillsbrad Foothills
+  accept 98459
+  kill 2377 x10 quest 536.1
+  kill 2376 x10 quest 536.2
+
+step Captain McManus near the West Road
+  zone Hillsbrad Foothills
+  accept 98059
+
+step Hillsbrad town hall
+  zone Hillsbrad Foothills
+  complete 98059 @29.68,41.65 live -- Place the Sealed Company Request on the bookkeeping table.
+
+step Captain McManus
+  zone Hillsbrad Foothills
+  turnin 98059
+
+step Lieutenant Farren Orinelle
+  zone Hillsbrad Foothills
+  turnin 536
+  accept 559
+
+step Torn Fin murlocs
+  zone Hillsbrad Foothills
+  collect 3716 x10 quest 559.1
+
+step The lieutenant's orders
+  zone Hillsbrad Foothills
+  turnin 559
+  accept 560
+  turnin 560
+  accept 561
+  turnin 561
+  accept 562
+
+step The shore east of town
+  zone Hillsbrad Foothills
+  kill 2369 x10 quest 562.1
+  kill 2371 x10 quest 562.2
+
+step Dun Garok
+  zone Hillsbrad Foothills
+  complete 98071 @72.03,80.43 era -- Deliver the case of Fallrook Varietal at Dun Garok.
+  collect 279389 quest 98071.2
+
+step Brewmeister Bilger
+  zone Hillsbrad Foothills
+  turnin 98071
+
+step Southshore reports
+  zone Hillsbrad Foothills
+  turnin 562
+  accept 563
+  accept 505
+
+step Southshore wildlife
+  zone Hillsbrad Foothills
+  when level<30
+  level 30 grind 2408
+  tip Hunt Snapjaws along the river before the level 30 quests in Alterac and Arathi.
+
+step The Alterac road
+  zone Hillsbrad Foothills
+  goto 55.50,16.60 "Follow the northern road into the Alterac foothills" era
+
+step The Syndicate camps
+  zone Alterac Mountains
+  kill 2240 x12 quest 505.1 @47.68,81.86 era
+  kill 2241 x8 quest 505.2
+  accept 510
+  accept 511
+
+step Southshore
+  zone Hillsbrad Foothills
+  goto 55.50,16.60 "Take the road south into Hillsbrad" era
+  turnin 505
+  turnin 510
+  turnin 511
+  accept 514
+  accept 659
+
+step Return to Refuge Pointe
+  zone Hillsbrad Foothills
+  fly "Refuge Pointe"
+
+step Captain Nials
+  zone Arathi Highlands
+  accept 681
+
+step The Syndicate farm
+  zone Arathi Highlands
+  kill 2586 x10 quest 681.1
+  kill 2589 x6 quest 681.2
+
+step Refuge Pointe
+  zone Arathi Highlands
+  turnin 681
+
+step Ironforge flight
+  zone Arathi Highlands
+  fly "Ironforge"
+
+step Sara Balloo
+  zone Ironforge
+  turnin 637
+  accept 683
+
+step The Hall of Explorers
+  zone Ironforge
+  accept 1453
+  turnin 514
+  train class optional
+  train 2489 optional only Mage -- Milstaff teaches Teleport: Ironforge.
+  note "Turn off Skip grey quests for A Lack of Fear from High Priest Rohan in the Mystic Ward." only Dwarf,Priest
+  note "Turn off Skip grey quests for Contingency Plan from High Priestess Mims in the Mystic Ward." only Gnome,Priest
+
+step The priests in the Mystic Ward
+  only Dwarf,Gnome,Priest
+  zone Ironforge
+  accept 5641 only Dwarf,Priest
+  turnin 5641 only Dwarf,Priest
+  accept 94818 only Gnome,Priest
+  turnin 94818 only Gnome,Priest
+
+step Eldrun’s air totem lesson
+  only Dwarf,Shaman
+  zone Ironforge
+  accept 94789
+
+step King Magni and Grand Mason Marblesten
+  zone Ironforge
+  turnin 683
+  accept 686
+  turnin 686
+  accept 689
+
+step Pilot Longbeard on the way back to the Great Forge
+  accept 1179
+
+step The flight to Refuge Pointe
+  only Dwarf,Shaman
+  zone Ironforge
+  goto 55.89,47.87 "Ironforge flight master" era
+  fly "Refuge Pointe"
+
+step The mountain path to Veyric
+  only Dwarf,Shaman
+  zone Arathi Highlands
+  turnin 94789
+  tip The path to Veyric climbs to the left of the floating Shards of Myzrael and continues over the rocky ledge.
+
+step Refuge Pointe to Stormwind
+  only Dwarf,Shaman
+  zone Arathi Highlands
+  goto 45.79,46.13 "Refuge Pointe flight master" era
+  fly "Stormwind"
+
+step The Stormwind flight
+  only !Shaman
+  zone Ironforge
+  goto 55.89,47.87 "Ironforge flight master"
+  fly "Stormwind"
+
+step Thomas if you missed him in Cathedral Square
+  zone Stormwind City
+  when !turnedin 1274
+  when !onquest 1274
+  accept 1274 only Alliance
+
+step The Stormwind blacksmith
+  zone Stormwind City
+  turnin 322
+
+step Stormwind Keep
+  zone Stormwind City
+  turnin 563
+
+step The missing diplomat
+  zone Stormwind City
+  turnin 1274
+  accept 1241
+  turnin 1241
+  accept 1242
+  turnin 1242
+  accept 1243
+
+step The flight to Darkshire
+  zone Stormwind City
+  fly "Darkshire"
+
+step Watcher Backus
+  zone Duskwood
+  turnin 1243
+  accept 1244
+  tip Save your Darkshire hearth for the return from Addle's Stead.
+
+step Addle's Stead
+  zone Duskwood
+  collect 5947 quest 1244.1
+
+step Hearth from Addle's Stead to Watcher Backus
+  zone Duskwood
+  when onquest 1244
+  when bound "Darkshire"
+  when has 6948
+  when !cooldown item 6948
+  hearth "Darkshire"
+  turnin 1244
+
+step Return to Watcher Backus
+  zone Duskwood
+  when onquest 1244
+  turnin 1244
+
+step The docket for Elling Trias
+  zone Duskwood
+  accept 1245
+
+step The flight to Stormwind
+  zone Duskwood
+  fly "Stormwind"
+
+step Elling Trias
+  zone Stormwind City
+  turnin 1245
+  accept 1246
+
+step The Old Town brawl
+  zone Stormwind City
+  turnin 1246
+  accept 1447
+  kill 4961 quest 1447.1
+  turnin 1447
+  accept 1247
+
+step Wu Shen in the Command Center
+  only Warrior
+  zone Stormwind City
+  accept 1718
+  tip Klannoc waits on Fray Island off Ratchet. You reach it from the Ratchet docks later.
+
+step The cheese shop
+  zone Stormwind City
+  turnin 1247
+  accept 1248
+
+step The flight to the harbor
+  zone Stormwind City
+  goto 66.30,62.67 "Stormwind flight master" era
+  fly "Menethil Harbor"

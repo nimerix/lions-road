@@ -1,0 +1,198 @@
+guide lions-road/alliance/human-solo/burning-steppes
+title The Fallen Hero and the Blackrock ruins
+levels 57-58
+zone The Barrens
+faction Alliance
+folder Lion's Road 3.0 - Alliance solo 1-60
+version 4
+next lions-road/alliance/human-solo/chillwind
+
+step Ratchet flight master
+  goto 63.12,37.11 "Ratchet flight master"
+  fly "Theramore"
+
+step Theramore docks
+  zone Dustwallow Marsh
+  keep boarding Take the ferry across to the Wetlands.
+  goto 71.73,56.66 "Menethil ferry" era
+
+step Menethil Harbor
+  zone Wetlands
+  goto 9.52,59.66 "Menethil Harbor flight master" era
+  fly "Ironforge"
+
+step Tymor in the Mystic Ward
+  zone Ironforge
+  when onquest 3461
+  turnin 3461
+
+step The royal historian in Ironforge
+  zone Ironforge
+  accept 3702
+  talk 8879 quest 3702.1
+  turnin 3702
+  accept 3701
+  train class optional
+
+step The Stormwind flight
+  goto 55.89,47.87 "Gryth Thurden"
+  fly "Stormwind"
+
+step Stormwind Keep
+  zone Stormwind City
+  accept 6182
+
+step Mathias Shaw in Old Town
+  turnin 6182
+  accept 6183
+  turnin 6183
+  accept 6184
+
+step The Goldshire road
+  when onquest 96077
+  goto 73.34,90.73 "Valley of Heroes" era
+
+step Michelle Belle at the inn
+  zone Elwynn Forest
+  when onquest 96077
+  enter "Elwynn Forest"
+  turnin 96077
+
+step The road back from Goldshire
+  zone Elwynn Forest
+  when zone "Elwynn Forest"
+  goto 32.33,49.86 "Stormwind gates" era
+
+step Flight south to Nethergarde
+  zone Stormwind City
+  enter "Stormwind City"
+  goto 66.30,62.67 "Stormwind flight master"
+  fly "Nethergarde Keep"
+
+step Nethergarde Keep
+  zone Blasted Lands
+  accept 2783
+
+step The Fallen Hero at the swamp border
+  zone Swamp of Sorrows
+  enter "Swamp of Sorrows"
+  turnin 2783
+  accept 2801
+  talk 7572 quest 2801.1
+  turnin 2801
+  accept 2681
+
+step Stones near Dreadmaul Hold
+  zone Blasted Lands
+  enter "Blasted Lands"
+  kill 7669 x3 quest 2681.2 "Weaken servants of Grol beside their stone"
+  interact 141857 -- Touch the nearby stone when each servant is helpless.
+
+step The western rise
+  kill 7671 x3 quest 2681.4 "Weaken servants of Sevine beside their stone"
+  interact 141859 -- Touch the stone to release each servant.
+
+step The southern stones
+  kill 7668 x9 quest 2681.1 "Weaken servants of Razelikh beside their stone"
+  interact 141812 -- Touch the stone to release each servant.
+
+step The stones by Serpent's Coil
+  kill 7670 x3 quest 2681.3 "Weaken servants of Allistarj beside their stone"
+  interact 141858 -- Touch the stone to release each servant.
+
+step The Fallen Hero
+  zone Swamp of Sorrows
+  enter "Swamp of Sorrows"
+  turnin 2681
+  accept 2702
+
+step Corporal Thund Splithoof
+  turnin 2702
+  accept 2701
+  turnin 2701
+
+step Flight to Morgan's Vigil
+  zone Blasted Lands
+  when taxi "Morgan's Vigil"
+  goto 65.49,24.43 "Nethergarde flight master"
+  fly "Morgan's Vigil"
+
+step The overland route to Morgan's Vigil
+  skipto morgan-vigil when taxi "Morgan's Vigil"
+  zone Blasted Lands
+  goto 65.49,24.43 "Nethergarde flight master"
+  fly "Lakeshire"
+
+step The pass north of Lakeshire
+  zone Redridge Mountains
+  goto 46.52,8.56 "Pass to the Burning Steppes"
+
+step Morgan's Vigil
+  label morgan-vigil
+  zone Burning Steppes
+  enter "Burning Steppes"
+  getfp "Morgan's Vigil"
+  accept 3823
+
+step Dreadmaul Rock
+  kill 7034 quest 3823.1
+  kill 7033 quest 3823.2
+  kill 7035 quest 3823.3 @85.00,45.34 era
+  tip Work the outer camps first. The brutes stand higher on the rock.
+
+step Oralius
+  turnin 3823
+  accept 3824
+
+step Flame Crest
+  accept 4296
+  accept 4726
+
+step Scalding broodlings between Flame Crest and the stronghold
+  along until essence
+  use 12284 quest 4726.1 @57.59,31.63 -- Mark a living broodling.
+  collect 12283 x8 quest 4726.1 @57.59,31.63 -- Loot the crystal after the kill.
+
+step The ruins of Thaurissan
+  collect 11470 quest 4296.1
+  interact 153556 quest 3701.1 -- Read the relics around the ruins until you have all twelve.
+  tip Scalding broodlings roam near the ruins and Gor'tesh. Watch for elite patrols.
+
+step Gor'tesh by Blackrock Stronghold
+  collect 11080 quest 3824.1 @39.33,55.30
+
+step The last broodlings on the way back to Flame Crest
+  label essence
+  use 12284 quest 4726.1 @57.59,31.63 -- Mark a living scalding broodling.
+  collect 12283 x8 quest 4726.1 @57.59,31.63 -- Kill the marked broodling and open its essence. Repeat for eight.
+  turnin 4726
+  turnin 4296
+
+step Morgan's Vigil
+  turnin 3824
+  accept 3825
+
+step The ogre head at Dreadmaul Rock
+  interact 160840 quest 3825.1
+
+step Return to the vigil
+  turnin 3825
+  fly "Ironforge"
+
+step The royal historian
+  zone Ironforge
+  turnin 3701
+  train class optional
+
+step Ironforge flight master
+  zone Ironforge
+  goto 55.89,47.87 "Ironforge flight master"
+  fly "Southshore"
+
+step The pass above Southshore
+  zone Alterac Mountains
+  goto 80.66,36.42 "Pass to Chillwind Camp"
+
+step The road to Chillwind
+  zone Western Plaguelands
+  enter "Western Plaguelands"

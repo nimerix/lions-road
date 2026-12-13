@@ -1,0 +1,202 @@
+guide lions-road/alliance/human-solo/arathi-cove
+title Alterac and Faldir's Cove
+folder Lion's Road 3.0 - Alliance solo 1-60
+version 4
+faction Alliance
+levels 35-37
+zone Stranglethorn Vale
+next lions-road/alliance/human-solo/swamp
+
+step Booty Bay contracts
+  accept 606
+  train class optional only Rogue
+
+step The haunted island elementals
+  collect 3923 x6 quest 601.1
+
+step Snapjaw crocolisks
+  collect 4104 x5 quest 577.1
+
+step Booty Bay hearth
+  when !cooldown item 6948
+  hearth "Booty Bay"
+
+step Drizzlik and the baron
+  turnin 577
+  turnin 601
+  accept 602
+
+step The Southshore flight
+  fly "Southshore"
+
+step Darren's mountain lions
+  zone Hillsbrad Foothills
+  accept 564
+
+step The mages of Dalaran
+  zone Alterac Mountains
+  goto 16.40,91.10 "Follow Lordamere Lake north beyond the Dalaran guards" era
+  turnin 602
+  accept 603
+
+step The mountain lions
+  zone Alterac Mountains
+  kill 2406 x8 quest 564.1 @29.68,84.71 era
+  kill 2407 x10 quest 564.2
+
+step The Darrow Hill yeti cave
+  zone Hillsbrad Foothills
+  goto 55.50,16.60 "Follow the road south, then turn west for Darrow Hill" era
+  collect 4521 x5 quest 689.1 @43.05,32.91 era
+  tip Loot the granite from the cave walls.
+
+step Ironforge flight
+  zone Hillsbrad Foothills
+  goto 49.44,52.10 "Southshore flight master" era
+  turnin 564
+  fly "Ironforge"
+
+step The king's memorial
+  zone Ironforge
+  turnin 689
+  accept 700
+  turnin 700
+  train class optional
+
+step The flight east
+  zone Ironforge
+  fly "Refuge Pointe"
+
+step Refuge Pointe
+  zone Arathi Highlands
+  accept 691
+
+step Quae near Go'Shek Farm
+  zone Arathi Highlands
+  turnin 659
+
+step The road patrol
+  way courier "Hunt the courier and escort Kinelory" either
+  way shards "Skip the courier and Kinelory's escort" either
+  note "Watch for bodyguards near the courier. Skip the patrol if you cannot handle several enemies at once."
+
+step Quae's assignment
+  when way courier
+  accept 658
+
+step The Witherbark villages
+  zone Arathi Highlands
+  collect 4503 x10 quest 691.1
+  collect 4522 x4 quest 691.2
+  collect 5040 quest 691.3
+
+step The Forsaken courier
+  when onquest 658
+  zone Arathi Highlands
+  collect 4482 quest 658.1
+  tip Check the road near Go'Shek Farm. If the courier is gone or the group is too large, abandon the quest and go to Shards of Myzrael.
+
+step Quae and Kinelory
+  when onquest 658
+  zone Arathi Highlands
+  turnin 658
+  accept 657
+  turnin 657
+  accept 660
+
+step Kinelory's patrol
+  when onquest 660
+  zone Arathi Highlands
+  complete 660 @60.1,53.83 era -- Protect Kinelory as she scouts Go'Shek Farm and returns to Quae.
+  turnin 660
+  accept 661
+
+step Shards of Myzrael
+  zone Arathi Highlands
+  accept 642
+
+step Drywhisker Gorge
+  zone Arathi Highlands
+  collect 4435 x12 quest 642.1
+  turnin 642
+  accept 651
+
+step The circles of binding
+  zone Arathi Highlands
+  collect 4484 quest 651.2
+  collect 4485 quest 651.3
+
+step Refuge Pointe
+  zone Arathi Highlands
+  turnin 691
+  accept 693
+
+step The western circle and the inner binding stone
+  collect 4483 quest 651.1
+  turnin 651
+
+step The Boulderfist camp
+  zone Arathi Highlands
+  collect 4525 quest 693.1
+
+step Highland fleshstalkers west of the ogre camp
+  zone Arathi Highlands
+  when level<37
+  level 37 grind 2561
+
+step Faldir's Cove
+  zone Arathi Highlands
+  tip The tunnel southwest of Stromgarde leads down to the cove.
+  accept 663
+  turnin 663
+  accept 665
+  accept 662
+  accept 664
+
+step The professor's dive
+  zone Arathi Highlands
+  complete 665 @33.87,80.6 era
+  turnin 665
+  accept 666
+
+step The two shipwrecks
+  zone Arathi Highlands
+  collect 4487 quest 662.1
+  collect 4489 quest 662.2
+  collect 4488 quest 662.3
+  collect 4490 quest 662.4
+  kill 2595 x10 quest 664.1
+  kill 2596 x3 quest 664.2
+  collect 4492 x10 quest 666.1
+
+step Return to the cove
+  zone Arathi Highlands
+  turnin 662
+  turnin 664
+  turnin 666
+  accept 668
+  turnin 668
+  accept 669
+
+step Refuge Pointe
+  zone Arathi Highlands
+  turnin 693
+  accept 95315
+
+step The Southshore flight
+  when onquest 661
+  fly "Southshore"
+
+step Phin Odelic
+  when onquest 661
+  zone Hillsbrad Foothills
+  turnin 661
+
+step Southshore flight master
+  when way courier
+  when zone "Hillsbrad Foothills"
+  zone Hillsbrad Foothills
+  goto 49.44,52.10 "Southshore flight master" era
+
+step The Darkshire flight
+  fly "Darkshire"

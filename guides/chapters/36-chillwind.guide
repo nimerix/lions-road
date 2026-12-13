@@ -1,0 +1,170 @@
+guide lions-road/alliance/human-solo/chillwind
+title Chillwind Camp and the cauldrons
+levels 58-59
+zone Western Plaguelands
+faction Alliance
+folder Lion's Road 3.0 - Alliance solo 1-60
+version 4
+next lions-road/alliance/human-solo/darrowshire
+
+step Chillwind Camp
+  zone Western Plaguelands
+  getfp "Chillwind Camp"
+  accept 5092
+  turnin 6028
+  accept 5903
+  turnin 6184
+  accept 6185
+
+step Sorrow Hill
+  kill 1783 x10 quest 5092.1
+  kill 1791 x10 quest 5092.2
+
+step Commander Valorfist
+  turnin 5092
+  accept 5215
+  accept 5097
+
+step MacDonnell's first bottle
+  turnin 5215
+  accept 5216
+
+step Western Andorhal
+  use 12815 quest 5097.1 @40.05,71.60 -- Stand in the tower doorway.
+  tip Wait for a clear doorway and leave room to retreat from the guard.
+
+step Chromie in the inn
+  accept 4971
+
+step Felstone Field
+  collect 13194 quest 5216.1
+  turnin 5216
+  accept 5217
+
+step The Felstone farmhouse and barn
+  accept 5021
+  turnin 5021
+  accept 5022
+
+step The north tower on the way back from Felstone
+  use 12815 quest 5097.3 @44.30,63.25 -- Mark the tower from its doorway.
+
+step The ruined silos
+  use 12627 quest 4971.1 @45.15,62.28 era
+  kill 10717 x15 quest 4971.1
+  tip Use Chromie's displacer beside a silo. Recover between uses.
+
+step The tower on the way back to the inn
+  use 12815 quest 5097.2 @42.33,66.24 -- Mark the tower from its doorway.
+
+step Chromie's lockboxes
+  turnin 4971
+  accept 4972
+  collect 12638 x5 quest 4972.1 -- Search the small lockboxes in the ruined houses by the inn.
+  turnin 4972
+
+step The last tower on the road south
+  use 12815 quest 5097.4 @46.62,71.05 -- Mark the tower from its doorway.
+
+step The towers and Felstone reports at Chillwind
+  turnin 5097
+  accept 5533
+  turnin 5533
+  accept 5537
+  turnin 5217
+  accept 5219
+
+step Skeletal fragments on the way to the barn
+  along until fragments
+  collect 14619 x15 quest 5537.1 npc 1785 @45.82,51.67 era
+
+step Dalson's Tears
+  collect 13195 quest 5219.1
+  turnin 5219
+  accept 5220
+
+step Dalson barn and outhouse
+  accept 5058
+  turnin 5058
+  kill 10816 -- Read the diary first, then loot the wandering skeleton for the outhouse key.
+
+step The locked outhouse
+  label unlocked
+  when has 12738
+  collect 12738 x1 anywhere
+  turnin 5059 direct
+
+step The ghoul at the outhouse
+  when done unlocked
+  kill 10836 -- Loot Farmer Dalson for the cabinet key when he leaves the outhouse.
+
+step The upstairs cabinet
+  when has 12739
+  collect 12739 x1 anywhere
+  turnin 5060 direct
+
+step The remaining fragments at Dalson's Tears
+  label fragments
+  collect 14619 x15 quest 5537.1 npc 1785 @45.82,51.67 era
+
+step Arbington and MacDonnell at Chillwind
+  turnin 5537
+  turnin 5220
+  accept 5222
+
+step MacDonnell if you already have the last sample
+  when turnedin 5537
+  when onquest 5226
+  when !onquest 5142
+  when !turnedin 5142
+  turnin 5226 only Alliance
+
+step Commander Ashlam before leaving Chillwind
+  when turnedin 5226
+  when !turnedin 5237
+  accept 5237 only Alliance
+  turnin 5237 only Alliance
+
+step Marlene at Sorrow Hill
+  accept 5142
+  tip Stop at the cottage on the way to the Writhing Haunt.
+
+step The Writhing Haunt
+  accept 4984
+
+step Wolves by the farm
+  along until wolves
+  kill 1817 x8 quest 4984.1 @51.09,64.35 era
+
+step The cauldron at the Writhing Haunt
+  collect 13197 quest 5222.1
+  turnin 5222
+  accept 5223
+
+step The last wolves near the Writhing Haunt
+  label wolves
+  kill 1817 x8 quest 4984.1 @51.95,61.01 era
+  tip Hunt west toward Andorhal and circle back to Mulgris.
+
+step Mulgris Deepriver
+  turnin 4984
+  accept 4985
+
+step Grizzlies around the Writhing Haunt
+  along until grizzlies
+  kill 1816 x8 quest 4985.1 @55.16,64.54 era
+
+step Chillwind Camp
+  turnin 5223
+  accept 5225
+
+step Grizzlies on the road to Gahrron's Withering
+  label grizzlies
+  kill 1816 x8 quest 4985.1 @57.71,58.44 era
+  tip Hunt east from the Writhing Haunt. Report to Mulgris on the way back from Darrowshire.
+
+step Gahrron's Withering
+  collect 13196 quest 5225.1
+  turnin 5225
+  accept 5226
+  tip Head east to the bridge. Bring the bottle back with the termites on your next visit to Chillwind.
