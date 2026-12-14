@@ -34,3 +34,7 @@ Initial Polestar release of Lion's Road for solo Alliance leveling from 1 to 60.
 ## Changelog for 3.0.3
 
 Use the task checkbox or Skip to choose a route. Restore travel directions, item locations and quest details for Polestar's hosted compiler.
+
+## Changelog for 3.0.4
+
+Add CurseForge packaging for Lion's Road with Polestar as a required dependency. The leveling route is unchanged.
