@@ -45,7 +45,7 @@ jobs:
         working-directory: ${{ env.GUIDE_DIR }}
         run: |
           zip -q -r -D "$RUNNER_TEMP/guide.zip" . \
-            -i 'pack.json' 'legs.json' 'retired.json' 'LICENSE*' 'README*' '*.guide' '*.tga' '*.blp' \
+            -i 'pack.json' 'legs.json' 'retired.json' 'LICENSE' 'README*' '*.guide' '*.tga' '*.blp' \
             -x 'dist/*' 'drafts/*' 'node_modules/*' '.*' '*/.*'
           unzip -l "$RUNNER_TEMP/guide.zip"
 

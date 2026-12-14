@@ -1,0 +1,9 @@
+package-as: PolestarPack_LionsRoad
+required-dependencies:
+  - 1744437-polestar
+ignore:
+  - guides
+  - listing
+  - pack.json
+  - LICENSE
+  - README.md
