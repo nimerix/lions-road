@@ -2,7 +2,7 @@
 ## Title: Polestar Community: Lion's Road
 ## Notes: Community addon for Polestar by Michael Pearce
 ## Author: Michael Pearce
-## Version: 3.0.4
+## Version: 3.0.5
 ## Category: Polestar
 ## Group: Polestar
 ## Dependencies: Polestar
