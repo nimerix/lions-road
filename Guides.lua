@@ -3240,10 +3240,10 @@ do
 			zoneName = "Duskwood",
 			next = "lions-road/alliance/human-solo/wetlands",
 			author = "Michael Pearce",
-			version = 6,
-			names = { ["area:10"] = "Duskwood", ["area:108"] = "Sentinel Hill", ["area:121"] = "Tranquil Gardens Cemetery", ["area:144"] = "Thelsamar", ["area:1617"] = "Valley of Heroes", ["area:20"] = "Moonbrook", ["area:40"] = "Westfall", ["area:42"] = "Darkshire", ["area:492"] = "Raven Hill Cemetery", ["area:69"] = "Lakeshire", ["area:87"] = "Goldshire", ["area:88"] = "Eastvale Logging Camp", ["item:1598"] = "Rot Blossom", ["item:5177"] = "Water Totem", ["npc:202"] = "Skeletal Horror", ["npc:234"] = "Gryan Stoutmantle", ["npc:2485"] = "Larimaine Purdue", ["npc:258098"] = "Eldrun Stormbreaker", ["npc:265"] = "Madame Eva", ["npc:267"] = "Clerk Daltry", ["npc:272"] = "Chef Grual", ["npc:288"] = "Jitters", ["npc:3"] = "Flesh Eater", ["npc:302"] = "Blind Mary", ["npc:311"] = "Sven Yorgen", ["npc:342"] = "Martie Jainrose", ["npc:345"] = "Bellygrub", ["npc:3527"] = "Healing Stream Totem", ["npc:415"] = "Verner Osgood", ["npc:518"] = "Yowler", ["npc:569"] = "Green Recluse", ["npc:663"] = "Calor", ["npc:7024"] = "Agent Kearnen", ["npc:888"] = "Watcher Dodds", ["npc:893"] = "Lars", ["object:2100"] = "Old Town", ["quest:163"] = "Raven Hill", ["quest:57"] = "The Night Watch", ["spell:3561"] = "Teleport: Stormwind", ["zone:1437"] = "Wetlands", ["zone:1440"] = "Ashenvale", ["zone:1453"] = "Stormwind", ["zone:1455"] = "Ironforge" },
-			written = { ["Cross the river west of {npc:311}'s camp. You can hearth from the schoolhouse."] = "Cross the river west of Sven's camp. You can hearth from the schoolhouse.", ["Cross the river west of {npc:311}’s camp, then head to {area:108}."] = "Cross the river west of Sven’s camp, then head to Sentinel Hill.", ["Dark runners on the way to {npc:311}'s farm"] = "Dark runners on the way to Sven's farm", ["Fingers and fangs from {npc:288} to {npc:311}"] = "Fingers and fangs from Jitters to Sven", ["From {npc:288}, head west to the river. Work north through the pygmy spiders and Green Recluses to {npc:311}. Take {npc:893}'s quest before hunting wolves."] = "From Jitters, head west to the river. Work north through the pygmy spiders and Green Recluses to Sven. Take Lars's quest before hunting wolves.", ["Last blossoms on the way to {npc:311}"] = "Last blossoms on the way to Sven", ["Loot Flesh Eaters for fangs on the way to {npc:311}. From level 24, take lone plague spreaders for Althea. Leave the mausoleum for the next visit."] = "Loot Flesh Eaters for fangs on the way to Sven. From level 24, take lone plague spreaders for Althea. Leave the mausoleum for the next visit.", ["Spiders on the way to {npc:311}'s camp"] = "Spiders on the way to Sven's camp", ["Train with {npc:258098} and skip the {item:5177} trip"] = "Train with Eldrun and skip the Water Totem trip", ["{npc:234} at {area:108}"] = "Gryan at Sentinel Hill", ["{npc:234}'s reply and Wiley's note before the flight"] = "Gryan's reply and Wiley's note before the flight", ["{npc:2485} teaches {spell:3561} from level 20."] = "Larimaine teaches Teleport: Stormwind from level 20.", ["{npc:258098}’s call of water"] = "Eldrun’s call of water", ["{npc:258098}’s training stop"] = "Eldrun’s training stop", ["{npc:311} and {npc:893}"] = "Sven and Lars", ["{npc:311}'s book before crossing to {area:40}"] = "Sven's book before crossing to Westfall", ["{npc:311}'s camp"] = "Sven's camp", ["{npc:342} if you missed her boar hunt"] = "Martie if you missed her boar hunt", ["{npc:342}'s farm if you were already in the hills"] = "Martie's farm if you were already in the hills" },
-			fresh = { from = "lions-road/alliance/human-solo/westfall-coast", share = 12, xp = 46045, needs = { 124, 143, 132 } },
+			version = 7,
+			names = { ["area:10"] = "Duskwood", ["area:108"] = "Sentinel Hill", ["area:121"] = "Tranquil Gardens Cemetery", ["area:144"] = "Thelsamar", ["area:1617"] = "Valley of Heroes", ["area:20"] = "Moonbrook", ["area:40"] = "Westfall", ["area:42"] = "Darkshire", ["area:492"] = "Raven Hill Cemetery", ["area:69"] = "Lakeshire", ["area:87"] = "Goldshire", ["area:88"] = "Eastvale Logging Camp", ["item:1598"] = "Rot Blossom", ["item:5177"] = "Water Totem", ["npc:202"] = "Skeletal Horror", ["npc:234"] = "Gryan Stoutmantle", ["npc:2485"] = "Larimaine Purdue", ["npc:258098"] = "Eldrun Stormbreaker", ["npc:265"] = "Madame Eva", ["npc:267"] = "Clerk Daltry", ["npc:272"] = "Chef Grual", ["npc:288"] = "Jitters", ["npc:3"] = "Flesh Eater", ["npc:302"] = "Blind Mary", ["npc:311"] = "Sven Yorgen", ["npc:342"] = "Martie Jainrose", ["npc:345"] = "Bellygrub", ["npc:3527"] = "Healing Stream Totem", ["npc:415"] = "Verner Osgood", ["npc:518"] = "Yowler", ["npc:569"] = "Green Recluse", ["npc:663"] = "Calor", ["npc:7024"] = "Agent Kearnen", ["npc:888"] = "Watcher Dodds", ["npc:893"] = "Lars", ["npc:930"] = "Black Widow Hatchling", ["object:2100"] = "Old Town", ["quest:163"] = "Raven Hill", ["quest:262"] = "The Shadowy Figure", ["quest:323"] = "Proving Your Worth", ["quest:453"] = "Finding the Shadowy Figure", ["quest:57"] = "The Night Watch", ["spell:3561"] = "Teleport: Stormwind", ["zone:1437"] = "Wetlands", ["zone:1440"] = "Ashenvale", ["zone:1453"] = "Stormwind", ["zone:1455"] = "Ironforge" },
+			written = { ["Cross the river west of {npc:311}'s camp. You can hearth from the schoolhouse."] = "Cross the river west of Sven's camp. You can hearth from the schoolhouse.", ["Cross the river west of {npc:311}’s camp, then head to {area:108}."] = "Cross the river west of Sven’s camp, then head to Sentinel Hill.", ["Dark runners on the way to {npc:311}'s farm"] = "Dark runners on the way to Sven's farm", ["Fingers and fangs from {npc:288} to {npc:311}"] = "Fingers and fangs from Jitters to Sven", ["From {npc:288}, head west to the river. Work north through the pygmy spiders and Green Recluses to {npc:311}. Take {npc:893}'s quest before hunting wolves."] = "From Jitters, head west to the river. Work north through the pygmy spiders and Green Recluses to Sven. Take Lars's quest before hunting wolves.", ["Hearth to {area:42} after {npc:234}"] = "Hearth to Darkshire after Gryan", ["Last blossoms on the way to {npc:311}"] = "Last blossoms on the way to Sven", ["Spiders on the way to {npc:311}'s camp"] = "Spiders on the way to Sven's camp", ["Train with {npc:258098} and skip the {item:5177} trip"] = "Train with Eldrun and skip the Water Totem trip", ["{area:42} flight after {npc:234}"] = "Darkshire flight after Gryan", ["{npc:234} at {area:108}"] = "Gryan at Sentinel Hill", ["{npc:234}'s reply and Wiley's note before the flight"] = "Gryan's reply and Wiley's note before the flight", ["{npc:2485} teaches {spell:3561} from level 20."] = "Larimaine teaches Teleport: Stormwind from level 20.", ["{npc:258098}’s call of water"] = "Eldrun’s call of water", ["{npc:258098}’s training stop"] = "Eldrun’s training stop", ["{npc:311} and {npc:893}"] = "Sven and Lars", ["{npc:311}'s book before crossing to {area:40}"] = "Sven's book before crossing to Westfall", ["{npc:311}'s camp"] = "Sven's camp", ["{npc:342} if you missed her boar hunt"] = "Martie if you missed her boar hunt", ["{npc:342}'s farm if you were already in the hills"] = "Martie's farm if you were already in the hills" },
+			fresh = { from = "lions-road/alliance/human-solo/westfall-coast", share = 12, xp = 47015, needs = { 124, 143, 132 } },
 			steps = {
 				{
 					title = "The {area:42} flight master",
@@ -3606,7 +3606,7 @@ do
 				},
 				{
 					title = "{npc:311}'s book before crossing to {area:40}",
-					note = "Loot Flesh Eaters for fangs on the way to {npc:311}. From level 24, take lone plague spreaders for Althea. Leave the mausoleum for the next visit.",
+					note = "Loot Flesh Eaters for fangs. At 24, take lone plague spreaders for Althea. Save the mausoleum for later. After {area:40}, take {quest:262} to {npc:265}.",
 					goals = {
 						{ t = "kill", quest = 58, title = "The Night Watch", target = "Plague Spreader", npc = 604, count = 20, oi = 1, map = 1431, x = 17.86, y = 34.21, z = 58.9, f = "e", spots = { { x = 17.86, y = 34.21, z = 58.9, r = 64, n = 4 }, { x = 22.4, y = 28.1, z = 2.8, r = 62, n = 4, alt = true }, { x = 24.5, y = 35.1, z = 16.1, r = 52, n = 10, alt = true }, { x = 25.6, y = 32.4, z = 1.8, r = 32, n = 3, alt = true } }, lvl = 28, optional = true },
 						{ t = "turnin", quest = 230, title = "Sven's Camp", npc = 311, npcName = "Sven Yorgen", map = 1431, x = 7.78, y = 34.07, z = 26.9, f = "e" },
@@ -3731,6 +3731,7 @@ do
 				},
 				{
 					title = "The tavern",
+					note = "After Redridge, turn in {quest:453} to {npc:288} at {quest:163}.",
 					label = "smitts",
 					goals = {
 						{ t = "turnin", quest = 266, title = "Inquire at the Inn", npc = 273, npcName = "Tavernkeep Smitts", map = 1431, x = 73.78, y = 44.49, z = 28.1, f = "e" },
@@ -3956,7 +3957,7 @@ do
 					when = { { k = "onquest", q = { 173 } } },
 					skipto = { { to = "jitters", when = { k = "level", op = "<", n = 25 } } },
 					goals = {
-						{ t = "kill", quest = 173, title = "Worgen in the Woods", target = "Nightbane Shadow Weaver", npc = 533, count = 6, oi = 1, map = 1431, x = 64.95, y = 45.75, z = 46.7, f = "e", spots = { { x = 64.95, y = 45.75, z = 46.7, r = 75, n = 3 }, { x = 61.7, y = 46.8, z = 53, r = 43, n = 2, alt = true }, { x = 60.8, y = 52.4, z = 66, r = 43, n = 2, alt = true }, { x = 63.1, y = 37, z = 46.3, r = 62, n = 4, alt = true }, { x = 62, y = 30.2, z = 42.5, r = 43, n = 1, alt = true }, { x = 57.8, y = 29.9, z = 45.2, r = 43, n = 2, alt = true }, { x = 65.6, y = 68.2, z = 70.6, r = 66, n = 7, alt = true }, { x = 61.6, y = 71.4, z = 58.1, r = 51, n = 4, alt = true }, { x = 66.1, y = 75.3, z = 63.6, r = 43, n = 2, alt = true } }, lvl = 28, carriedTo = "lions-road/alliance/human-solo/wetlands" },
+						{ t = "kill", quest = 173, title = "Worgen in the Woods", target = "Nightbane Shadow Weaver", npc = 533, count = 6, oi = 1, map = 1431, x = 64.95, y = 45.75, z = 46.7, f = "e", spots = { { x = 64.95, y = 45.75, z = 46.7, r = 75, n = 3 }, { x = 61.7, y = 46.8, z = 53, r = 43, n = 2, alt = true }, { x = 60.8, y = 52.4, z = 66, r = 43, n = 2, alt = true }, { x = 63.1, y = 37, z = 46.3, r = 62, n = 4, alt = true }, { x = 62, y = 30.2, z = 42.5, r = 43, n = 1, alt = true }, { x = 57.8, y = 29.9, z = 45.2, r = 43, n = 2, alt = true }, { x = 65.6, y = 68.2, z = 70.6, r = 66, n = 7, alt = true }, { x = 61.6, y = 71.4, z = 58.1, r = 51, n = 4, alt = true }, { x = 66.1, y = 75.3, z = 63.6, r = 43, n = 2, alt = true } }, lvl = 28 },
 					},
 				},
 				{
@@ -3964,7 +3965,7 @@ do
 					when = { { k = "onquest", q = { 221 } } },
 					skipto = { { to = "jitters", when = { k = "level", op = "<", n = 26 } } },
 					goals = {
-						{ t = "kill", quest = 221, title = "Worgen in the Woods", target = "Nightbane Dark Runner", npc = 205, count = 12, oi = 1, map = 1431, x = 66.31, y = 44.84, z = 45, f = "e", spots = { { x = 66.31, y = 44.84, z = 45, r = 90, n = 4 }, { x = 63.9, y = 40.9, z = 44.1, r = 40, n = 1, alt = true }, { x = 64, y = 51.1, z = 49.6, r = 40, n = 6, alt = true }, { x = 60.9, y = 42.3, z = 52, r = 59, n = 6, alt = true }, { x = 60.8, y = 39.8, z = 50.1, r = 42, n = 5, alt = true }, { x = 65.6, y = 68, z = 76.9, r = 52, n = 10, alt = true }, { x = 62.4, y = 74.5, z = 60.5, r = 60, n = 13, alt = true }, { x = 66.2, y = 76.2, z = 65.4, r = 41, n = 8, alt = true } }, lvl = 29, carriedTo = "lions-road/alliance/human-solo/wetlands" },
+						{ t = "kill", quest = 221, title = "Worgen in the Woods", target = "Nightbane Dark Runner", npc = 205, count = 12, oi = 1, map = 1431, x = 66.31, y = 44.84, z = 45, f = "e", spots = { { x = 66.31, y = 44.84, z = 45, r = 90, n = 4 }, { x = 63.9, y = 40.9, z = 44.1, r = 40, n = 1, alt = true }, { x = 64, y = 51.1, z = 49.6, r = 40, n = 6, alt = true }, { x = 60.9, y = 42.3, z = 52, r = 59, n = 6, alt = true }, { x = 60.8, y = 39.8, z = 50.1, r = 42, n = 5, alt = true }, { x = 65.6, y = 68, z = 76.9, r = 52, n = 10, alt = true }, { x = 62.4, y = 74.5, z = 60.5, r = 60, n = 13, alt = true }, { x = 66.2, y = 76.2, z = 65.4, r = 41, n = 8, alt = true } }, lvl = 29 },
 					},
 				},
 				{
@@ -3972,7 +3973,7 @@ do
 					note = "At 24, take lone shadow weavers on the road. Leave tough pulls for the return from Menethil.",
 					label = "jitters",
 					goals = {
-						{ t = "kill", quest = 173, title = "Worgen in the Woods", target = "Nightbane Shadow Weaver", npc = 533, count = 6, oi = 1, map = 1431, x = 64.95, y = 45.75, z = 46.7, f = "e", spots = { { x = 64.3, y = 44.3, z = 47.9, r = 43, n = 3 }, { x = 61.7, y = 46.8, z = 53, r = 43, n = 2 }, { x = 60.8, y = 52.4, z = 66, r = 43, n = 2 }, { x = 63.1, y = 37, z = 46.3, r = 62, n = 4 }, { x = 62, y = 30.2, z = 42.5, r = 43, n = 1 }, { x = 57.8, y = 29.9, z = 45.2, r = 43, n = 2 }, { x = 65.6, y = 68.2, z = 70.6, r = 66, n = 7 }, { x = 61.6, y = 71.4, z = 58.1, r = 51, n = 4 }, { x = 66.1, y = 75.3, z = 63.6, r = 43, n = 2 } }, spread = true, lvl = 28, optional = true, carriedTo = "lions-road/alliance/human-solo/wetlands" },
+						{ t = "kill", quest = 173, title = "Worgen in the Woods", target = "Nightbane Shadow Weaver", npc = 533, count = 6, oi = 1, map = 1431, x = 64.95, y = 45.75, z = 46.7, f = "e", spots = { { x = 64.3, y = 44.3, z = 47.9, r = 43, n = 3 }, { x = 61.7, y = 46.8, z = 53, r = 43, n = 2 }, { x = 60.8, y = 52.4, z = 66, r = 43, n = 2 }, { x = 63.1, y = 37, z = 46.3, r = 62, n = 4 }, { x = 62, y = 30.2, z = 42.5, r = 43, n = 1 }, { x = 57.8, y = 29.9, z = 45.2, r = 43, n = 2 }, { x = 65.6, y = 68.2, z = 70.6, r = 66, n = 7 }, { x = 61.6, y = 71.4, z = 58.1, r = 51, n = 4 }, { x = 66.1, y = 75.3, z = 63.6, r = 43, n = 2 } }, spread = true, lvl = 28, optional = true },
 						{ t = "turnin", quest = 453, title = "Finding the Shadowy Figure", npc = 288, npcName = "Jitters", map = 1431, x = 18.38, y = 56.37, z = 38.5, f = "e" },
 						{ t = "accept", quest = 268, title = "Return to Sven", npc = 288, npcName = "Jitters", minLevel = 20, qlvl = 25, pre = { 453 }, preTitles = { [453] = "Finding the Shadowy Figure" }, map = 1431, x = 18.38, y = 56.37, z = 38.5, f = "e" },
 					},
@@ -3981,7 +3982,7 @@ do
 					title = "Rot Blossoms from the Night Watch skeletons",
 					along = "blossoms",
 					goals = {
-						{ t = "collect", quest = 156, title = "Gather Rot Blossoms", item = 1598, itemName = "Rot Blossom", count = 8, oi = 1, map = 1431, x = 14.06, y = 42.2, z = 35.5, f = "e", spots = { { x = 14.06, y = 42.2, z = 35.5, r = 69, n = 3 }, { x = 16.1, y = 47.1, z = 31.4, r = 50, n = 9, alt = true }, { x = 21.5, y = 47.5, z = 29.2, r = 43, n = 7, alt = true }, { x = 23, y = 42.7, z = 31.2, r = 48, n = 9, alt = true }, { x = 80.3, y = 60.1, z = 36.7, r = 55, n = 7, alt = true, lvl = 24 }, { x = 81.4, y = 57.1, z = 36.8, r = 40, n = 3, alt = true, lvl = 24 } }, lvl = 25, from = "Skeletal Horror", fromKind = "npc", fromAlso = "Skeletal Fiend", fromId = 202, fromAlsoId = 531, fromNpcs = { { npc = 202, npcName = "Skeletal Horror" }, { npc = 531, npcName = "Skeletal Fiend" } }, carriedTo = "lions-road/alliance/human-solo/wetlands" },
+						{ t = "collect", quest = 156, title = "Gather Rot Blossoms", item = 1598, itemName = "Rot Blossom", count = 8, oi = 1, map = 1431, x = 14.06, y = 42.2, z = 35.5, f = "e", spots = { { x = 14.06, y = 42.2, z = 35.5, r = 69, n = 3 }, { x = 16.1, y = 47.1, z = 31.4, r = 50, n = 9, alt = true }, { x = 21.5, y = 47.5, z = 29.2, r = 43, n = 7, alt = true }, { x = 23, y = 42.7, z = 31.2, r = 48, n = 9, alt = true }, { x = 80.3, y = 60.1, z = 36.7, r = 55, n = 7, alt = true, lvl = 24 }, { x = 81.4, y = 57.1, z = 36.8, r = 40, n = 3, alt = true, lvl = 24 } }, lvl = 25, from = "Skeletal Horror", fromKind = "npc", fromAlso = "Skeletal Fiend", fromId = 202, fromAlsoId = 531, fromNpcs = { { npc = 202, npcName = "Skeletal Horror" }, { npc = 531, npcName = "Skeletal Fiend" } } },
 					},
 				},
 				{
@@ -3989,26 +3990,27 @@ do
 					note = "Loot both kinds of skeleton for Rot Blossoms and any fingers you still need.",
 					when = { { k = "onquest", q = { 57 } } },
 					goals = {
-						{ t = "kill", quest = 57, title = "The Night Watch", target = "Skeletal Fiend", npc = 531, count = 15, oi = 1, map = 1431, x = 15.04, y = 42, z = 38.9, f = "e", spots = { { x = 15.6, y = 42.4, z = 38.9, r = 19, n = 2 }, { x = 16, y = 46.9, z = 31.4, r = 23, n = 3 }, { x = 21.2, y = 46.9, z = 28.5, r = 19, n = 2 }, { x = 22.9, y = 42.7, z = 31.2, r = 41, n = 6 } }, lvl = 25, carriedTo = "lions-road/alliance/human-solo/wetlands" },
-						{ t = "kill", quest = 57, title = "The Night Watch", target = "Skeletal Horror", npc = 202, count = 15, oi = 2, map = 1431, x = 14.06, y = 42.2, z = 35.5, f = "e", spots = { { x = 14.1, y = 42.2, z = 35.5, r = 40, n = 1 }, { x = 16.2, y = 47.2, z = 32.1, r = 53, n = 6 }, { x = 21.6, y = 47.7, z = 32, r = 41, n = 5 }, { x = 21.3, y = 42.9, z = 30.4, r = 40, n = 1 }, { x = 24.4, y = 42.6, z = 33.8, r = 40, n = 2 }, { x = 80.3, y = 60.1, z = 36.7, r = 55, n = 7 }, { x = 81.4, y = 57.1, z = 36.8, r = 40, n = 3 } }, spread = true, lvl = 24, carriedTo = "lions-road/alliance/human-solo/wetlands" },
+						{ t = "kill", quest = 57, title = "The Night Watch", target = "Skeletal Fiend", npc = 531, count = 15, oi = 1, map = 1431, x = 15.04, y = 42, z = 38.9, f = "e", spots = { { x = 15.6, y = 42.4, z = 38.9, r = 19, n = 2 }, { x = 16, y = 46.9, z = 31.4, r = 23, n = 3 }, { x = 21.2, y = 46.9, z = 28.5, r = 19, n = 2 }, { x = 22.9, y = 42.7, z = 31.2, r = 41, n = 6 } }, lvl = 25 },
+						{ t = "kill", quest = 57, title = "The Night Watch", target = "Skeletal Horror", npc = 202, count = 15, oi = 2, map = 1431, x = 14.06, y = 42.2, z = 35.5, f = "e", spots = { { x = 14.1, y = 42.2, z = 35.5, r = 40, n = 1 }, { x = 16.2, y = 47.2, z = 32.1, r = 53, n = 6 }, { x = 21.6, y = 47.7, z = 32, r = 41, n = 5 }, { x = 21.3, y = 42.9, z = 30.4, r = 40, n = 1 }, { x = 24.4, y = 42.6, z = 33.8, r = 40, n = 2 }, { x = 80.3, y = 60.1, z = 36.7, r = 55, n = 7 }, { x = 81.4, y = 57.1, z = 36.8, r = 40, n = 3 } }, spread = true, lvl = 24 },
 					},
 				},
 				{
 					title = "Last blossoms on the way to {npc:311}",
 					label = "blossoms",
 					goals = {
-						{ t = "collect", quest = 156, title = "Gather Rot Blossoms", item = 1598, itemName = "Rot Blossom", count = 8, oi = 1, map = 1431, x = 14.06, y = 42.2, z = 35.5, f = "e", spots = { { x = 14.06, y = 42.2, z = 35.5, r = 69, n = 3 }, { x = 16.1, y = 47.1, z = 31.4, r = 50, n = 9, alt = true }, { x = 21.5, y = 47.5, z = 29.2, r = 43, n = 7, alt = true }, { x = 23, y = 42.7, z = 31.2, r = 48, n = 9, alt = true }, { x = 80.3, y = 60.1, z = 36.7, r = 55, n = 7, alt = true, lvl = 24 }, { x = 81.4, y = 57.1, z = 36.8, r = 40, n = 3, alt = true, lvl = 24 } }, lvl = 25, from = "Skeletal Horror", fromKind = "npc", fromAlso = "Skeletal Fiend", fromId = 202, fromAlsoId = 531, fromNpcs = { { npc = 202, npcName = "Skeletal Horror" }, { npc = 531, npcName = "Skeletal Fiend" } }, carriedTo = "lions-road/alliance/human-solo/wetlands" },
+						{ t = "collect", quest = 156, title = "Gather Rot Blossoms", item = 1598, itemName = "Rot Blossom", count = 8, oi = 1, map = 1431, x = 14.06, y = 42.2, z = 35.5, f = "e", spots = { { x = 14.06, y = 42.2, z = 35.5, r = 69, n = 3 }, { x = 16.1, y = 47.1, z = 31.4, r = 50, n = 9, alt = true }, { x = 21.5, y = 47.5, z = 29.2, r = 43, n = 7, alt = true }, { x = 23, y = 42.7, z = 31.2, r = 48, n = 9, alt = true }, { x = 80.3, y = 60.1, z = 36.7, r = 55, n = 7, alt = true, lvl = 24 }, { x = 81.4, y = 57.1, z = 36.8, r = 40, n = 3, alt = true, lvl = 24 } }, lvl = 25, from = "Skeletal Horror", fromKind = "npc", fromAlso = "Skeletal Fiend", fromId = 202, fromAlsoId = 531, fromNpcs = { { npc = 202, npcName = "Skeletal Horror" }, { npc = 531, npcName = "Skeletal Fiend" } } },
 					},
 				},
 				{
 					title = "Remaining fingers at {quest:163}",
 					when = { { k = "onquest", q = { 101 } } },
 					goals = {
-						{ t = "collect", quest = 101, title = "The Totem of Infliction", npc = 202, npcName = "Skeletal Horror", item = 2378, itemName = "Skeleton Finger", count = 10, oi = 3, map = 1431, x = 14.06, y = 42.2, f = "e", spots = { { x = 14.06, y = 42.2, r = 42, n = 1 }, { x = 16.2, y = 47.2, r = 53, n = 6, alt = true }, { x = 21.3, y = 42.9, r = 40, n = 1, alt = true }, { x = 21.6, y = 47.7, r = 41, n = 5, alt = true }, { x = 24.4, y = 42.6, r = 40, n = 2, alt = true }, { x = 80.3, y = 60.1, r = 55, n = 7, alt = true }, { x = 81.4, y = 57.1, r = 40, n = 3, alt = true } }, lvl = 24, carriedTo = "lions-road/alliance/human-solo/wetlands" },
+						{ t = "collect", quest = 101, title = "The Totem of Infliction", npc = 202, npcName = "Skeletal Horror", item = 2378, itemName = "Skeleton Finger", count = 10, oi = 3, map = 1431, x = 14.06, y = 42.2, f = "e", spots = { { x = 14.06, y = 42.2, r = 42, n = 1 }, { x = 16.2, y = 47.2, r = 53, n = 6, alt = true }, { x = 21.3, y = 42.9, r = 40, n = 1, alt = true }, { x = 21.6, y = 47.7, r = 41, n = 5, alt = true }, { x = 24.4, y = 42.6, r = 40, n = 2, alt = true }, { x = 80.3, y = 60.1, r = 55, n = 7, alt = true }, { x = 81.4, y = 57.1, r = 40, n = 3, alt = true } }, lvl = 24 },
 					},
 				},
 				{
 					title = "{npc:311}'s camp",
+					note = "Keep {quest:323} for the return from Menethil in the next chapter. The skeletons for this quest are level 26 to 29.",
 					goals = {
 						{ t = "turnin", quest = 268, title = "Return to Sven", npc = 311, npcName = "Sven Yorgen", map = 1431, x = 7.78, y = 34.07, z = 26.9, f = "e" },
 						{ t = "accept", quest = 323, title = "Proving Your Worth", npc = 311, npcName = "Sven Yorgen", minLevel = 20, qlvl = 28, pre = { 268 }, preTitles = { [268] = "Return to Sven" }, map = 1431, x = 7.78, y = 34.07, z = 26.9, f = "e" },
@@ -4019,6 +4021,73 @@ do
 					note = "Cross the river west of {npc:311}’s camp, then head to {area:108}.",
 					goals = {
 						{ t = "turnin", quest = 141, title = "The Defias Brotherhood", npc = 234, npcName = "Gryan Stoutmantle", map = 1436, x = 56.33, y = 47.52, z = 60.7, f = "e" },
+					},
+				},
+				{
+					title = "Hearth to {area:42} after {npc:234}",
+					when = { { k = "zone", name = "Westfall", area = 40 }, { k = "bound", name = "Darkshire", area = 42 }, { k = "has", n = 1, item = 6948 }, { k = "cooldown", neg = true, item = 6948 } },
+					goals = {
+						{ t = "hearth", location = "Darkshire", area = 42 },
+						{ t = "enter", location = "Duskwood", area = 10 },
+					},
+				},
+				{
+					title = "{area:42} flight after {npc:234}",
+					when = { { k = "zone", name = "Westfall", area = 40 } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "{area:108} flight master", map = 1436, x = 56.57, y = 52.67, f = "e" },
+						{ t = "fly", location = "Darkshire", node = 12, area = 42 },
+					},
+				},
+				{
+					title = "Rot Blossoms at the Scarlet Raven Tavern",
+					note = "Leave Juice Delivery for the trip back from Menethil. Keep any unfinished hunts in your log.",
+					goals = {
+						{ t = "turnin", quest = 156, title = "Gather Rot Blossoms", npc = 273, npcName = "Tavernkeep Smitts", map = 1431, x = 73.78, y = 44.49, z = 28.1, f = "e" },
+					},
+				},
+				{
+					title = "{npc:265} if the totem is ready after {quest:163}",
+					when = { { k = "complete", q = 101 } },
+					goals = {
+						{ t = "turnin", quest = 101, title = "The Totem of Infliction", npc = 265, npcName = "Madame Eva", map = 1431, x = 75.79, y = 45.32, z = 28.1, f = "e" },
+					},
+				},
+				{
+					title = "{npc:663} after {quest:163}",
+					when = { { k = "complete", q = 173 } },
+					goals = {
+						{ t = "turnin", quest = 173, title = "Worgen in the Woods", npc = 663, npcName = "Calor", map = 1431, x = 75.75, y = 47.57, z = 26.2, f = "e" },
+					},
+				},
+				{
+					title = "{npc:663} if the dark runners are done after {quest:163}",
+					when = { { k = "complete", q = 221 } },
+					goals = {
+						{ t = "turnin", quest = 221, title = "Worgen in the Woods", npc = 663, npcName = "Calor", map = 1431, x = 75.75, y = 47.57, z = 26.2, f = "e" },
+					},
+				},
+				{
+					title = "Report the {quest:163} skeletons to Althea",
+					when = { { k = "onquest", q = { 57 } } },
+					goals = {
+						{ t = "turnin", quest = 57, title = "The Night Watch", npc = 264, npcName = "Commander Althea Ebonlocke", map = 1431, x = 73.54, y = 46.82, z = 28.1, f = "e" },
+					},
+				},
+				{
+					title = "Report any finished plague spreader hunt to Althea",
+					when = { { k = "complete", q = 58 } },
+					goals = {
+						{ t = "turnin", quest = 58, title = "The Night Watch", npc = 264, npcName = "Commander Althea Ebonlocke", map = 1431, x = 73.54, y = 46.82, z = 28.1, f = "e" },
+					},
+				},
+				{
+					title = "Level 24 before leaving {area:42}",
+					note = "Hunt lone Black Widow Hatchlings on the road south of {area:42}.",
+					when = { { k = "level", op = "<", n = 24 } },
+					goals = {
+						{ t = "level", npcName = "Black Widow Hatchling", level = 24, grind = 930, map = 1431, x = 79.29, y = 51.43, z = 44.9, f = "e", spots = { { x = 80.9, y = 52.8, z = 54.7, r = 50, n = 4 }, { x = 83.8, y = 57.6, z = 66.2, r = 40, n = 1 }, { x = 86.3, y = 51.9, z = 90.8, r = 40, n = 5 }, { x = 80.7, y = 62.8, z = 49.5, r = 40, n = 1 }, { x = 77.8, y = 58.4, z = 35.1, r = 40, n = 1 }, { x = 36.1, y = 58.6, z = 36.5, r = 41, n = 4 }, { x = 31, y = 55.3, z = 33.2, r = 53, n = 6 }, { x = 26.6, y = 51.5, z = 39.6, r = 40, n = 3 }, { x = 27.7, y = 40.8, z = 39.5, r = 40, n = 1 }, { x = 32.3, y = 40.4, z = 46.1, r = 42, n = 3 }, { x = 34.2, y = 45.9, z = 52.5, r = 40, n = 2 }, { x = 35, y = 32.4, z = 40.9, r = 40, n = 1 } }, spread = true, lvl = 25 },
 					},
 				},
 				{
@@ -4041,12 +4110,12 @@ do
 					},
 				},
 				{
-					title = "{area:108} to the water totem trainer",
+					title = "{area:42} to the water totem trainer",
 					only = { classes = { "SHAMAN" }, races = { "Dwarf" } },
 					when = { { k = "done", label = "pick-water" } },
 					via = true,
 					goals = {
-						{ t = "goto", text = "{area:108} flight master", map = 1436, x = 56.57, y = 52.67, f = "e" },
+						{ t = "goto", text = "{area:42} flight master", map = 1431, x = 77.59, y = 44.38, f = "e" },
 						{ t = "fly", location = "Ironforge", node = 6, area = 1537 },
 					},
 				},
@@ -4062,12 +4131,12 @@ do
 					},
 				},
 				{
-					title = "{area:108} to the shaman trainer",
+					title = "{area:42} to the shaman trainer",
 					only = { classes = { "SHAMAN" }, races = { "Dwarf" } },
 					when = { { k = "done", label = "pick-train" } },
 					via = true,
 					goals = {
-						{ t = "goto", text = "{area:108} flight master", map = 1436, x = 56.57, y = 52.67, f = "e" },
+						{ t = "goto", text = "{area:42} flight master", map = 1431, x = 77.59, y = 44.38, f = "e" },
 						{ t = "fly", location = "Ironforge", node = 6, area = 1537 },
 					},
 				},
@@ -4082,19 +4151,19 @@ do
 					},
 				},
 				{
-					title = "{area:144} from {area:108}",
+					title = "{area:144} from {area:42}",
 					only = { classes = { "SHAMAN" }, races = { "Dwarf" } },
 					when = { { k = "done", neg = true, label = "pick-water" }, { k = "done", neg = true, label = "pick-train" } },
 					goals = {
-						{ t = "goto", text = "{area:108} flight master", map = 1436, x = 56.57, y = 52.67, f = "e" },
+						{ t = "goto", text = "{area:42} flight master", map = 1431, x = 77.59, y = 44.38, f = "e" },
 						{ t = "fly", location = "Thelsamar", node = 8, area = 144 },
 					},
 				},
 				{
-					title = "{area:144} from {area:108}",
+					title = "{area:144} from {area:42}",
 					only = { classes = { "WARRIOR", "PALADIN", "HUNTER", "ROGUE", "PRIEST", "MAGE", "WARLOCK", "DRUID" } },
 					goals = {
-						{ t = "goto", text = "{area:108} flight master", map = 1436, x = 56.57, y = 52.67, f = "e" },
+						{ t = "goto", text = "{area:42} flight master", map = 1431, x = 77.59, y = 44.38, f = "e" },
 						{ t = "fly", location = "Thelsamar", node = 8, area = 144 },
 					},
 				},

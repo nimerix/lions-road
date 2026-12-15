@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/duskwood
 title Darkshire and Raven Hill
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 6
+version 7
 faction Alliance
 levels 20-24
 zone Duskwood
@@ -246,7 +246,7 @@ step The hermit's thread
 
 step Sven's book before crossing to Westfall
   kill 604 x20 quest 58.1 @17.86,34.21 era optional
-  tip Loot Flesh Eaters for fangs on the way to Sven. From level 24, take lone plague spreaders for Althea. Leave the mausoleum for the next visit.
+  tip Loot Flesh Eaters for fangs. At 24, take lone plague spreaders for Althea. Save the mausoleum for later. After Westfall, take The Shadowy Figure to Madame Eva.
   turnin 230
   accept 262
 
@@ -341,6 +341,7 @@ step The tavern
   accept 453
   turnin 158
   accept 156
+  tip After Redridge, turn in Finding the Shadowy Figure to Jitters at Raven Hill.
 
 step The river north of Darkshire
   zone Elwynn Forest
@@ -530,15 +531,60 @@ step Remaining fingers at Raven Hill
 step Sven's camp
   turnin 268
   accept 323
+  tip Keep Proving Your Worth for the return from Menethil in the next chapter. The skeletons for this quest are level 26 to 29.
 
 step Gryan at Sentinel Hill
   zone Westfall
   turnin 141
   tip Cross the river west of Sven’s camp, then head to Sentinel Hill.
 
+step Hearth to Darkshire after Gryan
+  when zone "Westfall"
+  when bound "Darkshire"
+  when has 6948
+  when !cooldown item 6948
+  hearth "Darkshire"
+  enter "Duskwood"
+
+step Darkshire flight after Gryan
+  when zone "Westfall"
+  zone Westfall
+  goto 56.57,52.67 "Sentinel Hill flight master" era
+  fly "Darkshire"
+
+step Rot Blossoms at the Scarlet Raven Tavern
+  zone Duskwood
+  turnin 156
+  tip Leave Juice Delivery for the trip back from Menethil. Keep any unfinished hunts in your log.
+
+step Madame Eva if the totem is ready after Raven Hill
+  when complete 101
+  turnin 101
+
+step Calor after Raven Hill
+  when complete 173
+  turnin 173
+
+step Calor if the dark runners are done after Raven Hill
+  when complete 221
+  turnin 221
+
+step Report the Raven Hill skeletons to Althea
+  when onquest 57
+  turnin 57
+
+step Report any finished plague spreader hunt to Althea
+  when complete 58
+  turnin 58
+
+step Level 24 before leaving Darkshire
+  when level<24
+  level 24 grind 930
+  tip Hunt lone Black Widow Hatchlings on the road south of Darkshire.
+
 step The water totem journey
   only Dwarf,Shaman
-  zone Westfall
+  zone Duskwood
   label pick-water
   task "Earn the Water Totem during the Wetlands circuit" -- Check this task to take this route.
   note "If you skip this step, choose between training and flying straight to Thelsamar."
@@ -550,11 +596,11 @@ step Training or Thelsamar
   label pick-train
   task "Train with Eldrun and skip the Water Totem trip" -- Skip this step to fly straight to Thelsamar.
 
-step Sentinel Hill to the water totem trainer
+step Darkshire to the water totem trainer
   only Dwarf,Shaman
   when done pick-water
-  zone Westfall
-  goto 56.57,52.67 "Sentinel Hill flight master" era
+  zone Duskwood
+  goto 77.59,44.38 "Darkshire flight master" era
   fly "Ironforge"
 
 step Eldrun’s call of water
@@ -566,11 +612,11 @@ step Eldrun’s call of water
   goto 55.89,47.87 "Ironforge flight master" era
   fly "Thelsamar"
 
-step Sentinel Hill to the shaman trainer
+step Darkshire to the shaman trainer
   only Dwarf,Shaman
   when done pick-train
-  zone Westfall
-  goto 56.57,52.67 "Sentinel Hill flight master" era
+  zone Duskwood
+  goto 77.59,44.38 "Darkshire flight master" era
   fly "Ironforge"
 
 step Eldrun’s training stop
@@ -581,16 +627,16 @@ step Eldrun’s training stop
   goto 55.89,47.87 "Ironforge flight master" era
   fly "Thelsamar"
 
-step Thelsamar from Sentinel Hill
+step Thelsamar from Darkshire
   only Dwarf,Shaman
   when !done pick-water
   when !done pick-train
-  zone Westfall
-  goto 56.57,52.67 "Sentinel Hill flight master" era
+  zone Duskwood
+  goto 77.59,44.38 "Darkshire flight master" era
   fly "Thelsamar"
 
-step Thelsamar from Sentinel Hill
+step Thelsamar from Darkshire
   only !Shaman
-  zone Westfall
-  goto 56.57,52.67 "Sentinel Hill flight master" era
+  zone Duskwood
+  goto 77.59,44.38 "Darkshire flight master" era
   fly "Thelsamar"
