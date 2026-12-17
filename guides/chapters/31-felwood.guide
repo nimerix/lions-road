@@ -4,7 +4,7 @@ levels 52-54
 zone Azshara
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 6
+version 7
 next lions-road/alliance/human-solo/winterspring
 
 step The road west from Talrendis Point
@@ -501,9 +501,13 @@ step Kelek if you finished while hunting to level 53
 step The Shadow Hold braziers
   label braziers
   zone Felwood
+  use 12906 quest 5165.1 @36.27,56.30 era
   interact 176158 quest 5165.1 -- Douse the Brazier of Pain.
+  use 12906 quest 5165.4 @36.48,55.19 era
   interact 176161 quest 5165.4 -- Douse the Brazier of Hatred.
+  use 12906 quest 5165.3 @36.73,53.27 era
   interact 176160 quest 5165.3 -- Douse the Brazier of Suffering.
+  use 12906 quest 5165.2 @37.68,52.69 era
   interact 176159 quest 5165.2 -- Douse the Brazier of Malice.
   tip Keep the Cenarion Beacon in your bags and loot soul shards as you clear Shadow Hold.
 
