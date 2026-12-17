@@ -4,7 +4,7 @@ levels 49-51
 zone Un'Goro Crater
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 6
+version 7
 next lions-road/alliance/human-solo/azshara
 
 step The western Tanaris ramp
@@ -201,7 +201,7 @@ step Last ash before the rescue
   when onquest 4492
   when onquest 4502
   when level>=51
-  collect 11829 x9 quest 4502.1 npc 6520 @52.73,45.72 era
+  collect 11829 x9 quest 4502.1 npc 6520 @49.38,48.03 era
   tip Work east toward Ringo’s cave. Stay clear of the elite at the summit.
 
 step Ringo on the first circuit

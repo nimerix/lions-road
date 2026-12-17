@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/badlands
 title Badlands prospectors
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 4
+version 5
 faction Alliance
 levels 43-44
 zone Riverglades
@@ -116,7 +116,7 @@ step Finish the scrap before leaving the camp
 step The greater rock elementals
   label bracers
   collect 4628 x5 quest 712.1
-  collect 7848 x5 quest 2500.3 npc 2736 @13.32,84.08 era
+  collect 7848 x5 quest 2500.3 npc 2736 @19.51,43.27 era
 
 step Indurium at Agmond's End on the way east
   collect 278404 quest 97617.3 @49.25,68.36

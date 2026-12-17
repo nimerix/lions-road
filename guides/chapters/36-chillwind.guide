@@ -4,7 +4,7 @@ levels 58-59
 zone Western Plaguelands
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 4
+version 5
 next lions-road/alliance/human-solo/darrowshire
 
 step Chillwind Camp
@@ -76,7 +76,7 @@ step The towers and Felstone reports at Chillwind
 
 step Skeletal fragments on the way to the barn
   along until fragments
-  collect 14619 x15 quest 5537.1 npc 1785 @45.82,51.67 era
+  collect 14619 x15 quest 5537.1 npc 1785 @40.04,67.65 era
 
 step Dalson's Tears
   collect 13195 quest 5219.1
@@ -105,7 +105,7 @@ step The upstairs cabinet
 
 step The remaining fragments at Dalson's Tears
   label fragments
-  collect 14619 x15 quest 5537.1 npc 1785 @45.82,51.67 era
+  collect 14619 x15 quest 5537.1 npc 1785 @40.04,67.65 era
 
 step Arbington and MacDonnell at Chillwind
   turnin 5537
