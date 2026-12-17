@@ -4,7 +4,7 @@ levels 41-42
 zone Stranglethorn Vale
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 6
+version 7
 next lions-road/alliance/human-solo/riverglades
 
 step The Ratchet boat
@@ -72,10 +72,6 @@ step Drazzit and Gizzix
 step Guard Jameson and Captain Vimes
   turnin 98233
   turnin 1287
-  accept 1288
-
-step The Theramore mage tower
-  turnin 1288
 
 step Theramore flight master
   goto 67.46,51.20 "Flight to Gadgetzan" era

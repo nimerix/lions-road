@@ -11894,7 +11894,7 @@ do
 			zoneName = "Stranglethorn Vale",
 			next = "lions-road/alliance/human-solo/riverglades",
 			author = "Michael Pearce",
-			version = 6,
+			version = 7,
 			names = { ["area:16724"] = "Farholde Keep", ["area:35"] = "Booty Bay", ["area:392"] = "Ratchet", ["area:510"] = "Dragonmurk", ["area:976"] = "Gadgetzan", ["area:977"] = "Steamwheedle Port", ["item:280092"] = "Wyrmtail", ["item:4338"] = "Mageweave Cloth", ["npc:270723"] = "Drazzit Dripvalve", ["npc:270727"] = "Gizzix Grimegurgle", ["npc:271167"] = "Guard Jameson", ["npc:5089"] = "Balos Jacken", ["npc:6251"] = "Strahad Farsan", ["zone:1425"] = "Hinterlands" },
 			written = { ["Defeat {npc:5089} if he challenges you, then speak to him when he yields."] = "Defeat Balos if he challenges you, then speak to him when he yields.", ["Hunt east from {npc:270723}. Loot the whelps for scales and gather {item:280092} between pulls."] = "Hunt east from Drazzit. Loot the whelps for scales and gather Wyrmtail between pulls.", ["Loot the oozes on the way west from Theramore to {npc:5089}."] = "Loot the oozes on the way west from Theramore to Balos.", ["{npc:270723} and {npc:270727}"] = "Drazzit and Gizzix", ["{npc:5089} and the deserters"] = "Balos and the deserters", ["{npc:6251}'s tower"] = "Strahad's tower" },
 			fresh = { from = "lions-road/alliance/human-solo/raceway", share = 39, xp = 24510, needs = { 1285, 623, 2864, 2872, 4488 } },
@@ -12002,13 +12002,6 @@ do
 					goals = {
 						{ t = "turnin", quest = 98233, title = "Sword in the Slime", npc = 271167, npcName = "Guard Jameson", map = 1445, x = 65.5, y = 45.39, z = 9.8, f = "e" },
 						{ t = "turnin", quest = 1287, title = "The Deserters", npc = 4944, npcName = "Captain Garran Vimes", map = 1445, x = 68.21, y = 48.62, z = 27.2, f = "e" },
-						{ t = "accept", quest = 1288, title = "Vimes's Report", npc = 4944, npcName = "Captain Garran Vimes", minLevel = 30, qlvl = 38, pre = { 1287 }, preTitles = { [1287] = "The Deserters" }, map = 1445, x = 68.21, y = 48.62, z = 27.2, f = "e" },
-					},
-				},
-				{
-					title = "The Theramore mage tower",
-					goals = {
-						{ t = "turnin", quest = 1288, title = "Vimes's Report", npc = 4968, npcName = "Lady Jaina Proudmoore", map = 1445, x = 66.27, y = 49.04, z = 65, f = "e" },
 					},
 				},
 				{
