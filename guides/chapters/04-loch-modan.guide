@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/loch-modan
 title The Deeprun Tram and Loch Modan
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 6
+version 7
 faction Alliance
 levels 13-16
 zone Stormwind City
@@ -283,7 +283,7 @@ step Magmar's idols and the road west
   label sausages
   when onquest 297
   turnin 297
-  collect 3172 x3 quest 418.1 npc 1191 @60.24,65.58 era
+  collect 3172 x3 quest 418.1 npc 1191 @37.46,36.61 era
   collect 3173 x3 quest 418.2 npc 1188 @58.44,69.06 era
 
 step The southern cave if you still have Gravelgaw's orders

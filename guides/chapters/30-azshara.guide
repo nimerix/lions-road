@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/azshara
 title The Legashi camps and the ruins of Eldarath
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 5
+version 6
 faction Alliance
 levels 51-52
 zone The Barrens
@@ -22,9 +22,9 @@ step The Blackmaw scout at the edge of Eldarath
 
 step Legashi on the way to Kim'jael
   along until legashi
-  kill 6200 x5 quest 86746.1 @51.42,18.25 era
-  kill 6201 x5 quest 86746.2 @50.79,17.63 era
-  kill 6202 x5 quest 86746.3 @50.07,19.56 era
+  kill 6200 x5 quest 86746.1 @57.69,21.60 era
+  kill 6201 x5 quest 86746.2 @57.68,21.15 era
+  kill 6202 x5 quest 86746.3 @57.71,21.00 era
 
 step Kim'jael above the Thalassian camp
   accept 3601
@@ -43,9 +43,9 @@ step The ridge over the camp
 
 step Finish the western Legashi camp and report to Ekkal
   label legashi
-  kill 6200 x5 quest 86746.1 @51.42,18.25 era
-  kill 6201 x5 quest 86746.2 @50.79,17.63 era
-  kill 6202 x5 quest 86746.3 @50.07,19.56 era
+  kill 6200 x5 quest 86746.1 @57.69,21.60 era
+  kill 6201 x5 quest 86746.2 @57.68,21.15 era
+  kill 6202 x5 quest 86746.3 @57.71,21.00 era
   turnin 86746
   tip Hand Ekkal any sets of five Severed Legashi Horns. His next scout report requires Neutral standing with Timbermaw Hold.
 

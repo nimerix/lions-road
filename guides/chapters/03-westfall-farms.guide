@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/westfall-farms
 title Sentinel Hill and the northern farms
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 6
+version 7
 faction Alliance
 levels 10-13
 zone Westfall
@@ -247,7 +247,7 @@ step The summoning circle below the Slaughtered Lamb
   only Warlock
   when onquest 1689
   use 6928 @39.09,84.37 map 1453 era
-  kill 5676 quest 1689.1 @39.09,84.37
+  kill 5676 quest 1689.1 @25.38,77.57
 
 step Gakin's voidwalker lesson
   only Warlock

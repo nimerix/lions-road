@@ -53,12 +53,22 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
+Quest XP for quests QuestieDB lacks: two Forever web quest databases (one from the beta client's quest cache)
+-------------------------------------------------------------------------------------------------------------
+Revision: 185 quests; cache data/sources/webxp/quest-xp.json
+License: Public web pages; facts (XP numbers) only, used locally with permission
+
 QuestieDB (Questie-Forever), baked Forever store and support data
 -----------------------------------------------------------------
 URL: https://github.com/Questie/QuestieDB
 Revision: 1.1.13 fd2269f554a8a27947ac252c1de539eca3b07946
 License: No license file in Questie/Questie or Questie/QuestieDB; CurseForge lists GPL-3.0, and the maintainers ask that it be treated as all rights reserved (https://github.com/Questie/Questie/issues/4447). Read from the local install; facts only (quest, NPC, object and item facts, no code or text) ship in Polestar's packs, credited here, and come out if the maintainers ask (data build --no-questie).
 Code: Logonz Data: Muehe/TheCrux(BreakBB)/Drejjmit/Dyaxler/Cheeq/TechnoHunter/Yttrium/Everyone else
+
+the web quest database: zone quest lists (XP, levels, Forever change notes)
+---------------------------------------------------------------------------
+Revision: 0 listed quests; cache data/sources/web/zones.json
+License: Public web pages; facts (ids, XP, levels, instance categories, rewards) only, used locally
 
 World of Warcraft Classic Era client tables (UiMap, UiMapAssignment, AreaTable, Faction) via wago.tools
 -------------------------------------------------------------------------------------------------------
