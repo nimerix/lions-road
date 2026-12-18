@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/thandol
 title The Thandol Span and Southshore
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 6
+version 7
 faction Alliance
 levels 28-30
 zone Wetlands
@@ -14,6 +14,28 @@ step Sarltooth's ledge
 step Return to Ormer
   when !turnedin 296
   turnin 296
+
+step Howin on the road to Dun Modr
+  when level>=29
+  when !turnedin 472
+  accept 98245
+  accept 98246
+
+step The razormaw nesting grounds
+  when level>=29
+  when !turnedin 472
+  when onquest 98245,98246
+  collect 280103 x10 quest 98245.1
+  collect 280132 x12 quest 98246.1 @66.69,37.80 map 1437 era
+  tip Gather the eggs as you clear the raptors. Skip this step if the pulls are too hard.
+
+step Perfect eggs for Howin
+  when complete 98246
+  turnin 98246
+
+step Incisors for Howin
+  when complete 98245
+  turnin 98245
 
 step Dun Modr
   turnin 472

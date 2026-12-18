@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/wetlands
 title Menethil and Raven Hill
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 6
+version 7
 faction Alliance
 levels 24-28
 zone Wetlands
@@ -404,13 +404,9 @@ step Sarltooth while you are at the excavation
   collect 3638 quest 296.1
   turnin 296
 
-step Dragonmaw banners on the road to Howin
+step Dragonmaw banners on the eastern road
   along until banners
   collect 3337 x8 quest 464.1
-
-step Howin on the road
-  accept 98245
-  accept 98246
 
 step The Greenwarden
   turnin 463
@@ -447,12 +443,7 @@ step Fen creepers on the eastern circuit
   along until creepers
   kill 1040 x12 quest 275.1
 
-step The razormaw nesting grounds
-  collect 280103 x10 quest 98245.1
-  collect 280132 x12 quest 98246.1 @66.69,37.80 map 1437 era
-  tip Gather the eggs as you clear the raptors. Finish both before heading down.
-
-step Whelps on the return west
+step The last whelp scales
   label scales
   collect 279385 x8 quest 98072.1
 
@@ -471,8 +462,15 @@ step The last Dragonmaw banners
   label banners
   collect 3337 x8 quest 464.1
 
-step Return to Howin
+# Earlier versions sent players to the nests here. Hand in only what is ready.
+step Howin if you already have all 12 eggs
+  when complete 98246
+  collect 280132 x12 quest 98246.1 @66.69,37.80 map 1437 era optional
   turnin 98246
+
+step Howin if you already have all 10 incisors
+  when complete 98245
+  collect 280103 x10 quest 98245.1 optional
   turnin 98245
 
 step The Dragonmaw attack plans
