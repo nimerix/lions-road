@@ -1274,6 +1274,29 @@ step Smitts if you already delivered the blossoms
   zone Duskwood
   accept 159
 
+step Althea if you left the last page with Daltry
+  when turnedin 97
+  when !onquest 98
+  when !turnedin 98
+  zone Duskwood
+  accept 98
+  tip Keep the ring request for the return from Stranglethorn. Stay away from the manor for now.
+
+step Madame Eva if you missed the schoolhouse trail
+  when !turnedin 66
+  when !turnedin 97
+  when !turnedin 98
+  when !onquest 98
+  when level<29
+  zone Duskwood
+  accept 66
+
+step Daltry's records
+  when onquest 66
+  zone Duskwood
+  turnin 66
+  accept 67
+
 step Herble near Viktori
   only !Rogue
   when !has 4371
@@ -1516,6 +1539,14 @@ step Return to Sven
   turnin 323
   accept 269
 
+step The schoolhouse across the river from Sven
+  when onquest 67
+  zone Westfall
+  goto 68.90,63.00 "Cross the river west of Sven" era
+  turnin 67
+  accept 68
+  tip Look in the footlocker. Hearth to Darkshire after the schoolhouse unless you have business at Klaven's Tower.
+
 step Agent Kearnen across the Westfall bridge
   only Rogue
   when onquest 2360
@@ -1551,9 +1582,8 @@ step Hearth from Klaven's Tower to Darkshire
   hearth "Darkshire"
   enter "Duskwood"
 
-step Sentinel Hill flight from the tower
+step Sentinel Hill flight if you are still in Westfall
   label towerflight
-  only Rogue
   when zone "Westfall"
   when taxi "Sentinel Hill"
   when taxi "Darkshire"
@@ -1563,11 +1593,16 @@ step Sentinel Hill flight from the tower
   fly "Darkshire"
 
 step The road back from Westfall
-  only Rogue
   when zone "Westfall"
   when !done towerflight
   zone Duskwood
   goto 10.60,63.80 "Cross the bridge to Raven Hill" era
+
+step The schoolhouse report
+  when onquest 68
+  zone Duskwood
+  turnin 68
+  accept 69
 
 step The mayor's letter
   when onquest 160
@@ -1646,7 +1681,26 @@ step An Old History Book from Duskwood
   when !onquest 337
   accept 337 item 2794
 
+step Follow the letter through Goldshire
+  when onquest 69
+  zone Elwynn Forest
+  goto 73.30,89.20 "Cross the river north of Darkshire and follow the road west" era
+  turnin 69
+  accept 70
+  collect 910 quest 70.1
+
+step Folsom and the crate
+  when onquest 70
+  zone Stormwind City
+  goto 73.34,90.73 "Valley of Heroes" era
+  turnin 70
+  accept 72
+  turnin 72
+  accept 74
+  tip Keep the next letter. You'll pass Eastvale on the way back to Darkshire.
+
 step Stormwind from Darkshire
+  when zone "Duskwood"
   zone Duskwood
   fly "Stormwind"
 

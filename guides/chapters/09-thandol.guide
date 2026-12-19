@@ -548,6 +548,29 @@ step Caitlin before the bridge
   when onquest 95737
   turnin 95737
 
+step Glorin at the tavern if you still need the delivery
+  when turnedin 292
+  when !turnedin 293
+  when !onquest 293
+  when !turnedin 472
+  zone Wetlands
+  accept 293
+
+step Valstag and the captain on your way out
+  when !turnedin 473
+  when !turnedin 472
+  when !onquest 472
+  zone Wetlands
+  accept 473
+  turnin 473
+  tip Leave the Dragonmaw camps alone.
+
+step Harlo Barnaby before leaving the harbor
+  when !onquest 472
+  when !turnedin 472
+  zone Wetlands
+  accept 472
+
 step Optional stop at the northern wreck
   when !turnedin 472
   when level>=29
@@ -917,7 +940,36 @@ step The missing diplomat
   turnin 1242
   accept 1243
 
+step Eastvale instead of the Darkshire flight
+  when onquest 74
+  zone Elwynn Forest
+  goto 32.33,49.86 "Leave Stormwind through the main gate" era
+  turnin 74
+  accept 75
+  collect 921 quest 75.1
+  turnin 75
+  accept 78
+
+step Back across the river for Smitts
+  when onquest 78
+  zone Elwynn Forest
+  goto 73.30,89.20 "Cross the river south to Darkshire" era
+  enter "Duskwood"
+
+step Smitts and the town hall
+  when onquest 78
+  zone Duskwood
+  turnin 78
+  accept 79
+  turnin 79
+  accept 80
+  turnin 80
+  accept 97
+  turnin 97
+  tip Leave the fight at Mistmantle Manor until the return from Stranglethorn.
+
 step The flight to Darkshire
+  when zone "Stormwind City"
   zone Stormwind City
   fly "Darkshire"
 
@@ -1151,6 +1203,19 @@ step Thundris at the north end of town
   when onquest 98209
   turnin 98209
 
+step Parchments if you left them at the tower
+  when onquest 966
+  when level<29.35
+  zone Darkshore
+  collect 5348 x4 quest 966.1 npc 2336 @56.07,27.37 era
+  tip Check the camp outside the tower on the road north. Skip the parchments if the camp is empty.
+
+step The report for Delgren
+  when complete 966
+  zone Darkshore
+  turnin 966
+  accept 967
+
 step Astranaar from the docks
   when taxi "Astranaar"
   zone Darkshore
@@ -1167,6 +1232,52 @@ step Astranaar on the way to Silverwind
   when !turnedin 681
   zone Ashenvale
   getfp "Astranaar"
+
+step Delgren if you brought the report
+  when onquest 967
+  zone Ashenvale
+  turnin 967
+  accept 970
+
+step The soul gem if you missed the first camp
+  when onquest 970
+  zone Ashenvale
+  collect 5366 quest 970.1 npc 3725 @30.99,30.89 era
+  tip Take a single pass between the ruins and the road. Skip the gem if it doesn't drop.
+
+step The gem for Delgren
+  when complete 970
+  zone Ashenvale
+  turnin 970
+  accept 973
+
+step Ilkrud on the way past the shrine
+  when onquest 973
+  zone Ashenvale
+  collect 5533 quest 973.1 npc 3664 @25.28,60.69 era
+  tip Take the Felslayers first. If the camp is busy, keep going.
+
+step Delgren after the shrine
+  when complete 973
+  zone Ashenvale
+  turnin 973
+  accept 1140
+
+step Delgren if you left the circles for later
+  when turnedin 973
+  when !turnedin 1140
+  when !onquest 1140
+  when level<29.25
+  zone Ashenvale
+  accept 1140
+
+step Melyria if you missed the tome
+  when !turnedin 1022
+  when !onquest 1022
+  when level<29.25
+  zone Ashenvale
+  accept 1022
+  tip Read the tome on the way back from Silverwind.
 
 step Maliynn in Astranaar
   zone Ashenvale
@@ -1199,6 +1310,14 @@ step Pelturas and the fallen moonstone
   when !turnedin 1035
   when level>=29
   accept 1035
+
+step Raene if you handed in the gem earlier
+  when level<29
+  when turnedin 1023
+  when !turnedin 1025
+  when !onquest 1025
+  zone Ashenvale
+  accept 1025
 
 step The Foulweald on the way to Silverwind
   when onquest 1025
@@ -1551,7 +1670,7 @@ step Tortoises north of the stands
   when level>=29
   when onquest 1105
   collect 5795 x9 quest 1105.1 npc 4142 @75.38,63.11 era
-  tip Loot meat for Southshore and shells for Wizzle. Leave the crystalhides and gazers alone.
+  tip Take meat and shells as you cross the flats. Leave missing shells for the return trip. Avoid crystalhides and gazers.
 
 step The last saltstone basilisks
   label northbasilisks
@@ -1956,7 +2075,7 @@ step Torn Fin murlocs
   when onquest 559
   zone Hillsbrad Foothills
   collect 3716 x10 quest 559.1 npc 2376 @47.15,68.34 era
-  tip Any Torn Fin counts. If the camp is crowded, the weaker murlocs farther west also drop heads.
+  tip Work west along the beach. Any Torn Fin counts. Leave missing heads for the next trip through Southshore.
 
 step The lieutenant's orders
   when complete 559
@@ -2158,7 +2277,36 @@ step The missing diplomat after Ironforge
   turnin 1242
   accept 1243
 
+step Eastvale on the later visit
+  when onquest 74
+  zone Elwynn Forest
+  goto 32.33,49.86 "Leave Stormwind through the main gate" era
+  turnin 74
+  accept 75
+  collect 921 quest 75.1
+  turnin 75
+  accept 78
+
+step The crossing after Eastvale
+  when onquest 78
+  zone Elwynn Forest
+  goto 73.30,89.20 "Cross the river south to Darkshire" era
+  enter "Duskwood"
+
+step The journal on the later visit
+  when onquest 78
+  zone Duskwood
+  turnin 78
+  accept 79
+  turnin 79
+  accept 80
+  turnin 80
+  accept 97
+  turnin 97
+  tip Leave the fight at Mistmantle Manor until the return from Stranglethorn.
+
 step Darkshire from Stormwind Keep
+  when zone "Stormwind City"
   when !turnedin 1244
   zone Stormwind City
   goto 66.30,62.67 "Stormwind flight master" era
