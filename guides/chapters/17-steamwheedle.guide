@@ -4,7 +4,7 @@ levels 41-42
 zone Stranglethorn Vale
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 7
+version 8
 next lions-road/alliance/human-solo/riverglades
 
 step The Ratchet boat
@@ -35,9 +35,82 @@ step Theramore's harbor and barracks
   accept 1286
   accept 98233
 
+step Commander Samaul
+  when onquest 1264
+  zone Dustwallow Marsh
+  turnin 1264
+  accept 1265
+
+step Sentry Point
+  when onquest 1265
+  zone Dustwallow Marsh
+  complete 1265 @59.92,40.90 era
+  turnin 1265
+  accept 1266
+  tip Enter the tower. Take the next quest from Archmage Tervosh when he appears. If he leaves, speak to him in Theramore.
+
+step Private Hendel
+  when onquest 1266
+  zone Dustwallow Marsh
+  turnin 1266
+
+step The marsh patrol
+  when turnedin 1266
+  label pick-hendel
+  task "Confront Hendel" -- Check this task to take this route.
+  note "If you skip this step, return to Theramore via the manor."
+  note "Hendel is level 35 and sentries stand nearby. Take the escort only if Stinky is ready and the path is clear."
+
+step Confront Private Hendel
+  when turnedin 1266
+  when done pick-hendel
+  zone Dustwallow Marsh
+  accept 1324
+
+step Subdue Hendel
+  when onquest 1324
+  kill 4966 quest 1324.1
+  tip If Archmage Tervosh appears here, hand in The Missing Diplomat and take the follow-up.
+
+step Stinky’s escort
+  when done pick-hendel
+  label pick-escort
+  task "Escort Stinky" -- Skip this step to leave out the escort.
+
+step Stinky north of the manor
+  when done pick-escort
+  zone Dustwallow Marsh
+  accept 1222
+
+step The bogbean leaves
+  when onquest 1222
+  complete 1222 @46.88,17.52 era -- Escort Stinky while he looks for bogbean leaves.
+  tip Avoid Dart. If the escort fails, abandon it and head back to Theramore.
+
+step Morgan Stern at Theramore
+  when onquest 1222
+  zone Dustwallow Marsh
+  turnin 1222
+
+step Archmage Tervosh at Theramore
+  when onquest 1324
+  zone Dustwallow Marsh
+  turnin 1324
+
+step Jaina at Theramore
+  when turnedin 1324
+  zone Dustwallow Marsh
+  accept 1267
+  turnin 1267
+
 step The corrosive oozes
-  collect 280203 quest 98233.1 npc 4392 @49.08,54.13 era
-  tip Loot the oozes on the way west from Theramore to Balos.
+  when onquest 98233
+  zone Dustwallow Marsh
+  loop
+  goto 50.97,50.28 era
+  goto 44.93,54.90 era
+  collect 280203 quest 98233.1 npc 4392
+  tip Look for Jameson's sword on Corrosive Swamp Oozes as you go west. Avoid Elder Daggermaws and Bubbling Swamp Oozes. Skip after one pass.
 
 step Balos and the deserters
   turnin 1286
@@ -69,8 +142,11 @@ step Drazzit and Gizzix
   turnin 98215
   turnin 98231
 
-step Guard Jameson and Captain Vimes
+step Jameson's sword
+  when complete 98233
   turnin 98233
+
+step Captain Vimes
   turnin 1287
 
 step Theramore flight master

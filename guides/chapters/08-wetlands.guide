@@ -212,23 +212,31 @@ step Merrin at the excavation
   turnin 305
   accept 306
 
-step Ormer on the quarry ramp
+step Ormer if you arrive before level 26
+  when level<26
+  accept 294
+
+step Whelgar and Ormer on the quarry ramp
+  when level>=26
+  accept 299
   accept 294
 
 step Raptors below the excavation
   kill 1020 x10 quest 294.1
   kill 1021 x10 quest 294.2
 
-step The quarry ramp
+step The first raptor report before level 26
+  when level<26
   turnin 294
+  tip Leave the north side until level 26.
 
-step Ormer and Whelgar on the north side
+step The quarry ramp
   when level>=26
-  when !turnedin 295
+  turnin 294
   accept 295
-  accept 299
 
 step Relics along the raptor trail
+  when level>=26
   when onquest 299
   along until ormer
   collect 2658 x1 anywhere
@@ -667,6 +675,13 @@ step The tome for Delgren
   when complete 973
   turnin 973
 
+step Delgren's two circles
+  when turnedin 973
+  when level<25.85
+  zone Ashenvale
+  accept 1140
+  tip Keep this for the return through Ashenvale after Southshore.
+
 step Shindrell by the flight master
   when complete 1008
   turnin 1008
@@ -863,6 +878,40 @@ step Shindrell if you have all twelve sacs
   when complete 1134
   turnin 1134
 
+# Take the return visit while the player is still in Astranaar if
+# missing Raene's chain has put them behind the Raven Hill hunts.
+step The lake after the flight from Stonetalon
+  when level<26.2
+  when onquest 1023
+  when !complete 1023
+  when turnedin 1057
+  zone Ashenvale
+  collect 5463 quest 1023.1 npc 3742 @20.48,43.25 era
+  tip Only check the Saltspittles if the shore is clear. If the gem doesn't drop, skip ahead without waiting for respawns.
+
+step Raene after the flight from Stonetalon
+  when complete 1023
+  turnin 1023
+  accept 1024
+  accept 1025
+
+step The Foulweald south of Astranaar
+  when turnedin 1057
+  when onquest 1025
+  when !complete 1025
+  when level<26.3
+  zone Ashenvale
+  kill 3746 quest 1025.1
+  kill 3749 x2 quest 1025.2
+  kill 3750 x10 quest 1025.3
+  kill 3743 x12 quest 1025.4
+  tip Pull from the edge. Avoid Oakpaw. Skip the rest if the camp is crowded.
+
+step Raene before the moonwell
+  when complete 1025
+  zone Ashenvale
+  turnin 1025
+
 step Shael'dryn east of the island
   zone Ashenvale
   when onquest 1024
@@ -977,6 +1026,7 @@ step Booty Bay from Ratchet
 step The expedition and the river
   zone Stranglethorn Vale
   when level>=28
+  when level<29.7
   accept 201
   accept 575
   getfp "Booty Bay"
@@ -1062,23 +1112,31 @@ step Merrin after the ship
   turnin 305
   accept 306
 
-step Ormer on the quarry ramp
+step Ormer if you arrive before level 26
+  when level<26
+  accept 294
+
+step Whelgar and Ormer on the quarry ramp
+  when level>=26
+  accept 299
   accept 294
 
 step Raptors below the excavation
   kill 1020 x10 quest 294.1
   kill 1021 x10 quest 294.2
 
-step The quarry ramp
+step The first raptor report before level 26
+  when level<26
   turnin 294
+  tip Leave the north side until level 26.
 
-step Ormer and Whelgar on the north side
+step The quarry ramp
   when level>=26
-  when !turnedin 295
+  turnin 294
   accept 295
-  accept 299
 
 step Relics along the raptor trail
+  when level>=26
   when onquest 299
   along until ormerlate
   collect 2658 x1 anywhere
@@ -1196,11 +1254,6 @@ step Darkshire flight from the harbor
   goto 9.52,59.66 "Menethil flight master" era
   fly "Darkshire"
 
-step Any remaining Rot Blossoms for Smitts
-  zone Duskwood
-  when onquest 156
-  turnin 156
-
 step Restore your Darkshire hearth
   when bound "Deepwater Tavern"
   zone Duskwood
@@ -1212,6 +1265,12 @@ step Darkshire after the Darkshore circuit
   sethome "Darkshire"
 
 step The Scarlet Raven Tavern
+  when onquest 156
+  zone Duskwood
+  turnin 156
+  accept 159
+
+step Smitts if you already delivered the blossoms
   zone Duskwood
   accept 159
 
@@ -1271,8 +1330,8 @@ step Mary's looking glass for Viktori
 
 step Before the shadow weavers and Raven Hill
   when level<26
-  level 26 grind 930
-  tip If you're short, hunt Black Widow Hatchlings on the roads out of Darkshire. Leave the higher-level worgen for later.
+  level 26
+  tip Check the town hall and the inn for finished reports. Leave the worgen until 26.
 
 step Ready fangs on the way out of Darkshire
   when !turnedin 159
@@ -1444,8 +1503,8 @@ step Before the Skeletal Warders
   when level<27
   when onquest 323
   when !complete 323
-  level 27 grind 787
-  tip Stay by Sven's road and pick off single healers and raiders. Leave the level 28-29 warders until 27.
+  level 27
+  tip Take any finished ribs to the hermit and bring his note to the mayor. Leave the level 28-29 warders until 27.
 
 step Warders on the north edge of Raven Hill
   when onquest 323
@@ -1695,8 +1754,8 @@ step Fitzsimmons on the return from Stormwind
 
 step Before the Flying Osprey
   when level<27
-  level 27 grind 2089
-  tip Hunt the giant crocolisks just east of the harbor. Bluegill Raiders at the wreck are level 28-29.
+  level 27
+  tip Finish any open harbor deliveries before the wreck. The Bluegill Raiders are level 28-29.
 
 step The tavern's shipment
   turnin 270

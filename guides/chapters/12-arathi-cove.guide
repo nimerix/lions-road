@@ -45,6 +45,7 @@ step The mages of Dalaran
   accept 603
 
 step The mountain lions
+  when onquest 564
   zone Alterac Mountains
   kill 2406 x8 quest 564.1 @29.68,84.71 era
   kill 2407 x10 quest 564.2
@@ -52,12 +53,13 @@ step The mountain lions
 step The Syndicate camps east of the mountain lions
   when onquest 505
   zone Alterac Mountains
-  kill 2240 x12 quest 505.1 @47.68,81.86 era
-  kill 2241 x8 quest 505.2 @48.03,81.88 era
+  kill 2240 x12 quest 505.1 @48.34,79.29 era
+  kill 2241 x8 quest 505.2 @46.56,81.49 era
   tip Pull from the edge of the camp. Look for the Syndicate Documents as you go.
 
 step The Syndicate Documents
-  when complete 505
+  when level>=35
+  when !turnedin 510
   zone Alterac Mountains
   accept 510
   accept 511
@@ -87,10 +89,45 @@ step The encrypted letter for Dibbs
   turnin 511
   accept 514
 
-step Ironforge flight
+step Darren on the way to the flight
+  when complete 564
+  zone Hillsbrad Foothills
+  turnin 564
+
+step Menethil from Southshore
+  when turnedin 1248
+  when !turnedin 1249
   zone Hillsbrad Foothills
   goto 49.44,52.10 "Southshore flight master" era
-  turnin 564
+  fly "Menethil Harbor"
+
+step Slim if you're returning at 35
+  when level>=35
+  when turnedin 1248
+  when !turnedin 1249
+  zone Wetlands
+  accept 1249
+  kill 4962 quest 1249.1
+  tip Keep the fight away from the guards. Skip if the extra attackers are too much.
+
+step Mikhail at the tavern
+  when complete 1249
+  zone Wetlands
+  turnin 1249
+  accept 1250
+  turnin 1250
+  accept 1264
+
+step Ironforge from Menethil
+  when zone "Wetlands"
+  zone Wetlands
+  goto 9.52,59.66 "Menethil flight master" era
+  fly "Ironforge"
+
+step Ironforge from Southshore
+  when zone "Hillsbrad Foothills"
+  zone Hillsbrad Foothills
+  goto 49.44,52.10 "Southshore flight master" era
   fly "Ironforge"
 
 step The letter for Stormpike
@@ -114,11 +151,17 @@ step The flight east
   goto 55.89,47.87 "Ironforge flight master" era
   fly "Refuge Pointe"
 
+step Skuerto at Refuge Pointe
+  when onquest 690
+  zone Arathi Highlands
+  turnin 690
+
 step Refuge Pointe
   zone Arathi Highlands
   accept 691
 
 step Quae near Go'Shek Farm
+  when onquest 659
   zone Arathi Highlands
   turnin 659
 

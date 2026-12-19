@@ -1,16 +1,11 @@
 guide lions-road/alliance/human-solo/rebel-camp
 title Raven Hill to Nesingwary's expedition
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 5
+version 6
 faction Alliance
 levels 34-35
 zone Stranglethorn Vale
 next lions-road/alliance/human-solo/arathi-cove
-
-step Tigers and panthers on the way to the supplies
-  along until cats
-  kill 682 x10 quest 186.1
-  kill 736 x10 quest 191.1
 
 step Ears from both Bloodscalp camps
   along until ears
@@ -20,25 +15,13 @@ step The scavenged supplies
   accept 97328
   tip Loot Bloodscalp scavengers for ears as you approach.
 
-step The western cats
-  label cats
-  kill 682 x10 quest 186.1
-  kill 736 x10 quest 191.1
-
-step Crystal shards on the way to the coast
-  along until basilisks
-  collect 3918 x10 quest 605.1 npc 689
-
-step Raptors west of the river
-  kill 685 x10 quest 194.1
-
 step The first tablet at the southern ruins
   collect 2005 quest 207.1
   tip The axe throwers and shamans here also drop Bloodscalp ears.
 
 step Crystal Spine Basilisks
-  label basilisks
-  collect 3918 x10 quest 605.1 npc 689 @27.09,18.55 era
+  when onquest 605
+  collect 3918 x10 quest 605.1 npc 689 @24.19,17.72 era
 
 step The second tablet on the shore
   collect 2006 quest 207.2
@@ -74,13 +57,27 @@ step Unfinished island and tablet work after the northern ruins
   collect 2006 quest 207.2
   collect 2005 quest 207.1
 
+step Raptors on the west bank if you're returning
+  when onquest 194
+  zone Stranglethorn Vale
+  kill 685 x10 quest 194.1 @26.55,16.03 era
+  turnin 194
+
+step The tigers west of camp if you're returning
+  when onquest 186
+  zone Stranglethorn Vale
+  kill 682 x10 quest 186.1 @29.40,8.80 era
+  turnin 186
+
+step The panthers west of camp if you're returning
+  when onquest 191
+  zone Stranglethorn Vale
+  kill 736 x10 quest 191.1 @29.99,9.78 era
+  turnin 191
+
 step Nesingwary's expedition
   zone Stranglethorn Vale
-  turnin 194
   accept 195
-  turnin 186
-  accept 187
-  turnin 191
   accept 192
 
 step Wendel in the compound
@@ -88,8 +85,6 @@ step Wendel in the compound
 
 step Kurzen's cave
   zone Stranglethorn Vale
-  kill 938 x10 quest 574.1
-  kill 941 x6 quest 574.2
   collect 216616 quest 97047.1 npc 978
   collect 216617 quest 97047.2
   tip Subchiefs carry the cage key. Look for the uniform in a supply crate.
@@ -100,7 +95,6 @@ step Wendel
 
 step The Rebel Camp
   zone Stranglethorn Vale
-  turnin 574
   turnin 207
   accept 205
 
@@ -121,14 +115,12 @@ step Shadowmaw panthers south of the lumber camp
 
 step Lashtail raptors and elder tigers on the way back to camp
   kill 686 x10 quest 195.1 @38.28,19.16 era
-  kill 1085 x10 quest 187.1
   tip Hunt west through the raptors. Take any elder tigers as you go.
 
 step Nesingwary's expedition
   turnin 195
   accept 196
   turnin 192
-  turnin 187
   accept 188
 
 step Sin'Dall
@@ -152,21 +144,37 @@ step Southern road to Booty Bay
   zone Stranglethorn Vale
   enter "Booty Bay"
 
+step The skins if you still have them
+  when complete 575
+  zone Stranglethorn Vale
+  turnin 575
+
+step The investigation if you still have it
+  when complete 201
+  zone Stranglethorn Vale
+  turnin 201
+
+step The cookery request if you still have it
+  when onquest 210
+  zone Stranglethorn Vale
+  turnin 210
+
+step The shards if you still have them
+  when complete 605
+  zone Stranglethorn Vale
+  turnin 605
+
 step Booty Bay hand-ins
   zone Stranglethorn Vale
   turnin 97328
   turnin 97331
   turnin 97048
-  turnin 575
   accept 577
   turnin 189
   turnin 213
-  turnin 201
-  turnin 210
   turnin 1182
   turnin 578
   accept 601
-  turnin 605
   accept 600
 
 step The Salty Sailor Tavern
