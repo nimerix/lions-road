@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/arathi-cove
 title Alterac and Faldir's Cove
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 6
+version 7
 faction Alliance
 levels 35-37
 zone Stranglethorn Vale
@@ -63,9 +63,13 @@ step The Syndicate Documents
   accept 511
   tip Skip the documents if the table is too heavily guarded.
 
-step The Darrow Hill yeti cave
+step The road south to Hillsbrad
   zone Hillsbrad Foothills
-  goto 55.50,16.60 "Follow the road south, then turn west for Darrow Hill" era
+  goto 55.50,16.60 "Follow the road south toward Darrow Hill" era
+
+step The Darrow Hill yeti cave
+  when onquest 689
+  zone Hillsbrad Foothills
   collect 4521 x5 quest 689.1 @43.05,32.91 era
   tip Loot the granite from the cave walls.
 
@@ -95,14 +99,19 @@ step The letter for Stormpike
   turnin 514
 
 step The king's memorial
+  when onquest 689
   zone Ironforge
   turnin 689
   accept 700
   turnin 700
+
+step Training in Ironforge
+  zone Ironforge
   train class optional
 
 step The flight east
   zone Ironforge
+  goto 55.89,47.87 "Ironforge flight master" era
   fly "Refuge Pointe"
 
 step Refuge Pointe

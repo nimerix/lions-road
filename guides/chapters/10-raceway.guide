@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/raceway
 title Theramore and the Shimmering Flats
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 6
+version 7
 faction Alliance
 levels 30-34
 zone Wetlands
@@ -17,9 +17,19 @@ step The Deepwater Tavern
   turnin 1250
   accept 1264
 
+step Vincent Hyal in Menethil
+  when onquest 1301
+  zone Wetlands
+  turnin 1301
+  accept 1302
+
 step Menethil docks
   zone Wetlands
+  when onquest 98459
   turnin 98459
+
+step Red Jack at the docks
+  zone Wetlands
   accept 1132
 
 step The Theramore ferry
@@ -37,11 +47,19 @@ step Theramore Isle
   getfp "Theramore"
   turnin 1132
   accept 1135
-  accept 1282
-  turnin 1282
   turnin 1264
   accept 1265
   train class optional only Warrior,Paladin
+
+step The message for Clerk Lendry
+  when onquest 1302
+  zone Dustwallow Marsh
+  turnin 1302
+
+step Captain Vimes if you already spoke to Byron
+  when onquest 1282
+  zone Dustwallow Marsh
+  turnin 1282
 
 step Sentry Point
   zone Dustwallow Marsh
@@ -445,7 +463,11 @@ step Wharfmaster Lozgil
 
 step The Salty Sailor Tavern
   zone Stranglethorn Vale
+  when onquest 98463
   turnin 98463
+
+step Krazek and the other patrons
+  zone Stranglethorn Vale
   turnin 1181
   accept 1182
   accept 198

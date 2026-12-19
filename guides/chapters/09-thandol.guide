@@ -1,11 +1,552 @@
 guide lions-road/alliance/human-solo/thandol
 title The Thandol Span and Southshore
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 8
+version 9
 faction Alliance
 levels 27-30
 zone Wetlands
 next lions-road/alliance/human-solo/raceway
+
+# Characters already on the north road when the route changed may have missed
+# both forest hubs. End the visit once and never reopen it on the way back.
+step The Auberdine ship if you missed Ashenvale
+  when level<28.55
+  when !turnedin 95737
+  when !turnedin 1010
+  when !turnedin 1034
+  when !turnedin 1057
+  when !turnedin 472
+  zone Wetlands
+  note "Stay aboard at Southshore. Get off at Auberdine."
+  goto 4.49,56.66 "Auberdine ship" era
+  enter "Darkshore"
+  goto 32.34,44.13 "Auberdine landing" map 1439 era
+
+step Auberdine for the forest road
+  when level<28.55
+  when !turnedin 95737
+  when !turnedin 1010
+  when !turnedin 1034
+  when !turnedin 1057
+  when !turnedin 472
+  zone Darkshore
+  getfp "Auberdine"
+
+step The road to Maestra's Post
+  when level<28.55
+  when !turnedin 95737
+  when !turnedin 1010
+  when !turnedin 1034
+  when !turnedin 1057
+  when !turnedin 472
+  zone Darkshore
+  goto 43.69,94.70 "Ashenvale road" era
+  enter "Ashenvale"
+
+step Orendil if you missed Ashenvale
+  label missedforest
+  when level<28.55
+  when !turnedin 95737
+  when !turnedin 1010
+  when !turnedin 1034
+  when !turnedin 1057
+  when !turnedin 472
+  zone Ashenvale
+  accept 1010
+
+step Plant bundles in Bathran's Haunt
+  when done missedforest
+  when !turnedin 95737
+  when onquest 1010
+  collect 5437 x5 quest 1010.1 @30.44,25.49 era
+  tip Open the plant bundles on the ground among the ruins.
+
+step Orendil's cure for Astranaar
+  when done missedforest
+  when !turnedin 95737
+  when complete 1010
+  turnin 1010
+  accept 1020
+
+step The Astranaar flight path
+  when done missedforest
+  when !turnedin 95737
+  zone Ashenvale
+  getfp "Astranaar"
+  accept 1008
+
+step A message for Menethil
+  when done missedforest
+  when !turnedin 95737
+  when !turnedin 95647
+  when !onquest 95647
+  when level>=24
+  accept 95737
+
+step Raene in Astranaar
+  when done missedforest
+  when !turnedin 95737
+  accept 991
+  accept 1054
+
+step Pelturas at the east end of town
+  when done missedforest
+  when !turnedin 95737
+  when onquest 1020
+  turnin 1020
+  accept 1033
+
+step Teronis on the lakeshore
+  when done missedforest
+  when !turnedin 95737
+  when onquest 991
+  turnin 991
+  accept 1023
+
+step The Saltspittle camp by Teronis
+  when done missedforest
+  when !turnedin 95737
+  when onquest 1023
+  collect 5463 quest 1023.1 npc 3742 @20.48,43.25 era
+  tip Kill the Saltspittles on your way out. If the gem doesn't drop, skip this step and continue to Talen.
+
+step Talen on the Zoram Strand
+  when done missedforest
+  when !turnedin 95737
+  accept 1007
+
+step Wrathtails along the beach
+  when done missedforest
+  when !turnedin 95737
+  when onquest 1008
+  along until wrathtails
+  collect 5490 x20 anywhere
+
+step The statuette on the beach
+  when done missedforest
+  when !turnedin 95737
+  when onquest 1007
+  collect 5424 quest 1007.1 @14.20,20.64 era
+  tip Loot every Wrathtail on your way up the beach and back to Talen.
+
+step The statuette for Talen
+  when done missedforest
+  when !turnedin 95737
+  when complete 1007
+  turnin 1007
+  accept 1009
+
+step Ruuzel off the north end of the beach
+  when done missedforest
+  when !turnedin 95737
+  when onquest 1009
+  collect 5445 quest 1009.1 npc 3943 @7.22,13.06 era
+  tip Clear the guards before approaching Ruuzel. If the island is crowded or she's dead, skip the ring.
+
+step Wrathtails on the way back to Talen
+  when done missedforest
+  when !turnedin 95737
+  label wrathtails
+  when onquest 1008
+  collect 5490 x20 quest 1008.1 npc 3713 @15.29,26.50 era
+  tip Any Wrathtail here counts.
+
+step Talen's ring
+  when done missedforest
+  when !turnedin 95737
+  when complete 1009
+  turnin 1009
+
+step Melyria on the way past the shrine
+  when done missedforest
+  when !turnedin 95737
+  when level>=25
+  when level<28.75
+  when !turnedin 1022
+  zone Ashenvale
+  accept 1022
+  tip Keep the book for the return through Ashenvale at level 28 or later.
+
+step Shindrell by the flight master
+  when done missedforest
+  when !turnedin 95737
+  when complete 1008
+  turnin 1008
+
+step Raene if the gem dropped
+  when done missedforest
+  when !turnedin 95737
+  when complete 1023
+  turnin 1023
+  accept 1024
+  accept 1025
+
+step Dal Bloodclaw north of Astranaar
+  when done missedforest
+  when !turnedin 95737
+  when onquest 1054
+  collect 5544 quest 1054.1
+  tip Pull the guards away first. Skip Dal if you can't get him alone.
+
+step Elune's Tear on the island
+  when done missedforest
+  when !turnedin 95737
+  when onquest 1033
+  collect 5493 quest 1033.1 @46.07,46.56 era
+
+step Pelturas and the ruins south of town
+  when done missedforest
+  when !turnedin 95737
+  when complete 1033
+  turnin 1033
+  accept 1034
+
+step Dal's skull for Raene
+  when done missedforest
+  when !turnedin 95737
+  when complete 1054
+  turnin 1054
+
+step Foulweald camps on the south road
+  when done missedforest
+  when !turnedin 95737
+  when onquest 1025
+  kill 3746 quest 1025.1
+  kill 3749 x2 quest 1025.2
+  kill 3750 x10 quest 1025.3
+  kill 3743 x12 quest 1025.4
+  tip Pull from the edges. Take the Den Watcher and Ursas when you see them. Avoid Oakpaw. Skip any missing kills if the camp is crowded.
+
+step Velene at Silverwind Refuge
+  when done missedforest
+  when !turnedin 95737
+  zone Ashenvale
+  accept 1016
+
+step The shore below Silverwind
+  when done missedforest
+  when !turnedin 95737
+  when onquest 1016
+  when !has 5455
+  collect 12220 x5 npc 3917 @46.97,70.61 era
+  tip Stay clear of Tideress. Make one pass along the shore. If you're short, skip the rest and head for the stardust.
+
+step The Divining Scroll
+  when done missedforest
+  when !turnedin 95737
+  when onquest 1016
+  when has 12220 x5
+  use 5456 quest 1016.1 @46.97,70.61 era -- Use the scroll with all five bracers in your bags.
+
+step The divined scroll for Velene
+  when done missedforest
+  when !turnedin 95737
+  when complete 1016
+  turnin 1016
+
+step Stardust on the way back to Astranaar
+  when done missedforest
+  when !turnedin 95737
+  when onquest 1034
+  collect 5494 x5 quest 1034.1 @33.94,66.57 era
+  tip Search the bushes in the ruins as you head back to Astranaar.
+
+step Stardust for Pelturas
+  when done missedforest
+  when !turnedin 95737
+  when complete 1034
+  turnin 1034
+
+step Raene after the Foulweald camps
+  when done missedforest
+  when !turnedin 95737
+  when complete 1025
+  turnin 1025
+
+step The two Stonetalon reports
+  when done missedforest
+  when !turnedin 95737
+  skipto oldeast when level>=29
+  zone Ashenvale
+  accept 1070
+  accept 1056
+
+step Shindrell's Pridewing hunt
+  when onquest 1070
+  when done missedforest
+  when !turnedin 95737
+  when turnedin 1008
+  when !turnedin 1134
+  accept 1134
+
+step Through Talondeep Path to Kaela and Gaxim
+  when done missedforest
+  when !turnedin 95737
+  when onquest 1070
+  zone Stonetalon Mountains
+  goto 42.34,70.96 "Talondeep Path to Stonetalon" map 1440 era
+  enter "Stonetalon Mountains"
+  turnin 1070
+  accept 1085
+  turnin 1085
+  accept 1071
+
+step Ziz on the way down to the mill
+  when done missedforest
+  when !turnedin 95737
+  when turnedin 1070
+  accept 1093
+
+step Blueprints from the operators
+  when done missedforest
+  when !turnedin 95737
+  when onquest 1093
+  along until mill
+  collect 5734 x1 anywhere
+
+step The logging crews at Windshear Crag
+  when done missedforest
+  when !turnedin 95737
+  when onquest 1071
+  kill 3989 x10 quest 1071.1 @66.30,51.12 era
+  kill 3991 x10 quest 1071.2 @65.84,50.57 era
+  tip Loot any operators mixed in with the loggers. Don't stay for the blueprints once both crews are done.
+
+step Piznik at the mine
+  when done missedforest
+  when !turnedin 95737
+  when onquest 1071
+  accept 1090
+  tip Take the side path into the mine only if Piznik is free. Skip the defense if another player has already started it.
+
+step Guard Piznik while he mines
+  when done missedforest
+  when !turnedin 95737
+  when onquest 1090
+  talk 4276 quest 1090.1
+  tip Keep the tunnel clear. If he dies, skip the ore and go straight back to Ziz.
+
+step The ore for Ziz
+  when done missedforest
+  when !turnedin 95737
+  when complete 1090
+  turnin 1090
+  accept 1092
+
+step Piznik's report
+  when done missedforest
+  when !turnedin 95737
+  when onquest 1092
+  turnin 1092
+
+step Blueprints for Ziz if they dropped
+  when done missedforest
+  when !turnedin 95737
+  label mill
+  when complete 1093
+  turnin 1093
+  accept 1094
+
+step Back up to Gaxim
+  when done missedforest
+  when !turnedin 95737
+  when complete 1071
+  turnin 1071
+  accept 1075
+  accept 1072
+
+step The message for Ironforge
+  when done missedforest
+  when !turnedin 95737
+  when level>=25
+  when turnedin 1071
+  accept 2931
+
+step The courier below Stonetalon Peak
+  when done missedforest
+  when !turnedin 95737
+  when turnedin 1070
+  accept 86574
+
+step Venom sacs on the climb
+  when done missedforest
+  when !turnedin 95737
+  when onquest 1134
+  along until peak
+  collect 5808 x12 anywhere
+
+step Supplies on the climb
+  when done missedforest
+  when !turnedin 95737
+  when onquest 86574
+  collect 277917 x6 quest 86574.1 npc 4014 @49.02,40.22 era
+  tip Loot Pridewings as you climb toward the peak. Avoid Sorrow Wing. If you're short at the top, skip the supplies.
+
+step Stonetalon Peak
+  when done missedforest
+  when !turnedin 95737
+  label peak
+  when turnedin 1070
+  getfp "Stonetalon Peak"
+
+step The courier's supplies for Faralia
+  when done missedforest
+  when !turnedin 95737
+  when complete 86574
+  turnin 86574
+
+step Keeper Albagorm on the peak
+  when done missedforest
+  when !turnedin 95737
+  when onquest 1056
+  turnin 1056
+
+step Reclaiming the Charred Vale
+  when done missedforest
+  when !turnedin 95737
+  when turnedin 1070
+  accept 1057
+
+step Bloodfury harpies in the Charred Vale
+  when done missedforest
+  when !turnedin 95737
+  when onquest 1057
+  kill 4022 x7 quest 1057.1 @31.34,60.42 era
+  kill 4025 x7 quest 1057.2 @32.07,60.43 era
+  kill 4023 x7 quest 1057.4 @35.46,66.56 era
+  kill 4024 x7 quest 1057.3 @37.28,65.74 era
+  tip Avoid Sun Rock Retreat. Start with the harpies and ambushers, then work southeast toward the slayers and roguefeathers.
+
+step Back to Keeper Albagorm
+  when done missedforest
+  when !turnedin 95737
+  when complete 1057
+  turnin 1057
+  accept 1059
+
+step The flight from the peak
+  when done missedforest
+  when !turnedin 95737
+  when zone "Stonetalon Mountains"
+  zone Stonetalon Mountains
+  goto 36.54,7.23 "Stonetalon Peak flight master" era
+  fly "Astranaar"
+
+step Shindrell if you have all twelve sacs
+  when done missedforest
+  when !turnedin 95737
+  when complete 1134
+  turnin 1134
+
+step Shael'dryn east of the island
+  when done missedforest
+  when !turnedin 95737
+  zone Ashenvale
+  when onquest 1024
+  turnin 1024
+
+step The key for the moonwell
+  when done missedforest
+  when !turnedin 95737
+  when level>=26
+  when turnedin 1024
+  when !turnedin 1026
+  accept 1026
+
+step Withered Ancients above the moonwell
+  when done missedforest
+  when !turnedin 95737
+  when level>=26
+  when onquest 1026
+  when !has 5464
+  collect 5475 x1 npc 3919 @54.48,34.07 era
+  tip Loot a Wooden Key for the chest. Stay west of the Crazed Ancients.
+
+step The chest under the trees
+  when done missedforest
+  when !turnedin 95737
+  when level>=26
+  when onquest 1026
+  when has 5475
+  collect 5464 quest 1026.1 @54.42,35.40 era
+
+step The shaft for Shael'dryn
+  when done missedforest
+  when !turnedin 95737
+  when complete 1026
+  turnin 1026
+  tip Leave the next piece of the rod. The road east leads to the Barrens.
+
+step Velene and the summoner
+  when done missedforest
+  when !turnedin 95737
+  label oldeast
+  when turnedin 1016
+  when !turnedin 1017
+  accept 1017
+
+step The pendant on the road east
+  when done missedforest
+  when !turnedin 95737
+  zone Ashenvale
+  accept 98027
+  tip Look for the pendant on the ground. If it is gone, carry on to the Barrens.
+
+step The pass beside Mor'shan
+  when done missedforest
+  when !turnedin 95737
+  zone Ashenvale
+  note "Use the gap east of the guarded gate. Stay off the road through the Horde camp."
+  goto 68.63,86.25 "Pass into the Barrens" era
+  enter "The Barrens"
+
+step Sarilus on the hill
+  when done missedforest
+  when !turnedin 95737
+  zone The Barrens
+  when onquest 1017
+  collect 5537 quest 1017.1 npc 3986 @48.22,19.15 era
+  tip Take the path up the hill. Leave if the summoner is already dead.
+
+step Ratchet by the eastern road
+  when done missedforest
+  when !turnedin 95737
+  zone The Barrens
+  getfp "Ratchet"
+  tip Cut east before the Crossroads. Stay outside the Horde town.
+
+step Ziz's report for Sputtervalve
+  when done missedforest
+  when !turnedin 95737
+  when onquest 1094
+  turnin 1094
+
+step Booty Bay from Ratchet
+  when done missedforest
+  when !turnedin 95737
+  zone The Barrens
+  goto 63.80,38.75 "Booty Bay boat" era
+  enter "Stranglethorn Vale"
+  goto 25.67,73.08 "Booty Bay landing" map 1434 era
+
+step The gryphon at Booty Bay
+  when done missedforest
+  when !turnedin 95737
+  zone Stranglethorn Vale
+  getfp "Booty Bay"
+
+step Menethil before the bridge
+  when done missedforest
+  when !turnedin 95737
+  zone Stranglethorn Vale
+  fly "Menethil Harbor"
+
+step Caitlin before the bridge
+  zone Wetlands
+  when done missedforest
+  when !turnedin 95737
+  when onquest 95737
+  turnin 95737
 
 step Optional stop at the northern wreck
   when !turnedin 472
@@ -109,11 +650,6 @@ step Rhag's cache assignment
   when !onquest 633
   accept 633
 
-step Before the northern end of the bridge
-  when level<28
-  level 28 grind 1017
-  tip MacKreel needs level 28. If you're short, hunt Highland Scytheclaws south of Dun Modr. Leave the cache for level 30.
-
 step The Dark Iron cache
   when level>=30
   when onquest 633
@@ -136,7 +672,66 @@ step Cross the intact Thandol Span
   zone Arathi Highlands
   goto 45.45,89.06 "Cross the intact Thandol Span into Arathi" era
 
+step Refuge Pointe if the letter will get you to 28
+  when level>=27.88
+  when level<28
+  when onquest 637
+  zone Arathi Highlands
+  getfp "Refuge Pointe"
+  tip Save MacKreel's timed delivery for the trip back from Ironforge.
+
+step The envelope to Ironforge
+  when level>=27.88
+  when level<28
+  when onquest 637
+  zone Arathi Highlands
+  goto 45.79,46.13 "Refuge Pointe flight master" era
+  fly "Ironforge"
+
+step Sara before the courier
+  when level>=27.88
+  when level<28
+  when onquest 637
+  zone Ironforge
+  turnin 637
+  accept 683
+
+step The king's letter for the mason
+  when onquest 683
+  zone Ironforge
+  turnin 683
+  accept 686
+  turnin 686
+  accept 689
+
+step Castpipe before the courier
+  when turnedin 686
+  when onquest 2931
+  zone Ironforge
+  turnin 2931
+
+step Gaxim's letter for Lomac
+  when turnedin 686
+  when onquest 1072
+  zone Ironforge
+  turnin 1072
+
+step Longbeard's letter for the raceway
+  when level>=28
+  when turnedin 686
+  when !turnedin 1179
+  when !onquest 1179
+  zone Ironforge
+  accept 1179
+
+step Back to Refuge Pointe before the timer
+  when zone "Ironforge"
+  zone Ironforge
+  goto 55.89,47.87 "Ironforge flight master" era
+  fly "Refuge Pointe"
+
 step MacKreel at the far end of the bridge
+  when level>=28
   zone Arathi Highlands
   accept 647
   tip The moonshine lasts 15 minutes. Learn the flight path at Refuge Pointe and head straight to Southshore. If the timer runs out, abandon the delivery and continue in town.
@@ -163,15 +758,14 @@ step Bilger’s brewing supplies
   zone Hillsbrad Foothills
   accept 98071
 
-step Southshore market
-  zone Hillsbrad Foothills
-  accept 555
-  accept 98463
-  buy 3713 x4 npc 2381 -- One for Chef Jessen. Save three for Swamplight Manor.
-
 step Lord Grayson's message for Lieutenant Farren
   when onquest 98219
   turnin 98219
+
+step The library's letter for Dibbs
+  when onquest 538
+  zone Hillsbrad Foothills
+  turnin 538
 
 step Tom at the docks
   zone Hillsbrad Foothills
@@ -198,15 +792,81 @@ step Brewmeister Bilger
   zone Hillsbrad Foothills
   turnin 98071
 
+step Southshore market
+  zone Hillsbrad Foothills
+  when level>=28
+  accept 555
+  accept 98463
+  buy 3713 x4 npc 2381 -- One for Chef Jessen. Save three for Swamplight Manor.
+
 # If the coast is still too hard, bring the Darkshire visit forward.
 # Already at 30, keep the visit with the Stormwind hand-ins after Ironforge.
-step Stormwind from Southshore
-  when !turnedin 1243
+step The letter on the way to Stormwind
+  when level<30
+  when !turnedin 536
+  when onquest 637
+  zone Hillsbrad Foothills
+  goto 49.44,52.10 "Southshore flight master" era
+  fly "Ironforge"
+
+step Sara Balloo in the Military Ward
+  label late-sara
   skipto river when level>=30
   skipto river when turnedin 536
+  when onquest 637
+  zone Ironforge
+  turnin 637
+  accept 683
+
+step The king and the mason
+  when onquest 683
+  zone Ironforge
+  turnin 683
+  accept 686
+  turnin 686
+  accept 689
+
+step Gaxim's message for Castpipe
+  when onquest 2931
+  zone Ironforge
+  turnin 2931
+
+step Lomac at Tinker Town
+  when onquest 1072
+  zone Ironforge
+  turnin 1072
+
+step Pilot Longbeard before the flight
+  when done late-sara
+  when level>=28
+  zone Ironforge
+  when turnedin 686
+  when !turnedin 1179
+  when !onquest 1179
+  accept 1179
+
+step Before the journey south
+  when level<28
+  zone Ironforge
+  level 28
+  tip Check the letters from the bridge and Stonetalon before leaving Ironforge.
+
+step Stormwind after the letter
+  when zone "Ironforge"
+  zone Ironforge
+  goto 55.89,47.87 "Ironforge flight master" era
+  fly "Stormwind"
+
+step Stormwind from Southshore
+  when zone "Hillsbrad Foothills"
   zone Hillsbrad Foothills
   goto 49.44,52.10 "Southshore flight master" era
   fly "Stormwind"
+
+step The scroll from the logging camp
+  when onquest 1075
+  zone Stormwind City
+  turnin 1075
 
 step Glorin's delivery if you lifted the curse after Raven Hill
   zone Stormwind City
@@ -254,6 +914,37 @@ step Watcher Backus
   accept 1244
   tip Save your Darkshire hearth for the return from Addle's Stead.
 
+step The Lost Watcher on the ogre road
+  when level>=28
+  when level<29
+  when onquest 1244
+  when !turnedin 96138
+  when !onquest 96138
+  zone Duskwood
+  collect 281142 x1 npc 272273 @29.42,65.82 era
+  tip Look for the ghost west of the mound. If he's gone, skip the bow. Don't wait for a respawn.
+  accept 96138 item 281142
+
+step The western edge of the ogre mound
+  when level>=28
+  when onquest 96138
+  zone Duskwood
+  kill 892 x4 quest 96138.2 @33.84,70.49 era
+  kill 212 x8 quest 96138.1 @33.08,75.21 era
+  tip Stay outside the cave. Pull ogres away from the fire weavers. Skip the camp if it won't split.
+
+step The hermit's path on the second visit
+  when level<29
+  when onquest 133
+  zone Duskwood
+  collect 884 x7 quest 133.1 npc 3 @25.37,39.03 era
+  tip Check the ghouls along the path once. If you're short at the turnoff, skip straight to the cemetery.
+
+step The hermit's ribs on the way to Sven
+  when complete 133
+  turnin 133
+  accept 134
+
 step Abercrombie's crate on the way to Addle's Stead
   when level>=28
   when onquest 134
@@ -265,10 +956,36 @@ step The crate for the hermit
   turnin 134
   accept 160
 
+step The grave on the path to Sven
+  when level>=28
+  when level<29.5
+  when onquest 325
+  when !turnedin 225
+  zone Duskwood
+  accept 225
+  tip Read the headstone as you pass the cemetery. Stay clear of Mor'Ladim and skip it if he is nearby.
+
 step Sven on the way to Addle's Stead
   when onquest 325
   turnin 325
   tip Leave Morbent Fel for a group.
+
+step The Lost Defender above Addle's Stead
+  when level<29.5
+  when onquest 1244
+  when !turnedin 79363
+  when !onquest 79363
+  zone Duskwood
+  collect 281145 x1 npc 272284 @21.37,67.91 era
+  tip Look for the ghost on your way into the farm. If she's gone, skip straight to the docket.
+  accept 79363 item 281145
+
+step The farmhands around the docket
+  when level>=28
+  when onquest 79363
+  kill 909 x7 quest 79363.1 @19.93,70.78 era
+  kill 910 x7 quest 79363.2 @21.27,71.96 era
+  tip Pull the Defias from the edge of the farm. Move behind a wall to draw enchanters out.
 
 step Addle's Stead
   zone Duskwood
@@ -292,6 +1009,32 @@ step The docket for Elling Trias
   zone Duskwood
   accept 1245
 
+step Madame Eva if the last fangs dropped
+  when complete 101
+  zone Duskwood
+  turnin 101
+
+step The inscription for Sirra
+  when onquest 225
+  zone Duskwood
+  turnin 225
+  accept 227
+
+step The story for Althea
+  when onquest 227
+  turnin 227
+  tip Leave Mor'Ladim for a group.
+
+step Merrick's bow for Sirra
+  when complete 96138
+  zone Duskwood
+  turnin 96138
+
+step Silvia's sword for Sirra
+  when complete 79363
+  zone Duskwood
+  turnin 79363
+
 step The mayor's letter
   when onquest 160
   zone Duskwood
@@ -309,7 +1052,555 @@ step Calor's last hunt
   when !onquest 222
   accept 222
 
+step Menethil from Darkshire
+  when level<29.54
+  when !turnedin 1135
+  zone Duskwood
+  goto 77.59,44.38 "Darkshire flight master" era
+  fly "Menethil Harbor"
+
+step Sylessa's delivery for Auberdine
+  skipto dens when level>=29.54
+  skipto dens when turnedin 1135
+  zone Wetlands
+  accept 98209
+
+step The southern wreck if you arrived too early
+  zone Wetlands
+  when level>=28
+  when turnedin 288
+  when !turnedin 289
+  when !onquest 289
+  accept 289
+
+# The snuffbox comes first so older saves that skipped the crew still see this step.
+step Snellig before leaving Menethil
+  when level>=28
+  when onquest 289
+  collect 3619 quest 289.3
+  kill 1157 x13 quest 289.1
+  kill 1158 x5 quest 289.2 @13.95,29.96 era
+  tip Clear sailors from shore before approaching Snellig. Avoid Nightveiled Rotheap. Skip the wreck if the crew won't split.
+
+step Fitzsimmons before the boat
+  when complete 289
+  turnin 289
+
+step The delivery for Bart at the docks
+  zone Wetlands
+  when onquest 98459
+  turnin 98459
+
+step The south dock for Theramore
+  zone Wetlands
+  note "Take the southern boat. Learn the Theramore flight path before you leave the island."
+  goto 4.74,63.76 "Theramore ferry" era r 25
+  enter "Dustwallow Marsh"
+  goto 71.73,56.66 "Theramore landing" map 1445 era
+
+step Fiora on Theramore Isle
+  zone Dustwallow Marsh
+  accept 1135
+  getfp "Theramore"
+
+step Menethil connection if you missed the northern flight path
+  when !taxi "Auberdine"
+  zone Dustwallow Marsh
+  goto 71.73,56.66 "Menethil ferry" era
+  enter "Wetlands"
+  goto 4.74,63.76 "Menethil landing" map 1437 era
+
+step The ship to Auberdine if you missed the forest
+  when !taxi "Auberdine"
+  zone Wetlands
+  note "Stay aboard at Southshore. Get off at Auberdine."
+  goto 4.49,56.66 "Auberdine ship" era
+  enter "Darkshore"
+  goto 32.34,44.13 "Auberdine landing" map 1439 era
+
+step The flight north from Theramore
+  when zone "Dustwallow Marsh"
+  zone Dustwallow Marsh
+  goto 67.46,51.20 "Theramore flight master" era
+  fly "Auberdine"
+
+step Auberdine on the way to Astranaar
+  zone Darkshore
+  getfp "Auberdine"
+
+step Thundris at the north end of town
+  when onquest 98209
+  turnin 98209
+
+step Astranaar from the docks
+  when taxi "Astranaar"
+  zone Darkshore
+  goto 36.40,45.62 "Auberdine flight master" era
+  fly "Astranaar"
+
+step The road to Astranaar if you missed the flight path
+  when !taxi "Astranaar"
+  zone Darkshore
+  goto 43.69,94.70 "Ashenvale road" era
+  enter "Ashenvale"
+
+step Astranaar on the way to Silverwind
+  zone Ashenvale
+  getfp "Astranaar"
+
+step Maliynn in Astranaar
+  zone Ashenvale
+  when onquest 98027
+  turnin 98027
+
+# A second chance on the return visit. Only offer unfinished work.
+step Teronis's shore if you still need the gem
+  when level<29
+  when onquest 1023
+  when !complete 1023
+  zone Ashenvale
+  collect 5463 quest 1023.1 npc 3742 @20.48,43.25 era
+  tip Check the Saltspittles by the lake once. If the gem doesn't drop, skip ahead. Don't wait for respawns.
+
+step Raene's gem on the second visit
+  when complete 1023
+  turnin 1023
+  accept 1024
+  accept 1025
+
+step Pelturas and the fallen moonstone
+  when turnedin 1034
+  when !turnedin 1035
+  when level>=29
+  accept 1035
+
+step The Foulweald on the way to Silverwind
+  when onquest 1025
+  when level<29.1
+  kill 3746 quest 1025.1
+  kill 3749 x2 quest 1025.2
+  kill 3750 x10 quest 1025.3
+  kill 3743 x12 quest 1025.4
+  tip Work the edges of the camps on the road south. Skip any missing kills when you reach Silverwind.
+
+step Bracers left over from the first visit
+  when level<29
+  when onquest 1016
+  when !has 5455
+  collect 12220 x5 npc 3917 @46.97,70.61 era
+  tip Take the elementals you pass on the shore. Skip any missing bracers at the refuge.
+
+step Velene's scroll on the return trip
+  when onquest 1016
+  when has 12220 x5
+  use 5456 quest 1016.1 @46.97,70.61 era -- Use the scroll with all five bracers.
+
+step The scroll for Velene
+  when complete 1016
+  turnin 1016
+
+step Shandrina at Silverwind
+  when level>=28
+  when !turnedin 86757
+  accept 86757
+
+step The oracle on Fallen Sky Lake
+  when onquest 1035
+  when level>=29
+  collect 5508 quest 1035.1 npc 3931 @66.66,82.17 era
+  tip Clear a way to the oracle. Skip the moonstone if someone else has killed it.
+
+step The scouts at the edge of the camp
+  when level>=28
+  when onquest 86757
+  collect 279507 x4 quest 86757.2 npc 11680 @69.47,83.68 era
+  tip Take the scouts on the outside. Leave the camp if you can't get a single pull.
+
+step The grunts on the north side
+  when level>=28
+  when onquest 86757
+  collect 279505 x6 quest 86757.1 npc 11682 @71.71,80.47 era
+  tip Stay away from the shamans. Skip if you would have to fight a group.
+
+step Weapons for Shandrina
+  when complete 86757
+  turnin 86757
+
+step Sarilus's head for Velene
+  when complete 1017
+  turnin 1017
+
+step Pelturas back in Astranaar
+  when complete 1035
+  turnin 1035
+
+step Raene on the way back through Astranaar
+  when complete 1025
+  turnin 1025
+
+step Shael'dryn on the way to the vale
+  when onquest 1024
+  turnin 1024
+
+step Shael'dryn's chest key
+  when level<29.12
+  when turnedin 1024
+  when !turnedin 1026
+  when !onquest 1026
+  accept 1026
+
+step Withered Ancients by the spring
+  when onquest 1026
+  when !has 5464
+  collect 5475 x1 npc 3919 @54.48,34.07 era
+  tip Look for the key on the way to the chest. Skip it if it doesn't drop.
+
+step The iron shaft on the way out
+  when onquest 1026
+  when has 5475
+  collect 5464 quest 1026.1 @54.42,35.40 era
+
+step The shaft at the moonwell
+  when complete 1026
+  turnin 1026
+
+step The tome in the Howling Vale
+  when level>=28
+  when level<29.12
+  when onquest 1022
+  zone Ashenvale
+  interact 19027 quest 1022.1 @50.49,39.13 era
+  tip Take the tunnel into the vale. Pull one worgen at a time. Skip the book if the Terrowulf Packlord is at the camp.
+
+step Melyria at the Shrine of Aessina
+  when complete 1022
+  turnin 1022
+  accept 1037
+
+step Back to the Auberdine pier
+  when onquest 1037
+  zone Ashenvale
+  goto 34.50,48.02 "Astranaar flight master" era
+  fly "Auberdine"
+
+step The ship at the north pier
+  when onquest 1037
+  zone Darkshore
+  note "The north pier serves Rut'theran Village."
+  goto 33.31,39.82 "Rut'theran ship" era
+  enter "Teldrassil"
+
+step The portal above the landing
+  when onquest 1037
+  zone Teldrassil
+  goto 55.87,89.34 "Portal to Darnassus" era
+  enter "Darnassus"
+
+step Thyn'tel in the Warrior's Terrace
+  when onquest 1037
+  zone Darnassus
+  turnin 1037
+  accept 1038
+
+step Velinde's locker
+  when onquest 1038
+  zone Darnassus
+  collect 5520 quest 1038.1 @62.29,83.29 era
+
+step Thyn'tel's lead in Ratchet
+  when complete 1038
+  turnin 1038
+  accept 1039
+
+step The village portal behind the bank
+  when zone "Darnassus"
+  zone Darnassus
+  goto 29.13,41.21 "Portal to Rut'theran Village" era
+  enter "Teldrassil"
+
+step Ratchet from Rut'theran Village
+  when zone "Teldrassil"
+  when taxi "Ratchet"
+  zone Teldrassil
+  getfp "Rut'theran Village"
+  fly "Ratchet"
+
+step Back to Ashenvale without the Ratchet flight path
+  when zone "Teldrassil"
+  when !taxi "Ratchet"
+  zone Teldrassil
+  getfp "Rut'theran Village"
+  fly "Astranaar"
+
+step Ratchet from Astranaar
+  when zone "Ashenvale"
+  when taxi "Ratchet"
+  zone Ashenvale
+  goto 34.50,48.02 "Astranaar flight master" era
+  fly "Ratchet"
+
+step The pass for first-time visitors
+  when !taxi "Ratchet"
+  zone Ashenvale
+  note "Take the gap east of the guarded road. Stay off the road through Mor'shan."
+  goto 68.63,86.25 "Pass into the Barrens" era
+  enter "The Barrens"
+
+step The Ratchet flight path
+  when !taxi "Ratchet"
+  zone The Barrens
+  getfp "Ratchet"
+  tip Cut east before the Crossroads. Stay outside the Horde town.
+
+step South to the Great Lift
+  zone The Barrens
+  note "Stay east of the Crossroads and Camp Taurajo. Take the lift down without attacking the guards."
+  goto 44.15,91.23 "Great Lift" era
+  enter "Thousand Needles"
+
+step Lonebrow at the foot of the lift
+  when level>=29
+  when !turnedin 1100
+  zone Thousand Needles
+  collect 5791 x1 @31.29,28.05 era
+  accept 1100
+
+step Falfindel at the west end of the canyon
+  zone Thousand Needles
+  when onquest 1059
+  turnin 1059
+
+step Lonebrow's journal for Falfindel
+  when onquest 1100
+  turnin 1100
+
+step Thalanaar at the Feralas border
+  zone Thousand Needles
+  goto 7.98,10.93 "Feralas road" era
+  enter "Feralas"
+
+step Kristy by the flight master
+  zone Feralas
+  getfp "Thalanaar"
+  accept 98155
+
+step The trail back into Thousand Needles
+  zone Feralas
+  goto 89.10,41.14 "Thousand Needles road" era
+  enter "Thousand Needles"
+
+step Snarlers on the way to Highperch
+  zone Thousand Needles
+  when onquest 98155
+  collect 279472 x5 npc 4249 @11.70,24.99 era
+  tip Loot the snarlers as you head south. Skip any missing pelts if the trail is clear.
+
+step The lower ledges at Highperch
+  when onquest 1135
+  zone Thousand Needles
+  collect 5809 x10 quest 1135.1 npc 4107 @10.34,35.67 era
+  tip Pull single wyverns from the edge. Leave the patriarchs alone.
+
+step Back to Thalanaar
+  zone Thousand Needles
+  goto 7.98,10.93 "Feralas road" era
+  enter "Feralas"
+
+step Pelts for Kristy
+  when complete 98155
+  zone Feralas
+  turnin 98155
+  accept 98156
+
+step Back into the canyon
+  when level>=28
+  when level<29.8
+  zone Feralas
+  note "Follow the road east through the canyon. Stay south of Freewind Post."
+  goto 89.10,41.14 "Thousand Needles road" era
+  enter "Thousand Needles"
+
+step The northern end of the track
+  when level>=28
+  when level<29.8
+  zone Thousand Needles
+  accept 1105
+  accept 1110
+  accept 5762
+  accept 1175
+  tip Pick up rocket parts around the stands. Stay north of the track for shells and basilisks.
+
+step Pilot Longbeard's message
+  when onquest 1105
+  when onquest 1179
+  zone Thousand Needles
+  turnin 1179
+
+step Rocket parts first if you're below 29
+  when onquest 1110
+  when level<29
+  zone Thousand Needles
+  collect 5798 x30 quest 1110.1 @74.12,63.69 era
+  tip Pick up wreckage along the edge. Stay clear of the basilisks until 29.
+
+step The parts for Kravel before the hunt
+  when level<29
+  when complete 1110
+  turnin 1110
+
+step Parts on the way to the tortoises
+  when onquest 1110
+  along until northernparts
+  collect 5798 x30 anywhere
+
+step Turtle meat while you hunt for shells
+  when onquest 555
+  when onquest 1105
+  along until northernparts
+  collect 3712 x10 anywhere
+
+step Basilisks among the tortoises
+  when level>=29
+  when onquest 1175
+  along until northbasilisks
+  kill 4147 x10 quest 1175.1 @75.35,61.47 era
+
+step Tortoises north of the stands
+  when level>=29
+  when onquest 1105
+  collect 5795 x9 quest 1105.1 npc 4142 @75.38,63.11 era
+  tip Loot meat for Southshore and shells for Wizzle. Leave the crystalhides and gazers alone.
+
+step The last saltstone basilisks
+  label northbasilisks
+  when level>=29
+  when onquest 1175
+  kill 4147 x10 quest 1175.1 @75.35,61.47 era
+
+step Rocket parts on the way back
+  label northernparts
+  when onquest 1110
+  collect 5798 x30 quest 1110.1 @74.12,63.69 era
+  tip Check the wreckage across the northern flats. Skip any missing parts when you reach the stands.
+
+step Shells for Wizzle
+  when level>=29
+  when complete 1105
+  turnin 1105
+
+step Rocket parts for Kravel
+  when complete 1110
+  turnin 1110
+
+step The pass to Gadgetzan
+  when onquest 1175
+  zone Thousand Needles
+  note "Follow the west edge south to the pass. Stay away from the Saltstone Gazers."
+  goto 74.24,93.62 "Tanaris pass" era
+  enter "Tanaris"
+
+step Gadgetzan and the flight back to Fiora
+  when onquest 1175
+  zone Tanaris
+  getfp "Gadgetzan"
+  fly "Theramore"
+
+step Thalanaar to Theramore if you left the Flats for later
+  when zone "Feralas"
+  zone Feralas
+  goto 89.46,45.87 "Thalanaar flight master" era
+  fly "Theramore"
+
+step Highperch venom for Fiora
+  zone Dustwallow Marsh
+  when complete 1135
+  turnin 1135
+
+step The flight to Dizzywig
+  when onquest 1039
+  zone Dustwallow Marsh
+  goto 67.46,51.20 "Theramore flight master" era
+  fly "Ratchet"
+
+step Wharfmaster Dizzywig at the pier
+  when onquest 1039
+  zone The Barrens
+  turnin 1039
+  accept 1040
+
+step The boat for the caravan
+  when onquest 1040
+  zone The Barrens
+  goto 63.80,38.75 "Booty Bay boat" era
+  note "Leave the ship at Booty Bay."
+  enter "Stranglethorn Vale"
+  goto 25.67,73.08 "Booty Bay landing" map 1434 era
+
+step Ruzzgot near the landing
+  when onquest 1040
+  zone Stranglethorn Vale
+  turnin 1040
+  accept 1041
+
+step Barkeep Kelly's message
+  when onquest 1041
+  when onquest 98463
+  turnin 98463
+
+step The camp and the river north of Booty Bay
+  when onquest 1041
+  zone Stranglethorn Vale
+  accept 201
+  accept 575
+  getfp "Booty Bay"
+
+step Hearth from the caravan
+  when onquest 1041
+  when bound "Darkshire"
+  when has 6948
+  when !cooldown item 6948
+  hearth "Darkshire"
+
+step Booty Bay to Darkshire
+  when zone "Stranglethorn Vale"
+  when onquest 1041
+  zone Stranglethorn Vale
+  fly "Darkshire"
+
+step Clerk Daltry at the town hall
+  when onquest 1041
+  zone Duskwood
+  turnin 1041
+  accept 1042
+
+step The caravan's trail to the Carevin house
+  when onquest 1042
+  zone Duskwood
+  turnin 1042
+  tip Leave the cave investigation until you're ready for the higher-level worgen.
+
+step Hearth after the wyverns
+  when zone "Dustwallow Marsh"
+  when bound "Darkshire"
+  when has 6948
+  when !cooldown item 6948
+  hearth "Darkshire"
+
+step The ferry back to Menethil
+  when zone "Dustwallow Marsh"
+  zone Dustwallow Marsh
+  goto 71.73,56.66 "Menethil ferry" era
+  enter "Wetlands"
+  goto 4.74,63.76 "Menethil landing" map 1437 era
+
+step The flight to Darkshire from Menethil
+  when zone "Wetlands"
+  zone Wetlands
+  goto 9.52,59.66 "Menethil flight master" era
+  fly "Darkshire"
+
 step Before the southern dens
+  label dens
   when level<29
   zone Duskwood
   level 29 grind 205
@@ -332,13 +1623,193 @@ step Calor's report to Jonathan Carevin
   accept 223
   turnin 223
 
+# Only the level 30-31 animals on the north side. Leave the rest of A Bump
+# in the Road open. The shells and the turtle meat come from the same kills.
+step The trail to the expedition
+  when level>=29
+  when level<30.15
+  when !turnedin 190
+  zone Duskwood
+  goto 44.50,87.51 "Road to Stranglethorn Vale" era
+  enter "Stranglethorn Vale"
+
+step Barnil and Hemet by the river
+  skipto citybound when level>=30.15
+  skipto citybound when turnedin 190
+  skipto citybound when level<29
+  zone Stranglethorn Vale
+  accept 583
+  turnin 583
+
+step Kravel's introduction to Hemet
+  zone Stranglethorn Vale
+  when onquest 5762
+  turnin 5762
+
+step The investigation at the tents
+  when onquest 201
+  zone Stranglethorn Vale
+  complete 201 @35.65,10.59 era
+
+step The first tiger hunt
+  when turnedin 583
+  when !turnedin 185
+  accept 185
+
+step The first panther hunt
+  when turnedin 583
+  when !turnedin 190
+  accept 190
+
+step The river by Nesingwary's camp
+  when level>=29
+  when onquest 575
+  zone Stranglethorn Vale
+  collect 4053 x2 quest 575.1 npc 1150 @34.04,9.62 era
+
+step Young tigers west of camp
+  when level>=29
+  when onquest 185
+  kill 681 x10 quest 185.1 @33.57,11.15 era
+  tip Stay near the river and take young tigers. Leave the adult cats alone.
+
+step Young panthers east of camp
+  when level>=29
+  when onquest 190
+  kill 683 x10 quest 190.1 @38.29,13.45 era
+  tip Hunt along the riverbank. Turn back before Kurzen's compound.
+
+step Ajeck at the expedition
+  when complete 185
+  turnin 185
+
+step Sir S. J. Erlgadin by the tents
+  when complete 190
+  turnin 190
+
+step Hearth from the expedition
+  when bound "Darkshire"
+  when has 6948
+  when !cooldown item 6948
+  hearth "Darkshire"
+
+step The north road if your hearth is down
+  when zone "Stranglethorn Vale"
+  zone Stranglethorn Vale
+  goto 40.81,4.19 "Road to Darkshire" era
+  enter "Duskwood"
+
+step The Booty Bay flight with both errands
+  when level<29.80
+  when complete 201
+  when complete 575
+  when taxi "Booty Bay"
+  zone Duskwood
+  goto 77.59,44.38 "Darkshire flight master" era
+  fly "Booty Bay"
+
+step Both expedition reports in Booty Bay
+  label earlybay
+  when level<29.80
+  when complete 201
+  when complete 575
+  when taxi "Booty Bay"
+  zone Stranglethorn Vale
+  turnin 575
+  turnin 201
+
+step Stormwind from Booty Bay
+  when zone "Stranglethorn Vale"
+  when done earlybay
+  zone Stranglethorn Vale
+  goto 27.53,77.67 "Booty Bay flight master" era
+  fly "Stormwind"
+
+step The flight back from Darkshire
+  label citybound
+  when !done earlybay
+  when onquest 1245
+  zone Duskwood
+  goto 77.59,44.38 "Darkshire flight master" era
+  fly "Stormwind"
+
+step Kristy's package for Kimberly
+  when onquest 98156
+  zone Stormwind City
+  turnin 98156
+
+step The docket for Elling
+  when onquest 1245
+  zone Stormwind City
+  turnin 1245
+  accept 1246
+
+step Dashel in Old Town
+  when onquest 1246
+  zone Stormwind City
+  turnin 1246
+  accept 1447
+  kill 4961 quest 1447.1
+  turnin 1447
+  accept 1247
+
+step Elling at the cheese shop
+  when onquest 1247
+  zone Stormwind City
+  turnin 1247
+  accept 1248
+
+step Refuge Pointe if you missed the courier
+  when level>=29
+  when level<29.91
+  when !turnedin 647
+  when !onquest 647
+  zone Stormwind City
+  goto 66.30,62.67 "Stormwind flight master" era
+  fly "Refuge Pointe"
+
+step MacKreel if you crossed before level 28
+  when level>=29
+  when level<29.91
+  when !turnedin 647
+  when !onquest 647
+  zone Arathi Highlands
+  accept 647
+  tip The timer starts when you accept. Go straight back to Refuge Pointe for the Southshore flight. Skip the jump if the ledge looks unsafe.
+
+step The flight with the moonshine
+  when onquest 647
+  zone Arathi Highlands
+  goto 45.79,46.13 "Refuge Pointe flight master" era
+  fly "Southshore"
+
+step Bilger by the inn
+  when onquest 647
+  zone Hillsbrad Foothills
+  turnin 647
+
+step The flight north from Stormwind
+  when zone "Stormwind City"
+  zone Stormwind City
+  goto 66.30,62.67 "Stormwind flight master" era
+  fly "Southshore"
+
 step Return to Southshore from Darkshire
+  when zone "Duskwood"
   zone Duskwood
   goto 77.59,44.38 "Darkshire flight master" era
   fly "Southshore"
 
-step The river turtles
+step The market if you arrived before level 28
   label river
+  zone Hillsbrad Foothills
+  when !onquest 555
+  when !turnedin 555
+  accept 555
+  accept 98463
+  buy 3713 x4 npc 2381 -- One for the bisque and three for the manor.
+
+step The river turtles
   when level>=29
   when onquest 555
   zone Hillsbrad Foothills
@@ -350,18 +1821,26 @@ step Chef Jessen
   zone Hillsbrad Foothills
   turnin 555
 
-step Before the Western Strand
-  zone Hillsbrad Foothills
-  when level<30
-  level 30 grind 2374
-  tip Hunt Torn Fin Muckdwellers and Coastrunners west of the Tidehunters. For a change, hunt lions and gnolls east of Southshore. Leave the level 31-32 camps until 30.
-
 step Lieutenant Farren's first orders
-  when level>=30
+  when level>=29
   when !turnedin 536
   when !onquest 536
   zone Hillsbrad Foothills
   accept 536
+
+step Oracles at the west end of Southshore
+  when level>=29
+  when level<30
+  when onquest 536
+  zone Hillsbrad Foothills
+  kill 2376 x10 quest 536.2 @47.15,68.34 era
+  tip Pull lone oracles from the beach. Leave the tidehunters until 30.
+
+step Before the Western Strand
+  zone Hillsbrad Foothills
+  when level<30
+  level 30 grind 2374
+  tip Check Chef Jessen for a ready hand-in. Stay with the weaker murlocs to the west until 30.
 
 step The western shore
   when level>=30
@@ -421,6 +1900,13 @@ step The encrypted letter for Dibbs
   turnin 511
   accept 514
 
+step Granite while you're still at Southshore
+  when level>=30
+  when onquest 689
+  zone Hillsbrad Foothills
+  collect 4521 x5 quest 689.1 @43.05,32.91 era
+  tip Check the walls at the mouth of the yeti cave. Pull one yeti at a time. If the entrance is crowded, leave the rest for Alterac.
+
 step Phin Odelic
   zone Hillsbrad Foothills
   accept 659
@@ -449,6 +1935,7 @@ step Ironforge flight
   fly "Ironforge"
 
 step Sara Balloo
+  when onquest 637
   zone Ironforge
   turnin 637
   accept 683
@@ -457,6 +1944,23 @@ step An older letter for Stormpike
   when onquest 514
   zone Ironforge
   turnin 514
+
+step Master Mechanic Castpipe on the later visit
+  when onquest 2931
+  zone Ironforge
+  turnin 2931
+
+step Gaxim's colleague on the later visit
+  when onquest 1072
+  zone Ironforge
+  turnin 1072
+
+step Grand Mason Marblesten if you brought the granite
+  when complete 689
+  zone Ironforge
+  turnin 689
+  accept 700
+  turnin 700
 
 step The Hall of Explorers
   zone Ironforge
@@ -480,6 +1984,7 @@ step Eldrun’s air totem lesson
   accept 94789
 
 step King Magni and Grand Mason Marblesten
+  when onquest 683
   zone Ironforge
   turnin 683
   accept 686
@@ -512,6 +2017,11 @@ step The Stormwind flight
   zone Ironforge
   goto 55.89,47.87 "Ironforge flight master"
   fly "Stormwind"
+
+step Kimberly if you kept the pelts
+  when onquest 98156
+  zone Stormwind City
+  turnin 98156
 
 step Glorin's delivery on the later visit
   when onquest 293
@@ -639,11 +2149,13 @@ step The flight to Stormwind
   fly "Stormwind"
 
 step Elling Trias
+  when onquest 1245
   zone Stormwind City
   turnin 1245
   accept 1246
 
 step The Old Town brawl
+  when onquest 1246
   zone Stormwind City
   turnin 1246
   accept 1447
@@ -652,9 +2164,19 @@ step The Old Town brawl
   accept 1247
 
 step The cheese shop
+  when onquest 1247
   zone Stormwind City
   turnin 1247
   accept 1248
+
+step Connor Rivers in the Mage Quarter
+  when level>=30
+  when !turnedin 1282
+  when !onquest 1282
+  when !turnedin 1302
+  when !onquest 1302
+  zone Stormwind City
+  accept 1301
 
 step Wu Shen in the Command Center
   only Warrior
