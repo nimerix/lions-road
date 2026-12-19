@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/raceway
 title Theramore and the Shimmering Flats
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 8
+version 9
 faction Alliance
 levels 30-34
 zone Wetlands
@@ -721,7 +721,28 @@ step The chest under the trees
 step The shaft for Shael'dryn
   when complete 1026
   turnin 1026
-  tip Leave the next piece of the rod. Take the north road to Howling Vale.
+  tip Take the north road to Howling Vale. The last piece is on the way back from Forest Song.
+
+step A chest on the barrow trip
+  label rodtrip
+  when level<32.5
+  when turnedin 1026
+  when !turnedin 1027
+  when !onquest 1027
+  when !onquest 464
+  zone Ashenvale
+  task "Look for the pommel while passing the barrow" -- Check to do Raene's last quests. Skip to leave out the rod and the chest.
+
+step The last piece at the moonwell
+  when done rodtrip
+  when level<32.5
+  when turnedin 1026
+  when !turnedin 1027
+  when !onquest 1027
+  when !onquest 464
+  zone Ashenvale
+  accept 1027
+  tip Check for a Rusty Chest on the barrow trip. Do not stay for a drop.
 
 step The tome in the Howling Vale
   when level>=28
@@ -1002,6 +1023,12 @@ step Weapons for Shandrina
   when complete 86757
   turnin 86757
 
+step The chest on the way out of the barrow
+  when onquest 1027
+  zone Ashenvale
+  collect 5519 quest 1027.1 @74.46,75.56 era
+  tip Open a Rusty Chest where a slime fell on your way through. If you don't see one or the pommel is missing, skip it and head north.
+
 step The western circle at Night Run
   when onquest 1140
   when level>=28
@@ -1009,12 +1036,63 @@ step The western circle at Night Run
   interact 19901 quest 1140.1 @66.62,57.00 era
   tip Pull the stealthed satyrs away from the circle. Skip it if you can't get a clear path.
 
+step The pommel on the way west
+  when complete 1027
+  zone Ashenvale
+  turnin 1027
+  accept 1028
+
+step The hidden shrine above the moonwell
+  when onquest 1028
+  zone Ashenvale
+  turnin 1028
+  accept 1055
+
+step Back down to Shael'dryn
+  when onquest 1055
+  zone Ashenvale
+  turnin 1055
+  accept 1029
+
 step The road back to Astranaar
   when has 6948
   when bound "Astranaar"
   when !cooldown item 6948
   zone Ashenvale
   hearth "Astranaar"
+
+step Raene with the rod
+  when onquest 1029
+  zone Ashenvale
+  turnin 1029
+  accept 1030
+
+step Krolg by the lake
+  when onquest 1030
+  zone Ashenvale
+  turnin 1030 -- Use Dartol's Rod of Transformation before speaking to Krolg.
+  accept 1045
+
+step Ran Bloodtooth's camp
+  when level>=30
+  when onquest 1045
+  zone Ashenvale
+  kill 3932 x4 quest 1045.1 @54.40,79.58 era
+  collect 5388 quest 1045.2 npc 3696 @54.75,79.62 era
+  tip Pull the guards away from the fire one at a time. Skip Ran if the pack won't split.
+
+step Return to Krolg
+  when complete 1045
+  zone Ashenvale
+  turnin 1045 -- Use the rod again to speak to Krolg.
+  accept 1046
+
+step Raene on the way to the post
+  when onquest 1046
+  zone Ashenvale
+  collect 5462 x1 anywhere optional
+  turnin 1046
+  tip This hands over Dartol's Rod. Skip this step if you want to keep it.
 
 step The hunt for Raene on the way out
   when complete 1025
@@ -1193,6 +1271,15 @@ step The first reagents
   turnin 1458
   accept 1459
 
+step Melkins beside the captain
+  when level>=30
+  when !onquest 464
+  when !onquest 1387
+  when !turnedin 1387
+  zone Desolace
+  accept 1387 @66.74,10.87 era
+  tip Keep ears from the totem hunt. No need to finish the bounty on this visit.
+
 step Centaurs south of Nijel's Point
   zone Desolace
   accept 93224
@@ -1204,12 +1291,20 @@ step Scorpashi on the eastern trail
   collect 6248 x7 quest 1459.1 npc 4696 @73.91,31.35 era
   tip Loot the Snappers along the ridge. Leave the kodos for the return from the jungle.
 
+step Ears from the north side of the village
+  when onquest 1387
+  when level>=31
+  along until westwreck
+  zone Desolace
+  collect 6067 x15 quest 1387.1 npc 4633 @68.47,38.82 era
+
 step Kolkar Village
   zone Desolace
   collect 254432 x5 quest 93224.1 npc 4632 @69.35,42.54 era
   tip Stay on the east edge. Leave after one circuit even if short on totems. Avoid Magram territory.
 
 step The wreck on the western shore
+  label westwreck
   only Alliance
   when onquest 1454
   zone Desolace
@@ -1264,7 +1359,7 @@ step Centaur bounty
   when complete 1387
   zone Desolace
   collect 6067 x15 anywhere optional
-  turnin 1387
+  turnin 1387 @66.74,10.87 era
 
 step The totems for Captain Pentigast
   when complete 93224
@@ -1439,6 +1534,59 @@ step The next Nightbane patrol
   zone Duskwood
   accept 221
 
+step Althea if you missed the Night Watch
+  when level<32.8
+  when !turnedin 56
+  when !turnedin 57
+  when !turnedin 58
+  when !onquest 56
+  when !onquest 57
+  when !onquest 58
+  when !onquest 464
+  zone Duskwood
+  accept 56
+
+step Madame Eva before the cemeteries
+  when level<32.8
+  when !turnedin 101
+  when !onquest 101
+  when !onquest 464
+  zone Duskwood
+  accept 101
+  tip Loot skeletons on both visits. Check the spiders you pass, but leave the venom if it doesn't drop.
+
+step The cemetery road for Madame Eva
+  when level>=28
+  when onquest 101
+  when onquest 56
+  zone Duskwood
+  along until graves
+  collect 1130 x5 quest 101.2 npc 930 @77.81,58.35 era
+  collect 2378 x10 quest 101.3 npc 48 @76.88,70.25 era
+
+step The east cemetery on a first visit
+  label graves
+  when onquest 56
+  zone Duskwood
+  kill 48 x8 quest 56.1 @76.88,70.25 era
+  kill 203 x6 quest 56.2 @76.92,68.16 era
+
+step Althea on the way west
+  when complete 56
+  zone Duskwood
+  turnin 56
+
+step The Raven Hill patrol if you missed it
+  when level<33.1
+  when turnedin 56
+  when !turnedin 57
+  when !turnedin 58
+  when !onquest 57
+  when !onquest 58
+  when !onquest 464
+  zone Duskwood
+  accept 57
+
 step Herble if you still need a tube
   only !Rogue
   when !has 4371
@@ -1515,6 +1663,43 @@ step The monocle on the way south
   zone Duskwood
   collect 1968 quest 181.1 npc 300 @38.00,80.00 era
   tip Work in from the edge of the ogre mound. If Zzarc' Vul is dead or you can't separate him from the guards, leave for the Rebel Camp.
+
+step The road west through Raven Hill
+  when level>=28
+  when onquest 57
+  zone Duskwood
+  kill 531 x15 quest 57.1 @22.24,42.32 era
+  kill 202 x15 quest 57.2 @14.06,42.20 era
+  tip Travel west along the south edge of the cemetery. Avoid Mor'Ladim and leave any crowded graves behind.
+
+step Fingers on the path past the graves
+  when level>=28
+  when onquest 57
+  when onquest 101
+  zone Duskwood
+  collect 2378 x10 quest 101.3 npc 202 @14.06,42.20 era
+  tip Skip any missing fingers at the west end of the path.
+
+step The mausoleum on the way past Raven Hill
+  when level>=28
+  when onquest 58
+  zone Duskwood
+  kill 604 x20 quest 58.1 @24.11,27.52 era
+  tip Take the plague spreaders in the open. Leave the crypt alone. Watch for Lord Malathrom, Lupos and Mor'Ladim.
+
+step Fangs on the way past the hermit
+  when level>=28
+  when onquest 101
+  zone Duskwood
+  collect 1129 x10 quest 101.1 npc 3 @25.37,39.03 era
+  tip Take fangs from the same ghouls you loot for ribs. Skip any missing fangs at the hermit's path.
+
+step Spider venom on the road to the river
+  when level>=28
+  when onquest 101
+  zone Duskwood
+  collect 1130 x5 quest 101.2 npc 930 @26.23,52.29 era
+  tip Take a single pass along the road. If the venom is short, skip ahead to the river.
 
 step The road south to the Rebel Camp
   zone Duskwood
@@ -1704,6 +1889,21 @@ step North on foot if the hearthstone is cooling
   zone Stranglethorn Vale
   goto 40.81,4.19 "Road to Duskwood" era
   enter "Duskwood"
+
+step The cemetery report on the way back into town
+  when complete 57
+  zone Duskwood
+  turnin 57
+
+step The plague report for Althea
+  when complete 58
+  zone Duskwood
+  turnin 58
+
+step Madame Eva with the last ingredients
+  when complete 101
+  zone Duskwood
+  turnin 101
 
 step Viktori back in Darkshire
   when complete 181
@@ -2324,6 +2524,93 @@ step Venom on the road to Smeed
   collect 6248 x7 quest 1459.1 npc 4696 @73.91,31.35 era
   tip Take the Snappers along the ridge. Skip the rest when you turn west to the graveyard.
 
+step The captain's totems if you missed the first visit
+  when onquest 93224
+  when level>=33
+  zone Desolace
+  collect 254432 x5 quest 93224.1 npc 4632 @69.35,42.54 era
+  tip Pick up any missing totems on your way south. Leave them if the road is busy.
+
+step Totems on the return to the point
+  when complete 93224
+  zone Desolace
+  turnin 93224
+
+step Optional Magram alliance
+  label pick-magram
+  when level>=33
+  when level<34.45
+  when turnedin 93224
+  when !turnedin 93227
+  when !onquest 93227
+  when !turnedin 1382
+  when !onquest 1382
+  when !turnedin 1385
+  when rep "Magram Clan Centaur" Neutral
+  zone Desolace
+  task "Side with the Magram" -- Check only if you want Magram reputation. You lose Gelkis reputation. Skip to stay neutral or back the Gelkis.
+
+step Captain Pentigast at Nijel's Point
+  when done pick-magram
+  when rep "Magram Clan Centaur" Neutral
+  when !rep "Magram Clan Centaur" Friendly
+  zone Desolace
+  accept 93226
+  accept 1385 @66.66,10.93 era
+
+step Warug's invitation if already Friendly
+  when done pick-magram
+  when rep "Magram Clan Centaur" Friendly
+  when !onquest 1385
+  when !turnedin 1385
+  zone Desolace
+  accept 1385 @66.66,10.93 era
+
+step The Magram quartermaster
+  when done pick-magram
+  when onquest 93226
+  when rep "Magram Clan Centaur" Neutral
+  zone Desolace
+  turnin 93226
+  tip Follow the eastern road past the Kolkar. Check that the Magram guards are neutral before approaching Gorhak.
+
+step Warug on the north side of the village
+  when done pick-magram
+  when rep "Magram Clan Centaur" Friendly
+  when onquest 1385
+  zone Desolace
+  turnin 1385
+  accept 1386
+
+step The Kolkar village from south to north
+  when level>=33
+  when onquest 1386
+  zone Desolace
+  loop
+  goto 68.55,52.17 era
+  goto 68.67,47.94 era
+  goto 68.58,41.22 era
+  goto 70.75,43.60 era
+  goto 70.92,46.71 era
+  goto 69.23,51.00 era
+  kill 4632 x12 quest 1386.1
+  kill 4633 x12 quest 1386.2
+  kill 4634 x6 quest 1386.3
+  tip Take centaurs and scouts on the west side, then maulers to the east. Finish on the way back south. Skip any short counts if the village is empty.
+
+step Warug after the Kolkar
+  when complete 1386
+  when rep "Magram Clan Centaur" Friendly
+  zone Desolace
+  turnin 1386
+
+step The last ears on the way to the graveyard
+  when onquest 1387
+  when level>=33
+  zone Desolace
+  collect 6067 x15 quest 1387.1 npc 4634 @70.92,46.71 era
+  tip Take one pass through the maulers, scouts and centaurs. Skip any missing ears at the west edge. Don't circle back.
+
 step The tower on the road to the graveyard
   only Alliance
   when level>=33
@@ -2377,6 +2664,11 @@ step Reagents for Kreldig
   when complete 1459
   zone Desolace
   turnin 1459
+
+step Melkins on the return to Nijel's Point
+  when complete 1387
+  zone Desolace
+  turnin 1387 @66.74,10.87 era
 
 step Jonathan's report from Nijel's Point
   when level<33.74
@@ -2440,6 +2732,14 @@ step Krazek and the other patrons
   accept 578
   accept 213
   accept 605
+
+step Kebok before the shipment run
+  when level<34.5
+  when !onquest 189
+  when !turnedin 189
+  zone Stranglethorn Vale
+  accept 189
+  tip Loot the trolls between the expedition and the crates. Only hand in if the ears drop on this pass.
 
 step Baron Revilgaz if you missed him
   when onquest 1181
@@ -2523,6 +2823,13 @@ step Ajeck at the river
   when turnedin 186
   accept 187
 
+step Ears on the road to the shipments
+  when onquest 189
+  when level>=33
+  zone Stranglethorn Vale
+  along until ears
+  collect 1519 x15 quest 189.1 npc 702 @31.16,12.42 era
+
 step The elder tigers west of the road
   zone Stranglethorn Vale
   when onquest 187
@@ -2541,6 +2848,15 @@ step The shipments on the path to Zimmix
   zone Stranglethorn Vale
   along until zimmix
   collect 277953 x8 quest 97328.1 @24.25,12.24 era
+
+step The path west to Zimmix
+  when level>=33
+  when level<33.88
+  when turnedin 191
+  when onquest 97328
+  zone Stranglethorn Vale
+  kill 736 x3 @28.20,12.20 era
+  tip Clear the path between the scavengers and Zimmix. Count the panthers you meet on the way in. Skip if the path is clear.
 
 step The edge of the ruins
   when onquest 97328
@@ -2588,6 +2904,14 @@ step Crystal Spine Basilisks
   zone Stranglethorn Vale
   collect 3918 x10 quest 605.1 npc 689 @24.19,17.72 era
   tip Work west along the ridge. Skip any missing shards at the coast. Stay out of the water.
+
+step The scavengers on the return to the expedition
+  label ears
+  when onquest 189
+  when level>=33
+  zone Stranglethorn Vale
+  collect 1519 x15 quest 189.1 npc 702 @31.29,12.89 era
+  tip Loot the scavengers as you pass them. Leave at the river even if you need more ears.
 
 step Ajeck's report
   when complete 187
@@ -2671,6 +2995,12 @@ step Lozgil if Zimmix got away
   when complete 97331
   zone Stranglethorn Vale
   turnin 97331
+
+step Kebok with a full set of ears
+  when complete 189
+  when turnedin 97328
+  zone Stranglethorn Vale
+  turnin 189
 
 step North by gryphon from Booty Bay
   when subzone "Booty Bay"
