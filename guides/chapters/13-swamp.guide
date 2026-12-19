@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/swamp
 title The Harborage, Hammertoe and the Valley of Bones
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 8
+version 9
 faction Alliance
 levels 34-40
 zone Duskwood
@@ -197,29 +197,6 @@ step Biggs at the western camp
   zone Swamp of Sorrows
   turnin 1421
 
-step Driftwood if you have outleveled the sanctuary
-  when level>=40
-  when turnedin 1421
-  zone Swamp of Sorrows
-  accept 1398
-
-step The northeastern shore
-  when level>=40
-  when onquest 1398
-  zone Swamp of Sorrows
-  loop
-  goto 91.12,27.65 era
-  goto 91.94,31.94 era
-  collect 6146 x8 quest 1398.1
-  tip Work along the waterline and avoid Gilmorian. Skip missing pieces if the banks are crowded.
-
-step Biggs with the driftwood
-  when complete 1398
-  zone Swamp of Sorrows
-  turnin 1398
-  accept 1425
-  accept 94929
-
 step Last whelps on the road back toward the pass
   when onquest 1116
   when !complete 1116
@@ -347,6 +324,17 @@ step Dream dust for Krazek
   turnin 1116
   accept 1117
   tip Carry the news for the next visit to the raceway.
+
+step The sponsorship message for Lozgil
+  when onquest 1180
+  zone Stranglethorn Vale
+  turnin 1180
+  accept 1181
+
+step Upstairs to Baron Revilgaz
+  when onquest 1181
+  zone Stranglethorn Vale
+  turnin 1181
 
 step The island discovery for Revilgaz
   when level>=35
@@ -817,6 +805,11 @@ step West to the point
   goto 67.46,51.20 "Theramore flight master" era
   fly "Nijel's Point"
 
+step The gryphons at the top of the path
+  when onquest 6141
+  zone Desolace
+  getfp "Nijel's Point"
+
 step Brother Anton before the southern valley
   when turnedin 6141
   zone Desolace
@@ -930,11 +923,12 @@ step Ravagers in the Valley of Bones
   when level>=36
   zone Desolace
   loop
-  goto 63.92,87.23 era
-  goto 62.13,90.65 era
+  goto 63.97,81.50 era
+  goto 64.17,84.57 era
   goto 61.14,90.85 era
+  goto 58.34,90.19 era
   kill 11561 x30 quest 261.1
-  tip Work west through the valley. Stay clear of the necromancers and Magram Necrokhan. Skip the rest at the last group.
+  tip Start north of the valley. Work west to the pass, well outside the giant skeletons. Skip the middle if the elite Magram Necrokhan is on patrol. Leave at the pass even if some are missing.
 
 step Bibbly on the north road
   when complete 5501

@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/arathi-cove
 title The Southshore road and Witherbark Village
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 10
+version 11
 faction Alliance
 levels 34-36
 zone Stranglethorn Vale
@@ -661,14 +661,23 @@ step Sentry Point
 
 step The inn if you missed the western road
   when !turnedin 1284
-  when !turnedin 1252
-  when !turnedin 1253
   when !onquest 1284
   zone Dustwallow Marsh
   accept 1284 @29.70,47.64 era
+  tip Check the hoofprints, then take the badge and the shield from the same ruins.
+
+step The guard badge at the inn
+  when !turnedin 1252
+  when !onquest 1252
+  zone Dustwallow Marsh
   accept 1252 @29.83,48.24 era
+
+step The shield in the chimney
+  when !turnedin 1253
+  when !onquest 1253
+  zone Dustwallow Marsh
   accept 1253 @29.63,48.62 era
-  tip Check the hoofprints, the badge and the shield in the chimney. Stay on the road past the inn.
+  tip Stay on the road past the inn.
 
 step Mudcrush south of the village
   when onquest 1284
@@ -735,6 +744,210 @@ step The western road back to Mudcrush
   zone Dustwallow Marsh
   turnin 1177 @35.15,38.26 era
   tip Take the main road back to the bend. Stay clear of Brackenwall.
+
+step First trip to the flats from Shady Rest
+  label firsttrack
+  when level>=34
+  when level<36
+  when !turnedin 1175
+  when !onquest 1175
+  when !turnedin 1104
+  when !turnedin 1110
+  when !turnedin 1176
+  when turnedin 1177
+  zone Dustwallow Marsh
+  note "Pass the burned inn and follow the Gold Road south. Save your stone for the return."
+  goto 30.02,47.11 "Road into the Barrens" era
+  enter "The Barrens"
+
+step The lift and the road east
+  when done firsttrack
+  zone The Barrens
+  note "Ride the Great Lift down. Follow the canyon east and stay south of Freewind Post."
+  goto 44.15,91.23 "Great Lift" era
+  enter "Thousand Needles"
+
+step Mirage Raceway
+  when done firsttrack
+  zone Thousand Needles
+  accept 1176
+  accept 1175
+  tip Start on the north side. Finish with the gazers south of the track on the way to Gadgetzan.
+
+step Wizzle and the tortoises
+  when done firsttrack
+  zone Thousand Needles
+  when onquest 1179
+  turnin 1179
+
+step Fizzle's venom on the north side of the track
+  when done firsttrack
+  when !onquest 559
+  when !turnedin 1104
+  when !onquest 1104
+  zone Thousand Needles
+  accept 1104
+
+step Shells if you haven't delivered them
+  when done firsttrack
+  when !turnedin 1105
+  when !onquest 1105
+  zone Thousand Needles
+  accept 1105
+
+step Kravel's missing parts
+  when done firsttrack
+  when !turnedin 1110
+  when !onquest 1110
+  zone Thousand Needles
+  accept 1110
+
+step Rocket parts on the northern loop
+  when done firsttrack
+  when onquest 1110
+  along until parts
+  collect 5798 x30 anywhere
+
+step Basilisks among the tortoises
+  when done firsttrack
+  when onquest 1175
+  along until basilisks
+  kill 4147 x10 quest 1175.1 @75.35,61.47 era
+
+step North of the track
+  when done firsttrack
+  when onquest 1105
+  zone Thousand Needles
+  collect 5795 x9 quest 1105.1 npc 4142 @75.38,63.11 era
+  tip Loot shells along the north edge of the track. Leave missing shells behind at the scorpids.
+
+step The scorpids on the northwest edge
+  when done firsttrack
+  when onquest 1104
+  zone Thousand Needles
+  collect 5794 x6 quest 1104.1 npc 4140 @72.36,57.46 era
+  tip Hunt Scorpid Reavers on the way north. Skip the venom if you reach the basilisks short.
+
+step The last northern basilisks
+  when done firsttrack
+  label basilisks
+  when onquest 1175
+  zone Thousand Needles
+  kill 4147 x10 quest 1175.1 @75.35,61.47 era
+
+step Scavengers east of the track
+  when done firsttrack
+  when onquest 1176
+  zone Thousand Needles
+  collect 5848 x10 quest 1176.1 npc 4154 @87.40,64.92 era
+  tip Loot the Salt Flats Scavengers. Avoid the higher-level vultures to the south.
+
+step Rocket parts on the way back
+  when done firsttrack
+  label parts
+  when onquest 1110
+  zone Thousand Needles
+  collect 5798 x30 quest 1110.1 @74.12,63.69 era
+  tip Check the wreckage on the way back to Kravel. Leave missing parts for the return trip.
+
+step Pozzik at the east end of the stands
+  when done firsttrack
+  when complete 1176
+  turnin 1176
+  accept 1178
+
+step Wizzle's shells
+  when done firsttrack
+  when complete 1105
+  turnin 1105
+
+step Venom for Fizzle
+  when done firsttrack
+  when complete 1104
+  turnin 1104
+
+step Rocket parts for Kravel
+  when done firsttrack
+  when complete 1110
+  turnin 1110
+
+step Kravel's note for Dizzywig
+  when done firsttrack
+  zone Thousand Needles
+  accept 1111
+
+step The south end of the track
+  when done firsttrack
+  when onquest 1175
+  zone Thousand Needles
+  kill 4151 x10 quest 1175.2 @78.30,86.54 era
+  kill 4150 x6 quest 1175.3 @77.95,89.18 era
+  tip Pull one at a time. Leave space for the roaming vultures.
+
+step Zherin at the stands
+  when done firsttrack
+  when complete 1175
+  zone Thousand Needles
+  turnin 1175
+
+step Martek's introduction from Fizzle
+  when done firsttrack
+  when turnedin 1104
+  when turnedin 1105
+  when !turnedin 1106
+  when !onquest 1106
+  zone Thousand Needles
+  accept 1106
+
+step The pass to Gadgetzan
+  when done firsttrack
+  zone Thousand Needles
+  note "Stay on the western edge of the track, away from the gazers."
+  goto 74.24,93.62 "Tanaris pass" era
+  enter "Tanaris"
+
+step Gadgetzan before flying north
+  when done firsttrack
+  zone Tanaris
+  getfp "Gadgetzan"
+
+step Take the reports to the Ratchet docks
+  when done firsttrack
+  when taxi "Ratchet"
+  when onquest 1178,1111
+  zone Tanaris
+  goto 50.95,29.33 "Gadgetzan flight master" era
+  fly "Ratchet"
+
+step Gazlowe in Ratchet
+  when done firsttrack
+  when taxi "Ratchet"
+  when onquest 1178
+  zone The Barrens
+  turnin 1178
+  accept 1180
+
+step Dizzywig on the docks
+  when done firsttrack
+  when taxi "Ratchet"
+  when onquest 1111
+  zone The Barrens
+  turnin 1111
+  accept 1112
+
+step From Gadgetzan to the marsh
+  when done firsttrack
+  when zone "Tanaris"
+  zone Tanaris
+  goto 50.95,29.33 "Gadgetzan flight master" era
+  fly "Theramore"
+
+step From Ratchet to the marsh
+  when done firsttrack
+  when zone "The Barrens"
+  zone The Barrens
+  goto 63.12,37.11 "Ratchet flight master" era
+  fly "Theramore"
 
 step Hearth to the Theramore inn
   when zone "Dustwallow Marsh"
