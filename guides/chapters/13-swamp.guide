@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/swamp
-title The Harborage and Fallow Sanctuary
+title The Harborage, Hammertoe and the Valley of Bones
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 6
+version 7
 faction Alliance
 levels 34-40
 zone Duskwood
@@ -16,13 +16,23 @@ step The northern road
   goto 58.29,41.44 "Stay on the northern road to the Swamp of Sorrows" era
   enter "Swamp of Sorrows"
 
+step Whelps just inside the swamp
+  when onquest 1116
+  when level>=34
+  zone Swamp of Sorrows
+  loop
+  goto 12.71,64.75 era
+  goto 14.31,61.27 era
+  collect 5803 x10 quest 1116.1 npc 740
+  tip Approach the western pools from the road. Take adolescent and dreaming whelps along the bank. Leave the rest for the return trip.
+
 step Watcher Biggs
-  when level>=34.9
+  when level>=34
   zone Swamp of Sorrows
   accept 1396
 
 step Crocolisks by the western road
-  when level>=34.9
+  when level>=34
   when onquest 1396
   zone Swamp of Sorrows
   kill 1084 x8 quest 1396.1 @24.10,50.33 era
@@ -147,6 +157,7 @@ step The crystals for Magtoor
   when complete 1389
   zone Swamp of Sorrows
   turnin 1389
+  accept 93464
 
 step Noboru's cudgel for Magtoor
   when onquest 1392
@@ -209,12 +220,22 @@ step Biggs with the driftwood
   accept 1425
   accept 94929
 
+step Last whelps on the road back toward the pass
+  when onquest 1116
+  when !complete 1116
+  when level<40
+  zone Swamp of Sorrows
+  collect 5803 x10 quest 1116.1 npc 740 @14.31,61.27 era
+  tip Loot the whelps on the western bank. If you reach the pass before the last speck drops, leave the rest.
+
 step The south road
+  when level>=40
   zone Swamp of Sorrows
   goto 33.83,66.07 "Road to the Blasted Lands" era
   enter "Blasted Lands"
 
 step Nethergarde Keep
+  when level>=40
   zone Blasted Lands
   goto 52.03,5.60 "South road to Nethergarde" era
   getfp "Nethergarde Keep"
@@ -226,5 +247,755 @@ step The shipment for Lungertz
   turnin 1425
 
 step The Lakeshire flight
+  when level>=40
   goto 65.49,24.43 "Nethergarde Keep flight master" era
+  fly "Lakeshire"
+
+step The road back through Deadwind Pass
+  when level<40
+  zone Swamp of Sorrows
+  goto 58.29,41.44 "Return along the north road" map 1430 era
+  goto 89.88,41.25 "Cross into Duskwood" map 1431 era
+  note "Retrace the northern road to Darkshire. Stay out of the ravine."
+
+step South to the river from Darkshire
+  when level<38
+  when level>=35
+  zone Duskwood
+  goto 44.50,87.51 "Road to Stranglethorn Vale" era
+  enter "Stranglethorn Vale"
+
+step Kaleb's letter before the expedition
+  when level>=35
+  when level<38
+  when onquest 622
+  zone Stranglethorn Vale
+  turnin 622
+
+step The last tiger contract
+  when level>=36
+  when level<38
+  zone Stranglethorn Vale
+  when turnedin 187
+  when !turnedin 188
+  accept 188
+
+step The next panther hunt
+  when level>=36
+  when level<38
+  zone Stranglethorn Vale
+  when turnedin 191
+  when !turnedin 192
+  accept 192
+
+step Sin'Dall west of the camp
+  when level>=36
+  when level<38
+  when onquest 188
+  zone Stranglethorn Vale
+  collect 3879 quest 188.1 npc 729 @31.47,15.50 era
+  tip Check the hill once. If Sin'Dall is dead, keep going.
+
+step Shadowmaws east of the lumber camp
+  when level>=36
+  when level<38
+  when onquest 192
+  zone Stranglethorn Vale
+  kill 684 x10 quest 192.1 @48.69,22.22 era
+  tip Watch for stealthed panthers. Pull them away from the tigers.
+
+step The panther report
+  when level>=36
+  when level<38
+  when complete 192
+  zone Stranglethorn Vale
+  turnin 192
+
+step Sin'Dall's paw
+  when level>=36
+  when level<38
+  when complete 188
+  zone Stranglethorn Vale
+  turnin 188
+
+step Discover the island from the north
+  when onquest 578
+  when level<38
+  when level>=35
+  zone Stranglethorn Vale
+  complete 578 @21.60,21.80 era
+  tip Approach from the north and turn back as soon as the island registers. Stay away from the elite murlocs by the southern tablet.
+
+step North to Darkshire after the hunt
+  when level>=35
+  when level<38
+  when zone "Stranglethorn Vale"
+  zone Stranglethorn Vale
+  goto 40.81,4.19 "Road to Duskwood" era
+  enter "Duskwood"
+
+step South with the reports
+  when level<38
+  zone Duskwood
+  goto 77.59,44.38 "Darkshire flight master" era
+  fly "Booty Bay"
+
+step Dream dust for Krazek
+  when level<38
+  when complete 1116
+  zone Stranglethorn Vale
+  turnin 1116
+  accept 1117
+  tip Carry the news for the next visit to the raceway.
+
+step The island discovery for Revilgaz
+  when level>=35
+  when level<38
+  when complete 578
+  zone Stranglethorn Vale
+  turnin 578
+
+step The island contract for the next visit
+  when level>=35
+  when level<38
+  when turnedin 578
+  when !turnedin 601
+  when !onquest 601
+  zone Stranglethorn Vale
+  accept 601
+  tip Keep the bracer order for the return to the northern shore.
+
+step Home at the Salty Sailor
+  when level<38
+  when !bound "Booty Bay"
+  zone Stranglethorn Vale
+  sethome "Booty Bay"
+
+step Darkshire for the north shore
+  when level<36.65
+  when level>=35
+  when onquest 601
+  when !complete 601
+  zone Stranglethorn Vale
+  goto 27.53,77.67 "Booty Bay flight master" era
+  fly "Darkshire"
+
+step The north road to the island
+  when level<36.65
+  when zone "Duskwood"
+  when onquest 601
+  zone Duskwood
+  goto 44.50,87.51 "Road to Stranglethorn Vale" era
+  enter "Stranglethorn Vale"
+
+step The haunted island elementals
+  when level<36.65
+  when level>=35
+  when onquest 601
+  zone Stranglethorn Vale
+  collect 3923 x6 quest 601.1 npc 691 @19.94,21.61 era
+  tip Pull one at a time from the northwest shore. Skip if the elementals won't split.
+
+step Booty Bay hearth
+  when level<36.65
+  label islandhearth
+  when level>=35
+  when onquest 601
+  when bound "Booty Bay"
+  when has 6948
+  when !cooldown item 6948
+  zone Stranglethorn Vale
+  hearth "Booty Bay"
+
+step Back to Darkshire if your hearthstone is cooling
+  when level<36.65
+  when level>=35
+  when onquest 601
+  when !done islandhearth
+  when !subzone "Booty Bay"
+  zone Stranglethorn Vale
+  goto 40.81,4.19 "Road to Duskwood" era
+  enter "Duskwood"
+
+step Back to the tavern by gryphon
+  when level<36.65
+  when zone "Duskwood"
+  when onquest 601
+  zone Duskwood
+  goto 77.59,44.38 "Darkshire flight master" era
+  fly "Booty Bay"
+
+step The water elemental bracers
+  when complete 601
+  zone Stranglethorn Vale
+  turnin 601
+  accept 602
+
+step Southshore for the water sample
+  when level<37.5
+  when onquest 602
+  zone Stranglethorn Vale
+  goto 27.53,77.67 "Booty Bay flight master" era
+  fly "Southshore"
+
+step Lordamere Lake with the sample
+  when level<37.5
+  when onquest 602
+  zone Hillsbrad Foothills
+  goto 55.50,16.60 "Pass into the mountains" era
+  enter "Alterac Mountains"
+
+step The Dalaran analysis
+  when onquest 602
+  when level<37.5
+  zone Alterac Mountains
+  goto 16.40,91.10 "Follow the shore toward Dalaran" era
+  turnin 602
+  accept 603
+
+step The Syndicate Documents
+  when onquest 603
+  when level<37.5
+  when level>=35
+  when !turnedin 510
+  zone Alterac Mountains
+  accept 510
+  accept 511
+  tip Pull the thieves, footpads and wizard away from the table one at a time. Skip the papers if you can't get a clear path.
+
+step The road south to Hillsbrad
+  when onquest 603
+  when level<37.5
+  zone Hillsbrad Foothills
+  goto 55.50,16.60 "Follow the road south toward Darrow Hill" era
+
+step Foreboding Plans
+  when onquest 510
+  turnin 510
+
+step The encrypted letter for Dibbs
+  when onquest 511
+  turnin 511
+  accept 514
+
+step Maleb's signet rings
+  when onquest 603
+  when level<37.5
+  when turnedin 510
+  when !turnedin 512
+  zone Hillsbrad Foothills
+  accept 512
+
+step The northern spies
+  when onquest 512
+  zone Alterac Mountains
+  goto 55.50,16.60 "Pass into the mountains" map 1424 era
+  enter "Alterac Mountains"
+  collect 3505 x7 quest 512.1 npc 2242 @56.61,46.96 era
+  tip Look for stealthed spies on the west side of Strahnbrad. Stay outside the buildings and away from the jailor. Leave any missing rings for later.
+
+step Maleb after the spies
+  when complete 512
+  zone Hillsbrad Foothills
+  enter "Hillsbrad Foothills"
+  turnin 512
+
+step Ironforge from Southshore
+  when onquest 514
+  zone Hillsbrad Foothills
+  goto 49.44,52.10 "Southshore flight master" era
+  fly "Ironforge"
+
+step The letter for Stormpike
+  when onquest 514
+  zone Ironforge
+  turnin 514
+  accept 525
+
+step Southshore with Stormpike's reply
+  when onquest 525
+  zone Ironforge
+  goto 55.89,47.87 "Ironforge flight master" era
+  fly "Southshore"
+
+step Maleb's reply from Stormpike
+  when onquest 525
+  zone Hillsbrad Foothills
+  turnin 525
+
+step Thelsamar from Ironforge after the letter
+  skipto lake when level>=36.75
+  skipto lake when level<35
+  skipto lake when turnedin 719
+  when zone "Ironforge"
+  when onquest 603
+  when level<36.75
+  zone Ironforge
+  goto 55.89,47.87 "Ironforge flight master" era
+  fly "Thelsamar"
+
+step Thelsamar from Southshore
+  when level<36.75
+  when onquest 603
+  when zone "Hillsbrad Foothills"
+  zone Hillsbrad Foothills
+  goto 49.44,52.10 "Southshore flight master" era
+  fly "Thelsamar"
+
+step Thelsamar from Booty Bay
+  when zone "Stranglethorn Vale"
+  when level<36.75
+  zone Stranglethorn Vale
+  goto 27.53,77.67 "Booty Bay flight master" era
+  fly "Thelsamar"
+
+step Ghak on the way out of Thelsamar
+  when level>=36
+  zone Loch Modan
+  accept 2500
+  tip Gather fangs and gizzards on the way. Save the stone shards for Lotwil on the next visit.
+
+step Ironband east of the pass
+  when onquest 707
+  zone Loch Modan
+  turnin 707
+  accept 738
+  tip Save the skeleton at Agmond's End for the second trip.
+
+step The southern pass above Hammertoe's dig
+  zone Loch Modan
+  goto 47.19,80.82 "Badlands pass" era
+  enter "Badlands"
+
+step Dorgaron just below the pass
+  zone Badlands
+  accept 97617
+  tip Stay east of the Uldaman entrance. Get the helmet and artifacts now. Leave the mattock until the next visit.
+
+step The approach to the excavation
+  when level>=36
+  when onquest 2500
+  zone Badlands
+  along until camp
+  collect 7846 x10 quest 2500.2 npc 2727 @50.26,40.01 era
+  collect 7847 x5 quest 2500.1 npc 2829 @57.46,28.59 era
+
+step Ryedol and Sigrun first
+  label camp
+  zone Badlands
+  accept 719
+  accept 718
+  tip Keep east of Uldaman, then follow the rim of the dig south to the camp. Take both orders before entering.
+
+step Artifacts on the way through the dig
+  when level>=35
+  when onquest 97617
+  zone Badlands
+  along until map
+  collect 278402 x8 quest 97617.1 npc 2739 @52.32,32.71 era
+
+step Ryedol's pick
+  when level>=35
+  when onquest 719
+  zone Badlands
+  collect 4616 quest 719.1 npc 2739 @52.32,32.71 era
+  tip Pull tunnelers to the rim. Darkweavers drop the pick too. Leave it if it hasn't dropped by the map.
+
+step The crumpled map
+  label map
+  zone Badlands
+  accept 720
+
+step The mining helmet by the map
+  when level>=35
+  when onquest 97617
+  zone Badlands
+  collect 278403 quest 97617.2 @53.07,34.48 era
+
+step The crate in the northeast camp
+  when level>=35
+  when onquest 718
+  zone Badlands
+  collect 4629 quest 718.1 @66.60,22.00 era
+  tip Pull the mystics and warriors one at a time. If the crate is guarded by several at once, leave it for the next visit.
+
+step Sigrun at the camp
+  when complete 718
+  zone Badlands
+  turnin 718
+  accept 733
+
+step The map for Ryedol
+  when onquest 720
+  zone Badlands
+  turnin 720
+
+step The pick for Ryedol
+  when complete 719
+  zone Badlands
+  turnin 719
+
+step Martek in the ravine
+  when level>=37
+  when onquest 1106
+  zone Badlands
+  turnin 1106
+  accept 1108
+
+step Rigglefuzz in the ravine
+  when level>=37
+  zone Badlands
+  accept 703
+
+step The way back to the east camp
+  when level>=37
+  when onquest 703
+  zone Badlands
+  along until scrap
+  collect 3404 x4 quest 703.1 npc 2829 @60.75,39.65 era
+
+step Coyotes between camp and the dig
+  when level>=36
+  when onquest 2500
+  zone Badlands
+  along until scrap
+  collect 7846 x10 quest 2500.2 npc 2727 @50.26,40.01 era
+  collect 7847 x5 quest 2500.1 npc 2829 @60.21,30.10 era
+
+step Scrap on the eastern ridge
+  when level>=35
+  label scrap
+  when onquest 733
+  zone Badlands
+  collect 4630 x7 quest 733.1 npc 2906 @64.36,23.75 era
+  tip Stay outside the tents. Warriors and mystics both carry scrap. If the camp is clear, bring the rest on your next trip.
+
+step Back with Sigrun's scrap
+  when complete 733
+  zone Badlands
+  turnin 733
+
+step Rigglefuzz's order
+  when complete 703
+  zone Badlands
+  turnin 703
+
+step The northern road back to the pass
+  when level>=36
+  when onquest 2500
+  zone Badlands
+  along until back
+  collect 7846 x10 quest 2500.2 npc 2727 @48.85,42.42 era
+  collect 7847 x5 quest 2500.1 npc 2829 @48.91,27.41 era
+
+step Back through the pass
+  label back
+  zone Badlands
+  goto 47.19,80.82 "Return north into Loch Modan" map 1432 era
+  enter "Loch Modan"
+
+step Menethil after the dig
+  zone Loch Modan
+  goto 33.94,50.79 "Thelsamar flight master" era
+  fly "Menethil Harbor"
+
+step Slim if you're returning at 35
+  when level>=35
+  when turnedin 1248
+  when !turnedin 1249
+  zone Wetlands
+  accept 1249
+  kill 4962 quest 1249.1
+  tip Keep the fight away from the guards. Skip if the extra attackers are too much.
+
+step Mikhail at the tavern
+  when complete 1249
+  zone Wetlands
+  turnin 1249
+  accept 1250
+  turnin 1250
+  accept 1264
+
+step The southern dock at Menethil
+  note "Take the ferry for the sentry tower and the Desolace flight."
+  zone Wetlands
+  goto 4.74,63.76 "Theramore ferry" era r 25
+  enter "Dustwallow Marsh"
+  goto 71.73,56.66 "Theramore landing" map 1445 era
+
+step Theramore before the marsh
+  zone Dustwallow Marsh
+  getfp "Theramore"
+
+step Soup for Morgan
+  when level>=34
+  when turnedin 1260
+  when !turnedin 1204
+  when !onquest 1204
+  zone Dustwallow Marsh
+  accept 1204
+  tip Save the tortoises for the way back along the coast at 35.
+
+step Commander Samaul
+  when onquest 1264
+  zone Dustwallow Marsh
+  turnin 1264
+  accept 1265
+
+step Sentry Point
+  when onquest 1265
+  zone Dustwallow Marsh
+  complete 1265 @59.92,40.90 era
+  turnin 1265
+  accept 1266
+  tip Enter the tower. Take the next quest from Archmage Tervosh when he appears. If he leaves, speak to him in Theramore.
+
+step Hendel on the road to the manor
+  when onquest 1266
+  when level>=35
+  zone Dustwallow Marsh
+  turnin 1266
+
+step The sentries at the tower
+  when turnedin 1266
+  when !turnedin 1324
+  when !onquest 1324
+  when level>=35
+  zone Dustwallow Marsh
+  accept 1324
+  tip Skip the challenge if the sentries are too close. There is a second visit later.
+
+step Subdue Hendel on the road to the manor
+  when onquest 1324
+  when level>=35
+  zone Dustwallow Marsh
+  kill 4966 quest 1324.1 @45.24,24.65 era
+  tip Stop attacking when he yields. Speak to Tervosh here if he appears.
+
+step Mudrock tortoises on the coast
+  when level>=35
+  when onquest 1204
+  zone Dustwallow Marsh
+  loop
+  goto 61.20,20.40 era
+  goto 62.00,24.40 era
+  goto 61.80,26.40 era
+  goto 61.80,31.40 era
+  collect 5883 x8 quest 1204.1 npc 4396
+  tip Take Mudrock Tortoises from north to south. Leave the burrowers alone and skip any missing tongues at the south end.
+
+step Morgan on the way through town
+  when complete 1204
+  zone Dustwallow Marsh
+  turnin 1204
+
+step Tervosh in Theramore
+  when complete 1324
+  zone Dustwallow Marsh
+  turnin 1324
+
+step Jaina after Hendel
+  when turnedin 1324
+  when !turnedin 1267
+  zone Dustwallow Marsh
+  accept 1267
+  turnin 1267
+
+step West to the point
+  skipto wayhome when !turnedin 6141
+  skipto wayhome when turnedin 261
+  skipto wayhome when level>=38
+  zone Dustwallow Marsh
+  goto 67.46,51.20 "Theramore flight master" era
+  fly "Nijel's Point"
+
+step Brother Anton before the southern valley
+  when turnedin 6141
+  zone Desolace
+  accept 261
+  tip Save the valley until 36. Do the northern stops first.
+
+step Dalinda back at the fortress
+  when level>=35
+  when onquest 261
+  when turnedin 1438
+  when !turnedin 1439
+  zone Desolace
+  accept 1439
+  tip Look in the main building. Skip this stop if the Demon Spirit is inside.
+
+step Tyranis in the next building
+  when level>=35
+  when onquest 1439
+  zone Desolace
+  collect 6767 quest 1439.1 npc 5643 @53.01,29.08 era
+  tip Clear the doorway first. Skip Tyranis if the room won't split.
+
+step The pendant for Dalinda
+  when complete 1439
+  zone Desolace
+  turnin 1439
+
+step Dalinda after Tyranis
+  when level>=35
+  when turnedin 1439
+  when onquest 261
+  zone Desolace
+  tip Skip the escort unless the way back to the gate is still clear.
+  accept 1440
+
+step Out of the fortress with Dalinda
+  when level>=35
+  when onquest 1440
+  zone Desolace
+  complete 1440 @54.86,26.13 era -- Follow Dalinda out. If she dies, leave for the coast.
+
+step From Thunder Axe to the coast
+  when level>=36.07
+  when level<36.11
+  when onquest 93464
+  when onquest 261
+  zone Desolace
+  level 36.11 grind 4726
+  tip Work west past the lizards toward the tower. Leave them as soon as you reach Azore.
+
+step Magtoor's message for Azore
+  when onquest 261
+  when onquest 93464
+  zone Desolace
+  turnin 93464
+
+step Azore's request on the north coast
+  when level>=37
+  when onquest 261
+  when turnedin 5741
+  zone Desolace
+  accept 6027
+
+step The statue beyond the treasure
+  when level>=37
+  when onquest 6027
+  zone Desolace
+  collect 15803 quest 6027.1 npc 12369 @28.24,6.67 era
+  tip Clear a space beside the Serpent Statue. Use the Gem of the Serpent there, then take the book from Lord Kragaru. Skip the statue if the naga are packed together.
+
+step The book for Azore
+  when complete 6027
+  zone Desolace
+  turnin 6027
+
+step Bibbly by Kormek's Hut
+  when onquest 261
+  when level>=35
+  zone Desolace
+  accept 5501
+
+step The road south from Kormek's Hut
+  when level>=36.12
+  when level<36.16
+  when onquest 5501
+  zone Desolace
+  level 36.16 grind 4729
+  tip Follow the road south past the basilisks. Keep to the open ground between the hut and the kodos.
+
+step The south side of the graveyard
+  when level>=36.16
+  when level<36.20
+  when onquest 5501
+  zone Desolace
+  level 36.20 grind 4695
+  tip Pull the horrors off the bone piles as you cross. Don't wait for respawns.
+
+step Kodo bones on the way through the graveyard
+  when onquest 5501
+  when level>=35
+  zone Desolace
+  loop
+  goto 49.68,57.08 era
+  goto 51.14,60.02 era
+  goto 53.26,61.24 era
+  collect 13703 x10 quest 5501.1
+  tip Check the piles between the kodos. Clear a space before taking a bone in case a spirit appears. Skip missing bones at the south end.
+
+step Ravagers in the Valley of Bones
+  when onquest 261
+  when level>=36
+  zone Desolace
+  loop
+  goto 63.92,87.23 era
+  goto 62.13,90.65 era
+  goto 61.14,90.85 era
+  kill 11561 x30 quest 261.1
+  tip Work west through the valley. Stay clear of the necromancers and Magram Necrokhan. Skip the rest at the last group.
+
+step Bibbly on the north road
+  when complete 5501
+  zone Desolace
+  turnin 5501
+
+step The escort report on the way to Anton
+  when complete 1440
+  zone Desolace
+  turnin 1440
+
+step Back to Brother Anton
+  when complete 261
+  zone Desolace
+  turnin 261
+  accept 1052
+
+step Home to the bay after the crossing
+  label wayhome
+  when bound "Booty Bay"
+  when has 6948
+  when !cooldown item 6948
+  zone Desolace
+  hearth "Booty Bay"
+
+step Flight to Theramore if the stone is cooling
+  when zone "Desolace"
+  zone Desolace
+  goto 64.67,10.44 "Nijel's Point flight master" era
+  fly "Theramore"
+
+step The ferry to the Eastern Kingdoms
+  when zone "Dustwallow Marsh"
+  zone Dustwallow Marsh
+  goto 71.73,56.66 "Menethil ferry" era
+  enter "Wetlands"
+  goto 4.74,63.76 "Menethil landing" map 1437 era
+
+step Lakeshire from Menethil
+  when zone "Wetlands"
+  zone Wetlands
+  goto 9.52,59.66 "Menethil flight master" era
+  fly "Lakeshire"
+
+step Lakeshire from Ironforge after the letter
+  label lake
+  when zone "Ironforge"
+  when level<37.5
+  zone Ironforge
+  goto 55.89,47.87 "Ironforge flight master" era
+  fly "Lakeshire"
+
+step Lakeshire from Southshore
+  when zone "Hillsbrad Foothills"
+  when level<37.5
+  zone Hillsbrad Foothills
+  goto 49.44,52.10 "Southshore flight master" era
+  fly "Lakeshire"
+
+step Lakeshire from Booty Bay
+  when zone "Stranglethorn Vale"
+  when level<38
+  zone Stranglethorn Vale
+  goto 27.53,77.67 "Booty Bay flight master" era
+  fly "Lakeshire"
+
+step Lakeshire from Darkshire if you're ahead
+  when level>=38
+  when level<40
+  zone Duskwood
+  goto 77.59,44.38 "Darkshire flight master" era
   fly "Lakeshire"

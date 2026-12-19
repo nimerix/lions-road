@@ -4,7 +4,7 @@ levels 43-44
 zone Loch Modan
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 6
+version 7
 next lions-road/alliance/human-solo/lost-rigger
 
 step Ironforge
@@ -18,6 +18,11 @@ step Prospector Stormpike
 step Flight to Southshore
   goto 55.89,47.87 "Gryth Thurden"
   fly "Southshore"
+
+step Brother Anton's letter in Southshore
+  when onquest 1052
+  zone Hillsbrad Foothills
+  turnin 1052
 
 step The Southshore magistrate
   zone Hillsbrad Foothills

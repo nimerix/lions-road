@@ -1,35 +1,325 @@
 guide lions-road/alliance/human-solo/rebel-camp
 title The northern river and Booty Bay
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 7
+version 8
 faction Alliance
 levels 34-35
 zone Stranglethorn Vale
 next lions-road/alliance/human-solo/arathi-cove
 
-step Raptors on the west bank if you're returning
-  when onquest 194
+step Nesingwary's expedition
+  when level<35
+  when !turnedin 583
   zone Stranglethorn Vale
-  kill 685 x10 quest 194.1 @26.55,16.03 era
-  turnin 194
+  accept 583
+  turnin 583
 
-step The tigers west of camp if you're returning
+step Kravel's introduction to Hemet
+  when level<35
+  zone Stranglethorn Vale
+  when onquest 5762
+  turnin 5762
+
+step The investigation at the tents
+  when level<35
+  when onquest 201
+  zone Stranglethorn Vale
+  complete 201 @35.65,10.59 era
+
+step The first tiger hunt
+  when level<35
+  when turnedin 583
+  when !turnedin 185
+  accept 185
+
+step The first panther hunt
+  when level<35
+  when turnedin 583
+  when !turnedin 190
+  accept 190
+
+step The river by Nesingwary's camp
+  when level<35
+  only Alliance
+  when level>=29
+  when onquest 575
+  zone Stranglethorn Vale
+  collect 4053 x2 quest 575.1 npc 1150 @34.04,9.62 era
+
+step Young tigers west of camp
+  when level<35
+  only Alliance
+  when level>=29
+  when onquest 185
+  kill 681 x10 quest 185.1 @33.57,11.15 era
+  tip Stay near the river and take young tigers. Leave the adult cats alone.
+
+step Young panthers east of camp
+  when level<35
+  when level>=29
+  when onquest 190
+  kill 683 x10 quest 190.1 @38.29,13.45 era
+  tip Hunt along the riverbank. Turn back before Kurzen's compound.
+
+step Ajeck at the expedition
+  when level<35
+  when complete 185
+  turnin 185
+
+step Sir S. J. Erlgadin by the tents
+  when level<35
+  when complete 190
+  turnin 190
+
+step The next tiger hunt
+  when level<35
+  only Alliance
+  when turnedin 185
+  when !turnedin 186
+  zone Stranglethorn Vale
+  accept 186
+
+step The next panther hunt
+  when level<35
+  when turnedin 190
+  when !turnedin 191
+  zone Stranglethorn Vale
+  accept 191
+
+step Raptors if you missed the first hunt
+  when level<35
+  when turnedin 583
+  when !turnedin 194
+  when !onquest 194
+  zone Stranglethorn Vale
+  accept 194
+
+step Western tigers
   when onquest 186
   zone Stranglethorn Vale
   kill 682 x10 quest 186.1 @29.40,8.80 era
-  turnin 186
+  tip Hunt the adult tigers west of the camp. Leave the elder tigers for later.
 
-step The panthers west of camp if you're returning
+step Panthers on the same ridge
   when onquest 191
   zone Stranglethorn Vale
   kill 736 x10 quest 191.1 @29.99,9.78 era
+
+step Raptors west of the river
+  when level>=32
+  when onquest 194
+  zone Stranglethorn Vale
+  kill 685 x10 quest 194.1 @26.55,16.03 era
+
+step Ajeck's second hunt
+  when complete 186
+  zone Stranglethorn Vale
+  turnin 186
+
+step Sir S. J. Erlgadin's second hunt
+  when complete 191
+  zone Stranglethorn Vale
   turnin 191
+
+step Hemet by the river
+  when complete 194
+  zone Stranglethorn Vale
+  turnin 194
+
+step The elder tigers if you missed the ridge
+  when turnedin 186
+  when !turnedin 187
+  when !onquest 187
+  when level<36
+  zone Stranglethorn Vale
+  accept 187
+
+step The elder tigers on the west bank
+  when onquest 187
+  zone Stranglethorn Vale
+  kill 1085 x10 quest 187.1 @32.09,18.99 era
+  tip Stay east of the hill where Sin'Dall patrols.
+
+step Crates if you missed the western ridge
+  when level<35
+  when !turnedin 97328
+  when !onquest 97328
+  when !turnedin 97329
+  when !onquest 97329
+  zone Stranglethorn Vale
+  accept 97328
+  tip Follow the north bank to the supplies. Leave the ruins if the trolls won't split.
+
+step The shipments on the path to Zimmix
+  when onquest 97328
+  when level>=33
+  zone Stranglethorn Vale
+  along until zimmix
+  collect 277953 x8 quest 97328.1 @24.25,12.24 era
+
+step The edge of the ruins
+  when onquest 97328
+  when !onquest 97329
+  when !turnedin 97329
+  when level>=33
+  zone Stranglethorn Vale
+  accept 97329
+  tip Approach Zimmix from the east. Leave if the trolls won't split. Stay south of the berserkers.
+
+step The key on the south edge of the ruins
+  label zimmix
+  when onquest 97329
+  when level>=33
+  zone Stranglethorn Vale
+  collect 277957 quest 97329.1 npc 588 @25.09,13.41 era
+  tip Pull lone scouts back toward the ridge. Hunters and mystics also drop the key. Skip if the path is crowded.
+
+step Give Zimmix the key
+  when complete 97329
+  zone Stranglethorn Vale
+  turnin 97329
+
+step Shipments near the cage
+  when onquest 97328
+  when level>=33
+  zone Stranglethorn Vale
+  collect 277953 x8 quest 97328.1 @24.25,12.24 era
+  tip Check the crates on your way south. If you're short, skip the rest. Don't wait for respawns or climb to the upper camp.
+
+step Zimmix if the path is clear
+  when turnedin 97329
+  when !turnedin 97331
+  when !onquest 97331
+  when level>=33
+  zone Stranglethorn Vale
+  accept 97331
+  tip Start the escort only if Zimmix is here and you cleared his way out. Skip it if the trolls have respawned.
+
+step The trail out of the ruins
+  when onquest 97331
+  zone Stranglethorn Vale
+  complete 97331 @26.80,11.40 era
+  tip Stay beside Zimmix until he's clear. If he dies, keep going.
+
+step Back to Ajeck with the elder tigers
+  when complete 187
+  zone Stranglethorn Vale
+  turnin 187
+
+step Stone Maw basilisks between the tents and the camp
+  when onquest 605
+  when !complete 605
+  zone Stranglethorn Vale
+  collect 3918 x10 quest 605.1 npc 688 @34.68,6.74 era
+  tip Loot the smaller basilisks on your walk north. Skip any missing shards when you reach the road.
+
+step Yohwa's orders if you came straight to the river
+  when level<35
+  when !turnedin 203
+  when !onquest 203
+  zone Stranglethorn Vale
+  accept 203
+
+step Medicine for the patrol
+  when level<35
+  when !turnedin 204
+  when !onquest 204
+  zone Stranglethorn Vale
+  accept 204
+
+step Remedies on the way to the fighters
+  when onquest 204
+  when onquest 203
+  zone Stranglethorn Vale
+  along until fighters
+  collect 2633 x7 quest 204.1 npc 940 @43.89,9.79 era
+
+step The outer patrols
+  label fighters
+  when onquest 203
+  zone Stranglethorn Vale
+  kill 937 x15 quest 203.1 @45.30,11.27 era
+  tip Draw the fighters away from the huts. Stay out of the cave.
+
+step Remedies by the road into the compound
+  when onquest 204
+  zone Stranglethorn Vale
+  collect 2633 x7 quest 204.1 npc 940 @43.89,9.79 era
+  collect 2634 quest 204.2 @44.49,9.72 era
+  tip Pull fighters and medicine men away from the huts. Check the supply crate for the fern extract. Stay outside the cave and skip any remaining remedies after one circuit.
+
+step The patrol report
+  when complete 203
+  zone Stranglethorn Vale
+  turnin 203
+
+step Medicine for the Rebel Camp
+  when complete 204
+  zone Stranglethorn Vale
+  turnin 204
+
+step The camp's second patrol
+  when !onquest 574
+  when !turnedin 574
+  when turnedin 203
+  when turnedin 204
+  zone Stranglethorn Vale
+  accept 574
+
+step Commandos outside Kurzen's cave
+  when onquest 574
+  when level>=33
+  zone Stranglethorn Vale
+  kill 938 x10 quest 574.1 @45.96,8.66 era
+  kill 941 x6 quest 574.2 @46.43,7.87 era
+  tip Fight at the entrance. Pull one at a time. Don't go deeper for Wendel or Colonel Kurzen. Skip the rest if the patrols won't split.
+
+step Special Forces report
+  when complete 574
+  zone Stranglethorn Vale
+  turnin 574
 
 step Hemet's next hunt
   zone Stranglethorn Vale
   when turnedin 194
+  when !turnedin 195
   accept 195
   tip The Lashtails are south of camp. Leave the panthers and Sin'Dall for a later hunt.
+
+step Room in your log for the next contracts
+  when onquest 470
+  when !complete 470
+  abandon 470 -- Only if you need the slot. Skip to keep your progress. The route leaves this quest here.
+
+step Room in your log for the next contracts
+  when onquest 464
+  when !complete 464
+  abandon 464 -- Only if you need the slot. Skip to keep your progress. The route leaves this quest here.
+
+step Room in your log for the next contracts
+  when onquest 98072
+  when !complete 98072
+  abandon 98072 -- Only if you need the slot. Skip to keep your progress. The route leaves this quest here.
+
+step Room in your log for the next contracts
+  when onquest 98221
+  when !complete 98221
+  abandon 98221 -- Only if you need the slot. Skip to keep your progress. The route leaves this quest here.
+
+step Room in your log for the next contracts
+  when onquest 98282
+  when !complete 98282
+  abandon 98282 -- Only if you need the slot. Skip to keep your progress. The route leaves this quest here.
+
+step Room in your log for the next contracts
+  when onquest 290
+  when !complete 290
+  abandon 290 -- Only if you need the slot. Skip to keep your progress. The route leaves this quest here.
+
+step Room in your log for the next contracts
+  when onquest 101
+  when !complete 101
+  abandon 101 -- Only if you need the slot. Skip to keep your progress. The route leaves this quest here.
 
 step Brother Nimetz if you already have all four tablets
   when complete 207
@@ -88,7 +378,82 @@ step The jungle stalker contract
   when turnedin 195
   zone Stranglethorn Vale
   accept 196
-  tip Save the jungle stalkers for the return from Riverglades.
+  tip Keep this contract for 39. Skip the pickup if your log is full.
+
+step Pages for Barnil from your bags
+  when turnedin 583
+  when !turnedin 338
+  when !turnedin 339
+  when has 2725
+  when has 2728
+  when has 2730
+  when has 2732
+  zone Stranglethorn Vale
+  accept 338
+  accept 339
+  collect 2725 x1 anywhere optional
+  collect 2728 x1 anywhere optional
+  collect 2730 x1 anywhere optional
+  collect 2732 x1 anywhere optional
+  turnin 339
+  tip Only use pages you already have. Leave missing chapters alone.
+
+step Pages for Barnil from your bags
+  when turnedin 583
+  when !turnedin 338
+  when !turnedin 340
+  when has 2734
+  when has 2735
+  when has 2738
+  when has 2740
+  zone Stranglethorn Vale
+  accept 338
+  accept 340
+  collect 2734 x1 anywhere optional
+  collect 2735 x1 anywhere optional
+  collect 2738 x1 anywhere optional
+  collect 2740 x1 anywhere optional
+  turnin 340
+  tip Only use pages you already have. Leave missing chapters alone.
+
+step Pages for Barnil from your bags
+  when turnedin 583
+  when !turnedin 338
+  when !turnedin 341
+  when has 2742
+  when has 2744
+  when has 2745
+  when has 2748
+  zone Stranglethorn Vale
+  accept 338
+  accept 341
+  collect 2742 x1 anywhere optional
+  collect 2744 x1 anywhere optional
+  collect 2745 x1 anywhere optional
+  collect 2748 x1 anywhere optional
+  turnin 341
+  tip Only use pages you already have. Leave missing chapters alone.
+
+step Pages for Barnil from your bags
+  when turnedin 583
+  when !turnedin 338
+  when !turnedin 342
+  when has 2749
+  when has 2750
+  when has 2751
+  zone Stranglethorn Vale
+  accept 338
+  accept 342
+  collect 2749 x1 anywhere optional
+  collect 2750 x1 anywhere optional
+  collect 2751 x1 anywhere optional
+  turnin 342
+  tip Only use pages you already have. Leave missing chapters alone.
+
+step Barnil with all four chapters
+  when complete 338
+  zone Stranglethorn Vale
+  turnin 338
 
 step Discover the island from the north
   when onquest 578
@@ -183,160 +548,14 @@ step Krazek if you already have four pieces of ore
   accept 622
   tip Keep the return letter for the next trip to the Rebel Camp.
 
+step Krazek's order for the western swamp
+  when turnedin 1115
+  when !turnedin 1116
+  when !onquest 1116
+  zone Stranglethorn Vale
+  accept 1116
+  tip Keep this for the whelps just east of Deadwind Pass.
+
 step The Salty Sailor Tavern
   zone Stranglethorn Vale
   sethome "Booty Bay"
-
-step The Ratchet ship for the northern ruins
-  when level<35.5
-  when turnedin 1465
-  when turnedin 1455
-  when !turnedin 1439
-  when !turnedin 1456
-  zone Stranglethorn Vale
-  goto 25.67,73.08 "Ratchet boat" era
-  enter "The Barrens"
-  goto 63.80,38.75 "Ratchet landing" map 1413 era
-
-step Flight to the northern ruins
-  when level<35.5
-  when turnedin 1465
-  when turnedin 1455
-  when !turnedin 1439
-  when !turnedin 1456
-  zone The Barrens
-  goto 63.12,37.11 "Ratchet flight master" era
-  fly "Nijel's Point"
-
-step The satchel and the missing caravan
-  when level<35.5
-  when turnedin 1465
-  when turnedin 1455
-  when !turnedin 1439
-  when !turnedin 1456
-  zone Desolace
-  accept 1456
-  accept 1438
-
-step Dalinda if you missed the main building
-  when onquest 1438
-  zone Desolace
-  turnin 1438
-  tip Approach from the north. Skip the room if a Demon Spirit is up.
-
-step The search for Tyranis
-  when level>=35
-  when turnedin 1438
-  when zone "Desolace"
-  zone Desolace
-  accept 1439
-
-step Tyranis in the next building
-  when level>=35
-  when onquest 1439
-  zone Desolace
-  collect 6767 quest 1439.1 npc 5643 @53.01,29.08 era
-  tip Clear the doorway first. Skip Tyranis if the room won't split.
-
-step The pendant for Dalinda
-  when complete 1439
-  zone Desolace
-  turnin 1439
-
-step Dalinda after Tyranis
-  when level>=35
-  when turnedin 1439
-  when zone "Desolace"
-  zone Desolace
-  tip Skip the escort unless the way back to the gate is still clear.
-  accept 1440
-
-step Out of the fortress with Dalinda
-  when level>=35
-  when onquest 1440
-  zone Desolace
-  complete 1440 @54.86,26.13 era -- Follow Dalinda out. If she dies, leave for the coast.
-
-step The tower if you still have Azore's request
-  when zone "Desolace"
-  when onquest 5741
-  when !complete 5741
-  zone Desolace
-  collect 15750 quest 5741.1 npc 13019 @55.17,30.15 era
-  tip Check the tower on your way west. If the seer is gone, keep going to the wreck.
-
-step The sceptre on the way to the coast
-  when zone "Desolace"
-  when complete 5741
-  zone Desolace
-  turnin 5741
-
-step Rackmore's log on the path to the naga
-  when onquest 1456
-  zone Desolace
-  accept 6161
-
-step Crabs at the wreck
-  when onquest 6161
-  zone Desolace
-  collect 15878 quest 6161.1 npc 11562 @31.40,27.86 era
-  tip Loot crawlers and pincers as you cross the beach. Leave the key if you reach the naga without it.
-
-step The naga near the beach
-  when onquest 6161
-  when has 15878
-  zone Desolace
-  loop
-  goto 35.16,27.79 era
-  goto 36.25,23.14 era
-  goto 36.48,20.40 era
-  collect 15881 quest 6161.2 npc 4711
-  tip Stick to the shore. Skip the second key if it hasn't dropped by the last group.
-
-step Sea witches on the northern coast
-  when onquest 1456
-  zone Desolace
-  loop
-  goto 34.97,16.77 era
-  goto 34.53,9.92 era
-  goto 30.70,10.98 era
-  collect 6245 quest 1456.1 npc 4719
-  tip Pull Sea Witches onto the beach. Avoid the Tidehunters. Skip the satchel at the end of the beach if it hasn't dropped.
-
-step Rackmore's treasure if the island is clear
-  when complete 6161
-  zone Desolace
-  turnin 6161
-  tip Approach the chest from the east. Wait for the Tidehunter to move away. Skip if the guards won't split.
-
-step The satchel for Kreldig
-  when complete 1456
-  zone Desolace
-  turnin 1456
-  accept 1457
-
-step The rescue report at Nijel's Point
-  when complete 1440
-  zone Desolace
-  turnin 1440
-
-step Back to the Salty Sailor Tavern
-  when zone "Desolace"
-  when bound "Booty Bay"
-  when has 6948
-  when !cooldown item 6948
-  zone Desolace
-  hearth "Booty Bay"
-
-step Flight to Ratchet if your hearthstone is cooling
-  when zone "Desolace"
-  zone Desolace
-  goto 64.67,10.44 "Nijel's Point flight master" era
-  fly "Ratchet"
-
-step The ship to the Salty Sailor Tavern
-  when zone "The Barrens"
-  zone The Barrens
-  goto 63.80,38.75 "Booty Bay boat" era
-  enter "Stranglethorn Vale"
-  goto 25.67,73.08 "Booty Bay landing" map 1434 era

@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/arathi-cove
 title The Southshore road and Witherbark Village
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 8
+version 9
 faction Alliance
 levels 34-36
 zone Stranglethorn Vale
@@ -72,7 +72,9 @@ step The water elemental bracers
   accept 602
 
 step Ironforge if you finished the foothills
+  when turnedin 562
   when level<35
+  when turnedin 1204
   when turnedin 500
   when turnedin 505
   when turnedin 564
@@ -86,11 +88,120 @@ step Ironforge if you finished the foothills
   goto 27.53,77.67 "Booty Bay flight master" era
   fly "Ironforge"
 
+step The capital if the foothills are clear
+  when turnedin 562
+  when level<35
+  when !turnedin 6141
+  when turnedin 500
+  when turnedin 505
+  when turnedin 564
+  when !onquest 602
+  when !onquest 689
+  when !onquest 510
+  when !onquest 511
+  when !onquest 512
+  when !onquest 525
+  zone Stranglethorn Vale
+  goto 27.53,77.67 "Booty Bay flight master" era
+  fly "Stormwind"
+
 step The Southshore flight
   skipto forge when zone "Ironforge"
+  skipto cathedral when zone "Stormwind City"
   zone Stranglethorn Vale
   goto 27.53,77.67 "Booty Bay flight master" era
   fly "Southshore"
+
+step Lieutenant Farren's first orders
+  when level>=32
+  when level<35
+  when !turnedin 536
+  when !onquest 536
+  zone Hillsbrad Foothills
+  accept 536
+
+step The western shore
+  when level>=30
+  when onquest 536
+  zone Hillsbrad Foothills
+  kill 2377 x10 quest 536.1 @46.42,66.47 era
+  kill 2376 x10 quest 536.2 @47.15,68.34 era
+  tip Pull one murloc at a time from the edge of the beach. Leave if the camp won't split.
+
+step Lieutenant Farren Orinelle
+  when complete 536
+  zone Hillsbrad Foothills
+  turnin 536
+  accept 559
+
+step The murloc heads if you missed Farren's next order
+  when turnedin 536
+  when !turnedin 559
+  when !onquest 559
+  when level<35
+  zone Hillsbrad Foothills
+  accept 559
+
+step The shallows if you missed Farren's proof
+  when level>=30
+  when onquest 559
+  zone Hillsbrad Foothills
+  collect 3716 x10 quest 559.1 npc 2376 @47.15,68.34 era
+  tip Take lone murlocs as you cross the beach. If the beach is still crowded, head north.
+
+step The lieutenant's orders
+  when complete 559
+  zone Hillsbrad Foothills
+  turnin 559
+  accept 560
+  turnin 560
+  accept 561
+  turnin 561
+  accept 562
+
+step Farren's letter if you stopped after the murlocs
+  when turnedin 559
+  when !turnedin 560
+  when level<35
+  zone Hillsbrad Foothills
+  accept 560
+  turnin 560
+
+step Redpath's report if you missed the lieutenant
+  when turnedin 560
+  when !turnedin 561
+  when level<35
+  zone Hillsbrad Foothills
+  accept 561
+  turnin 561
+
+step Lieutenant Farren if you left after his report
+  when turnedin 561
+  when !turnedin 562
+  when !onquest 562
+  when level<35
+  zone Hillsbrad Foothills
+  accept 562
+
+step The shore east of town
+  when level>=30
+  when onquest 562
+  zone Hillsbrad Foothills
+  kill 2369 x10 quest 562.1 @53.70,66.75 era
+  kill 2371 x10 quest 562.2 @57.24,68.35 era
+
+step Southshore reports
+  when complete 562
+  zone Hillsbrad Foothills
+  turnin 562
+  accept 563
+
+step Farren's report if you cleared the eastern shore
+  when turnedin 562
+  when !turnedin 563
+  when !onquest 563
+  zone Hillsbrad Foothills
+  accept 563
 
 step Magistrate Maleb in Southshore
   when !turnedin 505
@@ -143,7 +254,7 @@ step Footpads and thieves outside the southern camp
   kill 2240 x12 quest 505.1 @48.34,79.29 era
   tip Take singles from the west and north edges. Stay clear of the tents. Skip the rest if you would have to wait for respawns.
 
-step The outer slope below the Crushridge camp
+step Ogres outside the ruins on the way to the papers
   when onquest 500
   when level>=33
   zone Alterac Mountains
@@ -214,7 +325,42 @@ step Maleb after the spies
   enter "Hillsbrad Foothills"
   turnin 512
 
+step The capital before crossing to Theramore
+  skipto cityskip when level>=37
+  zone Hillsbrad Foothills
+  goto 49.44,52.10 "Southshore flight master" era
+  fly "Stormwind"
+
+step Samuelson if you still have Farren's report
+  label cathedral
+  when onquest 563
+  zone Stormwind City
+  turnin 563
+
+step Brother Crowley in Cathedral Square
+  when level>=34
+  when level<37
+  when !turnedin 6141
+  zone Stormwind City
+  accept 6141
+
+step Angus Stern on the way to the harbor
+  when level<37
+  when !turnedin 1204
+  when !turnedin 1260
+  when !onquest 1260
+  zone Stormwind City
+  accept 1260
+
+step Menethil from Stormwind
+  when zone "Stormwind City"
+  zone Stormwind City
+  goto 66.30,62.67 "Stormwind flight master" era
+  fly "Menethil Harbor"
+
 step Menethil from Southshore
+  label cityskip
+  when zone "Hillsbrad Foothills"
   when level>=35
   when turnedin 1248
   when !turnedin 1249
@@ -239,7 +385,432 @@ step Mikhail at the tavern
   turnin 1250
   accept 1264
 
+step The southern dock at Menethil
+  skipto eastern when level>=37
+  zone Wetlands
+  goto 4.74,63.76 "Theramore ferry" era r 25
+  enter "Dustwallow Marsh"
+  goto 71.73,56.66 "Theramore landing" map 1445 era
+
+step Theramore before the marsh
+  zone Dustwallow Marsh
+  getfp "Theramore"
+  sethome "Theramore Isle"
+
+step The Desolace flight for the northern ruins
+  skipto pointback when !turnedin 1465
+  skipto pointback when !turnedin 1455
+  skipto pointback when level>=37.5
+  when level<37.5
+  when turnedin 1465
+  when turnedin 1455
+  when !turnedin 1457
+  zone Dustwallow Marsh
+  goto 67.46,51.20 "Theramore flight master" era
+  fly "Nijel's Point"
+
+step The north edge of Sargeron after the marsh
+  only Alliance
+  when level<36.65
+  when turnedin 1455
+  when onquest 1458
+  when !complete 1458
+  zone Desolace
+  collect 6246 x10 quest 1458.1 npc 4670 @73.81,16.77 era
+  collect 6247 x10 quest 1458.2 npc 4670 @73.81,16.77 era
+  tip Check the first tents as you pass Nijel's Point. Skip the rest at the bend.
+
+step Kreldig on the return from Sargeron
+  only Alliance
+  when complete 1458
+  zone Desolace
+  turnin 1458
+  accept 1459
+
+step Crowley's message for Brother Anton
+  when onquest 6141
+  when turnedin 1455
+  when turnedin 1465
+  zone Desolace
+  turnin 6141
+  tip Save the ravagers in the south for the next crossing.
+
+step The satchel and the missing caravan
+  when level<37.5
+  when turnedin 1465
+  when turnedin 1455
+  when !turnedin 1456
+  zone Desolace
+  accept 1456
+
+step The descent from the point
+  when level>=34.43
+  when level<34.47
+  when onquest 1456
+  zone Desolace
+  level 34.47 grind 4692
+  tip Take the swoops along the descent. Leave the plateau when the trail goes west. Skip ahead if the path is clear.
+
+step West from the outer wall
+  when level>=34.47
+  when level<34.50
+  when onquest 1456
+  zone Desolace
+  level 34.50 grind 4665
+  tip Take the adepts outside the walls as you head for the wreck. Skip the interior, especially if the Demon Spirit is up.
+
+step Vahlarriel at the point
+  when onquest 1456
+  when turnedin 1465
+  when !turnedin 1438
+  when !onquest 1438
+  zone Desolace
+  accept 1438
+
+step Dalinda if you missed the main building
+  when onquest 1438
+  zone Desolace
+  turnin 1438
+  tip Approach from the north. Skip the room if a Demon Spirit is up.
+
+step The search for Tyranis
+  when level>=35
+  when turnedin 1438
+  when onquest 1456
+  zone Desolace
+  accept 1439
+
+step Tyranis in the next building
+  when level>=35
+  when onquest 1439
+  zone Desolace
+  collect 6767 quest 1439.1 npc 5643 @53.01,29.08 era
+  tip Clear the doorway first. Skip Tyranis if the room won't split.
+
+step The pendant for Dalinda
+  when complete 1439
+  zone Desolace
+  turnin 1439
+
+step Dalinda after Tyranis
+  when level>=35
+  when turnedin 1439
+  when onquest 1456
+  zone Desolace
+  tip Skip the escort unless the way back to the gate is still clear.
+  accept 1440
+
+step Out of the fortress with Dalinda
+  when level>=35
+  when onquest 1440
+  zone Desolace
+  complete 1440 @54.86,26.13 era -- Follow Dalinda out. If she dies, leave for the coast.
+
+step The tower if you still have Azore's request
+  when onquest 5741
+  when onquest 1456
+  when !complete 5741
+  zone Desolace
+  collect 15750 quest 5741.1 npc 13019 @55.17,30.15 era
+  tip Check the tower on your way west. If the seer is gone, keep going to the wreck.
+
+step The sceptre on the way to the coast
+  when complete 5741
+  zone Desolace
+  turnin 5741
+
+step Rackmore's log on the path to the naga
+  when onquest 1456
+  zone Desolace
+  accept 6161
+
+step Crabs at the wreck
+  when onquest 6161
+  zone Desolace
+  collect 15878 quest 6161.1 npc 11562 @31.40,27.86 era
+  tip Loot crawlers and pincers as you cross the beach. Leave the key if you reach the naga without it.
+
+step Pincers on the way north
+  when level>=34.50
+  when level<34.54
+  when onquest 6161
+  zone Desolace
+  level 34.54 grind 11563
+  tip Pincers can drop the silver key too. Work north from the wreck and leave at the first naga.
+
+step The naga near the beach
+  when onquest 6161
+  when has 15878
+  zone Desolace
+  loop
+  goto 35.16,27.79 era
+  goto 36.25,23.14 era
+  goto 36.48,20.40 era
+  collect 15881 quest 6161.2 npc 4711
+  tip Stick to the shore. Skip the second key if it hasn't dropped by the last group.
+
+step The beach south of the witches
+  when level>=34.54
+  when level<34.57
+  when onquest 6161
+  zone Desolace
+  level 34.57 grind 4711
+  tip Keep to the beach as far as the first sea witches. Skip the rest of the key search there.
+
+step Sea witches on the northern coast
+  when onquest 1456
+  zone Desolace
+  loop
+  goto 34.97,16.77 era
+  goto 34.53,9.92 era
+  goto 30.70,10.98 era
+  collect 6245 quest 1456.1 npc 4719
+  tip Pull Sea Witches onto the beach. Avoid the Tidehunters. Skip the satchel at the end of the beach if it hasn't dropped.
+
+step Myrmidons on the shore
+  when level>=34.57
+  when level<34.61
+  when onquest 1456
+  zone Desolace
+  level 34.61 grind 4714
+  tip Clear the near bank before crossing for the treasure. Stop when you reach the water. Stay away from Tidehunters.
+
+step Rackmore's treasure if the island is clear
+  when complete 6161
+  zone Desolace
+  turnin 6161
+  tip Approach the chest from the east. Wait for the Tidehunter to move away. Skip if the guards won't split.
+
+step The second set of reagents on the south road
+  when onquest 1459
+  when onquest 1456
+  when level>=35
+  zone Desolace
+  collect 6249 x3 quest 1459.2 npc 4700 @51.95,56.10 era
+  tip Leave the ancient kodos alone. Only hunt aged kodos as you cross the graveyard.
+
+step Scorpions on the return to the point
+  when onquest 1459
+  when onquest 1456
+  when level>=35
+  zone Desolace
+  collect 6248 x7 quest 1459.1 npc 4696 @73.91,31.35 era
+  tip Watch for snappers as you head north. Stop when the path turns toward the flight master.
+
+step Kreldig's remaining reagents
+  when complete 1459
+  zone Desolace
+  turnin 1459
+
+step The satchel for Kreldig
+  when complete 1456
+  zone Desolace
+  turnin 1456
+  accept 1457
+
+step The rescue report at Nijel's Point
+  when complete 1440
+  zone Desolace
+  turnin 1440
+
+step Flight back across Kalimdor
+  when turnedin 1455
+  when turnedin 1465
+  when level<38
+  when !turnedin 1457
+  zone Desolace
+  goto 64.67,10.44 "Nijel's Point flight master" era
+  fly "Theramore"
+
+step Morgan's order at the inn
+  label pointback
+  when onquest 1260
+  zone Dustwallow Marsh
+  turnin 1260
+
+step Soup for Morgan
+  when level>=34
+  when turnedin 1260
+  when !turnedin 1204
+  when !onquest 1204
+  zone Dustwallow Marsh
+  accept 1204
+  tip Save the tortoises for the way back along the coast at 35.
+
+step Commander Samaul
+  when onquest 1264
+  zone Dustwallow Marsh
+  turnin 1264
+  accept 1265
+
+step Sentry Point
+  when onquest 1265
+  zone Dustwallow Marsh
+  complete 1265 @59.92,40.90 era
+  turnin 1265
+  accept 1266
+  tip Enter the tower. Take the next quest from Archmage Tervosh when he appears. If he leaves, speak to him in Theramore.
+
+step The inn if you missed the western road
+  when !turnedin 1284
+  when !turnedin 1252
+  when !turnedin 1253
+  when !onquest 1284
+  zone Dustwallow Marsh
+  accept 1284 @29.70,47.64 era
+  accept 1252 @29.83,48.24 era
+  accept 1253 @29.63,48.62 era
+  tip Check the hoofprints, the badge and the shield in the chimney. Stay on the road past the inn.
+
+step Mudcrush south of the village
+  when onquest 1284
+  when level<35.35
+  when !turnedin 1177
+  when !onquest 1177
+  zone Dustwallow Marsh
+  accept 1177 @35.15,38.26 era
+  tip Approach from the road south of Brackenwall. Stay well south of the Horde guards. Take the road east before turning toward the manor.
+
+step Hendel on the road to the manor
+  when onquest 1266
+  when level>=35
+  zone Dustwallow Marsh
+  turnin 1266
+
+step The sentries at the tower
+  when turnedin 1266
+  when !turnedin 1324
+  when !onquest 1324
+  when level>=35
+  zone Dustwallow Marsh
+  accept 1324
+  tip Skip the challenge if the sentries are too close. There is a second visit later.
+
+step Subdue Hendel on the road to the manor
+  when onquest 1324
+  when level>=35
+  zone Dustwallow Marsh
+  kill 4966 quest 1324.1 @45.24,24.65 era
+  tip Stop attacking when he yields. Speak to Tervosh here if he appears.
+
+step The manor if you missed the loose dirt
+  when !turnedin 1219
+  when !onquest 1219
+  zone Dustwallow Marsh
+  accept 1219
+
+step The first pools north of Swamplight Manor
+  when onquest 1177
+  zone Dustwallow Marsh
+  loop
+  goto 56.20,20.80 era
+  goto 57.80,19.40 era
+  goto 57.80,22.60 era
+  collect 5847 x12 quest 1177.1 npc 4358
+  tip Take lone murlocs and puddlejumpers from the edge. Pull them back to open ground. Stop at the last pool even if you are short.
+
+step Mudrock tortoises on the coast
+  when level>=35
+  when onquest 1204
+  zone Dustwallow Marsh
+  loop
+  goto 61.20,20.40 era
+  goto 62.00,24.40 era
+  goto 61.80,26.40 era
+  goto 61.80,31.40 era
+  collect 5883 x8 quest 1204.1 npc 4396
+  tip Take Mudrock Tortoises from north to south. Leave the burrowers alone and skip any missing tongues at the south end.
+
+step The western road back to Mudcrush
+  when complete 1177
+  when bound "Theramore Isle"
+  zone Dustwallow Marsh
+  turnin 1177 @35.15,38.26 era
+  tip Take the main road back to the bend. Stay clear of Brackenwall.
+
+step Hearth to the Theramore inn
+  when zone "Dustwallow Marsh"
+  when !subzone "Theramore Isle"
+  when turnedin 1177
+  when bound "Theramore Isle"
+  when has 6948
+  when !cooldown item 6948
+  zone Dustwallow Marsh
+  hearth "Theramore Isle"
+
+step Morgan on the way through town
+  when complete 1204
+  zone Dustwallow Marsh
+  turnin 1204
+
+step Tervosh in Theramore
+  when complete 1324
+  zone Dustwallow Marsh
+  turnin 1324
+
+step Jaina after Hendel
+  when turnedin 1324
+  when !turnedin 1267
+  zone Dustwallow Marsh
+  accept 1267
+  turnin 1267
+
+step The dirt at the manor for Vimes
+  when onquest 1219
+  zone Dustwallow Marsh
+  turnin 1219
+  accept 1220
+  turnin 1220
+
+step The guard badge for Vimes
+  when onquest 1252
+  zone Dustwallow Marsh
+  turnin 1252
+  accept 1259
+  turnin 1259
+  accept 1285
+  turnin 1285
+
+step The hoofprints for Vimes
+  when onquest 1284
+  zone Dustwallow Marsh
+  turnin 1284
+
+step The shield from the ruins
+  when onquest 1253
+  zone Dustwallow Marsh
+  turnin 1253
+  accept 1319
+  turnin 1319
+  accept 1320
+  turnin 1320
+
+step The ferry to the Eastern Kingdoms
+  when zone "Dustwallow Marsh"
+  zone Dustwallow Marsh
+  goto 71.73,56.66 "Menethil ferry" era
+  enter "Wetlands"
+  goto 4.74,63.76 "Menethil landing" map 1437 era
+
+step Slim if you reached 35 in the marsh
+  when level>=35
+  when turnedin 1248
+  when !turnedin 1249
+  zone Wetlands
+  accept 1249
+  kill 4962 quest 1249.1
+  tip Keep the fight away from the guards. Skip if the extra attackers are too much.
+
+step Mikhail at the tavern
+  when complete 1249
+  zone Wetlands
+  turnin 1249
+  accept 1250
+  turnin 1250
+  accept 1264
+
 step Ironforge from Menethil
+  label eastern
   when zone "Wetlands"
   zone Wetlands
   goto 9.52,59.66 "Menethil flight master" era
@@ -274,6 +845,12 @@ step Training in Ironforge
   zone Ironforge
   train class optional
 
+step Stormpike's request for Ironband
+  when level<38
+  when !turnedin 707
+  zone Ironforge
+  accept 707
+
 step The flight east
   zone Ironforge
   goto 55.89,47.87 "Ironforge flight master" era
@@ -287,6 +864,14 @@ step Skuerto at Refuge Pointe
 step Refuge Pointe
   zone Arathi Highlands
   accept 691
+
+step The road from Refuge Pointe
+  when level>=34.74
+  when level<34.79
+  when onquest 691
+  zone Arathi Highlands
+  level 34.79 grind 2560
+  tip Take lone thrashers beside the road to Go'Shek. Stay outside the farm.
 
 step Quae near Go'Shek Farm
   when onquest 659
@@ -307,6 +892,14 @@ step Quae's assignment
   when done pick-courier
   accept 658
 
+step The last rise above the village
+  when level>=34.79
+  when level<34.82
+  when onquest 691
+  zone Arathi Highlands
+  level 34.82 grind 2579
+  tip Take the buzzards in the open grass as you go south. Stop at the huts. Keep clear of Nimar the Slayer.
+
 step Witch doctors north of the huts
   when onquest 691
   zone Arathi Highlands
@@ -317,17 +910,41 @@ step Witch doctors north of the huts
   collect 4522 x4 quest 691.2 npc 2555
   tip Stay north of the huts. Avoid Nimar the Slayer and Zalas Witherbark. Loot tusks as you go. Skip missing pouches at the last hut.
 
+step The northern edge of the village
+  when level>=34.81
+  when level<34.86
+  when onquest 691
+  zone Arathi Highlands
+  level 34.86 grind 2555
+  tip Take lone casters along the north bank. Leave at the path to the huts. Avoid Zalas Witherbark and Nimar the Slayer.
+
 step A knife at the edge of the village
   when onquest 691
   zone Arathi Highlands
   collect 5040 quest 691.3 npc 2557 @66.95,79.12 era
   tip Pull Shadow Hunters north onto cleared ground. Skip this if Zalas Witherbark is nearby or the hunters won't split. Stay out of the cave.
 
+step Headhunters along the climb
+  when level>=34.86
+  when level<34.90
+  when onquest 691
+  zone Arathi Highlands
+  level 34.90 grind 2556
+  tip Pull headhunters away from the tents on your way back up the slope. Stop at the ridge. Avoid Zalas Witherbark and Nimar the Slayer.
+
 step Tusks on the way out
   when onquest 691
   zone Arathi Highlands
   collect 4503 x10 quest 691.1 npc 2554 @65.09,73.03 era
   tip Loot axe throwers on the way out. Stay clear of Nimar the Slayer and Zalas Witherbark. Skip the rest at the road.
+
+step The path back to the road
+  when level>=34.90
+  when level<34.93
+  when onquest 691
+  zone Arathi Highlands
+  level 34.93 grind 2554
+  tip Work west along the road with the last axe throwers. Leave at the fork and stay away from Nimar the Slayer and Zalas Witherbark.
 
 step The Forsaken courier
   when level>=36

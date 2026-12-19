@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/badlands
 title Badlands prospectors
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 5
+version 6
 faction Alliance
 levels 43-44
 zone Riverglades
@@ -22,8 +22,8 @@ step The pass to the Badlands
 step Ghak's fangs and gizzards along the road
   zone Badlands
   along until coyotes
-  collect 7846 x10 quest 2500.2
-  collect 7847 x5 quest 2500.1
+  collect 7846 x10 quest 2500.2 npc 2727 @50.26,40.01 era
+  collect 7847 x5 quest 2500.1 npc 2829 @57.46,28.59 era
 
 step Dorgaron on the border
   accept 97617
@@ -115,14 +115,42 @@ step Finish the scrap before leaving the camp
 
 step The greater rock elementals
   label bracers
-  collect 4628 x5 quest 712.1
-  collect 7848 x5 quest 2500.3 npc 2736 @19.51,43.27 era
+  collect 4628 x5 quest 712.1 npc 2736 @16.16,85.47 era
+  tip Loot any remaining shards for Ghak from the same kills. Keep moving east if you still need a few.
+
+step Ghak's shards on the road to Agmond's End
+  when onquest 2500
+  when !complete 2500
+  zone Badlands
+  collect 7848 x5 quest 2500.3 npc 92 @42.92,82.01 era
+  tip The normal rock elementals south of Agmond's End drop shards too. Skip the rest when you turn north toward the troggs.
+
+step The skeleton on the north edge of Agmond's End
+  when onquest 738
+  zone Badlands
+  turnin 738
+  accept 739
+
+step Murdaloc on the way through the troggs
+  when onquest 739
+  zone Badlands
+  along until pickaxe
+  kill 2893 x12 quest 739.2
+  collect 5797 x10 quest 1108.1 npc 2893
 
 step Indurium at Agmond's End on the way east
+  label pickaxe
   collect 278404 quest 97617.3 @49.25,68.36
   collect 278402 x8 quest 97617.1 @48.27,68.28
   collect 5797 x10 quest 1108.1
   tip The Stonevault troggs drop both indurium and artifacts.
+
+step Murdaloc and the last bonesnappers
+  when onquest 739
+  zone Badlands
+  kill 2945 quest 739.1 @49.63,66.31 era
+  kill 2893 x12 quest 739.2
+  tip Clear a path before pulling Murdaloc. Skip him if the camp is too crowded.
 
 step Garek's sign
   turnin 732
@@ -153,8 +181,15 @@ step The road to Thorium Point
   fly "Thelsamar"
 
 step Ghak's reagents
+  when complete 2500
   zone Loch Modan
   turnin 2500
 
+step Back to Ironband with Agmond's report
+  when complete 739
+  zone Loch Modan
+  turnin 739
+
 step Thelsamar flight master
+  zone Loch Modan
   goto 33.94,50.79 "Thelsamar flight master"

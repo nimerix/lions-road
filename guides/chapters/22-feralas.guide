@@ -4,7 +4,7 @@ levels 45-46
 zone Tanaris
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 6
+version 7
 next lions-road/alliance/human-solo/shendralas
 
 step From Tanaris into Thousand Needles
@@ -13,6 +13,11 @@ step From Tanaris into Thousand Needles
 step Mirage Raceway
   zone Thousand Needles
   turnin 1137
+
+step Kravel at the raceway
+  when onquest 1117
+  zone Thousand Needles
+  turnin 1117
 
 step Scouts at the border
   zone Feralas
