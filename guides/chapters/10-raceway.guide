@@ -1121,7 +1121,7 @@ step The two circles for Delgren
 
 step Delgren's final report at Maestra's Post
   when level>=31
-  when level<31.92
+  when level<32.45
   when turnedin 1140
   when !turnedin 1167
   zone Ashenvale
@@ -2671,21 +2671,21 @@ step Melkins on the return to Nijel's Point
   turnin 1387 @66.74,10.87 era
 
 step Jonathan's report from Nijel's Point
-  when level<33.74
+  when level<34.12
   when onquest 1044
   zone Desolace
   goto 64.67,10.44 "Nijel's Point flight master" era
   fly "Rut'theran Village"
 
 step The portal above the pier
-  when level<33.74
+  when level<34.12
   when onquest 1044
   zone Teldrassil
   goto 55.87,89.34 "Portal to Darnassus" era
   enter "Darnassus"
 
 step Thyn'tel in the Warrior's Terrace
-  when level<33.74
+  when level<34.12
   when onquest 1044
   zone Darnassus
   turnin 1044
@@ -3014,8 +3014,50 @@ step Back to the expedition
   goto 44.50,87.51 "Road to Stranglethorn Vale" era
   enter "Stranglethorn Vale"
 
+step Supplies on the road back from Darkshire
+  when level<34
+  when onquest 204
+  zone Stranglethorn Vale
+  collect 2633 x7 quest 204.1 npc 940 @43.89,9.79 era
+  collect 2634 quest 204.2 @44.49,9.72 era
+  tip Pull fighters and medicine men away from the huts. Check the supply crate for the fern extract. Stay outside the cave and skip any remaining remedies after one circuit.
+
+step The patrol report if still on duty
+  when level<34
+  when complete 203
+  zone Stranglethorn Vale
+  turnin 203
+
+step Yohwa on the way to the river
+  when complete 204
+  zone Stranglethorn Vale
+  turnin 204
+
+step Commandos if the camp is open on the way back
+  when level<34
+  when !onquest 574
+  when !turnedin 574
+  when turnedin 203
+  when turnedin 204
+  zone Stranglethorn Vale
+  accept 574
+
+step The last patrol at the entrance
+  when level<34
+  when onquest 574
+  when level>=33
+  zone Stranglethorn Vale
+  kill 938 x10 quest 574.1 @45.96,8.66 era
+  kill 941 x6 quest 574.2 @46.43,7.87 era
+  tip Fight at the entrance. Pull one at a time. Don't go deeper for Wendel or Colonel Kurzen. Skip the rest if the patrols won't split.
+
+step Doren on the way to the river
+  when complete 574
+  zone Stranglethorn Vale
+  turnin 574
+
 step Before the river crossing
   zone Stranglethorn Vale
   when level<34
   level 34
-  tip Check Ajeck for the elder tigers and Wharfmaster Lozgil for shipments or the escort. Leave the river until 34.
+  tip Check the Rebel Camp and Ajeck for finished reports before the river. Save the snapjaws for 34.
