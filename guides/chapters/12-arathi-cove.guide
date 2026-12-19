@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/arathi-cove
 title Alterac and Faldir's Cove
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 5
+version 6
 faction Alliance
 levels 35-37
 zone Stranglethorn Vale
@@ -29,6 +29,11 @@ step Drizzlik and the baron
 step The Southshore flight
   fly "Southshore"
 
+step Magistrate Maleb in Southshore
+  when !turnedin 505
+  zone Hillsbrad Foothills
+  accept 505
+
 step Darren's mountain lions
   zone Hillsbrad Foothills
   accept 564
@@ -44,17 +49,50 @@ step The mountain lions
   kill 2406 x8 quest 564.1 @29.68,84.71 era
   kill 2407 x10 quest 564.2
 
+step The Syndicate camps east of the mountain lions
+  when onquest 505
+  zone Alterac Mountains
+  kill 2240 x12 quest 505.1 @47.68,81.86 era
+  kill 2241 x8 quest 505.2 @48.03,81.88 era
+  tip Pull from the edge of the camp. Look for the Syndicate Documents as you go.
+
+step The Syndicate Documents
+  when complete 505
+  zone Alterac Mountains
+  accept 510
+  accept 511
+  tip Skip the documents if the table is too heavily guarded.
+
 step The Darrow Hill yeti cave
   zone Hillsbrad Foothills
   goto 55.50,16.60 "Follow the road south, then turn west for Darrow Hill" era
   collect 4521 x5 quest 689.1 @43.05,32.91 era
   tip Loot the granite from the cave walls.
 
+step The magistrate on the way to the flight master
+  when complete 505
+  zone Hillsbrad Foothills
+  turnin 505
+
+step Foreboding Plans
+  when onquest 510
+  turnin 510
+
+step The encrypted letter for Dibbs
+  when onquest 511
+  turnin 511
+  accept 514
+
 step Ironforge flight
   zone Hillsbrad Foothills
   goto 49.44,52.10 "Southshore flight master" era
   turnin 564
   fly "Ironforge"
+
+step The letter for Stormpike
+  when onquest 514
+  zone Ironforge
+  turnin 514
 
 step The king's memorial
   zone Ironforge

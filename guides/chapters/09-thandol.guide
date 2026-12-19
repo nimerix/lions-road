@@ -1,33 +1,82 @@
 guide lions-road/alliance/human-solo/thandol
 title The Thandol Span and Southshore
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 7
+version 8
 faction Alliance
-levels 28-30
+levels 27-30
 zone Wetlands
 next lions-road/alliance/human-solo/raceway
 
-step Sarltooth's ledge
-  when !turnedin 296
-  collect 3638 quest 296.1
+step Optional stop at the northern wreck
+  when !turnedin 472
+  when level>=29
+  when turnedin 289
+  when !turnedin 290
+  when !complete 290
+  label pick-wreck
+  task "Fight Captain Halyndor" -- An elite patrols the wreck. Skip to stay on the road to Dun Modr.
 
-step Return to Ormer
-  when !turnedin 296
+step Orders for the northern wreck
+  when done pick-wreck
+  when !turnedin 472
+  when level>=29
+  when turnedin 289
+  when !turnedin 290
+  when !onquest 290
+  accept 290
+
+step Captain Halyndor at the northern wreck
+  when done pick-wreck
+  when !turnedin 472
+  when level>=29
+  when onquest 290
+  collect 2629 quest 290.1
+  tip Watch for Nightveiled Rotheap. Skip the captain if you can't pull him alone.
+
+step The Intrepid's strongbox
+  when level>=29
+  when complete 290
+  turnin 290
+
+step The Eye of Paleth
+  when turnedin 290
+  when !turnedin 292
+  when !onquest 292
+  accept 292
+
+step The eye for Glorin at Deepwater Tavern
+  when onquest 292
+  turnin 292
+  accept 293
+
+step Ormer if you brought Sarltooth's talon
+  when complete 296
+  collect 3638 x1 anywhere optional
   turnin 296
+
+step Optional razormaw hunt
+  label pick-nests
+  when level>=29
+  when !turnedin 472
+  when !turnedin 98245
+  when !turnedin 98246
+  task "Hunt razormaws for Howin" -- Check for a detour to the western nests. Skip to go straight to Dun Modr.
 
 step Howin on the road to Dun Modr
   when level>=29
+  when done pick-nests
   when !turnedin 472
   accept 98245
   accept 98246
 
-step The razormaw nesting grounds
-  when level>=29
+step The western razormaw nests
+  when done pick-nests
   when !turnedin 472
+  when level>=29
   when onquest 98245,98246
-  collect 280103 x10 quest 98245.1
-  collect 280132 x12 quest 98246.1 @66.69,37.80 map 1437 era
-  tip Gather the eggs as you clear the raptors. Skip this step if the pulls are too hard.
+  collect 280103 x10 quest 98245.1 npc 1018 @35.17,20.42 era
+  collect 280132 x12 quest 98246.1 @35.49,20.12 map 1437 era
+  tip Stay west of Dun Modr. Loot eggs as you hunt. After one pass, skip anything unfinished. Avoid the eastern nests and Carnage.
 
 step Perfect eggs for Howin
   when complete 98246
@@ -42,6 +91,7 @@ step Dun Modr
   accept 631
 
 step Ashlan Stonesmirk
+  when onquest 161
   turnin 161
 
 step The ruined bridge tower
@@ -51,18 +101,33 @@ step The ruined bridge tower
 
 step The dwarves at the south end
   turnin 632
+
+step Rhag's cache assignment
+  when level>=30
+  when turnedin 632
+  when !turnedin 633
+  when !onquest 633
   accept 633
 
+step Before the northern end of the bridge
+  when level<28
+  level 28 grind 1017
+  tip MacKreel needs level 28. If you're short, hunt Highland Scytheclaws south of Dun Modr. Leave the cache for level 30.
+
 step The Dark Iron cache
+  when level>=30
+  when onquest 633
   interact 2704 quest 633.1
+  tip The guards are level 30-32. Skip the cache if you can't reach it safely.
 
 step The envelope underwater
   zone Arathi Highlands
-  tip The letter is under the western span beside the dwarven remains.
+  tip Swim under the western span to the dwarven remains. Stay in the water, clear of the elite saboteurs on the piers.
   collect 4433 x1
   accept 637
 
 step Back at the bridge
+  when complete 633
   turnin 633
   accept 634
 
@@ -79,6 +144,9 @@ step MacKreel at the far end of the bridge
 step Refuge Pointe
   zone Arathi Highlands
   getfp "Refuge Pointe"
+
+step Captain Nials if you brought the plea
+  when onquest 634
   turnin 634
 
 step The road to Southshore
@@ -97,24 +165,17 @@ step Bilger’s brewing supplies
 
 step Southshore market
   zone Hillsbrad Foothills
-  accept 536
   accept 555
   accept 98463
-  buy 3713 x4 npc 2381
+  buy 3713 x4 npc 2381 -- One for Chef Jessen. Save three for Swamplight Manor.
 
-step The river turtles
-  zone Hillsbrad Foothills
-  collect 3712 x10 quest 555.1
+step Lord Grayson's message for Lieutenant Farren
+  when onquest 98219
+  turnin 98219
 
-step Chef Jessen
-  zone Hillsbrad Foothills
-  turnin 555
-
-step The western shore
+step Tom at the docks
   zone Hillsbrad Foothills
   accept 98459
-  kill 2377 x10 quest 536.1
-  kill 2376 x10 quest 536.2
 
 step Captain McManus near the West Road
   zone Hillsbrad Foothills
@@ -128,29 +189,6 @@ step Captain McManus
   zone Hillsbrad Foothills
   turnin 98059
 
-step Lieutenant Farren Orinelle
-  zone Hillsbrad Foothills
-  turnin 536
-  accept 559
-
-step Torn Fin murlocs
-  zone Hillsbrad Foothills
-  collect 3716 x10 quest 559.1
-
-step The lieutenant's orders
-  zone Hillsbrad Foothills
-  turnin 559
-  accept 560
-  turnin 560
-  accept 561
-  turnin 561
-  accept 562
-
-step The shore east of town
-  zone Hillsbrad Foothills
-  kill 2369 x10 quest 562.1
-  kill 2371 x10 quest 562.2
-
 step Dun Garok
   zone Hillsbrad Foothills
   complete 98071 @72.03,80.43 era -- Deliver the case of Fallrook Varietal at Dun Garok.
@@ -160,36 +198,231 @@ step Brewmeister Bilger
   zone Hillsbrad Foothills
   turnin 98071
 
+# If the coast is still too hard, bring the Darkshire visit forward.
+# Already at 30, keep the visit with the Stormwind hand-ins after Ironforge.
+step Stormwind from Southshore
+  when !turnedin 1243
+  skipto river when level>=30
+  skipto river when turnedin 536
+  zone Hillsbrad Foothills
+  goto 49.44,52.10 "Southshore flight master" era
+  fly "Stormwind"
+
+step Glorin's delivery if you lifted the curse after Raven Hill
+  zone Stormwind City
+  when onquest 293
+  turnin 293
+
+step Thomas if you missed him in Cathedral Square
+  zone Stormwind City
+  when !turnedin 1274
+  when !onquest 1274
+  accept 1274 only Alliance
+
+step The Stormwind blacksmith
+  zone Stormwind City
+  turnin 322
+
+step Sven's weapon
+  when turnedin 322
+  when !turnedin 1244
+  when !turnedin 325
+  when !onquest 325
+  accept 325
+
+step The report from Southshore if you have it
+  when onquest 563
+  zone Stormwind City
+  turnin 563
+
+step The missing diplomat
+  zone Stormwind City
+  turnin 1274
+  accept 1241
+  turnin 1241
+  accept 1242
+  turnin 1242
+  accept 1243
+
+step The flight to Darkshire
+  zone Stormwind City
+  fly "Darkshire"
+
+step Watcher Backus
+  zone Duskwood
+  turnin 1243
+  accept 1244
+  tip Save your Darkshire hearth for the return from Addle's Stead.
+
+step Abercrombie's crate on the way to Addle's Stead
+  when level>=28
+  when onquest 134
+  zone Duskwood
+  collect 1349 quest 134.1
+
+step The crate for the hermit
+  when complete 134
+  turnin 134
+  accept 160
+
+step Sven on the way to Addle's Stead
+  when onquest 325
+  turnin 325
+  tip Leave Morbent Fel for a group.
+
+step Addle's Stead
+  zone Duskwood
+  collect 5947 quest 1244.1
+
+step Hearth from Addle's Stead to Watcher Backus
+  zone Duskwood
+  when onquest 1244
+  when bound "Darkshire"
+  when has 6948
+  when !cooldown item 6948
+  hearth "Darkshire"
+  turnin 1244
+
+step Return to Watcher Backus
+  zone Duskwood
+  when onquest 1244
+  turnin 1244
+
+step The docket for Elling Trias
+  zone Duskwood
+  accept 1245
+
+step The mayor's letter
+  when onquest 160
+  zone Duskwood
+  turnin 160
+  accept 251
+  turnin 251
+  accept 401
+  turnin 401
+  accept 252
+  turnin 252
+
+step Calor's last hunt
+  when turnedin 221
+  when !turnedin 222
+  when !onquest 222
+  accept 222
+
+step Before the southern dens
+  when level<29
+  zone Duskwood
+  level 29 grind 205
+  tip Stay near the road and take single dark runners or shadow weavers. Avoid Fenros. Leave the dens until 29.
+
+step The southern worgen dens
+  when level>=29
+  when onquest 222
+  tip Pull from the mouth of the dens. Avoid Nefaru.
+  kill 206 x8 quest 222.1 @71.06,71.49 era
+  kill 920 x8 quest 222.2 @63.60,84.20 era
+
+step Calor at the Carevin house
+  when complete 222
+  turnin 222
+
+step Calor's report to Jonathan Carevin
+  when turnedin 222
+  when !turnedin 223
+  accept 223
+  turnin 223
+
+step Return to Southshore from Darkshire
+  zone Duskwood
+  goto 77.59,44.38 "Darkshire flight master" era
+  fly "Southshore"
+
+step The river turtles
+  label river
+  when level>=29
+  when onquest 555
+  zone Hillsbrad Foothills
+  collect 3712 x10 quest 555.1
+  tip Walk north along the river. Pull lone Snapjaws. Leave if you reach the bridge without all ten pieces.
+
+step Chef Jessen
+  when complete 555
+  zone Hillsbrad Foothills
+  turnin 555
+
+step Before the Western Strand
+  zone Hillsbrad Foothills
+  when level<30
+  level 30 grind 2374
+  tip Hunt Torn Fin Muckdwellers and Coastrunners west of the Tidehunters. For a change, hunt lions and gnolls east of Southshore. Leave the level 31-32 camps until 30.
+
+step Lieutenant Farren's first orders
+  when level>=30
+  when !turnedin 536
+  when !onquest 536
+  zone Hillsbrad Foothills
+  accept 536
+
+step The western shore
+  when level>=30
+  when onquest 536
+  zone Hillsbrad Foothills
+  kill 2377 x10 quest 536.1 @46.42,66.47 era
+  kill 2376 x10 quest 536.2 @47.15,68.34 era
+  tip Pull one murloc at a time from the edge of the beach. Leave if the camp won't split.
+
+step Lieutenant Farren Orinelle
+  when complete 536
+  zone Hillsbrad Foothills
+  turnin 536
+  accept 559
+
+step Torn Fin murlocs
+  when level>=30
+  when onquest 559
+  zone Hillsbrad Foothills
+  collect 3716 x10 quest 559.1 npc 2376 @47.15,68.34 era
+  tip Any Torn Fin counts. If the camp is crowded, the weaker murlocs farther west also drop heads.
+
+step The lieutenant's orders
+  when complete 559
+  zone Hillsbrad Foothills
+  turnin 559
+  accept 560
+  turnin 560
+  accept 561
+  turnin 561
+  accept 562
+
+step The shore east of town
+  when level>=30
+  when onquest 562
+  zone Hillsbrad Foothills
+  kill 2369 x10 quest 562.1 @53.70,66.75 era
+  kill 2371 x10 quest 562.2 @57.24,68.35 era
+
 step Southshore reports
+  when complete 562
   zone Hillsbrad Foothills
   turnin 562
   accept 563
-  accept 505
 
-step Southshore wildlife
-  zone Hillsbrad Foothills
-  when level<30
-  level 30 grind 2408
-  tip Hunt Snapjaws along the river before the level 30 quests in Alterac and Arathi.
-
-step The Alterac road
-  zone Hillsbrad Foothills
-  goto 55.50,16.60 "Follow the northern road into the Alterac foothills" era
-
-step The Syndicate camps
-  zone Alterac Mountains
-  kill 2240 x12 quest 505.1 @47.68,81.86 era
-  kill 2241 x8 quest 505.2
-  accept 510
-  accept 511
-
-step Southshore
-  zone Hillsbrad Foothills
-  goto 55.50,16.60 "Take the road south into Hillsbrad" era
+# The mountain camps now share the later trip to Alterac.
+step The magistrate if you already cleared the camps
+  when complete 505
   turnin 505
+
+step Plans for the magistrate
+  when onquest 510
   turnin 510
+
+step The encrypted letter for Dibbs
+  when onquest 511
   turnin 511
   accept 514
+
+step Phin Odelic
+  zone Hillsbrad Foothills
   accept 659
 
 step Return to Refuge Pointe
@@ -201,9 +434,11 @@ step Captain Nials
   accept 681
 
 step The Syndicate farm
+  when level>=30
   zone Arathi Highlands
   kill 2586 x10 quest 681.1
-  kill 2589 x6 quest 681.2
+  kill 2589 x6 quest 681.2 @33.75,27.34 era
+  tip Stay on the edge of the farm. Watch for Singer and stealthed Pathstalkers.
 
 step Refuge Pointe
   zone Arathi Highlands
@@ -218,10 +453,14 @@ step Sara Balloo
   turnin 637
   accept 683
 
+step An older letter for Stormpike
+  when onquest 514
+  zone Ironforge
+  turnin 514
+
 step The Hall of Explorers
   zone Ironforge
   accept 1453
-  turnin 514
   train class optional
   train 2489 optional only Mage -- Milstaff teaches Teleport: Ironforge.
   note "Turn off Skip grey quests for A Lack of Fear from High Priest Rohan in the Mystic Ward." only Dwarf,Priest
@@ -274,63 +513,129 @@ step The Stormwind flight
   goto 55.89,47.87 "Ironforge flight master"
   fly "Stormwind"
 
-step Thomas if you missed him in Cathedral Square
+step Glorin's delivery on the later visit
+  when onquest 293
   zone Stormwind City
-  when !turnedin 1274
-  when !onquest 1274
-  accept 1274 only Alliance
+  turnin 293
 
-step The Stormwind blacksmith
+step The blacksmith if you still have the ingots
+  when onquest 322
   zone Stormwind City
   turnin 322
 
 step Stormwind Keep
+  when onquest 563
   zone Stormwind City
   turnin 563
 
-step The missing diplomat
+# Saves past Farren's hunts also reach Stormwind with the diplomat chain
+# still open. Finish it here before taking the ship in the next chapter.
+step Thomas on the later visit
+  when !turnedin 1244
+  when !turnedin 1274
+  when !onquest 1274
+  zone Stormwind City
+  accept 1274 only Alliance
+
+step Bishop DeLavey in Stormwind Keep
+  when onquest 1274
   zone Stormwind City
   turnin 1274
   accept 1241
+
+step The missing diplomat after Ironforge
+  when !turnedin 1243
+  zone Stormwind City
   turnin 1241
   accept 1242
   turnin 1242
   accept 1243
 
-step The flight to Darkshire
+step Darkshire from Stormwind Keep
+  when !turnedin 1244
   zone Stormwind City
+  goto 66.30,62.67 "Stormwind flight master" era
   fly "Darkshire"
 
-step Watcher Backus
+step Watcher Backus on the later visit
+  when !turnedin 1244
   zone Duskwood
   turnin 1243
   accept 1244
-  tip Save your Darkshire hearth for the return from Addle's Stead.
 
-step Addle's Stead
+step Calor on the later visit
+  when onquest 1244
+  when turnedin 221
+  when !turnedin 222
+  accept 222
+
+step The dens before Addle's Stead
+  when onquest 1244
+  when level>=29
+  when onquest 222
+  kill 206 x8 quest 222.1 @71.06,71.49 era
+  kill 920 x8 quest 222.2 @63.60,84.20 era
+  tip Pull from the mouth of the dens. Avoid Nefaru.
+
+step The crate if you left it for later
+  when onquest 1244
+  when level>=28
+  when onquest 134
+  collect 1349 quest 134.1
+
+step The hermit before Addle's Stead
+  when onquest 1244
+  when complete 134
+  turnin 134
+  accept 160
+
+step The docket in Addle's Stead
+  when onquest 1244
   zone Duskwood
   collect 5947 quest 1244.1
 
-step Hearth from Addle's Stead to Watcher Backus
-  zone Duskwood
+step Hearth back to Watcher Backus
   when onquest 1244
   when bound "Darkshire"
   when has 6948
   when !cooldown item 6948
   hearth "Darkshire"
-  turnin 1244
 
-step Return to Watcher Backus
-  zone Duskwood
+step Watcher Backus and the docket
   when onquest 1244
+  zone Duskwood
   turnin 1244
 
-step The docket for Elling Trias
-  zone Duskwood
+step Elling's docket
+  when turnedin 1244
+  when !turnedin 1245
+  when !onquest 1245
   accept 1245
 
+step The mayor if you brought the letter
+  when onquest 160
+  turnin 160
+  accept 251
+  turnin 251
+  accept 401
+  turnin 401
+  accept 252
+  turnin 252
+
+step The worgen report for Calor
+  when complete 222
+  turnin 222
+
+step Jonathan Carevin on the way back to Stormwind
+  when turnedin 222
+  when !turnedin 223
+  accept 223
+  turnin 223
+
 step The flight to Stormwind
+  when zone "Duskwood"
   zone Duskwood
+  goto 77.59,44.38 "Darkshire flight master" era
   fly "Stormwind"
 
 step Elling Trias
@@ -346,16 +651,16 @@ step The Old Town brawl
   turnin 1447
   accept 1247
 
+step The cheese shop
+  zone Stormwind City
+  turnin 1247
+  accept 1248
+
 step Wu Shen in the Command Center
   only Warrior
   zone Stormwind City
   accept 1718
   tip Klannoc waits on Fray Island off Ratchet. You reach it from the Ratchet docks later.
-
-step The cheese shop
-  zone Stormwind City
-  turnin 1247
-  accept 1248
 
 step The flight to the harbor
   zone Stormwind City

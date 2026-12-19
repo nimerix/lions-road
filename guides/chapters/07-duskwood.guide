@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/duskwood
 title Darkshire and Raven Hill
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 7
+version 8
 faction Alliance
 levels 20-24
 zone Duskwood
@@ -63,12 +63,12 @@ step Calor if the cemetery brought you to level 23
 
 step Shadow weavers on the way to Watcher Dodds
   when onquest 173
-  skipto dodds when level<25
+  skipto dodds when level<26
   kill 533 x6 quest 173.1 @61.94,52.05 era
 
 step Watcher Dodds
   label dodds
-  kill 533 x6 quest 173.1 @61.94,52.05 era optional -- At 24, take lone shadow weavers on the road if you have Calor's quest.
+  tip Keep Calor's quest for your return from Menethil if you're below 26.
   accept 245
 
 step Black widow hatchlings on the road to Jitters
@@ -210,18 +210,17 @@ step Darkshire town hall on the way west
   accept 67
 
 step Shadow weavers near the southern road
-  skipto stump when level<25
+  skipto stump when level<26
   when onquest 173
   kill 533 x6 quest 173.1 @65.48,69.13 era
 
 step Dark runners on the way to Sven's farm
   when onquest 221
-  skipto stump when level<26
+  skipto stump when level<27
   kill 205 x12 quest 221.1 @65.44,67.71 era
 
 step The farm south of the crossroads
   label stump
-  kill 533 x6 quest 173.1 @65.48,69.13 era optional -- From level 24, take isolated shadow weavers by the road if you have Calor's quest.
   turnin 95
   accept 230
 
@@ -245,8 +244,7 @@ step The hermit's thread
   accept 158
 
 step Sven's book before crossing to Westfall
-  kill 604 x20 quest 58.1 @17.86,34.21 era optional
-  tip Loot Flesh Eaters for fangs. At 24, take lone plague spreaders for Althea. Save the mausoleum for later. After Westfall, take The Shadowy Figure to Madame Eva.
+  tip Loot Flesh Eaters for fangs. Save the plague spreaders for the return from Menethil. After Westfall, take The Shadowy Figure to Madame Eva.
   turnin 230
   accept 262
 
@@ -327,6 +325,7 @@ step Clerk Daltry
 step Althea at the town hall
   when onquest 58
   skipto smitts when !complete 58
+  kill 604 x20 quest 58.1 only Alliance
   turnin 58
 
 step The Night Watch on the return from Westfall
@@ -494,19 +493,18 @@ step Calor before the last trip west
   accept 173
 
 step Shadow weavers west of Darkshire
-  skipto jitters when level<25
+  skipto jitters when level<26
   when onquest 173
   kill 533 x6 quest 173.1 @64.95,45.75 era
 
 step Dark runners west of Darkshire
-  skipto jitters when level<26
+  skipto jitters when level<27
   when onquest 221
   kill 205 x12 quest 221.1 @66.31,44.84 era
 
 step Jitters' journal
   label jitters
-  kill 533 x6 quest 173.1 optional
-  tip At 24, take lone shadow weavers on the road. Leave tough pulls for the return from Menethil.
+  tip Save the shadow weavers until level 26. The next chapter brings you back to this road.
   turnin 453
   accept 268
 
