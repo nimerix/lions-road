@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/duskwood
 title Darkshire and Raven Hill
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 8
+version 9
 faction Alliance
 levels 20-24
 zone Duskwood
@@ -13,6 +13,11 @@ step The Darkshire flight master
 step Scarlet Raven Tavern
   sethome "Darkshire"
   vendor nearest optional
+
+step Solomon's letter for Lord Ello
+  when onquest 145
+  turnin 145
+  accept 146
 
 step The town hall
   accept 56
@@ -31,7 +36,6 @@ step Calor by the Carevin house
   when level>=23
   when !turnedin 173
   when !onquest 173
-  level 23
   accept 173
 
 step Skeleton fingers at Tranquil Gardens and on the way back
@@ -40,7 +44,7 @@ step Skeleton fingers at Tranquil Gardens and on the way back
   collect 2378 x10 npc 48
 
 step Black widow hatchlings on the cemetery road
-  when level>=22
+  when level>=23
   along until cemetery
   collect 1130 x5 npc 930 @77.81,58.35 era
   collect 2251 x6 npc 930 @77.81,58.35 era
@@ -48,7 +52,15 @@ step Black widow hatchlings on the cemetery road
 step Tranquil Gardens Cemetery
   kill 48 x8 quest 56.1
   kill 203 x6 quest 56.2
-  tip Loot both kinds of skeleton for fingers. From level 22, loot hatchlings on the way out and back. Keep six legs for Chef Grual.
+  tip Loot both kinds of skeleton for fingers. From level 23, loot hatchlings on the way out and back. Keep six legs for Chef Grual.
+
+step Out through the cemetery gate
+  when level>=22.43
+  when level<22.50
+  when onquest 56
+  zone Duskwood
+  level 22.50 grind 48
+  tip Clear the path back to the road through the warriors. Leave the horrors at the farm alone.
 
 step The night watch commander
   turnin 56
@@ -72,13 +84,13 @@ step Watcher Dodds
   accept 245
 
 step Black widow hatchlings on the road to Jitters
-  when level>=22
+  when level>=23
   along until river
   collect 1130 x5 npc 930 @34.65,59.10 era
   collect 2251 x6 npc 930 @34.65,59.10 era
 
 step Raven Hill village
-  tip From level 22, loot lone black widow hatchlings on the way west for venom and legs. Save six legs for Chef Grual.
+  tip From level 23, loot lone black widow hatchlings on the way west for venom and legs. Save six legs for Chef Grual.
   collect 281046 quest 96139.1
   turnin 163
   accept 5
@@ -97,7 +109,7 @@ step Skeleton fingers on both trips past Raven Hill
 
 step Sven and Lars
   tip From Jitters, head west to the river. Work north through the pygmy spiders and Green Recluses to Sven. Take Lars's quest before hunting wolves.
-  kill 202 x15 quest 57.2 optional -- From level 22, take lone skeletons on your path. Leave the rest for the Rot Blossoms.
+  kill 202 x15 quest 57.2 optional -- From level 23, take lone skeletons on your path. Leave the rest for the Rot Blossoms.
   kill 531 x15 quest 57.1 optional
   turnin 164
   accept 95
@@ -115,13 +127,17 @@ step Last spiders along the river
   label spiders
   kill 539 x15 quest 245.1 @7.86,40.81 era
 
+step Recluses on the walk to the shack
+  when onquest 101
+  when level<22.83
+  when !has 1130 x5
+  zone Duskwood
+  kill 569 x5 @11.04,41.94 era
+  tip Pick off the green recluses near the river. Loot venom and legs for town. Move on as soon as you have both.
+
 step Any missing venom and legs east of the river
   collect 1130 x5 quest 101.2 npc 569 @11.04,41.94 era
   collect 2251 x6 npc 569 @11.04,41.94 era
-
-step Wolves outside Raven Hill
-  when level<22
-  level 22 grind 565
 
 step The hermit's shack
   kill 531 x15 quest 57.1 optional
@@ -145,7 +161,6 @@ step Chef Grual at the tavern
 step Madame Eva's thread and ledger
   turnin 148
   accept 149
-  accept 66
 
 step The totem if the ghouls dropped enough fangs
   when onquest 101
@@ -155,7 +170,7 @@ step The totem if the ghouls dropped enough fangs
 step Calor on the way to Blind Mary
   label calor
   when onquest 173
-  skipto mary when !complete 173
+  skipto knight when !complete 173
   turnin 173
   accept 221
 
@@ -165,6 +180,23 @@ step Calor if the tavern or Madame Eva brought you to level 23
   when !turnedin 173
   when !onquest 173
   accept 173
+
+step Grant's shield by Blind Mary
+  label knight
+  when level>=23
+  when !turnedin 79362
+  when !onquest 79362
+  when !has 281147
+  zone Duskwood
+  collect 281147 x1 npc 272291 @79.26,56.94 era
+  tip Look for the Lost Knight just outside Mary's house. If he is away, keep going.
+
+step Grant's mace in Raven Hill
+  when has 281147
+  when !onquest 79362
+  when !turnedin 79362
+  accept 79362 item 281147
+  tip Loot the mace while collecting Rot Blossoms.
 
 step Blind Mary's house
   label mary
@@ -176,6 +208,7 @@ step Back to Madame Eva
   kill 202 x15 quest 57.2 @81.15,58.01 era optional -- Loot any Skeletal Horrors in your path for fingers.
   turnin 154
   accept 157
+  accept 66
 
 step The totem if you found the last fingers
   when onquest 101
@@ -249,6 +282,7 @@ step Sven's book before crossing to Westfall
   accept 262
 
 step Sentinel Hill before Moonbrook
+  when onquest 143,132
   when bound "Darkshire"
   when has 6948
   when !cooldown item 6948
@@ -262,9 +296,35 @@ step Sentinel Hill before Moonbrook
   accept 135
 
 step The bridge to Moonbrook
-  when onquest 143,132
+  when onquest 67
+  when !zone "Westfall"
   zone Westfall
   goto 68.90,63.00 "Cross the river west to Westfall" era
+
+step Dust devils on the road to the schoolhouse
+  when onquest 1076
+  along until dust
+  collect 5669 quest 1076.1 npc 832
+
+step Gryan on the way to the schoolhouse
+  when onquest 141
+  zone Westfall
+  turnin 141
+  accept 142
+
+step The road to Moonbrook
+  when onquest 142
+  zone Westfall
+  collect 1381 quest 142.1 npc 550 @45.10,69.33 era
+  tip Watch for the Defias Messenger on the road. Skip this if he has already passed.
+
+step The fields beside Moonbrook
+  label dust
+  when onquest 1076
+  when !complete 1076
+  zone Westfall
+  collect 5669 quest 1076.1 npc 832 @41.75,59.40 era
+  tip Check beside the road on the way into town. Skip the debris if you see no dust devils.
 
 step Moonbrook schoolhouse
   zone Westfall
@@ -272,12 +332,18 @@ step Moonbrook schoolhouse
   accept 68
 
 step Gryan's reply and Wiley's note before the flight
+  when onquest 143,132
   skipto home when done sentinelfirst
   zone Westfall
   turnin 143
   accept 144
   turnin 132
   accept 135
+
+step The message for Gryan before the flight
+  when complete 142
+  zone Westfall
+  turnin 142
 
 step Hearth from Westfall to Darkshire
   label home
@@ -359,12 +425,42 @@ step Stormwind canals
   train class optional only !Shaman
   train 2485 optional only Mage -- Larimaine teaches Teleport: Stormwind from level 20.
 
+step The missing message
+  when onquest 142
+  when !complete 142
+  abandon 142
+
+step The dust devil debris in the Mage Quarter
+  when complete 1076
+  zone Stormwind City
+  turnin 1076
+  accept 1077
+
+step Leave the dust devils
+  when onquest 1076
+  when !complete 1076
+  abandon 1076
+
+step The scroll for Collin
+  when onquest 1075
+  zone Stormwind City
+  turnin 1075
+
+step Collin's basilisk hunt
+  when turnedin 1075
+  when !onquest 1078
+  when !turnedin 1078
+  zone Stormwind City
+  accept 1078
+  tip Loot basilisks on the harpy hunt. Leave any missing scales behind.
+
 step Laurena's lesson in the cathedral
   only Human,Priest
   accept 5676
   turnin 5676
 
 step Shaw in Old Town
+  when onquest 135
   zone Stormwind City
   turnin 135
   accept 141
@@ -388,6 +484,11 @@ step Lakeshire bridge
   goto 8.95,71.90 "Follow the Elwynn road into Redridge" era
   accept 128 only Alliance
 
+step Lord Ello's reply
+  when onquest 146
+  zone Redridge Mountains
+  turnin 146
+
 step Solomon and Osgood if you missed the forge
   zone Redridge Mountains
   when !onquest 126
@@ -407,15 +508,51 @@ step The boar west of the farm
 step Martie Jainrose
   turnin 34
 
+step Through the foothills below the canyon
+  when onquest 126
+  when level<23.72
+  zone Redridge Mountains
+  kill 446 x5 @23.22,27.80 live
+  tip Take the bashers on the path up from the farm. Stay on the slope and skip past them if the path is clear.
+
+step From the field into Yowler's canyon
+  when onquest 126
+  when level<23.94
+  zone Redridge Mountains
+  kill 445 x5 @20.63,23.41 live
+  tip Pull the alphas back toward the slope before approaching Yowler. Skip ahead if the way is clear.
+
 step Yowler in the northern hills
   zone Redridge Mountains
   collect 3614 quest 126.1
+
+step The path from Yowler to the champions
+  when onquest 128
+  when level<23.96
+  zone Redridge Mountains
+  kill 4463 x6 @23.34,11.83 live
+  tip Use the bend to draw out the summoners. Count the ones you pull with champions and move on when you reach the camp.
 
 step The Blackrock champions
   label champions
   zone Redridge Mountains
   kill 435 x15 quest 128.1 @25.37,8.81 live
   tip Leave Yowler’s canyon to the east and turn north into Render’s Camp. Take champions on the way west into Render’s Rock.
+
+step Trackers on the way down from the hills
+  when onquest 128
+  when level<24.05
+  zone Redridge Mountains
+  kill 615 x4 @22.15,9.96 live
+  tip Take the trackers on the way out. Stay outside the caves and leave the rare patrol alone.
+
+step Out through the camp entrance
+  when level>=23.76
+  when level<23.83
+  when onquest 128
+  zone Redridge Mountains
+  level 23.83 grind 435
+  tip On the way back to the road, pull the champions that guard the exit. Don't go into the cave.
 
 step Martie's farm if you were already in the hills
   when !turnedin 34
@@ -424,6 +561,7 @@ step Martie's farm if you were already in the hills
   turnin 34 only Alliance
 
 step Solomon at Lakeshire town hall
+  when onquest 144
   turnin 144
   accept 145
 
@@ -477,10 +615,14 @@ step Althea if you finished the skeletons before Redridge
   turnin 57
   accept 58
 
+step Solomon's late delivery
+  when onquest 145
+  zone Duskwood
+  turnin 145
+
 step The muddy page at the town hall
   turnin 79
   accept 80
-  turnin 145
   turnin 80
   accept 97
   turnin 97
@@ -493,14 +635,49 @@ step Calor before the last trip west
   accept 173
 
 step Shadow weavers west of Darkshire
-  skipto jitters when level<26
+  skipto stalker when level<26
   when onquest 173
   kill 533 x6 quest 173.1 @64.95,45.75 era
 
 step Dark runners west of Darkshire
-  skipto jitters when level<27
+  skipto stalker when level<27
   when onquest 221
   kill 205 x12 quest 221.1 @66.31,44.84 era
+
+step Grant's shield on the way back from the eastern farms
+  label stalker
+  when level>=23
+  when level<24.75
+  when !onquest 79362
+  when !turnedin 79362
+  zone Duskwood
+  collect 281147 x1 npc 272291 @79.26,56.94 era
+  tip Check for the Lost Knight by Blind Mary's house before heading for Raven Hill. Leave if the path is blocked.
+  accept 79362 item 281147
+
+step The Lost Stalker on the west road
+  when level>=23
+  when level<24.65
+  when !turnedin 96137
+  when !onquest 96137
+  zone Duskwood
+  collect 281143 x1 npc 272260 @59.13,59.18 era
+  tip Look for the Lost Stalker as you pass the ravagers. If she isn't here, skip the dagger and keep moving.
+  accept 96137 item 281143
+
+step Ravagers near the road
+  when onquest 96137
+  kill 628 x7 quest 96137.2 @59.33,58.84 era
+  kill 923 x10 quest 96137.1 @55.95,64.34 era
+  tip Work west along the road. Stay clear of the buildings at the top of the hill.
+
+step West along the ravager road
+  when level>=23.78
+  when level<23.85
+  when onquest 96137
+  zone Duskwood
+  level 23.85 grind 923
+  tip Stay south of the trees. Take the young ravagers on the road to Jitters.
 
 step Jitters' journal
   label jitters
@@ -508,30 +685,59 @@ step Jitters' journal
   turnin 453
   accept 268
 
+step The field north of Jitters
+  when level>=23.93
+  when level<24
+  when onquest 156
+  zone Duskwood
+  level 24 grind 930
+  tip Take lone hatchlings on the way north to the cemetery. Loot any venom or legs you still need.
+
+step Grant's mace with the Rot Blossoms
+  when onquest 79362
+  along until blossoms
+  collect 281146 x1 npc 202 @24.58,41.87 era
+
 step Rot Blossoms from the Night Watch skeletons
   along until blossoms
-  collect 1598 x8 quest 156.1 @14.06,42.20 era
+  collect 1598 x8 quest 156.1 @16.35,48.33 era
 
 step Raven Hill Cemetery
   when onquest 57
-  tip Loot both kinds of skeleton for Rot Blossoms and any fingers you still need.
-  kill 531 x15 quest 57.1
-  kill 202 x15 quest 57.2
+  tip Pull from the south edge for Rot Blossoms and fingers. Stay out of the crypts. Give the Dark Rider and any Disturbed Ghouls room.
+  kill 531 x15 quest 57.1 @16.81,47.10 era
+  kill 202 x15 quest 57.2 @16.35,48.33 era
+
+step The path out by the southern graves
+  when level>=24.22
+  when level<24.29
+  when onquest 156
+  zone Duskwood
+  level 24.29 grind 531
+  tip Follow the southern edge of the cemetery toward Sven, looting any last blossoms. Stay out of the crypts.
 
 step Last blossoms on the way to Sven
   label blossoms
-  collect 1598 x8 quest 156.1 @14.06,42.20 era
+  collect 1598 x8 quest 156.1 @16.35,48.33 era
 
 step Remaining fingers at Raven Hill
   when onquest 101
-  collect 2378 x10 quest 101.3 npc 202 @14.06,42.20 era
+  collect 2378 x10 quest 101.3 npc 202 @16.35,48.33 era
 
 step Sven's camp
   turnin 268
   accept 323
   tip Keep Proving Your Worth for the return from Menethil in the next chapter. The skeletons for this quest are level 26 to 29.
 
+step Hearth from Sven's camp
+  when !onquest 141
+  when bound "Darkshire"
+  when has 6948
+  when !cooldown item 6948
+  hearth "Darkshire"
+
 step Gryan at Sentinel Hill
+  when onquest 141
   zone Westfall
   turnin 141
   tip Cross the river west of Sven’s camp, then head to Sentinel Hill.
@@ -567,6 +773,16 @@ step Calor if the dark runners are done after Raven Hill
   when complete 221
   turnin 221
 
+step Ira's dagger at the town hall
+  when complete 96137
+  zone Duskwood
+  turnin 96137
+
+step Grant's mace for Sirra
+  when complete 79362
+  zone Duskwood
+  turnin 79362
+
 step Report the Raven Hill skeletons to Althea
   when onquest 57
   turnin 57
@@ -574,11 +790,6 @@ step Report the Raven Hill skeletons to Althea
 step Report any finished plague spreader hunt to Althea
   when complete 58
   turnin 58
-
-step Level 24 before leaving Darkshire
-  when level<24
-  level 24 grind 930
-  tip Hunt lone Black Widow Hatchlings on the road south of Darkshire.
 
 step The water totem journey
   only Dwarf,Shaman

@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/thandol
 title The Thandol Span and Southshore
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 10
+version 11
 faction Alliance
 levels 27-30
 zone Wetlands
@@ -652,6 +652,12 @@ step Incisors for Howin
 
 step Dun Modr
   turnin 472
+
+step Rhag at the ruined span
+  when level>=28
+  when turnedin 472
+  when !turnedin 631
+  when !onquest 631
   accept 631
 
 step Ashlan Stonesmirk
@@ -659,11 +665,13 @@ step Ashlan Stonesmirk
   turnin 161
 
 step The ruined bridge tower
+  when onquest 631
   tip Use the stairs down inside the broken span to reach the body.
   turnin 631
   accept 632
 
 step The dwarves at the south end
+  when onquest 632
   turnin 632
 
 step Rhag's cache assignment
@@ -868,12 +876,6 @@ step Pilot Longbeard before the flight
   when !onquest 1179
   accept 1179
 
-step Before the journey south
-  when level<28
-  zone Ironforge
-  level 28
-  tip Check the letters from the bridge and Stonetalon before leaving Ironforge.
-
 step Stormwind after the letter
   when zone "Ironforge"
   zone Ironforge
@@ -908,15 +910,26 @@ step Glorin's delivery if you lifted the curse after Raven Hill
   when onquest 293
   turnin 293
 
+step The Stormwind blacksmith
+  zone Stormwind City
+  turnin 322
+
+step The report from Southshore if you have it
+  when onquest 563
+  zone Stormwind City
+  turnin 563
+
+step Before the Missing Diplomat
+  when level<28
+  zone Stormwind City
+  level 28
+  tip Finish the blacksmith's delivery and your reports before speaking to Thomas.
+
 step Thomas if you missed him in Cathedral Square
   zone Stormwind City
   when !turnedin 1274
   when !onquest 1274
   accept 1274 only Alliance
-
-step The Stormwind blacksmith
-  zone Stormwind City
-  turnin 322
 
 step Sven's weapon
   when turnedin 322
@@ -924,11 +937,6 @@ step Sven's weapon
   when !turnedin 325
   when !onquest 325
   accept 325
-
-step The report from Southshore if you have it
-  when onquest 563
-  zone Stormwind City
-  turnin 563
 
 step The missing diplomat
   zone Stormwind City
@@ -979,59 +987,6 @@ step Watcher Backus
   turnin 1243
   accept 1244
 
-step Althea if you missed the Night Watch
-  when level<29.20
-  when !turnedin 56
-  when !turnedin 57
-  when !turnedin 58
-  when !onquest 56
-  when !onquest 57
-  when !onquest 58
-  when !onquest 464
-  zone Duskwood
-  accept 56
-
-step Madame Eva before the cemeteries
-  when level<29.20
-  when !turnedin 101
-  when !onquest 101
-  when !onquest 464
-  zone Duskwood
-  accept 101
-  tip Loot skeletons on both visits. Check the spiders you pass, but leave the venom if it doesn't drop.
-
-step The cemetery road for Madame Eva
-  when level>=28
-  when onquest 101
-  when onquest 56
-  zone Duskwood
-  along until graves
-  collect 1130 x5 quest 101.2 npc 930 @77.81,58.35 era
-  collect 2378 x10 quest 101.3 npc 48 @76.88,70.25 era
-
-step The east cemetery on a first visit
-  label graves
-  when onquest 56
-  zone Duskwood
-  kill 48 x8 quest 56.1 @76.88,70.25 era
-  kill 203 x6 quest 56.2 @76.92,68.16 era
-
-step Althea on the way west
-  when complete 56
-  zone Duskwood
-  turnin 56
-
-step The Raven Hill patrol if you missed it
-  when level<29.3
-  when turnedin 56
-  when !turnedin 57
-  when !turnedin 58
-  when !onquest 57
-  when !onquest 58
-  when !onquest 464
-  zone Duskwood
-  accept 57
-
 step The Lost Watcher on the ogre road
   when level>=28
   when level<29
@@ -1050,43 +1005,6 @@ step The western edge of the ogre mound
   kill 892 x4 quest 96138.2 @33.84,70.49 era
   kill 212 x8 quest 96138.1 @33.08,75.21 era
   tip Stay outside the cave. Pull ogres away from the fire weavers. Skip the camp if it won't split.
-
-step The road west through Raven Hill
-  when level>=28
-  when onquest 57
-  zone Duskwood
-  kill 531 x15 quest 57.1 @22.24,42.32 era
-  kill 202 x15 quest 57.2 @14.06,42.20 era
-  tip Travel west along the south edge of the cemetery. Avoid Mor'Ladim and leave any crowded graves behind.
-
-step Fingers on the path past the graves
-  when level>=28
-  when onquest 57
-  when onquest 101
-  zone Duskwood
-  collect 2378 x10 quest 101.3 npc 202 @14.06,42.20 era
-  tip Skip any missing fingers at the west end of the path.
-
-step The mausoleum on the way past Raven Hill
-  when level>=28
-  when onquest 58
-  zone Duskwood
-  kill 604 x20 quest 58.1 @24.11,27.52 era
-  tip Take the plague spreaders in the open. Leave the crypt alone. Watch for Lord Malathrom, Lupos and Mor'Ladim.
-
-step Fangs on the way past the hermit
-  when level>=28
-  when onquest 101
-  zone Duskwood
-  collect 1129 x10 quest 101.1 npc 3 @25.37,39.03 era
-  tip Take fangs from the same ghouls you loot for ribs. Skip any missing fangs at the hermit's path.
-
-step Spider venom on the road to the farm
-  when level>=28
-  when onquest 101
-  zone Duskwood
-  collect 1130 x5 quest 101.2 npc 930 @26.23,52.29 era
-  tip Take a single pass along the road. If the venom is short, skip ahead to the farm.
 
 step The hermit's path on the second visit
   when level<29
@@ -1160,18 +1078,6 @@ step Return to Watcher Backus
   zone Duskwood
   turnin 1244
   accept 1245
-
-step The cemetery report on the way back into town
-  when complete 57
-  zone Duskwood
-  turnin 57
-  accept 58
-  tip Leave the plague spreaders for the next westward trip.
-
-step The plague report for Althea
-  when complete 58
-  zone Duskwood
-  turnin 58
 
 step Madame Eva if the last fangs dropped
   when complete 101
@@ -1646,6 +1552,11 @@ step The Ratchet flight path
   zone The Barrens
   getfp "Ratchet"
   tip Cut east before the Crossroads. Stay outside the Horde town.
+
+step The eggs from the Charred Vale
+  when complete 1069
+  zone The Barrens
+  turnin 1069
 
 step Wharfmaster Dizzywig at the pier
   when onquest 1039

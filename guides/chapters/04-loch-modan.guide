@@ -1,13 +1,429 @@
 guide lions-road/alliance/human-solo/loch-modan
-title The Deeprun Tram and Loch Modan
+title Auberdine and Loch Modan
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 8
+version 9
 faction Alliance
-levels 13-16
+levels 11-17
 zone Stormwind City
 next lions-road/alliance/human-solo/westfall-coast
 
+step Stormwind Harbor to Auberdine
+  skipto tram when level>=15
+  skipto tram when turnedin 237
+  skipto tram when onquest 418
+  zone Stormwind City
+  note "Take the direct ship to Auberdine. Keep your hearth in Sentinel Hill."
+  goto 21.78,56.86 "Ship to Auberdine" live
+  enter "Darkshore"
+  goto 30.53,40.88 "Auberdine pier" map 1439 era
+
+step The north pier for the glade
+  skipto tharnariun when level>=12.55
+  skipto tharnariun when turnedin 940
+  skipto tharnariun when turnedin 2518
+  zone Darkshore
+  note "At the pier, take the north boat for Rut'theran Village."
+  goto 33.31,39.82 "Rut'theran boat" era
+  enter "Teldrassil"
+  goto 54.79,97.17 "Rut'theran landing" map 1438 era
+
+step The portal up to the city
+  zone Teldrassil
+  getfp "Rut'theran Village"
+  goto 55.87,89.34 "Portal to Darnassus" era
+  enter "Darnassus"
+
+step Aquinne on the way to the temple
+  when !turnedin 2519
+  zone Darnassus
+  accept 2519
+  turnin 2519
+
+step A'moora at the Temple of the Moon
+  zone Darnassus
+  accept 2518
+
+step Dalia on the way out of the temple
+  when !turnedin 98067
+  zone Darnassus
+  accept 98067
+
+step Owls on the road through Darnassus
+  when onquest 98067
+  zone Darnassus
+  use 279378 quest 98067.2 @41.04,43.55 era -- At the bank.
+  use 279378 quest 98067.1 @33.39,16.77 era -- By the entrance to the depths.
+  use 279378 quest 98067.3 @66.46,15.35 era -- By the inn.
+  use 279378 quest 98067.4 @89.14,34.76 era -- Beside the city gate.
+
+step The forest north of the road
+  zone Teldrassil
+  enter "Teldrassil"
+  tip Turn north after leaving the city gate. Head for the moonwell by the Oracle Tree.
+  accept 937
+
+step Bloodfeathers south of the moonwell
+  when onquest 937
+  zone Teldrassil
+  collect 5204 x6 quest 937.1 npc 2015 @37.32,43.68 era
+  tip Take the belts from harpies on the edge. Leave the named harpies for Arynia's next request.
+
+step The belts for Arynia
+  when complete 937
+  turnin 937
+
+step Arynia's three amulets
+  when turnedin 937
+  when !turnedin 98392
+  zone Teldrassil
+  accept 98392
+
+step West through the harpy camps
+  when onquest 98392
+  zone Teldrassil
+  collect 280831 quest 98392.1 npc 272034 @35.05,39.29 era
+  collect 280832 quest 98392.2 npc 272044 @33.18,36.13 era
+  collect 280834 quest 98392.3 npc 272046 @34.22,27.94 era
+  tip Circle north from Hatescreech to Gaedress and Arysa. Pull the guards back first. Skip anyone already dead.
+
+step Lady Sathrah beside the pools
+  when onquest 2518
+  zone Teldrassil
+  collect 8344 quest 2518.1 npc 7319 @39.40,25.40 era
+  tip Head east along the water. Check both banks as you go, then cut south to Arynia. Don't wait if someone killed her.
+
+step The amulets for Arynia
+  when complete 98392
+  turnin 98392
+  accept 98398
+
+step The message in the bark
+  when onquest 98398
+  zone Teldrassil
+  turnin 98398
+  accept 940 object 673378
+
+step The road back through the city gate
+  zone Darnassus
+  enter "Darnassus"
+  note "Return south to the road. Follow it west through the gate."
+
+step Fandral in the Cenarion Enclave
+  when onquest 940
+  zone Darnassus
+  turnin 940
+  accept 952
+  tip Carry this to Onu on your next trip down the Darkshore road.
+
+step The spinnerets for A'moora
+  when complete 2518
+  zone Darnassus
+  turnin 2518
+  accept 2520
+
+step The fountain inside the temple
+  when onquest 2520
+  zone Darnassus
+  interact 138498 quest 2520.1 @39.18,85.59 era
+  turnin 2520
+
+step Dalia beside the temple
+  when complete 98067
+  turnin 98067
+
+step Back down to Rut'theran
+  zone Darnassus
+  goto 29.13,41.21 "Portal to Rut'theran Village" era
+  enter "Teldrassil"
+
+step The return boat before the beach
+  zone Teldrassil
+  goto 54.79,97.17 "Auberdine boat" era
+  enter "Darkshore"
+  goto 33.31,39.82 "North pier" map 1439 era
+
+step The south end of Auberdine
+  label tharnariun
+  zone Darkshore
+  getfp "Auberdine"
+  accept 3524
+  accept 983
+
+step The inn and the road east
+  zone Darkshore
+  accept 98025
+  accept 2118
+  accept 984
+
+step The crawlers on the beach
+  zone Darkshore
+  collect 5385 x6 quest 983.1 npc 2231 @35.39,47.51 era
+
+step The buzzbox by the shore
+  zone Darkshore
+  turnin 983
+  accept 1001
+
+step The first beached creature
+  zone Darkshore
+  collect 12242 quest 3524.1 @36.37,50.92 era
+  tip Pull the nearest murlocs onto dry sand one at a time.
+
+step The bear by the road
+  zone Darkshore
+  use 7586 quest 2118.1 @38.21,52.59 era -- Set Tharnariun's trap and pull a living Rabid Thistle Bear across it.
+  tip Leave the trapped bear alive.
+
+step Scout the first Blackwood huts
+  zone Darkshore
+  complete 984 @39.34,52.24 era -- Approach the camp from the north until you get credit.
+  tip Stop at the edge. Save the camp for the kill orders.
+
+step Back up the road to Terenthis
+  zone Darkshore
+  turnin 2118
+  accept 2138
+  turnin 984
+  accept 985
+  accept 4761
+
+step Sick bears on the two forest roads
+  when onquest 2138
+  zone Darkshore
+  along until bears
+  kill 2164 x20 quest 2138.1
+
+step Gwennyth by the flight master
+  zone Darkshore
+  turnin 3524
+  accept 4681
+
+step The turtle off the pier
+  zone Darkshore
+  collect 12289 quest 4681.1 @31.82,46.31 era
+  tip Start at the pier. Surface before diving to the skeleton.
+
+step Back on shore
+  zone Darkshore
+  turnin 4681
+  accept 4811
+
+step Thundris at the north end of town
+  zone Darkshore
+  turnin 4761
+  accept 4762
+  accept 954
+  accept 958
+
+step Threshers as you head up the coast
+  zone Darkshore
+  collect 5412 x3 quest 1001.1 npc 2185 @34.58,36.05 era
+  tip Pull from the surface and come up for air between fights.
+
+step Bones near Buzzbox 411
+  zone Darkshore
+  accept 4723
+  turnin 1001
+  accept 1002
+  tip Clear the seers on the sand before approaching the bones.
+
+step Moonstalkers on both forest roads
+  when onquest 1002
+  along until fangs
+  collect 5413 x6 quest 1002.1 npc 2069
+
+step The Cliffspring waterfall
+  zone Darkshore
+  collect 12349 quest 4762.1 @50.84,25.63 era -- Fill the tube at the foot of the first waterfall.
+  tip Hunt rabid bears along the forest road to the river and back towards the blue light.
+
+step Asterion in the blue light
+  zone Darkshore
+  complete 954 @44.28,36.37 era
+  turnin 954
+  accept 955
+
+step Sprites at the outer ruins
+  zone Darkshore
+  collect 5336 x8 quest 955.1 npc 2189 @44.41,38.11 era
+
+step Asterion's seal
+  zone Darkshore
+  turnin 955
+  accept 956
+
+step Satyrs east of the ruins
+  zone Darkshore
+  collect 5338 quest 956.1 npc 2212 @47.95,37.08 era
+  tip Clear a path through the grells. The seal is on the satyrs.
+
+step Take the seal south
+  zone Darkshore
+  turnin 956
+  accept 957
+
+step The red crystal on the way south
+  zone Darkshore
+  complete 4811 @47.32,48.68 era -- Approach the red crystal and inspect it.
+  tip Clear a single path through the moonkin from the west.
+
+step The Blackwood camp
+  zone Darkshore
+  kill 2167 x8 quest 985.1 @39.34,52.24 era
+  kill 2324 x5 quest 985.2 @39.92,54.37 era
+  tip Pull pathfinders back towards the road. Break the windtalkers' line of sight behind the huts.
+
+step Tysha at the crossroads
+  zone Darkshore
+  accept 953
+
+step Relics on the way through Ameth'Aran
+  zone Darkshore
+  along until relics
+  collect 5360 x7 quest 958.1 npc 2176
+
+step The owl north of the first tablet
+  zone Darkshore
+  collect 281038 quest 98025.1 npc 270196 @43.76,58.13 era
+  tip Skip the owl if the nest is busy. Follow the western wall to the first tablet.
+
+step The tablets and the flame
+  zone Darkshore
+  interact 17188 quest 953.1
+  interact 16393 quest 957.1
+  interact 17189 quest 953.2
+
+step Relics on the way out
+  label relics
+  zone Darkshore
+  collect 5360 x7 quest 958.1 npc 2177 @41.69,62.06 era
+
+step Bears between the ruins and the beach
+  label bears
+  when onquest 2138
+  zone Darkshore
+  kill 2164 x20 quest 2138.1 @38.98,61.50 era
+  tip Take lone bears south through the woods. If the path is picked clean, skip the rest here. You’ll pass more on the next visit.
+
+step Tysha and the southern beach
+  zone Darkshore
+  turnin 953
+
+step Bones south of the road
+  when level>=13
+  when level<13.5
+  zone Darkshore
+  accept 4728
+  tip Stay on the landward side. Pull the netters back from the bones one at a time.
+
+step The turtle on the way back north
+  zone Darkshore
+  accept 4722
+
+step The southern bones for Gwennyth
+  when onquest 4728
+  zone Darkshore
+  turnin 4728
+  tip Approach the turtle from the road and pull the nearest murlocs onto land.
+
+step Both finds for Gwennyth
+  zone Darkshore
+  turnin 4722
+  turnin 4723
+
+step The feather for Glynda
+  when complete 98025
+  zone Darkshore
+  turnin 98025
+
+step Leave the owl behind
+  when onquest 98025
+  when !complete 98025
+  abandon 98025
+
+step The water tube
+  zone Darkshore
+  turnin 4811
+  accept 4812
+  collect 14339 quest 4812.1 @37.78,44.03 era
+  tip Fill the tube at the moonwell before going back into the hills.
+
+step Terenthis and Thundris
+  zone Darkshore
+  turnin 985
+  turnin 4762
+  turnin 958
+  accept 97914
+
+step Asterion in Bashal'Aran
+  zone Darkshore
+  turnin 957
+
+step Water on the crystal
+  zone Darkshore
+  turnin 4812
+  accept 4813
+
+step The bears on the way back
+  when complete 2138
+  zone Darkshore
+  turnin 2138
+
+step Back to Glynda
+  zone Darkshore
+  turnin 4813
+
+step The Stormwind ship
+  label fangs
+  zone Darkshore
+  note "Board the direct ship from the same pier you arrived at."
+  goto 30.53,40.88 "Stormwind ship" era
+  enter "Stormwind City"
+  goto 21.78,56.86 "Stormwind Harbor" map 1453 live
+
+step Philmor's shipment by the harbor
+  when turnedin 4813
+  zone Stormwind City
+  accept 97220
+
+step The reading room
+  when turnedin 4813
+  when level>=13
+  zone Stormwind City
+  accept 97234
+
+step Trias' shop in the Trade District
+  when onquest 97220
+  zone Stormwind City
+  turnin 97220
+  accept 97222
+  interact 460004 quest 97222.1
+  turnin 97222
+  tip Take the shipment upstairs to the door.
+
+step The letter to Baros in Cathedral Square
+  when onquest 97914
+  zone Stormwind City
+  turnin 97914
+  accept 399
+
+step Books at the library
+  when onquest 97234
+  zone Stormwind City
+  turnin 97234
+  accept 97237
+  collect 277194 quest 97237.2 @75.62,30.49 live
+  collect 277196 quest 97237.1 @76.02,31.01 live
+  collect 277195 quest 97237.3 @76.48,30.40 live
+  collect 277197 quest 97237.4 @76.25,29.19 live
+
+step The library books for Roy
+  when onquest 97237
+  zone Stormwind City
+  turnin 97237
+
 step The Dwarven District tram station
+  label tram
   note "Board the tram on the Stormwind platform for Ironforge."
   tip Ride the tram to Tinker Town. Gnoarn is by the exit.
   enter "Deeprun Tram"
@@ -32,6 +448,30 @@ step The road out of Ironforge
   zone Dun Morogh
   enter "Dun Morogh"
 
+step Steelgrill's Depot if you missed the quarry
+  when !turnedin 96390
+  when !turnedin 96408
+  zone Dun Morogh
+  accept 96408
+
+step Amberstill Ranch on the way east
+  when !turnedin 95212
+  zone Dun Morogh
+  accept 95212
+
+step Farsen above the quarry
+  when onquest 96408
+  zone Dun Morogh
+  turnin 96408
+
+step The view from Farsen's camp
+  when !turnedin 96390
+  zone Dun Morogh
+  accept 96392
+  talk 264936 quest 96392.1
+  turnin 96392
+  accept 96390
+
 step Gol'Bolar Quarry
   when !turnedin 433
   accept 432
@@ -46,6 +486,55 @@ step The quarry foremen
   when !turnedin 433
   turnin 432
   turnin 433
+
+step Leopards by the ridge
+  when onquest 95212
+  zone Dun Morogh
+  collect 267414 x6 quest 95212.1 npc 260157 @76.29,56.82 era
+
+step The spy camp
+  when onquest 96390
+  zone Dun Morogh
+  kill 6123 x10 quest 96390.1 @77.36,61.31 era
+  tip Keep the Dark Iron Map if it drops.
+
+step The map for Farsen
+  when has 274268
+  zone Dun Morogh
+  accept 96391
+
+step The Dark Iron report
+  when onquest 96390
+  zone Dun Morogh
+  turnin 96390
+
+step Farsen's map
+  when onquest 96391
+  zone Dun Morogh
+  turnin 96391
+
+step Finish at the ranch
+  when onquest 95212
+  zone Dun Morogh
+  turnin 95212
+
+step Hammerfoot before the south pass
+  when level<14.35
+  zone Dun Morogh
+  accept 419
+
+step The pilot west of Hammerfoot
+  when onquest 419
+  zone Dun Morogh
+  turnin 419
+  accept 417
+
+step Mangeclaw by the trees
+  when onquest 417
+  zone Dun Morogh
+  collect 3183 quest 417.1 npc 1961 @78.31,37.76 era
+  turnin 417
+  tip Stay on this side of the ridge. Once you report, take the road south.
 
 step Bruegs at South Gate Outpost
   only Dwarf,Shaman
@@ -85,44 +574,23 @@ step Skullthumpers and seers
   kill 1163 x10 quest 237.1
   kill 1166 x10 quest 237.2
 
+step The path out of Stonesplinter Valley
+  when level>=14.54
+  when level<14.61
+  when onquest 237
+  zone Loch Modan
+  level 14.61 grind 1163
+  tip Take the lone skullthumpers on the way out to Gravelgaw.
+
 step A pouch from the Stonesplinter seers
   only Dwarf,Shaman
   when onquest 94466
   zone Loch Modan
   collect 6652 quest 94466.2 npc 1166 @34.37,81.78 era
 
-step Skullthumpers before returning to the tower
-  when level<14
-  level 14 grind 1163
-  tip The next cave has level 15-16 troggs. Count the report to Gravelgaw toward level 14.
-
 step Mountaineer Gravelgaw
   turnin 237
   accept 263
-
-step Before the deeper cave
-  when !onquest 418
-  when level<14
-  level 14 grind 1163
-
-# Earlier routes left the cave until after the excavation. Stay on the lake circuit
-# if you have already visited Thelsamar, especially during Daryl's timers.
-step Ylva at Stonesplinter Valley
-  skipto thelsamar when onquest 418
-  accept 86585
-
-step Call out Headsplitter
-  use 253247 "Banner of Ironforge" @31.81,86.49 map 1432 era
-  kill 269185 quest 86585.1
-  tip Clear space around the banner first. Headsplitter can be level 17.
-
-step The southern cave at Stonesplinter Valley
-  kill 1197 x10 quest 263.1
-  kill 1164 x10 quest 263.2
-
-step The southern tower
-  turnin 263
-  turnin 86585
 
 step Thelsamar
   label thelsamar
@@ -133,7 +601,7 @@ step Thelsamar
   accept 436
 
 step Meat for the inn
-  along until sausages
+  along until kitchen
   collect 3172 x3 quest 418.1
   collect 3173 x3 quest 418.2
 
@@ -179,6 +647,20 @@ step Spider ichor on the road down to the loch
 step The fishing toolbox below the dam
   accept 86614
 
+step Khara on the west bank
+  when onquest 86614
+  zone Loch Modan
+  turnin 86614
+
+step Jern and the inn
+  label kitchen
+  zone Loch Modan
+  collect 3172 x3 quest 418.1 npc 1190 @37.19,39.90 era
+  collect 3174 x3 quest 418.3 npc 1195 @33.92,40.86 era
+  collect 3173 x3 quest 418.2 npc 1186 @37.21,52.83 era
+  turnin 418
+  turnin 416
+
 step Bingles east of the loch
   turnin 2039
   accept 2038
@@ -199,12 +681,26 @@ step Crocolisks and Daggerfang on the way to the tools
   collect 2925 x6 quest 385.2 npc 1693
   collect 279591 quest 86758.1 npc 270693
 
+step Shamans and bonesnappers while searching for tools
+  when onquest 263
+  along until islands
+  kill 1197 x10 quest 263.1 @54.51,26.43 era
+  kill 1164 x10 quest 263.2 @52.16,24.74 era
+
 step The trogg islands
   collect 7376 quest 2038.4
   collect 7346 quest 2038.3
   collect 7345 quest 2038.2
   collect 7343 quest 2038.1
   tip Work from the blastencapper back to the wrench. If you took Marek's quests, loot crocolisks as you cross the water and watch for Daggerfang.
+
+step Gravelgaw's orders on the same islands
+  label islands
+  when onquest 263
+  zone Loch Modan
+  kill 1197 x10 quest 263.1 upto 6 @54.51,26.43 era
+  kill 1164 x10 quest 263.2 upto 6 @52.16,24.74 era
+  tip Take six of each on the islands. If someone else cleared them, go back to Bingles and finish in the valley.
 
 step The last crocolisks on the way back to Bingles
   label crocs
@@ -214,6 +710,14 @@ step The last crocolisks on the way back to Bingles
   collect 2925 x6 quest 385.2 npc 1693 @51.19,34.87 era
   collect 279591 quest 86758.1 npc 270693 @55.77,38.98 era
   tip Follow the water southeast to Bingles. Look for Daggerfang along the eastern shore.
+
+step The bank by the missing tools
+  when level>=15.43
+  when level<15.50
+  when onquest 2038
+  zone Loch Modan
+  level 15.50 grind 1693
+  tip Follow the bank toward Bingles. Take the crocolisks still in your way.
 
 step Bingles' lost tools
   turnin 2038
@@ -251,72 +755,81 @@ step Boars near the lodge
 step Daryl's five boars
   turnin 258
 
+step Downhill from the lodge
+  when level>=15.92
+  when level<15.99
+  zone Loch Modan
+  level 15.99 grind 1194
+  tip Pull the buzzards on the slope between the lodge and the excavation. The geomancers below can be level 18.
+
 step Crocolisks if you took Marek's quests after the islands
   when onquest 385,86758
-  collect 2924 x5 quest 385.1
-  collect 2925 x6 quest 385.2
-  collect 279591 quest 86758.1
+  collect 2924 x5 quest 385.1 npc 1693
+  collect 2925 x6 quest 385.2 npc 1693
+  collect 279591 quest 86758.1 npc 270693
 
 step Marek after the timed hunts
   when onquest 385,86758
   turnin 385 only Alliance
   turnin 86758 only Alliance
 
-step Black bears on the way to the excavation
-  when level<15
-  level 15 grind 1188
-
 step Ironband's excavation
   turnin 436
-  accept 297
   accept 298
 
+step Magmar's idol hunt
+  when level>=16
+  accept 297
+
 step The lost excavation tools
-  collect 278049 x1
+  when onquest 297
+  when level>=16
+  collect 278049 x1 @66.23,66.62 era
   accept 86613
 
 step Stonesplinter diggers at the excavation
-  collect 2636 x8 quest 297.1
+  when onquest 297
+  when level>=16
+  collect 2636 x8 quest 297.1 npc 1165 @67.02,59.41 era
   collect 278398 x6 quest 86613.1
+  tip Pull geomancers from the edge of the dig. At 16, leave the diggers and berserkers alone. Take the tools on the way back.
 
 step Return the excavation tools
+  when complete 86613
   turnin 86613
 
-step Magmar's idols and the road west
-  label sausages
+step Magmar's idols
   when onquest 297
   turnin 297
-  collect 3172 x3 quest 418.1 npc 1191 @37.46,36.61 era
-  collect 3173 x3 quest 418.2 npc 1188 @58.44,69.06 era
 
-step The southern cave if you still have Gravelgaw's orders
+step Last troggs on the way to Ylva
   when onquest 263
-  accept 86585 only Alliance
-  use 253247 "Banner of Ironforge" @31.81,86.49 map 1432 era only Alliance
-  kill 269185 quest 86585.1 only Alliance
-  kill 1197 x10 quest 263.1 only Alliance
-  kill 1164 x10 quest 263.2 only Alliance
-  tip Clear space for the banner, then finish the troggs inside the cave.
+  when !complete 263
+  zone Loch Modan
+  kill 1197 x10 quest 263.1 @37.47,86.23 era
+  kill 1164 x10 quest 263.2 @37.88,87.01 era
+  tip Pick off the last shamans and bonesnappers at the eastern end of the valley. Work back toward Ylva.
+
+step Ylva on the return through Stonesplinter Valley
+  when onquest 263
+  when level>=15
+  accept 86585
+
+step Raise the standard
+  when onquest 86585
+  use 253247 "Banner of Ironforge" @31.81,86.49 map 1432 era
+  kill 269185 quest 86585.1
+  tip Clear the area around Ylva first. Headsplitter can be level 17.
 
 step The southern tower on the way back to Thelsamar
-  when onquest 263,86585
-  turnin 263 only Alliance
-  turnin 86585 only Alliance
+  when onquest 263
+  turnin 263
 
-step Bears on the road back to Thelsamar
-  when level<16
-  level 16 grind 1188
-  tip Leave when the ready hand-ins cover the rest of the level.
+step The banner for Captain Rugelfuss
+  when complete 86585
+  turnin 86585
 
-step Khara by the loch
-  turnin 86614
-
-step Last ingredients and Thelsamar deliveries
-  collect 3172 x3 quest 418.1 npc 1190 @37.19,39.90 era
-  collect 3174 x3 quest 418.3 npc 1195 @33.92,40.86 era
-  collect 3173 x3 quest 418.2 npc 1186 @37.21,52.83 era
-  turnin 418
-  turnin 416
+step Excavation report for Jern
   turnin 298
 
 step Braldir’s fire sapta

@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/westfall-coast
 title Moonbrook and the Lakeshire road
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 6
+version 7
 faction Alliance
 levels 16-19
 zone Westfall
@@ -48,7 +48,9 @@ step Leave unfinished harvester parts
 
 step The watch if you are passing the bridge
   when level>=15
-  accept 64 optional
+  when level<17.1
+  zone Westfall
+  accept 64
 
 step The farmhouse east of Jangolode
   when onquest 64
@@ -87,6 +89,12 @@ step Moonbrook
   collect 254676 x8 quest 92747.1
   tip Clear the outdoor pillagers individually while searching the crates.
 
+step Baros' compass in Moonbrook
+  when onquest 399
+  zone Westfall
+  collect 2998 quest 399.1 @36.24,54.52 era
+  tip Pull the pillagers out one at a time before going into the house.
+
 step Last bandanas in Moonbrook and the report to Scout Galiaan
   label scout
   when onquest 153
@@ -98,28 +106,7 @@ step Report from Moonbrook
   accept 92748
   turnin 13
   accept 14
-
-step Southern Defias camps
-  kill 122 x15 quest 14.1
-  kill 121 x5 quest 14.2
-  kill 449 x5 quest 14.3
-
-step The coast road to the lighthouse
-  level 17 grind 122
-
-step The lighthouse keeper
-  accept 103
-  turnin 103
-  accept 104
-
-step Old Murk-Eye on the beach
-  collect 3636 quest 104.1
-
-step Captain Grayson's reward
-  turnin 104
-
-step Return to Sentinel Hill
-  turnin 14
+  tip Keep the oil. Save the southern camps and lighthouse for the return with Solomon’s letter.
 
 step Flight to Lakeshire
   when taxi "Lakeshire"
@@ -183,7 +170,6 @@ step Hilary's necklace
 step Stew ingredients along the Elwynn road
   along until stew
   collect 2296 x5 quest 92.1
-  collect 1080 x5 quest 92.2
   collect 1081 x5 quest 92.3
 
 step Gnolls on the way to Guard Parker
@@ -224,7 +210,12 @@ step Stew ingredients on the way back to the bridge
   label stew
   collect 2296 x5 quest 92.1 npc 547 @23.92,73.33 live
   collect 1081 x5 quest 92.3 npc 442 @29.93,75.08 live
+
+step Condors above the southern shore
+  when level>=17
+  when onquest 92
   collect 1080 x5 quest 92.2 npc 428 @30.37,70.23 live
+  tip Work back toward the bridge. Leave missing meat for the next trip around the lake.
 
 step Deputy Feldon's report
   turnin 246
@@ -240,8 +231,11 @@ step Martie's boar hunt before leaving the farm
   accept 34
   tip Save Bellygrub for the return from Eastvale after Duskwood.
 
-step Breanna and Darcy
+step Breanna if the stew is ready
+  when complete 92
   turnin 92
+
+step Darcy at the inn
   turnin 131
 
 step Dockmaster Baren on the way to the flight master
@@ -264,6 +258,11 @@ step Renzik at SI:7
   accept 2281
   buy 5060 npc 1326 optional -- Pick Lock needs Thieves' Tools.
   tip Learn Pick Lock at level 16. The Redridge chests train it for the level 20 poison quest.
+
+step The compass for Baros
+  when complete 399
+  zone Stormwind City
+  turnin 399
 
 step Furen and Sprite in the Dwarven District
   turnin 1338

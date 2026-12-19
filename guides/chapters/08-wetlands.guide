@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/wetlands
 title Menethil, Astranaar and Raven Hill
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 9
+version 10
 faction Alliance
 levels 24-28
 zone Wetlands
@@ -176,8 +176,33 @@ step Back at Menethil
 step The murloc camp containers
   turnin 281
   accept 284
+
+step The barrel above the first huts
+  when onquest 284
+  when level<25.15
+  zone Wetlands
+  kill 1025 x5 @13.28,38.18 era
+  tip Pull the puddlejumpers between the crate and barrel. Count only the ones on your way north and skip if the beach is clear.
+
+step The sealed barrel
   turnin 284
   accept 285
+
+step The bend between the barrels
+  when onquest 285
+  when level<25.08
+  zone Wetlands
+  kill 1028 x4 @16.00,36.34 era
+  tip Pull the muckdwellers guarding the path as you cross between the huts. Go directly to the barrel if they're gone.
+
+step The last two huts
+  when onquest 285
+  when level<25
+  zone Wetlands
+  kill 1027 x2 @13.90,35.09 era
+  tip Take the two warriors between you and the half-buried barrel. Leave the wreck alone.
+
+step The half-buried barrel
   turnin 285
   accept 286
 
@@ -218,7 +243,7 @@ step Ormer if you arrive before level 26
 
 step Whelgar and Ormer on the quarry ramp
   when level>=26
-  accept 299
+  accept 299 optional
   accept 294
 
 step Raptors below the excavation
@@ -233,7 +258,8 @@ step The first raptor report before level 26
 step The quarry ramp
   when level>=26
   turnin 294
-  accept 295
+  accept 295 optional
+  tip Head back to Merrin. Only take the second hunt if you want to work the north rim for relics. Stay away from the warders in the pit.
 
 step Relics along the raptor trail
   when level>=26
@@ -247,9 +273,10 @@ step Relics along the raptor trail
 step Raptors on the north edge of the excavation
   when level>=26
   when onquest 295
-  kill 1022 x10 quest 295.1 @34.43,43.67 era
-  kill 1023 x10 quest 295.2 @33.31,46.95 era
-  tip Open containers as you go. Stay off Sarltooth's ledge and away from Goaz Warders. Leave missing fragments behind.
+  zone Wetlands
+  kill 1022 x10 quest 295.1 @34.43,43.67 era optional
+  kill 1023 x10 quest 295.2 @33.31,46.95 era optional
+  tip Keep to the north rim. Open any containers in reach and skip missing kills. Do not wait for respawns or go down to the Goaz Warders.
 
 step Return to Ormer
   label ormer
@@ -374,6 +401,7 @@ step Gershala if you have Argos's message
   turnin 3765
 
 step Barithras and the Cliffspring road
+  skipto south when turnedin 967
   skipto south when level>=26.35
   skipto balthule when turnedin 950
   zone Darkshore
@@ -381,8 +409,8 @@ step Barithras and the Cliffspring road
 
 step The cave at Cliffspring Falls
   when onquest 947
-  collect 5271 x5 quest 947.1 @54.99,35.62 era
-  collect 5270 quest 947.2 @55.36,35.89 era
+  collect 5271 x5 quest 947.1 @55.28,34.00 era
+  collect 5270 quest 947.2 @56.29,34.91 era
   tip Pick mushrooms from the floor. Leave Lady Sedorax alone.
 
 step Barithras back in Auberdine
@@ -549,6 +577,20 @@ step Delgren at Maestra's Post
   turnin 967
   accept 970
 
+step Delgren's next tower assignment
+  when turnedin 970
+  when !onquest 973
+  when !turnedin 973
+  zone Ashenvale
+  accept 973 only Alliance
+
+step Delgren if you missed the gem on the first visit
+  when turnedin 967
+  when !turnedin 970
+  when !onquest 970
+  zone Ashenvale
+  accept 970 only Alliance
+
 step Orendil at Maestra's Post
   zone Ashenvale
   accept 1010
@@ -563,11 +605,11 @@ step Plant bundles in Bathran's Haunt
   collect 5437 x5 quest 1010.1 @30.44,25.49 era
   tip Open the plant bundles on the ground among the ruins.
 
-step Cultists by the last bundles
+step Delgren’s gem on the second trip
   when onquest 970
   when !complete 970
   collect 5366 quest 970.1 npc 3725 @30.99,30.89 era
-  tip Loot the cultists between the ruins and the road. If the gem hasn't dropped by the road, skip it.
+  tip Pass the cultists on the way to Maestra's Post. Skip the gem if it doesn't drop this time either.
 
 step Orendil's cure for Astranaar
   when complete 1010
@@ -606,6 +648,28 @@ step Pelturas at the east end of town
   when onquest 1020
   turnin 1020
   accept 1033
+
+step Pelturas if you already delivered the cure
+  when turnedin 1020
+  when !turnedin 1033
+  when !onquest 1033
+  zone Ashenvale
+  accept 1033 only Alliance
+
+step Raene after the first visit to the beach
+  when turnedin 1023
+  when !onquest 1025
+  when !turnedin 1025
+  zone Ashenvale
+  accept 1024 only Alliance
+  accept 1025 only Alliance
+
+step The gem if you missed it at the lake
+  when turnedin 991
+  when !onquest 1023
+  when !turnedin 1023
+  zone Ashenvale
+  accept 1023 only Alliance
 
 step Teronis on the lakeshore
   when onquest 991
@@ -666,6 +730,13 @@ step Melyria on the way past the shrine
   accept 1022
   tip Keep the book for the return through Ashenvale at level 28 or later.
 
+step The guards by Ilkrud
+  when onquest 973
+  when level<25.65
+  zone Ashenvale
+  kill 3774 x2 @25.22,60.88 era
+  tip Pull the two Felslayers separately. Skip if someone else has cleared the camp.
+
 step Ilkrud south of the shrine
   when onquest 973
   collect 5533 quest 973.1 npc 3664 @25.28,60.69 era
@@ -696,6 +767,13 @@ step Dal Bloodclaw north of Astranaar
   when onquest 1054
   collect 5544 quest 1054.1
   tip Pull the guards away first. Skip Dal if you can't get him alone.
+
+step The near side of the island
+  when level<25.30
+  when onquest 1033
+  zone Ashenvale
+  kill 3780 x3 @45.88,48.06 era
+  tip Take the moss eaters where you come ashore. Go straight to the tear if the water's edge is clear.
 
 step Elune's Tear on the island
   when onquest 1033
@@ -737,6 +815,13 @@ step The divined scroll for Velene
   when complete 1016
   turnin 1016
 
+step The bushes at the edge of the ruins
+  when onquest 1034
+  when level<25.65
+  zone Ashenvale
+  kill 3783 x6 @33.64,66.23 era
+  tip Clear the raincallers along the ruined wall as you search for stardust. Stay out of the center.
+
 step Stardust on the way back to Astranaar
   when onquest 1034
   collect 5494 x5 quest 1034.1 @33.94,66.57 era
@@ -758,7 +843,6 @@ step The two Stonetalon reports
   accept 1056
 
 step Shindrell's Pridewing hunt
-  when onquest 1070
   when turnedin 1008
   when !turnedin 1134
   accept 1134
@@ -789,7 +873,8 @@ step The logging crews at Windshear Crag
   tip Loot any operators mixed in with the loggers. Don't stay for the blueprints once both crews are done.
 
 step Piznik at the mine
-  when onquest 1071
+  when !turnedin 1090
+  when !turnedin 1092
   accept 1090
   tip Take the side path into the mine only if Piznik is free. Skip the defense if another player has already started it.
 
@@ -819,6 +904,42 @@ step Back up to Gaxim
   accept 1075
   accept 1072
 
+step Return through Talondeep Path for the peak
+  when turnedin 1071
+  when !zone "Stonetalon Mountains"
+  zone Stonetalon Mountains
+  goto 42.34,70.96 "Talondeep Path to Stonetalon" map 1440 era
+  enter "Stonetalon Mountains"
+
+step Collin's parcel while passing Kaela
+  when onquest 1077
+  zone Stonetalon Mountains
+  turnin 1077
+
+step Ziz on the return from Ratchet
+  when onquest 1095
+  zone Stonetalon Mountains
+  turnin 1095
+  accept 1096
+
+step Gerenzo above the logging camp
+  when onquest 1096
+  when level>=26
+  zone Stonetalon Mountains
+  collect 5736 quest 1096.1 npc 4202 @62.68,40.18 era
+  tip Use the ramp to the upper platform. Pull the guards back before engaging Gerenzo.
+
+step Ziz before the climb
+  when complete 1096
+  zone Stonetalon Mountains
+  turnin 1096
+
+step Deepmoss eggs on the way to the peak
+  when onquest 1069
+  zone Stonetalon Mountains
+  along until peak
+  collect 5570 x15 quest 1069.1 @59.57,62.05 era
+
 step The message for Ironforge
   when level>=25
   when turnedin 1071
@@ -838,6 +959,12 @@ step Supplies on the climb
   collect 277917 x6 quest 86574.1 npc 4014 @49.02,40.22 era
   tip Loot Pridewings as you climb toward the peak. Avoid Sorrow Wing. If you're short at the top, skip the supplies.
 
+step Last eggs on the approach to the peak
+  when onquest 1069
+  zone Stonetalon Mountains
+  collect 5570 x15 quest 1069.1 @48.11,44.44 era
+  tip Break the sacs along the climb. Leave any missing eggs when the path turns north.
+
 step Stonetalon Peak
   label peak
   when turnedin 1070
@@ -855,13 +982,40 @@ step Reclaiming the Charred Vale
   when turnedin 1070
   accept 1057
 
+step Basilisks on the way through the Charred Vale
+  when onquest 1078
+  along until scales
+  collect 5675 x8 quest 1078.1 npc 4044
+
+step The path from the peak to the harpies
+  when onquest 1057
+  when onquest 1078
+  when level<26
+  zone Stonetalon Mountains
+  kill 4044 x4 @34.96,59.01 era
+  tip Loot blackened basilisks on the way into the vale. Count the ones you pass on the descent and skip if they're gone.
+
 step Bloodfury harpies in the Charred Vale
   when onquest 1057
   kill 4022 x7 quest 1057.1 @31.34,60.42 era
   kill 4025 x7 quest 1057.2 @32.07,60.43 era
   kill 4023 x7 quest 1057.4 @35.46,66.56 era
   kill 4024 x7 quest 1057.3 @37.28,65.74 era
-  tip Avoid Sun Rock Retreat. Start with the harpies and ambushers, then work southeast toward the slayers and roguefeathers.
+  tip Avoid Sun Rock Retreat. Take blackened and singed basilisks as you pass them. Start with the harpies and ambushers, then work southeast toward the slayers and roguefeathers.
+
+step Last scales as you leave the vale
+  when has 5675 x4
+  when onquest 1078
+  when level<26.1
+  zone Stonetalon Mountains
+  collect 5675 x8 quest 1078.1 npc 4042 @35.96,64.09 era
+  tip Check the singed basilisks on the way out. Skip if you still need scales at the road. Don't wait for respawns.
+
+step Scales on the way back to the peak
+  label scales
+  when onquest 1078
+  when !complete 1078
+  abandon 1078
 
 step Back to Keeper Albagorm
   when complete 1057
@@ -918,20 +1072,29 @@ step Shael'dryn east of the island
   turnin 1024
 
 step The key for the moonwell
-  when level>=26
+  when level>=25
   when turnedin 1024
   when !turnedin 1026
   accept 1026
 
 step Withered Ancients above the moonwell
-  when level>=26
+  when level>=25
   when onquest 1026
   when !has 5464
-  collect 5475 x1 npc 3919 @54.48,34.07 era
-  tip Loot a Wooden Key for the chest. Stay west of the Crazed Ancients.
+  collect 5475 x1 npc 3919 @55.07,33.12 era
+  tip Pull a lone Withered Ancient from the north edge. Use the key at the chest south of here. Skip the shaft if the trees are packed together.
+
+step Clear the path to the chest
+  when level>=25
+  when level<26.25
+  when onquest 1026
+  when has 5475
+  zone Ashenvale
+  kill 3919 x2 @55.07,33.12 era
+  tip Pull the trees that block the chest. Stop as soon as the way is clear.
 
 step The chest under the trees
-  when level>=26
+  when level>=25
   when onquest 1026
   when has 5475
   collect 5464 quest 1026.1 @54.42,35.40 era
@@ -985,6 +1148,7 @@ step Velene and the summoner
 step The pendant on the road east
   skipto waterreturn when onquest 94500
   zone Ashenvale
+  when !turnedin 98027
   accept 98027
   tip Look for the pendant on the ground. If it is gone, carry on to the Barrens.
 
@@ -1000,7 +1164,47 @@ step Sarilus on the hill
   collect 5537 quest 1017.1 npc 3986 @48.22,19.15 era
   tip Take the path up the hill. Leave if the summoner is already dead.
 
+step Back over the pass with Sarilus's head
+  skipto eastroad when onquest 1094
+  skipto eastroad when !turnedin 1016
+  zone The Barrens
+  enter "Ashenvale"
+  note "Retrace the path east of the Horde gate and follow the shore west to Silverwind."
+
+step Velene on the way back from the pass
+  when complete 1017
+  zone Ashenvale
+  turnin 1017
+
+step The pendant for Maliynn
+  when onquest 98027
+  zone Ashenvale
+  turnin 98027
+
+step Hearth from Astranaar
+  when bound "Deepwater Tavern"
+  when has 6948
+  when !cooldown item 6948
+  hearth "Deepwater Tavern"
+
+step The boat if your hearth is down
+  skipto waterreturn when zone "Wetlands"
+  zone Ashenvale
+  goto 34.50,48.02 "Astranaar flight master" era
+  fly "Auberdine"
+
+step The ship to Menethil
+  zone Darkshore
+  goto 32.34,44.13 "Menethil ship" era
+  note "Leave the ship in Menethil Harbor."
+  enter "Wetlands"
+  goto 4.49,56.66 "Menethil ship landing" map 1437 era
+
 step Ratchet by the eastern road
+  label eastroad
+  skipto waterreturn when turnedin 98027
+  skipto waterreturn when turnedin 1017
+  skipto waterreturn when zone "Wetlands"
   zone The Barrens
   getfp "Ratchet"
   tip Cut east before the Crossroads. Stay outside the Horde town.
@@ -1118,7 +1322,7 @@ step Ormer if you arrive before level 26
 
 step Whelgar and Ormer on the quarry ramp
   when level>=26
-  accept 299
+  accept 299 optional
   accept 294
 
 step Raptors below the excavation
@@ -1133,7 +1337,8 @@ step The first raptor report before level 26
 step The quarry ramp
   when level>=26
   turnin 294
-  accept 295
+  accept 295 optional
+  tip Head back to Merrin. Only take the second hunt if you want to work the north rim for relics. Stay away from the warders in the pit.
 
 step Relics along the raptor trail
   when level>=26
@@ -1147,9 +1352,10 @@ step Relics along the raptor trail
 step Raptors on the north edge of the excavation
   when level>=26
   when onquest 295
-  kill 1022 x10 quest 295.1 @34.43,43.67 era
-  kill 1023 x10 quest 295.2 @33.31,46.95 era
-  tip Open containers as you go. Stay off Sarltooth's ledge and away from Goaz Warders. Leave missing fragments behind.
+  zone Wetlands
+  kill 1022 x10 quest 295.1 @34.43,43.67 era optional
+  kill 1023 x10 quest 295.2 @33.31,46.95 era optional
+  tip Keep to the north rim. Open any containers in reach and skip missing kills. Do not wait for respawns or go down to the Goaz Warders.
 
 step Return to Ormer
   label ormerlate
@@ -1164,8 +1370,18 @@ step Back to Menethil with Merrin's report
   when onquest 306
   turnin 306
 
-step Stormwind before Raven Hill
+step Leave the north rim if you still need raptors
   label ravens
+  when onquest 295
+  when !complete 295
+  abandon 295
+
+step Leave missing relics at the excavation
+  when onquest 299
+  when !complete 299
+  abandon 299
+
+step Stormwind before Raven Hill
   when level<26.96
   zone Wetlands
   goto 9.52,59.66 "Menethil flight master" era
@@ -1183,6 +1399,11 @@ step Collin if you're in town for the library
   when onquest 1075
   zone Stormwind City
   turnin 1075
+
+step Scales for Collin
+  when complete 1078
+  zone Stormwind City
+  turnin 1078
 
 step Bolvar beside the library
   when onquest 98190
@@ -1333,7 +1554,8 @@ step The Insane Ghoul at Tranquil Gardens
   tip If the ghoul is dead, skip the wait and head back to town.
 
 step The Lost Knight in Tranquil Gardens
-  when onquest 177
+  when level>=25
+  when level<27
   when !onquest 79362
   when !turnedin 79362
   when !has 281147
@@ -1440,16 +1662,23 @@ step Ravagers near the road
   kill 923 x10 quest 96137.1 @55.95,64.34 era
   tip Work west along the road. Stay clear of the buildings at the top of the hill.
 
-step Addle's Stead if you missed Raene's camp
+step The Lost Defender on the way to Raven Hill
   when level>=26
-  when level<26.7
-  when !turnedin 1025
+  when level<27
   when !onquest 79363
   when !turnedin 79363
   zone Duskwood
   collect 281145 x1 npc 272284 @21.37,67.91 era
   tip Approach the farm from the east. Check for the Lost Defender, then turn north for Raven Hill if she's gone.
   accept 79363 item 281145
+
+step The approach to Addle's Stead
+  when onquest 79363
+  when level>=26
+  when level<26.65
+  zone Duskwood
+  kill 215 x5 @22.86,68.35 era
+  tip Take the night runners between the road and the farm. Count the ones you pulled getting to the sword.
 
 step Defias on the road to Raven Hill
   when level>=26
@@ -1785,33 +2014,8 @@ step Back to Menethil
   goto 66.30,62.67 "Stormwind flight master" era
   fly "Menethil Harbor"
 
-step First Mate Fitzsimmons before the southern wreck
-  zone Wetlands
-  when level>=28
-  when turnedin 288
-  when !turnedin 289
-  when !onquest 289
-  accept 289
-
-# The snuffbox comes first so older saves that skipped the crew still see this step.
-step Snellig at the southern wreck
-  when level>=28
-  when onquest 289
-  collect 3619 quest 289.3
-  kill 1157 x13 quest 289.1
-  kill 1158 x5 quest 289.2 @13.95,29.96 era
-  tip Clear sailors from shore before approaching Snellig. Avoid Nightveiled Rotheap. Skip the wreck if the crew won't split.
-
-step Fitzsimmons on the return from Stormwind
-  when complete 289
-  turnin 289
-
-step Before the Flying Osprey
-  when level<27
-  level 27
-  tip Finish any open harbor deliveries before the wreck. The Bluegill Raiders are level 28-29.
-
 step The tavern's shipment
+  zone Wetlands
   turnin 270
   accept 321
 
@@ -1829,6 +2033,11 @@ step Nord'el beside the waterlogged chest
   when onquest 324
   collect 279915 quest 98208.1 @12.17,63.76 map 1437 era
 
+step Before pulling the Bluegill Raiders
+  when level<27
+  level 27
+  tip Finish the harbor deliveries before pulling raiders. The Bluegill Raiders are level 28-29.
+
 step The ingots at the wreck
   collect 2702 x5 quest 324.1 npc 1418 @11.76,64.38 era
   tip Pull single Bluegill Raiders from the edge of the water.
@@ -1840,6 +2049,35 @@ step Sylessa on the way back to the tavern
 step Glorin at Deepwater Tavern
   turnin 324
   accept 322
+
+step First Mate Fitzsimmons before the southern wreck
+  zone Wetlands
+  when level>=27
+  when turnedin 288
+  when !turnedin 289
+  when !onquest 289
+  accept 289
+
+step The outer deck on the way north
+  when level>=27
+  when level<28
+  when onquest 289
+  zone Wetlands
+  kill 1157 x13 quest 289.1 @13.89,29.26 era
+  kill 1158 x5 quest 289.2 @14.52,29.04 era
+  tip Take sailors and marines along the shore and outer deck on one pass. Stay away from Snellig and Nightveiled Rotheap. Keep missing kills for the return at 28.
+
+step Snellig at the southern wreck
+  when level>=28
+  when onquest 289
+  collect 3619 quest 289.3
+  kill 1157 x13 quest 289.1
+  kill 1158 x5 quest 289.2 @13.95,29.96 era
+  tip Clear sailors from shore before approaching Snellig. Avoid Nightveiled Rotheap. Skip the wreck if the crew won't split.
+
+step Fitzsimmons if you already cleared the wreck
+  when complete 289
+  turnin 289
 
 step The road north
   accept 472

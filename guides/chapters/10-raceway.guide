@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/raceway
 title Theramore and the Shimmering Flats
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 9
+version 10
 faction Alliance
 levels 30-34
 zone Wetlands
@@ -2084,7 +2084,7 @@ step Quae by Go'Shek Farm
   tip Approach from the north. Don't enter the farm or follow the courier.
 
 step Rhag's report if the first crossing came too early
-  when turnedin 632
+  when turnedin 472
   when !turnedin 633
   when level>=32
   when level<32.97
@@ -2092,6 +2092,28 @@ step Rhag's report if the first crossing came too early
   zone Arathi Highlands
   goto 45.45,89.06 "South across the intact span" era
   enter "Wetlands"
+
+step Rhag if you missed the tower
+  when level>=32
+  when level<32.97
+  when turnedin 659
+  when turnedin 472
+  when !turnedin 631
+  when !onquest 631
+  zone Wetlands
+  accept 631
+
+step The stairs inside the broken span
+  when onquest 631
+  zone Wetlands
+  tip Take the stairs down to the body inside the ruined bridge tower.
+  turnin 631
+  accept 632
+
+step Back to Rhag with the report
+  when onquest 632
+  zone Wetlands
+  turnin 632
 
 step Rhag at the south end of the bridge
   when turnedin 632
