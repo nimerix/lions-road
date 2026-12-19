@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/swamp
 title The Harborage, Hammertoe and the Valley of Bones
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 7
+version 8
 faction Alliance
 levels 34-40
 zone Duskwood
@@ -612,6 +612,13 @@ step The mining helmet by the map
   zone Badlands
   collect 278403 quest 97617.2 @53.07,34.48 era
 
+step Artifacts between the helmet and the crate
+  when level>=35
+  when onquest 97617
+  zone Badlands
+  collect 278402 x8 quest 97617.1 npc 2739 @53.43,33.44 era
+  tip Loot the tunnelers by the helmet as you go east. Keep any missing artifacts for the bonesnappers.
+
 step The crate in the northeast camp
   when level>=35
   when onquest 718
@@ -803,7 +810,8 @@ step Jaina after Hendel
 
 step West to the point
   skipto wayhome when !turnedin 6141
-  skipto wayhome when turnedin 261
+  skipto wayhome when turnedin 1052
+  skipto wayhome when onquest 1052
   skipto wayhome when level>=38
   zone Dustwallow Marsh
   goto 67.46,51.20 "Theramore flight master" era
@@ -942,6 +950,13 @@ step Back to Brother Anton
   when complete 261
   zone Desolace
   turnin 261
+  tip Take the letter for Southshore. Leave the monastery for a group.
+
+step Anton's letter for Raleigh
+  when turnedin 261
+  when !turnedin 1052
+  when !onquest 1052
+  zone Desolace
   accept 1052
 
 step Home to the bay after the crossing

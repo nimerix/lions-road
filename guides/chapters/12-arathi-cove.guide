@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/arathi-cove
 title The Southshore road and Witherbark Village
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 9
+version 10
 faction Alliance
 levels 34-36
 zone Stranglethorn Vale
@@ -443,6 +443,22 @@ step The satchel and the missing caravan
   zone Desolace
   accept 1456
 
+step Vahlarriel at the point
+  when onquest 1456
+  when turnedin 1465
+  when !turnedin 1438
+  when !onquest 1438
+  zone Desolace
+  accept 1438
+
+step At the foot of the ramp
+  when level>=34.385
+  when level<34.43
+  when onquest 1456
+  zone Desolace
+  level 34.43 grind 4696
+  tip Take the snappers at the foot of the ramp. Turn west toward Thunder Axe even if you are short.
+
 step The descent from the point
   when level>=34.43
   when level<34.47
@@ -458,14 +474,6 @@ step West from the outer wall
   zone Desolace
   level 34.50 grind 4665
   tip Take the adepts outside the walls as you head for the wreck. Skip the interior, especially if the Demon Spirit is up.
-
-step Vahlarriel at the point
-  when onquest 1456
-  when turnedin 1465
-  when !turnedin 1438
-  when !onquest 1438
-  zone Desolace
-  accept 1438
 
 step Dalinda if you missed the main building
   when onquest 1438

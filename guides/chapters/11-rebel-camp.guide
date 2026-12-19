@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/rebel-camp
 title The northern river and Booty Bay
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 8
+version 9
 faction Alliance
 levels 34-35
 zone Stranglethorn Vale
@@ -330,6 +330,22 @@ step Brother Nimetz if you already have all four tablets
   collect 2008 x1 anywhere optional
   turnin 207
 
+step South from the expedition
+  when level>=34.03
+  when level<34.064
+  when onquest 195
+  zone Stranglethorn Vale
+  level 34.064 grind 1085
+  tip Take the elder tigers between the tents and the river. Keep well east of Sin'Dall.
+
+step The trail toward the raptors
+  when level>=34.064
+  when level<34.097
+  when onquest 195
+  zone Stranglethorn Vale
+  level 34.097 grind 1108
+  tip Clear a path through the gorillas to the upper riverbank. Skip to the raptors if the trail is clear.
+
 step Lashtail raptors on the way to the river
   when onquest 195
   zone Stranglethorn Vale
@@ -368,6 +384,14 @@ step Last Lashtails on the way back to Hemet
   goto 38.28,19.16 era
   kill 686 x10 quest 195.1
   tip Follow the west bank north. Stay east of Sin'Dall and the murlocs.
+
+step The east bank back to the tents
+  when level>=34.175
+  when level<34.214
+  when complete 195
+  zone Stranglethorn Vale
+  level 34.214 grind 1108
+  tip Follow the east bank back to Hemet, taking only the gorillas in the way. Stop at the tents.
 
 step Hemet at the expedition
   when complete 195
