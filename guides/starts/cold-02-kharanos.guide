@@ -1,10 +1,10 @@
 guide lions-road/alliance/solo-starts/kharanos
 title Kharanos and the Dun Morogh valleys
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 5
+version 6
 faction Alliance
 race Dwarf, Gnome
-levels 6-10
+levels 5-10
 zone Dun Morogh
 next lions-road/alliance/solo-starts/cold-road-west
 
@@ -15,6 +15,9 @@ step Kharanos
   turnin 420
   accept 98322
   turnin 96628
+  accept 96608
+  complete 96608 -- Sit beside Eric's campfire until you gain Boosted Rest.
+  turnin 96608
   accept 98321
   accept 400
   accept 384
@@ -189,10 +192,51 @@ step Pilot Bellowfiz and Pilot Stonegear
   turnin 320
   turnin 313
 
-step Level 10 if the reports left you short
-  when level<10
-  level 10 grind 1131
-  tip Hunt winter wolves east of the depot.
+step A visitor at Steelgrill's Depot
+  when level>=9
+  accept 96408
+
+step Rudra Amberstill at the ranch
+  accept 95212
+
+step Farsen above the quarry
+  when onquest 96408
+  turnin 96408
+
+step Farsen's vision
+  when level>=9
+  accept 96392
+  talk 264936 quest 96392.1
+  turnin 96392
+  accept 96390
+
+step The quarry foremen
+  accept 432
+  accept 433
+
+step Rockjaws in Gol'Bolar Quarry
+  kill 1115 x6 quest 432.1
+  kill 1117 x10 quest 433.1 @70.41,53.27 era
+
+step The two quarry reports
+  turnin 432
+  turnin 433
+
+step Leopards east of the quarry
+  collect 267414 x6 quest 95212.1 npc 260157 @76.29,56.82 era
+  tip Stay on the ridge. Leave Vagash in his cave.
+
+step Dark Iron spies south of the ridge
+  when onquest 96390
+  kill 6123 x10 quest 96390.1 @77.36,61.31 era
+  tip Take the scouts on the edge of the camp and return west over the quarry.
+
+step Back at Farsen's camp
+  when onquest 96390
+  turnin 96390
+
+step Amberstill Ranch
+  turnin 95212
 
 step Grif Wildheart
   only Hunter

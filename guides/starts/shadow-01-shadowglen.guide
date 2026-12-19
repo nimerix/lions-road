@@ -1,10 +1,10 @@
 guide lions-road/alliance/solo-starts/shadowglen
 title Lion's Road 3.0 - Shadowglen
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 4
+version 5
 faction Alliance
 race NightElf
-levels 1-6
+levels 1-5
 zone Teldrassil
 next lions-road/alliance/solo-starts/dolanaar
 
@@ -44,6 +44,11 @@ step Trainers in Aldrassil
   turnin 3119 only Priest
   turnin 3120 only Druid
   train class optional
+
+step Shanda's lesson
+  accept 97979
+  complete 97979 -- Cast Elune's Light and Shadowmeld.
+  turnin 97979
 
 step Thistle boars in the western glade
   along until hunt

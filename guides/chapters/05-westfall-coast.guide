@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/westfall-coast
 title Moonbrook and the Lakeshire road
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 5
+version 6
 faction Alliance
 levels 16-19
 zone Westfall
@@ -45,6 +45,19 @@ step Ozwin at the workshop
 step Leave unfinished harvester parts
   when onquest 92909
   abandon 92909
+
+step The watch if you are passing the bridge
+  when level>=15
+  accept 64 optional
+
+step The farmhouse east of Jangolode
+  when onquest 64
+  collect 841 quest 64.1 @49.33,19.28 era
+  tip Clear the outside first. Benny Blaanco guards the watch inside.
+
+step The watch for Farmer Furlbrow
+  when onquest 64
+  turnin 64
 
 step Kobold diggers at Jangolode Mine
   kill 1236 x4 quest 92745.1

@@ -1,10 +1,10 @@
 guide lions-road/alliance/human-solo/northshire
 title Lion's Road 3.0 - Northshire Abbey
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 4
+version 5
 faction Alliance
 race Human
-levels 1-6
+levels 1-5
 zone Elwynn Forest
 next lions-road/alliance/human-solo/elwynn
 
@@ -147,9 +147,6 @@ step Milly's crates and Garrick's shack
   collect 11119 x8 quest 3904.1
   collect 182 quest 6.1
 
-step The last bandits at the vineyard
-  level 5 grind 38
-
 step The vineyard manifest
   turnin 3904
   accept 3905
@@ -158,12 +155,24 @@ step Brother Neals and Willem at the gate
   turnin 3905
   turnin 6
 
+step McBride on the way out
+  when turnedin 21
+  when level>=4
+  accept 96627
+
 step A bed in Goldshire
   accept 2158
 
 step The trail towards Goldshire
   when onquest 91772
   interact 563442 quest 91772.1
+
+step Sam's campfire
+  when onquest 96627
+  turnin 96627
+  accept 95998
+  complete 95998 -- Sit beside Sam's campfire until you gain Boosted Rest.
+  turnin 95998
 
 step Marshal Dughan
   turnin 54

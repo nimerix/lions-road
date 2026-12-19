@@ -1,10 +1,10 @@
 guide lions-road/alliance/solo-starts/dolanaar
 title Dolanaar and the Teldrassil glades
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 6
+version 7
 faction Alliance
 race NightElf
-levels 6-10
+levels 5-10
 zone Teldrassil
 next lions-road/alliance/solo-starts/shadow-voyage
 
@@ -17,6 +17,9 @@ step Dolanaar
   turnin 2159
   sethome "Dolanaar"
   turnin 96630
+  accept 96606
+  complete 96606 -- Sit beside Lyreena's campfire until you gain Boosted Rest.
+  turnin 96606
   turnin 5622 only Priest
   accept 475
   accept 997
@@ -45,10 +48,10 @@ step Tallonkai's dresser
   collect 8048 quest 2438.1
 
 step Fangs, feathers, silk and pelts
-  collect 3409 x3 quest 488.1
-  collect 3411 x3 quest 488.2
-  collect 3412 x3 quest 488.3
-  collect 280087 x6 quest 87288.1
+  collect 3409 x3 quest 488.1 npc 2042 @62.11,60.10 era
+  collect 3411 x3 quest 488.2 npc 1995 @63.03,64.17 era
+  collect 3412 x3 quest 488.3 npc 1998 @60.23,59.51 era
+  collect 280087 x6 quest 87288.1 npc 2042 @62.11,60.10 era
 
 step Zenn's trophies
   label zennreturn
@@ -59,6 +62,9 @@ step Dolanaar hand-ins
   turnin 476
   accept 483
   turnin 2438
+  accept 2459
+  accept 99046
+  accept 98391
   accept 932
   turnin 87288
   accept 487
@@ -75,7 +81,7 @@ step Denalan at Lake Al'Ameth
   accept 919
 
 step Timberlings around the lake
-  collect 5168 x8 quest 918.1
+  collect 5168 x8 quest 918.1 npc 2022 @60.77,65.94 era
   collect 5169 x12 quest 919.1
   tip Seeds drop from the timberlings; sprouts grow at the water's edge.
 
@@ -84,8 +90,19 @@ step Denalan's seeds
   turnin 919
   accept 922
 
+step The mystics north of Starbreeze Village
+  kill 7235 x7 quest 2459.1 @68.85,52.35 era
+  tip Pull the guards away from Ferocitas before taking the necklace.
+
+step Ferocitas and the missing jewel
+  collect 8050 quest 2459.2 @69.37,53.41 era -- Loot Ferocitas and open the Gnarlpine Necklace.
+
 step Lord Melenas in Fel Rock
   collect 5221 quest 932.1
+
+step Tallonkai on the way to the west road
+  turnin 2459
+  turnin 932
 
 step Gnarlpine ambushers on the Darnassus road
   kill 2152 x6 quest 487.1
@@ -114,19 +131,24 @@ step The Ban'ethil Barrow Den
 step The remaining charm
   collect 8363 quest 2541.1
 
+step Fangs in the lower chambers
+  collect 5220 x15 quest 490.1 npc 2010 @44.33,57.46 era
+  tip Loot shamans and augurs as you clear a path to Rageclaw.
+
 step Oben's fallen body
   label oben
   turnin 2541
   accept 2561
+  tip Clear the room a pull at a time before you approach Rageclaw.
   kill 7318 quest 2561.1
   use 8149 @45.53,58.58 map 1438 era -- Use the charm on Rageclaw's body before returning to Oben.
   turnin 2561
 
+step The strange plant south of the den
+  accept 930
+
 step The Pools of Arlithrien
   collect 5645 quest 933.1
-
-step Gnarlpine fangs
-  collect 5220 x15 quest 490.1
 
 step Shayla's bounty
   label fangsdone
@@ -135,25 +157,114 @@ step Shayla's bounty
 step Fel cones
   collect 3418 x3 quest 489.1
 
-step Elder nightsabers before returning to Dolanaar
-  when level<10
-  level 10 grind 2033
-  tip Leave as soon as the Dolanaar hand-ins and Zenn's cones cover the rest of level 9.
+step Sister Aquinne in Darnassus
+  zone Darnassus
+  enter "Darnassus"
+  turnin 98391
+  accept 2519
+
+step The Temple of the Moon
+  zone Darnassus
+  turnin 2519
+
+step The sentinel owls
+  when level<9
+  zone Darnassus
+  accept 98067
+
+step The bank on the way north
+  when onquest 98067
+  zone Darnassus
+  use 279378 quest 98067.2 @41.04,43.55 era -- Place the owl at the bank.
+
+step Rellian in the Cenarion Enclave
+  zone Darnassus
+  turnin 922
+  accept 923
+
+step Owls on the way out of Darnassus
+  when onquest 98067
+  zone Darnassus
+  use 279378 quest 98067.1 @33.39,16.77 era -- At the entrance to the depths.
+  use 279378 quest 98067.3 @66.46,15.35 era -- At the inn on the Craftsmen's Terrace.
+  use 279378 quest 98067.4 @89.14,34.76 era -- By the city gate.
+
+step Back through the gates
+  zone Teldrassil
+  enter "Teldrassil"
+
+step Eralya on the glade road
+  tip Take the north fork to Eralya, then head east along the trees to Dolanaar.
+  turnin 99046
+  accept 99047
+
+step Trampling timberlings east of the fork
+  collect 5170 x5 quest 923.1 npc 2027 @41.85,41.79 era
+  tip Work along the south end of the grove. Save the tumors for your trip back to Darnassus.
 
 step Dolanaar again
   label dolanaarreturn
   turnin 487
   turnin 933
-  turnin 932
+  accept 7383
+  turnin 483
   train class optional
 
-step Bearmantle before Zenn's cones
-  turnin 483
+step Byancie and the shops beside her
+  turnin 99047
+  accept 99050
+  buy 3371 npc 3614
+  buy 159 npc 3608
+
+step Zenn on the road to Lake Al'Ameth
   turnin 489
 
-step Level 10 if the hand-ins left you short
-  when level<10
-  level 10 grind 2033 -- Hunt Elder Nightsabers northwest of Dolanaar.
+step Denalan at the lakeshore
+  turnin 930
+
+step Lashers along the south shore
+  collect 286017 x6 quest 99050.1 npc 275703 @51.59,72.95 era
+
+step Byancie's medicine
+  turnin 99050
+  accept 99073
+
+step The return to Eralya
+  turnin 99073
+
+step The Oracle Glade moonwell
+  collect 18151 quest 7383.1 @38.44,34.06 era
+  accept 937
+
+step Harpies south of the glade
+  collect 5204 x6 quest 937.1 npc 2015 @37.32,43.68 era
+  tip Stay on the south path. Leave the matriarchs to the north alone.
+
+step Arynia at the moonwell
+  turnin 937
+
+step Tumors for Rellian
+  when level<9.90
+  when complete 923
+  zone Darnassus
+  enter "Darnassus"
+  turnin 923
+
+step The owls for Dalia
+  when complete 98067
+  zone Darnassus
+  turnin 98067
+
+step Hearth from the glade
+  when bound "Dolanaar"
+  when !cooldown item 6948
+  hearth "Dolanaar"
+
+step Corithras at Dolanaar
+  zone Teldrassil
+  enter "Teldrassil"
+  turnin 7383
+  accept 935
 
 step Class callers in Dolanaar
   accept 5925 only Druid

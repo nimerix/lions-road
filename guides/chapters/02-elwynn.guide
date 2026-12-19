@@ -1,10 +1,10 @@
 guide lions-road/alliance/human-solo/elwynn
 title Goldshire and eastern Elwynn
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 5
+version 6
 faction Alliance
 race Human
-levels 6-11
+levels 5-11
 zone Elwynn Forest
 next lions-road/alliance/human-solo/westfall-farms
 
@@ -66,7 +66,9 @@ step Tommy Joe at the river
 
 step Two deliveries at Stonefield Farm
   turnin 111
+  accept 107
   turnin 86
+  accept 88
   accept 84
 
 step Billy's necklace lead
@@ -113,9 +115,15 @@ step Dughan's book collection
 step William Pestle at the inn
   turnin 60
   accept 61
+  turnin 107
+  accept 112
 
 step Return to Jason
   turnin 99131
+
+step Kelp on the south shore of Crystal Lake
+  collect 1256 x4 quest 112.1 npc 285 @55.17,66.14 era
+  tip Follow the water east towards the Tower of Azora.
 
 step The Tower of Azora
   accept 91723
@@ -179,20 +187,33 @@ step The last prowlers and bears
 step Guard Thomas's report
   turnin 52
   turnin 71
+
+step The letter for Marshal Dughan
   accept 39
 
 step Eastvale deliveries
   turnin 5545
   turnin 83
 
-step The eastern tree line
-  level 10 grind 118
-
 step The east road to Redridge
   zone Redridge Mountains
   enter "Redridge Mountains"
   getfp "Lakeshire"
   tip Learning the flight here saves the walk from Westfall later.
+
+step Princess on the way back from Lakeshire
+  when onquest 88
+  when level>=9
+  when level<9.55
+  zone Elwynn Forest
+  enter "Elwynn Forest"
+  collect 1006 quest 88.1 npc 330 @69.66,79.25 era
+  tip Pull Princess and her escort away from the Defias. Skip this step if you cannot take the group.
+
+step Leave the collar if you passed the farm
+  when onquest 88
+  when !complete 88
+  abandon 88
 
 step Return to Goldshire
   hearth "Goldshire"
@@ -204,9 +225,42 @@ step Back at the Lion's Pride
   accept 239
   accept 109 npc 240
   accept 1097 npc 514
-  train class optional
+  turnin 112
+
+step William's potion for Maybell
+  when level<10
+  when turnedin 112
+  accept 114
+
+step The Maclure farm
+  when onquest 114
+  turnin 114
+  tip Head west to the Stonefields if you have the collar or still need level 10.
+
+step Ma Stonefield on the west road
+  when complete 88
+  turnin 88
+
+step Deputy Rainer if you need level 10
+  when level<10
+  when onquest 239
+  zone Elwynn Forest
+  turnin 239
+  accept 11
+
+step Riverpaws on the west road
+  when onquest 11
+  collect 782 x8 quest 11.1
+  tip Fight at the edge of the camps. Avoid Hogger.
+
+step The bounty for Deputy Rainer
+  when onquest 11
+  turnin 11
+  tip Return to Goldshire for class training. Use your Hearthstone if it is ready.
 
 step The Goldshire trainers
+  zone Elwynn Forest
+  train class optional
   accept 1638 npc 913 only Warrior
   accept 1685 only Warlock
   accept 94774 only Priest
@@ -331,15 +385,3 @@ step The dock house at Jerod's Landing
   enter "Elwynn Forest"
   collect 7675 quest 2206.1 -- Pick the Defias Dockmaster's pocket from stealth.
   tip Mathias takes the schedule on your next Stormwind visit.
-
-step Westbrook Garrison
-  zone Elwynn Forest
-  enter "Elwynn Forest"
-  turnin 239
-  accept 11
-
-step Riverpaw camps below the garrison
-  collect 782 x8 quest 11.1
-
-step Westbrook and the road into Westfall
-  turnin 11

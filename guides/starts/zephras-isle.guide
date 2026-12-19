@@ -1,7 +1,7 @@
 guide lions-road/alliance/solo-starts/zephras-isle
 title Lion's Road 3.0 - Zephras Isle
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 5
+version 6
 faction Alliance
 race Skyborne
 levels 1-10
@@ -49,6 +49,13 @@ step Halaan Hawk-Eye
   talk 257554 quest 94414.1
   turnin 94414
 
+step Myriaal by the watchtower
+  accept 92474
+
+step The watchtower in Thendal Grove
+  complete 92474 -- Use Walk on Air as you jump from the top of the watchtower.
+  turnin 92474
+
 step Dalia and Falorne
   accept 93552
   accept 92597
@@ -93,6 +100,8 @@ step Back in Thendal
   turnin 92463
   turnin 92597
   turnin 92469
+
+step A message from Rorian
   accept 92471
 
 step Aetheen and Valreaa
@@ -150,6 +159,9 @@ step Shen'dar Village
 
 step Raan Wildwind
   turnin 96638
+  accept 96101
+  complete 96101 -- Sit beside Raan's campfire until you gain Boosted Rest.
+  turnin 96101
 
 step Windshaper seers west of the village
   kill 257532 x6 quest 94413.1
@@ -325,8 +337,45 @@ step Elaadrin Evengale
   turnin 99260
   accept 92840
 
-step Level 10 for the class quests
-  level 10 grind 251707 -- Hunt Ornery Galestriders around Windfield Orchard.
+step Quel'ana before the formations
+  only Hunter
+  when level>=10
+  accept 94978
+
+step Windstone Formations west of Valanaar
+  use 254584 quest 92840.1 @48.6,68.5 live -- Use the Index Esoteria on six Windstone Formations.
+
+step The crawler on the way back
+  only Hunter
+  when onquest 94978
+  use 267272 quest 94978.1 @53.33,60.55 live -- Tame the Windsong Crawler with the rod.
+
+step Elaadrin Evengale
+  turnin 92840
+  accept 92860
+
+step Valennia Stormfist
+  turnin 92860
+
+step Tower defense
+  accept 93320
+  turnin 93320
+  accept 92642
+  accept 92645
+
+step The Al'Aketh camp
+  kill 254596 x4 quest 92642.1
+  kill 270201 x8 quest 92642.2
+  tip Pull the healers separately before moving in for Belguilos.
+
+step Commander Belguilos
+  kill 252666 quest 92645.1
+
+step Back at Yorana's tower
+  turnin 92645
+  turnin 92642
+
+step Class training in Valanaar
   train class
 
 step Warrior: Seena Skybreaker
@@ -352,10 +401,8 @@ step Druid: Urs'endris
   turnin 94006
   accept 94638
 
-step Windstone Formations west of Valanaar
-  use 254584 quest 92840.1 @48.6,68.5 live -- Use the Index Esoteria on six Windstone Formations.
-
 step Hunter: a Windsong Crawler
+  when !complete 94978
   only Hunter
   use 267272 quest 94978.1 @53.33,60.55 live -- Tame the Windsong Crawler with the rod.
 
@@ -386,11 +433,6 @@ step Hunter: Quel'dora Quickgale
   only Hunter
   turnin 94050
   task "Use Tame Beast on a beast of your level or lower to keep it as your pet."
-
-step Unfinished Windstone Formations
-  when onquest 92840
-  when !complete 92840
-  interact 697118 quest 92840.1 -- Use the Index Esoteria on the remaining formations.
 
 step Mage: the Wind-Infused Bough
   only Mage
@@ -423,10 +465,3 @@ step Warrior: Seena Skybreaker
 step Druid: Urs'endris
   only Druid
   turnin 94638
-
-step Elaadrin Evengale
-  turnin 92840
-  accept 92860
-
-step Valennia Stormfist
-  turnin 92860

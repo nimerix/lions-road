@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/loch-modan
 title The Deeprun Tram and Loch Modan
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 7
+version 8
 faction Alliance
 levels 13-16
 zone Stormwind City
@@ -33,14 +33,17 @@ step The road out of Ironforge
   enter "Dun Morogh"
 
 step Gol'Bolar Quarry
+  when !turnedin 433
   accept 432
   accept 433
 
 step Rockjaws in the quarry
+  when !turnedin 433
   kill 1115 x6 quest 432.1
   kill 1117 x10 quest 433.1
 
 step The quarry foremen
+  when !turnedin 433
   turnin 432
   turnin 433
 

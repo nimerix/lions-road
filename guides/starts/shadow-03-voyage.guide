@@ -1,7 +1,7 @@
 guide lions-road/alliance/solo-starts/shadow-voyage
 title Darnassus, Auberdine and the boat to Stormwind
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 5
+version 6
 faction Alliance
 race NightElf
 levels 10-11
@@ -26,6 +26,8 @@ step Class trainers in Darnassus
   turnin 5629 only Priest
   turnin 6103 only Hunter
   turnin 922
+  turnin 923
+  turnin 935
   train class optional
 
 step Hearth to Dolanaar for Vorlus
