@@ -1,32 +1,95 @@
 guide lions-road/alliance/human-solo/arathi-cove
-title Alterac and Faldir's Cove
+title The Southshore road and Witherbark Village
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 7
+version 8
 faction Alliance
-levels 35-37
+levels 34-36
 zone Stranglethorn Vale
 next lions-road/alliance/human-solo/swamp
 
 step Booty Bay contracts
-  accept 606
+  zone Stranglethorn Vale
   train class optional only Rogue
 
-step The haunted island elementals
-  collect 3923 x6 quest 601.1
+step The baron's bracer order on your return
+  when level>=35
+  when turnedin 578
+  zone Stranglethorn Vale
+  accept 601
 
-step Snapjaw crocolisks
-  collect 4104 x5 quest 577.1
+step Darkshire for the north shore
+  when level>=35
+  when onquest 601
+  when !complete 601
+  zone Stranglethorn Vale
+  goto 27.53,77.67 "Booty Bay flight master" era
+  fly "Darkshire"
+
+step The north road to the island
+  when zone "Duskwood"
+  when onquest 601
+  zone Duskwood
+  goto 44.50,87.51 "Road to Stranglethorn Vale" era
+  enter "Stranglethorn Vale"
+
+step The haunted island elementals
+  when level>=35
+  when onquest 601
+  zone Stranglethorn Vale
+  collect 3923 x6 quest 601.1 npc 691 @19.94,21.61 era
+  tip Pull one at a time from the northwest shore. Skip if the elementals won't split.
 
 step Booty Bay hearth
+  label islandhearth
+  when level>=35
+  when onquest 601
+  when bound "Booty Bay"
+  when has 6948
   when !cooldown item 6948
+  zone Stranglethorn Vale
   hearth "Booty Bay"
 
-step Drizzlik and the baron
-  turnin 577
+step Back to Darkshire if your hearthstone is cooling
+  when level>=35
+  when onquest 601
+  when !done islandhearth
+  when !subzone "Booty Bay"
+  zone Stranglethorn Vale
+  goto 40.81,4.19 "Road to Duskwood" era
+  enter "Duskwood"
+
+step Back to the tavern by gryphon
+  when zone "Duskwood"
+  when onquest 601
+  zone Duskwood
+  goto 77.59,44.38 "Darkshire flight master" era
+  fly "Booty Bay"
+
+step The water elemental bracers
+  when complete 601
+  zone Stranglethorn Vale
   turnin 601
   accept 602
 
+step Ironforge if you finished the foothills
+  when level<35
+  when turnedin 500
+  when turnedin 505
+  when turnedin 564
+  when !onquest 602
+  when !onquest 689
+  when !onquest 510
+  when !onquest 511
+  when !onquest 512
+  when !onquest 525
+  zone Stranglethorn Vale
+  goto 27.53,77.67 "Booty Bay flight master" era
+  fly "Ironforge"
+
 step The Southshore flight
+  skipto forge when zone "Ironforge"
+  zone Stranglethorn Vale
+  goto 27.53,77.67 "Booty Bay flight master" era
   fly "Southshore"
 
 step Magistrate Maleb in Southshore
@@ -38,24 +101,54 @@ step Darren's mountain lions
   zone Hillsbrad Foothills
   accept 564
 
+step Redpath's ogres if you missed them
+  when !turnedin 500
+  zone Hillsbrad Foothills
+  accept 500
+
+step Lions on the southern slopes of Alterac
+  when onquest 564
+  when level>=32
+  zone Hillsbrad Foothills
+  kill 2406 x8 quest 564.1 @38.80,24.62 era
+  kill 2407 x10 quest 564.2 @41.30,27.10 era
+  tip Hunt across the low hills north of Southshore. Stay on the west side of the road and out of the Syndicate camps.
+
+step Southshore crossroads
+  skipto pass when onquest 500
+  skipto pass when onquest 505
+  skipto pass when onquest 602
+  skipto darrow when level<35
+  zone Hillsbrad Foothills
+  goto 55.50,16.60 "Pass into the mountains" era
+
+step The lake road to Alterac
+  label pass
+  zone Hillsbrad Foothills
+  goto 55.50,16.60 "Pass into the mountains" era
+  enter "Alterac Mountains"
+
 step The mages of Dalaran
+  when onquest 602
   zone Alterac Mountains
   goto 16.40,91.10 "Follow Lordamere Lake north beyond the Dalaran guards" era
   turnin 602
   accept 603
 
-step The mountain lions
-  when onquest 564
-  zone Alterac Mountains
-  kill 2406 x8 quest 564.1 @29.68,84.71 era
-  kill 2407 x10 quest 564.2
-
-step The Syndicate camps east of the mountain lions
+step Footpads and thieves outside the southern camp
   when onquest 505
+  when level>=33
   zone Alterac Mountains
-  kill 2240 x12 quest 505.1 @48.34,79.29 era
   kill 2241 x8 quest 505.2 @46.56,81.49 era
-  tip Pull from the edge of the camp. Look for the Syndicate Documents as you go.
+  kill 2240 x12 quest 505.1 @48.34,79.29 era
+  tip Take singles from the west and north edges. Stay clear of the tents. Skip the rest if you would have to wait for respawns.
+
+step The outer slope below the Crushridge camp
+  when onquest 500
+  when level>=33
+  zone Alterac Mountains
+  collect 2843 x9 quest 500.1 npc 2252 @44.92,60.20 era
+  tip Pull single Crushridge Ogres. Avoid the brutes, the ruins and the Syndicate tents. Skip any missing bones after one pass up the slope.
 
 step The Syndicate Documents
   when level>=35
@@ -63,17 +156,24 @@ step The Syndicate Documents
   zone Alterac Mountains
   accept 510
   accept 511
-  tip Skip the documents if the table is too heavily guarded.
+  tip Pull the thieves, footpads and wizard away from the table one at a time. Skip the papers if you can't get a clear path.
 
 step The road south to Hillsbrad
   zone Hillsbrad Foothills
   goto 55.50,16.60 "Follow the road south toward Darrow Hill" era
 
 step The Darrow Hill yeti cave
+  label darrow
   when onquest 689
   zone Hillsbrad Foothills
   collect 4521 x5 quest 689.1 @43.05,32.91 era
   tip Loot the granite from the cave walls.
+
+step Knucklebones for Marshal Redpath
+  when level>=33
+  when complete 500
+  zone Hillsbrad Foothills
+  turnin 500
 
 step The magistrate on the way to the flight master
   when complete 505
@@ -94,7 +194,28 @@ step Darren on the way to the flight
   zone Hillsbrad Foothills
   turnin 564
 
+step Maleb's signet rings
+  when turnedin 510
+  when !turnedin 512
+  zone Hillsbrad Foothills
+  accept 512
+
+step The northern spies
+  when onquest 512
+  zone Alterac Mountains
+  goto 55.50,16.60 "Pass into the mountains" map 1424 era
+  enter "Alterac Mountains"
+  collect 3505 x7 quest 512.1 npc 2242 @56.61,46.96 era
+  tip Look for stealthed spies on the west side of Strahnbrad. Stay outside the buildings and away from the jailor. Leave any missing rings for later.
+
+step Maleb after the spies
+  when complete 512
+  zone Hillsbrad Foothills
+  enter "Hillsbrad Foothills"
+  turnin 512
+
 step Menethil from Southshore
+  when level>=35
   when turnedin 1248
   when !turnedin 1249
   zone Hillsbrad Foothills
@@ -130,10 +251,17 @@ step Ironforge from Southshore
   goto 49.44,52.10 "Southshore flight master" era
   fly "Ironforge"
 
+step Roetten in the Hall of Explorers
+  label forge
+  when onquest 1457
+  zone Ironforge
+  turnin 1457
+
 step The letter for Stormpike
   when onquest 514
   zone Ironforge
   turnin 514
+  accept 525
 
 step The king's memorial
   when onquest 689
@@ -166,29 +294,51 @@ step Quae near Go'Shek Farm
   turnin 659
 
 step The road patrol
+  when level>=36
+  when turnedin 659
   label pick-courier
   task "Hunt the courier and escort Kinelory" -- Check this task to take this route.
   note "If you skip this step, leave out the courier and Kinelory's escort."
   note "Watch for bodyguards near the courier. Skip the patrol if you cannot handle several enemies at once."
 
 step Quae's assignment
+  when level>=36
+  when turnedin 659
   when done pick-courier
   accept 658
 
-step The Witherbark villages
+step Witch doctors north of the huts
+  when onquest 691
   zone Arathi Highlands
-  collect 4503 x10 quest 691.1
-  collect 4522 x4 quest 691.2
-  collect 5040 quest 691.3
+  loop
+  goto 61.08,72.16 era
+  goto 64.42,71.74 era
+  goto 67.15,73.52 era
+  collect 4522 x4 quest 691.2 npc 2555
+  tip Stay north of the huts. Avoid Nimar the Slayer and Zalas Witherbark. Loot tusks as you go. Skip missing pouches at the last hut.
+
+step A knife at the edge of the village
+  when onquest 691
+  zone Arathi Highlands
+  collect 5040 quest 691.3 npc 2557 @66.95,79.12 era
+  tip Pull Shadow Hunters north onto cleared ground. Skip this if Zalas Witherbark is nearby or the hunters won't split. Stay out of the cave.
+
+step Tusks on the way out
+  when onquest 691
+  zone Arathi Highlands
+  collect 4503 x10 quest 691.1 npc 2554 @65.09,73.03 era
+  tip Loot axe throwers on the way out. Stay clear of Nimar the Slayer and Zalas Witherbark. Skip the rest at the road.
 
 step The Forsaken courier
+  when level>=36
   when onquest 658
   zone Arathi Highlands
   collect 4482 quest 658.1
-  tip Check the road near Go'Shek Farm. If the courier is gone or the group is too large, abandon the quest and go to Shards of Myzrael.
+  tip Check the road near Go'Shek Farm. If the courier is gone or the group is too large, skip the patrol and return to Refuge Pointe.
 
 step Quae and Kinelory
-  when onquest 658
+  when level>=36
+  when complete 658
   zone Arathi Highlands
   turnin 658
   accept 657
@@ -196,83 +346,32 @@ step Quae and Kinelory
   accept 660
 
 step Kinelory's patrol
+  when level>=36
   when onquest 660
   zone Arathi Highlands
   complete 660 @60.1,53.83 era -- Protect Kinelory as she scouts Go'Shek Farm and returns to Quae.
   turnin 660
   accept 661
 
-step Shards of Myzrael
-  zone Arathi Highlands
-  accept 642
-
-step Drywhisker Gorge
-  zone Arathi Highlands
-  collect 4435 x12 quest 642.1
-  turnin 642
-  accept 651
-
-step The circles of binding
-  zone Arathi Highlands
-  collect 4484 quest 651.2
-  collect 4485 quest 651.3
-
-step Refuge Pointe
+step Skuerto at Refuge Pointe with the order
+  when complete 691
   zone Arathi Highlands
   turnin 691
-  accept 693
 
-step The western circle and the inner binding stone
-  collect 4483 quest 651.1
-  turnin 651
-
-step The Boulderfist camp
+step The report for Farholde
+  when level>=36
   zone Arathi Highlands
-  collect 4525 quest 693.1
-
-step Highland fleshstalkers west of the ogre camp
-  zone Arathi Highlands
-  when level<37
-  level 37 grind 2561
-
-step Faldir's Cove
-  zone Arathi Highlands
-  tip The tunnel southwest of Stromgarde leads down to the cove.
-  accept 663
-  turnin 663
-  accept 665
-  accept 662
-  accept 664
-
-step The professor's dive
-  zone Arathi Highlands
-  complete 665 @33.87,80.6 era
-  turnin 665
-  accept 666
-
-step The two shipwrecks
-  zone Arathi Highlands
-  collect 4487 quest 662.1
-  collect 4489 quest 662.2
-  collect 4488 quest 662.3
-  collect 4490 quest 662.4
-  kill 2595 x10 quest 664.1
-  kill 2596 x3 quest 664.2
-  collect 4492 x10 quest 666.1
-
-step Return to the cove
-  zone Arathi Highlands
-  turnin 662
-  turnin 664
-  turnin 666
-  accept 668
-  turnin 668
-  accept 669
-
-step Refuge Pointe
-  zone Arathi Highlands
-  turnin 693
   accept 95315
+
+step Refuge Pointe flight master
+  zone Arathi Highlands
+  goto 45.79,46.13 "Refuge Pointe flight master" era
+
+step Southshore for Stormpike
+  when onquest 525
+  when !onquest 661
+  zone Arathi Highlands
+  fly "Southshore"
 
 step The Southshore flight
   when onquest 661
@@ -283,8 +382,12 @@ step Phin Odelic
   zone Hillsbrad Foothills
   turnin 661
 
+step Stormpike's letter on the return through town
+  when onquest 525
+  zone Hillsbrad Foothills
+  turnin 525
+
 step Southshore flight master
-  when done pick-courier
   when zone "Hillsbrad Foothills"
   zone Hillsbrad Foothills
   goto 49.44,52.10 "Southshore flight master" era

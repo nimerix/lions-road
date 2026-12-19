@@ -4,7 +4,7 @@ levels 41-43
 zone Tanaris
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 6
+version 7
 next lions-road/alliance/human-solo/badlands
 
 step Steamwheedle's eastern dock
@@ -63,9 +63,103 @@ step The wharfmaster and Fimbo
 
 step Farholde Keep
   turnin 95059
+  accept 94877
+  accept 94879
+  accept 94881
+
+step Twilight cultists on the way into Sunnyglade
+  along until ruins
+  collect 266424 x5 quest 94879.1 @48.12,47.25 live
+  kill 254560 x8 quest 94877.2
+  kill 256798 x8 quest 94877.3
+  collect 266425 x25 quest 94881.1
+
+step Fuzzle on the edge of Sunnyglade
+  accept 94961
+
+step Finger bones on the way north
+  along until ruins
+  collect 267073 x20 quest 94961.1
+
+step Elbrim's farm
+  accept 94829
+  tip Loot shadowmancers and neophytes on the way. Take Elbrim's quest before clearing the raiders.
+
+step Sunnyglade ruins
+  label ruins
+  kill 256952 x8 quest 94877.1
+  collect 266148 x5 -- The Twilight Raiders carry the farmers' mementos.
+  kill 254560 x8 quest 94877.2
+  kill 256798 x8 quest 94877.3
+  collect 266424 x5 quest 94879.1 @46.18,48.01 live
+  collect 266425 x25 quest 94881.1 optional
+  collect 267073 x20 quest 94961.1 optional
+  tip Loot charms and finger bones while clearing the ruins. Leave any missing drops behind when you head to Claire.
+
+step Apprentice Claire
+  accept 95642
+  accept 95643
+
+step Caves below Sunnyglade
+  use 269990 quest 95642.1 @47.68,49.94 live -- Absorb magic from the ritual circles and cultists.
+  kill 261711 x5 quest 95643.1 @48.07,50.69 live
+  kill 262169 x5 quest 95643.2 @47.30,49.97 live
+
+step Apprentice Claire
+  turnin 95642
+  turnin 95643
+
+step Fuzzle if you have the bones
+  when complete 94961
+  zone Riverglades
+  turnin 94961
+
+step Fuzzle's treasure
+  when turnedin 94961
+  zone Riverglades
+  accept 94963
+
+step The western bridge
+  when onquest 94963
+  zone Riverglades
+  complete 94963 @41.60,47.70 live -- Follow Fuzzle to his buried treasure, clearing cultists ahead of him.
+
+step The treasure by the bridge
+  when complete 94963
+  zone Riverglades
+  turnin 94963
+
+step The graveyard on the way back to Elbrim
+  interact 621813 quest 94829.1 -- Leave a memento in each patch of loose soil.
+
+step Elbrim's farm
+  turnin 94829
+  accept 94858
+
+step The family barn
+  collect 266251 quest 94858.1 @53.68,44.84 live
+  collect 266252 quest 94858.2 @53.54,44.95 live
+
+step Farmer Elbrim
+  turnin 94858
+
+step The reports at Farholde
+  turnin 94879
+  turnin 94877
+
+step Ashe if you have the charms
+  when complete 94881
+  zone Riverglades
+  turnin 94881
+
+step Ashe's soulstone
+  when turnedin 94881
+  zone Riverglades
+  accept 94907
+
+step The keep before the western front
   accept 94886
   accept 95329
-  accept 94907
   accept 96009
   accept 95561
 
@@ -77,8 +171,34 @@ step Farholde's orchard
 step The coyote grounds
   collect 271432 x3 quest 95913.1 @52.52,80.61 live
 
+step Curly at the fallen tree
+  tip Watch for Ghostmaw and Mad Marrius along the river. Leave the water if either approaches.
+  accept 94857
+
 step Turner's Logging Camp
   collect 271877 x10 quest 96009.1 @39.56,62.22 live
+
+step Curly's report
+  when onquest 94857
+  zone Riverglades
+  turnin 94857
+
+step Hurley at the logging camp
+  when turnedin 94857
+  zone Riverglades
+  tip Skip the escort if Ghostmaw or Mad Marrius is on the river.
+  accept 94861
+
+step Hurley's rescue
+  when onquest 94861
+  zone Riverglades
+  tip Stay with Hurley through both pairs of crocolisks. Avoid Ghostmaw and Mad Marrius.
+  complete 94861 @46.10,71.02 live -- Stay with Hurley until Curly is safe.
+
+step Back to Hurley
+  when complete 94861
+  zone Riverglades
+  turnin 94861
 
 step Gelinda's claim
   accept 95792
@@ -107,6 +227,8 @@ step Twilight patrols on the way to the conduit
   kill 256799 x8 quest 94889.3
 
 step The twilight conduit
+  when onquest 94907
+  zone Riverglades
   use 268646 quest 94907.1 @26.61,47.77 live -- Summon the thrall at the conduit and use the soulstone on it.
   tip Take the patrols on the way in. Free scouts as you work north toward the mine.
 
@@ -185,8 +307,12 @@ step Farholde Keep
   turnin 96009
   turnin 95913
   accept 95961
-  turnin 94907
   turnin 95066
+
+step Ashe after the conduit
+  when complete 94907
+  zone Riverglades
+  turnin 94907
 
 step Supplies for Brother Lowley
   when has 4338 x20

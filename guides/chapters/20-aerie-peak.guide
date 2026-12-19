@@ -4,7 +4,7 @@ levels 43-44
 zone Loch Modan
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 5
+version 6
 next lions-road/alliance/human-solo/lost-rigger
 
 step Ironforge
@@ -25,6 +25,10 @@ step The Southshore magistrate
   accept 537
   accept 512
   accept 500
+
+step Brother Nimetz's introduction if you have it
+  when onquest 95786
+  zone Hillsbrad Foothills
   turnin 95786
 
 step North road to Alterac

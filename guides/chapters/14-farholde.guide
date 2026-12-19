@@ -1,11 +1,16 @@
 guide lions-road/alliance/human-solo/farholde
-title Farholde and the Riverglades farms
+title Farholde and the return to Arathi
 levels 37-39
 zone Redridge Mountains
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 6
+version 7
 next lions-road/alliance/human-solo/gurubashi
+
+step Before the pass to Farholde
+  zone Redridge Mountains
+  level 37
+  tip Leave the pass until 37. From 35, check the Harborage for Magtoor and Karana's quests. At 36, Biggs has the caravan search after the wildlife hunt.
 
 step The northern Redridge pass
   goto 46.74,14.82 "Pass to the Riverglades"
@@ -23,14 +28,19 @@ step Farholde Keep
   accept 95943
   accept 95156
   turnin 95148
-  turnin 95315
-  turnin 94929
-  accept 94877
   accept 94613
-  accept 94879
-  accept 94881
   accept 95330
   accept 95603
+
+step Nials's report from Arathi
+  when onquest 95315
+  zone Riverglades
+  turnin 95315
+
+step The shipment from the swamp
+  when onquest 94929
+  zone Riverglades
+  turnin 94929
 
 step The belfry
   kill 262037 x5 quest 95603.1
@@ -71,48 +81,63 @@ step Escort back to the stables
 
 step Mudfins along the river
   along until mudfin
-  kill 258574 x8 quest 94614.1 @50.13,79.55 live
-  kill 258573 x8 quest 94614.2
-
-step Curly at the fallen tree
-  accept 94857
+  kill 258574 x8 quest 94614.1 @52.36,78.91 live
+  kill 258573 x8 quest 94614.2 @48.34,75.71 live
 
 step Turner's logging camp
+  tip Avoid Ghostmaw and Mad Marrius on the river.
   turnin 95330
-  accept 94842
   accept 94931
-  turnin 94857
-  accept 94861
 
-step Hurley's rescue
-  tip Stay with Hurley through both pairs of crocolisks. Gather shells and heads after the rescue.
-  complete 94861 @46.10,71.02 live -- Stay with Hurley until Curly is safe.
-  turnin 94861
+step Turner's supplies at 38
+  when level>=38
+  zone Riverglades
+  accept 94842
 
-step Crawfish and Mudfin heads along the river
+step Crawfish along the river
+  when level>=38
+  when onquest 94842
   along until mudfin
-  collect 266157 x4 quest 94842.1 npc 258588 @44.31,67.02 live
-  collect 267266 x8 quest 94842.3
+  collect 266157 x4 quest 94842.1 npc 258588 @53.46,80.50 live
+
+step Mudfin heads along the river
+  when onquest 94842
+  along until mudfin
+  collect 267266 x8 quest 94842.3 npc 258574 @52.36,78.91 live
 
 step Through the pasture to Robbie
+  when onquest 94842
   along until pasture
   collect 266156 x4 quest 94842.2 @45.50,80.15 live
 
 step Robbie and Eleanor Holmsby
+  tip Check the river for Ghostmaw and Mad Marrius before crossing.
   accept 94923
   accept 94999
 
 step Mudfin riverbank
   label mudfin
   collect 266884 quest 94923.1 @49.28,78.65 map 2548 live
-  kill 258574 x8 quest 94614.1 @50.13,79.55 live
-  kill 258573 x8 quest 94614.2
-  collect 267266 x8 quest 94842.3
-  collect 266157 x4 quest 94842.1 npc 258588 @50.29,76.71 live
-  tip Loot heads from both kinds of Mudfin as you look for the hat.
+  kill 258574 x8 quest 94614.1 @52.36,78.91 live
+  kill 258573 x8 quest 94614.2 @48.34,75.71 live
+  tip Loot both kinds of Mudfin for the hat. Leave the water if Ghostmaw or Mad Marrius approaches.
+
+step Mudfin heads at the crossing
+  when onquest 94842
+  zone Riverglades
+  collect 267266 x8 quest 94842.3 npc 258574 @52.36,78.91 live
+  tip Skip missing heads on the way out. Stay away from Ghostmaw and Mad Marrius.
+
+step Last shells near the crossing
+  when level>=38
+  when onquest 94842
+  zone Riverglades
+  collect 266157 x4 quest 94842.1 npc 258588 @53.46,80.50 live
+  tip Stay clear of Ghostmaw and Mad Marrius. Skip missing shells once you reach the pasture.
 
 step Finish in the pasture on the way back to Robbie
   label pasture
+  when onquest 94842
   collect 266156 x4 quest 94842.2 @45.50,80.15 live
 
 step Robbie's hat
@@ -132,81 +157,119 @@ step Southern Watch
   turnin 94678
 
 step The lumber camp
-  turnin 94842
   turnin 94931
+
+step The supplies for Turner
+  when complete 94842
+  turnin 94842
   accept 94843
 
 step Tree planting
+  when onquest 94843
   use 266161 quest 94843.1 @38.32,61.24 live -- Plant five saplings around the camp.
 
 step Halligan Turner
+  when complete 94843
   turnin 94843
 
 step Foreman's crate
   collect 271620 quest 95943.1 @51.14,57.20 live
 
-step Twilight cultists on the way into Sunnyglade
-  along until ruins
-  collect 266424 x5 quest 94879.1 @48.12,47.25 live
-  kill 254560 x8 quest 94877.2
-  kill 256798 x8 quest 94877.3
-  collect 266425 x25 quest 94881.1
+step Sleebo on the east side of the marsh
+  zone Riverglades
+  accept 96063
+  tip Stay south of Rog'mar. Go east across the hunting grounds and approach Sleebo from the south.
 
-step Fuzzle on the edge of Sunnyglade
-  accept 94961
+step The carcass by Terral's Watch
+  zone Riverglades
+  accept 95983
 
-step Finger bones on the way north
-  along until ruins
-  collect 267073 x20 quest 94961.1
+step Watcher Cornelius
+  turnin 95983
+  accept 94924
+  accept 94925
+  accept 95984
 
-step Elbrim's farm
-  accept 94829
-  tip Loot shadowmancers and neophytes on the way. Take Elbrim's quest before clearing the raiders.
+step The hunting grounds by the watch
+  kill 259052 x12 quest 94924.1 @57.15,63.17 live
+  collect 271778 quest 95984.1 npc 263348 @54.78,59.45 live
+  collect 266888 x8 quest 94925.1 npc 259054 @60.99,57.63 live
+  collect 272004 x8 quest 96063.1 @61.84,60.75 live
+  tip Loop west, then north. Both patriarchs and huntresses drop hides. Avoid Ombassa and Komuk. Leave missing hides behind when you reach the watch.
 
-step Sunnyglade ruins
-  label ruins
-  kill 256952 x8 quest 94877.1
-  collect 266148 x5 -- The Twilight Raiders carry the farmers' mementos.
-  kill 254560 x8 quest 94877.2
-  kill 256798 x8 quest 94877.3
-  collect 266424 x5 quest 94879.1 @46.18,48.01 live
-  collect 266425 x25 quest 94881.1
-  collect 267073 x20 quest 94961.1
+step The poachers for Cornelius
+  when complete 94924
+  turnin 94924
 
-step Apprentice Claire
-  accept 95642
-  accept 95643
+step The hides at Terral's Watch
+  when complete 94925
+  turnin 94925
 
-step Caves below Sunnyglade
-  use 269990 quest 95642.1 @47.68,49.94 live -- Absorb magic from the ritual circles and cultists.
-  kill 261711 x5 quest 95643.1 @48.07,50.69 live
-  kill 262169 x5 quest 95643.2 @47.30,49.97 live
+step The strider for Cornelius
+  when complete 95984
+  turnin 95984
 
-step Apprentice Claire
-  turnin 95642
-  turnin 95643
+step Cornelius and the trainees
+  when turnedin 94924
+  zone Riverglades
+  accept 95064
+  accept 95426
 
-step Fuzzle
-  turnin 94961
-  accept 94963
+step Sleebo on the way north
+  when complete 96063
+  zone Riverglades
+  turnin 96063
+  accept 96067
 
-step The western bridge
-  complete 94963 @41.60,47.70 live -- Follow Fuzzle to his buried treasure, clearing cultists ahead of him.
-  turnin 94963
+step Sleebo's machine
+  when onquest 96067
+  zone Riverglades
+  kill 263369 quest 96067.1 @68.25,48.68 live
+  turnin 96067
 
-step The graveyard on the way back to Elbrim
-  interact 621813 quest 94829.1 -- Leave a memento in each patch of loose soil.
+step The east road around Rog'mar
+  when onquest 95064
+  zone Riverglades
+  goto 68.15,48.57 "North past Sleebo, then west to avoid the level 55 grunts" live
 
-step Elbrim's farm
-  turnin 94829
-  accept 94858
+step Supply crates on the northern edge
+  when onquest 95426
+  along until trainees
+  collect 274975 x8 quest 95426.1 @60.25,32.10 live
 
-step The family barn
-  collect 266251 quest 94858.1 @53.68,44.84 live
-  collect 266252 quest 94858.2 @53.54,44.95 live
+step Trainees on the far north side
+  label trainees
+  when onquest 95064
+  zone Riverglades
+  kill 256749 x12 quest 95064.1 @60.68,32.14 live
+  tip Pull north one at a time. Loot the crates you clear. Skip the rest if Mosh'gra is nearby or if the trainees are packed together.
 
-step Farmer Elbrim
-  turnin 94858
+step The last supply crates
+  when onquest 95426
+  zone Riverglades
+  collect 274975 x8 quest 95426.1 @60.25,32.10 live
+  tip Check the crates behind the trainees you cleared. Skip any that would take you deeper into camp.
+
+step Southeast to the marsh
+  when onquest 95064
+  zone Riverglades
+  goto 68.15,48.57 "Go east before turning south to avoid the grunts" live
+
+step The trainees for Cornelius
+  when complete 95064
+  zone Riverglades
+  turnin 95064
+
+step Any crates for Cornelius
+  when complete 95426
+  zone Riverglades
+  turnin 95426
+
+step The report for Demar
+  when turnedin 95064
+  when turnedin 95426
+  zone Riverglades
+  accept 95066
 
 step Wheeler's Grange
   turnin 94614
@@ -214,15 +277,141 @@ step Wheeler's Grange
 step Farholde Keep
   turnin 95943
   turnin 95156
-  turnin 94879
-  turnin 94881
-  turnin 94877
+
+step Demar at Farholde
+  when onquest 95066
+  zone Riverglades
+  turnin 95066
+
+step Refuge Pointe for the gorge and the cove
+  skipto port when level<38
+  skipto port when turnedin 668
+  zone Riverglades
+  goto 60.59,81.57 "Farholde flight master" live
+  fly "Refuge Pointe"
+
+step Shards of Myzrael
+  when level>=38
+  zone Arathi Highlands
+  accept 642
+
+step Drywhisker Gorge
+  when level>=38
+  zone Arathi Highlands
+  collect 4435 x12 quest 642.1 npc 2572 @76.23,42.48 era
+  tip Loot the kobolds as you climb toward the cave. Stay clear of Geomancer Flintdagger. Skip the shards if the cave is crowded.
+
+step The shards at the back of the cave
+  when level>=38
+  when complete 642
+  zone Arathi Highlands
+  turnin 642
+  accept 651
+
+step The circles of binding
+  when level>=38
+  when onquest 651
+  zone Arathi Highlands
+  collect 4484 quest 651.2
+  collect 4485 quest 651.3
+
+step Skuerto back at Refuge Pointe
+  when level>=38
+  when turnedin 691
+  zone Arathi Highlands
+  accept 693
+
+step The western circle and the inner binding stone
+  when level>=38
+  when onquest 651
+  zone Arathi Highlands
+  collect 4483 quest 651.1
+  turnin 651
+
+step The Boulderfist camp
+  when level>=38
+  when onquest 693
+  zone Arathi Highlands
+  collect 4525 quest 693.1 npc 2793 @54.75,81.87 era
+  tip Clear the approach in small pulls. Skip the wand if Molok the Crusher is near Kor'gresh Coldrage.
+
+step Faldir's Cove
+  when level>=38
+  zone Arathi Highlands
+  tip The tunnel southwest of Stromgarde leads down to the cove.
+  accept 663
+  turnin 663
+  accept 665
+  accept 662
+  accept 664
+
+step The professor's dive
+  when level>=38
+  when onquest 665
+  zone Arathi Highlands
+  complete 665 @33.87,80.6 era
+  tip Skip the defense if the professor is already away or the adds overwhelm you.
+
+step The professor's report
+  when level>=38
+  when complete 665
+  zone Arathi Highlands
+  turnin 665
+  accept 666
+
+step The two shipwrecks
+  when level>=38
+  zone Arathi Highlands
+  collect 4487 quest 662.1
+  collect 4489 quest 662.2
+  collect 4488 quest 662.3
+  collect 4490 quest 662.4
+  kill 2595 x10 quest 664.1 @20.07,86.93 era
+  kill 2596 x3 quest 664.2 @18.16,87.01 era
+  tip Watch your breath between dives. Stay away from Prince Nazjak. Skip leftover naga when you finish the wrecks.
+  collect 4492 x10 quest 666.1
+
+step Captain Steelgut after the dive
+  when level>=38
+  when complete 664
+  zone Arathi Highlands
+  turnin 664
+
+step Return to the cove
+  when level>=38
+  when complete 662
+  zone Arathi Highlands
+  turnin 662
+
+step The gems for Doctor Draxlegauge
+  when level>=38
+  when complete 666
+  zone Arathi Highlands
+  turnin 666
+  accept 668
+  turnin 668
+  accept 669
+
+step The wand for Skuerto
+  when level>=38
+  when complete 693
+  zone Arathi Highlands
+  turnin 693
 
 step Return to Booty Bay
+  label port
+  when bound "Booty Bay"
+  when has 6948
   when !cooldown item 6948
   hearth "Booty Bay"
 
 step Return flight to Booty Bay
   when zone "Riverglades"
   goto 60.59,81.57 "Farholde flight master" live
+  fly "Booty Bay"
+
+step Booty Bay from Refuge Pointe
+  when zone "Arathi Highlands"
+  zone Arathi Highlands
+  goto 45.79,46.13 "Refuge Pointe flight master" era
   fly "Booty Bay"

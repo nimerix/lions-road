@@ -44,8 +44,8 @@ do
 			zoneName = "Loch Modan",
 			next = "lions-road/alliance/human-solo/lost-rigger",
 			author = "Michael Pearce",
-			version = 5,
-			names = { ["area:1336"] = "Lost Rigger Cove", ["area:1537"] = "Ironforge", ["area:271"] = "Southshore", ["area:280"] = "Strahnbrad", ["area:348"] = "Aerie Peak", ["area:349"] = "Wildhammer Keep", ["area:392"] = "Ratchet", ["area:976"] = "Gadgetzan", ["item:4306"] = "Silk Cloth", ["npc:1356"] = "Prospector Stormpike", ["npc:1573"] = "Gryth Thurden", ["npc:2320"] = "Nagaz", ["npc:7407"] = "Chief Engineer Bilgewhizzle", ["zone:1425"] = "The Hinterlands", ["zone:1427"] = "Searing Gorge" },
+			version = 6,
+			names = { ["area:1336"] = "Lost Rigger Cove", ["area:1537"] = "Ironforge", ["area:271"] = "Southshore", ["area:280"] = "Strahnbrad", ["area:348"] = "Aerie Peak", ["area:349"] = "Wildhammer Keep", ["area:392"] = "Ratchet", ["area:976"] = "Gadgetzan", ["item:4306"] = "Silk Cloth", ["npc:1356"] = "Prospector Stormpike", ["npc:1573"] = "Gryth Thurden", ["npc:2320"] = "Nagaz", ["npc:739"] = "Brother Nimetz", ["npc:7407"] = "Chief Engineer Bilgewhizzle", ["zone:1425"] = "The Hinterlands", ["zone:1427"] = "Searing Gorge" },
 			fresh = { from = "lions-road/alliance/human-solo/arathi-cove", share = 47, xp = 35870, needs = { 514, 1690, 95786, 510, 1707 } },
 			steps = {
 				{
@@ -77,6 +77,12 @@ do
 						{ t = "accept", quest = 537, title = "Dark Council", npc = 2276, npcName = "Magistrate Henry Maleb", minLevel = 30, qlvl = 40, pre = { 525 }, preTitles = { [525] = "Further Mysteries" }, map = 1424, x = 48.14, y = 59.11, z = 13.4, f = "e" },
 						{ t = "accept", quest = 512, title = "Noble Deaths", npc = 2276, npcName = "Magistrate Henry Maleb", minLevel = 26, qlvl = 36, pre = { 510 }, preTitles = { [510] = "Foreboding Plans" }, map = 1424, x = 48.14, y = 59.11, z = 13.4, f = "e" },
 						{ t = "accept", quest = 500, title = "Crushridge Bounty", npc = 2263, npcName = "Marshal Redpath", minLevel = 30, qlvl = 36, map = 1424, x = 49.47, y = 58.73, z = 12.1, f = "e" },
+					},
+				},
+				{
+					title = "{npc:739}'s introduction if you have it",
+					when = { { k = "onquest", q = { 95786 } } },
+					goals = {
 						{ t = "turnin", quest = 95786, title = "An Acquaintance in Southshore", npc = 2277, npcName = "Loremaster Dibbs", map = 1424, x = 50.57, y = 57.09, z = 15.4, f = "e" },
 					},
 				},
@@ -245,59 +251,109 @@ do
 		Polestar.RegisterGuide({
 			id = "lions-road/alliance/human-solo/arathi-cove",
 			pack = "lions-road",
-			title = "Alterac and {area:327}",
+			title = "The {area:271} road and {area:317}",
 			faction = "Alliance",
-			minLevel = 35,
-			maxLevel = 37,
+			minLevel = 34,
+			maxLevel = 36,
 			category = "Leveling",
 			folder = "Lion's Road 3.0 - Alliance solo 1-60",
 			zone = 1434,
 			zoneName = "Stranglethorn Vale",
 			next = "lions-road/alliance/human-solo/swamp",
 			author = "Michael Pearce",
-			version = 6,
-			names = { ["area:1056"] = "Darrow Hill", ["area:1339"] = "Lordamere Lake", ["area:1537"] = "Ironforge", ["area:271"] = "Southshore", ["area:279"] = "Dalaran", ["area:314"] = "Go'Shek Farm", ["area:318"] = "Drywhisker Gorge", ["area:320"] = "Refuge Pointe", ["area:327"] = "Faldir's Cove", ["area:35"] = "Booty Bay", ["area:42"] = "Darkshire", ["npc:2382"] = "Darren Malvew", ["npc:2495"] = "Drizzlik", ["npc:2711"] = "Phin Odelic", ["npc:2712"] = "Quae", ["npc:2713"] = "Kinelory", ["object:138492"] = "Shards of Myzrael", ["object:1738"] = "Syndicate Documents", ["quest:510"] = "Foreboding Plans" },
-			written = { ["{npc:2382}'s mountain lions"] = "Darren's mountain lions" },
-			fresh = { from = "lions-road/alliance/human-solo/thandol", share = 37, xp = 57640, needs = { 659, 689, 601, 577 } },
+			version = 8,
+			names = { ["area:10"] = "Duskwood", ["area:1056"] = "Darrow Hill", ["area:1339"] = "Lordamere Lake", ["area:1537"] = "Ironforge", ["area:271"] = "Southshore", ["area:279"] = "Dalaran", ["area:280"] = "Strahnbrad", ["area:287"] = "Hillsbrad", ["area:314"] = "Go'Shek Farm", ["area:317"] = "Witherbark Village", ["area:320"] = "Refuge Pointe", ["area:33"] = "Stranglethorn Vale", ["area:35"] = "Booty Bay", ["area:42"] = "Darkshire", ["npc:2252"] = "Crushridge Ogre", ["npc:2263"] = "Marshal Redpath", ["npc:2382"] = "Darren Malvew", ["npc:2605"] = "Zalas Witherbark", ["npc:2606"] = "Nimar the Slayer", ["npc:2711"] = "Phin Odelic", ["npc:2712"] = "Quae", ["npc:2713"] = "Kinelory", ["npc:2789"] = "Skuerto", ["npc:4963"] = "Mikhail", ["npc:5637"] = "Roetten Stonehammer", ["object:32356"] = "Hall of Explorers", ["object:556628"] = "Syndicate Documents", ["quest:510"] = "Foreboding Plans", ["zone:1455"] = "Ironforge" },
+			written = { ["{npc:2382} on the way to the flight"] = "Darren on the way to the flight", ["{npc:2382}'s mountain lions"] = "Darren's mountain lions", ["{npc:5637} in the {object:32356}"] = "Roetten in the Hall of Explorers" },
+			fresh = { from = "lions-road/alliance/human-solo/raceway", share = 56, xp = 45365, needs = { 659, 689, 578, 1457, 690, 1248 } },
 			steps = {
 				{
 					title = "{area:35} contracts",
 					goals = {
-						{ t = "accept", quest = 606, title = "Scaring Shaky", npc = 2501, npcName = "\"Sea Wolf\" MacKinley", minLevel = 30, qlvl = 41, map = 1434, x = 27.78, y = 77.07, z = 15.8, f = "e", carriedTo = "lions-road/alliance/human-solo/gurubashi" },
 						{ t = "train", class = true, zone = 1434, optional = true, only = { classes = { "ROGUE" } }, candidates = { candidateRecords[1], candidateRecords[2], candidateRecords[3], candidateRecords[4], candidateRecords[5], candidateRecords[6], candidateRecords[7], candidateRecords[8], candidateRecords[9], candidateRecords[10], candidateRecords[11], candidateRecords[12], candidateRecords[13] } },
 					},
 				},
 				{
-					title = "The haunted island elementals",
+					title = "The baron's bracer order on your return",
+					when = { { k = "level", op = ">=", n = 35 }, { k = "turnedin", q = 578 } },
 					goals = {
-						{ t = "collect", quest = 601, title = "Water Elementals", item = 3923, itemName = "Water Elemental Bracers", count = 6, oi = 1, map = 1434, x = 21.53, y = 24.67, z = 2.6, f = "e", spots = { { x = 21.5, y = 24.3, z = 2.6, r = 37, n = 5 }, { x = 21.9, y = 22.9, z = 9.8, r = 42, n = 5 }, { x = 20.4, y = 23.8, z = 1.4, r = 49, n = 7 }, { x = 20.2, y = 22.1, z = 1.4, r = 53, n = 6 } }, lvl = 37, from = "Lesser Water Elemental", fromKind = "npc", fromId = 691, fromNpcs = { { npc = 691, npcName = "Lesser Water Elemental" } } },
+						{ t = "accept", quest = 601, title = "Water Elementals", npc = 2496, npcName = "Baron Revilgaz", minLevel = 32, qlvl = 37, pre = { 578 }, preTitles = { [578] = "The Stone of the Tides" }, map = 1434, x = 27.23, y = 76.87, z = 28.9, f = "e" },
 					},
 				},
 				{
-					title = "Snapjaw crocolisks",
+					title = "{area:42} for the north shore",
+					when = { { k = "level", op = ">=", n = 35 }, { k = "onquest", q = { 601 } }, { k = "complete", neg = true, q = 601 } },
+					via = true,
 					goals = {
-						{ t = "collect", quest = 577, title = "Some Assembly Required", item = 4104, itemName = "Snapjaw Crocolisk Skin", count = 5, oi = 1, map = 1434, x = 37.86, y = 32.63, z = 17.4, f = "e", spots = { { x = 38.8, y = 31.3, z = 7.5, r = 83, n = 5 }, { x = 39.7, y = 28.5, z = 7.5, r = 64, n = 5 }, { x = 40.3, y = 23.7, z = -0.9, r = 79, n = 4 }, { x = 41.1, y = 20.6, z = -13.6, r = 97, n = 6 }, { x = 40.2, y = 17, z = 8.4, r = 52, n = 3 }, { x = 41.93, y = 15.96, z = 12.6, r = 44, n = 1 } }, spread = true, lvl = 36, from = "Snapjaw Crocolisk", fromKind = "npc", fromId = 1152, fromNpcs = { { npc = 1152, npcName = "Snapjaw Crocolisk" } } },
+						{ t = "goto", text = "{area:35} flight master", map = 1434, x = 27.53, y = 77.67, f = "e" },
+						{ t = "fly", location = "Darkshire", node = 12, area = 42 },
+					},
+				},
+				{
+					title = "The north road to the island",
+					when = { { k = "zone", name = "Duskwood", area = 10 }, { k = "onquest", q = { 601 } } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "Road to {area:33}", map = 1431, x = 44.5, y = 87.51, f = "e" },
+						{ t = "enter", location = "Stranglethorn Vale", area = 33 },
+					},
+				},
+				{
+					title = "The haunted island elementals",
+					note = "Pull one at a time from the northwest shore. Skip if the elementals won't split.",
+					when = { { k = "level", op = ">=", n = 35 }, { k = "onquest", q = { 601 } } },
+					goals = {
+						{ t = "collect", quest = 601, title = "Water Elementals", npc = 691, npcName = "Lesser Water Elemental", item = 3923, itemName = "Water Elemental Bracers", count = 6, oi = 1, map = 1434, x = 19.94, y = 21.61, f = "e", spots = { { x = 19.94, y = 21.61, r = 80, n = 6 }, { x = 20.4, y = 23.8, r = 49, n = 7 }, { x = 21.9, y = 22.9, r = 42, n = 5 }, { x = 21.5, y = 24.3, r = 37, n = 5 } }, lvl = 37 },
 					},
 				},
 				{
 					title = "{area:35} hearth",
-					when = { { k = "cooldown", neg = true, item = 6948 } },
+					label = "islandhearth",
+					when = { { k = "level", op = ">=", n = 35 }, { k = "onquest", q = { 601 } }, { k = "bound", name = "Booty Bay", area = 35 }, { k = "has", n = 1, item = 6948 }, { k = "cooldown", neg = true, item = 6948 } },
 					goals = {
 						{ t = "hearth", location = "Booty Bay", area = 35 },
 					},
 				},
 				{
-					title = "{npc:2495} and the baron",
+					title = "Back to {area:42} if your hearthstone is cooling",
+					when = { { k = "level", op = ">=", n = 35 }, { k = "onquest", q = { 601 } }, { k = "done", neg = true, label = "islandhearth" }, { k = "subzone", neg = true, name = "Booty Bay", area = 35 } },
+					via = true,
 					goals = {
-						{ t = "turnin", quest = 577, title = "Some Assembly Required", npc = 2495, npcName = "Drizzlik", map = 1434, x = 28.29, y = 77.59, z = 25.5, f = "e" },
+						{ t = "goto", text = "Road to {area:10}", map = 1434, x = 40.81, y = 4.19, f = "e" },
+						{ t = "enter", location = "Duskwood", area = 10 },
+					},
+				},
+				{
+					title = "Back to the tavern by gryphon",
+					when = { { k = "zone", name = "Duskwood", area = 10 }, { k = "onquest", q = { 601 } } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "{area:42} flight master", map = 1431, x = 77.59, y = 44.38, f = "e" },
+						{ t = "fly", location = "Booty Bay", node = 19, area = 35 },
+					},
+				},
+				{
+					title = "The water elemental bracers",
+					when = { { k = "complete", q = 601 } },
+					goals = {
 						{ t = "turnin", quest = 601, title = "Water Elementals", npc = 2496, npcName = "Baron Revilgaz", map = 1434, x = 27.23, y = 76.87, z = 28.9, f = "e" },
 						{ t = "accept", quest = 602, title = "Magical Analysis", npc = 2496, npcName = "Baron Revilgaz", minLevel = 32, qlvl = 37, pre = { 601 }, preTitles = { [601] = "Water Elementals" }, map = 1434, x = 27.23, y = 76.87, z = 28.9, f = "e" },
 					},
 				},
 				{
-					title = "The {area:271} flight",
+					title = "{area:1537} if you finished the foothills",
+					when = { { k = "level", op = "<", n = 35 }, { k = "turnedin", q = 500 }, { k = "turnedin", q = 505 }, { k = "turnedin", q = 564 }, { k = "onquest", neg = true, q = { 602 } }, { k = "onquest", neg = true, q = { 689 } }, { k = "onquest", neg = true, q = { 510 } }, { k = "onquest", neg = true, q = { 511 } }, { k = "onquest", neg = true, q = { 512 } }, { k = "onquest", neg = true, q = { 525 } } },
 					via = true,
 					goals = {
+						{ t = "goto", text = "{area:35} flight master", map = 1434, x = 27.53, y = 77.67, f = "e" },
+						{ t = "fly", location = "Ironforge", node = 6, area = 1537 },
+					},
+				},
+				{
+					title = "The {area:271} flight",
+					skipto = { { to = "forge", when = { k = "zone", name = "Ironforge", area = 1537 } } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "{area:35} flight master", map = 1434, x = 27.53, y = 77.67, f = "e" },
 						{ t = "fly", location = "Southshore", node = 14, area = 271 },
 					},
 				},
@@ -315,7 +371,41 @@ do
 					},
 				},
 				{
+					title = "Redpath's ogres if you missed them",
+					when = { { k = "turnedin", neg = true, q = 500 } },
+					goals = {
+						{ t = "accept", quest = 500, title = "Crushridge Bounty", npc = 2263, npcName = "Marshal Redpath", minLevel = 30, qlvl = 36, map = 1424, x = 49.47, y = 58.73, z = 12.1, f = "e" },
+					},
+				},
+				{
+					title = "Lions on the southern slopes of Alterac",
+					note = "Hunt across the low hills north of {area:271}. Stay on the west side of the road and out of the Syndicate camps.",
+					when = { { k = "onquest", q = { 564 } }, { k = "level", op = ">=", n = 32 } },
+					goals = {
+						{ t = "kill", quest = 564, title = "Costly Menace", target = "Mountain Lion", npc = 2406, count = 8, oi = 1, map = 1424, x = 38.8, y = 24.62, z = 113.4, f = "e" },
+						{ t = "kill", quest = 564, title = "Costly Menace", target = "Hulking Mountain Lion", npc = 2407, count = 10, oi = 2, map = 1424, x = 41.3, y = 27.1, z = 151.6, f = "e", spots = { { x = 41.3, y = 27.1, z = 151.6, r = 138, n = 3 }, { x = 48.7, y = 18, z = 142.8, r = 114, n = 4 }, { x = 35.9, y = 22.6, z = 136.9, r = 83, n = 1, alt = true }, { x = 81.7, y = 3.6, z = 64.9, r = 83, n = 2, alt = true } }, lvl = 34 },
+					},
+				},
+				{
+					title = "{area:271} crossroads",
+					skipto = { { to = "pass", when = { k = "onquest", q = { 500 } } }, { to = "pass", when = { k = "onquest", q = { 505 } } }, { to = "pass", when = { k = "onquest", q = { 602 } } }, { to = "darrow", when = { k = "level", op = "<", n = 35 } } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "Pass into the mountains", map = 1424, x = 55.5, y = 16.6, f = "e" },
+					},
+				},
+				{
+					title = "The lake road to Alterac",
+					label = "pass",
+					via = true,
+					goals = {
+						{ t = "goto", text = "Pass into the mountains", map = 1424, x = 55.5, y = 16.6, f = "e" },
+						{ t = "enter", location = "Alterac Mountains", area = 36 },
+					},
+				},
+				{
 					title = "The mages of {area:279}",
+					when = { { k = "onquest", q = { 602 } } },
 					goals = {
 						{ t = "goto", text = "Follow {area:1339} north beyond the {area:279} guards", map = 1416, x = 16.4, y = 91.1, f = "e" },
 						{ t = "turnin", quest = 602, title = "Magical Analysis", npc = 2543, npcName = "Archmage Ansirem Runeweaver", map = 1416, x = 14.16, y = 59.73, z = 110.7 },
@@ -323,36 +413,52 @@ do
 					},
 				},
 				{
-					title = "The mountain lions",
+					title = "Footpads and thieves outside the southern camp",
+					note = "Take singles from the west and north edges. Stay clear of the tents. Skip the rest if you would have to wait for respawns.",
+					when = { { k = "onquest", q = { 505 } }, { k = "level", op = ">=", n = 33 } },
 					goals = {
-						{ t = "kill", quest = 564, title = "Costly Menace", target = "Mountain Lion", npc = 2406, count = 8, oi = 1, map = 1416, x = 29.68, y = 84.71, z = 137.7, f = "e", spots = { { x = 29.68, y = 84.71, z = 137.7, r = 80, n = 3, lvl = 33 }, { x = 32.6, y = 81.3, z = 126, r = 72, n = 7, lvl = 33 }, { x = 36.4, y = 86, z = 141.9, r = 59, n = 4, lvl = 33 }, { x = 39.3, y = 90.6, z = 158.2, r = 47, n = 3, lvl = 33 }, { x = 42.8, y = 78.5, z = 126.9, r = 45, n = 1, lvl = 33 }, { x = 30, y = 73.6, z = 96.6, r = 66, n = 4, alt = true, lvl = 33 }, { x = 49.1, y = 75.2, z = 141.2, r = 45, n = 1, alt = true, lvl = 33 }, { x = 64.7, y = 48.6, z = 151.1, r = 45, n = 1, alt = true, lvl = 33 }, { x = 74.1, y = 59.8, z = 58.6, r = 45, n = 1, alt = true, lvl = 33 }, { x = 77.7, y = 50.7, z = 73.4, r = 45, n = 2, alt = true, lvl = 33 }, { x = 82.64, y = 64.6, r = 28, alt = true }, { x = 83.1, y = 58.2, z = 57.9, r = 45, n = 1, alt = true, lvl = 33 } } },
-						{ t = "kill", quest = 564, title = "Costly Menace", target = "Hulking Mountain Lion", npc = 2407, count = 10, oi = 2, map = 1416, x = 30.92, y = 84.74, z = 136.9, f = "e", spots = { { x = 30.9, y = 84.7, z = 136.9, r = 65, n = 1, lvl = 34 }, { x = 38.8, y = 89, z = 151.6, r = 86, n = 3, lvl = 34 }, { x = 44.5, y = 78.4, z = 141.7, r = 65, n = 3, lvl = 34 }, { x = 48.9, y = 83.1, z = 154.1, r = 65, n = 1, lvl = 34 }, { x = 66.8, y = 51.1, z = 145.8, r = 65, n = 1, lvl = 34 }, { x = 77.93, y = 49.98, r = 45 }, { x = 81.59, y = 49.65, z = 64.7, r = 39, n = 1, lvl = 34 }, { x = 82.38, y = 58.74, z = 53.5, r = 45, n = 1, lvl = 34 }, { x = 54, y = 31.4, z = 125.8, r = 67, n = 4, lvl = 34 }, { x = 51.6, y = 23.7, z = 92, r = 65, n = 3, lvl = 34 }, { x = 45.4, y = 21.6, z = 105.3, r = 65, n = 2, lvl = 34 }, { x = 38.9, y = 25.3, z = 57.7, r = 65, n = 2, lvl = 34 } }, spread = true },
+						{ t = "kill", quest = 505, title = "Syndicate Assassins", target = "Syndicate Thief", npc = 2241, count = 8, oi = 2, map = 1416, x = 46.56, y = 81.49, z = 149.7, f = "e", spots = { { x = 47.84, y = 81.98, z = 151.5, r = 44, n = 6 }, { x = 58.3, y = 68.8, z = 146.9, r = 23, n = 5, alt = true } }, lvl = 34 },
+						{ t = "kill", quest = 505, title = "Syndicate Assassins", target = "Syndicate Footpad", npc = 2240, count = 12, oi = 1, map = 1416, x = 48.34, y = 79.29, z = 146.8, f = "e", spots = { { x = 48, y = 81.87, z = 151.2, r = 47, n = 3 }, { x = 58.2, y = 67.2, z = 146.9, r = 53, n = 7, alt = true } }, lvl = 33 },
 					},
 				},
 				{
-					title = "The Syndicate camps east of the mountain lions",
-					note = "Pull from the edge of the camp. Look for the {object:1738} as you go.",
-					when = { { k = "onquest", q = { 505 } } },
+					title = "The outer slope below the Crushridge camp",
+					note = "Pull single Crushridge Ogres. Avoid the brutes, the ruins and the Syndicate tents. Skip any missing bones after one pass up the slope.",
+					when = { { k = "onquest", q = { 500 } }, { k = "level", op = ">=", n = 33 } },
 					goals = {
-						{ t = "kill", quest = 505, title = "Syndicate Assassins", target = "Syndicate Footpad", npc = 2240, count = 12, oi = 1, map = 1416, x = 47.68, y = 81.86, z = 151.2, f = "e", spots = { { x = 48, y = 81.87, z = 151.2, r = 47, n = 3 }, { x = 58.2, y = 67.2, z = 146.9, r = 53, n = 7, alt = true } }, lvl = 33 },
-						{ t = "kill", quest = 505, title = "Syndicate Assassins", target = "Syndicate Thief", npc = 2241, count = 8, oi = 2, map = 1416, x = 48.03, y = 81.88, z = 151.5, f = "e", spots = { { x = 48.03, y = 81.88, z = 151.5, r = 43, n = 6 }, { x = 58.3, y = 68.8, z = 146.9, r = 23, n = 5, alt = true } }, lvl = 34 },
+						{ t = "collect", quest = 500, title = "Crushridge Bounty", npc = 2252, npcName = "Crushridge Ogre", item = 2843, itemName = "Dirty Knucklebones", count = 9, oi = 1, map = 1416, x = 44.92, y = 60.2, f = "e", spots = { { x = 44.92, y = 60.2, r = 98, n = 5, lvl = 35 }, { x = 49.7, y = 60.3, r = 40, n = 2, lvl = 35 }, { x = 49.6, y = 54.6, r = 52, n = 4, lvl = 35 }, { x = 54.3, y = 53.7, r = 55, n = 5, lvl = 35 }, { x = 38.09, y = 57.16, r = 49, alt = true }, { x = 39.19, y = 49.27, r = 127, alt = true }, { x = 52.5, y = 46.1, r = 42, n = 5, alt = true, lvl = 35 }, { x = 50, y = 41.9, r = 43, n = 3, alt = true, lvl = 35 }, { x = 46.4, y = 39.9, r = 40, n = 1, alt = true, lvl = 35 }, { x = 53.7, y = 41.6, r = 54, n = 5, alt = true, lvl = 35 }, { x = 44.9, y = 35.6, r = 59, n = 4, alt = true, lvl = 35 }, { x = 50.1, y = 36.7, r = 52, n = 6, alt = true, lvl = 35 }, { x = 53.1, y = 37.1, r = 40, n = 2, alt = true, lvl = 35 }, { x = 49.9, y = 32.2, r = 40, n = 2, alt = true, lvl = 35 }, { x = 45.8, y = 31.1, r = 40, n = 2, alt = true, lvl = 35 }, { x = 41.5, y = 30.6, r = 40, n = 1, alt = true, lvl = 35 } } },
 					},
 				},
 				{
-					title = "The {object:1738}",
-					note = "Skip the documents if the table is too heavily guarded.",
-					when = { { k = "complete", q = 505 } },
+					title = "The {object:556628}",
+					note = "Pull the thieves, footpads and wizard away from the table one at a time. Skip the papers if you can't get a clear path.",
+					when = { { k = "level", op = ">=", n = 35 }, { k = "turnedin", neg = true, q = 510 } },
 					goals = {
-						{ t = "accept", quest = 510, title = "Foreboding Plans", object = 1738, objName = "Syndicate Documents", minLevel = 26, qlvl = 34, map = 1416, x = 58.3, y = 68, f = "e" },
-						{ t = "accept", quest = 511, title = "Encrypted Letter", object = 1738, objName = "Syndicate Documents", minLevel = 30, qlvl = 34, map = 1416, x = 58.3, y = 68, f = "e" },
+						{ t = "accept", quest = 510, title = "Foreboding Plans", object = 556628, objName = "Syndicate Documents", minLevel = 26, qlvl = 34, map = 1416, x = 58.29, y = 67.94, f = "e" },
+						{ t = "accept", quest = 511, title = "Encrypted Letter", object = 556628, objName = "Syndicate Documents", minLevel = 30, qlvl = 34, map = 1416, x = 58.29, y = 67.94, f = "e" },
+					},
+				},
+				{
+					title = "The road south to {area:287}",
+					via = true,
+					goals = {
+						{ t = "goto", text = "Follow the road south toward {area:1056}", map = 1424, x = 55.5, y = 16.6, f = "e" },
 					},
 				},
 				{
 					title = "The {area:1056} yeti cave",
 					note = "Loot the granite from the cave walls.",
+					label = "darrow",
+					when = { { k = "onquest", q = { 689 } } },
 					goals = {
-						{ t = "goto", text = "Follow the road south, then turn west for {area:1056}", map = 1424, x = 55.5, y = 16.6, f = "e" },
 						{ t = "collect", quest = 689, title = "A King's Tribute", item = 4521, itemName = "Alterac Granite", count = 5, oi = 1, map = 1424, x = 43.05, y = 32.91, z = 44.2, f = "e", spots = { { x = 43.05, y = 32.91, z = 44.2, r = 0 }, { x = 43.14, y = 27.96, z = 74, r = 0 }, { x = 43.54, y = 30.19, z = 46.4, r = 0 }, { x = 43.85, y = 31.42, z = 64.4, r = 0 }, { x = 45.16, y = 28.29, z = 48.7, r = 0 }, { x = 45.21, y = 25.2, z = 53.2, r = 0 } }, from = "Alterac Granite", fromKind = "object", fromId = 2714 },
+					},
+				},
+				{
+					title = "Knucklebones for {npc:2263}",
+					when = { { k = "level", op = ">=", n = 33 }, { k = "complete", q = 500 } },
+					goals = {
+						{ t = "turnin", quest = 500, title = "Crushridge Bounty", npc = 2263, npcName = "Marshal Redpath", map = 1424, x = 49.47, y = 58.73, z = 12.1, f = "e" },
 					},
 				},
 				{
@@ -378,11 +484,89 @@ do
 					},
 				},
 				{
-					title = "{area:1537} flight",
+					title = "{npc:2382} on the way to the flight",
+					when = { { k = "complete", q = 564 } },
+					goals = {
+						{ t = "turnin", quest = 564, title = "Costly Menace", npc = 2382, npcName = "Darren Malvew", map = 1424, x = 52.42, y = 55.96, z = 15.2, f = "e" },
+					},
+				},
+				{
+					title = "Maleb's signet rings",
+					when = { { k = "turnedin", q = 510 }, { k = "turnedin", neg = true, q = 512 } },
+					goals = {
+						{ t = "accept", quest = 512, title = "Noble Deaths", npc = 2276, npcName = "Magistrate Henry Maleb", minLevel = 26, qlvl = 36, pre = { 510 }, preTitles = { [510] = "Foreboding Plans" }, map = 1424, x = 48.14, y = 59.11, z = 13.4, f = "e" },
+					},
+				},
+				{
+					title = "The northern spies",
+					note = "Look for stealthed spies on the west side of {area:280}. Stay outside the buildings and away from the jailor. Leave any missing rings for later.",
+					when = { { k = "onquest", q = { 512 } } },
+					goals = {
+						{ t = "goto", text = "Pass into the mountains", map = 1424, x = 55.5, y = 16.6, f = "e" },
+						{ t = "enter", location = "Alterac Mountains", area = 36 },
+						{ t = "collect", quest = 512, title = "Noble Deaths", npc = 2242, npcName = "Syndicate Spy", item = 3505, itemName = "Alterac Signet Ring", count = 7, oi = 1, map = 1416, x = 56.61, y = 46.96, f = "e", spots = { { x = 56.61, y = 46.96, r = 72, n = 4 }, { x = 59.8, y = 43.1, r = 62, n = 8, alt = true }, { x = 63.3, y = 45.2, r = 44, n = 6, alt = true }, { x = 63.5, y = 41.8, r = 20, n = 2, alt = true } }, lvl = 36 },
+					},
+				},
+				{
+					title = "Maleb after the spies",
+					when = { { k = "complete", q = 512 } },
+					goals = {
+						{ t = "enter", location = "Hillsbrad Foothills", area = 267 },
+						{ t = "turnin", quest = 512, title = "Noble Deaths", npc = 2276, npcName = "Magistrate Henry Maleb", map = 1424, x = 48.14, y = 59.11, z = 13.4, f = "e" },
+					},
+				},
+				{
+					title = "Menethil from {area:271}",
+					when = { { k = "level", op = ">=", n = 35 }, { k = "turnedin", q = 1248 }, { k = "turnedin", neg = true, q = 1249 } },
+					via = true,
 					goals = {
 						{ t = "goto", text = "{area:271} flight master", map = 1424, x = 49.44, y = 52.1, f = "e" },
-						{ t = "turnin", quest = 564, title = "Costly Menace", npc = 2382, npcName = "Darren Malvew", map = 1424, x = 52.42, y = 55.96, z = 15.2, f = "e" },
+						{ t = "fly", location = "Menethil Harbor", node = 7, area = 150 },
+					},
+				},
+				{
+					title = "Slim if you're returning at 35",
+					note = "Keep the fight away from the guards. Skip if the extra attackers are too much.",
+					when = { { k = "level", op = ">=", n = 35 }, { k = "turnedin", q = 1248 }, { k = "turnedin", neg = true, q = 1249 } },
+					goals = {
+						{ t = "accept", quest = 1249, title = "The Missing Diplomat", npc = 4963, npcName = "Mikhail", minLevel = 28, qlvl = 33, pre = { 1248 }, preTitles = { [1248] = "The Missing Diplomat" }, map = 1437, x = 10.6, y = 60.77, z = 10.3, f = "e" },
+						{ t = "kill", quest = 1249, title = "The Missing Diplomat", target = "Tapoke \"Slim\" Jahn", npc = 4962, npcFaction = "A", oi = 1, map = 1437, x = 10.54, y = 60.26, z = 10.3, f = "e" },
+					},
+				},
+				{
+					title = "{npc:4963} at the tavern",
+					when = { { k = "complete", q = 1249 } },
+					goals = {
+						{ t = "turnin", quest = 1249, title = "The Missing Diplomat", npc = 4963, npcName = "Mikhail", map = 1437, x = 10.6, y = 60.77, z = 10.3, f = "e" },
+						{ t = "accept", quest = 1250, title = "The Missing Diplomat", npc = 4962, npcName = "Tapoke \"Slim\" Jahn", minLevel = 28, qlvl = 33, pre = { 1249 }, preTitles = { [1249] = "The Missing Diplomat" }, map = 1437, x = 10.54, y = 60.26, z = 10.3, f = "e" },
+						{ t = "turnin", quest = 1250, title = "The Missing Diplomat", npc = 4963, npcName = "Mikhail", map = 1437, x = 10.6, y = 60.77, z = 10.3, f = "e" },
+						{ t = "accept", quest = 1264, title = "The Missing Diplomat", npc = 4963, npcName = "Mikhail", minLevel = 28, qlvl = 33, pre = { 1250 }, preTitles = { [1250] = "The Missing Diplomat" }, map = 1437, x = 10.6, y = 60.77, z = 10.3, f = "e", carriedTo = "lions-road/alliance/human-solo/steamwheedle" },
+					},
+				},
+				{
+					title = "{area:1537} from Menethil",
+					when = { { k = "zone", name = "Wetlands", area = 11 } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "Menethil flight master", map = 1437, x = 9.52, y = 59.66, f = "e" },
 						{ t = "fly", location = "Ironforge", node = 6, area = 1537 },
+					},
+				},
+				{
+					title = "{area:1537} from {area:271}",
+					when = { { k = "zone", name = "Hillsbrad Foothills", area = 267 } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "{area:271} flight master", map = 1424, x = 49.44, y = 52.1, f = "e" },
+						{ t = "fly", location = "Ironforge", node = 6, area = 1537 },
+					},
+				},
+				{
+					title = "{npc:5637} in the {object:32356}",
+					label = "forge",
+					when = { { k = "onquest", q = { 1457 } } },
+					goals = {
+						{ t = "turnin", quest = 1457, title = "The Karnitol Shipwreck", npc = 5637, npcName = "Roetten Stonehammer", map = 1455, x = 69.95, y = 21.26, z = 503.5, f = "e" },
 					},
 				},
 				{
@@ -390,14 +574,21 @@ do
 					when = { { k = "onquest", q = { 514 } } },
 					goals = {
 						{ t = "turnin", quest = 514, title = "Letter to Stormpike", npc = 1356, npcName = "Prospector Stormpike", map = 1455, x = 74.64, y = 11.74, z = 503.5, f = "e" },
+						{ t = "accept", quest = 525, title = "Further Mysteries", npc = 1356, npcName = "Prospector Stormpike", minLevel = 30, qlvl = 34, pre = { 514 }, preTitles = { [514] = "Letter to Stormpike" }, map = 1455, x = 74.64, y = 11.74, z = 503.5, f = "e" },
 					},
 				},
 				{
 					title = "The king's memorial",
+					when = { { k = "onquest", q = { 689 } } },
 					goals = {
 						{ t = "turnin", quest = 689, title = "A King's Tribute", npc = 2790, npcName = "Grand Mason Marblesten", map = 1455, x = 39.04, y = 88.05, z = 508.9, f = "e" },
 						{ t = "accept", quest = 700, title = "A King's Tribute", npc = 2790, npcName = "Grand Mason Marblesten", minLevel = 25, qlvl = 31, pre = { 689 }, preTitles = { [689] = "A King's Tribute" }, map = 1455, x = 39.04, y = 88.05, z = 508.9, f = "e" },
 						{ t = "turnin", quest = 700, title = "A King's Tribute", npc = 2784, npcName = "King Magni Bronzebeard", map = 1455, x = 39.09, y = 56.2, z = 505.8, f = "e" },
+					},
+				},
+				{
+					title = "Training in {zone:1455}",
+					goals = {
 						{ t = "train", class = true, zone = 1455, optional = true, candidates = { { npc = 258098, npcName = "Eldrun Stormbreaker", map = 1455, x = 47.1, y = 13.79, f = "e", faction = "A", classes = { "SHAMAN" } }, candidateRecords[7], { npc = 5143, npcName = "Toldren Deepiron", map = 1455, x = 25.21, y = 10.76, z = 501.2, f = "e", faction = "A", classes = { "PRIEST" } }, { npc = 7312, npcName = "Dink", map = 1455, x = 27.16, y = 8.57, z = 501.2, f = "e", faction = "A", classes = { "MAGE" } }, { npc = 5173, npcName = "Alexander Calder", map = 1455, x = 50.08, y = 7.45, z = 511.7, f = "e", faction = "A", classes = { "WARLOCK" } }, { npc = 5114, npcName = "Bilban Tosslespanner", map = 1455, x = 65.9, y = 88.41, z = 507.8, f = "e", faction = "A", classes = { "WARRIOR" } }, { npc = 5117, npcName = "Regnus Thundergranite", map = 1455, x = 69.87, y = 82.9, z = 507.8, f = "e", faction = "A", classes = { "HUNTER" } }, { npc = 5149, npcName = "Brandur Ironhammer", map = 1455, x = 23.13, y = 6.14, z = 502.9, f = "e", faction = "A", classes = { "PALADIN" } }, { npc = 258113, npcName = "Ingrid Dunwald", map = 1426, x = 47.58, y = 51.95, f = "e", faction = "A", classes = { "SHAMAN" } }, { npc = 1232, npcName = "Azar Stronghammer", map = 1426, x = 47.6, y = 52.07, z = 403.6, f = "e", faction = "A", classes = { "PALADIN" } }, { npc = 1228, npcName = "Magis Sparkmantle", map = 1426, x = 47.5, y = 52.08, z = 403.6, f = "e", faction = "A", classes = { "MAGE" } }, { npc = 1226, npcName = "Maxan Anvol", map = 1426, x = 47.34, y = 52.19, z = 399.7, f = "e", faction = "A", classes = { "PRIEST" } }, candidateRecords[6], { npc = 1229, npcName = "Granis Swiftaxe", map = 1426, x = 47.36, y = 52.65, z = 399.7, f = "e", faction = "A", classes = { "WARRIOR" } }, { npc = 5612, npcName = "Gimrizz Shadowcog", map = 1426, x = 47.33, y = 53.69, z = 404.4, f = "e", faction = "A", classes = { "WARLOCK" } }, { npc = 1231, npcName = "Grif Wildheart", map = 1426, x = 45.81, y = 53.04, z = 407.8, f = "e", faction = "A", classes = { "HUNTER" } }, { npc = 257446, npcName = "Teo Hammerstorm", map = 1426, x = 28.79, y = 66.18, f = "e", faction = "A", classes = { "SHAMAN" } }, { npc = 460, npcName = "Alamar Grimm", map = 1426, x = 28.65, y = 66.14, z = 399, f = "e", faction = "A", classes = { "WARLOCK" } }, { npc = 944, npcName = "Marryk Nurribit", map = 1426, x = 28.71, y = 66.37, z = 392.9, f = "e", faction = "A", classes = { "MAGE" } }, { npc = 837, npcName = "Branstock Khalder", map = 1426, x = 28.6, y = 66.39, z = 392.8, f = "e", faction = "A", classes = { "PRIEST" } }, { npc = 895, npcName = "Thorgas Grimson", map = 1426, x = 29.18, y = 67.45, z = 395.6, f = "e", faction = "A", classes = { "HUNTER" } }, { npc = 912, npcName = "Thran Khorman", map = 1426, x = 28.83, y = 67.24, z = 395.6, f = "e", faction = "A", classes = { "WARRIOR" } }, candidateRecords[5], { npc = 926, npcName = "Bromos Grummner", map = 1426, x = 28.83, y = 68.33, z = 395.6, f = "e", faction = "A", classes = { "PALADIN" } }, { npc = 5517, npcName = "Thorfin Stoneshield", map = 1453, x = 68, y = 35.99, z = 102.6, faction = "A", classes = { "HUNTER" } }, { npc = 5479, npcName = "Wu Shen", map = 1453, x = 80.55, y = 59.87, z = 109.5, faction = "A", classes = { "WARRIOR" } }, { npc = 198, npcName = "Khelden Bremen", map = 1429, x = 49.66, y = 39.4, z = 89.5, f = "e", faction = "A", classes = { "MAGE" } }, { npc = 375, npcName = "Priestess Anetta", map = 1429, x = 49.81, y = 39.49, z = 82.1, f = "e", faction = "A", classes = { "PRIEST" } }, candidateRecords[2], { npc = 248415, npcName = "Tordrin Sternblade", map = 1429, x = 51.21, y = 40.8, f = "e", faction = "A", classes = { "HUNTER" } }, { npc = 376, npcName = "High Priestess Laurena", map = 1453, x = 49.53, y = 44.6, z = 109.9, faction = "A", classes = { "PRIEST" } }, { npc = 925, npcName = "Brother Sammuel", map = 1429, x = 50.43, y = 42.12, z = 82.3, f = "e", faction = "A", classes = { "PALADIN" } }, candidateRecords[4], { npc = 911, npcName = "Llane Beshere", map = 1429, x = 50.24, y = 42.29, z = 82.3, f = "e", faction = "A", classes = { "WARRIOR" } }, { npc = 459, npcName = "Drusilla La Salle", map = 1429, x = 49.87, y = 42.65, z = 80.8, f = "e", faction = "A", classes = { "WARLOCK" } }, candidateRecords[3], { npc = 5491, npcName = "Arthur the Faithful", map = 1453, x = 49.61, y = 49.84, z = 106.6, faction = "A", classes = { "PALADIN" } }, { npc = 11397, npcName = "Nara Meideros", map = 1453, x = 35.68, y = 63.18, z = 92.6, faction = "A", classes = { "PRIEST" } }, { npc = 5505, npcName = "Theridran", map = 1453, x = 36.11, y = 64.39, z = 93.8, faction = "A", classes = { "DRUID" } }, { npc = 5497, npcName = "Jennea Cannon", map = 1453, x = 49.56, y = 85.8, z = 29.7, faction = "A", classes = { "MAGE" } }, { npc = 5495, npcName = "Ursula Deline", map = 1453, x = 39.89, y = 84.19, z = 101.5, faction = "A", classes = { "WARLOCK" } }, { npc = 377, npcName = "Priestess Josetta", map = 1429, x = 43.28, y = 65.72, z = 63.9, f = "e", faction = "A", classes = { "PRIEST" } }, candidateRecords[1], { npc = 906, npcName = "Maximillian Crowe", map = 1429, x = 44.39, y = 66.24, z = 49.9, f = "e", faction = "A", classes = { "WARLOCK" } }, { npc = 328, npcName = "Zaldimar Wefhellt", map = 1429, x = 43.25, y = 66.19, z = 63.9, f = "e", faction = "A", classes = { "MAGE" } }, { npc = 913, npcName = "Lyria Du Lac", map = 1429, x = 41.09, y = 65.77, z = 57.9, f = "e", faction = "A", classes = { "WARRIOR" } }, { npc = 927, npcName = "Brother Wilhelm", map = 1429, x = 41.1, y = 66.04, z = 57.7, f = "e", faction = "A", classes = { "PALADIN" } }, { npc = 251507, npcName = "Josephine Carson", map = 1429, x = 41.15, y = 66.23, f = "e", faction = "A", classes = { "HUNTER" } }, { npc = 6251, npcName = "Strahad Farsan", map = 1413, x = 62.63, y = 35.5, z = 40.5, f = "e", faction = "AH", classes = { "WARLOCK" } }, { npc = 3593, npcName = "Alyissia", map = 1438, x = 59.64, y = 38.44, z = 1329.7, f = "e", faction = "A", classes = { "WARRIOR" } }, candidateRecords[8], { npc = 3595, npcName = "Shanda", map = 1438, x = 59.17, y = 40.44, z = 1346.8, f = "e", faction = "A", classes = { "PRIEST" } }, { npc = 3596, npcName = "Ayanna Everstride", map = 1438, x = 58.66, y = 40.45, z = 1381, f = "e", faction = "A", classes = { "HUNTER" } }, { npc = 3597, npcName = "Mardant Strongoak", map = 1438, x = 58.63, y = 40.29, z = 1381, f = "e", faction = "A", classes = { "DRUID" } }, { npc = 3598, npcName = "Kyra Windblade", map = 1438, x = 56.22, y = 59.2, z = 1308.9, f = "e", faction = "A", classes = { "WARRIOR" } }, candidateRecords[9], { npc = 3600, npcName = "Laurna Morninglight", map = 1438, x = 55.56, y = 56.75, z = 1313.9, f = "e", faction = "A", classes = { "PRIEST" } }, { npc = 3601, npcName = "Dazalar", map = 1438, x = 56.68, y = 59.49, z = 1308.2, f = "e", faction = "A", classes = { "HUNTER" } }, { npc = 3602, npcName = "Kal", map = 1438, x = 55.95, y = 61.56, z = 1293.8, f = "e", faction = "A", classes = { "DRUID" } }, { npc = 4087, npcName = "Arias'ta Bladesinger", map = 1457, x = 58.71, y = 34.9, z = 1330.9, f = "e", faction = "A", classes = { "WARRIOR" } }, { npc = 4089, npcName = "Sildanair", map = 1457, x = 61.78, y = 42.22, z = 1341.5, f = "e", faction = "A", classes = { "WARRIOR" } }, { npc = 4090, npcName = "Astarii Starseeker", map = 1457, x = 38.33, y = 80.95, z = 1360.1, f = "e", faction = "A", classes = { "PRIEST" } }, { npc = 4138, npcName = "Jeen'ra Nightrunner", map = 1457, x = 39.72, y = 5.39, z = 1368.9, f = "e", faction = "A", classes = { "HUNTER" } }, candidateRecords[10], { npc = 4217, npcName = "Mathrengyl Bearwalker", map = 1457, x = 35.37, y = 8.4, z = 1340.1, faction = "A", classes = { "DRUID" } }, { npc = 251373, npcName = "Xyton Silverwind", map = 2521, x = 41.66, y = 23.33, faction = "AH", classes = { "DRUID" } }, { npc = 251376, npcName = "Tai'ree Farsight", map = 2521, x = 42.49, y = 23.79, faction = "AH", classes = { "HUNTER" } }, { npc = 251379, npcName = "Dorii Brightwhisper", map = 2521, x = 41.55, y = 23.68, faction = "A", classes = { "MAGE" } }, candidateRecords[11], { npc = 251964, npcName = "Blademaster Ren", map = 2521, x = 43.65, y = 24.11, faction = "AH", classes = { "WARRIOR" } }, { npc = 252359, npcName = "Lotheluum Starbreeze", map = 2521, x = 63.99, y = 75.08, faction = "AH", classes = { "DRUID" } }, { npc = 252373, npcName = "Anathamaas Aetherwind", map = 2521, x = 65.91, y = 80.57, faction = "AH", classes = { "MAGE" } }, { npc = 252377, npcName = "Seena Skybreaker", map = 2521, x = 59.89, y = 72.87, faction = "AH", classes = { "WARRIOR" } }, candidateRecords[12], { npc = 252389, npcName = "Quel'ana Quickgale", map = 2521, x = 59.56, y = 72.63, faction = "AH", classes = { "HUNTER" } }, { npc = 254081, npcName = "Naeluna Swiftmend", map = 2521, x = 45.16, y = 44.22, faction = "AH", classes = { "DRUID" } }, { npc = 254084, npcName = "Elayaa Easewind", map = 2521, x = 45.26, y = 44.24, faction = "AH", classes = { "HUNTER" } }, { npc = 254086, npcName = "Shenaan Spellwind", map = 2521, x = 45.1, y = 45.87, faction = "AH", classes = { "MAGE" } }, candidateRecords[13], { npc = 254088, npcName = "Corsan Earthrazer", map = 2521, x = 44.95, y = 45.1, faction = "AH", classes = { "WARRIOR" } } } },
 					},
 				},
@@ -405,7 +596,15 @@ do
 					title = "The flight east",
 					via = true,
 					goals = {
+						{ t = "goto", text = "{zone:1455} flight master", map = 1455, x = 55.89, y = 47.87, f = "e" },
 						{ t = "fly", location = "Refuge Pointe", node = 16, area = 320 },
+					},
+				},
+				{
+					title = "{npc:2789} at {area:320}",
+					when = { { k = "onquest", q = { 690 } } },
+					goals = {
+						{ t = "turnin", quest = 690, title = "Malin's Request", npc = 2789, npcName = "Skuerto", map = 1417, x = 46.65, y = 47.01, z = 21.7, f = "e" },
 					},
 				},
 				{
@@ -416,6 +615,7 @@ do
 				},
 				{
 					title = "{npc:2712} near {area:314}",
+					when = { { k = "onquest", q = { 659 } } },
 					goals = {
 						{ t = "turnin", quest = 659, title = "Hints of a New Plague?", npc = 2712, npcName = "Quae", map = 1417, x = 60.18, y = 53.85, z = 32.9, f = "e" },
 					},
@@ -423,6 +623,7 @@ do
 				{
 					title = "The road patrol",
 					label = "pick-courier",
+					when = { { k = "level", op = ">=", n = 36 }, { k = "turnedin", q = 659 } },
 					goals = {
 						{ t = "task", text = "Hunt the courier and escort {npc:2713}", note = "Check this task to take this route." },
 						{ t = "note", text = "If you skip this step, leave out the courier and {npc:2713}'s escort." },
@@ -431,30 +632,46 @@ do
 				},
 				{
 					title = "{npc:2712}'s assignment",
-					when = { { k = "done", label = "pick-courier" } },
+					when = { { k = "level", op = ">=", n = 36 }, { k = "turnedin", q = 659 }, { k = "done", label = "pick-courier" } },
 					goals = {
 						{ t = "accept", quest = 658, title = "Hints of a New Plague?", npc = 2712, npcName = "Quae", minLevel = 30, qlvl = 36, pre = { 659 }, preTitles = { [659] = "Hints of a New Plague?" }, map = 1417, x = 60.18, y = 53.85, z = 32.9, f = "e" },
 					},
 				},
 				{
-					title = "The Witherbark villages",
+					title = "Witch doctors north of the huts",
+					note = "Stay north of the huts. Avoid {npc:2606} and {npc:2605}. Loot tusks as you go. Skip missing pouches at the last hut.",
+					when = { { k = "onquest", q = { 691 } } },
 					goals = {
-						{ t = "collect", quest = 691, title = "Worth Its Weight in Gold", item = 4503, itemName = "Witherbark Tusk", count = 10, oi = 1, map = 1417, x = 66.02, y = 62.87, z = 33.4, f = "e", spots = { { x = 66.3, y = 63.5, z = 25.8, r = 48, n = 6, lvl = 34 }, { x = 63.9, y = 68.1, z = 38.6, r = 53, n = 8, lvl = 35 }, { x = 64.4, y = 72.8, z = 56.6, r = 43, n = 10, lvl = 35 }, { x = 66.7, y = 71, z = 44.1, r = 40, n = 2, lvl = 35 }, { x = 68.7, y = 72.7, z = 62.3, r = 60, n = 4, lvl = 35 }, { x = 70.5, y = 68.6, z = 41, r = 58, n = 9, lvl = 35 }, { x = 72.9, y = 65, z = 58.4, r = 65, n = 10, lvl = 35 }, { x = 73.2, y = 60.3, z = 64.4, r = 40, n = 1, lvl = 33 }, { x = 68.8, y = 78.1, z = 51.1, r = 60, n = 14, lvl = 35 }, { x = 68.1, y = 81.3, z = 53.7, r = 76, n = 13, lvl = 35 }, { x = 61.1, y = 72.4, z = 57.9, r = 62, n = 9, lvl = 35 }, { x = 35.6, y = 49.4, z = 65.4, r = 40, n = 1, lvl = 31 }, { x = 35.1, y = 46.2, z = 81.1, r = 40, n = 1, lvl = 31 }, { x = 37.48, y = 41.05, z = 59.6, r = 15, n = 1, lvl = 31 }, { x = 35.01, y = 39.42, r = 28 }, { x = 31.07, y = 42.52, r = 15 }, { x = 70.7, y = 61.4, z = 43.7, r = 92, n = 7, alt = true, lvl = 35 }, { x = 71.4, y = 59, z = 57.2, r = 40, n = 2, alt = true, lvl = 33 }, { x = 74.1, y = 45.7, z = 46.3, r = 40, n = 1, alt = true, lvl = 31 } }, spread = true, fromNpcs = { { npc = 2554, npcName = "Witherbark Axe Thrower" }, { npc = 2552, npcName = "Witherbark Troll" }, { npc = 2556, npcName = "Witherbark Headhunter" }, { npc = 2555, npcName = "Witherbark Witch Doctor" } } },
-						{ t = "collect", quest = 691, title = "Worth Its Weight in Gold", item = 4522, itemName = "Witherbark Medicine Pouch", count = 4, oi = 2, map = 1417, x = 66.38, y = 63.8, z = 25.8, f = "e", spots = { { x = 66.47, y = 63.96, z = 25.8, r = 23, n = 1 }, { x = 64.2, y = 68.4, z = 36.3, r = 50, n = 2 }, { x = 65.3, y = 72.5, z = 56.6, r = 71, n = 6 }, { x = 61.58, y = 72.3, r = 18 }, { x = 68.5, y = 79.2, z = 58.5, r = 62, n = 7 }, { x = 71.47, y = 65.35, z = 50.2, r = 97, n = 8 }, { x = 31.6, y = 44.6, z = 37.6, r = 50, n = 3 } }, spread = true, lvl = 34, from = "Witherbark Witch Doctor", fromKind = "npc", fromId = 2555, fromNpcs = { { npc = 2555, npcName = "Witherbark Witch Doctor" } } },
-						{ t = "collect", quest = 691, title = "Worth Its Weight in Gold", item = 5040, itemName = "Shadow Hunter Knife", count = 1, oi = 3, map = 1417, x = 67.38, y = 78.7, z = 53.1, f = "e", spots = { { x = 67.3, y = 80.8, z = 67.7, r = 59, n = 11 }, { x = 69.6, y = 79.9, z = 59.9, r = 45, n = 5 } }, lvl = 36, from = "Witherbark Shadow Hunter", fromKind = "npc", fromId = 2557, fromNpcs = { { npc = 2557, npcName = "Witherbark Shadow Hunter" } } },
+						{ t = "collect", quest = 691, title = "Worth Its Weight in Gold", npc = 2555, npcName = "Witherbark Witch Doctor", item = 4522, itemName = "Witherbark Medicine Pouch", count = 4, oi = 2, map = 1417, x = 61.08, y = 72.16, f = "e", spots = { { x = 61.08, y = 72.16, r = 30 }, { x = 64.42, y = 71.74, r = 30 }, { x = 67.15, y = 73.52, r = 30 } }, spread = true },
+					},
+				},
+				{
+					title = "A knife at the edge of the village",
+					note = "Pull Shadow Hunters north onto cleared ground. Skip this if {npc:2605} is nearby or the hunters won't split. Stay out of the cave.",
+					when = { { k = "onquest", q = { 691 } } },
+					goals = {
+						{ t = "collect", quest = 691, title = "Worth Its Weight in Gold", npc = 2557, npcName = "Witherbark Shadow Hunter", item = 5040, itemName = "Shadow Hunter Knife", count = 1, oi = 3, map = 1417, x = 66.95, y = 79.12, f = "e", spots = { { x = 67.63, y = 79.99, r = 69, n = 13 } }, lvl = 36 },
+					},
+				},
+				{
+					title = "Tusks on the way out",
+					note = "Loot axe throwers on the way out. Stay clear of {npc:2606} and {npc:2605}. Skip the rest at the road.",
+					when = { { k = "onquest", q = { 691 } } },
+					goals = {
+						{ t = "collect", quest = 691, title = "Worth Its Weight in Gold", npc = 2554, npcName = "Witherbark Axe Thrower", item = 4503, itemName = "Witherbark Tusk", count = 10, oi = 1, map = 1417, x = 65.09, y = 73.03, f = "e", spots = { { x = 65.09, y = 73.03, r = 63, n = 5, lvl = 33 }, { x = 65.3, y = 67.6, r = 40, n = 1, lvl = 33 }, { x = 63.3, y = 67.9, r = 40, n = 4, lvl = 33 }, { x = 61.1, y = 72.5, r = 60, n = 6, lvl = 33 }, { x = 66.3, y = 63.5, r = 48, n = 5, lvl = 33 }, { x = 73.5, y = 64.9, r = 40, n = 4, lvl = 33 }, { x = 68.2, y = 60.7, r = 40, n = 1, alt = true, lvl = 33 }, { x = 71.2, y = 60.1, r = 40, n = 5, alt = true, lvl = 33 }, { x = 73.2, y = 60.3, r = 40, n = 1, alt = true, lvl = 33 }, { x = 35.1, y = 47.99, r = 119, alt = true }, { x = 37.48, y = 41.05, r = 15, alt = true }, { x = 35.01, y = 39.42, r = 28, alt = true }, { x = 31.07, y = 42.52, r = 15, alt = true } } },
 					},
 				},
 				{
 					title = "The Forsaken courier",
-					note = "Check the road near {area:314}. If the courier is gone or the group is too large, abandon the quest and go to {object:138492}.",
-					when = { { k = "onquest", q = { 658 } } },
+					note = "Check the road near {area:314}. If the courier is gone or the group is too large, skip the patrol and return to {area:320}.",
+					when = { { k = "level", op = ">=", n = 36 }, { k = "onquest", q = { 658 } } },
 					goals = {
 						{ t = "collect", quest = 658, title = "Hints of a New Plague?", item = 4482, itemName = "Sealed Folder", count = 1, oi = 1, map = 1417, x = 60.63, y = 59.16, f = "e", spots = { { x = 60.63, y = 59.16, r = 49 }, { x = 52.47, y = 61.53, z = 37.4, r = 15, n = 1, alt = true, lvl = 35 }, { x = 34.87, y = 52.27, r = 44, alt = true } }, from = "Forsaken Courier", fromKind = "npc", fromFaction = "H", fromId = 2714, fromNpcs = { { npc = 2714, npcName = "Forsaken Courier" } } },
 					},
 				},
 				{
 					title = "{npc:2712} and {npc:2713}",
-					when = { { k = "onquest", q = { 658 } } },
+					when = { { k = "level", op = ">=", n = 36 }, { k = "complete", q = 658 } },
 					goals = {
 						{ t = "turnin", quest = 658, title = "Hints of a New Plague?", npc = 2712, npcName = "Quae", map = 1417, x = 60.18, y = 53.85, z = 32.9, f = "e" },
 						{ t = "accept", quest = 657, title = "Hints of a New Plague?", npc = 2712, npcName = "Quae", minLevel = 30, qlvl = 36, pre = { 658 }, preTitles = { [658] = "Hints of a New Plague?" }, map = 1417, x = 60.18, y = 53.85, z = 32.9, f = "e" },
@@ -464,7 +681,7 @@ do
 				},
 				{
 					title = "{npc:2713}'s patrol",
-					when = { { k = "onquest", q = { 660 } } },
+					when = { { k = "level", op = ">=", n = 36 }, { k = "onquest", q = { 660 } } },
 					goals = {
 						{ t = "complete", quest = 660, title = "Hints of a New Plague?", map = 1417, x = 60.1, y = 53.83, f = "e", note = "Protect {npc:2713} as she scouts {area:314} and returns to {npc:2712}.", escort = true, objs = { { text = "Protect Kinelory", count = 1 } } },
 						{ t = "turnin", quest = 660, title = "Hints of a New Plague?", npc = 2712, npcName = "Quae", map = 1417, x = 60.18, y = 53.85, z = 32.9, f = "e" },
@@ -472,100 +689,32 @@ do
 					},
 				},
 				{
-					title = "{object:138492}",
-					goals = {
-						{ t = "accept", quest = 642, title = "The Princess Trapped", object = 138492, objName = "Shards of Myzrael", minLevel = 30, qlvl = 37, map = 1417, x = 62.5, y = 33.73, z = 48.4, f = "e" },
-					},
-				},
-				{
-					title = "{area:318}",
-					goals = {
-						{ t = "collect", quest = 642, title = "The Princess Trapped", item = 4435, itemName = "Mote of Myzrael", count = 12, oi = 1, map = 1417, x = 76.23, y = 42.48, z = 41.6, f = "e", spots = { { x = 76.6, y = 43.7, z = 57.3, r = 33, n = 4 }, { x = 78.9, y = 40.6, z = 92.2, r = 44, n = 4 }, { x = 78.4, y = 35.6, z = 90.1, r = 53, n = 8 }, { x = 79.5, y = 33.1, z = 94.4, r = 15, n = 1 }, { x = 82.4, y = 36.8, z = 145.3, r = 50, n = 7, lvl = 37 }, { x = 84.3, y = 33.3, z = 151.8, r = 50, n = 7, lvl = 38 }, { x = 84.8, y = 30.5, z = 142, r = 44, n = 7, lvl = 38 }, { x = 86.5, y = 30.9, z = 138.8, r = 26, n = 4, lvl = 38 } }, spread = true, lvl = 36, from = "Drywhisker Kobold", fromKind = "npc", fromAlso = "Drywhisker Surveyor", fromId = 2572, fromAlsoId = 2573, fromMore = 1, fromNpcs = { { npc = 2572, npcName = "Drywhisker Kobold" }, { npc = 2573, npcName = "Drywhisker Surveyor" }, { npc = 2574, npcName = "Drywhisker Digger" } } },
-						{ t = "turnin", quest = 642, title = "The Princess Trapped", object = 2701, objName = "Iridescent Shards", map = 1417, x = 84.31, y = 30.95, z = 143.1, f = "e" },
-						{ t = "accept", quest = 651, title = "Stones of Binding", object = 2701, objName = "Iridescent Shards", minLevel = 30, qlvl = 38, pre = { 642 }, preTitles = { [642] = "The Princess Trapped" }, map = 1417, x = 84.31, y = 30.95, z = 143.1, f = "e" },
-					},
-				},
-				{
-					title = "The circles of binding",
-					goals = {
-						{ t = "collect", quest = 651, title = "Stones of Binding", item = 4484, itemName = "Cresting Key", count = 1, oi = 2, map = 1417, x = 66.7, y = 29.72, z = 78, f = "e", from = "Stone of East Binding", fromKind = "object", fromId = 2691 },
-						{ t = "collect", quest = 651, title = "Stones of Binding", item = 4485, itemName = "Thundering Key", count = 1, oi = 3, map = 1417, x = 52.04, y = 50.73, z = 59.2, f = "e", from = "Stone of Outer Binding", fromKind = "object", fromId = 2690 },
-					},
-				},
-				{
-					title = "{area:320}",
+					title = "{npc:2789} at {area:320} with the order",
+					when = { { k = "complete", q = 691 } },
 					goals = {
 						{ t = "turnin", quest = 691, title = "Worth Its Weight in Gold", npc = 2788, npcName = "Apprentice Kryten", map = 1417, x = 46.2, y = 47.75, z = 21.5, f = "e" },
-						{ t = "accept", quest = 693, title = "Wand over Fist", npc = 2789, npcName = "Skuerto", minLevel = 30, qlvl = 39, pre = { 691 }, preTitles = { [691] = "Worth Its Weight in Gold" }, map = 1417, x = 46.65, y = 47.01, z = 21.7, f = "e" },
 					},
 				},
 				{
-					title = "The western circle and the inner binding stone",
+					title = "The report for Farholde",
+					when = { { k = "level", op = ">=", n = 36 } },
 					goals = {
-						{ t = "collect", quest = 651, title = "Stones of Binding", item = 4483, itemName = "Burning Key", count = 1, oi = 1, map = 1417, x = 25.46, y = 30.11, z = 39.6, f = "e", from = "Stone of West Binding", fromKind = "object", fromId = 2689 },
-						{ t = "turnin", quest = 651, title = "Stones of Binding", object = 2702, objName = "Stone of Inner Binding", map = 1417, x = 36.23, y = 57.38, z = 17.3, f = "e" },
-					},
-				},
-				{
-					title = "The Boulderfist camp",
-					goals = {
-						{ t = "collect", quest = 693, title = "Wand over Fist", item = 4525, itemName = "Trelane's Wand of Invocation", count = 1, oi = 1, map = 1417, x = 54.75, y = 81.87, z = 79.1, f = "e", from = "Kor'gresh Coldrage", fromKind = "npc", fromId = 2793, fromNpcs = { { npc = 2793, npcName = "Kor'gresh Coldrage" } } },
-					},
-				},
-				{
-					title = "Highland fleshstalkers west of the ogre camp",
-					when = { { k = "level", op = "<", n = 37 } },
-					goals = {
-						{ t = "level", npcName = "Highland Fleshstalker", level = 37, grind = 2561, map = 1417, x = 48.01, y = 82.44, z = 83.5, f = "e", spots = { { x = 47.8, y = 81.6, z = 83.5, r = 40, n = 2 }, { x = 46.1, y = 77.7, z = 72.7, r = 47, n = 4 }, { x = 47.6, y = 75.2, z = 73.8, r = 40, n = 1 }, { x = 50.7, y = 68.8, z = 49.8, r = 60, n = 5 }, { x = 51, y = 64.3, z = 43.6, r = 48, n = 3 }, { x = 54, y = 64.6, z = 39.6, r = 40, n = 1 }, { x = 54, y = 68, z = 48.3, r = 43, n = 3 } }, spread = true, lvl = 37 },
-					},
-				},
-				{
-					title = "{area:327}",
-					note = "The tunnel southwest of Stromgarde leads down to the cove.",
-					goals = {
-						{ t = "accept", quest = 663, title = "Land Ho!", npc = 2766, npcName = "Lolo the Lookout", minLevel = 35, qlvl = 35, map = 1417, x = 31.78, y = 82.68, z = 6.3, f = "e" },
-						{ t = "turnin", quest = 663, title = "Land Ho!", npc = 2610, npcName = "Shakes O'Breen", map = 1417, x = 32.28, y = 81.38, z = 3.2, f = "e" },
-						{ t = "accept", quest = 665, title = "Sunken Treasure", npc = 2768, npcName = "Professor Phizzlethorpe", minLevel = 35, qlvl = 40, pre = { 663 }, preTitles = { [663] = "Land Ho!" }, map = 1417, x = 33.87, y = 80.55, z = 9.1, f = "e", escort = true },
-						{ t = "accept", quest = 662, title = "Deep Sea Salvage", npc = 2767, npcName = "First Mate Nilzlix", minLevel = 35, qlvl = 40, pre = { 663 }, preTitles = { [663] = "Land Ho!" }, map = 1417, x = 32.8, y = 81.48, z = 3.5, f = "e" },
-						{ t = "accept", quest = 664, title = "Drowned Sorrows", npc = 2769, npcName = "Captain Steelgut", minLevel = 35, qlvl = 40, pre = { 663 }, preTitles = { [663] = "Land Ho!" }, map = 1417, x = 34, y = 80.8, z = 9.3, f = "e" },
-					},
-				},
-				{
-					title = "The professor's dive",
-					goals = {
-						{ t = "complete", quest = 665, title = "Sunken Treasure", map = 1417, x = 33.87, y = 80.6, f = "e", escort = true, objs = { { text = "Defend Professor Phizzlethorpe", count = 1 } } },
-						{ t = "turnin", quest = 665, title = "Sunken Treasure", npc = 2774, npcName = "Doctor Draxlegauge", map = 1417, x = 33.86, y = 80.45, z = 9.2, f = "e" },
-						{ t = "accept", quest = 666, title = "Sunken Treasure", npc = 2774, npcName = "Doctor Draxlegauge", minLevel = 35, qlvl = 40, pre = { 665 }, preTitles = { [665] = "Sunken Treasure" }, map = 1417, x = 33.86, y = 80.45, z = 9.2, f = "e" },
-					},
-				},
-				{
-					title = "The two shipwrecks",
-					goals = {
-						{ t = "collect", quest = 662, title = "Deep Sea Salvage", item = 4487, itemName = "Maiden's Folly Charts", count = 1, oi = 1, map = 1417, x = 23.05, y = 84.51, z = -35.1, f = "e", from = "Maiden's Folly Charts", fromKind = "object", fromId = 2707 },
-						{ t = "collect", quest = 662, title = "Deep Sea Salvage", item = 4489, itemName = "Maiden's Folly Log", count = 1, oi = 2, map = 1417, x = 23.39, y = 85.09, z = -40.3, f = "e", from = "Maiden's Folly Log", fromKind = "object", fromId = 2709 },
-						{ t = "collect", quest = 662, title = "Deep Sea Salvage", item = 4488, itemName = "Spirit of Silverpine Charts", count = 1, oi = 3, map = 1417, x = 20.46, y = 85.61, z = -40.6, f = "e", from = "Spirit of Silverpine Charts", fromKind = "object", fromId = 2708 },
-						{ t = "collect", quest = 662, title = "Deep Sea Salvage", item = 4490, itemName = "Spirit of Silverpine Log", count = 1, oi = 4, map = 1417, x = 20.65, y = 85.1, z = -48.4, f = "e", from = "Spirit of Silverpine Log", fromKind = "object", fromId = 2710 },
-						{ t = "kill", quest = 664, title = "Drowned Sorrows", target = "Daggerspine Raider", npc = 2595, count = 10, oi = 1, map = 1417, x = 20.62, y = 85.36, z = -41.7, f = "e", spots = { { x = 20.6, y = 85.6, z = -41.7, r = 70, n = 13 }, { x = 23.8, y = 85.7, z = -46.9, r = 60, n = 7 }, { x = 22.4, y = 89.6, z = -35.1, r = 52, n = 4 }, { x = 17.6, y = 89.3, z = -38.3, r = 31, n = 2 }, { x = 25.1, y = 89.2, z = -29.1, r = 51, n = 4 } }, lvl = 39 },
-						{ t = "kill", quest = 664, title = "Drowned Sorrows", target = "Daggerspine Sorceress", npc = 2596, count = 3, oi = 2, map = 1417, x = 20.55, y = 84.8, z = -31.4, f = "e", spots = { { x = 22.2, y = 84.5, z = -41.3, r = 60, n = 5 }, { x = 18.2, y = 87, z = -36, r = 15, n = 1 }, { x = 22.8, y = 89.8, z = -62, r = 36, n = 2 } }, lvl = 40 },
-						{ t = "collect", quest = 666, title = "Sunken Treasure", item = 4492, itemName = "Elven Gem", count = 10, oi = 1, map = 1417, x = 20, y = 85, f = "e", spots = { { x = 18, y = 89, r = 0 }, { x = 19, y = 90, z = -39.8, r = 0 }, { x = 20, y = 85, r = 0 }, { x = 21, y = 87, z = -54.8, r = 0 }, { x = 21, y = 90, z = -65.1, r = 0 }, { x = 21, y = 92, z = -32.7, r = 0 }, { x = 22, y = 84, r = 0 }, { x = 22, y = 90, r = 0 }, { x = 23, y = 84, r = 0 }, { x = 23, y = 88, r = 0 }, { x = 23, y = 89, r = 0 }, { x = 23, y = 90, r = 0 }, { x = 23, y = 92, z = -34.8, r = 0 }, { x = 24, y = 85, z = -52.4, r = 0 }, { x = 24, y = 86, r = 0 }, { x = 24, y = 87, r = 0 }, { x = 24, y = 88, r = 0 }, { x = 24, y = 89, r = 0 }, { x = 25, y = 86, r = 0 }, { x = 25, y = 87, r = 0 }, { x = 25, y = 89, z = -29.9, r = 0 }, { x = 25, y = 90, r = 0 }, { x = 25, y = 91, z = -38.4, r = 0 } }, from = "Calcified Elven Gem", fromKind = "object", fromId = 2712 },
-					},
-				},
-				{
-					title = "Return to the cove",
-					goals = {
-						{ t = "turnin", quest = 662, title = "Deep Sea Salvage", npc = 2767, npcName = "First Mate Nilzlix", map = 1417, x = 32.8, y = 81.48, z = 3.5, f = "e" },
-						{ t = "turnin", quest = 664, title = "Drowned Sorrows", npc = 2769, npcName = "Captain Steelgut", map = 1417, x = 34, y = 80.8, z = 9.3, f = "e" },
-						{ t = "turnin", quest = 666, title = "Sunken Treasure", npc = 2774, npcName = "Doctor Draxlegauge", map = 1417, x = 33.86, y = 80.45, z = 9.2, f = "e" },
-						{ t = "accept", quest = 668, title = "Sunken Treasure", npc = 2774, npcName = "Doctor Draxlegauge", minLevel = 35, qlvl = 40, pre = { 666 }, preTitles = { [666] = "Sunken Treasure" }, map = 1417, x = 33.86, y = 80.45, z = 9.2, f = "e" },
-						{ t = "turnin", quest = 668, title = "Sunken Treasure", npc = 2610, npcName = "Shakes O'Breen", map = 1417, x = 32.28, y = 81.38, z = 3.2, f = "e" },
-						{ t = "accept", quest = 669, title = "Sunken Treasure", npc = 2610, npcName = "Shakes O'Breen", minLevel = 35, qlvl = 40, pre = { 668 }, preTitles = { [668] = "Sunken Treasure" }, map = 1417, x = 32.28, y = 81.38, z = 3.2, f = "e", carriedTo = "lions-road/alliance/human-solo/gurubashi" },
-					},
-				},
-				{
-					title = "{area:320}",
-					goals = {
-						{ t = "turnin", quest = 693, title = "Wand over Fist", npc = 2789, npcName = "Skuerto", map = 1417, x = 46.65, y = 47.01, z = 21.7, f = "e" },
 						{ t = "accept", quest = 95315, title = "The Riverglades Report", npc = 2700, npcName = "Captain Nials", minLevel = 36, qlvl = 38, map = 1417, x = 45.83, y = 47.56, z = 21.5, f = "e", carriedTo = "lions-road/alliance/human-solo/farholde" },
+					},
+				},
+				{
+					title = "{area:320} flight master",
+					via = true,
+					goals = {
+						{ t = "goto", text = "{area:320} flight master", map = 1417, x = 45.79, y = 46.13, f = "e" },
+					},
+				},
+				{
+					title = "{area:271} for Stormpike",
+					when = { { k = "onquest", q = { 525 } }, { k = "onquest", neg = true, q = { 661 } } },
+					via = true,
+					goals = {
+						{ t = "fly", location = "Southshore", node = 14, area = 271 },
 					},
 				},
 				{
@@ -584,8 +733,15 @@ do
 					},
 				},
 				{
+					title = "Stormpike's letter on the return through town",
+					when = { { k = "onquest", q = { 525 } } },
+					goals = {
+						{ t = "turnin", quest = 525, title = "Further Mysteries", npc = 2276, npcName = "Magistrate Henry Maleb", map = 1424, x = 48.14, y = 59.11, z = 13.4, f = "e" },
+					},
+				},
+				{
 					title = "{area:271} flight master",
-					when = { { k = "done", label = "pick-courier" }, { k = "zone", name = "Hillsbrad Foothills", area = 267 } },
+					when = { { k = "zone", name = "Hillsbrad Foothills", area = 267 } },
 					goals = {
 						{ t = "goto", text = "{area:271} flight master", map = 1424, x = 49.44, y = 52.1, f = "e" },
 					},
@@ -3023,8 +3179,8 @@ do
 			next = "lions-road/alliance/human-solo/talrendis",
 			author = "Michael Pearce",
 			version = 5,
-			names = { ["area:1938"] = "Broken Pillar", ["area:976"] = "Gadgetzan", ["area:979"] = "Sandsorrow Watch", ["area:981"] = "The Gaping Chasm", ["area:982"] = "The Noxious Lair", ["area:983"] = "Dunemaul Compound", ["item:9978"] = "Gahz'ridian Detector", ["npc:12046"] = "Gor'marok the Ravager", ["npc:220984"] = "Fizbuz Mithril", ["npc:260857"] = "Tazzik", ["npc:5955"] = "Tooga", ["npc:6015"] = "Torta", ["npc:7771"] = "Marvon Rivetseeker", ["npc:7876"] = "Tran'rek", ["quest:3161"] = "Gahz'ridian", ["quest:3362"] = "Thistleshrub Valley" },
-			written = { ["A late report for {npc:220984}"] = "A late report for Fizbuz", ["Give {npc:7771} the ornaments as you pass. If the way is blocked, finish the escort first."] = "Give Marvon the ornaments as you pass. If the way is blocked, finish the escort first.", ["Go north of the ogres, then east to {npc:7771} at the {area:1938}. Swing north of the Wastewander camps before heading east to {npc:6015}."] = "Go north of the ogres, then east to Marvon at the Broken Pillar. Swing north of the Wastewander camps before heading east to Torta.", ["{npc:12046} in the cave and the last ornaments in the ruins"] = "Gor'marok in the cave and the last ornaments in the ruins", ["{npc:7771}'s camp before the return to {area:976}"] = "Marvon's camp before the return to Gadgetzan" },
+			names = { ["area:1938"] = "Broken Pillar", ["area:976"] = "Gadgetzan", ["area:979"] = "Sandsorrow Watch", ["area:981"] = "The Gaping Chasm", ["area:982"] = "The Noxious Lair", ["area:983"] = "Dunemaul Compound", ["item:9978"] = "Gahz'ridian Detector", ["npc:220984"] = "Fizbuz Mithril", ["npc:260857"] = "Tazzik", ["npc:5955"] = "Tooga", ["npc:6015"] = "Torta", ["npc:7771"] = "Marvon Rivetseeker", ["npc:7876"] = "Tran'rek", ["quest:3161"] = "Gahz'ridian", ["quest:3362"] = "Thistleshrub Valley" },
+			written = { ["A late report for {npc:220984}"] = "A late report for Fizbuz", ["Give {npc:7771} the ornaments as you pass. If the way is blocked, finish the escort first."] = "Give Marvon the ornaments as you pass. If the way is blocked, finish the escort first.", ["Go north of the ogres, then east to {npc:7771} at the {area:1938}. Swing north of the Wastewander camps before heading east to {npc:6015}."] = "Go north of the ogres, then east to Marvon at the Broken Pillar. Swing north of the Wastewander camps before heading east to Torta.", ["{npc:7771}'s camp before the return to {area:976}"] = "Marvon's camp before the return to Gadgetzan" },
 			fresh = { from = "lions-road/alliance/human-solo/lost-rigger", share = 28, xp = 54000, needs = { 97530, 3520, 3445, 95312 } },
 			steps = {
 				{
@@ -3129,7 +3285,7 @@ do
 					},
 				},
 				{
-					title = "{npc:12046} in the cave and the last ornaments in the ruins",
+					title = "Gor'marok in the cave and the last ornaments in the ruins",
 					label = "ruins",
 					goals = {
 						{ t = "kill", quest = 5863, title = "The Dunemaul Compound", target = "Gor'marok the Ravager", npc = 12046, count = 1, oi = 3, map = 1446, x = 41.5, y = 57.81, z = 8.8, f = "e" },
@@ -4803,7 +4959,7 @@ do
 		Polestar.RegisterGuide({
 			id = "lions-road/alliance/human-solo/farholde",
 			pack = "lions-road",
-			title = "Farholde and the {zone:2548} farms",
+			title = "Farholde and the return to Arathi",
 			faction = "Alliance",
 			minLevel = 37,
 			maxLevel = 39,
@@ -4813,10 +4969,17 @@ do
 			zoneName = "Redridge Mountains",
 			next = "lions-road/alliance/human-solo/gurubashi",
 			author = "Michael Pearce",
-			version = 6,
-			names = { ["area:16723"] = "Sunnyglade", ["area:16724"] = "Farholde Keep", ["area:16725"] = "Wheeler's Grange", ["area:16737"] = "Bristle Hills", ["area:16744"] = "Southern Watch", ["area:35"] = "Booty Bay", ["npc:256438"] = "Halligan Turner", ["npc:256831"] = "Apprentice Claire", ["npc:256952"] = "Twilight Raider", ["npc:258317"] = "Benjy Wheeler", ["npc:258697"] = "Farmer Elbrim", ["npc:258935"] = "Curly", ["npc:258963"] = "Hurley", ["npc:259049"] = "Robbie Holmsby", ["npc:259050"] = "Eleanor Holmsby", ["npc:259158"] = "Fuzzle", ["npc:260026"] = "Scout Bolain", ["zone:2548"] = "Riverglades" },
-			written = { ["Finish in the pasture on the way back to {npc:259049}"] = "Finish in the pasture on the way back to Robbie", ["Through the pasture to {npc:259049}"] = "Through the pasture to Robbie", ["{npc:259049} and {npc:259050}"] = "Robbie and Eleanor Holmsby", ["{npc:259049}'s hat"] = "Robbie's hat" },
+			version = 7,
+			names = { ["area:16724"] = "Farholde Keep", ["area:16725"] = "Wheeler's Grange", ["area:16729"] = "Terral's Watch", ["area:16737"] = "Bristle Hills", ["area:16743"] = "Rog'mar", ["area:16744"] = "Southern Watch", ["area:318"] = "Drywhisker Gorge", ["area:320"] = "Refuge Pointe", ["area:327"] = "Faldir's Cove", ["area:35"] = "Booty Bay", ["area:657"] = "Harborage", ["npc:256438"] = "Halligan Turner", ["npc:257034"] = "Mad Marrius", ["npc:257558"] = "Demar Brant", ["npc:258317"] = "Benjy Wheeler", ["npc:259049"] = "Robbie Holmsby", ["npc:259050"] = "Eleanor Holmsby", ["npc:259352"] = "Watcher Cornelius", ["npc:259801"] = "Mosh'gra", ["npc:260026"] = "Scout Bolain", ["npc:2604"] = "Molok the Crusher", ["npc:2609"] = "Geomancer Flintdagger", ["npc:263367"] = "Sleebo Fizzlespout", ["npc:2769"] = "Captain Steelgut", ["npc:2774"] = "Doctor Draxlegauge", ["npc:2779"] = "Prince Nazjak", ["npc:2789"] = "Skuerto", ["npc:2793"] = "Kor'gresh Coldrage", ["object:138492"] = "Shards of Myzrael", ["zone:2548"] = "Riverglades" },
+			written = { ["Finish in the pasture on the way back to {npc:259049}"] = "Finish in the pasture on the way back to Robbie", ["North past {npc:263367}, then west to avoid the level 55 grunts"] = "North past Sleebo, then west to avoid the level 55 grunts", ["Stay south of {area:16743}. Go east across the hunting grounds and approach {npc:263367} from the south."] = "Stay south of Rog'mar. Go east across the hunting grounds and approach Sleebo from the south.", ["The report for {npc:257558}"] = "The report for Demar", ["Through the pasture to {npc:259049}"] = "Through the pasture to Robbie", ["{npc:257558} at Farholde"] = "Demar at Farholde", ["{npc:259049} and {npc:259050}"] = "Robbie and Eleanor Holmsby", ["{npc:259049}'s hat"] = "Robbie's hat", ["{npc:263367} on the east side of the marsh"] = "Sleebo on the east side of the marsh", ["{npc:263367} on the way north"] = "Sleebo on the way north", ["{npc:263367}'s machine"] = "Sleebo's machine" },
 			steps = {
+				{
+					title = "Before the pass to Farholde",
+					note = "Leave the pass until 37. From 35, check the {area:657} for Magtoor and Karana's quests. At 36, Biggs has the caravan search after the wildlife hunt.",
+					goals = {
+						{ t = "level", level = 37 },
+					},
+				},
 				{
 					title = "The northern Redridge pass",
 					via = true,
@@ -4844,20 +5007,29 @@ do
 						{ t = "accept", quest = 95943, title = "Foreman's Plight", npc = 260070, npcName = "Bertrand Ironbrow", minLevel = 36, qlvl = 38, map = 2548, x = 63.39, y = 80.64, z = 41.1 },
 						{ t = "accept", quest = 95156, title = "Stuff 'Em and Stick 'Em", npc = 260080, npcName = "Ember Bladewhisper", minLevel = 36, qlvl = 37, map = 2548, x = 66.15, y = 79.62, z = 39.8 },
 						{ t = "turnin", quest = 95148, title = "Southern Watch Gnoll Report", npc = 257558, npcName = "Demar Brant", map = 2548, x = 66.67, y = 81.01, z = 61.1 },
-						{ t = "turnin", quest = 95315, title = "The Riverglades Report", npc = 257558, npcName = "Demar Brant", map = 2548, x = 66.67, y = 81.01, z = 61.1 },
-						{ t = "turnin", quest = 94929, title = "Deliver the Second Shipment", npc = 257558, npcName = "Demar Brant", map = 2548, x = 66.67, y = 81.01, z = 61.1 },
-						{ t = "accept", quest = 94877, title = "Saving Sunnyglade", npc = 257558, npcName = "Demar Brant", minLevel = 36, qlvl = 40, map = 2548, x = 66.67, y = 81.01, z = 61.1 },
 						{ t = "accept", quest = 94613, title = "My Kingdom for a Horse", npc = 257558, npcName = "Demar Brant", minLevel = 36, qlvl = 38, map = 2548, x = 66.67, y = 81.01, z = 61.1 },
-						{ t = "accept", quest = 94879, title = "Scraps of Knowledge", npc = 257591, npcName = "Ashe Amberhall", minLevel = 36, qlvl = 40, map = 2548, x = 66.75, y = 81.1, z = 61.1 },
-						{ t = "accept", quest = 94881, title = "Curious Trinkets", npc = 257591, npcName = "Ashe Amberhall", minLevel = 36, qlvl = 38, map = 2548, x = 66.75, y = 81.1, z = 61.1 },
 						{ t = "accept", quest = 95330, title = "Love Thy Neighbor", npc = 259863, npcName = "Cassandra Wheeler", minLevel = 36, qlvl = 37, map = 2548, x = 64.63, y = 82.89, z = 36.3 },
 						{ t = "accept", quest = 95603, title = "Bats in the Belfry", npc = 262031, npcName = "Sister Rowland", minLevel = 36, qlvl = 38, map = 2548, x = 61.82, y = 83.08, z = 56.3 },
 					},
 				},
 				{
+					title = "Nials's report from Arathi",
+					when = { { k = "onquest", q = { 95315 } } },
+					goals = {
+						{ t = "turnin", quest = 95315, title = "The Riverglades Report", npc = 257558, npcName = "Demar Brant", map = 2548, x = 66.67, y = 81.01, z = 61.1 },
+					},
+				},
+				{
+					title = "The shipment from the swamp",
+					when = { { k = "onquest", q = { 94929 } } },
+					goals = {
+						{ t = "turnin", quest = 94929, title = "Deliver the Second Shipment", npc = 257558, npcName = "Demar Brant", map = 2548, x = 66.67, y = 81.01, z = 61.1 },
+					},
+				},
+				{
 					title = "The belfry",
 					goals = {
-						{ t = "kill", quest = 95603, title = "Bats in the Belfry", target = "Roosting Duskbat", npc = 262037, count = 5, oi = 1, map = 2548, x = 61.53, y = 84, spots = { { x = 60.28, y = 84.65, r = 32, n = 4 } }, lvl = 38 },
+						{ t = "kill", quest = 95603, title = "Bats in the Belfry", target = "Roosting Duskbat", npc = 262037, count = 5, oi = 1, map = 2548, x = 62.06, y = 84.74, spots = { { x = 60.28, y = 84.65, r = 32, n = 4 } }, lvl = 38 },
 						{ t = "turnin", quest = 95603, title = "Bats in the Belfry", npc = 262031, npcName = "Sister Rowland", map = 2548, x = 61.82, y = 83.08, z = 56.3 },
 						{ t = "accept", quest = 95613, title = "Keeping the Light On", npc = 262031, npcName = "Sister Rowland", minLevel = 36, qlvl = 38, pre = { 95603 }, preTitles = { [95603] = "Bats in the Belfry" }, map = 2548, x = 61.82, y = 83.08, z = 56.3 },
 					},
@@ -4916,44 +5088,44 @@ do
 					title = "Mudfins along the river",
 					along = "mudfin",
 					goals = {
-						{ t = "kill", quest = 94614, title = "Freshwater Fiends", target = "Mudfin Warrior", npc = 258574, count = 8, oi = 1, map = 2548, x = 50.13, y = 79.55, spots = { { x = 50.13, y = 79.55, r = 77, n = 22 }, { x = 51.3, y = 75.5, r = 46, n = 6, alt = true }, { x = 49.5, y = 75.2, r = 63, n = 11, alt = true }, { x = 50.7, y = 73.4, r = 40, n = 4, alt = true }, { x = 44.2, y = 60.7, r = 54, n = 8, alt = true }, { x = 45.3, y = 58.6, r = 50, n = 8, alt = true }, { x = 42.7, y = 60, r = 55, n = 10, alt = true }, { x = 43.5, y = 57.5, r = 59, n = 10, alt = true }, { x = 43.9, y = 55.4, r = 40, n = 4, alt = true } }, lvl = 38 },
-						{ t = "kill", quest = 94614, title = "Freshwater Fiends", target = "Mudfin Oracle", npc = 258573, count = 8, oi = 2, map = 2548, x = 50.29, y = 80.37, spots = { { x = 49.6, y = 80.7, r = 57, n = 13 }, { x = 51, y = 82.4, r = 62, n = 9 }, { x = 51.9, y = 80.1, r = 56, n = 9 }, { x = 50.9, y = 77.7, r = 59, n = 11 }, { x = 51.4, y = 75.4, r = 40, n = 5 }, { x = 50.9, y = 73.4, r = 40, n = 4 }, { x = 49.5, y = 74.9, r = 63, n = 11 }, { x = 48.8, y = 78.1, r = 56, n = 14 }, { x = 44.03, y = 58.67, r = 48, n = 9 } }, spread = true, lvl = 37 },
-					},
-				},
-				{
-					title = "{npc:258935} at the fallen tree",
-					goals = {
-						{ t = "accept", quest = 94857, title = "If a Tree Falls, and No One Hears...", npc = 258935, npcName = "Curly", minLevel = 36, qlvl = 39, map = 2548, x = 46.1, y = 71.02, z = 14.4 },
+						{ t = "kill", quest = 94614, title = "Freshwater Fiends", target = "Mudfin Warrior", npc = 258574, count = 8, oi = 1, map = 2548, x = 52.36, y = 78.91, spots = { { x = 52.36, y = 78.91, r = 135, n = 16 }, { x = 49.7, y = 80.9, r = 65, n = 13 }, { x = 48.8, y = 78.3, r = 59, n = 16 }, { x = 51.2, y = 82, r = 53, n = 9, alt = true }, { x = 51.3, y = 75.5, r = 46, n = 6, alt = true }, { x = 49.5, y = 75.2, r = 63, n = 11, alt = true }, { x = 50.7, y = 73.4, r = 40, n = 4, alt = true }, { x = 44.2, y = 60.7, r = 54, n = 8, alt = true }, { x = 45.3, y = 58.6, r = 50, n = 8, alt = true }, { x = 42.7, y = 60, r = 55, n = 10, alt = true }, { x = 43.5, y = 57.5, r = 59, n = 10, alt = true }, { x = 43.9, y = 55.4, r = 40, n = 4, alt = true } }, lvl = 38 },
+						{ t = "kill", quest = 94614, title = "Freshwater Fiends", target = "Mudfin Oracle", npc = 258573, count = 8, oi = 2, map = 2548, x = 48.34, y = 75.71, spots = { { x = 48.34, y = 75.71, r = 126, n = 11 }, { x = 50.9, y = 77.7, r = 59, n = 11 }, { x = 49.6, y = 80.7, r = 57, n = 13 }, { x = 48.8, y = 78.1, r = 56, n = 14, alt = true }, { x = 50.9, y = 73.4, r = 40, n = 4, alt = true }, { x = 51.4, y = 75.4, r = 40, n = 5, alt = true }, { x = 51.9, y = 80.1, r = 56, n = 9, alt = true }, { x = 51, y = 82.4, r = 62, n = 9, alt = true }, { x = 44.8, y = 60, r = 57, n = 9, alt = true }, { x = 42.9, y = 60, r = 76, n = 13, alt = true }, { x = 45.2, y = 58, r = 47, n = 5, alt = true }, { x = 43.7, y = 56.9, r = 66, n = 11, alt = true } }, lvl = 37 },
 					},
 				},
 				{
 					title = "Turner's logging camp",
+					note = "Avoid Ghostmaw and {npc:257034} on the river.",
 					goals = {
 						{ t = "turnin", quest = 95330, title = "Love Thy Neighbor", npc = 256438, npcName = "Halligan Turner", map = 2548, x = 41.2, y = 62.9, z = 13.3 },
-						{ t = "accept", quest = 94842, title = "Unsavory Plant Food", npc = 256438, npcName = "Halligan Turner", minLevel = 36, qlvl = 38, map = 2548, x = 41.2, y = 62.9, z = 13.3 },
 						{ t = "accept", quest = 94931, title = "Stolen Saws", npc = 256438, npcName = "Halligan Turner", minLevel = 36, qlvl = 38, map = 2548, x = 41.2, y = 62.9, z = 13.3 },
-						{ t = "turnin", quest = 94857, title = "If a Tree Falls, and No One Hears...", npc = 258963, npcName = "Hurley", map = 2548, x = 41.41, y = 64.46, z = 12.6 },
-						{ t = "accept", quest = 94861, title = "Helping Hands", npc = 258963, npcName = "Hurley", minLevel = 36, qlvl = 39, pre = { 94857 }, preTitles = { [94857] = "If a Tree Falls, and No One Hears..." }, map = 2548, x = 41.41, y = 64.46, z = 12.6, escort = true },
 					},
 				},
 				{
-					title = "{npc:258963}'s rescue",
-					note = "Stay with {npc:258963} through both pairs of crocolisks. Gather shells and heads after the rescue.",
+					title = "Turner's supplies at 38",
+					when = { { k = "level", op = ">=", n = 38 } },
 					goals = {
-						{ t = "complete", quest = 94861, title = "Helping Hands", map = 2548, x = 46.1, y = 71.02, note = "Stay with {npc:258963} until {npc:258935} is safe.", escort = true, objs = { { text = "Go with Hurley to save Curly.", count = 1 } } },
-						{ t = "turnin", quest = 94861, title = "Helping Hands", npc = 256438, npcName = "Halligan Turner", map = 2548, x = 41.2, y = 62.9, z = 13.3 },
+						{ t = "accept", quest = 94842, title = "Unsavory Plant Food", npc = 256438, npcName = "Halligan Turner", minLevel = 36, qlvl = 38, map = 2548, x = 41.2, y = 62.9, z = 13.3 },
 					},
 				},
 				{
-					title = "Crawfish and Mudfin heads along the river",
+					title = "Crawfish along the river",
+					when = { { k = "level", op = ">=", n = 38 }, { k = "onquest", q = { 94842 } } },
 					along = "mudfin",
 					goals = {
-						{ t = "collect", quest = 94842, title = "Unsavory Plant Food", npc = 258588, npcName = "Jumbo Crawfish", item = 266157, itemName = "Jumbo Crawfish Shell", count = 4, oi = 1, map = 2548, x = 44.31, y = 67.02, spots = { { x = 41.85, y = 65.87, r = 24, n = 2 }, { x = 46.7, y = 69.8, r = 70, n = 10 }, { x = 47.3, y = 68, r = 58, n = 6 }, { x = 42.7, y = 61.8, r = 54, n = 10, alt = true }, { x = 44.2, y = 60, r = 55, n = 9, alt = true }, { x = 49.5, y = 67.9, r = 51, n = 7, alt = true }, { x = 45.8, y = 58.1, r = 48, n = 8, alt = true }, { x = 43.7, y = 57, r = 49, n = 10, alt = true }, { x = 51.6, y = 66.8, r = 51, n = 7, alt = true }, { x = 50.1, y = 74.7, r = 57, n = 8, alt = true }, { x = 47.3, y = 55.1, r = 74, n = 10, alt = true }, { x = 43.8, y = 54.2, r = 40, n = 6, alt = true }, { x = 52.1, y = 73.3, r = 59, n = 11, alt = true }, { x = 50.7, y = 76.3, r = 40, n = 4, alt = true }, { x = 53.2, y = 65.9, r = 40, n = 3, alt = true }, { x = 53.6, y = 67.9, r = 45, n = 8, alt = true }, { x = 53.7, y = 70.9, r = 62, n = 8, alt = true }, { x = 48.9, y = 53.6, r = 62, n = 8, alt = true }, { x = 43.3, y = 51.7, r = 40, n = 5, alt = true }, { x = 41.7, y = 49.8, r = 48, n = 8, alt = true }, { x = 51.1, y = 52.3, r = 62, n = 7, alt = true }, { x = 52.2, y = 80.5, r = 62, n = 9, alt = true }, { x = 39.2, y = 49.9, r = 40, n = 4, alt = true }, { x = 53.1, y = 52, r = 55, n = 8, alt = true }, { x = 52.9, y = 82.3, r = 55, n = 8, alt = true }, { x = 55.2, y = 80.3, r = 62, n = 8, alt = true }, { x = 55, y = 82.3, r = 40, n = 3, alt = true }, { x = 54.7, y = 50.9, r = 43, n = 7, alt = true }, { x = 54.7, y = 48.9, r = 40, n = 4, alt = true }, { x = 55.8, y = 48.3, r = 40, n = 4, alt = true }, { x = 55.5, y = 46.1, r = 51, n = 8, alt = true }, { x = 56.6, y = 43.5, r = 52, n = 7, alt = true }, { x = 58.8, y = 42.2, r = 61, n = 8, alt = true }, { x = 61, y = 41.6, r = 40, n = 5, alt = true }, { x = 62.4, y = 40.7, r = 40, n = 5, alt = true }, { x = 60.1, y = 37.2, r = 52, n = 8, alt = true }, { x = 58.4, y = 35.3, r = 48, n = 6, alt = true }, { x = 62.8, y = 38, r = 63, n = 10, alt = true }, { x = 58.9, y = 32.3, r = 40, n = 4, alt = true }, { x = 64.3, y = 35.6, r = 40, n = 5, alt = true }, { x = 59.7, y = 29.9, r = 40, n = 4, alt = true } }, lvl = 40 },
-						{ t = "collect", quest = 94842, title = "Unsavory Plant Food", item = 267266, itemName = "Mudfin Murloc Head", count = 8, oi = 3, map = 2548, x = 43.66, y = 62.03, spots = { { x = 43.85, y = 58.82, r = 50, n = 16 }, { x = 43.9, y = 55.4, r = 40, n = 6 }, { x = 50.8, y = 73.5, r = 43, n = 9 }, { x = 51, y = 78.3, r = 60, n = 22 }, { x = 48.8, y = 78.1, r = 61, n = 29 }, { x = 49.5, y = 81, r = 69, n = 25 }, { x = 51.1, y = 82.1, r = 54, n = 17 }, { x = 68.6, y = 77.2, r = 42, n = 4 }, { x = 68.2, y = 70.9, r = 68, n = 13 }, { x = 70.8, y = 69.5, r = 51, n = 9 }, { x = 71.1, y = 63.9, r = 71, n = 14 }, { x = 75.1, y = 63.3, r = 53, n = 12 }, { x = 77.6, y = 60.3, r = 40, n = 6 }, { x = 75.8, y = 71.2, r = 40, n = 4 }, { x = 49.5, y = 75.1, r = 64, n = 22, alt = true }, { x = 51.4, y = 75.7, r = 65, n = 13, alt = true }, { x = 52.1, y = 80, r = 46, n = 14, alt = true }, { x = 66.7, y = 73.2, r = 60, n = 14, alt = true }, { x = 69.7, y = 67.3, r = 61, n = 13, alt = true }, { x = 70, y = 71.9, r = 57, n = 11, alt = true }, { x = 71.8, y = 66.6, r = 60, n = 10, alt = true }, { x = 73.4, y = 61.2, r = 61, n = 14, alt = true }, { x = 73.7, y = 70.9, r = 57, n = 9, alt = true }, { x = 75.6, y = 61, r = 46, n = 7, alt = true }, { x = 75.3, y = 68.8, r = 46, n = 9, alt = true }, { x = 75.3, y = 73.5, r = 81, n = 8, alt = true }, { x = 77.1, y = 62.5, r = 49, n = 9, alt = true } }, spread = true, lvl = 38, fromNpcs = { { npc = 258573, npcName = "Mudfin Oracle" }, { npc = 255899, npcName = "Murloc Tideskimmer" }, { npc = 258574, npcName = "Mudfin Warrior" } } },
+						{ t = "collect", quest = 94842, title = "Unsavory Plant Food", npc = 258588, npcName = "Jumbo Crawfish", item = 266157, itemName = "Jumbo Crawfish Shell", count = 4, oi = 1, map = 2548, x = 53.46, y = 80.5, spots = { { x = 54.75, y = 81.51, r = 51, n = 6 }, { x = 52.1, y = 73.3, r = 59, n = 11 }, { x = 53.6, y = 67.9, r = 45, n = 8 }, { x = 50.12, y = 66.96, r = 17, n = 1 }, { x = 47.3, y = 68, r = 58, n = 6 }, { x = 46.7, y = 69.8, r = 70, n = 10 }, { x = 44.7, y = 68.5, r = 58, n = 11 }, { x = 41.85, y = 65.87, r = 24, n = 2 }, { x = 44.2, y = 60, r = 55, n = 9 }, { x = 43.7, y = 57, r = 49, n = 10 }, { x = 43.3, y = 51.7, r = 40, n = 5 }, { x = 41.46, y = 49.84, r = 20, n = 2 }, { x = 48.74, y = 54.33, r = 48, n = 6 }, { x = 50.65, y = 52.35, r = 15, n = 1 }, { x = 52.66, y = 52.49, r = 40, n = 4 }, { x = 54.57, y = 50.46, r = 15, n = 1 }, { x = 56.6, y = 43.5, r = 52, n = 7 }, { x = 50.7, y = 76.3, r = 40, n = 4, alt = true }, { x = 50.1, y = 74.7, r = 57, n = 8, alt = true }, { x = 53.7, y = 70.9, r = 62, n = 8, alt = true }, { x = 51.6, y = 66.8, r = 51, n = 7, alt = true }, { x = 53.2, y = 65.9, r = 40, n = 3, alt = true }, { x = 43.7, y = 66.2, r = 40, n = 3, alt = true }, { x = 42.7, y = 61.8, r = 54, n = 10, alt = true }, { x = 45.8, y = 58.1, r = 48, n = 8, alt = true }, { x = 43.8, y = 54.2, r = 40, n = 6, alt = true }, { x = 55.8, y = 48.3, r = 40, n = 4, alt = true }, { x = 55.5, y = 46.1, r = 51, n = 8, alt = true }, { x = 39.2, y = 49.9, r = 40, n = 4, alt = true }, { x = 58.8, y = 42.2, r = 61, n = 8, alt = true }, { x = 61, y = 41.6, r = 40, n = 5, alt = true }, { x = 62.4, y = 40.7, r = 40, n = 5, alt = true }, { x = 60.1, y = 37.2, r = 52, n = 8, alt = true }, { x = 62.8, y = 38, r = 63, n = 10, alt = true }, { x = 58.4, y = 35.3, r = 48, n = 6, alt = true }, { x = 64.3, y = 35.6, r = 40, n = 5, alt = true }, { x = 58.9, y = 32.3, r = 40, n = 4, alt = true }, { x = 59.7, y = 29.9, r = 40, n = 4, alt = true } }, spread = true, lvl = 40 },
+					},
+				},
+				{
+					title = "Mudfin heads along the river",
+					when = { { k = "onquest", q = { 94842 } } },
+					along = "mudfin",
+					goals = {
+						{ t = "collect", quest = 94842, title = "Unsavory Plant Food", npc = 258574, npcName = "Mudfin Warrior", item = 267266, itemName = "Mudfin Murloc Head", count = 8, oi = 3, map = 2548, x = 52.36, y = 78.91, spots = { { x = 52.36, y = 78.91, r = 135, n = 16 }, { x = 49.7, y = 80.9, r = 65, n = 13 }, { x = 48.8, y = 78.3, r = 59, n = 16 }, { x = 51.2, y = 82, r = 53, n = 9, alt = true }, { x = 51.3, y = 75.5, r = 46, n = 6, alt = true }, { x = 49.5, y = 75.2, r = 63, n = 11, alt = true }, { x = 50.7, y = 73.4, r = 40, n = 4, alt = true }, { x = 44.2, y = 60.7, r = 54, n = 8, alt = true }, { x = 45.3, y = 58.6, r = 50, n = 8, alt = true }, { x = 42.7, y = 60, r = 55, n = 10, alt = true }, { x = 43.5, y = 57.5, r = 59, n = 10, alt = true }, { x = 43.9, y = 55.4, r = 40, n = 4, alt = true } }, lvl = 38 },
 					},
 				},
 				{
 					title = "Through the pasture to {npc:259049}",
+					when = { { k = "onquest", q = { 94842 } } },
 					along = "pasture",
 					goals = {
 						{ t = "collect", quest = 94842, title = "Unsavory Plant Food", item = 266156, itemName = "Fresh Manure", count = 4, oi = 2, map = 2548, x = 45.5, y = 80.15, spots = { { x = 44.51, y = 78.75, r = 0 }, { x = 44.69, y = 79.65, r = 0 }, { x = 45.14, y = 81.77, r = 0 }, { x = 45.17, y = 80.15, r = 0 }, { x = 45.34, y = 81.09, r = 0 }, { x = 45.52, y = 79.67, r = 0 }, { x = 45.53, y = 82.16, r = 0 }, { x = 45.55, y = 78.98, r = 0 }, { x = 45.75, y = 81.59, r = 0 }, { x = 45.91, y = 80.6, r = 0 }, { x = 46.13, y = 79.8, r = 0 }, { x = 46.22, y = 79.19, r = 0 }, { x = 46.55, y = 80.33, r = 0 }, { x = 46.58, y = 81.19, r = 0 }, { x = 46.74, y = 81.91, r = 0 } }, from = "Fresh Manure", fromKind = "object", fromId = 626594 },
@@ -4961,6 +5133,7 @@ do
 				},
 				{
 					title = "{npc:259049} and {npc:259050}",
+					note = "Check the river for Ghostmaw and {npc:257034} before crossing.",
 					goals = {
 						{ t = "accept", quest = 94923, title = "Hats Off", npc = 259049, npcName = "Robbie Holmsby", minLevel = 36, qlvl = 38, map = 2548, x = 43.33, y = 82.68, z = 37 },
 						{ t = "accept", quest = 94999, title = "Eyes for the Watchman", npc = 259050, npcName = "Eleanor Holmsby", minLevel = 36, qlvl = 36, map = 2548, x = 43.43, y = 82.42, z = 37 },
@@ -4968,19 +5141,34 @@ do
 				},
 				{
 					title = "Mudfin riverbank",
-					note = "Loot heads from both kinds of Mudfin as you look for the hat.",
+					note = "Loot both kinds of Mudfin for the hat. Leave the water if Ghostmaw or {npc:257034} approaches.",
 					label = "mudfin",
 					goals = {
 						{ t = "collect", quest = 94923, title = "Hats Off", item = 266884, itemName = "Robbie's Hat", count = 1, oi = 1, map = 2548, x = 49.28, y = 78.65, from = "Hollow Clam Shell", fromKind = "object", fromId = 624202 },
-						{ t = "kill", quest = 94614, title = "Freshwater Fiends", target = "Mudfin Warrior", npc = 258574, count = 8, oi = 1, map = 2548, x = 50.13, y = 79.55, spots = { { x = 50.13, y = 79.55, r = 77, n = 22 }, { x = 51.3, y = 75.5, r = 46, n = 6, alt = true }, { x = 49.5, y = 75.2, r = 63, n = 11, alt = true }, { x = 50.7, y = 73.4, r = 40, n = 4, alt = true }, { x = 44.2, y = 60.7, r = 54, n = 8, alt = true }, { x = 45.3, y = 58.6, r = 50, n = 8, alt = true }, { x = 42.7, y = 60, r = 55, n = 10, alt = true }, { x = 43.5, y = 57.5, r = 59, n = 10, alt = true }, { x = 43.9, y = 55.4, r = 40, n = 4, alt = true } }, lvl = 38 },
-						{ t = "kill", quest = 94614, title = "Freshwater Fiends", target = "Mudfin Oracle", npc = 258573, count = 8, oi = 2, map = 2548, x = 50.29, y = 80.37, spots = { { x = 49.6, y = 80.7, r = 57, n = 13 }, { x = 51, y = 82.4, r = 62, n = 9 }, { x = 51.9, y = 80.1, r = 56, n = 9 }, { x = 50.9, y = 77.7, r = 59, n = 11 }, { x = 51.4, y = 75.4, r = 40, n = 5 }, { x = 50.9, y = 73.4, r = 40, n = 4 }, { x = 49.5, y = 74.9, r = 63, n = 11 }, { x = 48.8, y = 78.1, r = 56, n = 14 }, { x = 44.03, y = 58.67, r = 48, n = 9 } }, spread = true, lvl = 37 },
-						{ t = "collect", quest = 94842, title = "Unsavory Plant Food", item = 267266, itemName = "Mudfin Murloc Head", count = 8, oi = 3, map = 2548, x = 50.29, y = 80.37, spots = { { x = 49.5, y = 81, r = 69, n = 25 }, { x = 48.8, y = 78.1, r = 61, n = 29 }, { x = 51, y = 78.3, r = 60, n = 22 }, { x = 52.1, y = 80, r = 46, n = 14 }, { x = 50.8, y = 73.5, r = 43, n = 9 }, { x = 43.85, y = 58.82, r = 50, n = 16 }, { x = 43.9, y = 55.4, r = 40, n = 6 }, { x = 68.2, y = 70.9, r = 68, n = 13 }, { x = 70.8, y = 69.5, r = 51, n = 9 }, { x = 71.1, y = 63.9, r = 71, n = 14 }, { x = 75.1, y = 63.3, r = 53, n = 12 }, { x = 77.6, y = 60.3, r = 40, n = 6 }, { x = 75.8, y = 71.2, r = 40, n = 4 }, { x = 68.6, y = 77.2, r = 42, n = 4 }, { x = 51.1, y = 82.1, r = 54, n = 17, alt = true }, { x = 51.4, y = 75.7, r = 65, n = 13, alt = true }, { x = 49.5, y = 75.1, r = 64, n = 22, alt = true }, { x = 66.7, y = 73.2, r = 60, n = 14, alt = true }, { x = 70, y = 71.9, r = 57, n = 11, alt = true }, { x = 69.7, y = 67.3, r = 61, n = 13, alt = true }, { x = 71.8, y = 66.6, r = 60, n = 10, alt = true }, { x = 73.7, y = 70.9, r = 57, n = 9, alt = true }, { x = 75.3, y = 73.5, r = 81, n = 8, alt = true }, { x = 75.3, y = 68.8, r = 46, n = 9, alt = true }, { x = 73.4, y = 61.2, r = 61, n = 14, alt = true }, { x = 75.6, y = 61, r = 46, n = 7, alt = true }, { x = 77.1, y = 62.5, r = 49, n = 9, alt = true } }, spread = true, lvl = 38, fromNpcs = { { npc = 258573, npcName = "Mudfin Oracle" }, { npc = 255899, npcName = "Murloc Tideskimmer" }, { npc = 258574, npcName = "Mudfin Warrior" } } },
-						{ t = "collect", quest = 94842, title = "Unsavory Plant Food", npc = 258588, npcName = "Jumbo Crawfish", item = 266157, itemName = "Jumbo Crawfish Shell", count = 4, oi = 1, map = 2548, x = 50.29, y = 76.71, spots = { { x = 50.29, y = 76.71, r = 123, n = 12 }, { x = 52.1, y = 73.3, r = 59, n = 11 }, { x = 52.2, y = 80.5, r = 62, n = 9, alt = true }, { x = 52.9, y = 82.3, r = 55, n = 8, alt = true }, { x = 53.7, y = 70.9, r = 62, n = 8, alt = true }, { x = 55.2, y = 80.3, r = 62, n = 8, alt = true }, { x = 46.7, y = 69.8, r = 70, n = 10, alt = true }, { x = 49.5, y = 67.9, r = 51, n = 7, alt = true }, { x = 55, y = 82.3, r = 40, n = 3, alt = true }, { x = 47.3, y = 68, r = 58, n = 6, alt = true }, { x = 51.6, y = 66.8, r = 51, n = 7, alt = true }, { x = 53.6, y = 67.9, r = 45, n = 8, alt = true }, { x = 53.2, y = 65.9, r = 40, n = 3, alt = true }, { x = 44.7, y = 68.5, r = 58, n = 11, alt = true }, { x = 43.7, y = 66.2, r = 40, n = 3, alt = true }, { x = 42.3, y = 67.5, r = 40, n = 4, alt = true }, { x = 42, y = 64.9, r = 57, n = 11, alt = true }, { x = 42.7, y = 61.8, r = 54, n = 10, alt = true }, { x = 44.2, y = 60, r = 55, n = 9, alt = true }, { x = 45.8, y = 58.1, r = 48, n = 8, alt = true }, { x = 43.7, y = 57, r = 49, n = 10, alt = true }, { x = 47.3, y = 55.1, r = 74, n = 10, alt = true }, { x = 48.9, y = 53.6, r = 62, n = 8, alt = true }, { x = 51.1, y = 52.3, r = 62, n = 7, alt = true }, { x = 43.8, y = 54.2, r = 40, n = 6, alt = true }, { x = 53.1, y = 52, r = 55, n = 8, alt = true }, { x = 54.7, y = 50.9, r = 43, n = 7, alt = true }, { x = 43.3, y = 51.7, r = 40, n = 5, alt = true }, { x = 54.7, y = 48.9, r = 40, n = 4, alt = true }, { x = 55.8, y = 48.3, r = 40, n = 4, alt = true }, { x = 41.7, y = 49.8, r = 48, n = 8, alt = true }, { x = 39.2, y = 49.9, r = 40, n = 4, alt = true }, { x = 55.5, y = 46.1, r = 51, n = 8, alt = true }, { x = 56.6, y = 43.5, r = 52, n = 7, alt = true }, { x = 58.8, y = 42.2, r = 61, n = 8, alt = true }, { x = 61, y = 41.6, r = 40, n = 5, alt = true }, { x = 62.4, y = 40.7, r = 40, n = 5, alt = true }, { x = 60.1, y = 37.2, r = 52, n = 8, alt = true }, { x = 62.8, y = 38, r = 63, n = 10, alt = true }, { x = 58.4, y = 35.3, r = 48, n = 6, alt = true }, { x = 64.3, y = 35.6, r = 40, n = 5, alt = true }, { x = 58.9, y = 32.3, r = 40, n = 4, alt = true }, { x = 59.7, y = 29.9, r = 40, n = 4, alt = true } }, lvl = 40 },
+						{ t = "kill", quest = 94614, title = "Freshwater Fiends", target = "Mudfin Warrior", npc = 258574, count = 8, oi = 1, map = 2548, x = 52.36, y = 78.91, spots = { { x = 52.36, y = 78.91, r = 135, n = 16 }, { x = 49.7, y = 80.9, r = 65, n = 13 }, { x = 48.8, y = 78.3, r = 59, n = 16 }, { x = 51.2, y = 82, r = 53, n = 9, alt = true }, { x = 51.3, y = 75.5, r = 46, n = 6, alt = true }, { x = 49.5, y = 75.2, r = 63, n = 11, alt = true }, { x = 50.7, y = 73.4, r = 40, n = 4, alt = true }, { x = 44.2, y = 60.7, r = 54, n = 8, alt = true }, { x = 45.3, y = 58.6, r = 50, n = 8, alt = true }, { x = 42.7, y = 60, r = 55, n = 10, alt = true }, { x = 43.5, y = 57.5, r = 59, n = 10, alt = true }, { x = 43.9, y = 55.4, r = 40, n = 4, alt = true } }, lvl = 38 },
+						{ t = "kill", quest = 94614, title = "Freshwater Fiends", target = "Mudfin Oracle", npc = 258573, count = 8, oi = 2, map = 2548, x = 48.34, y = 75.71, spots = { { x = 48.34, y = 75.71, r = 126, n = 11 }, { x = 50.9, y = 77.7, r = 59, n = 11 }, { x = 49.6, y = 80.7, r = 57, n = 13 }, { x = 48.8, y = 78.1, r = 56, n = 14, alt = true }, { x = 50.9, y = 73.4, r = 40, n = 4, alt = true }, { x = 51.4, y = 75.4, r = 40, n = 5, alt = true }, { x = 51.9, y = 80.1, r = 56, n = 9, alt = true }, { x = 51, y = 82.4, r = 62, n = 9, alt = true }, { x = 44.8, y = 60, r = 57, n = 9, alt = true }, { x = 42.9, y = 60, r = 76, n = 13, alt = true }, { x = 45.2, y = 58, r = 47, n = 5, alt = true }, { x = 43.7, y = 56.9, r = 66, n = 11, alt = true } }, lvl = 37 },
+					},
+				},
+				{
+					title = "Mudfin heads at the crossing",
+					note = "Skip missing heads on the way out. Stay away from Ghostmaw and {npc:257034}.",
+					when = { { k = "onquest", q = { 94842 } } },
+					goals = {
+						{ t = "collect", quest = 94842, title = "Unsavory Plant Food", npc = 258574, npcName = "Mudfin Warrior", item = 267266, itemName = "Mudfin Murloc Head", count = 8, oi = 3, map = 2548, x = 52.36, y = 78.91, spots = { { x = 52.36, y = 78.91, r = 135, n = 16 }, { x = 49.7, y = 80.9, r = 65, n = 13 }, { x = 48.8, y = 78.3, r = 59, n = 16 }, { x = 51.2, y = 82, r = 53, n = 9, alt = true }, { x = 51.3, y = 75.5, r = 46, n = 6, alt = true }, { x = 49.5, y = 75.2, r = 63, n = 11, alt = true }, { x = 50.7, y = 73.4, r = 40, n = 4, alt = true }, { x = 44.2, y = 60.7, r = 54, n = 8, alt = true }, { x = 45.3, y = 58.6, r = 50, n = 8, alt = true }, { x = 42.7, y = 60, r = 55, n = 10, alt = true }, { x = 43.5, y = 57.5, r = 59, n = 10, alt = true }, { x = 43.9, y = 55.4, r = 40, n = 4, alt = true } }, lvl = 38 },
+					},
+				},
+				{
+					title = "Last shells near the crossing",
+					note = "Stay clear of Ghostmaw and {npc:257034}. Skip missing shells once you reach the pasture.",
+					when = { { k = "level", op = ">=", n = 38 }, { k = "onquest", q = { 94842 } } },
+					goals = {
+						{ t = "collect", quest = 94842, title = "Unsavory Plant Food", npc = 258588, npcName = "Jumbo Crawfish", item = 266157, itemName = "Jumbo Crawfish Shell", count = 4, oi = 1, map = 2548, x = 53.46, y = 80.5, spots = { { x = 54.75, y = 81.51, r = 51, n = 6 }, { x = 52.1, y = 73.3, r = 59, n = 11 }, { x = 53.6, y = 67.9, r = 45, n = 8 }, { x = 50.12, y = 66.96, r = 17, n = 1 }, { x = 47.3, y = 68, r = 58, n = 6 }, { x = 46.7, y = 69.8, r = 70, n = 10 }, { x = 44.7, y = 68.5, r = 58, n = 11 }, { x = 41.85, y = 65.87, r = 24, n = 2 }, { x = 44.2, y = 60, r = 55, n = 9 }, { x = 43.7, y = 57, r = 49, n = 10 }, { x = 43.3, y = 51.7, r = 40, n = 5 }, { x = 41.46, y = 49.84, r = 20, n = 2 }, { x = 48.74, y = 54.33, r = 48, n = 6 }, { x = 50.65, y = 52.35, r = 15, n = 1 }, { x = 52.66, y = 52.49, r = 40, n = 4 }, { x = 54.57, y = 50.46, r = 15, n = 1 }, { x = 56.6, y = 43.5, r = 52, n = 7 }, { x = 50.7, y = 76.3, r = 40, n = 4, alt = true }, { x = 50.1, y = 74.7, r = 57, n = 8, alt = true }, { x = 53.7, y = 70.9, r = 62, n = 8, alt = true }, { x = 51.6, y = 66.8, r = 51, n = 7, alt = true }, { x = 53.2, y = 65.9, r = 40, n = 3, alt = true }, { x = 43.7, y = 66.2, r = 40, n = 3, alt = true }, { x = 42.7, y = 61.8, r = 54, n = 10, alt = true }, { x = 45.8, y = 58.1, r = 48, n = 8, alt = true }, { x = 43.8, y = 54.2, r = 40, n = 6, alt = true }, { x = 55.8, y = 48.3, r = 40, n = 4, alt = true }, { x = 55.5, y = 46.1, r = 51, n = 8, alt = true }, { x = 39.2, y = 49.9, r = 40, n = 4, alt = true }, { x = 58.8, y = 42.2, r = 61, n = 8, alt = true }, { x = 61, y = 41.6, r = 40, n = 5, alt = true }, { x = 62.4, y = 40.7, r = 40, n = 5, alt = true }, { x = 60.1, y = 37.2, r = 52, n = 8, alt = true }, { x = 62.8, y = 38, r = 63, n = 10, alt = true }, { x = 58.4, y = 35.3, r = 48, n = 6, alt = true }, { x = 64.3, y = 35.6, r = 40, n = 5, alt = true }, { x = 58.9, y = 32.3, r = 40, n = 4, alt = true }, { x = 59.7, y = 29.9, r = 40, n = 4, alt = true } }, spread = true, lvl = 40 },
 					},
 				},
 				{
 					title = "Finish in the pasture on the way back to {npc:259049}",
 					label = "pasture",
+					when = { { k = "onquest", q = { 94842 } } },
 					goals = {
 						{ t = "collect", quest = 94842, title = "Unsavory Plant Food", item = 266156, itemName = "Fresh Manure", count = 4, oi = 2, map = 2548, x = 45.5, y = 80.15, spots = { { x = 44.51, y = 78.75, r = 0 }, { x = 44.69, y = 79.65, r = 0 }, { x = 45.14, y = 81.77, r = 0 }, { x = 45.17, y = 80.15, r = 0 }, { x = 45.34, y = 81.09, r = 0 }, { x = 45.52, y = 79.67, r = 0 }, { x = 45.53, y = 82.16, r = 0 }, { x = 45.55, y = 78.98, r = 0 }, { x = 45.75, y = 81.59, r = 0 }, { x = 45.91, y = 80.6, r = 0 }, { x = 46.13, y = 79.8, r = 0 }, { x = 46.22, y = 79.19, r = 0 }, { x = 46.55, y = 80.33, r = 0 }, { x = 46.58, y = 81.19, r = 0 }, { x = 46.74, y = 81.91, r = 0 } }, from = "Fresh Manure", fromKind = "object", fromId = 626594 },
 					},
@@ -5016,19 +5204,27 @@ do
 				{
 					title = "The lumber camp",
 					goals = {
-						{ t = "turnin", quest = 94842, title = "Unsavory Plant Food", npc = 256438, npcName = "Halligan Turner", map = 2548, x = 41.2, y = 62.9, z = 13.3 },
 						{ t = "turnin", quest = 94931, title = "Stolen Saws", npc = 256438, npcName = "Halligan Turner", map = 2548, x = 41.2, y = 62.9, z = 13.3 },
+					},
+				},
+				{
+					title = "The supplies for Turner",
+					when = { { k = "complete", q = 94842 } },
+					goals = {
+						{ t = "turnin", quest = 94842, title = "Unsavory Plant Food", npc = 256438, npcName = "Halligan Turner", map = 2548, x = 41.2, y = 62.9, z = 13.3 },
 						{ t = "accept", quest = 94843, title = "From Seed to Sprout", npc = 256438, npcName = "Halligan Turner", minLevel = 36, qlvl = 38, pre = { 94842 }, preTitles = { [94842] = "Unsavory Plant Food" }, map = 2548, x = 41.2, y = 62.9, z = 13.3 },
 					},
 				},
 				{
 					title = "Tree planting",
+					when = { { k = "onquest", q = { 94843 } } },
 					goals = {
 						{ t = "use", quest = 94843, title = "From Seed to Sprout", item = 266161, itemName = "Tree Sprouting Kit", oi = 1, map = 2548, x = 38.32, y = 61.24, note = "Plant five saplings around the camp." },
 					},
 				},
 				{
 					title = "{npc:256438}",
+					when = { { k = "complete", q = 94843 } },
 					goals = {
 						{ t = "turnin", quest = 94843, title = "From Seed to Sprout", npc = 256438, npcName = "Halligan Turner", map = 2548, x = 41.2, y = 62.9, z = 13.3 },
 					},
@@ -5040,108 +5236,142 @@ do
 					},
 				},
 				{
-					title = "Twilight cultists on the way into {area:16723}",
-					along = "ruins",
+					title = "{npc:263367} on the east side of the marsh",
+					note = "Stay south of {area:16743}. Go east across the hunting grounds and approach {npc:263367} from the south.",
 					goals = {
-						{ t = "collect", quest = 94879, title = "Scraps of Knowledge", item = 266424, itemName = "Twilight Page", count = 5, oi = 1, map = 2548, x = 48.12, y = 47.25, spots = { { x = 43.36, y = 47.65, r = 0 }, { x = 43.9, y = 47.22, r = 0 }, { x = 44.22, y = 50.38, r = 0 }, { x = 45.06, y = 50.35, r = 0 }, { x = 45.07, y = 51.85, r = 0 }, { x = 45.08, y = 49.49, r = 0 }, { x = 45.25, y = 45.98, r = 0 }, { x = 45.59, y = 55.89, r = 0 }, { x = 45.82, y = 50.12, r = 0 }, { x = 46.18, y = 48.01, r = 0 }, { x = 46.27, y = 52.22, r = 0 }, { x = 46.46, y = 52.77, r = 0 }, { x = 47.25, y = 51.3, r = 0 }, { x = 47.55, y = 45.12, r = 0 }, { x = 47.88, y = 45.98, r = 0 }, { x = 47.89, y = 48.11, r = 0 }, { x = 48.24, y = 46.57, r = 0 }, { x = 48.44, y = 48.79, r = 0 }, { x = 48.8, y = 47.29, r = 0 }, { x = 49.42, y = 49.8, r = 0 }, { x = 50.9, y = 49.32, r = 0 } }, from = "Twilight Page", fromKind = "object", fromId = 623246 },
-						{ t = "kill", quest = 94877, title = "Saving Sunnyglade", target = "Twilight Shadowmancer", npc = 254560, count = 8, oi = 2, map = 2548, x = 48.47, y = 47.44, spots = { { x = 49.3, y = 47.3, r = 51, n = 10 }, { x = 47.3, y = 49, r = 59, n = 10 }, { x = 48.7, y = 50, r = 46, n = 7 }, { x = 48.4, y = 44.4, r = 60, n = 15 }, { x = 46.6, y = 46.1, r = 62, n = 14 }, { x = 50.9, y = 47.5, r = 40, n = 5 }, { x = 46.8, y = 51, r = 34, n = 6 }, { x = 50.5, y = 44.7, r = 56, n = 10, alt = true }, { x = 44.8, y = 47.6, r = 76, n = 15, alt = true }, { x = 44.9, y = 50.8, r = 58, n = 13, alt = true }, { x = 45.6, y = 53.9, r = 60, n = 9, alt = true } }, lvl = 40 },
-						{ t = "kill", quest = 94877, title = "Saving Sunnyglade", target = "Twilight Neophyte", npc = 256798, count = 8, oi = 3, map = 2548, x = 48.13, y = 48.41, spots = { { x = 47.4, y = 49.3, r = 59, n = 11 }, { x = 48.7, y = 50.5, r = 40, n = 6 }, { x = 49.6, y = 52.2, r = 40, n = 4 }, { x = 50.7, y = 54.5, r = 60, n = 10 }, { x = 46.7, y = 51.6, r = 48, n = 7 }, { x = 44.9, y = 51.1, r = 60, n = 15 }, { x = 44, y = 48.2, r = 59, n = 12 }, { x = 42.5, y = 46.4, r = 69, n = 10 }, { x = 46.1, y = 47.1, r = 68, n = 14 }, { x = 47.5, y = 45.4, r = 67, n = 16 }, { x = 49.3, y = 47.3, r = 72, n = 15 }, { x = 50.2, y = 44.3, r = 65, n = 12 }, { x = 51.6, y = 46.8, r = 48, n = 10 }, { x = 52.97, y = 44.44, r = 42, n = 9 }, { x = 45.5, y = 54.3, r = 43, n = 7 } }, spread = true, lvl = 38 },
-						{ t = "collect", quest = 94881, title = "Curious Trinkets", item = 266425, itemName = "Twilight Charm", count = 25, oi = 1, map = 2548, x = 48.13, y = 48.41, spots = { { x = 47.4, y = 49.1, r = 63, n = 24 }, { x = 48.7, y = 50.4, r = 40, n = 11 }, { x = 49.4, y = 47.4, r = 51, n = 26 }, { x = 48.3, y = 44.8, r = 66, n = 30 }, { x = 46.3, y = 46.4, r = 74, n = 35 }, { x = 44.6, y = 48.4, r = 68, n = 27 }, { x = 44.9, y = 51.3, r = 56, n = 23 }, { x = 46.7, y = 51.7, r = 55, n = 14 }, { x = 45.5, y = 54.2, r = 50, n = 14 }, { x = 50.7, y = 54.5, r = 60, n = 10, lvl = 38 }, { x = 51.5, y = 47, r = 53, n = 13 }, { x = 50.6, y = 44.4, r = 63, n = 20 }, { x = 53, y = 44, r = 48, n = 11, lvl = 38 }, { x = 42.7, y = 46.7, r = 79, n = 13 }, { x = 49.6, y = 52.2, r = 40, n = 4, alt = true, lvl = 38 }, { x = 53, y = 46, r = 40, n = 5, alt = true, lvl = 38 } }, spread = true, lvl = 40, from = "Twilight Shadowmancer", fromKind = "npc", fromAlso = "Twilight Neophyte", fromId = 254560, fromAlsoId = 256798, fromNpcs = { { npc = 256798, npcName = "Twilight Neophyte" }, { npc = 254560, npcName = "Twilight Shadowmancer" } } },
+						{ t = "accept", quest = 96063, title = "Gaseous Gold", npc = 263367, npcName = "Sleebo Fizzlespout", minLevel = 36, qlvl = 38, map = 2548, x = 68.15, y = 48.57, z = 41 },
 					},
 				},
 				{
-					title = "{npc:259158} on the edge of {area:16723}",
+					title = "The carcass by {area:16729}",
 					goals = {
-						{ t = "accept", quest = 94961, title = "Biting the Hand", npc = 259158, npcName = "Fuzzle", minLevel = 36, qlvl = 40, map = 2548, x = 47, y = 50, z = 32.1, spots = { { x = 47.1, y = 50.6, z = 32.1, r = 20, n = 2 }, { x = 45.6, y = 47.8, r = 15, n = 1 } } },
+						{ t = "accept", quest = 95983, title = "A Feast for Buzzards", npc = 263316, npcName = "Picked Carcass", minLevel = 36, qlvl = 38, map = 2548, x = 61.64, y = 58.82, z = 24.9 },
 					},
 				},
 				{
-					title = "Finger bones on the way north",
-					along = "ruins",
+					title = "{npc:259352}",
 					goals = {
-						{ t = "collect", quest = 94961, title = "Biting the Hand", item = 267073, itemName = "Twilight Finger Bone", count = 20, oi = 1, map = 2548, x = 46.78, y = 50.16, spots = { { x = 47.4, y = 49.2, r = 64, n = 37 }, { x = 48.9, y = 50.3, r = 66, n = 17 }, { x = 49.6, y = 52.2, r = 40, n = 7 }, { x = 50.7, y = 54.7, r = 61, n = 21 }, { x = 51, y = 58.9, r = 40, n = 7 }, { x = 51.4, y = 49.6, r = 40, n = 5 }, { x = 49.3, y = 47.6, r = 63, n = 33 }, { x = 48.3, y = 44.8, r = 66, n = 44 }, { x = 46.4, y = 46.4, r = 73, n = 49 }, { x = 42.5, y = 46.2, r = 84, n = 19 }, { x = 45.5, y = 54.2, r = 56, n = 18 }, { x = 53, y = 44, r = 59, n = 21 }, { x = 68.6, y = 31, r = 44, n = 8 }, { x = 73.3, y = 32.5, r = 40, n = 3 }, { x = 75.9, y = 30.5, r = 40, n = 6 }, { x = 74.7, y = 26.1, r = 77, n = 13 }, { x = 46.6, y = 51.7, r = 55, n = 21, alt = true }, { x = 45, y = 51.2, r = 59, n = 35, alt = true }, { x = 44.5, y = 48.2, r = 71, n = 44, alt = true }, { x = 50.7, y = 46.6, r = 50, n = 22, alt = true }, { x = 51.7, y = 47.6, r = 40, n = 8, alt = true }, { x = 50.7, y = 44.1, r = 58, n = 29, alt = true }, { x = 49.9, y = 57.6, r = 57, n = 10, alt = true }, { x = 53, y = 46, r = 60, n = 15, alt = true }, { x = 52, y = 56.8, r = 58, n = 9, alt = true } }, spread = true, lvl = 40, fromNpcs = { { npc = 256798, npcName = "Twilight Neophyte" }, { npc = 254560, npcName = "Twilight Shadowmancer" }, { npc = 256952, npcName = "Twilight Raider" }, { npc = 260969, npcName = "Twilight Instigator" } } },
+						{ t = "turnin", quest = 95983, title = "A Feast for Buzzards", npc = 259352, npcName = "Watcher Cornelius", map = 2548, x = 59.53, y = 63.97, z = 32.6 },
+						{ t = "accept", quest = 94924, title = "Hunting the Hunters", npc = 259352, npcName = "Watcher Cornelius", minLevel = 36, qlvl = 39, map = 2548, x = 59.53, y = 63.97, z = 32.6 },
+						{ t = "accept", quest = 94925, title = "A Fur Trade", npc = 259352, npcName = "Watcher Cornelius", minLevel = 36, qlvl = 39, map = 2548, x = 59.53, y = 63.97, z = 32.6 },
+						{ t = "accept", quest = 95984, title = "Song of the Strider", npc = 259352, npcName = "Watcher Cornelius", minLevel = 36, qlvl = 39, pre = { 95983 }, preTitles = { [95983] = "A Feast for Buzzards" }, map = 2548, x = 59.53, y = 63.97, z = 32.6 },
 					},
 				},
 				{
-					title = "Elbrim's farm",
-					note = "Loot shadowmancers and neophytes on the way. Take Elbrim's quest before clearing the raiders.",
+					title = "The hunting grounds by the watch",
+					note = "Loop west, then north. Both patriarchs and huntresses drop hides. Avoid Ombassa and Komuk. Leave missing hides behind when you reach the watch.",
 					goals = {
-						{ t = "accept", quest = 94829, title = "What We Lost", npc = 258697, npcName = "Farmer Elbrim", minLevel = 36, qlvl = 40, map = 2548, x = 52.8, y = 42.4, z = 52.4 },
+						{ t = "kill", quest = 94924, title = "Hunting the Hunters", target = "Rog'mar Poacher", npc = 259052, npcFaction = "H", count = 12, oi = 1, map = 2548, x = 57.15, y = 63.17, spots = { { x = 57.88, y = 60.36, r = 40, n = 8 }, { x = 55.8, y = 57.9, r = 46, n = 4, alt = true }, { x = 56.4, y = 56.3, r = 40, n = 4, alt = true }, { x = 54.1, y = 56.7, r = 71, n = 12, alt = true }, { x = 55.3, y = 54.9, r = 52, n = 7, alt = true }, { x = 57.6, y = 52.1, r = 40, n = 5, alt = true }, { x = 63.9, y = 57.9, r = 52, n = 10, alt = true }, { x = 59.1, y = 51.5, r = 40, n = 3, alt = true }, { x = 57.6, y = 50, r = 61, n = 11, alt = true }, { x = 65.6, y = 58.8, r = 51, n = 8, alt = true }, { x = 65.3, y = 56.2, r = 77, n = 11, alt = true }, { x = 59.2, y = 49.4, r = 40, n = 5, alt = true }, { x = 64.1, y = 51.5, r = 57, n = 10, alt = true }, { x = 62.9, y = 49.6, r = 61, n = 13, alt = true }, { x = 65.7, y = 49.8, r = 46, n = 7, alt = true }, { x = 64.6, y = 47.9, r = 72, n = 11, alt = true } }, lvl = 39 },
+						{ t = "collect", quest = 95984, title = "Song of the Strider", npc = 263348, npcName = "Roving Tallstrider", item = 271778, itemName = "Intact Tallstrider Beak", count = 1, oi = 1, map = 2548, x = 54.78, y = 59.45, spots = { { x = 54.78, y = 59.45, r = 145, n = 18 }, { x = 56.7, y = 56.5, r = 56, n = 7 }, { x = 57.8, y = 59.9, r = 69, n = 7 }, { x = 57.9, y = 55.7, r = 40, n = 4 }, { x = 58.9, y = 57.8, r = 59, n = 9 }, { x = 60, y = 57.2, r = 46, n = 5 }, { x = 59.5, y = 61.4, r = 65, n = 12, alt = true }, { x = 62.7, y = 62.7, r = 77, n = 8, alt = true }, { x = 61.9, y = 53.3, r = 40, n = 2, alt = true }, { x = 62.3, y = 51.2, r = 70, n = 12, alt = true }, { x = 61.4, y = 48.1, r = 71, n = 12, alt = true }, { x = 64.7, y = 62.3, r = 40, n = 6, alt = true }, { x = 64.7, y = 64.2, r = 53, n = 8, alt = true }, { x = 65.6, y = 59.4, r = 55, n = 12, alt = true }, { x = 63.6, y = 48, r = 71, n = 6, alt = true }, { x = 65.8, y = 65.8, r = 57, n = 8, alt = true }, { x = 65.9, y = 53, r = 61, n = 11, alt = true }, { x = 66.5, y = 55.9, r = 73, n = 13, alt = true }, { x = 66.7, y = 62.1, r = 53, n = 9, alt = true }, { x = 65.3, y = 68.4, r = 55, n = 4, alt = true }, { x = 63.4, y = 45.4, r = 57, n = 9, alt = true }, { x = 67.6, y = 58.8, r = 55, n = 11, alt = true }, { x = 67.3, y = 51.1, r = 69, n = 9, alt = true }, { x = 64.1, y = 43.8, r = 40, n = 3, alt = true }, { x = 66.5, y = 47.9, r = 56, n = 9, alt = true }, { x = 68.4, y = 53.9, r = 55, n = 12, alt = true }, { x = 69, y = 56.9, r = 40, n = 7, alt = true }, { x = 66.1, y = 45.2, r = 57, n = 13, alt = true }, { x = 67.9, y = 49, r = 48, n = 7, alt = true }, { x = 69.2, y = 50.9, r = 40, n = 3, alt = true }, { x = 66, y = 42.6, r = 40, n = 2, alt = true } }, lvl = 38 },
+						{ t = "collect", quest = 94925, title = "A Fur Trade", npc = 259054, npcName = "Wildplains Patriarch", item = 266888, itemName = "Prized Lion Hide", count = 8, oi = 1, map = 2548, x = 60.99, y = 57.63, spots = { { x = 60.99, y = 57.63, r = 112, n = 10 }, { x = 61.2, y = 54.3, r = 41, n = 7 }, { x = 59.6, y = 53.5, r = 58, n = 13 }, { x = 57.9, y = 51.9, r = 60, n = 12 }, { x = 58.6, y = 58.3, r = 38, n = 4, alt = true }, { x = 57.9, y = 56.3, r = 73, n = 12, alt = true }, { x = 62.6, y = 53.3, r = 22, n = 2, alt = true }, { x = 61.6, y = 51.9, r = 51, n = 10, alt = true }, { x = 56.6, y = 53.7, r = 70, n = 11, alt = true }, { x = 59.7, y = 50.2, r = 67, n = 12, alt = true } }, lvl = 39 },
+						{ t = "collect", quest = 96063, title = "Gaseous Gold", item = 272004, itemName = "Marsh Gas Vial", count = 8, oi = 1, map = 2548, x = 61.84, y = 60.75, spots = { { x = 59.52, y = 59.22, r = 0 }, { x = 60.15, y = 60.86, r = 0 }, { x = 60.18, y = 58.58, r = 0 }, { x = 60.69, y = 59.46, r = 0 }, { x = 60.93, y = 57.69, r = 0 }, { x = 60.98, y = 61.08, r = 0 }, { x = 61.84, y = 60.75, r = 0 }, { x = 62.34, y = 55.18, r = 0 }, { x = 62.34, y = 59.01, r = 0 }, { x = 62.36, y = 57.1, r = 0 }, { x = 63.23, y = 57.49, r = 0 }, { x = 63.39, y = 58.87, r = 0 }, { x = 63.61, y = 54.91, r = 0 }, { x = 64.21, y = 56.63, r = 0 } }, from = "Marsh Gas Vent", fromKind = "object", fromId = 649232 },
 					},
 				},
 				{
-					title = "{area:16723} ruins",
-					label = "ruins",
+					title = "The poachers for Cornelius",
+					when = { { k = "complete", q = 94924 } },
 					goals = {
-						{ t = "kill", quest = 94877, title = "Saving Sunnyglade", target = "Twilight Raider", npc = 256952, count = 8, oi = 1, map = 2548, x = 54.16, y = 43.54, spots = { { x = 53.5, y = 45, r = 58, n = 11 }, { x = 49.8, y = 44.7, r = 60, n = 16 }, { x = 47.4, y = 45.1, r = 62, n = 12 }, { x = 48, y = 49.9, r = 56, n = 11 }, { x = 49.5, y = 52, r = 40, n = 4 }, { x = 50.7, y = 54.8, r = 61, n = 11 }, { x = 52, y = 56.8, r = 58, n = 9 }, { x = 51, y = 58.9, r = 40, n = 7 }, { x = 49.9, y = 57.6, r = 57, n = 10 }, { x = 45.4, y = 55.9, r = 40, n = 1 }, { x = 45.3, y = 50.4, r = 69, n = 17 }, { x = 44.5, y = 47.5, r = 72, n = 14 }, { x = 42.4, y = 45.8, r = 72, n = 8 }, { x = 51, y = 49.2, r = 63, n = 9 }, { x = 51.7, y = 43.8, r = 58, n = 9, alt = true }, { x = 51.9, y = 46.5, r = 55, n = 9, alt = true }, { x = 49.3, y = 47.6, r = 64, n = 13, alt = true }, { x = 46.8, y = 47.8, r = 60, n = 11, alt = true }, { x = 45.9, y = 52.7, r = 50, n = 9, alt = true } }, spread = true, lvl = 40 },
-						{ t = "collect", item = 266148, itemName = "Farmers' Mementos", count = 5, map = 2548, x = 54.16, y = 43.54, spots = { { x = 53.5, y = 45, r = 58, n = 11 }, { x = 49.8, y = 44.7, r = 60, n = 16 }, { x = 47.4, y = 45.1, r = 62, n = 12 }, { x = 48, y = 49.9, r = 56, n = 11 }, { x = 49.5, y = 52, r = 40, n = 4 }, { x = 50.7, y = 54.8, r = 61, n = 11 }, { x = 51, y = 58.9, r = 40, n = 7 }, { x = 45.4, y = 55.9, r = 40, n = 1 }, { x = 45.3, y = 50.4, r = 69, n = 17 }, { x = 44.5, y = 47.5, r = 72, n = 14 }, { x = 42.4, y = 45.8, r = 72, n = 8 }, { x = 51, y = 49.2, r = 63, n = 9 }, { x = 51.7, y = 43.8, r = 58, n = 9, alt = true }, { x = 51.9, y = 46.5, r = 55, n = 9, alt = true }, { x = 49.3, y = 47.6, r = 64, n = 13, alt = true }, { x = 46.8, y = 47.8, r = 60, n = 11, alt = true }, { x = 52, y = 56.8, r = 58, n = 9, alt = true }, { x = 45.9, y = 52.7, r = 50, n = 9, alt = true }, { x = 49.9, y = 57.6, r = 57, n = 10, alt = true } }, spread = true, lvl = 40, note = "The Twilight Raiders carry the farmers' mementos.", from = "Twilight Raider", fromKind = "npc", fromId = 256952, fromNpcs = { { npc = 256952, npcName = "Twilight Raider" } } },
-						{ t = "kill", quest = 94877, title = "Saving Sunnyglade", target = "Twilight Shadowmancer", npc = 254560, count = 8, oi = 2, map = 2548, x = 51.29, y = 44.94, spots = { { x = 50.5, y = 44.7, r = 56, n = 10 }, { x = 50.9, y = 47.5, r = 40, n = 5 }, { x = 49.3, y = 47.3, r = 51, n = 10 }, { x = 48.4, y = 44.4, r = 60, n = 15 }, { x = 48.7, y = 50, r = 46, n = 7 }, { x = 46.6, y = 46.1, r = 62, n = 14 }, { x = 47.3, y = 49, r = 59, n = 10 }, { x = 46.8, y = 51, r = 34, n = 6 }, { x = 44.8, y = 47.6, r = 76, n = 15, alt = true }, { x = 44.9, y = 50.8, r = 58, n = 13, alt = true }, { x = 45.6, y = 53.9, r = 60, n = 9, alt = true } }, lvl = 40 },
-						{ t = "kill", quest = 94877, title = "Saving Sunnyglade", target = "Twilight Neophyte", npc = 256798, count = 8, oi = 3, map = 2548, x = 51.67, y = 44.5, spots = { { x = 52.97, y = 44.44, r = 42, n = 9 }, { x = 51.6, y = 46.8, r = 48, n = 10 }, { x = 50.2, y = 44.3, r = 65, n = 12 }, { x = 49.3, y = 47.3, r = 72, n = 15 }, { x = 47.5, y = 45.4, r = 67, n = 16 }, { x = 46.1, y = 47.1, r = 68, n = 14 }, { x = 47.4, y = 49.3, r = 59, n = 11 }, { x = 48.7, y = 50.5, r = 40, n = 6 }, { x = 49.6, y = 52.2, r = 40, n = 4 }, { x = 50.7, y = 54.5, r = 60, n = 10 }, { x = 46.7, y = 51.6, r = 48, n = 7 }, { x = 44.9, y = 51.1, r = 60, n = 15 }, { x = 44, y = 48.2, r = 59, n = 12 }, { x = 42.5, y = 46.4, r = 69, n = 10 }, { x = 45.5, y = 54.3, r = 43, n = 7 } }, spread = true, lvl = 38 },
-						{ t = "collect", quest = 94879, title = "Scraps of Knowledge", item = 266424, itemName = "Twilight Page", count = 5, oi = 1, map = 2548, x = 46.18, y = 48.01, spots = { { x = 43.36, y = 47.65, r = 0 }, { x = 43.9, y = 47.22, r = 0 }, { x = 44.22, y = 50.38, r = 0 }, { x = 45.06, y = 50.35, r = 0 }, { x = 45.07, y = 51.85, r = 0 }, { x = 45.08, y = 49.49, r = 0 }, { x = 45.25, y = 45.98, r = 0 }, { x = 45.59, y = 55.89, r = 0 }, { x = 45.82, y = 50.12, r = 0 }, { x = 46.18, y = 48.01, r = 0 }, { x = 46.27, y = 52.22, r = 0 }, { x = 46.46, y = 52.77, r = 0 }, { x = 47.25, y = 51.3, r = 0 }, { x = 47.55, y = 45.12, r = 0 }, { x = 47.88, y = 45.98, r = 0 }, { x = 47.89, y = 48.11, r = 0 }, { x = 48.24, y = 46.57, r = 0 }, { x = 48.44, y = 48.79, r = 0 }, { x = 48.8, y = 47.29, r = 0 }, { x = 49.42, y = 49.8, r = 0 }, { x = 50.9, y = 49.32, r = 0 } }, from = "Twilight Page", fromKind = "object", fromId = 623246 },
-						{ t = "collect", quest = 94881, title = "Curious Trinkets", item = 266425, itemName = "Twilight Charm", count = 25, oi = 1, map = 2548, x = 45.86, y = 47.68, spots = { { x = 46.3, y = 46.4, r = 74, n = 35 }, { x = 47.4, y = 49.1, r = 63, n = 24 }, { x = 48.7, y = 50.4, r = 40, n = 11 }, { x = 49.4, y = 47.4, r = 51, n = 26 }, { x = 48.3, y = 44.8, r = 66, n = 30 }, { x = 50.6, y = 44.4, r = 63, n = 20 }, { x = 51.5, y = 47, r = 53, n = 13 }, { x = 53, y = 44, r = 48, n = 11, lvl = 38 }, { x = 50.7, y = 54.5, r = 60, n = 10, lvl = 38 }, { x = 46.7, y = 51.7, r = 55, n = 14 }, { x = 45.5, y = 54.2, r = 50, n = 14 }, { x = 44.6, y = 48.4, r = 68, n = 27 }, { x = 42.7, y = 46.7, r = 79, n = 13 }, { x = 44.9, y = 51.3, r = 56, n = 23, alt = true }, { x = 49.6, y = 52.2, r = 40, n = 4, alt = true, lvl = 38 }, { x = 53, y = 46, r = 40, n = 5, alt = true, lvl = 38 } }, spread = true, lvl = 40, from = "Twilight Shadowmancer", fromKind = "npc", fromAlso = "Twilight Neophyte", fromId = 254560, fromAlsoId = 256798, fromNpcs = { { npc = 256798, npcName = "Twilight Neophyte" }, { npc = 254560, npcName = "Twilight Shadowmancer" } } },
-						{ t = "collect", quest = 94961, title = "Biting the Hand", item = 267073, itemName = "Twilight Finger Bone", count = 20, oi = 1, map = 2548, x = 45.86, y = 47.68, spots = { { x = 46.4, y = 46.4, r = 73, n = 49 }, { x = 47.4, y = 49.2, r = 64, n = 37 }, { x = 48.9, y = 50.3, r = 66, n = 17 }, { x = 49.6, y = 52.2, r = 40, n = 7 }, { x = 51.4, y = 49.6, r = 40, n = 5 }, { x = 49.3, y = 47.6, r = 63, n = 33 }, { x = 48.3, y = 44.8, r = 66, n = 44 }, { x = 53, y = 44, r = 59, n = 21 }, { x = 45.5, y = 54.2, r = 56, n = 18 }, { x = 42.5, y = 46.2, r = 84, n = 19 }, { x = 51, y = 58.9, r = 40, n = 7 }, { x = 68.6, y = 31, r = 44, n = 8 }, { x = 73.3, y = 32.5, r = 40, n = 3 }, { x = 75.9, y = 30.5, r = 40, n = 6 }, { x = 74.7, y = 26.1, r = 77, n = 13 }, { x = 44.5, y = 48.2, r = 71, n = 44, alt = true }, { x = 45, y = 51.2, r = 59, n = 35, alt = true }, { x = 46.6, y = 51.7, r = 55, n = 21, alt = true }, { x = 50.7, y = 46.6, r = 50, n = 22, alt = true }, { x = 50.7, y = 44.1, r = 58, n = 29, alt = true }, { x = 51.7, y = 47.6, r = 40, n = 8, alt = true }, { x = 50.7, y = 54.7, r = 61, n = 21, alt = true }, { x = 53, y = 46, r = 60, n = 15, alt = true }, { x = 49.9, y = 57.6, r = 57, n = 10, alt = true }, { x = 52, y = 56.8, r = 58, n = 9, alt = true } }, spread = true, lvl = 40, fromNpcs = { { npc = 256798, npcName = "Twilight Neophyte" }, { npc = 254560, npcName = "Twilight Shadowmancer" }, { npc = 256952, npcName = "Twilight Raider" }, { npc = 260969, npcName = "Twilight Instigator" } } },
+						{ t = "turnin", quest = 94924, title = "Hunting the Hunters", npc = 259352, npcName = "Watcher Cornelius", map = 2548, x = 59.53, y = 63.97, z = 32.6 },
 					},
 				},
 				{
-					title = "{npc:256831}",
+					title = "The hides at {area:16729}",
+					when = { { k = "complete", q = 94925 } },
 					goals = {
-						{ t = "accept", quest = 95642, title = "Abominable Magics", npc = 256831, npcName = "Apprentice Claire", minLevel = 36, qlvl = 40, map = 2548, x = 47.6, y = 47.2, z = -45.8 },
-						{ t = "accept", quest = 95643, title = "Indiscriminate Purge", npc = 256831, npcName = "Apprentice Claire", minLevel = 36, qlvl = 40, map = 2548, x = 47.6, y = 47.2, z = -45.8 },
+						{ t = "turnin", quest = 94925, title = "A Fur Trade", npc = 259352, npcName = "Watcher Cornelius", map = 2548, x = 59.53, y = 63.97, z = 32.6 },
 					},
 				},
 				{
-					title = "Caves below {area:16723}",
+					title = "The strider for Cornelius",
+					when = { { k = "complete", q = 95984 } },
 					goals = {
-						{ t = "use", quest = 95642, title = "Abominable Magics", item = 269990, itemName = "Crystal Catalyst", oi = 1, map = 2548, x = 47.68, y = 49.94, note = "Absorb magic from the ritual circles and cultists." },
-						{ t = "kill", quest = 95643, title = "Indiscriminate Purge", target = "Empowered Brute", npc = 261711, count = 5, oi = 1, map = 2548, x = 48.07, y = 50.69, spots = { { x = 48.07, y = 50.69, r = 68, n = 21 } }, lvl = 39 },
-						{ t = "kill", quest = 95643, title = "Indiscriminate Purge", target = "Twilight Ritualist", npc = 262169, count = 5, oi = 2, map = 2548, x = 47.3, y = 49.97, spots = { { x = 47.3, y = 49.97, r = 72, n = 18 }, { x = 49.7, y = 49.3, r = 45, n = 8, alt = true }, { x = 49.8, y = 46.8, r = 28, n = 4, alt = true } }, lvl = 41 },
+						{ t = "turnin", quest = 95984, title = "Song of the Strider", npc = 259352, npcName = "Watcher Cornelius", map = 2548, x = 59.53, y = 63.97, z = 32.6 },
 					},
 				},
 				{
-					title = "{npc:256831}",
+					title = "Cornelius and the trainees",
+					when = { { k = "turnedin", q = 94924 } },
 					goals = {
-						{ t = "turnin", quest = 95642, title = "Abominable Magics", npc = 256831, npcName = "Apprentice Claire", map = 2548, x = 47.6, y = 47.2, z = -45.8 },
-						{ t = "turnin", quest = 95643, title = "Indiscriminate Purge", npc = 256831, npcName = "Apprentice Claire", map = 2548, x = 47.6, y = 47.2, z = -45.8 },
+						{ t = "accept", quest = 95064, title = "Preventative Measures", npc = 259352, npcName = "Watcher Cornelius", minLevel = 36, qlvl = 39, pre = { 94924 }, preTitles = { [94924] = "Hunting the Hunters" }, map = 2548, x = 59.53, y = 63.97, z = 32.6 },
+						{ t = "accept", quest = 95426, title = "Rog'mar Supplies", npc = 259352, npcName = "Watcher Cornelius", minLevel = 36, qlvl = 39, pre = { 94924 }, preTitles = { [94924] = "Hunting the Hunters" }, map = 2548, x = 59.53, y = 63.97, z = 32.6 },
 					},
 				},
 				{
-					title = "{npc:259158}",
+					title = "{npc:263367} on the way north",
+					when = { { k = "complete", q = 96063 } },
 					goals = {
-						{ t = "turnin", quest = 94961, title = "Biting the Hand", npc = 259158, npcName = "Fuzzle", map = 2548, x = 47, y = 50, z = 32.1, spots = { { x = 47.1, y = 50.6, z = 32.1, r = 20, n = 2 }, { x = 45.6, y = 47.8, r = 15, n = 1 } } },
-						{ t = "accept", quest = 94963, title = "Biting the Hand", npc = 259158, npcName = "Fuzzle", minLevel = 36, qlvl = 40, pre = { 94961 }, preTitles = { [94961] = "Biting the Hand" }, map = 2548, x = 47, y = 50, z = 32.1, spots = { { x = 47.1, y = 50.6, z = 32.1, r = 20, n = 2 }, { x = 45.6, y = 47.8, r = 15, n = 1 } }, escort = true },
+						{ t = "turnin", quest = 96063, title = "Gaseous Gold", npc = 263367, npcName = "Sleebo Fizzlespout", map = 2548, x = 68.15, y = 48.57, z = 41 },
+						{ t = "accept", quest = 96067, title = "Rock 'em and Sock 'em", npc = 263367, npcName = "Sleebo Fizzlespout", minLevel = 36, qlvl = 40, pre = { 96063 }, preTitles = { [96063] = "Gaseous Gold" }, map = 2548, x = 68.15, y = 48.57, z = 41 },
 					},
 				},
 				{
-					title = "The western bridge",
+					title = "{npc:263367}'s machine",
+					when = { { k = "onquest", q = { 96067 } } },
 					goals = {
-						{ t = "complete", quest = 94963, title = "Biting the Hand", map = 2548, x = 41.6, y = 47.7, note = "Follow {npc:259158} to his buried treasure, clearing cultists ahead of him.", escort = true, objs = { { text = "Help Fuzzle escape Sunnyglade.", count = 1 } } },
-						{ t = "turnin", quest = 94963, title = "Biting the Hand", object = 625582, objName = "Fuzzle's Treasure", map = 2548, x = 41.6, y = 47.7 },
+						{ t = "kill", quest = 96067, title = "Rock 'em and Sock 'em", target = "G45-B4G", npc = 263369, oi = 1, map = 2548, x = 68.25, y = 48.68 },
+						{ t = "turnin", quest = 96067, title = "Rock 'em and Sock 'em", npc = 263367, npcName = "Sleebo Fizzlespout", map = 2548, x = 68.15, y = 48.57, z = 41 },
 					},
 				},
 				{
-					title = "The graveyard on the way back to Elbrim",
+					title = "The east road around {area:16743}",
+					when = { { k = "onquest", q = { 95064 } } },
+					via = true,
 					goals = {
-						{ t = "interact", quest = 94829, title = "What We Lost", object = 621813, objName = "Loose Soil", oi = 1, map = 2548, x = 48.6, y = 43.8, note = "Leave a memento in each patch of loose soil." },
+						{ t = "goto", text = "North past {npc:263367}, then west to avoid the level 55 grunts", map = 2548, x = 68.15, y = 48.57 },
 					},
 				},
 				{
-					title = "Elbrim's farm",
+					title = "Supply crates on the northern edge",
+					when = { { k = "onquest", q = { 95426 } } },
+					along = "trainees",
 					goals = {
-						{ t = "turnin", quest = 94829, title = "What We Lost", npc = 258697, npcName = "Farmer Elbrim", map = 2548, x = 52.8, y = 42.4, z = 52.4 },
-						{ t = "accept", quest = 94858, title = "All That's Left", npc = 258697, npcName = "Farmer Elbrim", minLevel = 36, qlvl = 40, pre = { 94829 }, preTitles = { [94829] = "What We Lost" }, map = 2548, x = 52.8, y = 42.4, z = 52.4 },
+						{ t = "collect", quest = 95426, title = "Rog'mar Supplies", item = 274975, itemName = "Rog'mar Supply Crate", count = 8, oi = 1, map = 2548, x = 60.25, y = 32.1, spots = { { x = 57.28, y = 37, r = 0 }, { x = 57.35, y = 36.43, r = 0 }, { x = 59.63, y = 37.94, r = 0 }, { x = 59.75, y = 38.89, r = 0 }, { x = 60.2, y = 40.66, r = 0 }, { x = 60.25, y = 32.1, r = 0 }, { x = 60.37, y = 34.94, r = 0 }, { x = 60.59, y = 40.3, r = 0 }, { x = 60.63, y = 33.26, r = 0 }, { x = 60.76, y = 39.71, r = 0 }, { x = 61.14, y = 35.89, r = 0 }, { x = 61.8, y = 34.8, r = 0 }, { x = 62.38, y = 34.79, r = 0 } }, from = "Rog'mar Supply Crate", fromKind = "object", fromId = 654618, group = { kind = "elite", lvl = 42, near = true, rank = 1 } },
 					},
 				},
 				{
-					title = "The family barn",
+					title = "Trainees on the far north side",
+					note = "Pull north one at a time. Loot the crates you clear. Skip the rest if {npc:259801} is nearby or if the trainees are packed together.",
+					label = "trainees",
+					when = { { k = "onquest", q = { 95064 } } },
 					goals = {
-						{ t = "collect", quest = 94858, title = "All That's Left", item = 266251, itemName = "Discarded Doll", count = 1, oi = 1, map = 2548, x = 53.68, y = 44.84, from = "Discarded Doll", fromKind = "object", fromId = 622001 },
-						{ t = "collect", quest = 94858, title = "All That's Left", item = 266252, itemName = "Damaged Locket", count = 1, oi = 2, map = 2548, x = 53.54, y = 44.95, spots = { { x = 53.54, y = 44.95, r = 15, n = 1 } }, lvl = 41, from = "Converted Farmer", fromKind = "npc", fromId = 259258, fromNpcs = { { npc = 259258, npcName = "Converted Farmer" } } },
+						{ t = "kill", quest = 95064, title = "Preventative Measures", target = "Rog'mar Trainee", npc = 256749, count = 12, oi = 1, map = 2548, x = 60.68, y = 32.14, spots = { { x = 60.68, y = 32.14, r = 78, n = 9 }, { x = 59.4, y = 34.5, r = 58, n = 10 }, { x = 61.2, y = 35.7, r = 45, n = 10 }, { x = 58.8, y = 37.3, r = 61, n = 14 }, { x = 62.5, y = 38.2, r = 54, n = 11 }, { x = 60.1, y = 39.6, r = 58, n = 15 }, { x = 57.6, y = 39.5, r = 61, n = 13 }, { x = 58.2, y = 41.7, r = 66, n = 10 }, { x = 62.8, y = 35.3, r = 58, n = 9, alt = true }, { x = 56.8, y = 35.9, r = 76, n = 12, alt = true } }, lvl = 39 },
 					},
 				},
 				{
-					title = "{npc:258697}",
+					title = "The last supply crates",
+					note = "Check the crates behind the trainees you cleared. Skip any that would take you deeper into camp.",
+					when = { { k = "onquest", q = { 95426 } } },
 					goals = {
-						{ t = "turnin", quest = 94858, title = "All That's Left", npc = 258697, npcName = "Farmer Elbrim", map = 2548, x = 52.8, y = 42.4, z = 52.4 },
+						{ t = "collect", quest = 95426, title = "Rog'mar Supplies", item = 274975, itemName = "Rog'mar Supply Crate", count = 8, oi = 1, map = 2548, x = 60.25, y = 32.1, spots = { { x = 57.28, y = 37, r = 0 }, { x = 57.35, y = 36.43, r = 0 }, { x = 59.63, y = 37.94, r = 0 }, { x = 59.75, y = 38.89, r = 0 }, { x = 60.2, y = 40.66, r = 0 }, { x = 60.25, y = 32.1, r = 0 }, { x = 60.37, y = 34.94, r = 0 }, { x = 60.59, y = 40.3, r = 0 }, { x = 60.63, y = 33.26, r = 0 }, { x = 60.76, y = 39.71, r = 0 }, { x = 61.14, y = 35.89, r = 0 }, { x = 61.8, y = 34.8, r = 0 }, { x = 62.38, y = 34.79, r = 0 } }, from = "Rog'mar Supply Crate", fromKind = "object", fromId = 654618, group = { kind = "elite", lvl = 42, near = true, rank = 1 } },
+					},
+				},
+				{
+					title = "Southeast to the marsh",
+					when = { { k = "onquest", q = { 95064 } } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "Go east before turning south to avoid the grunts", map = 2548, x = 68.15, y = 48.57 },
+					},
+				},
+				{
+					title = "The trainees for Cornelius",
+					when = { { k = "complete", q = 95064 } },
+					goals = {
+						{ t = "turnin", quest = 95064, title = "Preventative Measures", npc = 259352, npcName = "Watcher Cornelius", map = 2548, x = 59.53, y = 63.97, z = 32.6 },
+					},
+				},
+				{
+					title = "Any crates for Cornelius",
+					when = { { k = "complete", q = 95426 } },
+					goals = {
+						{ t = "turnin", quest = 95426, title = "Rog'mar Supplies", npc = 259352, npcName = "Watcher Cornelius", map = 2548, x = 59.53, y = 63.97, z = 32.6 },
+					},
+				},
+				{
+					title = "The report for {npc:257558}",
+					when = { { k = "turnedin", q = 95064 }, { k = "turnedin", q = 95426 } },
+					goals = {
+						{ t = "accept", quest = 95066, title = "The Rog'mar Situation", npc = 259352, npcName = "Watcher Cornelius", minLevel = 36, qlvl = 39, preAll = { 95064, 95426 }, preTitles = { [95064] = "Preventative Measures", [95426] = "Rog'mar Supplies" }, map = 2548, x = 59.53, y = 63.97, z = 32.6 },
 					},
 				},
 				{
@@ -5155,14 +5385,155 @@ do
 					goals = {
 						{ t = "turnin", quest = 95943, title = "Foreman's Plight", npc = 260070, npcName = "Bertrand Ironbrow", map = 2548, x = 63.39, y = 80.64, z = 41.1 },
 						{ t = "turnin", quest = 95156, title = "Stuff 'Em and Stick 'Em", npc = 260080, npcName = "Ember Bladewhisper", map = 2548, x = 66.15, y = 79.62, z = 39.8 },
-						{ t = "turnin", quest = 94879, title = "Scraps of Knowledge", npc = 257591, npcName = "Ashe Amberhall", map = 2548, x = 66.75, y = 81.1, z = 61.1 },
-						{ t = "turnin", quest = 94881, title = "Curious Trinkets", npc = 257591, npcName = "Ashe Amberhall", map = 2548, x = 66.75, y = 81.1, z = 61.1 },
-						{ t = "turnin", quest = 94877, title = "Saving Sunnyglade", npc = 257558, npcName = "Demar Brant", map = 2548, x = 66.67, y = 81.01, z = 61.1 },
+					},
+				},
+				{
+					title = "{npc:257558} at Farholde",
+					when = { { k = "onquest", q = { 95066 } } },
+					goals = {
+						{ t = "turnin", quest = 95066, title = "The Rog'mar Situation", npc = 257558, npcName = "Demar Brant", map = 2548, x = 66.67, y = 81.01, z = 61.1 },
+					},
+				},
+				{
+					title = "{area:320} for the gorge and the cove",
+					skipto = { { to = "port", when = { k = "level", op = "<", n = 38 } }, { to = "port", when = { k = "turnedin", q = 668 } } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "Farholde flight master", map = 2548, x = 60.59, y = 81.57 },
+						{ t = "fly", location = "Refuge Pointe", node = 16, area = 320 },
+					},
+				},
+				{
+					title = "{object:138492}",
+					when = { { k = "level", op = ">=", n = 38 } },
+					goals = {
+						{ t = "accept", quest = 642, title = "The Princess Trapped", object = 138492, objName = "Shards of Myzrael", minLevel = 30, qlvl = 37, map = 1417, x = 62.5, y = 33.73, z = 48.4, f = "e" },
+					},
+				},
+				{
+					title = "{area:318}",
+					note = "Loot the kobolds as you climb toward the cave. Stay clear of {npc:2609}. Skip the shards if the cave is crowded.",
+					when = { { k = "level", op = ">=", n = 38 } },
+					goals = {
+						{ t = "collect", quest = 642, title = "The Princess Trapped", npc = 2572, npcName = "Drywhisker Kobold", item = 4435, itemName = "Mote of Myzrael", count = 12, oi = 1, map = 1417, x = 76.23, y = 42.48, f = "e", spots = { { x = 76.23, y = 42.48, r = 66, n = 4 }, { x = 78.9, y = 40.6, r = 44, n = 4, alt = true }, { x = 78.4, y = 35.6, r = 53, n = 8, alt = true }, { x = 82.2, y = 37.5, r = 42, n = 4, alt = true }, { x = 79.5, y = 33.1, r = 15, n = 1, alt = true } }, lvl = 36 },
+					},
+				},
+				{
+					title = "The shards at the back of the cave",
+					when = { { k = "level", op = ">=", n = 38 }, { k = "complete", q = 642 } },
+					goals = {
+						{ t = "turnin", quest = 642, title = "The Princess Trapped", object = 2701, objName = "Iridescent Shards", map = 1417, x = 84.31, y = 30.95, z = 143.1, f = "e" },
+						{ t = "accept", quest = 651, title = "Stones of Binding", object = 2701, objName = "Iridescent Shards", minLevel = 30, qlvl = 38, pre = { 642 }, preTitles = { [642] = "The Princess Trapped" }, map = 1417, x = 84.31, y = 30.95, z = 143.1, f = "e" },
+					},
+				},
+				{
+					title = "The circles of binding",
+					when = { { k = "level", op = ">=", n = 38 }, { k = "onquest", q = { 651 } } },
+					goals = {
+						{ t = "collect", quest = 651, title = "Stones of Binding", item = 4484, itemName = "Cresting Key", count = 1, oi = 2, map = 1417, x = 66.7, y = 29.72, z = 78, f = "e", from = "Stone of East Binding", fromKind = "object", fromId = 2691 },
+						{ t = "collect", quest = 651, title = "Stones of Binding", item = 4485, itemName = "Thundering Key", count = 1, oi = 3, map = 1417, x = 52.04, y = 50.73, z = 59.2, f = "e", from = "Stone of Outer Binding", fromKind = "object", fromId = 2690 },
+					},
+				},
+				{
+					title = "{npc:2789} back at {area:320}",
+					when = { { k = "level", op = ">=", n = 38 }, { k = "turnedin", q = 691 } },
+					goals = {
+						{ t = "accept", quest = 693, title = "Wand over Fist", npc = 2789, npcName = "Skuerto", minLevel = 30, qlvl = 39, pre = { 691 }, preTitles = { [691] = "Worth Its Weight in Gold" }, map = 1417, x = 46.65, y = 47.01, z = 21.7, f = "e" },
+					},
+				},
+				{
+					title = "The western circle and the inner binding stone",
+					when = { { k = "level", op = ">=", n = 38 }, { k = "onquest", q = { 651 } } },
+					goals = {
+						{ t = "collect", quest = 651, title = "Stones of Binding", item = 4483, itemName = "Burning Key", count = 1, oi = 1, map = 1417, x = 25.46, y = 30.11, z = 39.6, f = "e", from = "Stone of West Binding", fromKind = "object", fromId = 2689 },
+						{ t = "turnin", quest = 651, title = "Stones of Binding", object = 2702, objName = "Stone of Inner Binding", map = 1417, x = 36.23, y = 57.38, z = 17.3, f = "e" },
+					},
+				},
+				{
+					title = "The Boulderfist camp",
+					note = "Clear the approach in small pulls. Skip the wand if {npc:2604} is near {npc:2793}.",
+					when = { { k = "level", op = ">=", n = 38 }, { k = "onquest", q = { 693 } } },
+					goals = {
+						{ t = "collect", quest = 693, title = "Wand over Fist", npc = 2793, npcName = "Kor'gresh Coldrage", item = 4525, itemName = "Trelane's Wand of Invocation", count = 1, oi = 1, map = 1417, x = 54.75, y = 81.87, f = "e" },
+					},
+				},
+				{
+					title = "{area:327}",
+					note = "The tunnel southwest of Stromgarde leads down to the cove.",
+					when = { { k = "level", op = ">=", n = 38 } },
+					goals = {
+						{ t = "accept", quest = 663, title = "Land Ho!", npc = 2766, npcName = "Lolo the Lookout", minLevel = 35, qlvl = 35, map = 1417, x = 31.78, y = 82.68, z = 6.3, f = "e" },
+						{ t = "turnin", quest = 663, title = "Land Ho!", npc = 2610, npcName = "Shakes O'Breen", map = 1417, x = 32.28, y = 81.38, z = 3.2, f = "e" },
+						{ t = "accept", quest = 665, title = "Sunken Treasure", npc = 2768, npcName = "Professor Phizzlethorpe", minLevel = 35, qlvl = 40, pre = { 663 }, preTitles = { [663] = "Land Ho!" }, map = 1417, x = 33.87, y = 80.55, z = 9.1, f = "e", escort = true },
+						{ t = "accept", quest = 662, title = "Deep Sea Salvage", npc = 2767, npcName = "First Mate Nilzlix", minLevel = 35, qlvl = 40, pre = { 663 }, preTitles = { [663] = "Land Ho!" }, map = 1417, x = 32.8, y = 81.48, z = 3.5, f = "e" },
+						{ t = "accept", quest = 664, title = "Drowned Sorrows", npc = 2769, npcName = "Captain Steelgut", minLevel = 35, qlvl = 40, pre = { 663 }, preTitles = { [663] = "Land Ho!" }, map = 1417, x = 34, y = 80.8, z = 9.3, f = "e" },
+					},
+				},
+				{
+					title = "The professor's dive",
+					note = "Skip the defense if the professor is already away or the adds overwhelm you.",
+					when = { { k = "level", op = ">=", n = 38 }, { k = "onquest", q = { 665 } } },
+					goals = {
+						{ t = "complete", quest = 665, title = "Sunken Treasure", map = 1417, x = 33.87, y = 80.6, f = "e", escort = true, objs = { { text = "Defend Professor Phizzlethorpe", count = 1 } } },
+					},
+				},
+				{
+					title = "The professor's report",
+					when = { { k = "level", op = ">=", n = 38 }, { k = "complete", q = 665 } },
+					goals = {
+						{ t = "turnin", quest = 665, title = "Sunken Treasure", npc = 2774, npcName = "Doctor Draxlegauge", map = 1417, x = 33.86, y = 80.45, z = 9.2, f = "e" },
+						{ t = "accept", quest = 666, title = "Sunken Treasure", npc = 2774, npcName = "Doctor Draxlegauge", minLevel = 35, qlvl = 40, pre = { 665 }, preTitles = { [665] = "Sunken Treasure" }, map = 1417, x = 33.86, y = 80.45, z = 9.2, f = "e" },
+					},
+				},
+				{
+					title = "The two shipwrecks",
+					note = "Watch your breath between dives. Stay away from {npc:2779}. Skip leftover naga when you finish the wrecks.",
+					when = { { k = "level", op = ">=", n = 38 } },
+					goals = {
+						{ t = "collect", quest = 662, title = "Deep Sea Salvage", item = 4487, itemName = "Maiden's Folly Charts", count = 1, oi = 1, map = 1417, x = 23.05, y = 84.51, z = -35.1, f = "e", from = "Maiden's Folly Charts", fromKind = "object", fromId = 2707 },
+						{ t = "collect", quest = 662, title = "Deep Sea Salvage", item = 4489, itemName = "Maiden's Folly Log", count = 1, oi = 2, map = 1417, x = 23.39, y = 85.09, z = -40.3, f = "e", from = "Maiden's Folly Log", fromKind = "object", fromId = 2709 },
+						{ t = "collect", quest = 662, title = "Deep Sea Salvage", item = 4488, itemName = "Spirit of Silverpine Charts", count = 1, oi = 3, map = 1417, x = 20.46, y = 85.61, z = -40.6, f = "e", from = "Spirit of Silverpine Charts", fromKind = "object", fromId = 2708 },
+						{ t = "collect", quest = 662, title = "Deep Sea Salvage", item = 4490, itemName = "Spirit of Silverpine Log", count = 1, oi = 4, map = 1417, x = 20.65, y = 85.1, z = -48.4, f = "e", from = "Spirit of Silverpine Log", fromKind = "object", fromId = 2710 },
+						{ t = "kill", quest = 664, title = "Drowned Sorrows", target = "Daggerspine Raider", npc = 2595, count = 10, oi = 1, map = 1417, x = 20.07, y = 86.93, z = -55.1, f = "e", spots = { { x = 20.07, y = 86.93, z = -55.1, r = 108, n = 13 }, { x = 22.4, y = 89.6, z = -35.1, r = 52, n = 4 }, { x = 23.8, y = 85.7, z = -46.9, r = 60, n = 7 }, { x = 17.6, y = 89.3, z = -38.3, r = 31, n = 2, alt = true }, { x = 25.1, y = 89.2, z = -29.1, r = 51, n = 4, alt = true } }, lvl = 39 },
+						{ t = "kill", quest = 664, title = "Drowned Sorrows", target = "Daggerspine Sorceress", npc = 2596, count = 3, oi = 2, map = 1417, x = 18.16, y = 87.01, z = -36, f = "e", spots = { { x = 18.16, y = 87.01, z = -36, r = 17, n = 1 }, { x = 22.2, y = 84.5, z = -41.3, r = 60, n = 5 }, { x = 22.8, y = 89.8, z = -62, r = 36, n = 2, alt = true } }, lvl = 40 },
+						{ t = "collect", quest = 666, title = "Sunken Treasure", item = 4492, itemName = "Elven Gem", count = 10, oi = 1, map = 1417, x = 18, y = 89, f = "e", spots = { { x = 18, y = 89, r = 0 }, { x = 19, y = 90, z = -39.8, r = 0 }, { x = 20, y = 85, r = 0 }, { x = 21, y = 87, z = -54.8, r = 0 }, { x = 21, y = 90, z = -65.1, r = 0 }, { x = 21, y = 92, z = -32.7, r = 0 }, { x = 22, y = 84, r = 0 }, { x = 22, y = 90, r = 0 }, { x = 23, y = 84, r = 0 }, { x = 23, y = 88, r = 0 }, { x = 23, y = 89, r = 0 }, { x = 23, y = 90, r = 0 }, { x = 23, y = 92, z = -34.8, r = 0 }, { x = 24, y = 85, z = -52.4, r = 0 }, { x = 24, y = 86, r = 0 }, { x = 24, y = 87, r = 0 }, { x = 24, y = 88, r = 0 }, { x = 24, y = 89, r = 0 }, { x = 25, y = 86, r = 0 }, { x = 25, y = 87, r = 0 }, { x = 25, y = 89, z = -29.9, r = 0 }, { x = 25, y = 90, r = 0 }, { x = 25, y = 91, z = -38.4, r = 0 } }, from = "Calcified Elven Gem", fromKind = "object", fromId = 2712 },
+					},
+				},
+				{
+					title = "{npc:2769} after the dive",
+					when = { { k = "level", op = ">=", n = 38 }, { k = "complete", q = 664 } },
+					goals = {
+						{ t = "turnin", quest = 664, title = "Drowned Sorrows", npc = 2769, npcName = "Captain Steelgut", map = 1417, x = 34, y = 80.8, z = 9.3, f = "e" },
+					},
+				},
+				{
+					title = "Return to the cove",
+					when = { { k = "level", op = ">=", n = 38 }, { k = "complete", q = 662 } },
+					goals = {
+						{ t = "turnin", quest = 662, title = "Deep Sea Salvage", npc = 2767, npcName = "First Mate Nilzlix", map = 1417, x = 32.8, y = 81.48, z = 3.5, f = "e" },
+					},
+				},
+				{
+					title = "The gems for {npc:2774}",
+					when = { { k = "level", op = ">=", n = 38 }, { k = "complete", q = 666 } },
+					goals = {
+						{ t = "turnin", quest = 666, title = "Sunken Treasure", npc = 2774, npcName = "Doctor Draxlegauge", map = 1417, x = 33.86, y = 80.45, z = 9.2, f = "e" },
+						{ t = "accept", quest = 668, title = "Sunken Treasure", npc = 2774, npcName = "Doctor Draxlegauge", minLevel = 35, qlvl = 40, pre = { 666 }, preTitles = { [666] = "Sunken Treasure" }, map = 1417, x = 33.86, y = 80.45, z = 9.2, f = "e" },
+						{ t = "turnin", quest = 668, title = "Sunken Treasure", npc = 2610, npcName = "Shakes O'Breen", map = 1417, x = 32.28, y = 81.38, z = 3.2, f = "e" },
+						{ t = "accept", quest = 669, title = "Sunken Treasure", npc = 2610, npcName = "Shakes O'Breen", minLevel = 35, qlvl = 40, pre = { 668 }, preTitles = { [668] = "Sunken Treasure" }, map = 1417, x = 32.28, y = 81.38, z = 3.2, f = "e", carriedTo = "lions-road/alliance/human-solo/gurubashi" },
+					},
+				},
+				{
+					title = "The wand for {npc:2789}",
+					when = { { k = "level", op = ">=", n = 38 }, { k = "complete", q = 693 } },
+					goals = {
+						{ t = "turnin", quest = 693, title = "Wand over Fist", npc = 2789, npcName = "Skuerto", map = 1417, x = 46.65, y = 47.01, z = 21.7, f = "e" },
 					},
 				},
 				{
 					title = "Return to {area:35}",
-					when = { { k = "cooldown", neg = true, item = 6948 } },
+					label = "port",
+					when = { { k = "bound", name = "Booty Bay", area = 35 }, { k = "has", n = 1, item = 6948 }, { k = "cooldown", neg = true, item = 6948 } },
 					goals = {
 						{ t = "hearth", location = "Booty Bay", area = 35 },
 					},
@@ -5171,7 +5542,15 @@ do
 					title = "Return flight to {area:35}",
 					when = { { k = "zone", name = "Riverglades", area = 16591 } },
 					goals = {
-						{ t = "goto", text = "Farholde flight master", map = 2548, x = 60.59, y = 81.57 },
+						{ t = "goto", text = "Farholde flight master", map = 1417, x = 60.59, y = 81.57 },
+						{ t = "fly", location = "Booty Bay", node = 19, area = 35 },
+					},
+				},
+				{
+					title = "{area:35} from {area:320}",
+					when = { { k = "zone", name = "Arathi Highlands", area = 45 } },
+					goals = {
+						{ t = "goto", text = "{area:320} flight master", map = 1417, x = 45.79, y = 46.13, f = "e" },
 						{ t = "fly", location = "Booty Bay", node = 19, area = 35 },
 					},
 				},
@@ -6375,18 +6754,38 @@ do
 			zoneName = "Stranglethorn Vale",
 			next = "lions-road/alliance/human-solo/booty-bay",
 			author = "Michael Pearce",
-			version = 5,
-			names = { ["area:16724"] = "Farholde Keep", ["area:35"] = "Booty Bay", ["area:99"] = "Rebel Camp", ["item:4338"] = "Mageweave Cloth", ["npc:2487"] = "Fleet Master Seahorn", ["npc:2488"] = "Deeg", ["npc:2490"] = "First Mate Crazz", ["npc:2493"] = "Dizzy One-Eye", ["npc:2496"] = "Baron Revilgaz", ["npc:2498"] = "Crank Fizzlebub", ["npc:2542"] = "Catelyn the Blade", ["npc:2624"] = "Gazban", ["npc:263613"] = "Brother Lowley", ["npc:737"] = "Kebok", ["npc:773"] = "Krazek", ["object:2576"] = "Altar of the Tides" },
-			fresh = { from = "lions-road/alliance/human-solo/arathi-cove", share = 83, xp = 33770, needs = { 603, 606, 189, 600, 205, 669, 196 } },
+			version = 6,
+			names = { ["area:16724"] = "Farholde Keep", ["area:35"] = "Booty Bay", ["area:99"] = "Rebel Camp", ["item:4338"] = "Mageweave Cloth", ["npc:2487"] = "Fleet Master Seahorn", ["npc:2488"] = "Deeg", ["npc:2490"] = "First Mate Crazz", ["npc:2493"] = "Dizzy One-Eye", ["npc:2498"] = "Crank Fizzlebub", ["npc:2542"] = "Catelyn the Blade", ["npc:2624"] = "Gazban", ["npc:263613"] = "Brother Lowley", ["npc:4723"] = "Foreman Cozzle", ["npc:729"] = "Sin'Dall", ["npc:737"] = "Kebok", ["npc:770"] = "Corporal Kaleb", ["npc:773"] = "Krazek", ["object:2576"] = "Altar of the Tides" },
+			written = { ["{npc:2498}'s mining contract"] = "Crank's mining contract" },
+			fresh = { from = "lions-road/alliance/human-solo/raceway", share = 66, xp = 44470, needs = { 603, 605, 205, 669, 187, 622, 1181, 196 } },
 			steps = {
+				{
+					title = "The cove report for {npc:2487}",
+					when = { { k = "onquest", q = { 669 } } },
+					goals = {
+						{ t = "turnin", quest = 669, title = "Sunken Treasure", npc = 2487, npcName = "Fleet Master Seahorn", map = 1434, x = 27.17, y = 77.01, z = 28.8, f = "e" },
+					},
+				},
 				{
 					title = "{area:35} docks",
 					goals = {
-						{ t = "turnin", quest = 669, title = "Sunken Treasure", npc = 2487, npcName = "Fleet Master Seahorn", map = 1434, x = 27.17, y = 77.01, z = 28.8, f = "e" },
+						{ t = "accept", quest = 606, title = "Scaring Shaky", npc = 2501, npcName = "\"Sea Wolf\" MacKinley", minLevel = 30, qlvl = 41, map = 1434, x = 27.78, y = 77.07, z = 15.8, f = "e" },
+						{ t = "accept", quest = 595, title = "The Bloodsail Buccaneers", npc = 2490, npcName = "First Mate Crazz", minLevel = 37, qlvl = 41, map = 1434, x = 28.1, y = 76.22, z = 9, f = "e" },
+					},
+				},
+				{
+					title = "{npc:737} after the Bloodscalps",
+					when = { { k = "turnedin", q = 189 } },
+					goals = {
 						{ t = "accept", quest = 209, title = "Skullsplitter Tusks", npc = 737, npcName = "Kebok", minLevel = 37, qlvl = 42, pre = { 189 }, preTitles = { [189] = "Bloodscalp Ears" }, map = 1434, x = 27, y = 77.13, z = 26.4, f = "e" },
+					},
+				},
+				{
+					title = "The mage's report",
+					when = { { k = "onquest", q = { 603 } } },
+					goals = {
 						{ t = "turnin", quest = 603, title = "Ansirem's Key", npc = 2542, npcName = "Catelyn the Blade", map = 1434, x = 27.28, y = 77.53, z = 20.5, f = "e" },
 						{ t = "accept", quest = 610, title = "\"Pretty Boy\" Duncan", npc = 2542, npcName = "Catelyn the Blade", minLevel = 32, qlvl = 39, pre = { 603 }, preTitles = { [603] = "Ansirem's Key" }, map = 1434, x = 27.28, y = 77.53, z = 20.5, f = "e" },
-						{ t = "accept", quest = 595, title = "The Bloodsail Buccaneers", npc = 2490, npcName = "First Mate Crazz", minLevel = 37, qlvl = 41, map = 1434, x = 28.1, y = 76.22, z = 9, f = "e" },
 					},
 				},
 				{
@@ -6394,6 +6793,12 @@ do
 					goals = {
 						{ t = "turnin", quest = 595, title = "The Bloodsail Buccaneers", object = 2083, objName = "Bloodsail Correspondence", map = 1434, x = 27.28, y = 69.52, z = 2.4, f = "e" },
 						{ t = "accept", quest = 597, title = "The Bloodsail Buccaneers", object = 2083, objName = "Bloodsail Correspondence", minLevel = 37, qlvl = 41, pre = { 595 }, preTitles = { [595] = "The Bloodsail Buccaneers" }, map = 1434, x = 27.28, y = 69.52, z = 2.4, f = "e" },
+					},
+				},
+				{
+					title = "The blade in the cove",
+					when = { { k = "onquest", q = { 610 } } },
+					goals = {
 						{ t = "collect", quest = 610, title = "\"Pretty Boy\" Duncan", item = 4027, itemName = "Catelyn's Blade", count = 1, oi = 1, map = 1434, x = 27.39, y = 69.42, z = 1.2, f = "e", from = "\"Pretty Boy\" Duncan", fromKind = "npc", fromId = 2545, fromNpcs = { { npc = 2545, npcName = "\"Pretty Boy\" Duncan" } } },
 					},
 				},
@@ -6428,6 +6833,7 @@ do
 				},
 				{
 					title = "{npc:2542}",
+					when = { { k = "complete", q = 610 } },
 					goals = {
 						{ t = "turnin", quest = 610, title = "\"Pretty Boy\" Duncan", npc = 2542, npcName = "Catelyn the Blade", map = 1434, x = 27.28, y = 77.53, z = 20.5, f = "e" },
 						{ t = "accept", quest = 611, title = "The Curse of the Tides", npc = 2542, npcName = "Catelyn the Blade", minLevel = 32, qlvl = 40, pre = { 610 }, preTitles = { [610] = "\"Pretty Boy\" Duncan" }, map = 1434, x = 27.28, y = 77.53, z = 20.5, f = "e" },
@@ -6464,7 +6870,22 @@ do
 					},
 				},
 				{
+					title = "{npc:2498}'s mining contract",
+					when = { { k = "turnedin", q = 605 } },
+					goals = {
+						{ t = "accept", quest = 600, title = "Venture Company Mining", npc = 2498, npcName = "Crank Fizzlebub", minLevel = 30, qlvl = 41, pre = { 605 }, preTitles = { [605] = "Singing Blue Shards" }, map = 1434, x = 27.12, y = 77.21, z = 15.2, f = "e" },
+					},
+				},
+				{
+					title = "{npc:773}'s regulator if you missed the first trip",
+					when = { { k = "turnedin", q = 1181 } },
+					goals = {
+						{ t = "accept", quest = 1182, title = "Goblin Sponsorship", npc = 2496, npcName = "Baron Revilgaz", minLevel = 29, qlvl = 37, pre = { 1181 }, preTitles = { [1181] = "Goblin Sponsorship" }, map = 1434, x = 27.23, y = 76.87, z = 28.9, f = "e" },
+					},
+				},
+				{
 					title = "The jungle stalkers",
+					when = { { k = "onquest", q = { 196 } } },
 					goals = {
 						{ t = "kill", quest = 196, title = "Raptor Mastery", target = "Jungle Stalker", npc = 687, count = 10, oi = 1, map = 1434, x = 27.6, y = 50.28, z = 4.6, f = "e", spots = { { x = 27.6, y = 50.28, z = 4.6, r = 116, n = 5 }, { x = 27.5, y = 48.2, z = 5.1, r = 51, n = 4, alt = true }, { x = 24.9, y = 51.2, z = 5.4, r = 40, n = 1, alt = true }, { x = 28.4, y = 45.7, z = 15.6, r = 40, n = 3, alt = true }, { x = 23.4, y = 50.3, z = 4.5, r = 54, n = 4, alt = true }, { x = 23.5, y = 48.6, z = 8, r = 40, n = 2, alt = true }, { x = 28.6, y = 43.4, z = 21.7, r = 83, n = 5, alt = true }, { x = 30.7, y = 43.7, z = 22.4, r = 52, n = 6, alt = true }, { x = 31.7, y = 41.8, z = 17.5, r = 80, n = 7, alt = true }, { x = 32.7, y = 39.2, z = 18, r = 40, n = 1, alt = true }, { x = 34.6, y = 39.5, z = 9, r = 40, n = 2, alt = true }, { x = 33, y = 37, z = 8.9, r = 40, n = 3, alt = true } }, lvl = 41 },
 					},
@@ -6472,20 +6893,30 @@ do
 				{
 					title = "The mining camp",
 					note = "Keep up to 20 {item:4338} for {npc:263613} at {area:16724}. The Skullsplitters and Bloodsail pirates also drop it.",
+					when = { { k = "onquest", q = { 600 } } },
 					goals = {
 						{ t = "collect", quest = 600, title = "Venture Company Mining", item = 3917, itemName = "Singing Blue Crystal", count = 10, oi = 1, map = 1434, x = 40.35, y = 43.79, z = 38.5, f = "e", spots = { { x = 41.1, y = 43.5, z = 34.7, r = 50, n = 9 }, { x = 41.8, y = 42.1, z = 44.5, r = 48, n = 10 }, { x = 42, y = 45.1, z = 52.5, r = 52, n = 8 } }, lvl = 42, fromNpcs = { { npc = 674, npcName = "Venture Co. Strip Miner" }, { npc = 676, npcName = "Venture Co. Surveyor" }, { npc = 675, npcName = "Venture Co. Foreman" }, { npc = 677, npcName = "Venture Co. Tinkerer" } } },
 					},
 				},
 				{
-					title = "Skullsplitter camps",
-					note = "The mystics and witch doctors can drop both fetishes and tusks.",
+					title = "Fetishes if you have the tablets report",
+					note = "Loot the same mystics for both fetishes and tusks.",
+					when = { { k = "onquest", q = { 205 } } },
 					goals = {
 						{ t = "collect", quest = 205, title = "Troll Witchery", item = 2466, itemName = "Skullsplitter Fetish", count = 4, oi = 1, map = 1434, x = 44.32, y = 42.21, z = 53.7, f = "e", spots = { { x = 45.1, y = 42.1, z = 52.8, r = 54, n = 6, lvl = 42 }, { x = 43.8, y = 39.7, z = 61.3, r = 27, n = 5 }, { x = 45.9, y = 40.3, z = 53.5, r = 55, n = 3 }, { x = 45.5, y = 38, z = 63.6, r = 33, n = 2 }, { x = 47.7, y = 41.5, z = 58.3, r = 44, n = 3 }, { x = 43.6, y = 37.2, z = 39.2, r = 39, n = 3 }, { x = 47.2, y = 39.2, z = 59.8, r = 51, n = 6 }, { x = 48.3, y = 40.2, z = 54.7, r = 35, n = 4 }, { x = 42.2, y = 35.7, z = 29.6, r = 41, n = 6 }, { x = 43.8, y = 34.7, z = 33.8, r = 35, n = 3 }, { x = 44.88, y = 34.24, z = 42.2, r = 15, n = 1 }, { x = 47.2, y = 33.3, z = 51, r = 36, n = 3 }, { x = 45.9, y = 32, z = 39.7, r = 48, n = 6 }, { x = 48.7, y = 37.5, z = 52.9, r = 15, n = 1, alt = true }, { x = 43, y = 33.1, z = 36.5, r = 36, n = 2, alt = true }, { x = 46.8, y = 30.4, z = 36.9, r = 28, n = 2, alt = true } }, lvl = 40, from = "Skullsplitter Witch Doctor", fromKind = "npc", fromAlso = "Skullsplitter Mystic", fromId = 670, fromAlsoId = 780, fromNpcs = { { npc = 670, npcName = "Skullsplitter Witch Doctor" }, { npc = 780, npcName = "Skullsplitter Mystic" } } },
+					},
+				},
+				{
+					title = "Skullsplitter camps",
+					note = "Skip the remaining tusks if you finish the other camp objectives first.",
+					when = { { k = "onquest", q = { 209 } } },
+					goals = {
 						{ t = "collect", quest = 209, title = "Skullsplitter Tusks", item = 1524, itemName = "Skullsplitter Tusk", count = 18, oi = 1, map = 1434, x = 44.32, y = 42.21, z = 53.7, f = "e", spots = { { x = 44.7, y = 41.8, z = 53.5, r = 71, n = 10, lvl = 42 }, { x = 45.8, y = 40.3, z = 53.5, r = 58, n = 10, lvl = 42 }, { x = 45.8, y = 38.3, z = 63.6, r = 53, n = 10, lvl = 42 }, { x = 47.4, y = 39.4, z = 55.8, r = 40, n = 19, lvl = 42 }, { x = 48.4, y = 40.3, z = 54.7, r = 40, n = 10, lvl = 42 }, { x = 47.7, y = 41.7, z = 69.7, r = 43, n = 13, lvl = 44 }, { x = 47.7, y = 43.7, z = 70.8, r = 77, n = 12, lvl = 44 }, { x = 45.9, y = 43.2, z = 54.8, r = 78, n = 11, lvl = 44 }, { x = 44, y = 44.7, z = 54.9, r = 57, n = 5, lvl = 44 }, { x = 43.8, y = 39.7, z = 61.3, r = 40, n = 15, lvl = 40 }, { x = 43.6, y = 37.2, z = 39.2, r = 40, n = 9, lvl = 40 }, { x = 43.8, y = 34.7, z = 33.8, r = 40, n = 9, lvl = 40 }, { x = 43, y = 33.1, z = 36.5, r = 40, n = 6, lvl = 40 }, { x = 42.2, y = 35.7, z = 29.6, r = 41, n = 18, lvl = 40 }, { x = 45.1, y = 34.1, z = 42.2, r = 40, n = 3, lvl = 40 }, { x = 45.9, y = 32, z = 39.7, r = 48, n = 18, lvl = 40 }, { x = 47.17, y = 30.91, z = 40.3, r = 15, n = 3, lvl = 40 }, { x = 47.1, y = 34.07, z = 46, r = 23, n = 3, lvl = 40 }, { x = 48.7, y = 37.5, z = 52.9, r = 40, n = 3, lvl = 40 }, { x = 23.41, y = 8.97, r = 45, alt = true } }, spread = true, fromNpcs = { { npc = 670, npcName = "Skullsplitter Witch Doctor" }, { npc = 667, npcName = "Skullsplitter Warrior" }, { npc = 669, npcName = "Skullsplitter Hunter" }, { npc = 672, npcName = "Skullsplitter Spiritchaser" }, { npc = 696, npcName = "Skullsplitter Axe Thrower" }, { npc = 780, npcName = "Skullsplitter Mystic" }, { npc = 783, npcName = "Skullsplitter Berserker" }, { npc = 781, npcName = "Skullsplitter Headhunter" }, { npc = 782, npcName = "Skullsplitter Scout" }, { npc = 784, npcName = "Skullsplitter Beastmaster" } }, fromNpcsAt = "1,10,9,2,3,5,6,7,4,8;2,5,6,3,7,9,1,4,8,10;2,5,6,3,7,9,1,4,8,10;2,5,6,3,7,9,1,4,8,10;2,5,6,9,7,3,1,4,8,10;2,5,6,4,8,10,7,3,9,1;7,4,8,2,5,6,3,9,1,10;3,1,9,8,7,2,5,6,4,10;7,4,8,9,2,5,6,3,1,10;2,5,6,7,3,9,1,4,8,10;2,5,6,7,3,9,1,4,8,10;2,5,6,7,3,9,1,4,8,10;2,5,6,7,3,9,1,4,8,10;2,5,6,7,3,9,1,4,8,10;2,5,6,7,3,9,1,4,8,10;2,5,6,7,3,9,1,4,8,10;2,5,6,7,3,9,1,4,8,10;2,5,6,7,3,9,1,4,8,10;2,5,6,7,3,9,1,4,8,10;" },
 					},
 				},
 				{
 					title = "{npc:2624} at the {object:2576}",
+					when = { { k = "onquest", q = { 611 } } },
 					goals = {
 						{ t = "use", quest = 611, title = "The Curse of the Tides", item = 4027, itemName = "Catelyn's Blade", oi = 1, map = 1434, x = 24.96, y = 23.58, f = "e", note = "Use the blade at the underwater altar." },
 						{ t = "collect", quest = 611, title = "The Curse of the Tides", item = 4034, itemName = "Stone of the Tides", count = 1, oi = 1, map = 1434, x = 24.97, y = 23.58, f = "e", spots = { { x = 19.84, y = 22.52, r = 0 }, { x = 24.97, y = 23.58, r = 0 } }, lvl = 40, from = "Gazban", fromKind = "npc", fromId = 2624, fromNpcs = { { npc = 2624, npcName = "Gazban" } } },
@@ -6493,12 +6924,74 @@ do
 				},
 				{
 					title = "Nesingwary's expedition",
+					when = { { k = "complete", q = 196 } },
 					goals = {
 						{ t = "turnin", quest = 196, title = "Raptor Mastery", npc = 715, npcName = "Hemet Nesingwary", map = 1434, x = 35.66, y = 10.81, z = 11, f = "e" },
 					},
 				},
 				{
+					title = "The last tiger contract",
+					when = { { k = "turnedin", q = 187 } },
+					goals = {
+						{ t = "accept", quest = 188, title = "Tiger Mastery", npc = 717, npcName = "Ajeck Rouack", minLevel = 28, qlvl = 37, pre = { 187 }, preTitles = { [187] = "Tiger Mastery" }, map = 1434, x = 35.62, y = 10.62, z = 11.2, f = "e" },
+					},
+				},
+				{
+					title = "The next panther hunt",
+					when = { { k = "turnedin", q = 191 } },
+					goals = {
+						{ t = "accept", quest = 192, title = "Panther Mastery", npc = 718, npcName = "Sir S. J. Erlgadin", minLevel = 28, qlvl = 38, pre = { 191 }, preTitles = { [191] = "Panther Mastery" }, map = 1434, x = 35.55, y = 10.55, z = 11.1, f = "e" },
+					},
+				},
+				{
+					title = "{npc:729} west of the camp",
+					note = "Check the hill once. If {npc:729} is dead, keep going.",
+					when = { { k = "onquest", q = { 188 } } },
+					goals = {
+						{ t = "collect", quest = 188, title = "Tiger Mastery", npc = 729, npcName = "Sin'Dall", item = 3879, itemName = "Paw of Sin'Dall", count = 1, oi = 1, map = 1434, x = 31.47, y = 15.5, f = "e", spots = { { x = 31.47, y = 15.5, r = 0 }, { x = 32.21, y = 17.39, r = 0 } }, lvl = 37 },
+					},
+				},
+				{
+					title = "Cozzle at the lumber camp",
+					note = "Pull the workers away from the building first. Open the footlocker with Cozzle's key.",
+					when = { { k = "onquest", q = { 1182 } } },
+					goals = {
+						{ t = "collect", item = 5851, itemName = "Cozzle's Key", count = 1, map = 1434, x = 42.64, y = 18.35, z = 30.7, f = "e", note = "Loot the key from {npc:4723}.", from = "Foreman Cozzle", fromKind = "npc", fromId = 4723, fromNpcs = { { npc = 4723, npcName = "Foreman Cozzle" } } },
+						{ t = "collect", quest = 1182, title = "Goblin Sponsorship", item = 5852, itemName = "Fuel Regulator Blueprints", count = 1, oi = 1, map = 1434, x = 43.33, y = 20.33, z = 14.5, f = "e", from = "Cozzle's Footlocker", fromKind = "object", fromId = 20691 },
+					},
+				},
+				{
+					title = "Shadowmaws east of the lumber camp",
+					note = "Watch for stealthed panthers. Pull them away from the tigers.",
+					when = { { k = "onquest", q = { 192 } } },
+					goals = {
+						{ t = "kill", quest = 192, title = "Panther Mastery", target = "Shadowmaw Panther", npc = 684, count = 10, oi = 1, map = 1434, x = 48.69, y = 22.22, z = 47.5, f = "e", spots = { { x = 49.07, y = 22.59, z = 47.5, r = 115, n = 14, lvl = 38 }, { x = 45.9, y = 26.6, z = 17, r = 63, n = 5, lvl = 38 }, { x = 47.2, y = 28.2, z = 31.5, r = 61, n = 5, lvl = 38 }, { x = 40.3, y = 31.7, z = 16.5, r = 43, n = 1, alt = true, lvl = 38 }, { x = 41.3, y = 35.6, z = 18.5, r = 43, n = 2, alt = true, lvl = 38 }, { x = 38.5, y = 33.5, z = 17.4, r = 60, n = 4, alt = true, lvl = 38 }, { x = 41.9, y = 38.4, z = 15, r = 43, n = 3, alt = true, lvl = 38 }, { x = 39.1, y = 35.4, z = 19.7, r = 43, n = 3, alt = true, lvl = 38 }, { x = 40.2, y = 37.7, z = 10.2, r = 43, n = 2, alt = true, lvl = 38 }, { x = 41.1, y = 40.3, z = 9.3, r = 43, n = 3, alt = true, lvl = 38 }, { x = 38.5, y = 37.4, z = 32.9, r = 71, n = 5, alt = true, lvl = 38 }, { x = 36.5, y = 35.2, z = 16.8, r = 62, n = 5, alt = true, lvl = 38 }, { x = 39.7, y = 40.5, z = 13.1, r = 54, n = 5, alt = true, lvl = 38 }, { x = 37.3, y = 39.1, z = 10.4, r = 51, n = 3, alt = true, lvl = 38 }, { x = 39.5, y = 42.2, z = 13.8, r = 43, n = 2, alt = true, lvl = 38 }, { x = 35.8, y = 37.2, z = 5, r = 57, n = 5, alt = true, lvl = 38 }, { x = 39.4, y = 44.9, z = 10.1, r = 43, n = 2, alt = true, lvl = 38 }, { x = 37.46, y = 43.92, r = 15, alt = true }, { x = 37.3, y = 45.3, z = -1.6, r = 43, n = 1, alt = true, lvl = 38 } } },
+					},
+				},
+				{
+					title = "The panther report",
+					when = { { k = "complete", q = 192 } },
+					goals = {
+						{ t = "turnin", quest = 192, title = "Panther Mastery", npc = 718, npcName = "Sir S. J. Erlgadin", map = 1434, x = 35.55, y = 10.55, z = 11.1, f = "e" },
+					},
+				},
+				{
+					title = "{npc:729}'s paw",
+					when = { { k = "complete", q = 188 } },
+					goals = {
+						{ t = "turnin", quest = 188, title = "Tiger Mastery", npc = 717, npcName = "Ajeck Rouack", map = 1434, x = 35.62, y = 10.62, z = 11.2, f = "e" },
+					},
+				},
+				{
+					title = "The letter for {npc:770}",
+					when = { { k = "onquest", q = { 622 } } },
+					goals = {
+						{ t = "turnin", quest = 622, title = "Return to Corporal Kaleb", npc = 770, npcName = "Corporal Kaleb", map = 1434, x = 37.74, y = 3.3, z = 75.6, f = "e" },
+					},
+				},
+				{
 					title = "The {area:99}",
+					when = { { k = "complete", q = 205 } },
 					goals = {
 						{ t = "turnin", quest = 205, title = "Troll Witchery", npc = 739, npcName = "Brother Nimetz", map = 1434, x = 37.83, y = 3.56, z = 76.2, f = "e" },
 						{ t = "accept", quest = 95786, title = "An Acquaintance in Southshore", npc = 739, npcName = "Brother Nimetz", minLevel = 30, qlvl = 40, pre = { 205 }, preTitles = { [205] = "Troll Witchery" }, map = 1434, x = 37.83, y = 3.56, z = 76.2, f = "e", carriedTo = "lions-road/alliance/human-solo/aerie-peak" },
@@ -6512,9 +7005,16 @@ do
 					},
 				},
 				{
-					title = "{npc:2496} and {npc:737}",
+					title = "The blade for the baron",
+					when = { { k = "complete", q = 611 } },
 					goals = {
 						{ t = "turnin", quest = 611, title = "The Curse of the Tides", npc = 2496, npcName = "Baron Revilgaz", map = 1434, x = 27.23, y = 76.87, z = 28.9, f = "e" },
+					},
+				},
+				{
+					title = "{npc:737} at the inn",
+					when = { { k = "complete", q = 209 } },
+					goals = {
 						{ t = "turnin", quest = 209, title = "Skullsplitter Tusks", npc = 737, npcName = "Kebok", map = 1434, x = 27, y = 77.13, z = 26.4, f = "e" },
 					},
 				},
@@ -6526,9 +7026,22 @@ do
 					},
 				},
 				{
+					title = "The regulator for the baron",
+					when = { { k = "complete", q = 1182 } },
+					goals = {
+						{ t = "turnin", quest = 1182, title = "Goblin Sponsorship", npc = 2496, npcName = "Baron Revilgaz", map = 1434, x = 27.23, y = 76.87, z = 28.9, f = "e" },
+					},
+				},
+				{
 					title = "{npc:2498}",
+					when = { { k = "complete", q = 600 } },
 					goals = {
 						{ t = "turnin", quest = 600, title = "Venture Company Mining", npc = 2498, npcName = "Crank Fizzlebub", map = 1434, x = 27.12, y = 77.21, z = 15.2, f = "e" },
+					},
+				},
+				{
+					title = "The next contract",
+					goals = {
 						{ t = "accept", quest = 621, title = "Zanzil's Secret", npc = 2498, npcName = "Crank Fizzlebub", minLevel = 35, qlvl = 44, map = 1434, x = 27.12, y = 77.21, z = 15.2, f = "e", carriedTo = "lions-road/alliance/human-solo/booty-bay" },
 					},
 				},
@@ -8971,32 +9484,44 @@ do
 			zoneName = "Wetlands",
 			next = "lions-road/alliance/human-solo/rebel-camp",
 			author = "Michael Pearce",
-			version = 6,
-			names = { ["area:17"] = "Barrens", ["area:2104"] = "Deepwater Tavern", ["area:2240"] = "Mirage Raceway", ["area:2318"] = "Great Sea", ["area:2405"] = "Ethel Rethor", ["area:33"] = "Stranglethorn Vale", ["area:35"] = "Booty Bay", ["area:392"] = "Ratchet", ["area:400"] = "Thousand Needles", ["area:403"] = "Shady Rest Inn", ["area:405"] = "Desolace", ["area:42"] = "Darkshire", ["area:439"] = "Shimmering Flats", ["area:458"] = "Gold Road", ["area:465"] = "The Charred Vale", ["area:482"] = "Highperch", ["area:485"] = "The Great Lift", ["area:497"] = "Swamplight Manor", ["area:503"] = "Sentry Point", ["area:513"] = "Theramore Isle", ["area:599"] = "Thunder Axe Fortress", ["area:603"] = "Sargeron", ["area:608"] = "Nijel's Point", ["area:609"] = "Kolkar Village", ["area:720"] = "Fray Island", ["area:976"] = "Gadgetzan", ["area:99"] = "Rebel Camp", ["npc:11438"] = "Bibbly F'utzbuckle", ["npc:11596"] = "Smeed Scrabblescrew", ["npc:11863"] = "Azore Aldamort", ["npc:215643"] = "Tokal", ["npc:2495"] = "Drizzlik", ["npc:265"] = "Madame Eva", ["npc:4452"] = "Kravel Koalbeard", ["npc:4456"] = "Fiora Longears", ["npc:4629"] = "Trackmaster Zherin", ["npc:4630"] = "Pozzik", ["npc:4631"] = "Wharfmaster Lozgil", ["npc:4794"] = "Morgan Stern", ["npc:4966"] = "Private Hendel", ["npc:4967"] = "Archmage Tervosh", ["npc:5644"] = "Dalinda Malem", ["npc:6238"] = "Big Will", ["npc:717"] = "Ajeck Rouack", ["npc:736"] = "Panther", ["object:56910"] = "The Salty Sailor Tavern", ["quest:1220"] = "Captain Vimes", ["quest:1324"] = "The Missing Diplomat", ["quest:1719"] = "The Affray", ["quest:185"] = "Tiger Mastery", ["quest:97284"] = "Vahlarriel's Vengeance", ["spell:2458"] = "Berserker Stance", ["zone:1446"] = "Tanaris" },
-			written = { ["Escort {npc:5644} from the fortress"] = "Escort Dalinda from the fortress", ["Lead each tamed kodo back to {npc:11596} and speak to it for credit."] = "Lead each tamed kodo back to Smeed and speak to it for credit.", ["Return the sceptre to {npc:11863}"] = "Return the sceptre to Azore", ["Take the westbound road north of the Crossroads into Stonetalon. Cross the {area:465} to the southwest pass into {area:405}."] = "Take the westbound road north of the Crossroads into Stonetalon. Cross the Charred Vale to the southwest pass into Desolace.", ["{npc:11438}'s hut"] = "Bibbly's hut", ["{npc:11596} at the camp"] = "Smeed at the camp", ["{npc:4452} and any remaining reports at the stands"] = "Kravel and any remaining reports at the stands", ["{npc:4452} if you already have all 30 parts"] = "Kravel if you already have all 30 parts", ["{npc:4456} on the docks"] = "Fiora on the docks", ["{npc:717} if you still have the young tiger hunt"] = "Ajeck if you still have the young tiger hunt", ["{npc:717}'s next hunt before leaving the expedition"] = "Ajeck's next hunt before leaving the expedition" },
-			fresh = { from = "lions-road/alliance/human-solo/thandol", share = 30, xp = 107275, needs = { 1453, 1248, 98, 1718, 1179, 98463, 98459 } },
+			version = 8,
+			names = { ["area:10"] = "Duskwood", ["area:1276"] = "Talondeep Path", ["area:1660"] = "Warrior's Terrace", ["area:17"] = "Barrens", ["area:205"] = "Dun Modr", ["area:2104"] = "Deepwater Tavern", ["area:2161"] = "Roland's Doom", ["area:2240"] = "Mirage Raceway", ["area:2318"] = "Great Sea", ["area:2358"] = "Forest Song", ["area:271"] = "Southshore", ["area:287"] = "Hillsbrad", ["area:295"] = "Western Strand", ["area:314"] = "Go'Shek Farm", ["area:320"] = "Refuge Pointe", ["area:33"] = "Stranglethorn Vale", ["area:331"] = "Ashenvale", ["area:35"] = "Booty Bay", ["area:357"] = "Feralas", ["area:378"] = "Camp Taurajo", ["area:392"] = "Ratchet", ["area:400"] = "Thousand Needles", ["area:405"] = "Desolace", ["area:411"] = "Bathran's Haunt", ["area:413"] = "Maestra's Post", ["area:415"] = "Astranaar", ["area:416"] = "Shrine of Aessina", ["area:419"] = "Howling Vale", ["area:42"] = "Darkshire", ["area:420"] = "Silverwind Refuge", ["area:428"] = "Night Run", ["area:429"] = "Xavian", ["area:430"] = "Satyrnaar", ["area:439"] = "Shimmering Flats", ["area:440"] = "Tanaris", ["area:442"] = "Auberdine", ["area:458"] = "Gold Road", ["area:460"] = "Sun Rock Retreat", ["area:461"] = "Windshear Crag", ["area:465"] = "Charred Vale", ["area:467"] = "Stonetalon Peak", ["area:482"] = "Highperch", ["area:484"] = "Freewind Post", ["area:485"] = "Great Lift", ["area:489"] = "Thalanaar", ["area:497"] = "Swamplight Manor", ["area:513"] = "Theramore Isle", ["area:514"] = "Foothold Citadel", ["area:599"] = "Thunder Axe Fortress", ["area:603"] = "Sargeron", ["area:608"] = "Nijel's Point", ["area:609"] = "Kolkar Village", ["area:702"] = "Rut'theran Village", ["area:720"] = "Fray Island", ["area:976"] = "Gadgetzan", ["area:99"] = "Rebel Camp", ["item:4371"] = "Bronze Tube", ["item:5456"] = "Divining Scroll", ["item:5475"] = "Wooden Key", ["npc:10647"] = "Prince Raze", ["npc:1075"] = "Rhag Garmason", ["npc:11438"] = "Bibbly F'utzbuckle", ["npc:11596"] = "Smeed Scrabblescrew", ["npc:11826"] = "Kristy Grant", ["npc:11863"] = "Azore Aldamort", ["npc:11876"] = "Demon Spirit", ["npc:215643"] = "Tokal", ["npc:221269"] = "Maseara Autumnmoon", ["npc:2228"] = "Lieutenant Farren Orinelle", ["npc:2252"] = "Crushridge Ogre", ["npc:2263"] = "Marshal Redpath", ["npc:2382"] = "Darren Malvew", ["npc:2430"] = "Chef Jessen", ["npc:2495"] = "Drizzlik", ["npc:2496"] = "Baron Revilgaz", ["npc:2498"] = "Crank Fizzlebub", ["npc:265"] = "Madame Eva", ["npc:267"] = "Clerk Daltry", ["npc:2676"] = "Compact Harvest Reaper", ["npc:268"] = "Sirra Von'Indi", ["npc:268992"] = "Zimmix Sputterspark", ["npc:2700"] = "Captain Nials", ["npc:2711"] = "Phin Odelic", ["npc:2712"] = "Quae", ["npc:272273"] = "Lost Watcher", ["npc:276"] = "Viktori Prism'Antras", ["npc:2789"] = "Skuerto", ["npc:300"] = "Zzarc' Vul", ["npc:302"] = "Blind Mary", ["npc:3133"] = "Herble Baubbletump", ["npc:315"] = "Stalvan Mistmantle", ["npc:3391"] = "Gazlowe", ["npc:3442"] = "Sputtervalve", ["npc:3453"] = "Wharfmaster Dizzywig", ["npc:3660"] = "Athrikus Narassin", ["npc:3661"] = "Balthule Shadowstrike", ["npc:3663"] = "Delgren the Purifier", ["npc:3691"] = "Raene Wolfrunner", ["npc:3792"] = "Terrowulf Packlord", ["npc:3834"] = "Crazed Ancient", ["npc:3845"] = "Shindrell Swiftfire", ["npc:3847"] = "Orendil Broadleaf", ["npc:3848"] = "Kayneth Stillwind", ["npc:3894"] = "Pelturas Whitemoon", ["npc:3901"] = "Illiyana", ["npc:3916"] = "Shael'dryn", ["npc:3919"] = "Withered Ancient", ["npc:3920"] = "Anilia", ["npc:3955"] = "Shandrina", ["npc:3961"] = "Maliynn", ["npc:3986"] = "Sarilus Foulborne", ["npc:3987"] = "Dal Bloodclaw", ["npc:3994"] = "Keeper Albagorm", ["npc:4048"] = "Falfindel Waywarder", ["npc:4140"] = "Scorpid Reaver", ["npc:4154"] = "Salt Flats Scavenger", ["npc:4202"] = "Gerenzo Wrenchwhistle", ["npc:4452"] = "Kravel Koalbeard", ["npc:4453"] = "Wizzle Brassbolts", ["npc:4456"] = "Fiora Longears", ["npc:4619"] = "Geltharis", ["npc:4630"] = "Pozzik", ["npc:4631"] = "Wharfmaster Lozgil", ["npc:4897"] = "Helenia Olden", ["npc:4921"] = "Guard Byron", ["npc:5082"] = "Vincent Hyal", ["npc:5083"] = "Clerk Lendry", ["npc:511"] = "Insane Ghoul", ["npc:5396"] = "Captain Pentigast", ["npc:5638"] = "Kreldig Ungor", ["npc:5642"] = "Vahlarriel Demonslayer", ["npc:5644"] = "Dalinda Malem", ["npc:5928"] = "Sorrow Wing", ["npc:6238"] = "Big Will", ["npc:661"] = "Jonathan Carevin", ["npc:663"] = "Calor", ["npc:689"] = "Crystal Spine Basilisk", ["npc:717"] = "Ajeck Rouack", ["npc:718"] = "Sir S. J. Erlgadin", ["npc:729"] = "Sin'Dall", ["npc:733"] = "Sergeant Yohwa", ["npc:738"] = "Private Thorsen", ["npc:739"] = "Brother Nimetz", ["npc:773"] = "Krazek", ["npc:8026"] = "Thyn'tel Bladeweaver", ["npc:813"] = "Colonel Kurzen", ["object:176498"] = "Portal to Darnassus", ["object:2117"] = "Stormwind Keep", ["object:56910"] = "The Salty Sailor Tavern", ["quest:1033"] = "Elune's Tear", ["quest:1035"] = "Fallen Sky Lake", ["quest:1057"] = "Reclaiming the Charred Vale", ["quest:1112"] = "Parts for Kravel", ["quest:1220"] = "Captain Vimes", ["quest:1302"] = "James Hyal", ["quest:1719"] = "The Affray", ["quest:574"] = "Special Forces", ["spell:2458"] = "Berserker Stance", ["zone:1453"] = "Stormwind", ["zone:1457"] = "Darnassus" },
+			written = { ["A {item:4371} for {npc:276}"] = "A Bronze Tube for Viktori", ["Approach from the west. Stay away from the {npc:2676}. Skip {npc:4202} if the way up is blocked."] = "Approach from the west. Stay away from the Compact Harvest Reaper. Skip Gerenzo if the way up is blocked.", ["Approach {npc:268992} from the east. Leave if the trolls won't split. Stay south of the berserkers."] = "Approach Zimmix from the east. Leave if the trolls won't split. Stay south of the berserkers.", ["Check the wreckage on the way back to {npc:4452}. Leave missing parts for the return trip."] = "Check the wreckage on the way back to Kravel. Leave missing parts for the return trip.", ["Check {npc:717} for the elder tigers and {npc:4631} for shipments or the escort. Leave the river until 34."] = "Check Ajeck for the elder tigers and Wharfmaster Lozgil for shipments or the escort. Leave the river until 34.", ["Clear each landing from below. Pull the Voidcallers separately. If you can't split the top floor, skip {npc:3660} and head back out."] = "Clear each landing from below. Pull the Voidcallers separately. If you can't split the top floor, skip Athrikus and head back out.", ["Dal's skull for {npc:3691}"] = "Dal's skull for Raene", ["Dizzywig's parts for {npc:4452}"] = "Dizzywig's parts for Kravel", ["Give {npc:268992} the key"] = "Give Zimmix the key", ["Hemet if {npc:4452} sent you back to the tents"] = "Hemet if Kravel sent you back to the tents", ["Jonathan's report for {npc:8026}"] = "Jonathan's report for Thyn'tel", ["Lead each tamed kodo back to {npc:11596} and speak to it for credit."] = "Lead each tamed kodo back to Smeed and speak to it for credit.", ["Lonebrow's journal for {npc:4048}"] = "Lonebrow's journal for Falfindel", ["Lozgil if {npc:268992} got away"] = "Lozgil if Zimmix got away", ["Mary's looking glass for {npc:276}"] = "Mary's looking glass for Viktori", ["Merrick's bow for {npc:268}"] = "Merrick's bow for Sirra", ["Pelts for {npc:11826}"] = "Pelts for Kristy", ["Pull {npc:315} outside. Use single-target attacks. Area damage and traps can hit the invisible Unseen around the house."] = "Pull Stalvan outside. Use single-target attacks. Area damage and traps can hit the invisible Unseen around the house.", ["Reagents for {npc:5638}"] = "Reagents for Kreldig", ["Return the sceptre to {npc:11863}"] = "Return the sceptre to Azore", ["Rocket parts for {npc:4452}"] = "Rocket parts for Kravel", ["Stardust for {npc:3894}"] = "Stardust for Pelturas", ["Start the escort only if {npc:268992} is here and you cleared his way out. Skip it if the trolls have respawned."] = "Start the escort only if Zimmix is here and you cleared his way out. Skip it if the trolls have respawned.", ["Stay beside {npc:268992} until he's clear. If he dies, keep going."] = "Stay beside Zimmix until he's clear. If he dies, keep going.", ["Stay east of the Crossroads. Climb the path to the hilltop. If {npc:3986} is dead, continue north."] = "Stay east of the Crossroads. Climb the path to the hilltop. If Sarilus is dead, continue north.", ["Stay north of the stands. Leave crystalhides and gazers for the return with {npc:4452}'s parts."] = "Stay north of the stands. Leave crystalhides and gazers for the return with Kravel's parts.", ["The hunt for {npc:3691} on the way out"] = "The hunt for Raene on the way out", ["The moonstone for {npc:3894}"] = "The moonstone for Pelturas", ["The second assignment after {npc:2382}"] = "The second assignment after Darren", ["The shipments on the path to {npc:268992}"] = "The shipments on the path to Zimmix", ["The two circles for {npc:3663}"] = "The two circles for Delgren", ["Use the path you cleared for {npc:5642}. Skip this if the room is crowded or a {npc:11876} is up. Leave Tyranis and the escort."] = "Use the path you cleared for Vahlarriel. Skip this if the room is crowded or a Demon Spirit is up. Leave Tyranis and the escort.", ["Venom on the road to {npc:11596}"] = "Venom on the road to Smeed", ["West for {npc:4456} or east for the raceway"] = "West for Fiora or east for the raceway", ["{area:465}"] = "The Charred Vale", ["{area:482} venom for {npc:4456}"] = "Highperch venom for Fiora", ["{npc:1075} at the south end of the bridge"] = "Rhag at the south end of the bridge", ["{npc:1075}'s plea"] = "Rhag's plea", ["{npc:1075}'s report if the first crossing came too early"] = "Rhag's report if the first crossing came too early", ["{npc:11438}'s hut"] = "Bibbly's hut", ["{npc:11596} at the camp"] = "Smeed at the camp", ["{npc:11826} by the flight master"] = "Kristy by the flight master", ["{npc:11826}'s package for Kimberly"] = "Kristy's package for Kimberly", ["{npc:11863} before the graveyard"] = "Azore before the graveyard", ["{npc:11863} by the wreck"] = "Azore by the wreck", ["{npc:221269} after the satyrs"] = "Maseara after the satyrs", ["{npc:221269} at {area:2358}"] = "Maseara at Forest Song", ["{npc:221269}'s satyr hunt"] = "Maseara's satyr hunt", ["{npc:221269}'s scroll"] = "Maseara's scroll", ["{npc:2382} after the hunt"] = "Darren after the hunt", ["{npc:2382} if the hunt left you below 33"] = "Darren if the hunt left you below 33", ["{npc:2382} in {area:271}"] = "Darren in Southshore", ["{npc:2498}'s shards at the tavern"] = "Crank's shards at the tavern", ["{npc:268992} if the path is clear"] = "Zimmix if the path is clear", ["{npc:268}'s translation for the mayor"] = "Sirra's translation for the mayor", ["{npc:2711}'s message for the next trip"] = "Phin's message for the next trip", ["{npc:276} back in {area:42}"] = "Viktori back in Darkshire", ["{npc:276}'s errand for {npc:302}"] = "Viktori's errand for Blind Mary", ["{npc:276}'s last lens"] = "Viktori's last lens", ["{npc:3133} if you still need a tube"] = "Herble if you still need a tube", ["{npc:315} at Mistmantle Manor"] = "Stalvan at Mistmantle Manor", ["{npc:3661} by the tower"] = "Balthule by the tower", ["{npc:3661} with the head"] = "Balthule with the head", ["{npc:3663} if the circles are still ahead"] = "Delgren if the circles are still ahead", ["{npc:3663} with the news"] = "Delgren with the news", ["{npc:3663}'s final report at {area:413}"] = "Delgren's final report at Maestra's Post", ["{npc:3691} after the Foulweald camps"] = "Raene after the Foulweald camps", ["{npc:3691} and {npc:3894}"] = "Raene and Pelturas", ["{npc:3691} if the gem dropped"] = "Raene if the gem dropped", ["{npc:3691}'s search on a first visit"] = "Raene's search on a first visit", ["{npc:3845}'s message"] = "Shindrell's message", ["{npc:3847} at {area:413}"] = "Orendil at Maestra's Post", ["{npc:3847}'s cure for {area:415}"] = "Orendil's cure for Astranaar", ["{npc:3848} at {area:2358}"] = "Kayneth at Forest Song", ["{npc:3848} before leaving {area:2358}"] = "Kayneth before leaving Forest Song", ["{npc:3848}'s druids"] = "Kayneth's druids", ["{npc:3894} after {quest:1035}"] = "Pelturas after Fallen Sky Lake", ["{npc:3894} and the ruins south of town"] = "Pelturas and the ruins south of town", ["{npc:3894} at the east end of town"] = "Pelturas at the east end of town", ["{npc:3986} north of the Crossroads"] = "Sarilus north of the Crossroads", ["{npc:4048} at the west end of the canyon"] = "Falfindel at the west end of the canyon", ["{npc:4202} at the mill"] = "Gerenzo at the mill", ["{npc:4202} on the climb"] = "Gerenzo on the climb", ["{npc:4452}'s introduction to Hemet"] = "Kravel's introduction to Hemet", ["{npc:4452}'s lead"] = "Kravel's lead", ["{npc:4452}'s letter if you missed the first introduction"] = "Kravel's letter if you missed the first introduction", ["{npc:4452}'s missing parts"] = "Kravel's missing parts", ["{npc:4452}'s note for Dizzywig"] = "Kravel's note for Dizzywig", ["{npc:4453} and the tortoises"] = "Wizzle and the tortoises", ["{npc:4453}'s shells"] = "Wizzle's shells", ["{npc:4456} if you still need the venom"] = "Fiora if you still need the venom", ["{npc:4897} if you missed the {area:271} market"] = "Helenia if you missed the Southshore market", ["{npc:5638} on the return from {area:603}"] = "Kreldig on the return from Sargeron", ["{npc:5642}'s request for {npc:5644}"] = "Vahlarriel's request for Dalinda", ["{npc:5644} in the main building"] = "Dalinda in the main building", ["{npc:717} at the expedition"] = "Ajeck at the expedition", ["{npc:717} at the river"] = "Ajeck at the river", ["{npc:717}'s report"] = "Ajeck's report", ["{npc:717}'s second hunt"] = "Ajeck's second hunt", ["{npc:8026} in the {area:1660}"] = "Thyn'tel in the Warrior's Terrace", ["{npc:8026}'s lead in {area:392}"] = "Thyn'tel's lead in Ratchet", ["{zone:1453} with {npc:11826}'s pelts"] = "Stormwind with Kristy's pelts" },
+			fresh = { from = "lions-road/alliance/human-solo/thandol", share = 22, xp = 252210, needs = { 1453, 1039, 973, 80, 632, 1094, 1718, 1017 } },
 			steps = {
 				{
-					title = "The {area:2104}",
+					title = "Elling's letter at the {area:2104}",
+					note = "Slim is level 34 and calls for help. Leave him for the return from Alterac.",
+					when = { { k = "onquest", q = { 1248 } } },
 					goals = {
 						{ t = "turnin", quest = 1248, title = "The Missing Diplomat", npc = 4963, npcName = "Mikhail", map = 1437, x = 10.6, y = 60.77, z = 10.3, f = "e" },
-						{ t = "accept", quest = 1249, title = "The Missing Diplomat", npc = 4963, npcName = "Mikhail", minLevel = 28, qlvl = 33, pre = { 1248 }, preTitles = { [1248] = "The Missing Diplomat" }, map = 1437, x = 10.6, y = 60.77, z = 10.3, f = "e" },
-						{ t = "kill", quest = 1249, title = "The Missing Diplomat", target = "Tapoke \"Slim\" Jahn", npc = 4962, npcFaction = "A", oi = 1, map = 1437, x = 10.54, y = 60.26, z = 10.3, f = "e" },
-						{ t = "turnin", quest = 1249, title = "The Missing Diplomat", npc = 4963, npcName = "Mikhail", map = 1437, x = 10.6, y = 60.77, z = 10.3, f = "e" },
-						{ t = "accept", quest = 1250, title = "The Missing Diplomat", npc = 4962, npcName = "Tapoke \"Slim\" Jahn", minLevel = 28, qlvl = 33, pre = { 1249 }, preTitles = { [1249] = "The Missing Diplomat" }, map = 1437, x = 10.54, y = 60.26, z = 10.3, f = "e" },
-						{ t = "turnin", quest = 1250, title = "The Missing Diplomat", npc = 4963, npcName = "Mikhail", map = 1437, x = 10.6, y = 60.77, z = 10.3, f = "e" },
-						{ t = "accept", quest = 1264, title = "The Missing Diplomat", npc = 4963, npcName = "Mikhail", minLevel = 28, qlvl = 33, pre = { 1250 }, preTitles = { [1250] = "The Missing Diplomat" }, map = 1437, x = 10.6, y = 60.77, z = 10.3, f = "e" },
+					},
+				},
+				{
+					title = "{npc:5082} in Menethil",
+					note = "{npc:4921} at Theramore can open the inn investigation if you leave Vincent's follow-up here.",
+					when = { { k = "onquest", q = { 1301 } } },
+					goals = {
+						{ t = "turnin", quest = 1301, title = "James Hyal", npc = 5082, npcName = "Vincent Hyal", map = 1437, x = 10.8, y = 60.4, z = 9.5, f = "e" },
 					},
 				},
 				{
 					title = "Menethil docks",
+					when = { { k = "onquest", q = { 98459 } } },
 					goals = {
 						{ t = "turnin", quest = 98459, title = "A Lack of Virtue", npc = 1481, npcName = "Bart Tidewater", map = 1437, x = 9.41, y = 58.76, z = 8.9, f = "e", spots = { { x = 8.7, y = 58.7, z = 8, r = 39, n = 5 } } },
+					},
+				},
+				{
+					title = "Red Jack at the docks",
+					when = { { k = "turnedin", neg = true, q = 616 } },
+					goals = {
 						{ t = "accept", quest = 1132, title = "Fiora Longears", npc = 4455, npcName = "Red Jack Flint", minLevel = 30, qlvl = 30, closedBy = { 1133 }, endNpcs = { 4456 }, xp = 1200, preTitles = { [1133] = "Journey to Astranaar" }, map = 1437, x = 9.96, y = 57.96, z = 11.6, f = "e" },
 					},
 				},
 				{
 					title = "The Theramore ferry",
+					when = { { k = "turnedin", neg = true, q = 616 } },
 					via = true,
 					goals = {
 						{ t = "note", text = "The southern dock serves Theramore." },
@@ -9005,6 +9530,7 @@ do
 				},
 				{
 					title = "Across the {area:2318}",
+					when = { { k = "turnedin", neg = true, q = 616 } },
 					via = true,
 					goals = {
 						{ t = "goto", text = "Disembark at Theramore", map = 1445, x = 71.73, y = 56.66, f = "e" },
@@ -9013,212 +9539,405 @@ do
 				},
 				{
 					title = "{area:513}",
+					skipto = { { to = "firstport", when = { k = "turnedin", q = 187 } }, { to = "savedport", when = { k = "turnedin", q = 616 } }, { to = "restored", when = { k = "turnedin", q = 79229 } } },
 					goals = {
 						{ t = "getfp", npc = 4321, npcName = "Baldruc", location = "Theramore", node = 32, map = 1445, x = 67.48, y = 51.3, z = 10.7, f = "e" },
-						{ t = "turnin", quest = 1132, title = "Fiora Longears", npc = 4456, npcName = "Fiora Longears", map = 1445, x = 66.46, y = 45.15, z = 13.6, f = "e" },
-						{ t = "accept", quest = 1135, title = "Highperch Venom", npc = 4456, npcName = "Fiora Longears", minLevel = 25, qlvl = 30, map = 1445, x = 66.46, y = 45.15, z = 13.6, f = "e" },
-						{ t = "accept", quest = 1282, title = "They Call Him Smiling Jim", npc = 4921, npcName = "Guard Byron", minLevel = 30, qlvl = 35, closedBy = { 1302 }, endNpcs = { 4944 }, xp = 275, preTitles = { [1302] = "James Hyal" }, map = 1445, x = 66.15, y = 46.07, z = 15.3, f = "e" },
-						{ t = "turnin", quest = 1282, title = "They Call Him Smiling Jim", npc = 4944, npcName = "Captain Garran Vimes", map = 1445, x = 68.21, y = 48.62, z = 27.2, f = "e" },
-						{ t = "turnin", quest = 1264, title = "The Missing Diplomat", npc = 4964, npcName = "Commander Samaul", map = 1445, x = 68.02, y = 48.71, z = 27.1, f = "e" },
-						{ t = "accept", quest = 1265, title = "The Missing Diplomat", npc = 4964, npcName = "Commander Samaul", minLevel = 28, qlvl = 35, pre = { 1264 }, preTitles = { [1264] = "The Missing Diplomat" }, map = 1445, x = 68.02, y = 48.71, z = 27.1, f = "e" },
 						{ t = "train", class = true, zone = 1445, optional = true, only = { classes = { "WARRIOR", "PALADIN" } }, candidates = { { npc = 3598, npcName = "Kyra Windblade", map = 1438, x = 56.22, y = 59.2, z = 1308.9, f = "e", faction = "A", classes = { "WARRIOR" } }, { npc = 3593, npcName = "Alyissia", map = 1438, x = 59.64, y = 38.44, z = 1329.7, f = "e", faction = "A", classes = { "WARRIOR" } }, { npc = 4089, npcName = "Sildanair", map = 1457, x = 61.78, y = 42.22, z = 1341.5, f = "e", faction = "A", classes = { "WARRIOR" } }, { npc = 4087, npcName = "Arias'ta Bladesinger", map = 1457, x = 58.71, y = 34.9, z = 1330.9, f = "e", faction = "A", classes = { "WARRIOR" } }, { npc = 912, npcName = "Thran Khorman", map = 1426, x = 28.83, y = 67.24, z = 395.6, f = "e", faction = "A", classes = { "WARRIOR" } }, { npc = 926, npcName = "Bromos Grummner", map = 1426, x = 28.83, y = 68.33, z = 395.6, f = "e", faction = "A", classes = { "PALADIN" } }, { npc = 1229, npcName = "Granis Swiftaxe", map = 1426, x = 47.36, y = 52.65, z = 399.7, f = "e", faction = "A", classes = { "WARRIOR" } }, { npc = 1232, npcName = "Azar Stronghammer", map = 1426, x = 47.6, y = 52.07, z = 403.6, f = "e", faction = "A", classes = { "PALADIN" } }, { npc = 911, npcName = "Llane Beshere", map = 1429, x = 50.24, y = 42.29, z = 82.3, f = "e", faction = "A", classes = { "WARRIOR" } }, { npc = 913, npcName = "Lyria Du Lac", map = 1429, x = 41.09, y = 65.77, z = 57.9, f = "e", faction = "A", classes = { "WARRIOR" } }, { npc = 925, npcName = "Brother Sammuel", map = 1429, x = 50.43, y = 42.12, z = 82.3, f = "e", faction = "A", classes = { "PALADIN" } }, { npc = 927, npcName = "Brother Wilhelm", map = 1429, x = 41.1, y = 66.04, z = 57.7, f = "e", faction = "A", classes = { "PALADIN" } }, { npc = 914, npcName = "Ander Germaine", map = 1453, x = 80.19, y = 61.26, z = 111.7, faction = "A", classes = { "WARRIOR" } }, { npc = 928, npcName = "Lord Grayson Shadowbreaker", map = 1453, x = 48.43, y = 50.22, z = 106.6, faction = "A", classes = { "PALADIN" } }, { npc = 1901, npcName = "Kelstrum Stonebreaker", map = 1455, x = 66.97, y = 90.15, z = 507.8, f = "e", faction = "A", classes = { "WARRIOR" } }, { npc = 5147, npcName = "Valgar Highforge", map = 1455, x = 23.7, y = 5.1, z = 524.8, f = "e", faction = "A", classes = { "PALADIN" } }, { npc = 251964, npcName = "Blademaster Ren", map = 2521, x = 43.65, y = 24.11, faction = "AH", classes = { "WARRIOR" } }, { npc = 252377, npcName = "Seena Skybreaker", map = 2521, x = 59.89, y = 72.87, faction = "AH", classes = { "WARRIOR" } }, { npc = 254088, npcName = "Corsan Earthrazer", map = 2521, x = 44.95, y = 45.1, faction = "AH", classes = { "WARRIOR" } } } },
 					},
 				},
 				{
-					title = "{area:503}",
-					note = "Enter the tower. Take the next quest from {npc:4967} as soon as he appears. If he leaves, speak to him in Theramore.",
+					title = "Red Jack's introduction",
+					when = { { k = "onquest", q = { 1132 } } },
 					goals = {
-						{ t = "complete", quest = 1265, title = "The Missing Diplomat", map = 1445, x = 59.92, y = 40.9, f = "e", objs = { { text = "Sentry Point explored", count = 1 } } },
-						{ t = "turnin", quest = 1265, title = "The Missing Diplomat", npc = 4967, npcName = "Archmage Tervosh", map = 1445, x = 66.42, y = 49.26, z = 65.1, f = "e" },
-						{ t = "accept", quest = 1266, title = "The Missing Diplomat", npc = 4967, npcName = "Archmage Tervosh", minLevel = 28, qlvl = 36, pre = { 1265 }, preTitles = { [1265] = "The Missing Diplomat" }, map = 1445, x = 66.42, y = 49.26, z = 65.1, f = "e" },
+						{ t = "turnin", quest = 1132, title = "Fiora Longears", npc = 4456, npcName = "Fiora Longears", map = 1445, x = 66.46, y = 45.15, z = 13.6, f = "e" },
+					},
+				},
+				{
+					title = "{npc:4456} if you still need the venom",
+					when = { { k = "turnedin", neg = true, q = 1135 }, { k = "onquest", neg = true, q = { 1135 } } },
+					goals = {
+						{ t = "accept", quest = 1135, title = "Highperch Venom", npc = 4456, npcName = "Fiora Longears", minLevel = 25, qlvl = 30, map = 1445, x = 66.46, y = 45.15, z = 13.6, f = "e" },
+					},
+				},
+				{
+					title = "{npc:4921} if you missed {quest:1302}",
+					when = { { k = "turnedin", neg = true, q = 1302 }, { k = "onquest", neg = true, q = { 1302 } }, { k = "turnedin", neg = true, q = 1282 }, { k = "onquest", neg = true, q = { 1282 } } },
+					goals = {
+						{ t = "accept", quest = 1282, title = "They Call Him Smiling Jim", npc = 4921, npcName = "Guard Byron", minLevel = 30, qlvl = 35, closedBy = { 1302 }, endNpcs = { 4944 }, xp = 275, preTitles = { [1302] = "James Hyal" }, map = 1445, x = 66.15, y = 46.07, z = 15.3, f = "e" },
+					},
+				},
+				{
+					title = "{quest:1220} at {area:514}",
+					when = { { k = "onquest", q = { 1282 } } },
+					goals = {
+						{ t = "turnin", quest = 1282, title = "They Call Him Smiling Jim", npc = 4944, npcName = "Captain Garran Vimes", map = 1445, x = 68.21, y = 48.62, z = 27.2, f = "e" },
+					},
+				},
+				{
+					title = "The message for {npc:5083}",
+					when = { { k = "onquest", q = { 1302 } } },
+					goals = {
+						{ t = "turnin", quest = 1302, title = "James Hyal", npc = 5083, npcName = "Clerk Lendry", map = 1445, x = 67.88, y = 48.24, z = 25.9, f = "e" },
+					},
+				},
+				{
+					title = "The inn for the return from Shady Rest",
+					when = { { k = "taxi", name = "Gadgetzan", node = 39 }, { k = "turnedin", q = 1135 } },
+					goals = {
+						{ t = "sethome", npc = 6272, npcName = "Innkeeper Janene", location = "Theramore Isle", area = 513, map = 1445, x = 66.59, y = 45.22, z = 14.3, f = "e" },
+					},
+				},
+				{
+					title = "{npc:4897} if you missed the {area:271} market",
+					when = { { k = "turnedin", neg = true, q = 1218 }, { k = "has", neg = true, n = 3, item = 3713 } },
+					goals = {
+						{ t = "buy", npc = 4897, npcName = "Helenia Olden", item = 3713, itemName = "Soothing Spices", count = 3, map = 1445, x = 66.44, y = 51.46, z = 12.6, f = "e" },
+					},
+				},
+				{
+					title = "Spices for {area:497}",
+					when = { { k = "has", n = 3, item = 3713 } },
+					goals = {
+						{ t = "accept", quest = 1218, title = "Soothing Spices", npc = 4792, npcName = "\"Swamp Eye\" Jarl", minLevel = 30, qlvl = 35, map = 1445, x = 55.44, y = 26.27, z = 34.3, f = "e" },
+						{ t = "turnin", quest = 1218, title = "Soothing Spices", npc = 4792, npcName = "\"Swamp Eye\" Jarl", map = 1445, x = 55.44, y = 26.27, z = 34.3, f = "e" },
 					},
 				},
 				{
 					title = "{area:497}",
+					note = "Look in the loose dirt beside the house. Leave the Darkmist spiders alone.",
 					goals = {
-						{ t = "accept", quest = 1218, title = "Soothing Spices", npc = 4792, npcName = "\"Swamp Eye\" Jarl", minLevel = 30, qlvl = 35, map = 1445, x = 55.44, y = 26.27, z = 34.3, f = "e" },
-						{ t = "turnin", quest = 1218, title = "Soothing Spices", npc = 4792, npcName = "\"Swamp Eye\" Jarl", map = 1445, x = 55.44, y = 26.27, z = 34.3, f = "e" },
-						{ t = "accept", quest = 1206, title = "Jarl Needs Eyes", npc = 4792, npcName = "\"Swamp Eye\" Jarl", minLevel = 30, qlvl = 35, pre = { 1218 }, preTitles = { [1218] = "Soothing Spices" }, map = 1445, x = 55.44, y = 26.27, z = 34.3, f = "e" },
 						{ t = "accept", quest = 1219, title = "The Orc Report", object = 20985, objName = "Loose Dirt", minLevel = 30, qlvl = 35, map = 1445, x = 55.44, y = 25.92, z = 34.9, f = "e" },
 					},
 				},
 				{
-					title = "{area:403}",
+					title = "An old bundle of spider eyes",
+					when = { { k = "complete", q = 1206 } },
 					goals = {
+						{ t = "collect", item = 5884, itemName = "Unpopped Darkmist Eye", count = 40, optional = true },
+						{ t = "turnin", quest = 1206, title = "Jarl Needs Eyes", npc = 4792, npcName = "\"Swamp Eye\" Jarl", map = 1445, x = 55.44, y = 26.27, z = 34.3, f = "e" },
+					},
+				},
+				{
+					title = "The burned inn on the western road",
+					note = "Check the ground for the badge and the chimney for the shield before leaving.",
+					goals = {
+						{ t = "accept", quest = 1284, title = "Suspicious Hoofprints", object = 21015, objName = "Hoofprints", minLevel = 30, qlvl = 35, pre = { 1282, 1302 }, preTitles = { [1282] = "They Call Him Smiling Jim", [1302] = "James Hyal" }, map = 1445, x = 29.7, y = 47.64, f = "e" },
 						{ t = "accept", quest = 1252, title = "Lieutenant Paval Reethe", object = 21042, objName = "Theramore Guard Badge", minLevel = 30, qlvl = 40, pre = { 1302, 1282 }, preTitles = { [1282] = "They Call Him Smiling Jim", [1302] = "James Hyal" }, map = 1445, x = 29.83, y = 48.24, z = 69.8, f = "e" },
 						{ t = "accept", quest = 1253, title = "The Black Shield", object = 20992, objName = "Black Shield", minLevel = 30, qlvl = 35, pre = { 1302, 1282 }, preTitles = { [1282] = "They Call Him Smiling Jim", [1302] = "James Hyal" }, map = 1445, x = 29.63, y = 48.62, z = 73.3, f = "e" },
-						{ t = "accept", quest = 1284, title = "Suspicious Hoofprints", object = 21015, objName = "Hoofprints", minLevel = 30, qlvl = 35, pre = { 1282, 1302 }, preTitles = { [1282] = "They Call Him Smiling Jim", [1302] = "James Hyal" }, map = 1445, x = 29.7, y = 47.64, f = "e" },
 					},
 				},
 				{
-					title = "The {area:458}",
+					title = "Hearth from Shady Rest",
+					when = { { k = "turnedin", q = 1135 }, { k = "taxi", name = "Gadgetzan", node = 39 }, { k = "bound", name = "Theramore Isle", area = 513 }, { k = "has", n = 1, item = 6948 }, { k = "cooldown", neg = true, item = 6948 } },
+					goals = {
+						{ t = "hearth", location = "Theramore Isle", area = 513 },
+					},
+				},
+				{
+					title = "The shortcut to the stands",
+					when = { { k = "turnedin", q = 1135 }, { k = "taxi", name = "Gadgetzan", node = 39 } },
 					via = true,
 					goals = {
-						{ t = "enter", location = "The Barrens", area = 17 },
+						{ t = "goto", text = "Theramore flight master", map = 1445, x = 67.46, y = 51.2, f = "e" },
+						{ t = "fly", location = "Gadgetzan", node = 39, area = 976 },
 					},
 				},
 				{
-					title = "{area:392} flight master",
-					note = "Follow the main road west through the marsh into the {area:17}.",
-					goals = {
-						{ t = "getfp", npc = 16227, npcName = "Bragok", location = "Ratchet", node = 80, area = 392, map = 1413, x = 63.08, y = 37.16, z = 11.8, f = "e" },
-					},
-				},
-				{
-					title = "{area:485}",
+					title = "North through the pass",
+					when = { { k = "zone", name = "Tanaris", area = 440 } },
 					via = true,
 					goals = {
+						{ t = "goto", text = "{area:400} pass", map = 1446, x = 50.68, y = 24.29, f = "e" },
 						{ t = "enter", location = "Thousand Needles", area = 400 },
 					},
 				},
 				{
-					title = "{area:482}",
-					note = "Follow the {area:458} south and use the lift into {area:400}.",
+					title = "The {area:458} from Shady Rest",
+					when = { { k = "zone", name = "Dustwallow Marsh", area = 15 } },
+					via = true,
 					goals = {
-						{ t = "collect", quest = 1135, title = "Highperch Venom", item = 5809, itemName = "Highperch Venom Sac", count = 10, oi = 1, map = 1441, x = 12.65, y = 37.5, f = "e", spots = { { x = 11.7, y = 36.9, z = -5, r = 34, n = 4 }, { x = 13.7, y = 38.3, z = -3.1, r = 35, n = 3 }, { x = 10.6, y = 39.7, z = -5.3, r = 20, n = 2 }, { x = 10, y = 34.7, z = -5.7, r = 51, n = 6, lvl = 31 }, { x = 11.5, y = 32.6, z = -5.5, r = 55, n = 4, lvl = 31 }, { x = 16.2, y = 41.3, z = 47.2, r = 40, n = 3 }, { x = 17.9, y = 42.2, z = 49.8, r = 22, n = 2, alt = true } }, lvl = 29, from = "Highperch Wyvern", fromKind = "npc", fromAlso = "Highperch Consort", fromId = 4107, fromAlsoId = 4109, fromMore = 1, fromNpcs = { { npc = 4107, npcName = "Highperch Wyvern" }, { npc = 4109, npcName = "Highperch Consort" }, { npc = 4110, npcName = "Highperch Patriarch" } } },
+						{ t = "goto", text = "Road into the {area:17}", map = 1445, x = 30.02, y = 47.11, f = "e" },
+						{ t = "enter", location = "The Barrens", area = 17 },
+					},
+				},
+				{
+					title = "South to the {area:485}",
+					when = { { k = "zone", name = "The Barrens", area = 17 } },
+					via = true,
+					goals = {
+						{ t = "note", text = "Follow the {area:458} south. Take the lift down without attacking the guards." },
+						{ t = "goto", text = "{area:485}", map = 1413, x = 44.15, y = 91.23, f = "e" },
+						{ t = "enter", location = "Thousand Needles", area = 400 },
+					},
+				},
+				{
+					title = "West for {npc:4456} or east for the raceway",
+					skipto = { { to = "stands", when = { k = "turnedin", q = 1135 } } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "Henrig Lonebrow", map = 1441, x = 31.29, y = 28.05, f = "e" },
+					},
+				},
+				{
+					title = "Lonebrow at the foot of the lift",
+					when = { { k = "level", op = ">=", n = 29 }, { k = "turnedin", neg = true, q = 1100 } },
+					goals = {
+						{ t = "collect", item = 5791, itemName = "Henrig Lonebrow's Journal", count = 1, map = 1441, x = 31.29, y = 28.05, f = "e", from = "Henrig Lonebrow's Journal", fromKind = "object", fromId = 19861 },
+						{ t = "accept", quest = 1100, title = "Lonebrow's Journal", item = 5791, itemName = "Henrig Lonebrow's Journal", minLevel = 29, qlvl = 34 },
+					},
+				},
+				{
+					title = "{npc:4048} at the west end of the canyon",
+					when = { { k = "onquest", q = { 1059 } } },
+					goals = {
+						{ t = "turnin", quest = 1059, title = "Reclaiming the Charred Vale", npc = 4048, npcName = "Falfindel Waywarder", map = 1441, x = 8.1, y = 19, z = -41.6, f = "e", spots = { { x = 7.84, y = 18.4, z = -41.6, r = 21, n = 1 } } },
+					},
+				},
+				{
+					title = "Lonebrow's journal for {npc:4048}",
+					when = { { k = "onquest", q = { 1100 } } },
+					goals = {
+						{ t = "turnin", quest = 1100, title = "Lonebrow's Journal", npc = 4048, npcName = "Falfindel Waywarder", map = 1441, x = 8.1, y = 19, z = -41.6, f = "e", spots = { { x = 7.84, y = 18.4, z = -41.6, r = 21, n = 1 } } },
+					},
+				},
+				{
+					title = "{area:489} at the {area:357} border",
+					via = true,
+					goals = {
+						{ t = "goto", text = "{area:357} road", map = 1441, x = 7.98, y = 10.93, f = "e" },
+						{ t = "enter", location = "Feralas", area = 357 },
+					},
+				},
+				{
+					title = "{npc:11826} by the flight master",
+					goals = {
+						{ t = "getfp", npc = 4319, npcName = "Thyssiana", location = "Thalanaar", node = 31, area = 489, map = 1444, x = 89.5, y = 45.85, z = -40.1, f = "e" },
+						{ t = "accept", quest = 98155, title = "Pristine Pesterhide Pelts", npc = 11826, npcName = "Kristy Grant", minLevel = 24, qlvl = 29, map = 1444, x = 89.42, y = 45.99, z = -37.6, f = "e" },
+					},
+				},
+				{
+					title = "The trail back into {area:400}",
+					via = true,
+					goals = {
+						{ t = "goto", text = "{area:400} road", map = 1444, x = 89.1, y = 41.14, f = "e" },
+						{ t = "enter", location = "Thousand Needles", area = 400 },
+					},
+				},
+				{
+					title = "Snarlers on the way to {area:482}",
+					note = "Loot the snarlers as you head south. Skip any missing pelts if the trail is clear.",
+					when = { { k = "onquest", q = { 98155 } } },
+					goals = {
+						{ t = "collect", npc = 4249, npcName = "Pesterhide Snarler", item = 279472, itemName = "Pristine Pesterhide Pelt", count = 5, map = 1441, x = 11.7, y = 24.99, f = "e", spots = { { x = 11.7, y = 24.99, r = 97, n = 1 }, { x = 15.7, y = 30.8, r = 64, n = 1, alt = true }, { x = 11.5, y = 15.7, r = 64, n = 3, alt = true }, { x = 17.7, y = 19.9, r = 64, n = 1, alt = true }, { x = 13.4, y = 12.9, r = 64, n = 3, alt = true }, { x = 20.2, y = 33.8, r = 68, n = 3, alt = true }, { x = 9.6, y = 9.3, r = 64, n = 1, alt = true }, { x = 53.2, y = 46.7, r = 64, n = 1, alt = true }, { x = 53.9, y = 54.6, r = 64, n = 1, alt = true }, { x = 58.7, y = 49.2, r = 64, n = 1, alt = true }, { x = 59.8, y = 56.1, r = 70, n = 4, alt = true }, { x = 64, y = 48.4, r = 88, n = 3, alt = true }, { x = 64.3, y = 54.6, r = 64, n = 2, alt = true }, { x = 63.2, y = 60.4, r = 64, n = 2, alt = true }, { x = 66.3, y = 50.8, r = 64, n = 4, alt = true }, { x = 67.9, y = 57.5, r = 64, n = 1, alt = true }, { x = 67.3, y = 62, r = 64, n = 2, alt = true } }, lvl = 29 },
+					},
+				},
+				{
+					title = "The lower ledges at {area:482}",
+					note = "Pull single wyverns from the edge. Leave the patriarchs alone.",
+					when = { { k = "onquest", q = { 1135 } } },
+					goals = {
+						{ t = "collect", quest = 1135, title = "Highperch Venom", npc = 4107, npcName = "Highperch Wyvern", item = 5809, itemName = "Highperch Venom Sac", count = 10, oi = 1, map = 1441, x = 10.34, y = 35.67, f = "e", spots = { { x = 10.34, y = 35.67, r = 82, n = 5 }, { x = 11, y = 39.1, r = 52, n = 3 }, { x = 11.2, y = 32.3, r = 43, n = 2 }, { x = 13.7, y = 38.3, r = 43, n = 3, alt = true }, { x = 16.2, y = 41.2, r = 43, n = 2, alt = true }, { x = 17.9, y = 42.2, r = 43, n = 2, alt = true } }, lvl = 29 },
+					},
+				},
+				{
+					title = "Back to {area:489}",
+					via = true,
+					goals = {
+						{ t = "goto", text = "{area:357} road", map = 1441, x = 7.98, y = 10.93, f = "e" },
+						{ t = "enter", location = "Feralas", area = 357 },
+					},
+				},
+				{
+					title = "Pelts for {npc:11826}",
+					when = { { k = "complete", q = 98155 } },
+					goals = {
+						{ t = "turnin", quest = 98155, title = "Pristine Pesterhide Pelts", npc = 11826, npcName = "Kristy Grant", map = 1444, x = 89.42, y = 45.99, z = -37.6, f = "e" },
+						{ t = "accept", quest = 98156, title = "Packaged Pristine Pelts", npc = 11826, npcName = "Kristy Grant", minLevel = 24, qlvl = 29, pre = { 98155 }, preTitles = { [98155] = "Pristine Pesterhide Pelts" }, map = 1444, x = 89.42, y = 45.99, z = -37.6, f = "e" },
+					},
+				},
+				{
+					title = "East through {area:400}",
+					via = true,
+					goals = {
+						{ t = "goto", text = "{area:400} road", map = 1444, x = 89.1, y = 41.14, f = "e" },
+						{ t = "enter", location = "Thousand Needles", area = 400 },
+						{ t = "note", text = "Stay south of {area:484} on the way to the flats." },
 					},
 				},
 				{
 					title = "{area:2240}",
-					goals = {
-						{ t = "turnin", quest = 1179, title = "The Brassbolts Brothers", npc = 4453, npcName = "Wizzle Brassbolts", map = 1441, x = 78.14, y = 77.12, z = -58.7, f = "e" },
-						{ t = "accept", quest = 1104, title = "Salt Flat Venom", npc = 4454, npcName = "Fizzle Brassbolts", minLevel = 28, qlvl = 30, map = 1441, x = 78.06, y = 77.13, z = -58.7, f = "e" },
-						{ t = "accept", quest = 1105, title = "Hardened Shells", npc = 4453, npcName = "Wizzle Brassbolts", minLevel = 28, qlvl = 30, map = 1441, x = 78.14, y = 77.12, z = -58.7, f = "e" },
-						{ t = "accept", quest = 1110, title = "Rocket Car Parts", npc = 4452, npcName = "Kravel Koalbeard", minLevel = 28, qlvl = 31, map = 1441, x = 77.79, y = 77.27, z = -58.7, f = "e" },
-					},
-				},
-				{
-					title = "Pit row",
+					note = "Stay north of the stands. Leave crystalhides and gazers for the return with {npc:4452}'s parts.",
+					label = "stands",
 					goals = {
 						{ t = "accept", quest = 1176, title = "Load Lightening", npc = 4630, npcName = "Pozzik", minLevel = 29, qlvl = 30, map = 1441, x = 80.18, y = 75.88, z = -58.7, f = "e" },
 						{ t = "accept", quest = 1175, title = "A Bump in the Road", npc = 4629, npcName = "Trackmaster Zherin", minLevel = 28, qlvl = 33, map = 1441, x = 81.63, y = 77.95, z = -58.7, f = "e" },
 					},
 				},
 				{
-					title = "Rocket parts and vulture bones across the flats",
-					along = "bones",
+					title = "{npc:4453} and the tortoises",
+					when = { { k = "onquest", q = { 1179 } } },
 					goals = {
-						{ t = "collect", quest = 1110, title = "Rocket Car Parts", item = 5798, itemName = "Rocket Car Parts", count = 30, oi = 1, map = 1441, x = 82.8, y = 85.4, f = "e", spots = { { x = 82.67, y = 86.54, z = -58.7, r = 52, n = 20 }, { x = 82.26, y = 90.02, r = 15, n = 2 }, { x = 79.6, y = 86.7, z = -58.7, r = 43, n = 18 }, { x = 77.5, y = 84.6, z = -58.8, r = 40, n = 17 }, { x = 76.8, y = 86.2, z = -58.7, r = 53, n = 19 }, { x = 77.36, y = 89.94, z = -58.7, r = 50, n = 16 }, { x = 72.1, y = 80.4, z = -58.7, r = 40, n = 12 }, { x = 71.7, y = 74.5, z = -58.7, r = 40, n = 12 }, { x = 71.8, y = 72.1, z = -58.7, r = 40, n = 12 }, { x = 72.4, y = 69.1, z = -58.7, r = 40, n = 18 }, { x = 70.9, y = 66.4, z = -58.7, r = 40, n = 12 }, { x = 70.7, y = 63.9, z = -58.4, r = 40, n = 14 }, { x = 72.3, y = 62.8, z = -59.8, r = 40, n = 6 }, { x = 74.1, y = 63.64, z = -58.7, r = 15, n = 6 }, { x = 74.1, y = 63.7, z = -58.7, r = 40, n = 6 }, { x = 73.9, y = 60.2, z = -58.7, r = 41, n = 18 }, { x = 72.9, y = 56.9, z = -58.7, r = 45, n = 14 }, { x = 70.7, y = 57.1, z = -58.5, r = 40, n = 24 }, { x = 70.1, y = 60.3, z = -58.5, r = 51, n = 30 }, { x = 75.3, y = 55.2, z = -58.7, r = 41, n = 24 }, { x = 77.6, y = 53, r = 40, n = 8 }, { x = 78.8, y = 55.1, z = -58.7, r = 44, n = 11 }, { x = 80.6, y = 55.7, z = -58.7, r = 45, n = 9 }, { x = 79.57, y = 59.08, z = -60.1, r = 15, n = 6 }, { x = 79.5, y = 59.1, z = -60.1, r = 40, n = 6 }, { x = 82.9, y = 64.7, r = 40, n = 2 }, { x = 82.93, y = 64.7, r = 15, n = 2 }, { x = 86, y = 61.9, z = -60.1, r = 54, n = 12 }, { x = 87.8, y = 61.9, r = 40, n = 4 }, { x = 87.5, y = 65.8, z = -58.7, r = 52, n = 18 }, { x = 88.3, y = 67.2, z = -58.7, r = 70, n = 14 }, { x = 86.7, y = 69.7, z = -58.7, r = 40, n = 8 }, { x = 87.2, y = 71.7, z = -58.7, r = 40, n = 12 }, { x = 87.2, y = 74.6, z = -58.7, r = 51, n = 24 }, { x = 88.2, y = 80.4, z = -58.7, r = 40, n = 12 }, { x = 86, y = 58.5, r = 40, n = 8 }, { x = 80.7, y = 89.1, z = -58.7, r = 40, n = 6, alt = true }, { x = 88.1, y = 77.2, z = -58.7, r = 40, n = 18, alt = true }, { x = 72.3, y = 76.8, z = -58.7, r = 40, n = 6, alt = true }, { x = 70.8, y = 78.2, z = -58.7, r = 40, n = 24, alt = true }, { x = 82.9, y = 55.9, r = 40, n = 6, alt = true } }, spread = true, from = "Rocket Car Rubble", fromKind = "object", fromId = 19868 },
-						{ t = "collect", quest = 1176, title = "Load Lightening", item = 5848, itemName = "Hollow Vulture Bone", count = 10, oi = 1, map = 1441, x = 79.32, y = 89.16, z = -58.6, f = "e", spots = { { x = 78.7, y = 89.5, z = -58.6, r = 61, n = 2, lvl = 34 }, { x = 72.36, y = 88.7, r = 101 }, { x = 71.1, y = 77.3, z = -58.6, r = 61, n = 2, lvl = 34 }, { x = 70.4, y = 69, z = -58.6, r = 61, n = 1, lvl = 32 }, { x = 73.7, y = 58.9, z = -58.7, r = 61, n = 1, lvl = 32 }, { x = 80.7, y = 59.5, z = -58.7, r = 61, n = 1, lvl = 32 }, { x = 87.5, y = 65.44, z = -58.6, r = 32, n = 2, lvl = 32 }, { x = 83.6, y = 70.7, z = -58.6, r = 61, n = 2, lvl = 34 }, { x = 87.7, y = 75.02, r = 112 } }, spread = true, from = "Salt Flats Scavenger", fromKind = "npc", fromAlso = "Salt Flats Vulture", fromId = 4154, fromAlsoId = 4158, fromNpcs = { { npc = 4158, npcName = "Salt Flats Vulture" }, { npc = 4154, npcName = "Salt Flats Scavenger" } } },
+						{ t = "turnin", quest = 1179, title = "The Brassbolts Brothers", npc = 4453, npcName = "Wizzle Brassbolts", map = 1441, x = 78.14, y = 77.12, z = -58.7, f = "e" },
 					},
 				},
 				{
-					title = "Basilisks and crystalhides among the tortoises",
+					title = "Fizzle's venom on the north side of the track",
+					when = { { k = "onquest", neg = true, q = { 559 } }, { k = "turnedin", neg = true, q = 1104 }, { k = "onquest", neg = true, q = { 1104 } } },
+					goals = {
+						{ t = "accept", quest = 1104, title = "Salt Flat Venom", npc = 4454, npcName = "Fizzle Brassbolts", minLevel = 28, qlvl = 30, map = 1441, x = 78.06, y = 77.13, z = -58.7, f = "e" },
+					},
+				},
+				{
+					title = "Shells if you haven't delivered them",
+					when = { { k = "turnedin", neg = true, q = 1105 }, { k = "onquest", neg = true, q = { 1105 } } },
+					goals = {
+						{ t = "accept", quest = 1105, title = "Hardened Shells", npc = 4453, npcName = "Wizzle Brassbolts", minLevel = 28, qlvl = 30, map = 1441, x = 78.14, y = 77.12, z = -58.7, f = "e" },
+					},
+				},
+				{
+					title = "{npc:4452}'s missing parts",
+					when = { { k = "turnedin", neg = true, q = 1110 }, { k = "onquest", neg = true, q = { 1110 } } },
+					goals = {
+						{ t = "accept", quest = 1110, title = "Rocket Car Parts", npc = 4452, npcName = "Kravel Koalbeard", minLevel = 28, qlvl = 31, map = 1441, x = 77.79, y = 77.27, z = -58.7, f = "e" },
+					},
+				},
+				{
+					title = "Rocket parts on the northern loop",
+					when = { { k = "onquest", q = { 1110 } } },
+					along = "parts",
+					goals = {
+						{ t = "collect", item = 5798, itemName = "Rocket Car Parts", count = 30 },
+					},
+				},
+				{
+					title = "Basilisks among the tortoises",
+					when = { { k = "onquest", q = { 1175 } } },
 					along = "basilisks",
-					goals = {
-						{ t = "kill", quest = 1175, title = "A Bump in the Road", target = "Saltstone Basilisk", npc = 4147, count = 10, oi = 1, map = 1441, x = 77.6, y = 64.88, z = -62.8, f = "e", spots = { { x = 77.6, y = 64.9, z = -62.8, r = 52, n = 1 }, { x = 80.6, y = 64.2, z = -60.5, r = 52, n = 1 }, { x = 77.4, y = 59.3, z = -59.7, r = 55, n = 4 }, { x = 74.5, y = 60.5, z = -58.7, r = 52, n = 2 }, { x = 74.4, y = 56.1, z = -58.7, r = 85, n = 5 }, { x = 76.3, y = 53.3, z = -58.6, r = 52, n = 2 }, { x = 68.7, y = 61.9, z = -53.6, r = 52, n = 1 }, { x = 71.1, y = 66.9, z = -58.6, r = 52, n = 4 } }, spread = true, lvl = 31 },
-						{ t = "kill", quest = 1175, title = "A Bump in the Road", target = "Saltstone Crystalhide", npc = 4151, count = 10, oi = 2, map = 1441, x = 76.92, y = 64.67, z = -59.3, f = "e", spots = { { x = 74.97, y = 66.11, r = 15 }, { x = 72.11, y = 69.24, r = 29 }, { x = 72.9, y = 77.8, z = -58.6, r = 70, n = 3, lvl = 33 }, { x = 69, y = 77.7, z = -58.4, r = 51, n = 1, lvl = 33 }, { x = 78, y = 87.29, z = -58.7, r = 93, n = 15, lvl = 33 }, { x = 87.89, y = 77.68, r = 66 }, { x = 87.5, y = 73.2, z = -58.6, r = 51, n = 2, lvl = 33 }, { x = 87.27, y = 70.27, z = -58.6, r = 82, n = 1, lvl = 33 }, { x = 83.7, y = 69.4, z = -58.6, r = 51, n = 1, lvl = 33 }, { x = 83.2, y = 63.8, z = -58.6, r = 51, n = 3, lvl = 33 }, { x = 83.4, y = 59.54, r = 57 }, { x = 86.2, y = 59.3, z = -58.7, r = 51, n = 2, lvl = 33 }, { x = 86.7, y = 63.1, z = -58.6, r = 51, n = 1, lvl = 33 }, { x = 80, y = 55.6, z = -58.6, r = 51, n = 2, lvl = 33 }, { x = 80, y = 51.7, z = -58.5, r = 51, n = 1, lvl = 33 }, { x = 79.4, y = 69.4, z = -58.6, r = 55, n = 3, lvl = 33 }, { x = 76.1, y = 69.7, z = -58.6, r = 51, n = 1, alt = true, lvl = 33 } }, spread = true },
-					},
-				},
-				{
-					title = "Tortoises and scorpids",
-					note = "Loot the scavengers for bones as you clear the north end of the flats.",
-					goals = {
-						{ t = "collect", quest = 1105, title = "Hardened Shells", npc = 4142, npcName = "Sparkleshell Tortoise", item = 5795, itemName = "Hardened Tortoise Shell", count = 9, oi = 1, map = 1441, x = 75.38, y = 63.11, f = "e", spots = { { x = 75.38, y = 63.11, r = 84, n = 3, lvl = 31 }, { x = 76.2, y = 58.6, r = 54, n = 1, lvl = 31 }, { x = 73.7, y = 57.4, r = 54, n = 2, lvl = 31 }, { x = 76.5, y = 53.8, r = 65, n = 3, lvl = 31 }, { x = 82.6, y = 54.6, r = 80, n = 7, lvl = 31 }, { x = 72.7, y = 68.7, r = 54, n = 1, alt = true, lvl = 31 }, { x = 69.8, y = 65.6, r = 66, n = 3, alt = true, lvl = 31 }, { x = 71.9, y = 55.5, r = 54, n = 2, alt = true, lvl = 31 }, { x = 71.98, y = 78, r = 93, alt = true }, { x = 76.86, y = 83.49, r = 31, alt = true }, { x = 87.39, y = 74.8, r = 137, alt = true }, { x = 81.83, y = 87.23, r = 72, alt = true }, { x = 72.89, y = 89.01, r = 64, alt = true } } },
-						{ t = "collect", quest = 1104, title = "Salt Flat Venom", npc = 4140, npcName = "Scorpid Reaver", item = 5794, itemName = "Salty Scorpid Venom", count = 6, oi = 1, map = 1441, x = 73.92, y = 61.02, f = "e", spots = { { x = 73.92, y = 61.02, r = 114, n = 3, lvl = 32 }, { x = 72.3, y = 57, r = 88, n = 5, lvl = 32 }, { x = 75.4, y = 68.5, r = 89, n = 3, lvl = 32 }, { x = 78.2, y = 55.9, r = 59, n = 2, lvl = 32 }, { x = 77, y = 52.8, r = 77, n = 4, lvl = 32 }, { x = 78.9, y = 67.9, r = 59, n = 3, lvl = 32 }, { x = 69.7, y = 64.2, r = 59, n = 2, alt = true, lvl = 32 }, { x = 70.4, y = 68.9, r = 59, n = 1, alt = true, lvl = 32 }, { x = 71.7, y = 73.3, r = 59, n = 3, alt = true, lvl = 32 }, { x = 83.7, y = 61.2, r = 67, n = 3, alt = true, lvl = 32 }, { x = 82.8, y = 67.7, r = 59, n = 2, alt = true, lvl = 32 }, { x = 86.5, y = 59.5, r = 59, n = 2, alt = true, lvl = 32 }, { x = 83.94, y = 76.22, r = 46, alt = true }, { x = 76.79, y = 83.43, r = 51, alt = true }, { x = 83.85, y = 80.03, r = 39, alt = true }, { x = 87.6, y = 74.22, r = 71, alt = true }, { x = 73.14, y = 87.84, r = 40, alt = true }, { x = 82.12, y = 87.12, r = 77, alt = true } } },
-					},
-				},
-				{
-					title = "The last basilisks",
-					label = "basilisks",
 					goals = {
 						{ t = "kill", quest = 1175, title = "A Bump in the Road", target = "Saltstone Basilisk", npc = 4147, count = 10, oi = 1, map = 1441, x = 75.35, y = 61.47, z = -58.7, f = "e", spots = { { x = 75.35, y = 61.47, z = -58.7, r = 99, n = 2 }, { x = 77.4, y = 59.3, z = -59.7, r = 55, n = 4 }, { x = 77.6, y = 64.9, z = -62.8, r = 52, n = 1 }, { x = 74.4, y = 56.1, z = -58.7, r = 85, n = 5 }, { x = 76.3, y = 53.3, z = -58.6, r = 52, n = 2 }, { x = 71.1, y = 66.9, z = -58.6, r = 52, n = 4 }, { x = 68.7, y = 61.9, z = -53.6, r = 52, n = 1 }, { x = 80.6, y = 64.2, z = -60.5, r = 52, n = 1, alt = true } }, lvl = 31 },
 					},
 				},
 				{
-					title = "Crystalhides on the way back to the stands",
+					title = "North of the track",
+					note = "Loot shells along the north edge of the track. Leave missing shells behind at the scorpids.",
+					when = { { k = "onquest", q = { 1105 } } },
 					goals = {
-						{ t = "kill", quest = 1175, title = "A Bump in the Road", target = "Saltstone Crystalhide", npc = 4151, count = 10, oi = 2, map = 1441, x = 76.92, y = 64.67, z = -59.3, f = "e", spots = { { x = 74.97, y = 66.11, r = 15 }, { x = 79.4, y = 69.4, z = -58.6, r = 55, n = 3, lvl = 33 }, { x = 83.2, y = 63.8, z = -58.6, r = 51, n = 3, lvl = 33 }, { x = 83.7, y = 69.4, z = -58.6, r = 51, n = 1, lvl = 33 }, { x = 86.7, y = 63.1, z = -58.6, r = 51, n = 1, lvl = 33 }, { x = 86.2, y = 59.3, z = -58.7, r = 51, n = 2, lvl = 33 }, { x = 87.5, y = 73.2, z = -58.6, r = 51, n = 2, lvl = 33 }, { x = 76.1, y = 69.7, z = -58.6, r = 51, n = 1, alt = true, lvl = 33 }, { x = 72.11, y = 69.24, r = 29, alt = true }, { x = 80, y = 55.6, z = -58.6, r = 51, n = 2, alt = true, lvl = 33 }, { x = 83.4, y = 59.54, r = 57, alt = true }, { x = 80, y = 51.7, z = -58.5, r = 51, n = 1, alt = true, lvl = 33 }, { x = 72.9, y = 77.8, z = -58.6, r = 70, n = 3, alt = true, lvl = 33 }, { x = 69, y = 77.7, z = -58.4, r = 51, n = 1, alt = true, lvl = 33 }, { x = 87, y = 79.6, z = -58.6, r = 51, n = 1, alt = true, lvl = 33 }, { x = 78.8, y = 87.1, z = -58.7, r = 109, n = 9, alt = true, lvl = 33 }, { x = 77.7, y = 89.1, z = -58.7, r = 66, n = 6, alt = true, lvl = 33 } } },
+						{ t = "collect", quest = 1105, title = "Hardened Shells", npc = 4142, npcName = "Sparkleshell Tortoise", item = 5795, itemName = "Hardened Tortoise Shell", count = 9, oi = 1, map = 1441, x = 75.38, y = 63.11, f = "e", spots = { { x = 75.38, y = 63.11, r = 84, n = 3, lvl = 31 }, { x = 76.2, y = 58.6, r = 54, n = 1, lvl = 31 }, { x = 73.7, y = 57.4, r = 54, n = 2, lvl = 31 }, { x = 76.5, y = 53.8, r = 65, n = 3, lvl = 31 }, { x = 82.6, y = 54.6, r = 80, n = 7, lvl = 31 }, { x = 72.7, y = 68.7, r = 54, n = 1, alt = true, lvl = 31 }, { x = 69.8, y = 65.6, r = 66, n = 3, alt = true, lvl = 31 }, { x = 71.9, y = 55.5, r = 54, n = 2, alt = true, lvl = 31 }, { x = 71.98, y = 78, r = 93, alt = true }, { x = 76.86, y = 83.49, r = 31, alt = true }, { x = 87.39, y = 74.8, r = 137, alt = true }, { x = 81.83, y = 87.23, r = 72, alt = true }, { x = 72.89, y = 89.01, r = 64, alt = true } } },
 					},
 				},
 				{
-					title = "The Brassbolts on the way south",
-					when = { { k = "complete", neg = true, q = 1175 } },
+					title = "The scorpids on the northwest edge",
+					note = "Hunt Scorpid Reavers on the way north. Skip the venom if you reach the basilisks short.",
+					when = { { k = "onquest", q = { 1104 } } },
 					goals = {
-						{ t = "turnin", quest = 1105, title = "Hardened Shells", npc = 4453, npcName = "Wizzle Brassbolts", map = 1441, x = 78.14, y = 77.12, z = -58.7, f = "e" },
-						{ t = "turnin", quest = 1104, title = "Salt Flat Venom", npc = 4454, npcName = "Fizzle Brassbolts", map = 1441, x = 78.06, y = 77.13, z = -58.7, f = "e" },
-						{ t = "accept", quest = 1106, title = "Martek the Exiled", npc = 4454, npcName = "Fizzle Brassbolts", minLevel = 26, qlvl = 35, preAll = { 1104, 1105 }, preTitles = { [1104] = "Salt Flat Venom", [1105] = "Hardened Shells" }, map = 1441, x = 78.06, y = 77.13, z = -58.7, f = "e", carriedTo = "lions-road/alliance/human-solo/badlands" },
+						{ t = "collect", quest = 1104, title = "Salt Flat Venom", npc = 4140, npcName = "Scorpid Reaver", item = 5794, itemName = "Salty Scorpid Venom", count = 6, oi = 1, map = 1441, x = 72.36, y = 57.46, f = "e", spots = { { x = 72.36, y = 57.46, r = 102, n = 5, lvl = 32 }, { x = 74.8, y = 59.7, r = 59, n = 3, lvl = 32 }, { x = 77, y = 52.8, r = 77, n = 4, lvl = 32 }, { x = 78.2, y = 55.9, r = 59, n = 2, lvl = 32 }, { x = 75.4, y = 68.5, r = 89, n = 3, lvl = 32 }, { x = 78.9, y = 67.9, r = 59, n = 3, lvl = 32 }, { x = 69.7, y = 64.2, r = 59, n = 2, alt = true, lvl = 32 }, { x = 70.4, y = 68.9, r = 59, n = 1, alt = true, lvl = 32 }, { x = 71.7, y = 73.3, r = 59, n = 3, alt = true, lvl = 32 }, { x = 83.7, y = 61.2, r = 67, n = 3, alt = true, lvl = 32 }, { x = 82.8, y = 67.7, r = 59, n = 2, alt = true, lvl = 32 }, { x = 86.5, y = 59.5, r = 59, n = 2, alt = true, lvl = 32 }, { x = 83.94, y = 76.22, r = 46, alt = true }, { x = 76.79, y = 83.43, r = 51, alt = true }, { x = 87.6, y = 74.22, r = 71, alt = true }, { x = 83.85, y = 80.03, r = 39, alt = true }, { x = 73.14, y = 87.84, r = 40, alt = true }, { x = 82.12, y = 87.12, r = 77, alt = true } } },
 					},
 				},
 				{
-					title = "{npc:4452} if you already have all 30 parts",
-					when = { { k = "complete", neg = true, q = 1175 }, { k = "level", op = ">=", n = 30 }, { k = "onquest", q = { 1110 } } },
-					skipto = { { to = "gazers", when = { k = "complete", neg = true, q = 1110 } } },
+					title = "The last northern basilisks",
+					label = "basilisks",
+					when = { { k = "onquest", q = { 1175 } } },
 					goals = {
-						{ t = "turnin", quest = 1110, title = "Rocket Car Parts", npc = 4452, npcName = "Kravel Koalbeard", map = 1441, x = 77.79, y = 77.27, z = -58.7, f = "e" },
-						{ t = "accept", quest = 1111, title = "Wharfmaster Dizzywig", npc = 4452, npcName = "Kravel Koalbeard", minLevel = 30, qlvl = 36, map = 1441, x = 77.79, y = 77.27, z = -58.7, f = "e" },
-						{ t = "accept", quest = 5762, title = "Hemet Nesingwary", npc = 4452, npcName = "Kravel Koalbeard", minLevel = 28, qlvl = 31, map = 1441, x = 77.79, y = 77.27, z = -58.7, f = "e" },
+						{ t = "kill", quest = 1175, title = "A Bump in the Road", target = "Saltstone Basilisk", npc = 4147, count = 10, oi = 1, map = 1441, x = 75.35, y = 61.47, z = -58.7, f = "e", spots = { { x = 75.35, y = 61.47, z = -58.7, r = 99, n = 2 }, { x = 77.4, y = 59.3, z = -59.7, r = 55, n = 4 }, { x = 77.6, y = 64.9, z = -62.8, r = 52, n = 1 }, { x = 74.4, y = 56.1, z = -58.7, r = 85, n = 5 }, { x = 76.3, y = 53.3, z = -58.6, r = 52, n = 2 }, { x = 71.1, y = 66.9, z = -58.6, r = 52, n = 4 }, { x = 68.7, y = 61.9, z = -53.6, r = 52, n = 1 }, { x = 80.6, y = 64.2, z = -60.5, r = 52, n = 1, alt = true } }, lvl = 31 },
 					},
 				},
 				{
-					title = "Saltstone gazers south of the stands",
-					label = "gazers",
-					goals = {
-						{ t = "kill", quest = 1175, title = "A Bump in the Road", target = "Saltstone Gazer", npc = 4150, count = 6, oi = 3, map = 1441, x = 79.4, y = 87.17, z = -58.7, f = "e", spots = { { x = 79.4, y = 87.17, z = -58.7, r = 76, n = 4 }, { x = 77.3, y = 89.5, z = -58.7, r = 65, n = 7 }, { x = 77.7, y = 83.6, z = -58.6, r = 42, n = 1 }, { x = 76.5, y = 86.3, z = -58.6, r = 42, n = 2 }, { x = 83.1, y = 85.6, z = -58.6, r = 42, n = 1, alt = true }, { x = 72.9, y = 87.9, z = -58.6, r = 42, n = 1, alt = true }, { x = 83.5, y = 78.8, z = -58.6, r = 42, n = 1, alt = true }, { x = 71.2, y = 90.7, z = -58.6, r = 42, n = 1, alt = true } }, lvl = 35 },
-					},
-				},
-				{
-					title = "The last bones on the southern flats",
-					note = "Both the vultures and the scavengers drop the bones.",
-					label = "bones",
+					title = "Scavengers east of the track",
+					note = "Loot the Salt Flats Scavengers. Avoid the higher-level vultures to the south.",
 					when = { { k = "onquest", q = { 1176 } } },
 					goals = {
-						{ t = "collect", quest = 1176, title = "Load Lightening", item = 5848, itemName = "Hollow Vulture Bone", count = 10, oi = 1, map = 1441, x = 79.32, y = 89.16, z = -58.6, f = "e", spots = { { x = 78.7, y = 89.5, z = -58.6, r = 61, n = 2, lvl = 34 }, { x = 72.36, y = 88.7, r = 101 }, { x = 71.1, y = 77.3, z = -58.6, r = 61, n = 2, lvl = 34 }, { x = 70.4, y = 69, z = -58.6, r = 61, n = 1, lvl = 32 }, { x = 73.7, y = 58.9, z = -58.7, r = 61, n = 1, lvl = 32 }, { x = 80.7, y = 59.5, z = -58.7, r = 61, n = 1, lvl = 32 }, { x = 87.5, y = 65.44, z = -58.6, r = 32, n = 2, lvl = 32 }, { x = 83.6, y = 70.7, z = -58.6, r = 61, n = 2, lvl = 34 }, { x = 87.7, y = 75.02, r = 112 } }, spread = true, from = "Salt Flats Scavenger", fromKind = "npc", fromAlso = "Salt Flats Vulture", fromId = 4154, fromAlsoId = 4158, fromNpcs = { { npc = 4158, npcName = "Salt Flats Vulture" }, { npc = 4154, npcName = "Salt Flats Scavenger" } } },
+						{ t = "collect", quest = 1176, title = "Load Lightening", npc = 4154, npcName = "Salt Flats Scavenger", item = 5848, itemName = "Hollow Vulture Bone", count = 10, oi = 1, map = 1441, x = 87.4, y = 64.92, f = "e", spots = { { x = 87.5, y = 65.44, r = 32, n = 2, lvl = 32 }, { x = 87.7, y = 75.02, r = 112, alt = true }, { x = 80.7, y = 59.5, r = 15, n = 1, alt = true, lvl = 32 }, { x = 73.7, y = 58.9, r = 15, n = 1, alt = true, lvl = 32 }, { x = 78.4, y = 86.26, r = 190, alt = true }, { x = 70.4, y = 69, r = 15, n = 1, alt = true, lvl = 32 }, { x = 71.34, y = 76.79, r = 86, alt = true }, { x = 72.36, y = 88.7, r = 101, alt = true } } },
 					},
 				},
 				{
-					title = "Last rocket parts on the way to {npc:4629}",
+					title = "Rocket parts on the way back",
+					note = "Check the wreckage on the way back to {npc:4452}. Leave missing parts for the return trip.",
+					label = "parts",
+					when = { { k = "onquest", q = { 1110 } } },
 					goals = {
-						{ t = "collect", quest = 1110, title = "Rocket Car Parts", item = 5798, itemName = "Rocket Car Parts", count = 30, oi = 1, map = 1441, x = 79.99, y = 88.04, z = -58.7, f = "e", spots = { { x = 79.6, y = 86.7, z = -58.7, r = 43, n = 18 }, { x = 77.5, y = 84.6, z = -58.8, r = 40, n = 17 }, { x = 76.8, y = 86.2, z = -58.7, r = 53, n = 19 }, { x = 77.36, y = 89.94, z = -58.7, r = 50, n = 16 }, { x = 82.26, y = 90.02, r = 15, n = 2 }, { x = 82.67, y = 86.54, z = -58.7, r = 52, n = 20 }, { x = 88.2, y = 80.4, z = -58.7, r = 40, n = 12 }, { x = 87.2, y = 74.6, z = -58.7, r = 51, n = 24 }, { x = 87.2, y = 71.7, z = -58.7, r = 40, n = 12 }, { x = 86.7, y = 69.7, z = -58.7, r = 40, n = 8 }, { x = 88.3, y = 67.2, z = -58.7, r = 70, n = 14 }, { x = 87.5, y = 65.8, z = -58.7, r = 52, n = 18 }, { x = 87.8, y = 61.9, r = 40, n = 4 }, { x = 86, y = 61.9, z = -60.1, r = 54, n = 12 }, { x = 86, y = 58.5, r = 40, n = 8 }, { x = 82.93, y = 64.7, r = 15, n = 2 }, { x = 82.9, y = 64.7, r = 40, n = 2 }, { x = 79.57, y = 59.08, z = -60.1, r = 15, n = 6 }, { x = 79.5, y = 59.1, z = -60.1, r = 40, n = 6 }, { x = 80.6, y = 55.7, z = -58.7, r = 45, n = 9 }, { x = 78.8, y = 55.1, z = -58.7, r = 44, n = 11 }, { x = 77.6, y = 53, r = 40, n = 8 }, { x = 75.3, y = 55.2, z = -58.7, r = 41, n = 24 }, { x = 72.9, y = 56.9, z = -58.7, r = 45, n = 14 }, { x = 70.7, y = 57.1, z = -58.5, r = 40, n = 24 }, { x = 70.1, y = 60.3, z = -58.5, r = 51, n = 30 }, { x = 70.7, y = 63.9, z = -58.4, r = 40, n = 14 }, { x = 70.9, y = 66.4, z = -58.7, r = 40, n = 12 }, { x = 72.4, y = 69.1, z = -58.7, r = 40, n = 18 }, { x = 71.8, y = 72.1, z = -58.7, r = 40, n = 12 }, { x = 71.7, y = 74.5, z = -58.7, r = 40, n = 12 }, { x = 72.1, y = 80.4, z = -58.7, r = 40, n = 12 }, { x = 74.1, y = 63.7, z = -58.7, r = 40, n = 6 }, { x = 74.1, y = 63.64, z = -58.7, r = 15, n = 6 }, { x = 72.3, y = 62.8, z = -59.8, r = 40, n = 6 }, { x = 73.9, y = 60.2, z = -58.7, r = 41, n = 18 }, { x = 80.7, y = 89.1, z = -58.7, r = 40, n = 6, alt = true }, { x = 72.3, y = 76.8, z = -58.7, r = 40, n = 6, alt = true }, { x = 88.1, y = 77.2, z = -58.7, r = 40, n = 18, alt = true }, { x = 70.8, y = 78.2, z = -58.7, r = 40, n = 24, alt = true }, { x = 82.9, y = 55.9, r = 40, n = 6, alt = true } }, spread = true, from = "Rocket Car Rubble", fromKind = "object", fromId = 19868 },
-						{ t = "turnin", quest = 1175, title = "A Bump in the Road", npc = 4629, npcName = "Trackmaster Zherin", map = 1441, x = 81.63, y = 77.95, z = -58.7, f = "e" },
+						{ t = "collect", quest = 1110, title = "Rocket Car Parts", item = 5798, itemName = "Rocket Car Parts", count = 30, oi = 1, map = 1441, x = 74.12, y = 63.69, z = -58.7, f = "e", spots = { { x = 74.12, y = 63.69, z = -58.7, r = 41, n = 6 }, { x = 74.1, y = 63.64, z = -58.7, r = 15, n = 6 }, { x = 72.3, y = 62.8, z = -59.8, r = 40, n = 6 }, { x = 73.9, y = 60.2, z = -58.7, r = 41, n = 18 }, { x = 70.7, y = 63.9, z = -58.4, r = 40, n = 14 }, { x = 70.9, y = 66.4, z = -58.7, r = 40, n = 12 }, { x = 72.4, y = 69.1, z = -58.7, r = 40, n = 18 }, { x = 70.1, y = 60.3, z = -58.5, r = 51, n = 30 }, { x = 72.9, y = 56.9, z = -58.7, r = 45, n = 14 }, { x = 70.7, y = 57.1, z = -58.5, r = 40, n = 24 }, { x = 75.3, y = 55.2, z = -58.7, r = 41, n = 24 }, { x = 71.8, y = 72.1, z = -58.7, r = 40, n = 12 }, { x = 79.5, y = 59.1, z = -60.1, r = 40, n = 6 }, { x = 71.7, y = 74.5, z = -58.7, r = 40, n = 12 }, { x = 78.8, y = 55.1, z = -58.7, r = 44, n = 11, alt = true }, { x = 77.6, y = 53, r = 40, n = 8, alt = true }, { x = 80.6, y = 55.7, z = -58.7, r = 45, n = 9, alt = true }, { x = 82.9, y = 64.7, r = 40, n = 2, alt = true }, { x = 72.3, y = 76.8, z = -58.7, r = 40, n = 6, alt = true }, { x = 82.9, y = 55.9, r = 40, n = 6, alt = true }, { x = 70.8, y = 78.2, z = -58.7, r = 40, n = 24, alt = true }, { x = 72.1, y = 80.4, z = -58.7, r = 40, n = 12, alt = true }, { x = 86, y = 61.9, z = -60.1, r = 54, n = 12, alt = true }, { x = 86, y = 58.5, r = 40, n = 8, alt = true }, { x = 86.7, y = 69.7, z = -58.7, r = 40, n = 8, alt = true }, { x = 87.5, y = 65.8, z = -58.7, r = 52, n = 18, alt = true }, { x = 87.8, y = 61.9, r = 40, n = 4, alt = true }, { x = 87.2, y = 71.7, z = -58.7, r = 40, n = 12, alt = true }, { x = 77.5, y = 84.6, z = -58.8, r = 40, n = 17, alt = true }, { x = 88.3, y = 67.2, z = -58.7, r = 70, n = 14, alt = true }, { x = 87.2, y = 74.6, z = -58.7, r = 51, n = 24, alt = true }, { x = 76.8, y = 86.2, z = -58.7, r = 53, n = 19, alt = true }, { x = 79.6, y = 86.7, z = -58.7, r = 43, n = 18, alt = true }, { x = 88.1, y = 77.2, z = -58.7, r = 40, n = 18, alt = true }, { x = 82.5, y = 86.9, z = -58.7, r = 56, n = 26, alt = true }, { x = 77.3, y = 90, z = -58.7, r = 51, n = 17, alt = true }, { x = 88.2, y = 80.4, z = -58.7, r = 40, n = 12, alt = true }, { x = 80.7, y = 89.1, z = -58.7, r = 40, n = 6, alt = true }, { x = 82.3, y = 90, r = 40, n = 2, alt = true } }, from = "Rocket Car Rubble", fromKind = "object", fromId = 19868 },
 					},
 				},
 				{
-					title = "{npc:4630} on the return to the stands",
+					title = "{npc:4630} at the east end of the stands",
+					when = { { k = "complete", q = 1176 } },
 					goals = {
 						{ t = "turnin", quest = 1176, title = "Load Lightening", npc = 4630, npcName = "Pozzik", map = 1441, x = 80.18, y = 75.88, z = -58.7, f = "e" },
 						{ t = "accept", quest = 1178, title = "Goblin Sponsorship", npc = 4630, npcName = "Pozzik", minLevel = 29, qlvl = 37, pre = { 1176 }, preTitles = { [1176] = "Load Lightening" }, map = 1441, x = 80.18, y = 75.88, z = -58.7, f = "e" },
 					},
 				},
 				{
-					title = "{npc:4452} and any remaining reports at the stands",
+					title = "{npc:4453}'s shells",
+					when = { { k = "complete", q = 1105 } },
 					goals = {
 						{ t = "turnin", quest = 1105, title = "Hardened Shells", npc = 4453, npcName = "Wizzle Brassbolts", map = 1441, x = 78.14, y = 77.12, z = -58.7, f = "e" },
+					},
+				},
+				{
+					title = "Venom for Fizzle",
+					when = { { k = "complete", q = 1104 } },
+					goals = {
 						{ t = "turnin", quest = 1104, title = "Salt Flat Venom", npc = 4454, npcName = "Fizzle Brassbolts", map = 1441, x = 78.06, y = 77.13, z = -58.7, f = "e" },
-						{ t = "accept", quest = 1106, title = "Martek the Exiled", npc = 4454, npcName = "Fizzle Brassbolts", minLevel = 26, qlvl = 35, preAll = { 1104, 1105 }, preTitles = { [1104] = "Salt Flat Venom", [1105] = "Hardened Shells" }, map = 1441, x = 78.06, y = 77.13, z = -58.7, f = "e", carriedTo = "lions-road/alliance/human-solo/badlands" },
+					},
+				},
+				{
+					title = "Rocket parts for {npc:4452}",
+					when = { { k = "complete", q = 1110 } },
+					goals = {
 						{ t = "turnin", quest = 1110, title = "Rocket Car Parts", npc = 4452, npcName = "Kravel Koalbeard", map = 1441, x = 77.79, y = 77.27, z = -58.7, f = "e" },
-						{ t = "accept", quest = 1111, title = "Wharfmaster Dizzywig", npc = 4452, npcName = "Kravel Koalbeard", minLevel = 30, qlvl = 36, map = 1441, x = 77.79, y = 77.27, z = -58.7, f = "e" },
+					},
+				},
+				{
+					title = "{npc:4452}'s introduction to Hemet",
+					when = { { k = "turnedin", neg = true, q = 5762 }, { k = "onquest", neg = true, q = { 1105 } }, { k = "onquest", neg = true, q = { 5762 } } },
+					goals = {
 						{ t = "accept", quest = 5762, title = "Hemet Nesingwary", npc = 4452, npcName = "Kravel Koalbeard", minLevel = 28, qlvl = 31, map = 1441, x = 77.79, y = 77.27, z = -58.7, f = "e" },
 					},
 				},
 				{
-					title = "Finish level 32 in the Flats",
-					note = "The next spiders are level 35-36. If you struggle against higher levels, stay on crystalhides until 33.",
-					when = { { k = "level", op = "<", n = 32 } },
+					title = "{npc:4452}'s note for Dizzywig",
 					goals = {
-						{ t = "level", npcName = "Saltstone Crystalhide", level = 32, grind = 4151, map = 1441, x = 73.81, y = 76.19, z = -58.7, f = "e", spots = { { x = 72.9, y = 77.8, z = -58.6, r = 70, n = 3 }, { x = 69, y = 77.7, z = -58.4, r = 51, n = 1 }, { x = 76.7, y = 66.1, z = -59.3, r = 62, n = 3 }, { x = 79.4, y = 69.4, z = -58.6, r = 55, n = 3 }, { x = 83.7, y = 69.4, z = -58.6, r = 51, n = 1 }, { x = 83.2, y = 63.8, z = -58.6, r = 51, n = 3 }, { x = 86.2, y = 59.3, z = -58.7, r = 51, n = 2 }, { x = 80, y = 55.6, z = -58.6, r = 51, n = 2 }, { x = 80, y = 51.7, z = -58.5, r = 51, n = 1 }, { x = 87.5, y = 73.2, z = -58.6, r = 51, n = 2 }, { x = 87, y = 79.6, z = -58.6, r = 51, n = 1 }, { x = 77.7, y = 89.1, z = -58.7, r = 66, n = 6 } }, spread = true, lvl = 33 },
+						{ t = "accept", quest = 1111, title = "Wharfmaster Dizzywig", npc = 4452, npcName = "Kravel Koalbeard", minLevel = 30, qlvl = 36, map = 1441, x = 77.79, y = 77.27, z = -58.7, f = "e" },
+					},
+				},
+				{
+					title = "The pass to {area:976}",
+					via = true,
+					goals = {
+						{ t = "note", text = "Stay on the western edge of the track, away from the gazers." },
+						{ t = "goto", text = "{area:440} pass", map = 1441, x = 74.24, y = 93.62, f = "e" },
+						{ t = "enter", location = "Tanaris", area = 440 },
 					},
 				},
 				{
 					title = "{area:976}",
-					note = "The southern pass out of the Flats leads straight to {area:976}.",
+					when = { { k = "turnedin", neg = true, q = 616 } },
+					skipto = { { to = "restored", when = { k = "turnedin", q = 79229 } } },
 					goals = {
-						{ t = "goto", text = "Cross the southern pass from the Flats into {zone:1446}", map = 1446, x = 50.68, y = 24.29, f = "e" },
 						{ t = "getfp", npc = 7823, npcName = "Bera Stonehammer", location = "Gadgetzan", node = 39, area = 976, map = 1446, x = 51.01, y = 29.34, z = 8.5, f = "e" },
 					},
 				},
 				{
 					title = "Back to Theramore",
+					when = { { k = "turnedin", neg = true, q = 616 } },
 					via = true,
 					goals = {
+						{ t = "goto", text = "{area:976} flight master", map = 1446, x = 50.95, y = 29.33, f = "e" },
 						{ t = "fly", location = "Theramore", node = 32 },
+					},
+				},
+				{
+					title = "{area:482} venom for {npc:4456}",
+					when = { { k = "complete", q = 1135 } },
+					goals = {
+						{ t = "turnin", quest = 1135, title = "Highperch Venom", npc = 4456, npcName = "Fiora Longears", map = 1445, x = 66.46, y = 45.15, z = 13.6, f = "e" },
 					},
 				},
 				{
 					title = "Theramore barracks",
 					goals = {
-						{ t = "turnin", quest = 1219, title = "The Orc Report", npc = 4947, npcName = "Theramore Lieutenant", map = 1445, x = 66.73, y = 48.67, f = "e", spots = { { x = 68, y = 48, z = 25.9, r = 15, n = 1 }, { x = 67.2, y = 51, z = 11.5, r = 15, n = 1 }, { x = 65, y = 47, z = 10.8, r = 15, n = 1 } } },
-						{ t = "accept", quest = 1220, title = "Captain Vimes", npc = 4947, npcName = "Theramore Lieutenant", minLevel = 30, qlvl = 35, pre = { 1219 }, preTitles = { [1219] = "The Orc Report" }, map = 1445, x = 68, y = 48, z = 25.9, f = "e", spots = { { x = 68, y = 48, z = 25.9, r = 15, n = 1 }, { x = 67.2, y = 51, z = 11.5, r = 15, n = 1 }, { x = 65, y = 47, z = 10.8, r = 15, n = 1 } } },
+						{ t = "turnin", quest = 1219, title = "The Orc Report", npc = 4947, npcName = "Theramore Lieutenant", map = 1445, x = 65, y = 47, z = 10.8, f = "e", spots = { { x = 65, y = 47, z = 10.8, r = 15, n = 1 }, { x = 68, y = 48, z = 25.9, r = 15, n = 1 }, { x = 67.2, y = 51, z = 11.5, r = 15, n = 1 } } },
+						{ t = "accept", quest = 1220, title = "Captain Vimes", npc = 4947, npcName = "Theramore Lieutenant", minLevel = 30, qlvl = 35, pre = { 1219 }, preTitles = { [1219] = "The Orc Report" }, map = 1445, x = 65, y = 47, z = 10.8, f = "e", spots = { { x = 65, y = 47, z = 10.8, r = 15, n = 1 }, { x = 68, y = 48, z = 25.9, r = 15, n = 1 }, { x = 67.2, y = 51, z = 11.5, r = 15, n = 1 } } },
 						{ t = "turnin", quest = 1220, title = "Captain Vimes", npc = 4944, npcName = "Captain Garran Vimes", map = 1445, x = 68.21, y = 48.62, z = 27.2, f = "e" },
 						{ t = "turnin", quest = 1252, title = "Lieutenant Paval Reethe", npc = 4944, npcName = "Captain Garran Vimes", map = 1445, x = 68.21, y = 48.62, z = 27.2, f = "e" },
 						{ t = "accept", quest = 1259, title = "Lieutenant Paval Reethe", npc = 4944, npcName = "Captain Garran Vimes", minLevel = 30, qlvl = 40, pre = { 1252 }, preTitles = { [1252] = "Lieutenant Paval Reethe" }, map = 1445, x = 68.21, y = 48.62, z = 27.2, f = "e" },
@@ -9231,100 +9950,6 @@ do
 					},
 				},
 				{
-					title = "{npc:4456} on the docks",
-					goals = {
-						{ t = "turnin", quest = 1135, title = "Highperch Venom", npc = 4456, npcName = "Fiora Longears", map = 1445, x = 66.46, y = 45.15, z = 13.6, f = "e" },
-					},
-				},
-				{
-					title = "The darkmist spiders",
-					note = "Pull level 35 spiders one at a time from the edge of the brood.",
-					goals = {
-						{ t = "collect", quest = 1206, title = "Jarl Needs Eyes", item = 5884, itemName = "Unpopped Darkmist Eye", count = 40, oi = 1, map = 1445, x = 35.12, y = 24.32, z = 38.7, f = "e", spots = { { x = 34.6, y = 24.7, z = 45.2, r = 34, n = 3 }, { x = 34.9, y = 21.4, z = 35.9, r = 40, n = 4 }, { x = 32.8, y = 22.5, z = 33.7, r = 56, n = 7, lvl = 38 }, { x = 30.8, y = 21.4, z = 30.4, r = 48, n = 12, lvl = 38 } }, lvl = 37, from = "Darkmist Spider", fromKind = "npc", fromAlso = "Darkmist Lurker", fromId = 4376, fromAlsoId = 4377, fromMore = 1, fromNpcs = { { npc = 4376, npcName = "Darkmist Spider" }, { npc = 4377, npcName = "Darkmist Lurker" }, { npc = 4378, npcName = "Darkmist Recluse" } } },
-					},
-				},
-				{
-					title = "{npc:4966}",
-					goals = {
-						{ t = "turnin", quest = 1266, title = "The Missing Diplomat", npc = 4966, npcName = "Private Hendel", map = 1445, x = 45.24, y = 24.65, z = 31.4, f = "e" },
-					},
-				},
-				{
-					title = "The marsh patrol",
-					label = "pick-hendel",
-					goals = {
-						{ t = "task", text = "Confront Hendel", note = "Check this task to take this route." },
-						{ t = "note", text = "If you skip this step, return to Theramore via the manor." },
-						{ t = "note", text = "Hendel is level 35 and sentries stand nearby. Take the escort only if Stinky is ready and the path is clear." },
-					},
-				},
-				{
-					title = "Confront {npc:4966}",
-					when = { { k = "done", label = "pick-hendel" } },
-					goals = {
-						{ t = "accept", quest = 1324, title = "The Missing Diplomat", npc = 4966, npcName = "Private Hendel", minLevel = 28, qlvl = 38, pre = { 1266 }, preTitles = { [1266] = "The Missing Diplomat" }, map = 1445, x = 45.24, y = 24.65, z = 31.4, f = "e" },
-					},
-				},
-				{
-					title = "Subdue Hendel",
-					note = "If {npc:4967} appears here, hand in {quest:1324} and take the follow-up.",
-					when = { { k = "onquest", q = { 1324 } } },
-					goals = {
-						{ t = "kill", quest = 1324, title = "The Missing Diplomat", target = "Private Hendel", npc = 4966, npcFaction = "A", oi = 1, map = 1445, x = 45.24, y = 24.65, z = 31.4, f = "e" },
-					},
-				},
-				{
-					title = "Stinky’s escort",
-					label = "pick-escort",
-					when = { { k = "done", label = "pick-hendel" } },
-					goals = {
-						{ t = "task", text = "Escort Stinky", note = "Skip this step to leave out the escort." },
-					},
-				},
-				{
-					title = "Stinky north of the manor",
-					when = { { k = "done", label = "pick-escort" } },
-					goals = {
-						{ t = "accept", quest = 1222, title = "Stinky's Escape", npc = 4880, npcName = "\"Stinky\" Ignatz", minLevel = 30, qlvl = 37, map = 1445, x = 46.88, y = 17.52, z = 35.4, f = "e", escort = true },
-					},
-				},
-				{
-					title = "The bogbean leaves",
-					note = "If the escort fails, abandon it and head back to Theramore.",
-					when = { { k = "onquest", q = { 1222 } } },
-					goals = {
-						{ t = "complete", quest = 1222, title = "Stinky's Escape", map = 1445, x = 46.88, y = 17.52, f = "e", note = "Escort Stinky while he looks for bogbean leaves.", escort = true, objs = { { text = "Help Stinky find Bogbean Leaves", count = 1 } } },
-					},
-				},
-				{
-					title = "The manor",
-					goals = {
-						{ t = "turnin", quest = 1206, title = "Jarl Needs Eyes", npc = 4792, npcName = "\"Swamp Eye\" Jarl", map = 1445, x = 55.44, y = 26.27, z = 34.3, f = "e" },
-					},
-				},
-				{
-					title = "{npc:4794} at Theramore",
-					when = { { k = "onquest", q = { 1222 } } },
-					goals = {
-						{ t = "turnin", quest = 1222, title = "Stinky's Escape", npc = 4794, npcName = "Morgan Stern", map = 1445, x = 66.34, y = 45.47, z = 13.7, f = "e" },
-					},
-				},
-				{
-					title = "{npc:4967} at Theramore",
-					when = { { k = "onquest", q = { 1324 } } },
-					goals = {
-						{ t = "turnin", quest = 1324, title = "The Missing Diplomat", npc = 4967, npcName = "Archmage Tervosh", map = 1445, x = 66.42, y = 49.26, z = 65.1, f = "e" },
-					},
-				},
-				{
-					title = "Jaina at Theramore",
-					when = { { k = "turnedin", q = 1324 } },
-					goals = {
-						{ t = "accept", quest = 1267, title = "The Missing Diplomat", npc = 4968, npcName = "Lady Jaina Proudmoore", minLevel = 28, qlvl = 38, pre = { 1324 }, preTitles = { [1324] = "The Missing Diplomat" }, map = 1445, x = 66.27, y = 49.04, z = 65, f = "e" },
-						{ t = "turnin", quest = 1267, title = "The Missing Diplomat", npc = 4968, npcName = "Lady Jaina Proudmoore", map = 1445, x = 66.27, y = 49.04, z = 65, f = "e" },
-					},
-				},
-				{
 					title = "Caz and {quest:1220} on the way to the flight master",
 					goals = {
 						{ t = "turnin", quest = 1319, title = "The Black Shield", npc = 4941, npcName = "Caz Twosprocket", map = 1445, x = 64.75, y = 50.43, z = 16.9, f = "e" },
@@ -9333,7 +9958,8 @@ do
 					},
 				},
 				{
-					title = "{area:392} flight",
+					title = "Theramore to {area:392}",
+					when = { { k = "turnedin", neg = true, q = 616 }, { k = "taxi", name = "Ratchet", node = 80 } },
 					via = true,
 					goals = {
 						{ t = "goto", text = "Theramore flight master", map = 1445, x = 67.46, y = 51.2, f = "e" },
@@ -9341,180 +9967,1186 @@ do
 					},
 				},
 				{
-					title = "The road to Stonetalon",
+					title = "The road to {area:392} without the flight path",
+					when = { { k = "turnedin", neg = true, q = 616 }, { k = "taxi", neg = true, name = "Ratchet", node = 80 } },
 					via = true,
 					goals = {
+						{ t = "goto", text = "Road into the {area:17}", map = 1445, x = 30.02, y = 47.11, f = "e" },
+						{ t = "enter", location = "The Barrens", area = 17 },
+					},
+				},
+				{
+					title = "{area:392} flight master",
+					note = "Stay east of {area:378} and the Crossroads.",
+					when = { { k = "turnedin", neg = true, q = 616 } },
+					goals = {
+						{ t = "getfp", npc = 16227, npcName = "Bragok", location = "Ratchet", node = 80, area = 392, map = 1413, x = 63.08, y = 37.16, z = 11.8, f = "e" },
+					},
+				},
+				{
+					title = "{area:392} if you already crossed {area:405}",
+					label = "restored",
+					when = { { k = "turnedin", q = 79229 }, { k = "zone", name = "Desolace", area = 405 } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "{area:608} flight master", map = 1443, x = 64.67, y = 10.44, f = "e" },
+						{ t = "fly", location = "Ratchet", node = 80, area = 392 },
+					},
+				},
+				{
+					title = "{npc:3391} in {area:392}",
+					when = { { k = "onquest", q = { 1178 } } },
+					goals = {
+						{ t = "turnin", quest = 1178, title = "Goblin Sponsorship", npc = 3391, npcName = "Gazlowe", map = 1413, x = 62.68, y = 36.23, z = 26.4, f = "e" },
+						{ t = "accept", quest = 1180, title = "Goblin Sponsorship", npc = 3391, npcName = "Gazlowe", minLevel = 29, qlvl = 37, pre = { 1178 }, preTitles = { [1178] = "Goblin Sponsorship" }, map = 1413, x = 62.68, y = 36.23, z = 26.4, f = "e" },
+					},
+				},
+				{
+					title = "Dizzywig on the docks",
+					when = { { k = "onquest", q = { 1111 } } },
+					goals = {
+						{ t = "turnin", quest = 1111, title = "Wharfmaster Dizzywig", npc = 3453, npcName = "Wharfmaster Dizzywig", map = 1413, x = 63.35, y = 38.45, z = 5.2, f = "e" },
+						{ t = "accept", quest = 1112, title = "Parts for Kravel", npc = 3453, npcName = "Wharfmaster Dizzywig", minLevel = 30, qlvl = 36, pre = { 1111 }, preTitles = { [1111] = "Wharfmaster Dizzywig" }, map = 1413, x = 63.35, y = 38.45, z = 5.2, f = "e" },
+					},
+				},
+				{
+					title = "{npc:3453} at the pier",
+					when = { { k = "onquest", q = { 1039 } } },
+					goals = {
+						{ t = "turnin", quest = 1039, title = "The Barrens Port", npc = 3453, npcName = "Wharfmaster Dizzywig", map = 1413, x = 63.35, y = 38.45, z = 5.2, f = "e" },
+						{ t = "accept", quest = 1040, title = "Passage to Booty Bay", npc = 3453, npcName = "Wharfmaster Dizzywig", minLevel = 25, qlvl = 30, pre = { 1039 }, preTitles = { [1039] = "The Barrens Port" }, map = 1413, x = 63.35, y = 38.45, z = 5.2, f = "e" },
+					},
+				},
+				{
+					title = "The north road for returning hunters",
+					label = "savedport",
+					when = { { k = "turnedin", q = 198 }, { k = "turnedin", q = 616 }, { k = "turnedin", neg = true, q = 1010 } },
+					skipto = { { to = "rebel", when = { k = "level", op = ">=", n = 33, frac = 0.4 } } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "Road to {area:10}", map = 1434, x = 40.81, y = 4.19, f = "e" },
+						{ t = "enter", location = "Duskwood", area = 10 },
+					},
+				},
+				{
+					title = "The port for the forest trip",
+					when = { { k = "turnedin", q = 198 }, { k = "turnedin", q = 616 }, { k = "turnedin", neg = true, q = 1010 }, { k = "level", op = "<", n = 33, frac = 0.4 } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "{area:42} flight master", map = 1431, x = 77.59, y = 44.38, f = "e" },
+						{ t = "fly", location = "Booty Bay", node = 19, area = 35 },
+					},
+				},
+				{
+					title = "From {area:35} if you missed {area:331}",
+					when = { { k = "turnedin", q = 616 }, { k = "turnedin", neg = true, q = 1010 } },
+					skipto = { { to = "firstport", when = { k = "level", op = ">=", n = 33, frac = 0.4 } } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "{area:392} boat", map = 1434, x = 25.67, y = 73.08, f = "e" },
+						{ t = "enter", location = "The Barrens", area = 17 },
+						{ t = "goto", text = "{area:392} landing", map = 1413, x = 63.8, y = 38.75, f = "e" },
+					},
+				},
+				{
+					title = "{area:720} on the first visit",
+					only = { classes = { "WARRIOR" } },
+					when = { { k = "level", op = ">=", n = 31 }, { k = "onquest", q = { 1718 } } },
+					goals = {
+						{ t = "turnin", quest = 1718, title = "The Islander", npc = 6236, npcName = "Klannoc Macleod", map = 1413, x = 68.62, y = 49.16, z = 4.3, f = "e", note = "Swim east from the {area:392} docks to the island." },
+						{ t = "accept", quest = 1719, title = "The Affray", npc = 6236, npcName = "Klannoc Macleod", minLevel = 30, qlvl = 30, pre = { 1718 }, preTitles = { [1718] = "The Islander" }, map = 1413, x = 68.62, y = 49.16, z = 4.3, f = "e" },
+					},
+				},
+				{
+					title = "{quest:1719} before {area:331}",
+					note = "Step on the grate in the ring to call the challengers. {npc:6238} comes last.",
+					label = "arena",
+					only = { classes = { "WARRIOR" } },
+					when = { { k = "level", op = ">=", n = 31 }, { k = "onquest", q = { 1719 } } },
+					goals = {
+						{ t = "kill", quest = 1719, title = "The Affray", target = "Big Will", npc = 6238, npcFaction = "AH", count = 1, oi = 1, map = 1413, x = 68.61, y = 48.72, f = "e" },
+						{ t = "complete", quest = 1719, title = "The Affray", map = 1413, x = 68.61, y = 48.72, f = "e", objs = { { text = "Big Will", count = 1 }, { text = "Step on the grate to begin the Affray", count = 1 } } },
+						{ t = "turnin", quest = 1719, title = "The Affray", npc = 6236, npcName = "Klannoc Macleod", map = 1413, x = 68.62, y = 49.16, z = 4.3, f = "e", note = "This hand-in teaches {spell:2458}." },
+					},
+				},
+				{
+					title = "{area:392} after the island",
+					only = { classes = { "WARRIOR" } },
+					when = { { k = "done", label = "arena" } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "{area:392} docks", map = 1413, x = 63.8, y = 38.75, f = "e", r = 25 },
+					},
+				},
+				{
+					title = "{npc:3442} before leaving {area:392}",
+					when = { { k = "turnedin", q = 1094 }, { k = "level", op = "<", n = 32 } },
+					goals = {
+						{ t = "accept", quest = 1095, title = "Further Instructions", npc = 3442, npcName = "Sputtervalve", minLevel = 16, qlvl = 27, pre = { 1094 }, preTitles = { [1094] = "Further Instructions" }, map = 1413, x = 62.98, y = 37.22, z = 11.6, f = "e" },
+					},
+				},
+				{
+					title = "{npc:3986} north of the Crossroads",
+					note = "Stay east of the Crossroads. Climb the path to the hilltop. If {npc:3986} is dead, continue north.",
+					when = { { k = "onquest", q = { 1017 } } },
+					goals = {
+						{ t = "collect", quest = 1017, title = "Mage Summoner", npc = 3986, npcName = "Sarilus Foulborne", item = 5537, itemName = "Sarilus Foulborne's Head", count = 1, oi = 1, map = 1413, x = 48.22, y = 19.15, f = "e" },
+					},
+				},
+				{
+					title = "Back to {area:415} if you know the flight path",
+					when = { { k = "onquest", neg = true, q = { 1017 } }, { k = "taxi", name = "Astranaar", node = 28 }, { k = "taxi", name = "Auberdine", node = 26 } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "{area:392} flight master", map = 1413, x = 63.12, y = 37.11, f = "e" },
+						{ t = "fly", location = "Astranaar", node = 28, area = 415 },
+					},
+				},
+				{
+					title = "The northern road from {area:392}",
+					when = { { k = "zone", name = "The Barrens", area = 17 } },
+					via = true,
+					goals = {
+						{ t = "note", text = "Stay east of the Crossroads. Use the gap east of the Horde guards at Mor'shan." },
+						{ t = "goto", text = "Pass to {area:331}", map = 1413, x = 48.44, y = 11.33, f = "e" },
+						{ t = "enter", location = "Ashenvale", area = 331 },
+					},
+				},
+				{
+					title = "{area:415}",
+					goals = {
+						{ t = "getfp", npc = 4267, npcName = "Daelyshia", location = "Astranaar", node = 28, area = 415, map = 1440, x = 34.41, y = 47.99, z = 106.7, f = "e" },
+						{ t = "sethome", npc = 6738, npcName = "Innkeeper Kimlya", location = "Astranaar", area = 415, map = 1440, x = 36.99, y = 49.22, z = 116.7, f = "e" },
+					},
+				},
+				{
+					title = "Foulweald if this is your first hunt on the south road",
+					when = { { k = "level", op = "<", n = 31 }, { k = "turnedin", q = 1023 }, { k = "turnedin", neg = true, q = 1025 }, { k = "onquest", neg = true, q = { 1025 } } },
+					goals = {
+						{ t = "accept", quest = 1025, title = "An Aggressive Defense", npc = 3691, npcName = "Raene Wolfrunner", minLevel = 18, qlvl = 24, pre = { 1023 }, preTitles = { [1023] = "Raene's Cleansing" }, map = 1440, x = 36.62, y = 49.58, z = 111.5, f = "e" },
+					},
+				},
+				{
+					title = "{npc:3691}'s search on a first visit",
+					when = { { k = "turnedin", neg = true, q = 1010 }, { k = "level", op = "<", n = 32, frac = 0.15 } },
+					goals = {
+						{ t = "accept", quest = 991, title = "Raene's Cleansing", npc = 3691, npcName = "Raene Wolfrunner", minLevel = 18, qlvl = 19, map = 1440, x = 36.62, y = 49.58, z = 111.5, f = "e" },
+					},
+				},
+				{
+					title = "The road back to {area:413}",
+					skipto = { { to = "eastern", when = { k = "turnedin", q = 1010 } }, { to = "eastern", when = { k = "turnedin", q = 1034 } }, { to = "eastern", when = { k = "level", op = ">=", n = 33, frac = 0.4 } }, { to = "eastern", when = { k = "turnedin", q = 1057 } } },
+					goals = {
+						{ t = "accept", quest = 1022, title = "The Howling Vale", npc = 3880, npcName = "Sentinel Melyria Frostshadow", minLevel = 25, qlvl = 30, map = 1440, x = 22.23, y = 52.98, z = 74.2, f = "e" },
+					},
+				},
+				{
+					title = "Teronis on the lakeshore",
+					when = { { k = "onquest", q = { 991 } } },
+					goals = {
+						{ t = "turnin", quest = 991, title = "Raene's Cleansing", npc = 3891, npcName = "Teronis' Corpse", map = 1440, x = 20.31, y = 42.33, z = 4.9, f = "e" },
+						{ t = "accept", quest = 1023, title = "Raene's Cleansing", npc = 3891, npcName = "Teronis' Corpse", minLevel = 18, qlvl = 21, pre = { 991 }, preTitles = { [991] = "Raene's Cleansing" }, map = 1440, x = 20.31, y = 42.33, z = 4.9, f = "e" },
+					},
+				},
+				{
+					title = "The Saltspittle camp by Teronis",
+					note = "Kill the Saltspittles on your way out. If the gem doesn't drop, skip this step and continue to {area:413}.",
+					when = { { k = "onquest", q = { 1023 } } },
+					goals = {
+						{ t = "collect", quest = 1023, title = "Raene's Cleansing", npc = 3742, npcName = "Saltspittle Oracle", item = 5463, itemName = "Glowing Gem", count = 1, oi = 1, map = 1440, x = 20.48, y = 43.25, f = "e", spots = { { x = 20.48, y = 43.25, r = 61, n = 4 }, { x = 20.6, y = 40.7, r = 15, n = 1 } }, lvl = 21 },
+					},
+				},
+				{
+					title = "{npc:3847} at {area:413}",
+					goals = {
+						{ t = "accept", quest = 1010, title = "Bathran's Hair", npc = 3847, npcName = "Orendil Broadleaf", minLevel = 20, qlvl = 20, map = 1440, x = 26.44, y = 38.59, z = 4.7, f = "e" },
+					},
+				},
+				{
+					title = "Plant bundles in {area:411}",
+					note = "Open the plant bundles on the ground among the ruins.",
+					when = { { k = "onquest", q = { 1010 } } },
+					goals = {
+						{ t = "collect", quest = 1010, title = "Bathran's Hair", item = 5437, itemName = "Bathran's Hair", count = 5, oi = 1, map = 1440, x = 30.44, y = 25.49, z = -1.3, f = "e", spots = { { x = 30.12, y = 24.73, z = -2.4, r = 0 }, { x = 30.44, y = 25.49, z = -1.3, r = 0 }, { x = 30.66, y = 22.78, z = 4.7, r = 0 }, { x = 30.66, y = 23.67, z = -0.8, r = 0 }, { x = 30.93, y = 20.98, z = 6.7, r = 0 }, { x = 31.42, y = 21.71, z = 2, r = 0 }, { x = 31.86, y = 22.94, z = 0.6, r = 0 }, { x = 32.07, y = 23.51, z = 2.3, r = 0 }, { x = 32.18, y = 21.73, z = 0.4, r = 0 }, { x = 32.21, y = 24.53, z = 6.1, r = 0 }, { x = 32.34, y = 22.68, z = 1, r = 0 }, { x = 32.57, y = 23.16, z = 4.1, r = 0 }, { x = 33.09, y = 22.11, z = 3.3, r = 0 }, { x = 33.86, y = 21.32, z = 7.9, r = 0 } }, from = "Plant Bundle", fromKind = "object", fromId = 17282 },
+					},
+				},
+				{
+					title = "{npc:3847}'s cure for {area:415}",
+					when = { { k = "complete", q = 1010 } },
+					goals = {
+						{ t = "turnin", quest = 1010, title = "Bathran's Hair", npc = 3847, npcName = "Orendil Broadleaf", map = 1440, x = 26.44, y = 38.59, z = 4.7, f = "e" },
+						{ t = "accept", quest = 1020, title = "Orendil's Cure", npc = 3847, npcName = "Orendil Broadleaf", minLevel = 20, qlvl = 20, pre = { 1010 }, preTitles = { [1010] = "Bathran's Hair" }, map = 1440, x = 26.44, y = 38.59, z = 4.7, f = "e" },
+					},
+				},
+				{
+					title = "{npc:3691} and {npc:3894}",
+					goals = {
+						{ t = "accept", quest = 1054, title = "Culling the Threat", npc = 3691, npcName = "Raene Wolfrunner", minLevel = 18, qlvl = 25, map = 1440, x = 36.62, y = 49.58, z = 111.5, f = "e" },
+					},
+				},
+				{
+					title = "{npc:3691} if the gem dropped",
+					when = { { k = "complete", q = 1023 } },
+					goals = {
+						{ t = "turnin", quest = 1023, title = "Raene's Cleansing", npc = 3691, npcName = "Raene Wolfrunner", map = 1440, x = 36.62, y = 49.58, z = 111.5, f = "e" },
+						{ t = "accept", quest = 1024, title = "Raene's Cleansing", npc = 3691, npcName = "Raene Wolfrunner", minLevel = 18, qlvl = 21, pre = { 1023 }, preTitles = { [1023] = "Raene's Cleansing" }, map = 1440, x = 36.62, y = 49.58, z = 111.5, f = "e" },
+						{ t = "accept", quest = 1025, title = "An Aggressive Defense", npc = 3691, npcName = "Raene Wolfrunner", minLevel = 18, qlvl = 24, pre = { 1023 }, preTitles = { [1023] = "Raene's Cleansing" }, map = 1440, x = 36.62, y = 49.58, z = 111.5, f = "e" },
+					},
+				},
+				{
+					title = "{npc:3894} at the east end of town",
+					when = { { k = "onquest", q = { 1020 } } },
+					goals = {
+						{ t = "turnin", quest = 1020, title = "Orendil's Cure", npc = 3894, npcName = "Pelturas Whitemoon", map = 1440, x = 37.37, y = 51.79, z = 109.2, f = "e" },
+						{ t = "accept", quest = 1033, title = "Elune's Tear", npc = 3894, npcName = "Pelturas Whitemoon", minLevel = 20, qlvl = 22, pre = { 1020 }, preTitles = { [1020] = "Orendil's Cure" }, map = 1440, x = 37.37, y = 51.79, z = 109.2, f = "e" },
+					},
+				},
+				{
+					title = "{npc:3987} north of {area:415}",
+					note = "Pull the guards away first. Skip Dal if you can't get him alone.",
+					when = { { k = "onquest", q = { 1054 } } },
+					goals = {
+						{ t = "collect", quest = 1054, title = "Culling the Threat", item = 5544, itemName = "Dal Bloodclaw's Skull", count = 1, oi = 1, map = 1440, x = 39.61, y = 36.31, f = "e", from = "Dal Bloodclaw", fromKind = "npc", fromId = 3987, fromNpcs = { { npc = 3987, npcName = "Dal Bloodclaw" } } },
+					},
+				},
+				{
+					title = "{quest:1033} on the island",
+					when = { { k = "onquest", q = { 1033 } } },
+					goals = {
+						{ t = "collect", quest = 1033, title = "Elune's Tear", item = 5493, itemName = "Elune's Tear", count = 1, oi = 1, map = 1440, x = 46.07, y = 46.56, z = 197.7, f = "e", spots = { { x = 46.07, y = 46.56, z = 197.7, r = 0 }, { x = 46.24, y = 45.96, z = 201.5, r = 0 }, { x = 46.34, y = 46.93, z = 197, r = 0 }, { x = 46.6, y = 45.98, z = 199.1, r = 0 }, { x = 46.7, y = 46.58, z = 197.6, r = 0 } }, from = "Elune's Tear", fromKind = "object", fromId = 19015 },
+					},
+				},
+				{
+					title = "{npc:3894} and the ruins south of town",
+					when = { { k = "complete", q = 1033 } },
+					goals = {
+						{ t = "turnin", quest = 1033, title = "Elune's Tear", npc = 3894, npcName = "Pelturas Whitemoon", map = 1440, x = 37.37, y = 51.79, z = 109.2, f = "e" },
+						{ t = "accept", quest = 1034, title = "The Ruins of Stardust", npc = 3894, npcName = "Pelturas Whitemoon", minLevel = 20, qlvl = 23, pre = { 1033 }, preTitles = { [1033] = "Elune's Tear" }, map = 1440, x = 37.37, y = 51.79, z = 109.2, f = "e" },
+					},
+				},
+				{
+					title = "Dal's skull for {npc:3691}",
+					when = { { k = "complete", q = 1054 } },
+					goals = {
+						{ t = "turnin", quest = 1054, title = "Culling the Threat", npc = 3691, npcName = "Raene Wolfrunner", map = 1440, x = 36.62, y = 49.58, z = 111.5, f = "e" },
+					},
+				},
+				{
+					title = "Foulweald camps on the south road",
+					note = "Pull from the edges. Take the Den Watcher and Ursas when you see them. Avoid Oakpaw. Skip any missing kills if the camp is crowded.",
+					when = { { k = "onquest", q = { 1025 } } },
+					goals = {
+						{ t = "kill", quest = 1025, title = "An Aggressive Defense", target = "Foulweald Den Watcher", npc = 3746, count = 1, oi = 1, map = 1440, x = 49.97, y = 59.9, z = 90.8, f = "e", spots = { { x = 50.1, y = 60.2, z = 89.3, r = 15, n = 2 }, { x = 54.4, y = 61.7, z = 86.9, r = 19, n = 2 } }, lvl = 25 },
+						{ t = "kill", quest = 1025, title = "An Aggressive Defense", target = "Foulweald Ursa", npc = 3749, count = 2, oi = 2, map = 1440, x = 50.19, y = 59.63, z = 89.6, f = "e", spots = { { x = 50.2, y = 59.9, z = 89.2, r = 15, n = 2 }, { x = 54.2, y = 61.8, z = 86.4, r = 29, n = 2 } }, lvl = 25 },
+						{ t = "kill", quest = 1025, title = "An Aggressive Defense", target = "Foulweald Totemic", npc = 3750, count = 10, oi = 3, map = 1440, x = 50.65, y = 60.67, z = 86.1, f = "e", spots = { { x = 50.2, y = 61.2, z = 86.5, r = 48, n = 3 }, { x = 53.3, y = 63, z = 84.6, r = 18, n = 2 }, { x = 54, y = 64.5, z = 89.7, r = 15, n = 2 }, { x = 55.4, y = 62.7, z = 90.5, r = 20, n = 3 }, { x = 56, y = 64.9, z = 96.7, r = 15, n = 1 }, { x = 57.6, y = 64, z = 87.2, r = 15, n = 1, alt = true } }, lvl = 24 },
+						{ t = "kill", quest = 1025, title = "An Aggressive Defense", target = "Foulweald Warrior", npc = 3743, count = 12, oi = 4, map = 1440, x = 51.12, y = 60.51, z = 87.2, f = "e", spots = { { x = 51.4, y = 60.5, z = 87.6, r = 17, n = 2 }, { x = 49.8, y = 61.2, z = 87, r = 40, n = 3 }, { x = 53.5, y = 60.9, z = 88.9, r = 15, n = 1 }, { x = 53.8, y = 63.5, z = 86.4, r = 52, n = 5 }, { x = 56, y = 62.1, z = 90.7, r = 18, n = 2 }, { x = 56.7, y = 64.8, z = 86, r = 17, n = 2 } }, lvl = 24 },
+					},
+				},
+				{
+					title = "Velene at {area:420}",
+					goals = {
+						{ t = "accept", quest = 1016, title = "Elemental Bracers", npc = 3885, npcName = "Sentinel Velene Starstrike", minLevel = 20, qlvl = 24, map = 1440, x = 49.8, y = 67.21, z = 101.9, f = "e" },
+					},
+				},
+				{
+					title = "The shore below Silverwind",
+					note = "Stay clear of Tideress. Make one pass along the shore. If you're short, skip the rest and head for the stardust.",
+					when = { { k = "onquest", q = { 1016 } }, { k = "has", neg = true, n = 1, item = 5455 } },
+					goals = {
+						{ t = "collect", npc = 3917, npcName = "Befouled Water Elemental", item = 12220, itemName = "Intact Elemental Bracer", count = 5, map = 1440, x = 46.97, y = 70.61, f = "e", spots = { { x = 46.97, y = 70.61, r = 96, n = 5 }, { x = 45.9, y = 69.6, r = 49, n = 4, alt = true }, { x = 47.8, y = 69.1, r = 39, n = 4, alt = true }, { x = 46.8, y = 67.4, r = 24, n = 2, alt = true }, { x = 48.8, y = 72.3, r = 32, n = 2, alt = true }, { x = 49.9, y = 70.1, r = 44, n = 5, alt = true }, { x = 50.8, y = 72.1, r = 55, n = 5, alt = true }, { x = 50.9, y = 67.4, r = 15, n = 1, alt = true }, { x = 51.7, y = 70, r = 21, n = 3, alt = true }, { x = 52.1, y = 72.5, r = 15, n = 2, alt = true } }, lvl = 25 },
+					},
+				},
+				{
+					title = "The {item:5456}",
+					when = { { k = "onquest", q = { 1016 } }, { k = "has", n = 5, item = 12220 } },
+					goals = {
+						{ t = "use", quest = 1016, title = "Elemental Bracers", item = 5456, itemName = "Divining Scroll", oi = 1, map = 1440, x = 46.97, y = 70.61, f = "e", note = "Use the scroll with all five bracers in your bags." },
+					},
+				},
+				{
+					title = "The divined scroll for Velene",
+					when = { { k = "complete", q = 1016 } },
+					goals = {
+						{ t = "turnin", quest = 1016, title = "Elemental Bracers", npc = 3885, npcName = "Sentinel Velene Starstrike", map = 1440, x = 49.8, y = 67.21, z = 101.9, f = "e" },
+					},
+				},
+				{
+					title = "Stardust on the way back to {area:415}",
+					note = "Search the bushes in the ruins as you head back to {area:415}.",
+					when = { { k = "onquest", q = { 1034 } } },
+					goals = {
+						{ t = "collect", quest = 1034, title = "The Ruins of Stardust", item = 5494, itemName = "Handful of Stardust", count = 5, oi = 1, map = 1440, x = 33.94, y = 66.57, z = 97.5, f = "e", spots = { { x = 32.58, y = 66.91, z = 96.8, r = 0 }, { x = 32.81, y = 68.44, z = 97.1, r = 0 }, { x = 33.11, y = 68.6, z = 98.7, r = 0 }, { x = 33.27, y = 67.2, z = 97.1, r = 0 }, { x = 33.33, y = 67.98, z = 97.1, r = 0 }, { x = 33.42, y = 68.65, z = 96.4, r = 0 }, { x = 33.5, y = 67.64, z = 97.1, r = 0 }, { x = 33.94, y = 66.57, z = 97.5, r = 0 }, { x = 34.17, y = 67.65, z = 94, r = 0 } }, from = "Stardust Covered Bush", fromKind = "object", fromId = 19016 },
+					},
+				},
+				{
+					title = "Stardust for {npc:3894}",
+					when = { { k = "complete", q = 1034 } },
+					goals = {
+						{ t = "turnin", quest = 1034, title = "The Ruins of Stardust", npc = 3894, npcName = "Pelturas Whitemoon", map = 1440, x = 37.37, y = 51.79, z = 109.2, f = "e" },
+					},
+				},
+				{
+					title = "{npc:3691} after the Foulweald camps",
+					when = { { k = "complete", q = 1025 } },
+					goals = {
+						{ t = "turnin", quest = 1025, title = "An Aggressive Defense", npc = 3691, npcName = "Raene Wolfrunner", map = 1440, x = 36.62, y = 49.58, z = 111.5, f = "e" },
+					},
+				},
+				{
+					title = "Before {area:1276}",
+					goals = {
+						{ t = "accept", quest = 1056, title = "Journey to Stonetalon Peak", npc = 3996, npcName = "Faldreas Goeth'Shael", minLevel = 18, qlvl = 18, closedBy = { 1057 }, endNpcs = { 3994 }, xp = 680, preTitles = { [1057] = "Reclaiming the Charred Vale" }, map = 1440, x = 35.77, y = 49.1, z = 107.4, f = "e" },
+					},
+				},
+				{
+					title = "The trail to Stonetalon",
+					via = true,
+					goals = {
+						{ t = "goto", text = "{area:1276}", map = 1440, x = 42.34, y = 70.96, f = "e" },
 						{ t = "enter", location = "Stonetalon Mountains", area = 406 },
+					},
+				},
+				{
+					title = "Ziz on the way up to {area:467}",
+					when = { { k = "onquest", q = { 1095 } } },
+					goals = {
+						{ t = "turnin", quest = 1095, title = "Further Instructions", npc = 4201, npcName = "Ziz Fizziks", map = 1442, x = 58.99, y = 62.6, z = 23.3, f = "e" },
+						{ t = "accept", quest = 1096, title = "Gerenzo Wrenchwhistle", npc = 4201, npcName = "Ziz Fizziks", minLevel = 16, qlvl = 27, pre = { 1095 }, preTitles = { [1095] = "Further Instructions" }, map = 1442, x = 58.99, y = 62.6, z = 23.3, f = "e" },
+					},
+				},
+				{
+					title = "{npc:4202} on the climb",
+					note = "Approach from the west. Stay away from the {npc:2676}. Skip {npc:4202} if the way up is blocked.",
+					when = { { k = "onquest", q = { 1096 } } },
+					goals = {
+						{ t = "collect", quest = 1096, title = "Gerenzo Wrenchwhistle", npc = 4202, npcName = "Gerenzo Wrenchwhistle", item = 5736, itemName = "Gerenzo's Mechanical Arm", count = 1, oi = 1, map = 1442, x = 62.68, y = 40.18, f = "e", spots = { { x = 62.68, y = 40.18, r = 39, n = 2 }, { x = 64.5, y = 40.3, r = 15, n = 1, alt = true } }, lvl = 27 },
+					},
+				},
+				{
+					title = "Ziz at the foot of the climb",
+					when = { { k = "complete", q = 1096 } },
+					goals = {
+						{ t = "turnin", quest = 1096, title = "Gerenzo Wrenchwhistle", npc = 4201, npcName = "Ziz Fizziks", map = 1442, x = 58.99, y = 62.6, z = 23.3, f = "e" },
+					},
+				},
+				{
+					title = "Ziz above {area:461}",
+					when = { { k = "turnedin", neg = true, q = 1093 }, { k = "onquest", neg = true, q = { 1094 } } },
+					goals = {
+						{ t = "accept", quest = 1093, title = "Super Reaper 6000", npc = 4201, npcName = "Ziz Fizziks", minLevel = 16, qlvl = 21, crumbs = { 1483 }, preTitles = { [1483] = "Ziz Fizziks" }, map = 1442, x = 58.99, y = 62.6, z = 23.3, f = "e" },
+					},
+				},
+				{
+					title = "Operators on the north road",
+					note = "Check the operators you pass on the way north. Skip the blueprints if they don't drop.",
+					when = { { k = "onquest", q = { 1093 } } },
+					goals = {
+						{ t = "collect", quest = 1093, title = "Super Reaper 6000", npc = 3988, npcName = "Venture Co. Operator", item = 5734, itemName = "Super Reaper 6000 Blueprints", count = 1, oi = 1, map = 1442, x = 62.14, y = 52.05, f = "e", spots = { { x = 62.14, y = 52.05, r = 61, n = 2 }, { x = 62.6, y = 53.7, r = 40, n = 2 }, { x = 66.3, y = 51.9, r = 43, n = 3, alt = true }, { x = 66.7, y = 45.5, r = 40, n = 2, alt = true }, { x = 70, y = 55.9, r = 40, n = 1, alt = true }, { x = 71.7, y = 49.9, r = 40, n = 2, alt = true }, { x = 70.9, y = 42.8, r = 40, n = 2, alt = true }, { x = 73.1, y = 49, r = 40, n = 2, alt = true }, { x = 73.3, y = 56.7, r = 40, n = 1, alt = true }, { x = 74.3, y = 54.5, r = 40, n = 2, alt = true }, { x = 75.4, y = 56.4, r = 40, n = 2, alt = true } }, lvl = 20 },
+					},
+				},
+				{
+					title = "The blueprints for Ziz",
+					when = { { k = "complete", q = 1093 } },
+					goals = {
+						{ t = "turnin", quest = 1093, title = "Super Reaper 6000", npc = 4201, npcName = "Ziz Fizziks", map = 1442, x = 58.99, y = 62.6, z = 23.3, f = "e" },
+						{ t = "accept", quest = 1094, title = "Further Instructions", npc = 4201, npcName = "Ziz Fizziks", minLevel = 16, qlvl = 21, pre = { 1093 }, preTitles = { [1093] = "Super Reaper 6000" }, map = 1442, x = 58.99, y = 62.6, z = 23.3, f = "e" },
+					},
+				},
+				{
+					title = "The courier below {area:467}",
+					when = { { k = "turnedin", neg = true, q = 1057 } },
+					goals = {
+						{ t = "accept", quest = 86574, title = "Stonetalon Supply Run", npc = 268925, npcName = "Night Elf Courier", minLevel = 20, qlvl = 24, map = 1442, x = 48.69, y = 39.86, f = "e" },
+					},
+				},
+				{
+					title = "Supplies on the climb",
+					note = "Loot Pridewings as you climb toward the peak. Avoid {npc:5928}. If you're short at the top, skip the supplies.",
+					when = { { k = "onquest", q = { 86574 } } },
+					goals = {
+						{ t = "collect", quest = 86574, title = "Stonetalon Supply Run", npc = 4014, npcName = "Pridewing Consort", item = 277917, itemName = "Stonetalon Supply Bundle", count = 6, oi = 1, map = 1442, x = 49.02, y = 40.22, f = "e", spots = { { x = 49.02, y = 40.22, r = 79, n = 2 }, { x = 51.1, y = 44.4, r = 54, n = 2, alt = true }, { x = 52.5, y = 39.1, r = 54, n = 1, alt = true }, { x = 45.4, y = 46.2, r = 54, n = 2, alt = true }, { x = 53.9, y = 35, r = 54, n = 1, alt = true }, { x = 42.9, y = 38.5, r = 54, n = 1, alt = true }, { x = 55.3, y = 42, r = 58, n = 3, alt = true } }, lvl = 23 },
+					},
+				},
+				{
+					title = "{area:467}",
+					goals = {
+						{ t = "getfp", npc = 4407, npcName = "Teloren", location = "Stonetalon Peak", node = 33, area = 467, map = 1442, x = 36.44, y = 7.18, z = 233.8, f = "e" },
+					},
+				},
+				{
+					title = "The courier's supplies for Faralia",
+					when = { { k = "complete", q = 86574 } },
+					goals = {
+						{ t = "turnin", quest = 86574, title = "Stonetalon Supply Run", npc = 16458, npcName = "Innkeeper Faralia", map = 1442, x = 35.79, y = 5.74, z = 237.6, f = "e" },
+					},
+				},
+				{
+					title = "{npc:3994} on the peak",
+					when = { { k = "onquest", q = { 1056 } } },
+					goals = {
+						{ t = "turnin", quest = 1056, title = "Journey to Stonetalon Peak", npc = 3994, npcName = "Keeper Albagorm", map = 1442, x = 37.1, y = 8.1, z = 226.4, f = "e" },
+					},
+				},
+				{
+					title = "{quest:1057}",
+					goals = {
+						{ t = "accept", quest = 1057, title = "Reclaiming the Charred Vale", npc = 3994, npcName = "Keeper Albagorm", minLevel = 20, qlvl = 27, crumbs = { 1056 }, preTitles = { [1056] = "Journey to Stonetalon Peak" }, map = 1442, x = 37.1, y = 8.1, z = 226.4, f = "e" },
+					},
+				},
+				{
+					title = "Bloodfury harpies in the {area:465}",
+					note = "Avoid {area:460}. Start with the harpies and ambushers, then work southeast toward the slayers and roguefeathers.",
+					when = { { k = "onquest", q = { 1057 } } },
+					goals = {
+						{ t = "kill", quest = 1057, title = "Reclaiming the Charred Vale", target = "Bloodfury Harpy", npc = 4022, count = 7, oi = 1, map = 1442, x = 31.34, y = 60.42, z = -14.7, f = "e", spots = { { x = 30.8, y = 61.84, z = -14.7, r = 64, n = 1, lvl = 24 }, { x = 33.93, y = 61.88, r = 41 }, { x = 37.4, y = 49.1, z = 103.3, r = 78, n = 1, alt = true, lvl = 24 }, { x = 37.8, y = 44.1, z = 141.1, r = 78, n = 1, alt = true, lvl = 24 } } },
+						{ t = "kill", quest = 1057, title = "Reclaiming the Charred Vale", target = "Bloodfury Ambusher", npc = 4025, count = 7, oi = 2, map = 1442, x = 32.07, y = 60.43, z = -12.2, f = "e", spots = { { x = 32.07, y = 60.43, z = -12.2, r = 78, n = 2 }, { x = 30.1, y = 61.9, z = -7.3, r = 40, n = 3 }, { x = 30.8, y = 65.3, z = -20.3, r = 15, n = 1 }, { x = 35.4, y = 63.8, r = 20, n = 2, alt = true } }, lvl = 24 },
+						{ t = "kill", quest = 1057, title = "Reclaiming the Charred Vale", target = "Bloodfury Roguefeather", npc = 4023, count = 7, oi = 4, map = 1442, x = 35.46, y = 66.56, z = -21.3, f = "e", spots = { { x = 35.46, y = 66.56, z = -21.3, r = 64, n = 3 }, { x = 36.8, y = 67.7, z = -12.1, r = 15, n = 1, alt = true }, { x = 35, y = 69.9, z = -14.8, r = 32, n = 3, alt = true }, { x = 29.8, y = 69.3, z = -12.7, r = 51, n = 4, alt = true } }, lvl = 26 },
+						{ t = "kill", quest = 1057, title = "Reclaiming the Charred Vale", target = "Bloodfury Slayer", npc = 4024, count = 7, oi = 3, map = 1442, x = 37.28, y = 65.74, z = -14, f = "e", spots = { { x = 37.28, y = 65.74, z = -14, r = 195, n = 5 }, { x = 30.1, y = 68.6, z = -13.6, r = 66, n = 2, alt = true }, { x = 27.8, y = 70.1, z = -8.3, r = 77, n = 3, alt = true } }, lvl = 26 },
+					},
+				},
+				{
+					title = "Back to {npc:3994}",
+					when = { { k = "complete", q = 1057 } },
+					goals = {
+						{ t = "turnin", quest = 1057, title = "Reclaiming the Charred Vale", npc = 3994, npcName = "Keeper Albagorm", map = 1442, x = 37.1, y = 8.1, z = 226.4, f = "e" },
+					},
+				},
+				{
+					title = "The flight from the peak",
+					when = { { k = "zone", name = "Stonetalon Mountains", area = 406 } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "{area:467} flight master", map = 1442, x = 36.54, y = 7.23, f = "e" },
+						{ t = "fly", location = "Astranaar", node = 28, area = 415 },
+					},
+				},
+				{
+					title = "{npc:3916} east of the island",
+					when = { { k = "onquest", q = { 1024 } } },
+					goals = {
+						{ t = "turnin", quest = 1024, title = "Raene's Cleansing", npc = 3916, npcName = "Shael'dryn", map = 1440, x = 53.54, y = 46.22, z = 208.1, f = "e" },
+					},
+				},
+				{
+					title = "The key for the moonwell",
+					when = { { k = "level", op = ">=", n = 26 }, { k = "turnedin", q = 1024 }, { k = "turnedin", neg = true, q = 1026 } },
+					goals = {
+						{ t = "accept", quest = 1026, title = "Raene's Cleansing", npc = 3916, npcName = "Shael'dryn", minLevel = 18, qlvl = 27, pre = { 1024 }, preTitles = { [1024] = "Raene's Cleansing" }, map = 1440, x = 53.54, y = 46.22, z = 208.1, f = "e" },
+					},
+				},
+				{
+					title = "Withered Ancients above the moonwell",
+					note = "Loot a {item:5475} for the chest. Stay west of the Crazed Ancients.",
+					when = { { k = "level", op = ">=", n = 26 }, { k = "onquest", q = { 1026 } }, { k = "has", neg = true, n = 1, item = 5464 } },
+					goals = {
+						{ t = "collect", npc = 3919, npcName = "Withered Ancient", item = 5475, itemName = "Wooden Key", count = 1, map = 1440, x = 54.48, y = 34.07, f = "e", spots = { { x = 54.48, y = 34.07, r = 64, n = 4 }, { x = 58.2, y = 33.7, r = 50, n = 1, alt = true }, { x = 58.5, y = 41.9, r = 50, n = 2, alt = true } }, lvl = 27 },
+					},
+				},
+				{
+					title = "The chest under the trees",
+					when = { { k = "level", op = ">=", n = 26 }, { k = "onquest", q = { 1026 } }, { k = "has", n = 1, item = 5475 } },
+					goals = {
+						{ t = "collect", quest = 1026, title = "Raene's Cleansing", item = 5464, itemName = "Iron Shaft", count = 1, oi = 1, map = 1440, x = 54.42, y = 35.4, z = 176.3, f = "e", from = "Worn Chest", fromKind = "object", fromId = 19022 },
+					},
+				},
+				{
+					title = "The shaft for {npc:3916}",
+					note = "Leave the next piece of the rod. Take the north road to {area:419}.",
+					when = { { k = "complete", q = 1026 } },
+					goals = {
+						{ t = "turnin", quest = 1026, title = "Raene's Cleansing", npc = 3916, npcName = "Shael'dryn", map = 1440, x = 53.54, y = 46.22, z = 208.1, f = "e" },
+					},
+				},
+				{
+					title = "The tome in the {area:419}",
+					note = "Take the tunnel into the vale. Pull one worgen at a time. Skip the book if the {npc:3792} is at the camp.",
+					when = { { k = "level", op = ">=", n = 28 }, { k = "onquest", q = { 1022 } } },
+					goals = {
+						{ t = "interact", quest = 1022, title = "The Howling Vale", object = 19027, objName = "Tome of Mel'Thandris", oi = 1, map = 1440, x = 50.49, y = 39.13, z = 217, f = "e" },
+					},
+				},
+				{
+					title = "Melyria at the {area:416}",
+					when = { { k = "complete", q = 1022 } },
+					goals = {
+						{ t = "turnin", quest = 1022, title = "The Howling Vale", npc = 3880, npcName = "Sentinel Melyria Frostshadow", map = 1440, x = 22.23, y = 52.98, z = 74.2, f = "e" },
+						{ t = "accept", quest = 1037, title = "Velinde Starsong", npc = 3880, npcName = "Sentinel Melyria Frostshadow", minLevel = 25, qlvl = 30, pre = { 1022 }, preTitles = { [1022] = "The Howling Vale" }, map = 1440, x = 22.23, y = 52.98, z = 74.2, f = "e" },
+					},
+				},
+				{
+					title = "The flight to {area:442} for Velinde",
+					when = { { k = "onquest", q = { 1037 } }, { k = "taxi", name = "Auberdine", node = 26 } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "{area:415} flight master", map = 1440, x = 34.5, y = 48.02, f = "e" },
+						{ t = "fly", location = "Auberdine", node = 26, area = 442 },
+					},
+				},
+				{
+					title = "The road to {area:442} for Velinde",
+					when = { { k = "onquest", q = { 1037 } }, { k = "taxi", neg = true, name = "Auberdine", node = 26 } },
+					goals = {
+						{ t = "enter", location = "Darkshore", area = 148 },
+						{ t = "getfp", npc = 3841, npcName = "Caylais Moonfeather", location = "Auberdine", node = 26, area = 442, map = 1439, x = 36.34, y = 45.58, z = 16.1, f = "e" },
+					},
+				},
+				{
+					title = "The ship at the north pier",
+					when = { { k = "onquest", q = { 1037 } } },
+					via = true,
+					goals = {
+						{ t = "note", text = "The north pier serves {area:702}." },
+						{ t = "goto", text = "Rut'theran ship", map = 1439, x = 33.31, y = 39.82, f = "e" },
+						{ t = "enter", location = "Teldrassil", area = 141 },
+					},
+				},
+				{
+					title = "The portal above the landing",
+					when = { { k = "onquest", q = { 1037 } } },
+					goals = {
+						{ t = "getfp", npc = 3838, npcName = "Vesprystus", location = "Rut'theran Village", node = 27, area = 702, map = 1438, x = 58.4, y = 94.02, z = 23.3, f = "e" },
+						{ t = "goto", text = "{object:176498}", map = 1438, x = 55.87, y = 89.34, f = "e" },
+						{ t = "enter", location = "Darnassus", area = 1657 },
+					},
+				},
+				{
+					title = "{npc:8026} in the {area:1660}",
+					when = { { k = "onquest", q = { 1037 } } },
+					goals = {
+						{ t = "turnin", quest = 1037, title = "Velinde Starsong", npc = 8026, npcName = "Thyn'tel Bladeweaver", map = 1457, x = 61.77, y = 39.18, z = 1341.5, f = "e" },
+						{ t = "accept", quest = 1038, title = "Velinde's Effects", npc = 8026, npcName = "Thyn'tel Bladeweaver", minLevel = 25, qlvl = 30, pre = { 1037 }, preTitles = { [1037] = "Velinde Starsong" }, map = 1457, x = 61.77, y = 39.18, z = 1341.5, f = "e" },
+					},
+				},
+				{
+					title = "Velinde's locker",
+					when = { { k = "onquest", q = { 1038 } } },
+					goals = {
+						{ t = "collect", quest = 1038, title = "Velinde's Effects", item = 5520, itemName = "Velinde's Journal", count = 1, oi = 1, map = 1457, x = 62.29, y = 83.29, z = 1346.6, f = "e", from = "Velinde's Locker", fromKind = "object", fromId = 19877 },
+					},
+				},
+				{
+					title = "{npc:8026}'s lead in {area:392}",
+					when = { { k = "complete", q = 1038 } },
+					goals = {
+						{ t = "turnin", quest = 1038, title = "Velinde's Effects", npc = 8026, npcName = "Thyn'tel Bladeweaver", map = 1457, x = 61.77, y = 39.18, z = 1341.5, f = "e" },
+						{ t = "accept", quest = 1039, title = "The Barrens Port", npc = 8026, npcName = "Thyn'tel Bladeweaver", minLevel = 25, qlvl = 30, pre = { 1038 }, preTitles = { [1038] = "Velinde's Effects" }, map = 1457, x = 61.77, y = 39.18, z = 1341.5, f = "e" },
+					},
+				},
+				{
+					title = "The village portal behind the bank",
+					when = { { k = "zone", name = "Darnassus", area = 1657 } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "Portal to {area:702}", map = 1457, x = 29.13, y = 41.21, f = "e" },
+						{ t = "enter", location = "Teldrassil", area = 141 },
+					},
+				},
+				{
+					title = "{area:392} with both reports",
+					when = { { k = "onquest", q = { 1039 } }, { k = "onquest", q = { 1094 } } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "{area:702} flight master", map = 1438, x = 58.4, y = 93.93, f = "e" },
+						{ t = "fly", location = "Ratchet", node = 80, area = 392 },
+					},
+				},
+				{
+					title = "{area:702} back to the mainland",
+					when = { { k = "zone", name = "Teldrassil", area = 141 } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "Ship to {area:442}", map = 1438, x = 54.79, y = 97.17, f = "e" },
+						{ t = "enter", location = "Darkshore", area = 148 },
+					},
+				},
+				{
+					title = "{npc:3442} and Ziz",
+					when = { { k = "onquest", q = { 1039 } }, { k = "onquest", q = { 1094 } } },
+					goals = {
+						{ t = "turnin", quest = 1094, title = "Further Instructions", npc = 3442, npcName = "Sputtervalve", map = 1413, x = 62.98, y = 37.22, z = 11.6, f = "e" },
+						{ t = "accept", quest = 1095, title = "Further Instructions", npc = 3442, npcName = "Sputtervalve", minLevel = 16, qlvl = 27, pre = { 1094 }, preTitles = { [1094] = "Further Instructions" }, map = 1413, x = 62.98, y = 37.22, z = 11.6, f = "e" },
+					},
+				},
+				{
+					title = "The journal on the same pier",
+					when = { { k = "onquest", q = { 1095 } }, { k = "onquest", q = { 1039 } } },
+					goals = {
+						{ t = "turnin", quest = 1039, title = "The Barrens Port", npc = 3453, npcName = "Wharfmaster Dizzywig", map = 1413, x = 63.35, y = 38.45, z = 5.2, f = "e" },
+						{ t = "accept", quest = 1040, title = "Passage to Booty Bay", npc = 3453, npcName = "Wharfmaster Dizzywig", minLevel = 25, qlvl = 30, pre = { 1039 }, preTitles = { [1039] = "The Barrens Port" }, map = 1413, x = 63.35, y = 38.45, z = 5.2, f = "e" },
+					},
+				},
+				{
+					title = "{area:392} to {area:415}",
+					when = { { k = "onquest", q = { 1095 } }, { k = "onquest", q = { 1040 } } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "{area:392} flight master", map = 1413, x = 63.12, y = 37.11, f = "e" },
+						{ t = "fly", location = "Astranaar", node = 28, area = 415 },
+					},
+				},
+				{
+					title = "The flight back to {area:415}",
+					when = { { k = "zone", name = "Darkshore", area = 148 } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "{area:442} flight master", map = 1439, x = 36.4, y = 45.62, f = "e" },
+						{ t = "fly", location = "Astranaar", node = 28, area = 415 },
+					},
+				},
+				{
+					title = "{npc:3961}'s pendant if it's still in your bags",
+					label = "eastern",
+					when = { { k = "onquest", q = { 98027 } } },
+					goals = {
+						{ t = "turnin", quest = 98027, title = "Gleaming Crescent Necklace", npc = 3961, npcName = "Maliynn", map = 1440, x = 36.62, y = 49.98, z = 111.5, f = "e" },
+					},
+				},
+				{
+					title = "The Foulweald on the way to the lake",
+					note = "Pull from the edges. Take the Den Watcher and Ursas when you see them. Avoid Oakpaw. Skip any missing kills if the camp is crowded.",
+					when = { { k = "onquest", q = { 1025 } }, { k = "level", op = "<", n = 31 }, { k = "complete", neg = true, q = 1025 } },
+					goals = {
+						{ t = "kill", quest = 1025, title = "An Aggressive Defense", target = "Foulweald Den Watcher", npc = 3746, count = 1, oi = 1, map = 1440, x = 49.97, y = 59.9, z = 90.8, f = "e", spots = { { x = 50.1, y = 60.2, z = 89.3, r = 15, n = 2 }, { x = 54.4, y = 61.7, z = 86.9, r = 19, n = 2 } }, lvl = 25 },
+						{ t = "kill", quest = 1025, title = "An Aggressive Defense", target = "Foulweald Ursa", npc = 3749, count = 2, oi = 2, map = 1440, x = 50.19, y = 59.63, z = 89.6, f = "e", spots = { { x = 50.2, y = 59.9, z = 89.2, r = 15, n = 2 }, { x = 54.2, y = 61.8, z = 86.4, r = 29, n = 2 } }, lvl = 25 },
+						{ t = "kill", quest = 1025, title = "An Aggressive Defense", target = "Foulweald Totemic", npc = 3750, count = 10, oi = 3, map = 1440, x = 50.65, y = 60.67, z = 86.1, f = "e", spots = { { x = 50.2, y = 61.2, z = 86.5, r = 48, n = 3 }, { x = 53.3, y = 63, z = 84.6, r = 18, n = 2 }, { x = 54, y = 64.5, z = 89.7, r = 15, n = 2 }, { x = 55.4, y = 62.7, z = 90.5, r = 20, n = 3 }, { x = 56, y = 64.9, z = 96.7, r = 15, n = 1 }, { x = 57.6, y = 64, z = 87.2, r = 15, n = 1, alt = true } }, lvl = 24 },
+						{ t = "kill", quest = 1025, title = "An Aggressive Defense", target = "Foulweald Warrior", npc = 3743, count = 12, oi = 4, map = 1440, x = 51.12, y = 60.51, z = 87.2, f = "e", spots = { { x = 51.4, y = 60.5, z = 87.6, r = 17, n = 2 }, { x = 49.8, y = 61.2, z = 87, r = 40, n = 3 }, { x = 53.5, y = 60.9, z = 88.9, r = 15, n = 1 }, { x = 53.8, y = 63.5, z = 86.4, r = 52, n = 5 }, { x = 56, y = 62.1, z = 90.7, r = 18, n = 2 }, { x = 56.7, y = 64.8, z = 86, r = 17, n = 2 } }, lvl = 24 },
+					},
+				},
+				{
+					title = "{npc:3663} if the circles are still ahead",
+					when = { { k = "turnedin", q = 973 }, { k = "turnedin", neg = true, q = 1140 }, { k = "onquest", neg = true, q = { 1140 } }, { k = "level", op = "<", n = 31, frac = 0.42 } },
+					goals = {
+						{ t = "accept", quest = 1140, title = "The Tower of Althalaxx", npc = 3663, npcName = "Delgren the Purifier", minLevel = 13, qlvl = 28, pre = { 973 }, preTitles = { [973] = "The Tower of Althalaxx" }, map = 1440, x = 26.2, y = 38.7, z = 4.8, f = "e" },
+					},
+				},
+				{
+					title = "{npc:3901} west of town",
+					when = { { k = "turnedin", neg = true, q = 1021 }, { k = "onquest", neg = true, q = { 1021 } } },
+					goals = {
+						{ t = "accept", quest = 1021, title = "Vile Satyr! Dryads in Danger!", npc = 3901, npcName = "Illiyana", minLevel = 26, qlvl = 32, map = 1440, x = 21.73, y = 53.34, z = 73.7, f = "e" },
+					},
+				},
+				{
+					title = "{npc:3845}'s message",
+					goals = {
+						{ t = "accept", quest = 4581, title = "Kayneth Stillwind", npc = 3845, npcName = "Shindrell Swiftfire", minLevel = 24, qlvl = 29, map = 1440, x = 34.67, y = 48.84, z = 107.2, f = "e" },
+					},
+				},
+				{
+					title = "The moonstone for {npc:3894}",
+					when = { { k = "turnedin", q = 1034 }, { k = "turnedin", neg = true, q = 1035 } },
+					goals = {
+						{ t = "accept", quest = 1035, title = "Fallen Sky Lake", npc = 3894, npcName = "Pelturas Whitemoon", minLevel = 20, qlvl = 30, pre = { 1034 }, preTitles = { [1034] = "The Ruins of Stardust" }, map = 1440, x = 37.37, y = 51.79, z = 109.2, f = "e" },
+					},
+				},
+				{
+					title = "Velene's report",
+					when = { { k = "complete", q = 1017 } },
+					goals = {
+						{ t = "turnin", quest = 1017, title = "Mage Summoner", npc = 3885, npcName = "Sentinel Velene Starstrike", map = 1440, x = 49.8, y = 67.21, z = 101.9, f = "e" },
+					},
+				},
+				{
+					title = "{npc:3955} on the way to the lake",
+					when = { { k = "turnedin", neg = true, q = 86757 }, { k = "level", op = "<", n = 33, frac = 0.35 } },
+					goals = {
+						{ t = "accept", quest = 86757, title = "Slowing the Orc Advance", npc = 3955, npcName = "Shandrina", minLevel = 25, qlvl = 30, map = 1440, x = 49.48, y = 67.09, z = 101.9, f = "e" },
+					},
+				},
+				{
+					title = "The pendant for {npc:3961}",
+					note = "Check the ground as you head east. Skip the pendant if it isn't there.",
+					when = { { k = "onquest", neg = true, q = { 189 } }, { k = "turnedin", neg = true, q = 98027 }, { k = "level", op = "<", n = 33, frac = 0.35 } },
+					goals = {
+						{ t = "accept", quest = 98027, title = "Gleaming Crescent Necklace", object = 669176, objName = "Gleaming Crescent Pendant", minLevel = 22, qlvl = 26, map = 1440, x = 62.99, y = 71.57, f = "e" },
+					},
+				},
+				{
+					title = "The oracle above {quest:1035}",
+					note = "Draw the oracle away from the water before engaging.",
+					when = { { k = "onquest", q = { 1035 } } },
+					goals = {
+						{ t = "collect", quest = 1035, title = "Fallen Sky Lake", npc = 3931, npcName = "Shadethicket Oracle", item = 5508, itemName = "Fallen Moonstone", count = 1, oi = 1, map = 1440, x = 66.66, y = 82.17, f = "e" },
+					},
+				},
+				{
+					title = "The scouts at the edge of the camp",
+					note = "Take the scouts on the outside. Leave the camp if you can't get a single pull.",
+					when = { { k = "level", op = ">=", n = 28 }, { k = "onquest", q = { 86757 } } },
+					goals = {
+						{ t = "collect", quest = 86757, title = "Slowing the Orc Advance", npc = 11680, npcName = "Horde Scout", item = 279507, itemName = "Curved Orcish Dagger", count = 4, oi = 2, map = 1440, x = 69.47, y = 83.68, f = "e", spots = { { x = 69.47, y = 83.68, r = 84, n = 4 }, { x = 71.6, y = 82, r = 46, n = 2, alt = true }, { x = 72, y = 79, r = 45, n = 2, alt = true }, { x = 73.5, y = 80.3, r = 45, n = 2, alt = true }, { x = 83.1, y = 62.1, r = 45, n = 1, alt = true }, { x = 87.2, y = 64.7, r = 45, n = 3, alt = true }, { x = 86, y = 62.3, r = 45, n = 2, alt = true }, { x = 84.7, y = 59.5, r = 49, n = 3, alt = true }, { x = 87.9, y = 61.9, r = 45, n = 2, alt = true }, { x = 86.9, y = 59.1, r = 62, n = 4, alt = true }, { x = 86, y = 56.5, r = 69, n = 4, alt = true }, { x = 89.6, y = 62.5, r = 45, n = 3, alt = true }, { x = 88.2, y = 57.7, r = 45, n = 1, alt = true }, { x = 87.5, y = 53.6, r = 45, n = 1, alt = true }, { x = 89.2, y = 53.7, r = 45, n = 2, alt = true }, { x = 89.2, y = 50.1, r = 45, n = 4, alt = true }, { x = 92, y = 54.2, r = 45, n = 2, alt = true } }, lvl = 28 },
+					},
+				},
+				{
+					title = "The grunts on the north side",
+					note = "Stay away from the shamans. Skip if you would have to fight a group.",
+					when = { { k = "level", op = ">=", n = 28 }, { k = "onquest", q = { 86757 } } },
+					goals = {
+						{ t = "collect", quest = 86757, title = "Slowing the Orc Advance", npc = 11682, npcName = "Horde Grunt", item = 279505, itemName = "Jagged Orcish Sword", count = 6, oi = 1, map = 1440, x = 71.71, y = 80.47, f = "e", spots = { { x = 72.34, y = 80.6, r = 39, n = 3 }, { x = 88.6, y = 57.9, r = 40, n = 2, alt = true }, { x = 89.2, y = 57.3, r = 79, n = 5, alt = true }, { x = 90.9, y = 57.8, r = 40, n = 2, alt = true } }, lvl = 30 },
+					},
+				},
+				{
+					title = "{area:2358}",
+					when = { { k = "onquest", q = { 4581 } } },
+					goals = {
+						{ t = "turnin", quest = 4581, title = "Kayneth Stillwind", npc = 3848, npcName = "Kayneth Stillwind", map = 1440, x = 85.24, y = 44.71, z = 169.2, f = "e" },
+					},
+				},
+				{
+					title = "The eastern circle in {area:430}",
+					note = "Avoid {npc:10647} and Kurothel. Stay outside the nightmare portal. Skip this circle if a rare is guarding it.",
+					when = { { k = "onquest", q = { 1140 } }, { k = "level", op = ">=", n = 28 } },
+					goals = {
+						{ t = "interact", quest = 1140, title = "The Tower of Althalaxx", object = 20352, objName = "Circle of Imprisonment", oi = 2, map = 1440, x = 81.6, y = 48.57, z = 157.1, f = "e" },
+					},
+				},
+				{
+					title = "{npc:221269}'s scroll",
+					note = "Approach from {area:2358}. Take the scroll outside the nightmare portal. Avoid {npc:10647} and Kurothel.",
+					when = { { k = "turnedin", neg = true, q = 98417 } },
+					goals = {
+						{ t = "accept", quest = 98417, title = "Vengeful Trail", npc = 221269, npcName = "Maseara Autumnmoon", minLevel = 23, qlvl = 28, map = 1440, x = 86.24, y = 45.86, z = 160, f = "e" },
+						{ t = "collect", quest = 98417, title = "Vengeful Trail", item = 281014, itemName = "Vine-Wrapped Scroll", oi = 1, map = 1440, x = 81.06, y = 49.48, f = "e", from = "Kurothel's Knapsack", fromKind = "object", fromId = 673431 },
+					},
+				},
+				{
+					title = "{npc:221269} at {area:2358}",
+					when = { { k = "complete", q = 98417 } },
+					goals = {
+						{ t = "turnin", quest = 98417, title = "Vengeful Trail", npc = 221269, npcName = "Maseara Autumnmoon", map = 1440, x = 86.24, y = 45.86, z = 160, f = "e" },
+					},
+				},
+				{
+					title = "{npc:221269}'s satyr hunt",
+					when = { { k = "level", op = ">=", n = 30 }, { k = "turnedin", q = 98417 }, { k = "turnedin", neg = true, q = 98418 } },
+					goals = {
+						{ t = "accept", quest = 98418, title = "Shared Fury", npc = 221269, npcName = "Maseara Autumnmoon", minLevel = 23, qlvl = 30, pre = { 98417 }, preTitles = { [98417] = "Vengeful Trail" }, map = 1440, x = 86.24, y = 45.86, z = 160, f = "e" },
+					},
+				},
+				{
+					title = "The edge of {area:429}",
+					note = "Start at the southern edge and clear a path toward {npc:3920}. Stay outside the nightmare portal. Avoid {npc:10647} and Kurothel. Skip the rest if the camp is crowded or you'd have to wait for respawns.",
+					when = { { k = "level", op = ">=", n = 30 }, { k = "onquest", q = { 98418 } } },
+					goals = {
+						{ t = "kill", quest = 98418, title = "Shared Fury", target = "Xavian Felsworn", npc = 3755, count = 5, oi = 2, map = 1440, x = 78.42, y = 47.48, z = 199.3, f = "e", spots = { { x = 78, y = 45.97, z = 214.4, r = 39, n = 2 }, { x = 79.51, y = 47.3, z = 198.5, r = 28, n = 2 }, { x = 78.4, y = 42.6, z = 203, r = 16, n = 2, alt = true } }, lvl = 29 },
+						{ t = "kill", quest = 98418, title = "Shared Fury", target = "Xavian Rogue", npc = 3752, count = 5, oi = 4, map = 1440, x = 77.58, y = 46.17, z = 214.2, f = "e", spots = { { x = 78.31, y = 45.66, z = 212.9, r = 63, n = 5 } }, lvl = 30 },
+						{ t = "kill", quest = 98418, title = "Shared Fury", target = "Xavian Betrayer", npc = 3754, count = 5, oi = 1, map = 1440, x = 78.27, y = 46.4, z = 206.1, f = "e", spots = { { x = 78.29, y = 45.83, z = 210.9, r = 28, n = 2, lvl = 29 }, { x = 78.39, y = 43.32, r = 15, alt = true } } },
+						{ t = "kill", quest = 98418, title = "Shared Fury", target = "Xavian Hellcaller", npc = 3757, count = 5, oi = 3, map = 1440, x = 77.85, y = 44.43, z = 214.5, f = "e", spots = { { x = 78.19, y = 45.04, z = 212.7, r = 42, n = 4 }, { x = 77.8, y = 42.5, z = 195.5, r = 15, n = 1, alt = true } }, lvl = 30 },
+					},
+				},
+				{
+					title = "{npc:3920} in {area:429}",
+					when = { { k = "onquest", q = { 1021 } } },
+					goals = {
+						{ t = "turnin", quest = 1021, title = "Vile Satyr! Dryads in Danger!", npc = 3920, npcName = "Anilia", map = 1440, x = 78.33, y = 44.82, z = 212.7, f = "e" },
+					},
+				},
+				{
+					title = "The branch for {npc:3901}",
+					note = "Pull the guards first. Avoid Kurothel. Skip {npc:4619} if he's dead or won't come alone.",
+					when = { { k = "turnedin", q = 1021 }, { k = "level", op = ">=", n = 31 } },
+					goals = {
+						{ t = "accept", quest = 1031, title = "The Branch of Cenarius", npc = 3920, npcName = "Anilia", minLevel = 26, qlvl = 32, pre = { 1021 }, preTitles = { [1021] = "Vile Satyr! Dryads in Danger!" }, map = 1440, x = 78.33, y = 44.82, z = 212.7, f = "e" },
+						{ t = "collect", quest = 1031, title = "The Branch of Cenarius", npc = 4619, npcName = "Geltharis", item = 5461, itemName = "Branch of Cenarius", count = 1, oi = 1, map = 1440, x = 77.99, y = 42.42, f = "e" },
+					},
+				},
+				{
+					title = "{npc:221269} after the satyrs",
+					when = { { k = "level", op = ">=", n = 30 }, { k = "complete", q = 98418 } },
+					goals = {
+						{ t = "turnin", quest = 98418, title = "Shared Fury", npc = 221269, npcName = "Maseara Autumnmoon", map = 1440, x = 86.24, y = 45.86, z = 160, f = "e" },
+					},
+				},
+				{
+					title = "{npc:3848} before leaving {area:2358}",
+					when = { { k = "turnedin", q = 4581 } },
+					goals = {
+						{ t = "accept", quest = 1011, title = "Forsaken Diseases", npc = 3848, npcName = "Kayneth Stillwind", minLevel = 24, qlvl = 29, pre = { 4581 }, preTitles = { [4581] = "Kayneth Stillwind" }, map = 1440, x = 85.24, y = 44.71, z = 169.2, f = "e" },
+					},
+				},
+				{
+					title = "The bottle south of {area:2358}",
+					note = "Take the bottle outside the barrow. Watch for stealthed guards.",
+					when = { { k = "onquest", q = { 1011 } } },
+					goals = {
+						{ t = "collect", quest = 1011, title = "Forsaken Diseases", item = 5440, itemName = "Bottle of Disease", count = 1, oi = 1, map = 1440, x = 75.27, y = 71.8, z = 83.1, f = "e", spots = { { x = 75.27, y = 71.8, z = 83.1, r = 0 }, { x = 75.29, y = 72.22, z = 83.9, r = 0 } }, from = "Bottle of Disease", fromKind = "object", fromId = 18036 },
+					},
+				},
+				{
+					title = "{npc:3848} at {area:2358}",
+					when = { { k = "complete", q = 1011 } },
+					goals = {
+						{ t = "turnin", quest = 1011, title = "Forsaken Diseases", npc = 3848, npcName = "Kayneth Stillwind", map = 1440, x = 85.24, y = 44.71, z = 169.2, f = "e" },
+					},
+				},
+				{
+					title = "{npc:3848}'s druids",
+					when = { { k = "turnedin", q = 1011 }, { k = "level", op = ">=", n = 31 } },
+					goals = {
+						{ t = "accept", quest = 1012, title = "Insane Druids", npc = 3848, npcName = "Kayneth Stillwind", minLevel = 24, qlvl = 32, pre = { 1011 }, preTitles = { [1011] = "Forsaken Diseases" }, map = 1440, x = 85.24, y = 44.71, z = 169.2, f = "e" },
+					},
+				},
+				{
+					title = "The barrow south of {area:2358}",
+					note = "Clear a path in the barrow. Skip the rest if the rooms are crowded or you can't get single pulls.",
+					when = { { k = "onquest", q = { 1012 } }, { k = "level", op = ">=", n = 31 } },
+					goals = {
+						{ t = "kill", quest = 1012, title = "Insane Druids", target = "Mavoris Cloudsbreak", npc = 3942, count = 1, oi = 3, map = 1440, x = 75.05, y = 74.2, z = 61.2, f = "e" },
+						{ t = "kill", quest = 1012, title = "Insane Druids", target = "Taneel Darkwood", npc = 3940, count = 1, oi = 1, map = 1440, x = 77.18, y = 73.99, z = 83.1, f = "e" },
+						{ t = "kill", quest = 1012, title = "Insane Druids", target = "Uthil Mooncall", npc = 3941, count = 1, oi = 2, map = 1440, x = 77.96, y = 72.74, z = 37.7, f = "e" },
+					},
+				},
+				{
+					title = "The druids' report",
+					when = { { k = "complete", q = 1012 } },
+					goals = {
+						{ t = "turnin", quest = 1012, title = "Insane Druids", npc = 3848, npcName = "Kayneth Stillwind", map = 1440, x = 85.24, y = 44.71, z = 169.2, f = "e" },
+					},
+				},
+				{
+					title = "Weapons for {npc:3955}",
+					when = { { k = "complete", q = 86757 } },
+					goals = {
+						{ t = "turnin", quest = 86757, title = "Slowing the Orc Advance", npc = 3955, npcName = "Shandrina", map = 1440, x = 49.48, y = 67.09, z = 101.9, f = "e" },
+					},
+				},
+				{
+					title = "The western circle at {area:428}",
+					note = "Pull the stealthed satyrs away from the circle. Skip it if you can't get a clear path.",
+					when = { { k = "onquest", q = { 1140 } }, { k = "level", op = ">=", n = 28 } },
+					goals = {
+						{ t = "interact", quest = 1140, title = "The Tower of Althalaxx", object = 19901, objName = "Circle of Imprisonment", oi = 1, map = 1440, x = 66.62, y = 57, z = 201.5, f = "e" },
+					},
+				},
+				{
+					title = "The road back to {area:415}",
+					when = { { k = "has", n = 1, item = 6948 }, { k = "bound", name = "Astranaar", area = 415 }, { k = "cooldown", neg = true, item = 6948 } },
+					goals = {
+						{ t = "hearth", location = "Astranaar", area = 415 },
+					},
+				},
+				{
+					title = "The hunt for {npc:3691} on the way out",
+					when = { { k = "complete", q = 1025 } },
+					goals = {
+						{ t = "turnin", quest = 1025, title = "An Aggressive Defense", npc = 3691, npcName = "Raene Wolfrunner", map = 1440, x = 36.62, y = 49.58, z = 111.5, f = "e" },
+					},
+				},
+				{
+					title = "{npc:3961} before leaving the forest",
+					when = { { k = "onquest", q = { 98027 } } },
+					goals = {
+						{ t = "turnin", quest = 98027, title = "Gleaming Crescent Necklace", npc = 3961, npcName = "Maliynn", map = 1440, x = 36.62, y = 49.98, z = 111.5, f = "e" },
+					},
+				},
+				{
+					title = "{npc:3894} after {quest:1035}",
+					when = { { k = "complete", q = 1035 } },
+					goals = {
+						{ t = "turnin", quest = 1035, title = "Fallen Sky Lake", npc = 3894, npcName = "Pelturas Whitemoon", map = 1440, x = 37.37, y = 51.79, z = 109.2, f = "e" },
+					},
+				},
+				{
+					title = "The branch for {npc:3901} on the west road",
+					when = { { k = "complete", q = 1031 } },
+					goals = {
+						{ t = "turnin", quest = 1031, title = "The Branch of Cenarius", npc = 3901, npcName = "Illiyana", map = 1440, x = 21.73, y = 53.34, z = 73.7, f = "e" },
+					},
+				},
+				{
+					title = "The two circles for {npc:3663}",
+					when = { { k = "complete", q = 1140 } },
+					goals = {
+						{ t = "turnin", quest = 1140, title = "The Tower of Althalaxx", npc = 3663, npcName = "Delgren the Purifier", map = 1440, x = 26.2, y = 38.7, z = 4.8, f = "e" },
+					},
+				},
+				{
+					title = "{npc:3663}'s final report at {area:413}",
+					when = { { k = "level", op = ">=", n = 31 }, { k = "level", op = "<", n = 31, frac = 0.92 }, { k = "turnedin", q = 1140 }, { k = "turnedin", neg = true, q = 1167 } },
+					goals = {
+						{ t = "accept", quest = 1167, title = "The Tower of Althalaxx", npc = 3663, npcName = "Delgren the Purifier", minLevel = 13, qlvl = 28, pre = { 1140 }, preTitles = { [1140] = "The Tower of Althalaxx" }, map = 1440, x = 26.2, y = 38.7, z = 4.8, f = "e" },
+					},
+				},
+				{
+					title = "From {area:415} to {area:442}",
+					when = { { k = "onquest", q = { 1167 } }, { k = "taxi", name = "Auberdine", node = 26 }, { k = "level", op = ">=", n = 31 } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "{area:415} flight master", map = 1440, x = 34.5, y = 48.02, f = "e" },
+						{ t = "fly", location = "Auberdine", node = 26, area = 442 },
+					},
+				},
+				{
+					title = "The road north from {area:413}",
+					note = "Follow the road past the post and learn the flight path on the way to the tower.",
+					when = { { k = "onquest", q = { 1167 } }, { k = "taxi", neg = true, name = "Auberdine", node = 26 }, { k = "level", op = ">=", n = 31 } },
+					goals = {
+						{ t = "enter", location = "Darkshore", area = 148 },
+						{ t = "getfp", npc = 3841, npcName = "Caylais Moonfeather", location = "Auberdine", node = 26, area = 442, map = 1439, x = 36.34, y = 45.58, z = 16.1, f = "e" },
+					},
+				},
+				{
+					title = "{npc:3661} by the tower",
+					when = { { k = "onquest", q = { 1167 } }, { k = "level", op = ">=", n = 31 } },
+					goals = {
+						{ t = "turnin", quest = 1167, title = "The Tower of Althalaxx", npc = 3661, npcName = "Balthule Shadowstrike", map = 1439, x = 54.97, y = 24.89, z = 34.6, f = "e" },
+						{ t = "accept", quest = 1143, title = "The Tower of Althalaxx", npc = 3661, npcName = "Balthule Shadowstrike", minLevel = 13, qlvl = 31, pre = { 1167 }, preTitles = { [1167] = "The Tower of Althalaxx" }, map = 1439, x = 54.97, y = 24.89, z = 34.6, f = "e" },
+					},
+				},
+				{
+					title = "Up the tower stairs",
+					note = "Clear each landing from below. Pull the Voidcallers separately. If you can't split the top floor, skip {npc:3660} and head back out.",
+					when = { { k = "level", op = ">=", n = 31 }, { k = "onquest", q = { 1143 } } },
+					goals = {
+						{ t = "collect", quest = 1143, title = "The Tower of Althalaxx", npc = 3660, npcName = "Athrikus Narassin", item = 5383, itemName = "Athrikus Narassin's Head", count = 1, oi = 1, map = 1439, x = 56.02, y = 26.33, f = "e" },
+					},
+				},
+				{
+					title = "{npc:3661} with the head",
+					when = { { k = "complete", q = 1143 } },
+					goals = {
+						{ t = "turnin", quest = 1143, title = "The Tower of Althalaxx", npc = 3661, npcName = "Balthule Shadowstrike", map = 1439, x = 54.97, y = 24.89, z = 34.6, f = "e" },
+						{ t = "accept", quest = 981, title = "The Tower of Althalaxx", npc = 3661, npcName = "Balthule Shadowstrike", minLevel = 13, qlvl = 31, pre = { 1143 }, preTitles = { [1143] = "The Tower of Althalaxx" }, map = 1439, x = 54.97, y = 24.89, z = 34.6, f = "e" },
+					},
+				},
+				{
+					title = "Home after the tower",
+					when = { { k = "zone", name = "Darkshore", area = 148 }, { k = "bound", name = "Astranaar", area = 415 }, { k = "has", n = 1, item = 6948 }, { k = "cooldown", neg = true, item = 6948 } },
+					goals = {
+						{ t = "hearth", location = "Astranaar", area = 415 },
+					},
+				},
+				{
+					title = "{area:415} from the tower if you can't hearth",
+					when = { { k = "zone", name = "Darkshore", area = 148 } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "{area:442} flight master", map = 1439, x = 36.4, y = 45.62, f = "e" },
+						{ t = "fly", location = "Astranaar", node = 28, area = 415 },
+					},
+				},
+				{
+					title = "{npc:3663} with the news",
+					when = { { k = "onquest", q = { 981 } } },
+					goals = {
+						{ t = "turnin", quest = 981, title = "The Tower of Althalaxx", npc = 3663, npcName = "Delgren the Purifier", map = 1440, x = 26.2, y = 38.7, z = 4.8, f = "e" },
+					},
+				},
+				{
+					title = "The flight to the peak from {area:415}",
+					when = { { k = "onquest", neg = true, q = { 1095 } }, { k = "taxi", name = "Stonetalon Peak", node = 33 } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "{area:415} flight master", map = 1440, x = 34.5, y = 48.02, f = "e" },
+						{ t = "fly", location = "Stonetalon Peak", node = 33, area = 467 },
+					},
+				},
+				{
+					title = "{area:1276} to Stonetalon",
+					when = { { k = "zone", name = "Ashenvale", area = 331 } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "{area:1276}", map = 1440, x = 42.34, y = 70.96, f = "e" },
+						{ t = "enter", location = "Stonetalon Mountains", area = 406 },
+					},
+				},
+				{
+					title = "Ziz above the logging camp",
+					when = { { k = "onquest", q = { 1095 } } },
+					goals = {
+						{ t = "turnin", quest = 1095, title = "Further Instructions", npc = 4201, npcName = "Ziz Fizziks", map = 1442, x = 58.99, y = 62.6, z = 23.3, f = "e" },
+						{ t = "accept", quest = 1096, title = "Gerenzo Wrenchwhistle", npc = 4201, npcName = "Ziz Fizziks", minLevel = 16, qlvl = 27, pre = { 1095 }, preTitles = { [1095] = "Further Instructions" }, map = 1442, x = 58.99, y = 62.6, z = 23.3, f = "e" },
+					},
+				},
+				{
+					title = "{npc:4202} at the mill",
+					note = "Approach from the west. Stay away from the {npc:2676}. Skip {npc:4202} if the way up is blocked.",
+					when = { { k = "onquest", q = { 1096 } } },
+					goals = {
+						{ t = "collect", quest = 1096, title = "Gerenzo Wrenchwhistle", npc = 4202, npcName = "Gerenzo Wrenchwhistle", item = 5736, itemName = "Gerenzo's Mechanical Arm", count = 1, oi = 1, map = 1442, x = 62.68, y = 40.18, f = "e", spots = { { x = 62.68, y = 40.18, r = 39, n = 2 }, { x = 64.5, y = 40.3, r = 15, n = 1, alt = true } }, lvl = 27 },
+					},
+				},
+				{
+					title = "Ziz on the road to the {area:465}",
+					when = { { k = "complete", q = 1096 } },
+					goals = {
+						{ t = "turnin", quest = 1096, title = "Gerenzo Wrenchwhistle", npc = 4201, npcName = "Ziz Fizziks", map = 1442, x = 58.99, y = 62.6, z = 23.3, f = "e" },
 					},
 				},
 				{
 					title = "{area:465}",
 					via = true,
 					goals = {
+						{ t = "goto", text = "{area:405} pass", map = 1442, x = 30.21, y = 75.61, f = "e" },
 						{ t = "enter", location = "Desolace", area = 405 },
 					},
 				},
 				{
 					title = "{area:608}",
-					note = "Take the westbound road north of the Crossroads into Stonetalon. Cross the {area:465} to the southwest pass into {area:405}.",
 					goals = {
 						{ t = "getfp", npc = 6706, npcName = "Baritanas Skyriver", location = "Nijel's Point", node = 37, area = 608, map = 1443, x = 64.66, y = 10.54, z = 193.6, f = "e" },
+						{ t = "accept", quest = 1437, title = "Vahlarriel's Search", npc = 5642, npcName = "Vahlarriel Demonslayer", minLevel = 30, qlvl = 33, map = 1443, x = 66.44, y = 11.82, z = 164.2, f = "e" },
+					},
+				},
+				{
+					title = "{npc:5638} at {area:608}",
+					when = { { k = "onquest", q = { 1453 } } },
+					goals = {
 						{ t = "turnin", quest = 1453, title = "Reclaimers' Business in Desolace", npc = 5638, npcName = "Kreldig Ungor", map = 1443, x = 66.2, y = 9.63, z = 166.8, f = "e" },
+					},
+				},
+				{
+					title = "The wreck and the satyrs",
+					when = { { k = "turnedin", q = 1453 } },
+					goals = {
 						{ t = "accept", quest = 1454, title = "The Karnitol Shipwreck", npc = 5638, npcName = "Kreldig Ungor", minLevel = 30, qlvl = 39, pre = { 1453 }, preTitles = { [1453] = "Reclaimers' Business in Desolace" }, map = 1443, x = 66.2, y = 9.63, z = 166.8, f = "e" },
 						{ t = "accept", quest = 1458, title = "Reagents for Reclaimers Inc.", npc = 5638, npcName = "Kreldig Ungor", minLevel = 30, qlvl = 33, pre = { 1453 }, preTitles = { [1453] = "Reclaimers' Business in Desolace" }, map = 1443, x = 66.2, y = 9.63, z = 166.8, f = "e" },
-						{ t = "accept", quest = 1437, title = "Vahlarriel's Search", npc = 5642, npcName = "Vahlarriel Demonslayer", minLevel = 30, qlvl = 33, map = 1443, x = 66.44, y = 11.82, z = 164.2, f = "e" },
-						{ t = "accept", quest = 1387, title = "Centaur Bounty", npc = 5752, npcName = "Corporal Melkins", minLevel = 30, qlvl = 31, map = 1443, x = 66.74, y = 10.87, z = 163.3, f = "e" },
-						{ t = "accept", quest = 93224, title = "Carved Centaur Totems", npc = 5396, npcName = "Captain Pentigast", minLevel = 30, qlvl = 40, closedBy = { 93225 }, endNpcs = { 5396 }, xp = 2350, preTitles = { [93225] = "Carved Centaur Totems" }, map = 1443, x = 66.66, y = 10.93, z = 163.1, f = "e" },
+					},
+				},
+				{
+					title = "{area:603} satyrs",
+					note = "Loot both claws and blood on the north edge of {area:603}. Skip any missing drops after one circuit.",
+					only = { factions = { "Alliance" } },
+					when = { { k = "onquest", q = { 1458 } } },
+					goals = {
+						{ t = "collect", quest = 1458, title = "Reagents for Reclaimers Inc.", npc = 4670, npcName = "Hatefury Rogue", item = 6246, itemName = "Hatefury Claw", count = 10, oi = 1, map = 1443, x = 73.81, y = 16.77, f = "e", spots = { { x = 73.81, y = 16.77, r = 137, n = 4, lvl = 32 }, { x = 74.69, y = 12.46, r = 39 }, { x = 76.7, y = 14.9, r = 15, n = 1, lvl = 32 }, { x = 74.9, y = 23.5, r = 83, n = 4, lvl = 32 }, { x = 79.1, y = 20, r = 55, n = 2, lvl = 32 }, { x = 75.92, y = 28.45, r = 56, alt = true } } },
+						{ t = "collect", quest = 1458, title = "Reagents for Reclaimers Inc.", npc = 4670, npcName = "Hatefury Rogue", item = 6247, itemName = "Hatefury Horn", count = 10, oi = 2, map = 1443, x = 73.81, y = 16.77, f = "e", spots = { { x = 73.81, y = 16.77, r = 137, n = 4 }, { x = 76.7, y = 14.9, r = 15, n = 1 }, { x = 74.9, y = 23.5, r = 83, n = 4 }, { x = 79.1, y = 20, r = 55, n = 2 }, { x = 73.7, y = 10.4, r = 42, n = 3, alt = true } }, lvl = 32 },
 					},
 				},
 				{
 					title = "The stranded wagon",
+					only = { factions = { "Alliance" } },
 					goals = {
 						{ t = "turnin", quest = 1437, title = "Vahlarriel's Search", object = 50961, objName = "Malem Chest", map = 1443, x = 56.52, y = 17.84, z = 88.7, f = "e" },
 						{ t = "accept", quest = 1465, title = "Vahlarriel's Search", object = 50961, objName = "Malem Chest", minLevel = 30, qlvl = 33, pre = { 1437 }, preTitles = { [1437] = "Vahlarriel's Search" }, map = 1443, x = 56.52, y = 17.84, z = 88.7, f = "e" },
 					},
 				},
 				{
-					title = "{area:603} satyrs",
+					title = "The wagon report",
 					goals = {
-						{ t = "collect", quest = 1458, title = "Reagents for Reclaimers Inc.", item = 6246, itemName = "Hatefury Claw", count = 10, oi = 1, map = 1443, x = 70.11, y = 15.58, z = 113.6, f = "e", spots = { { x = 70.7, y = 15.7, z = 113.6, r = 40, n = 3 }, { x = 72.4, y = 18.2, z = 89.7, r = 70, n = 9 }, { x = 74.5, y = 16.3, z = 93.3, r = 40, n = 3 }, { x = 73.5, y = 13.7, z = 132.9, r = 65, n = 5 }, { x = 74.69, y = 12.46, z = 143, r = 39, n = 4 }, { x = 73.34, y = 9.06, z = 175.1, r = 15, n = 1, lvl = 32 }, { x = 77, y = 16.7, z = 106.5, r = 58, n = 8 }, { x = 79.2, y = 15.5, z = 91.5, r = 56, n = 6 }, { x = 80.5, y = 17, z = 93.9, r = 40, n = 2 }, { x = 79, y = 19, z = 106.7, r = 43, n = 4 }, { x = 78.6, y = 21.9, z = 99.6, r = 48, n = 8 }, { x = 78.9, y = 24.6, z = 96.9, r = 40, n = 1, lvl = 32 }, { x = 76.7, y = 24.1, z = 89.5, r = 60, n = 6 }, { x = 74.1, y = 24.2, z = 89.9, r = 56, n = 6 }, { x = 73.5, y = 21.6, z = 91.5, r = 55, n = 6 }, { x = 76, y = 20.1, z = 116, r = 61, n = 7 }, { x = 76.5, y = 29, z = 91.7, r = 40, n = 3 }, { x = 75.3, y = 26.8, z = 96.9, r = 40, n = 5, alt = true }, { x = 77.8, y = 26.3, z = 89.3, r = 40, n = 2, alt = true } }, spread = true, lvl = 33, fromNpcs = { { npc = 4674, npcName = "Hatefury Shadowstalker" }, { npc = 4670, npcName = "Hatefury Rogue" }, { npc = 4671, npcName = "Hatefury Trickster" }, { npc = 4672, npcName = "Hatefury Felsworn" }, { npc = 4673, npcName = "Hatefury Betrayer" }, { npc = 4675, npcName = "Hatefury Hellcaller" }, { npc = 14225, npcName = "Prince Kellen" } }, fromNpcsAt = "2,5,1,6,4,3,7;6,2,4,5,3,1,7;6,2,4,5,3,1,7;5,3,4,1,6,2,7;6,4,5,3,2,1,7;2,6,4,5,3,1,7;4,1,2,3,5,6,7;1,3,4,5,6,2,7;4,5,6,3,2,1,7;3,2,6,4,5,1,7;5,6,2,3,1,7,4;3,6,4,5,2,1,7;1,6,2,5,4,3,7;2,3,4,6,5,1,7;4,2,3,5,6,1,7;3,4,5,1,6,2,7;3,4,1,6,5,2,7;4,1,5,6,3,2,7;3,5,6,4,2,1,7" },
-						{ t = "collect", quest = 1458, title = "Reagents for Reclaimers Inc.", item = 6247, itemName = "Hatefury Horn", count = 10, oi = 2, map = 1443, x = 70.11, y = 15.58, z = 113.6, f = "e", spots = { { x = 70.7, y = 15.7, z = 113.6, r = 40, n = 3 }, { x = 72.4, y = 18.2, z = 89.7, r = 70, n = 9 }, { x = 74.5, y = 16.3, z = 93.3, r = 40, n = 3 }, { x = 73.5, y = 13.7, z = 132.9, r = 65, n = 5 }, { x = 73.45, y = 9.06, z = 175.1, r = 31, n = 1, lvl = 32 }, { x = 77, y = 16.7, z = 106.5, r = 58, n = 8 }, { x = 79.2, y = 15.5, z = 91.5, r = 56, n = 6 }, { x = 80.5, y = 17, z = 93.9, r = 40, n = 2 }, { x = 79, y = 19, z = 106.7, r = 43, n = 4 }, { x = 78.6, y = 21.9, z = 99.6, r = 48, n = 8 }, { x = 78.9, y = 24.6, z = 96.9, r = 40, n = 1, lvl = 32 }, { x = 76.7, y = 24.1, z = 89.5, r = 60, n = 6 }, { x = 74.1, y = 24.2, z = 89.9, r = 56, n = 6 }, { x = 73.5, y = 21.6, z = 91.5, r = 55, n = 6 }, { x = 76, y = 20.1, z = 116, r = 61, n = 7 }, { x = 76.5, y = 29, z = 91.7, r = 40, n = 3 }, { x = 75.3, y = 26.8, z = 96.9, r = 40, n = 5, alt = true }, { x = 77.8, y = 26.3, z = 89.3, r = 40, n = 2, alt = true } }, spread = true, lvl = 33, fromNpcs = { { npc = 4674, npcName = "Hatefury Shadowstalker" }, { npc = 4670, npcName = "Hatefury Rogue" }, { npc = 4671, npcName = "Hatefury Trickster" }, { npc = 4672, npcName = "Hatefury Felsworn" }, { npc = 4673, npcName = "Hatefury Betrayer" }, { npc = 4675, npcName = "Hatefury Hellcaller" }, { npc = 14225, npcName = "Prince Kellen" } }, fromNpcsAt = "2,5,1,6,4,3,7;6,2,4,5,3,1,7;6,2,4,5,3,1,7;5,3,4,1,6,2,7;2,6,4,5,3,1,7;4,1,2,3,5,6,7;1,3,4,5,6,2,7;4,5,6,3,2,1,7;3,2,6,4,5,1,7;5,6,2,3,1,7,4;3,6,4,5,2,1,7;1,6,2,5,4,3,7;2,3,4,6,5,1,7;4,2,3,5,6,1,7;3,4,5,1,6,2,7;3,4,1,6,5,2,7;4,1,5,6,3,2,7;3,5,6,4,2,1,7" },
+						{ t = "turnin", quest = 1465, title = "Vahlarriel's Search", npc = 5642, npcName = "Vahlarriel Demonslayer", map = 1443, x = 66.44, y = 11.82, z = 164.2, f = "e" },
+						{ t = "accept", quest = 97284, title = "Vahlarriel's Vengeance", npc = 5642, npcName = "Vahlarriel Demonslayer", minLevel = 30, qlvl = 33, pre = { 1465 }, preTitles = { [1465] = "Vahlarriel's Search" }, map = 1443, x = 66.44, y = 11.82, z = 164.2, f = "e" },
 					},
 				},
 				{
-					title = "{area:608}",
+					title = "{npc:5642}'s request for {npc:5644}",
+					only = { factions = { "Alliance" } },
+					when = { { k = "level", op = ">=", n = 31 }, { k = "turnedin", q = 1465 }, { k = "turnedin", neg = true, q = 1438 }, { k = "onquest", neg = true, q = { 1438 } } },
 					goals = {
-						{ t = "turnin", quest = 1465, title = "Vahlarriel's Search", npc = 5642, npcName = "Vahlarriel Demonslayer", map = 1443, x = 66.44, y = 11.82, z = 164.2, f = "e" },
 						{ t = "accept", quest = 1438, title = "Vahlarriel's Search", npc = 5642, npcName = "Vahlarriel Demonslayer", minLevel = 30, qlvl = 33, pre = { 1465 }, preTitles = { [1465] = "Vahlarriel's Search" }, map = 1443, x = 66.44, y = 11.82, z = 164.2, f = "e" },
-						{ t = "accept", quest = 97284, title = "Vahlarriel's Vengeance", npc = 5642, npcName = "Vahlarriel Demonslayer", minLevel = 30, qlvl = 33, pre = { 1465 }, preTitles = { [1465] = "Vahlarriel's Search" }, map = 1443, x = 66.44, y = 11.82, z = 164.2, f = "e" },
+					},
+				},
+				{
+					title = "The first reagents",
+					when = { { k = "complete", q = 1458 } },
+					goals = {
 						{ t = "turnin", quest = 1458, title = "Reagents for Reclaimers Inc.", npc = 5638, npcName = "Kreldig Ungor", map = 1443, x = 66.2, y = 9.63, z = 166.8, f = "e" },
 						{ t = "accept", quest = 1459, title = "Reagents for Reclaimers Inc.", npc = 5638, npcName = "Kreldig Ungor", minLevel = 30, qlvl = 35, pre = { 1458 }, preTitles = { [1458] = "Reagents for Reclaimers Inc." }, map = 1443, x = 66.2, y = 9.63, z = 166.8, f = "e" },
 					},
 				},
 				{
-					title = "Venom and hides on the way through {area:405}",
-					along = "reagents",
+					title = "Centaurs south of {area:608}",
 					goals = {
-						{ t = "collect", quest = 1459, title = "Reagents for Reclaimers Inc.", npc = 4696, npcName = "Scorpashi Snapper", item = 6248, itemName = "Scorpashi Venom", count = 7, oi = 1, map = 1443, x = 62.51, y = 14.73, f = "e", spots = { { x = 60.51, y = 14.84, r = 37 }, { x = 63.18, y = 17.64, r = 39, n = 2, lvl = 31 }, { x = 64.9, y = 21.6, r = 67, n = 3, lvl = 31 }, { x = 66, y = 26.6, r = 98, n = 7, lvl = 31 }, { x = 69.72, y = 26.58, r = 33, n = 1, lvl = 31 }, { x = 72.11, y = 28.33, r = 15, n = 1, lvl = 31 }, { x = 74, y = 32.2, r = 70, n = 5, lvl = 31 }, { x = 80.1, y = 36.4, r = 55, n = 2, lvl = 31 }, { x = 64.2, y = 36.1, r = 60, n = 3, lvl = 31 }, { x = 61.48, y = 29.23, r = 43, n = 1, lvl = 31 }, { x = 58.8, y = 27.1, r = 31, n = 1, lvl = 31 }, { x = 60.61, y = 22.05, r = 27 }, { x = 54.3, y = 20.4, r = 55, n = 2, lvl = 31 }, { x = 58, y = 10.7, r = 56, n = 3, lvl = 31 }, { x = 51.1, y = 7.4, r = 60, n = 3, lvl = 31 }, { x = 68.3, y = 18.5, r = 55, n = 2, lvl = 31 }, { x = 71.17, y = 56.16, r = 20 }, { x = 70.51, y = 62.54, r = 55 }, { x = 67.33, y = 66.46, r = 20 }, { x = 63.83, y = 64.04, r = 28, n = 1, lvl = 31 }, { x = 59.43, y = 64.26, r = 24, n = 1, lvl = 31 }, { x = 56, y = 64.7, r = 55, n = 1, lvl = 31 }, { x = 53.2, y = 68.9, r = 55, n = 1, lvl = 31 }, { x = 57.7, y = 19.4, r = 55, n = 1, alt = true, lvl = 31 }, { x = 55.1, y = 14.4, r = 55, n = 2, alt = true, lvl = 31 }, { x = 54.6, y = 6.9, r = 55, n = 1, alt = true, lvl = 31 }, { x = 52.2, y = 11.3, r = 55, n = 1, alt = true, lvl = 31 }, { x = 59.9, y = 33.5, r = 55, n = 1, alt = true, lvl = 31 }, { x = 72.1, y = 35.3, r = 37, alt = true }, { x = 77.3, y = 34.7, r = 71, n = 4, alt = true, lvl = 31 }, { x = 37.44, y = 73.61, r = 24, alt = true } }, spread = true },
-						{ t = "collect", quest = 1459, title = "Reagents for Reclaimers Inc.", npc = 4700, npcName = "Aged Kodo", item = 6249, itemName = "Aged Kodo Hide", count = 3, oi = 2, map = 1443, x = 58.93, y = 34.32, f = "e", spots = { { x = 58.5, y = 34.5, r = 40, n = 3, lvl = 35 }, { x = 49.4, y = 40.6, r = 40, n = 3, lvl = 35 }, { x = 51.2, y = 56.4, r = 40, n = 2, lvl = 35 }, { x = 53.1, y = 57.1, r = 40, n = 2, lvl = 35 }, { x = 51.5, y = 60.9, r = 40, n = 2, lvl = 35 }, { x = 48.3, y = 60.3, r = 40, n = 1, lvl = 35 }, { x = 57.8, y = 71.1, r = 40, n = 1, lvl = 35 }, { x = 56.8, y = 82.5, r = 40, n = 2, lvl = 35 }, { x = 44.8, y = 19.3, r = 40, n = 2, lvl = 35 }, { x = 59.69, y = 28.1, r = 49, alt = true }, { x = 52.1, y = 35.06, r = 36, alt = true }, { x = 43.59, y = 34.9, r = 40, alt = true }, { x = 60.72, y = 60.97, r = 27, alt = true }, { x = 66.39, y = 65.37, r = 45, alt = true } }, spread = true },
+						{ t = "accept", quest = 93224, title = "Carved Centaur Totems", npc = 5396, npcName = "Captain Pentigast", minLevel = 30, qlvl = 40, closedBy = { 93225 }, endNpcs = { 5396 }, xp = 2350, preTitles = { [93225] = "Carved Centaur Totems" }, map = 1443, x = 66.66, y = 10.93, z = 163.1, f = "e" },
 					},
 				},
 				{
-					title = "{area:2405}",
+					title = "Scorpashi on the eastern trail",
+					note = "Loot the Snappers along the ridge. Leave the kodos for the return from the jungle.",
+					only = { factions = { "Alliance" } },
+					when = { { k = "onquest", q = { 1459 } } },
 					goals = {
-						{ t = "accept", quest = 5741, title = "Sceptre of Light", npc = 11863, npcName = "Azore Aldamort", minLevel = 30, qlvl = 33, map = 1443, x = 38.88, y = 27.16, z = 75.5, f = "e" },
+						{ t = "collect", quest = 1459, title = "Reagents for Reclaimers Inc.", npc = 4696, npcName = "Scorpashi Snapper", item = 6248, itemName = "Scorpashi Venom", count = 7, oi = 1, map = 1443, x = 73.91, y = 31.35, f = "e", spots = { { x = 74.91, y = 33.81, r = 74, n = 3, lvl = 31 }, { x = 72.1, y = 35.3, r = 37 }, { x = 72.11, y = 28.33, r = 15, n = 1, lvl = 31 }, { x = 69.72, y = 26.58, r = 33, n = 1, lvl = 31 }, { x = 64.9, y = 21.6, r = 67, n = 3, lvl = 31 }, { x = 63.18, y = 17.64, r = 39, n = 2, lvl = 31 }, { x = 60.51, y = 14.84, r = 37 }, { x = 60.61, y = 22.05, r = 27 }, { x = 58.8, y = 27.1, r = 31, n = 1, lvl = 31 }, { x = 61.48, y = 29.23, r = 43, n = 1, lvl = 31 }, { x = 64.2, y = 36.1, r = 60, n = 3, lvl = 31 }, { x = 80.1, y = 36.4, r = 55, n = 2, alt = true, lvl = 31 }, { x = 66, y = 26.6, r = 98, n = 7, alt = true, lvl = 31 }, { x = 68.3, y = 18.5, r = 55, n = 2, alt = true, lvl = 31 }, { x = 59.9, y = 33.5, r = 55, n = 1, alt = true, lvl = 31 }, { x = 71.17, y = 56.16, r = 20, alt = true }, { x = 57.7, y = 19.4, r = 55, n = 1, alt = true, lvl = 31 }, { x = 54.3, y = 20.4, r = 55, n = 2, alt = true, lvl = 31 }, { x = 58, y = 10.7, r = 56, n = 3, alt = true, lvl = 31 }, { x = 70.51, y = 62.54, r = 55, alt = true }, { x = 55.1, y = 14.4, r = 55, n = 2, alt = true, lvl = 31 }, { x = 64.1, y = 63.8, r = 55, n = 1, alt = true, lvl = 31 }, { x = 67.33, y = 66.46, r = 20, alt = true }, { x = 54.6, y = 6.9, r = 55, n = 1, alt = true, lvl = 31 }, { x = 52.2, y = 11.3, r = 55, n = 1, alt = true, lvl = 31 }, { x = 59.5, y = 64.2, r = 55, n = 1, alt = true, lvl = 31 }, { x = 51.1, y = 7.4, r = 60, n = 3, alt = true, lvl = 31 }, { x = 56, y = 64.7, r = 55, n = 1, alt = true, lvl = 31 }, { x = 53.2, y = 68.9, r = 55, n = 1, alt = true, lvl = 31 }, { x = 37.44, y = 73.61, r = 24, alt = true } }, spread = true },
+					},
+				},
+				{
+					title = "{area:609}",
+					note = "Stay on the east edge. Leave after one circuit even if short on totems. Avoid Magram territory.",
+					goals = {
+						{ t = "collect", quest = 93224, title = "Carved Centaur Totems", npc = 4632, npcName = "Kolkar Centaur", item = 254432, itemName = "Carved Centaur Totem", count = 5, oi = 1, map = 1443, x = 69.35, y = 42.54, f = "e", spots = { { x = 69.35, y = 42.54, r = 55, n = 3, lvl = 31 }, { x = 69, y = 47.4, r = 23, n = 2, lvl = 31 }, { x = 68.9, y = 51.6, r = 24, n = 2, alt = true, lvl = 31 }, { x = 73.77, y = 49.75, r = 49, alt = true }, { x = 69.67, y = 69.63, r = 67, alt = true }, { x = 65.86, y = 71.32, r = 37, alt = true }, { x = 73.32, y = 72.37, r = 16, alt = true }, { x = 70.84, y = 73.28, r = 53, alt = true }, { x = 67.81, y = 74.82, r = 71, alt = true }, { x = 69.57, y = 77.59, r = 15, alt = true }, { x = 35.93, y = 61.13, r = 27, alt = true }, { x = 34.75, y = 57.05, r = 100, alt = true } } },
 					},
 				},
 				{
 					title = "The wreck on the western shore",
+					only = { factions = { "Alliance" } },
+					when = { { k = "onquest", q = { 1454 } } },
 					goals = {
 						{ t = "turnin", quest = 1454, title = "The Karnitol Shipwreck", object = 35251, objName = "Karnitol's Chest", map = 1443, x = 36.11, y = 30.45, z = 2.8, f = "e" },
 						{ t = "accept", quest = 1455, title = "The Karnitol Shipwreck", object = 35251, objName = "Karnitol's Chest", minLevel = 30, qlvl = 39, pre = { 1454 }, preTitles = { [1454] = "The Karnitol Shipwreck" }, map = 1443, x = 36.11, y = 30.45, z = 2.8, f = "e" },
 					},
 				},
 				{
-					title = "Burning Blade patrols",
-					along = "vengeance",
+					title = "{npc:11863} by the wreck",
+					note = "Leave the seer until 32. The tower is on the way to the kodos on your return.",
+					only = { factions = { "Alliance" } },
+					when = { { k = "level", op = ">=", n = 31 } },
 					goals = {
-						{ t = "kill", quest = 97284, title = "Vahlarriel's Vengeance", target = "Burning Blade Augur", npc = 4663, count = 4, oi = 1, map = 1443, x = 52.08, y = 28.86, z = 126.4, f = "e", spots = { { x = 52.6, y = 29.6, z = 126.5, r = 33, n = 3 }, { x = 54, y = 27.9, z = 127.6, r = 15, n = 1 }, { x = 52.9, y = 32.3, z = 94.4, r = 15, n = 1 }, { x = 55.2, y = 30.1, z = 153.5, r = 15, n = 1 }, { x = 56.8, y = 30, z = 117.6, r = 15, n = 1 }, { x = 56.8, y = 27.2, z = 110.6, r = 39, n = 3 }, { x = 56.2, y = 23.1, z = 102.3, r = 84, n = 10 } }, lvl = 31 },
-						{ t = "kill", quest = 97284, title = "Vahlarriel's Vengeance", target = "Burning Blade Reaver", npc = 4664, count = 4, oi = 2, map = 1443, x = 52.29, y = 28.22, z = 126.5, f = "e", spots = { { x = 54, y = 30.4, z = 127.4, r = 15, n = 1 }, { x = 52.5, y = 32.5, z = 115.8, r = 15, n = 2 }, { x = 55.9, y = 29.3, z = 129.4, r = 40, n = 4 }, { x = 57.3, y = 26, z = 125.8, r = 23, n = 3 }, { x = 56.4, y = 21.6, z = 105.5, r = 15, n = 1 }, { x = 52.3, y = 28.2, z = 126.5, r = 15, n = 1, alt = true } }, lvl = 31 },
-						{ t = "kill", quest = 97284, title = "Vahlarriel's Vengeance", target = "Burning Blade Adept", npc = 4665, count = 4, oi = 3, map = 1443, x = 52.34, y = 28.87, z = 128.5, f = "e", spots = { { x = 52.6, y = 28.7, z = 128.5, r = 47, n = 5, lvl = 32 }, { x = 54.5, y = 30, z = 128.7, r = 15, n = 1, lvl = 32 }, { x = 54.8, y = 26.5, z = 139.6, r = 56, n = 6, lvl = 32 }, { x = 56.1, y = 31.3, z = 107.7, r = 15, n = 2, lvl = 32 }, { x = 55.22, y = 22.34, r = 39 }, { x = 57.5, y = 28.7, z = 108.1, r = 15, n = 1, alt = true, lvl = 32 }, { x = 56.5, y = 21.4, z = 105.2, r = 15, n = 1, alt = true, lvl = 32 } } },
-						{ t = "kill", quest = 97284, title = "Vahlarriel's Vengeance", target = "Burning Blade Felsworn", npc = 4666, count = 4, oi = 4, map = 1443, x = 52.47, y = 28.41, z = 128.5, f = "e", spots = { { x = 53.1, y = 29.1, z = 128.5, r = 36, n = 4 }, { x = 55.2, y = 27.6, z = 139.5, r = 57, n = 7 }, { x = 55.3, y = 30.3, z = 147, r = 15, n = 2 }, { x = 55.7, y = 25.3, z = 127.7, r = 28, n = 4 }, { x = 54.4, y = 33.2, z = 94.9, r = 15, n = 1, alt = true }, { x = 55.4, y = 21.3, z = 115.3, r = 15, n = 1, alt = true } }, lvl = 32 },
+						{ t = "accept", quest = 5741, title = "Sceptre of Light", npc = 11863, npcName = "Azore Aldamort", minLevel = 30, qlvl = 33, map = 1443, x = 38.88, y = 27.16, z = 75.5, f = "e" },
 					},
 				},
 				{
-					title = "{area:599}",
+					title = "The outer wall of {area:599}",
+					note = "Start with the outer patrols and pull one at a time. Avoid the elites and the buildings with named guards.",
+					only = { factions = { "Alliance" } },
+					when = { { k = "onquest", q = { 97284 } } },
 					goals = {
-						{ t = "collect", quest = 5741, title = "Sceptre of Light", item = 15750, itemName = "Sceptre of Light", count = 1, oi = 1, map = 1443, x = 55.17, y = 30.15, z = 153.6, f = "e", from = "Burning Blade Seer", fromKind = "npc", fromId = 13019, fromNpcs = { { npc = 13019, npcName = "Burning Blade Seer" } } },
+						{ t = "kill", quest = 97284, title = "Vahlarriel's Vengeance", target = "Burning Blade Augur", npc = 4663, count = 4, oi = 1, map = 1443, x = 56.65, y = 23.5, z = 102.3, f = "e", spots = { { x = 56.65, y = 23.5, z = 102.3, r = 108, n = 10 }, { x = 56.8, y = 27.2, z = 110.6, r = 39, n = 3 }, { x = 54, y = 27.9, z = 127.6, r = 15, n = 1 }, { x = 56.8, y = 30, z = 117.6, r = 15, n = 1 }, { x = 55.2, y = 30.1, z = 153.5, r = 15, n = 1 }, { x = 52.6, y = 29.6, z = 126.5, r = 33, n = 3 }, { x = 52.9, y = 32.3, z = 94.4, r = 15, n = 1 } }, lvl = 31 },
+						{ t = "kill", quest = 97284, title = "Vahlarriel's Vengeance", target = "Burning Blade Adept", npc = 4665, count = 4, oi = 3, map = 1443, x = 53.57, y = 26.28, z = 127.2, f = "e", spots = { { x = 54.94, y = 27.8, z = 139.6, r = 109, n = 9, lvl = 32 }, { x = 55.22, y = 22.34, r = 39 }, { x = 56.5, y = 21.4, z = 105.2, r = 15, n = 1, alt = true, lvl = 32 } } },
+						{ t = "kill", quest = 97284, title = "Vahlarriel's Vengeance", target = "Burning Blade Reaver", npc = 4664, count = 4, oi = 2, map = 1443, x = 55.14, y = 28.62, z = 130.5, f = "e", spots = { { x = 55.14, y = 28.62, z = 130.5, r = 80, n = 4 }, { x = 54, y = 30.4, z = 127.4, r = 15, n = 1 }, { x = 57.3, y = 26, z = 125.8, r = 23, n = 3 }, { x = 52.3, y = 28.2, z = 126.5, r = 15, n = 1, alt = true }, { x = 52.5, y = 32.5, z = 115.8, r = 15, n = 2, alt = true }, { x = 56.4, y = 21.6, z = 105.5, r = 15, n = 1, alt = true } }, lvl = 31 },
+						{ t = "kill", quest = 97284, title = "Vahlarriel's Vengeance", target = "Burning Blade Felsworn", npc = 4666, count = 4, oi = 4, map = 1443, x = 55.61, y = 28.64, z = 130.6, f = "e", spots = { { x = 55.61, y = 28.64, z = 130.6, r = 94, n = 7 }, { x = 55.3, y = 30.3, z = 147, r = 15, n = 2 }, { x = 55.7, y = 25.3, z = 127.7, r = 28, n = 4 }, { x = 53.1, y = 29.1, z = 128.5, r = 36, n = 4, alt = true }, { x = 54.4, y = 33.2, z = 94.9, r = 15, n = 1, alt = true }, { x = 55.4, y = 21.3, z = 115.3, r = 15, n = 1, alt = true } }, lvl = 32 },
+					},
+				},
+				{
+					title = "{npc:5644} in the main building",
+					note = "Use the path you cleared for {npc:5642}. Skip this if the room is crowded or a {npc:11876} is up. Leave Tyranis and the escort.",
+					only = { factions = { "Alliance" } },
+					when = { { k = "onquest", q = { 1438 } }, { k = "complete", q = 97284 }, { k = "level", op = ">=", n = 31 } },
+					goals = {
 						{ t = "turnin", quest = 1438, title = "Vahlarriel's Search", npc = 5644, npcName = "Dalinda Malem", map = 1443, x = 54.86, y = 26.13, z = 139.6, f = "e" },
-						{ t = "accept", quest = 1439, title = "Search for Tyranis", npc = 5644, npcName = "Dalinda Malem", minLevel = 30, qlvl = 33, pre = { 1438 }, preTitles = { [1438] = "Vahlarriel's Search" }, map = 1443, x = 54.86, y = 26.13, z = 139.6, f = "e" },
-						{ t = "collect", quest = 1439, title = "Search for Tyranis", item = 6767, itemName = "Tyranis' Pendant", count = 1, oi = 1, map = 1443, x = 53.01, y = 29.08, z = 128.5, f = "e", from = "Tyranis Malem", fromKind = "npc", fromId = 5643, fromNpcs = { { npc = 5643, npcName = "Tyranis Malem" } } },
-						{ t = "turnin", quest = 1439, title = "Search for Tyranis", npc = 5644, npcName = "Dalinda Malem", map = 1443, x = 54.86, y = 26.13, z = 139.6, f = "e" },
-						{ t = "accept", quest = 1440, title = "Return to Vahlarriel", npc = 5644, npcName = "Dalinda Malem", minLevel = 30, qlvl = 33, pre = { 1439 }, preTitles = { [1439] = "Search for Tyranis" }, map = 1443, x = 54.86, y = 26.13, z = 139.6, f = "e", escort = true },
 					},
 				},
 				{
-					title = "Finish {quest:97284}",
-					label = "vengeance",
+					title = "The seer in the tower",
+					note = "Clear the stairs first. Skip the sceptre if the seer won't come alone.",
+					when = { { k = "level", op = ">=", n = 32 }, { k = "onquest", q = { 5741 } } },
 					goals = {
-						{ t = "kill", quest = 97284, title = "Vahlarriel's Vengeance", target = "Burning Blade Augur", npc = 4663, count = 4, oi = 1, map = 1443, x = 54.66, y = 24.64, z = 130, f = "e", spots = { { x = 56.2, y = 23.1, z = 102.3, r = 84, n = 10 }, { x = 54, y = 27.9, z = 127.6, r = 15, n = 1 }, { x = 56.8, y = 27.2, z = 110.6, r = 39, n = 3 }, { x = 55.2, y = 30.1, z = 153.5, r = 15, n = 1 }, { x = 52.6, y = 29.6, z = 126.5, r = 33, n = 3 }, { x = 56.8, y = 30, z = 117.6, r = 15, n = 1 }, { x = 52.9, y = 32.3, z = 94.4, r = 15, n = 1 } }, lvl = 31 },
-						{ t = "kill", quest = 97284, title = "Vahlarriel's Vengeance", target = "Burning Blade Reaver", npc = 4664, count = 4, oi = 2, map = 1443, x = 56.86, y = 25.66, z = 119.7, f = "e", spots = { { x = 57.3, y = 26, z = 125.8, r = 23, n = 3 }, { x = 55.9, y = 29.3, z = 129.4, r = 40, n = 4 }, { x = 56.4, y = 21.6, z = 105.5, r = 15, n = 1 }, { x = 54, y = 30.4, z = 127.4, r = 15, n = 1 }, { x = 52.5, y = 32.5, z = 115.8, r = 15, n = 2 }, { x = 52.3, y = 28.2, z = 126.5, r = 15, n = 1, alt = true } }, lvl = 31 },
-						{ t = "kill", quest = 97284, title = "Vahlarriel's Vengeance", target = "Burning Blade Adept", npc = 4665, count = 4, oi = 3, map = 1443, x = 55.46, y = 26.15, z = 139.4, f = "e", spots = { { x = 54.8, y = 26.5, z = 139.6, r = 56, n = 6, lvl = 32 }, { x = 55.22, y = 22.34, r = 39 }, { x = 54.5, y = 30, z = 128.7, r = 15, n = 1, lvl = 32 }, { x = 52.6, y = 28.7, z = 128.5, r = 47, n = 5, lvl = 32 }, { x = 56.1, y = 31.3, z = 107.7, r = 15, n = 2, lvl = 32 }, { x = 57.5, y = 28.7, z = 108.1, r = 15, n = 1, alt = true, lvl = 32 }, { x = 56.5, y = 21.4, z = 105.2, r = 15, n = 1, alt = true, lvl = 32 } } },
-						{ t = "kill", quest = 97284, title = "Vahlarriel's Vengeance", target = "Burning Blade Felsworn", npc = 4666, count = 4, oi = 4, map = 1443, x = 55.7, y = 26.86, z = 139.4, f = "e", spots = { { x = 55.2, y = 27.6, z = 139.5, r = 57, n = 7 }, { x = 55.7, y = 25.3, z = 127.7, r = 28, n = 4 }, { x = 55.3, y = 30.3, z = 147, r = 15, n = 2 }, { x = 53.1, y = 29.1, z = 128.5, r = 36, n = 4 }, { x = 55.4, y = 21.3, z = 115.3, r = 15, n = 1, alt = true }, { x = 54.4, y = 33.2, z = 94.9, r = 15, n = 1, alt = true } }, lvl = 32 },
-					},
-				},
-				{
-					title = "Escort {npc:5644} from the fortress",
-					goals = {
-						{ t = "complete", quest = 1440, title = "Return to Vahlarriel", map = 1443, x = 58.27, y = 30.91, f = "e", escort = true, objs = { { text = "Rescue Dalinda Malem", count = 1 } } },
+						{ t = "collect", quest = 5741, title = "Sceptre of Light", npc = 13019, npcName = "Burning Blade Seer", item = 15750, itemName = "Sceptre of Light", count = 1, oi = 1, map = 1443, x = 55.17, y = 30.15, f = "e" },
 					},
 				},
 				{
 					title = "Return the sceptre to {npc:11863}",
+					only = { factions = { "Alliance" } },
+					when = { { k = "complete", q = 5741 } },
 					goals = {
 						{ t = "turnin", quest = 5741, title = "Sceptre of Light", npc = 11863, npcName = "Azore Aldamort", map = 1443, x = 38.88, y = 27.16, z = 75.5, f = "e" },
 					},
 				},
 				{
-					title = "Scorpashi on the way to the graveyard",
+					title = "The Burning Blade report",
+					when = { { k = "complete", q = 97284 } },
 					goals = {
-						{ t = "collect", quest = 1459, title = "Reagents for Reclaimers Inc.", npc = 4697, npcName = "Scorpashi Lasher", item = 6248, itemName = "Scorpashi Venom", count = 7, oi = 1, map = 1443, x = 40.39, y = 40.83, f = "e", spots = { { x = 40.39, y = 40.83, r = 91, n = 1 }, { x = 44, y = 47.9, r = 90, n = 3, alt = true }, { x = 41.8, y = 57.3, r = 89, n = 1, alt = true }, { x = 56.3, y = 47.1, r = 89, n = 2, alt = true }, { x = 59.4, y = 54.5, r = 89, n = 3, alt = true }, { x = 44.2, y = 73, r = 89, n = 2, alt = true }, { x = 37.5, y = 73.8, r = 89, n = 2, alt = true }, { x = 62.7, y = 48.3, r = 89, n = 1, alt = true }, { x = 65, y = 57.1, r = 89, n = 2, alt = true }, { x = 67.8, y = 68, r = 89, n = 1, alt = true }, { x = 71.1, y = 59.7, r = 150, n = 7, alt = true }, { x = 77.6, y = 44, r = 89, n = 1, alt = true } }, lvl = 35 },
-					},
-				},
-				{
-					title = "The campfire by the graveyard",
-					goals = {
-						{ t = "accept", quest = 79229, title = "Highway Robbery", object = 417353, objName = "Extinguished Campfire", minLevel = 30, qlvl = 40, map = 1443, x = 47.53, y = 54.6, f = "e" },
-					},
-				},
-				{
-					title = "Aged kodos below the campfire",
-					label = "reagents",
-					goals = {
-						{ t = "collect", quest = 1459, title = "Reagents for Reclaimers Inc.", npc = 4700, npcName = "Aged Kodo", item = 6249, itemName = "Aged Kodo Hide", count = 3, oi = 2, map = 1443, x = 50.51, y = 56.63, f = "e", spots = { { x = 50.51, y = 56.63, r = 72, n = 2, lvl = 35 }, { x = 53.1, y = 57.1, r = 40, n = 2, alt = true, lvl = 35 }, { x = 51.5, y = 60.9, r = 40, n = 2, alt = true, lvl = 35 }, { x = 48.3, y = 60.3, r = 40, n = 1, alt = true, lvl = 35 }, { x = 60.72, y = 60.97, r = 27, alt = true }, { x = 49.4, y = 40.6, r = 40, n = 3, alt = true, lvl = 35 }, { x = 57.8, y = 71.1, r = 40, n = 1, alt = true, lvl = 35 }, { x = 52.1, y = 35.06, r = 36, alt = true }, { x = 43.59, y = 34.9, r = 40, alt = true }, { x = 58.5, y = 34.5, r = 40, n = 3, alt = true, lvl = 35 }, { x = 66.39, y = 65.37, r = 45, alt = true }, { x = 56.8, y = 82.5, r = 40, n = 2, alt = true, lvl = 35 }, { x = 59.69, y = 28.1, r = 49, alt = true }, { x = 44.8, y = 19.3, r = 40, n = 2, alt = true, lvl = 35 } } },
-					},
-				},
-				{
-					title = "Scrabblescrew's camp",
-					goals = {
-						{ t = "accept", quest = 5561, title = "Kodo Roundup", npc = 11596, npcName = "Smeed Scrabblescrew", minLevel = 30, qlvl = 34, map = 1443, x = 60.86, y = 61.86, z = 61.4, f = "e" },
-					},
-				},
-				{
-					title = "Kodos at the graveyard",
-					note = "Lead each tamed kodo back to {npc:11596} and speak to it for credit.",
-					goals = {
-						{ t = "use", quest = 5561, title = "Kodo Roundup", item = 13892, itemName = "Kodo Kombobulator", oi = 1, map = 1443, x = 48.29, y = 60.25, z = 50.3, f = "e", fromNpcs = { { npc = 4700, npcName = "Aged Kodo" }, { npc = 4701, npcName = "Dying Kodo" }, { npc = 4702, npcName = "Ancient Kodo" } } },
-					},
-				},
-				{
-					title = "{npc:11596} at the camp",
-					goals = {
-						{ t = "turnin", quest = 5561, title = "Kodo Roundup", npc = 11596, npcName = "Smeed Scrabblescrew", map = 1443, x = 60.86, y = 61.86, z = 61.4, f = "e" },
-					},
-				},
-				{
-					title = "{npc:11438}'s hut",
-					goals = {
-						{ t = "turnin", quest = 79229, title = "Highway Robbery", npc = 11438, npcName = "Bibbly F'utzbuckle", map = 1443, x = 62.33, y = 38.99, z = 90.4, f = "e" },
-						{ t = "accept", quest = 79235, title = "On the Lam", npc = 11438, npcName = "Bibbly F'utzbuckle", minLevel = 30, qlvl = 40, pre = { 79229 }, preTitles = { [79229] = "Highway Robbery" }, map = 1443, x = 62.33, y = 38.99, z = 90.4, f = "e" },
-					},
-				},
-				{
-					title = "{area:609}",
-					goals = {
-						{ t = "collect", quest = 1387, title = "Centaur Bounty", item = 6067, itemName = "Centaur Ear", count = 15, oi = 1, map = 1443, x = 68.47, y = 38.82, z = 90.7, f = "e", spots = { { x = 69.7, y = 40, z = 89.6, r = 66, n = 6, lvl = 32 }, { x = 68.6, y = 41.2, z = 93.9, r = 40, n = 1, lvl = 31 }, { x = 68.8, y = 44, z = 91.3, r = 51, n = 5 }, { x = 71, y = 44.7, z = 91.6, r = 61, n = 8, lvl = 33 }, { x = 71.6, y = 41.9, z = 89.5, r = 40, n = 4, lvl = 33 }, { x = 72.6, y = 40.2, z = 91.1, r = 40, n = 2, lvl = 32 }, { x = 73.3, y = 43.1, z = 90.6, r = 54, n = 5, lvl = 33 }, { x = 73.83, y = 50.22, z = 91.8, r = 51, n = 6, lvl = 33 }, { x = 69.4, y = 47.9, z = 88.3, r = 40, n = 4, lvl = 32 }, { x = 68.6, y = 51.3, z = 92, r = 45, n = 4 }, { x = 73.5, y = 66.7, z = 90.7, r = 40, n = 3 }, { x = 75, y = 69.1, z = 89.9, r = 40, n = 3 }, { x = 76.1, y = 72.3, z = 97.1, r = 40, n = 2 }, { x = 76, y = 75.9, z = 103.2, r = 40, n = 1 }, { x = 72.8, y = 77.8, z = 90.8, r = 40, n = 1 }, { x = 71.1, y = 79.6, z = 88.1, r = 40, n = 2 }, { x = 69.1, y = 76.2, z = 91.6, r = 40, n = 2 }, { x = 70, y = 73.7, z = 88.6, r = 40, n = 2 }, { x = 68.8, y = 71.1, z = 93.7, r = 41, n = 3 }, { x = 67.2, y = 69.8, z = 91.1, r = 40, n = 3, lvl = 33 }, { x = 66.3, y = 71.5, z = 91.6, r = 49, n = 4 }, { x = 67, y = 74.4, z = 91.1, r = 59, n = 5 }, { x = 66.2, y = 79.3, z = 93.2, r = 40, n = 2 }, { x = 67.7, y = 82.1, z = 98.6, r = 47, n = 4 }, { x = 73.01, y = 73.24, z = 92.4, r = 39, n = 2 }, { x = 72.9, y = 72.9, z = 92.4, r = 40, n = 2 }, { x = 40.5, y = 87.1, z = 61.3, r = 40, n = 2 }, { x = 35, y = 89.2, z = 62.3, r = 41, n = 5 }, { x = 35, y = 80.6, z = 69.4, r = 51, n = 4 }, { x = 38.8, y = 96.2, z = 83.4, r = 53, n = 5 }, { x = 71.1, y = 49.7, z = 90.4, r = 56, n = 6, alt = true, lvl = 33 }, { x = 71.1, y = 68.2, z = 92.5, r = 52, n = 4, alt = true }, { x = 65.4, y = 76.5, z = 87.4, r = 49, n = 3, alt = true }, { x = 69.7, y = 81.7, z = 107.9, r = 40, n = 2, alt = true }, { x = 39.7, y = 84.3, z = 62.4, r = 62, n = 7, alt = true }, { x = 37.3, y = 80.9, z = 61.2, r = 59, n = 6, alt = true }, { x = 37.6, y = 84.4, z = 18.4, r = 40, n = 3, alt = true }, { x = 35.2, y = 82.8, z = 61.1, r = 44, n = 7, alt = true }, { x = 37.1, y = 86, z = 21.7, r = 43, n = 3, alt = true }, { x = 39.5, y = 89.9, z = 34.8, r = 54, n = 4, alt = true }, { x = 35, y = 85.1, z = 60.4, r = 44, n = 5, alt = true }, { x = 40.5, y = 92.9, z = 75.7, r = 40, n = 3, alt = true }, { x = 37, y = 89.4, z = 20.5, r = 40, n = 1, alt = true }, { x = 38.8, y = 93.6, z = 70.8, r = 49, n = 5, alt = true }, { x = 35.7, y = 91.1, z = 60.3, r = 40, n = 3, alt = true } }, spread = true, lvl = 34, fromNpcs = { { npc = 4633, npcName = "Kolkar Scout" }, { npc = 4632, npcName = "Kolkar Centaur" }, { npc = 4634, npcName = "Kolkar Mauler" }, { npc = 4635, npcName = "Kolkar Windchaser" }, { npc = 4636, npcName = "Kolkar Battle Lord" }, { npc = 4649, npcName = "Gelkis Windchaser" }, { npc = 4648, npcName = "Gelkis Stamper" }, { npc = 4640, npcName = "Magram Wrangler" }, { npc = 4641, npcName = "Magram Windchaser" }, { npc = 4647, npcName = "Gelkis Scout" }, { npc = 4638, npcName = "Magram Scout" }, { npc = 4646, npcName = "Gelkis Outrunner" }, { npc = 4639, npcName = "Magram Outrunner" }, { npc = 4637, npcName = "Kolkar Destroyer" }, { npc = 12976, npcName = "Kolkar Waylayer" } }, fromNpcsAt = "1,4,2,5,3,14,15;1,5,4,3,2,14,15;2,1,15,5,4,3,14;3,1,5,14,4,2,15;5,3,4,1,2,14,15;3,4,5,1,2,14,15;5,3,4,14,1,2,15;5,4,14,3,1,2,15;2,1,4,5,3,14,15;2,1,15,5,4,3,14;8,11,9,13;9,8,11,13;8,9,11,13;9,8,11,13;8,9,11,13;9,8,11,13;8,9,11,13;8,9,11,13;9,8,11,13;13,8,9,11;8,11,9,13;11,9,13,8;8,9,11,13;8,9,11,13;8,9,11,13;8,9,11,13;7,6,10,12;7,6,12,10;10,7,6,12;6,7,10,12;5,1,3,4,14,2,15;11,13,9,8;9,11,8,13;8,9,11,13;6,10,12,7;6,7,10,12;6,12,7,10;7,10,6,12;6,7,10,12;7,12,10,6;12,10,6,7;7,6,10,12;6,7,10,12;6,7,10,12;7,6,10,12" },
-						{ t = "collect", quest = 93224, title = "Carved Centaur Totems", item = 254432, itemName = "Carved Centaur Totem", count = 5, oi = 1, map = 1443, x = 68.47, y = 38.82, z = 90.7, f = "e", spots = { { x = 69.7, y = 40, z = 89.6, r = 66, n = 6, lvl = 32 }, { x = 69, y = 41.9, z = 91.3, r = 40, n = 2, lvl = 31 }, { x = 68.5, y = 44.2, z = 91.3, r = 45, n = 5, lvl = 35 }, { x = 71, y = 44.7, z = 91.6, r = 61, n = 8, lvl = 33 }, { x = 71.6, y = 41.9, z = 89.5, r = 40, n = 4, lvl = 33 }, { x = 72.6, y = 40.2, z = 91.1, r = 40, n = 2, lvl = 32 }, { x = 73.3, y = 43.1, z = 90.6, r = 54, n = 5, lvl = 33 }, { x = 73.77, y = 49.75, z = 92.7, r = 49, n = 6, lvl = 33 }, { x = 69.4, y = 47.9, z = 88.3, r = 40, n = 4, lvl = 32 }, { x = 73.5, y = 66.7, z = 90.7, r = 40, n = 3, lvl = 34 }, { x = 73.32, y = 72.37, r = 16 }, { x = 70.6, y = 72.7, z = 91.3, r = 49, n = 4, lvl = 36 }, { x = 68.7, y = 73.8, z = 90.4, r = 46, n = 5, lvl = 41 }, { x = 66.5, y = 75.4, z = 91, r = 64, n = 9, lvl = 41 }, { x = 65.86, y = 71.32, z = 91.6, r = 37, n = 3, lvl = 34 }, { x = 69.4, y = 70.1, z = 90.3, r = 45, n = 3, lvl = 34 }, { x = 69.57, y = 77.59, z = 92.5, r = 15, n = 2, lvl = 41 }, { x = 67.8, y = 82.6, z = 98.6, r = 40, n = 6, lvl = 41 }, { x = 76, y = 75.9, z = 103.2, r = 40, n = 1, lvl = 34 }, { x = 40.6, y = 86.8, z = 61.3, r = 41, n = 4, lvl = 35 }, { x = 35.8, y = 91.5, z = 60.3, r = 40, n = 4, lvl = 36 }, { x = 36.1, y = 80.5, z = 67.5, r = 78, n = 8, lvl = 41 }, { x = 30, y = 67.7, z = 108.8, r = 44, n = 3, lvl = 38 }, { x = 39.7, y = 61.4, z = 88.4, r = 40, n = 1, lvl = 38 }, { x = 31, y = 50.9, z = 155.3, r = 40, n = 2, lvl = 40 }, { x = 71.1, y = 49.7, z = 90.4, r = 56, n = 6, alt = true, lvl = 33 }, { x = 68.4, y = 51.4, z = 92, r = 45, n = 5, alt = true, lvl = 35 }, { x = 71.5, y = 67.9, z = 89.6, r = 42, n = 3, alt = true, lvl = 34 }, { x = 75, y = 69.1, z = 89.9, r = 40, n = 3, alt = true, lvl = 34 }, { x = 76.1, y = 72.3, z = 97.1, r = 40, n = 2, alt = true, lvl = 34 }, { x = 70.2, y = 75.6, z = 91.6, r = 40, n = 8, alt = true, lvl = 41 }, { x = 72.3, y = 78.4, z = 90.7, r = 44, n = 5, alt = true, lvl = 36 }, { x = 66.1, y = 78.8, z = 93.2, r = 69, n = 13, alt = true, lvl = 41 }, { x = 70, y = 80.4, z = 107.9, r = 64, n = 8, alt = true, lvl = 41 }, { x = 67.7, y = 80.5, z = 90.6, r = 58, n = 16, alt = true, lvl = 41 }, { x = 36, y = 59.1, z = 112.4, r = 40, n = 1, alt = true, lvl = 38 }, { x = 34.6, y = 53.7, z = 111.3, r = 40, n = 3, alt = true, lvl = 39 }, { x = 36.3, y = 61.1, z = 111.7, r = 50, n = 4, alt = true, lvl = 38 }, { x = 34.7, y = 56.8, z = 111.7, r = 43, n = 3, alt = true, lvl = 38 }, { x = 32.8, y = 54.7, z = 111.2, r = 60, n = 9, alt = true, lvl = 39 }, { x = 31.9, y = 60.2, z = 113.6, r = 44, n = 7, alt = true, lvl = 39 }, { x = 33, y = 65.9, z = 112.2, r = 40, n = 1, alt = true, lvl = 38 }, { x = 29.6, y = 51.8, z = 145.6, r = 44, n = 5, alt = true, lvl = 40 }, { x = 30, y = 54.6, z = 135.2, r = 52, n = 7, alt = true, lvl = 40 }, { x = 30, y = 58, z = 113.5, r = 51, n = 7, alt = true, lvl = 40 }, { x = 40.2, y = 83.8, z = 60.6, r = 40, n = 3, alt = true, lvl = 34 }, { x = 29.8, y = 61.3, z = 127.7, r = 49, n = 5, alt = true, lvl = 40 }, { x = 31, y = 65.8, z = 109.5, r = 40, n = 2, alt = true, lvl = 38 }, { x = 37.9, y = 81.9, z = 61.5, r = 53, n = 5, alt = true, lvl = 35 }, { x = 37.9, y = 85, z = 35, r = 57, n = 7, alt = true, lvl = 34 }, { x = 39.6, y = 89, z = 34.8, r = 52, n = 4, alt = true, lvl = 35 }, { x = 35.3, y = 83.2, z = 62.5, r = 69, n = 17, alt = true, lvl = 41 }, { x = 35.4, y = 86.2, z = 60.4, r = 57, n = 14, alt = true, lvl = 41 }, { x = 40.2, y = 93.1, z = 75.7, r = 42, n = 8, alt = true, lvl = 36 }, { x = 37, y = 89.4, z = 20.5, r = 40, n = 3, alt = true, lvl = 35 }, { x = 38.6, y = 92, z = 73.5, r = 41, n = 5, alt = true, lvl = 35 }, { x = 35.1, y = 89.7, z = 61.8, r = 44, n = 7, alt = true, lvl = 41 }, { x = 39.1, y = 95.5, z = 83.6, r = 66, n = 18, alt = true, lvl = 36 } }, spread = true, fromNpcs = { { npc = 4633, npcName = "Kolkar Scout" }, { npc = 4632, npcName = "Kolkar Centaur" }, { npc = 4634, npcName = "Kolkar Mauler" }, { npc = 4635, npcName = "Kolkar Windchaser" }, { npc = 4636, npcName = "Kolkar Battle Lord" }, { npc = 255560, npcName = "Magram Guardian" }, { npc = 4649, npcName = "Gelkis Windchaser" }, { npc = 4648, npcName = "Gelkis Stamper" }, { npc = 255561, npcName = "Gelkis Guardian" }, { npc = 4640, npcName = "Magram Wrangler" }, { npc = 4641, npcName = "Magram Windchaser" }, { npc = 4651, npcName = "Gelkis Earthcaller" }, { npc = 4655, npcName = "Maraudine Wrangler" }, { npc = 4657, npcName = "Maraudine Windchaser" }, { npc = 4656, npcName = "Maraudine Mauler" }, { npc = 4654, npcName = "Maraudine Scout" }, { npc = 4647, npcName = "Gelkis Scout" }, { npc = 4642, npcName = "Magram Stormer" }, { npc = 4652, npcName = "Gelkis Mauler" }, { npc = 4646, npcName = "Gelkis Outrunner" }, { npc = 4653, npcName = "Gelkis Marauder" }, { npc = 4638, npcName = "Magram Scout" }, { npc = 4644, npcName = "Magram Marauder" }, { npc = 4645, npcName = "Magram Mauler" }, { npc = 4637, npcName = "Kolkar Destroyer" }, { npc = 4643, npcName = "Magram Pack Runner" }, { npc = 4658, npcName = "Maraudine Stormer" }, { npc = 4639, npcName = "Magram Outrunner" }, { npc = 4659, npcName = "Maraudine Marauder" }, { npc = 12976, npcName = "Kolkar Waylayer" }, { npc = 12977, npcName = "Kolkar Ambusher" }, { npc = 6069, npcName = "Maraudine Khan Guard" } }, fromNpcsAt = "1,4,2,5,3,25,30,31;2,1,5,4,3,25,30,31;1,2,30,31,5,4,3,25;3,1,5,25,4,2,30,31;5,3,4,1,2,25,30,31;3,4,5,1,2,25,30,31;5,3,4,25,1,2,30,31;5,4,25,3,1,2,30,31;2,1,4,5,3,25,30,31;10,22,6,11,18,23,24,28,26;;10,18,26,23,6,11,22,24,28;10,11,18,6,22,23,24,28,26;11,6,22,28,10,18,23,24,26;22,10,11,6,18,23,24,28,26;22,10,11,6,18,23,24,28,26;24,6,10,11,18,22,23,28,26;6,10,11,18,22,23,24,28,26;11,6,10,18,22,23,24,28,26;7,8,12,9,17,20,19,21;8,7,19,21,9,12,17,20;7,8,12,9,17,20,19,21;13,16,14,15,27,29,32;13,14,15,16,27,29,32;15,14,27,13,16,29,32;5,1,3,4,25,2,30,31;2,1,30,31,5,4,3,25;22,28,11,6,10,18,23,24,26;11,10,6,18,22,23,24,28,26;10,6,11,18,22,23,24,28,26;6,18,10,23,24,11,22,28,26;10,11,18,26,24,6,22,23,28;6,11,23,10,18,26,24,22,28;6,10,11,24,18,22,23,28,26;6,11,10,18,23,22,24,28,26;16,13,14,15,27,29,32;13,15,14,16,27,29,32;13,16,14,15,27,29,32;13,16,14,15,27,29,32;15,16,14,13,27,29,32;14,15,13,16,27,29,32;16,13,14,15,27,29,32;15,14,27,32,13,16,29;14,16,15,27,13,29,32;15,14,29,13,16,27,32;7,20,8,9,12,17,19,21;13,16,14,29,15,27,32;16,13,14,15,27,29,32;7,17,8,12,9,20,19,21;8,7,20,17,9,12,19,21;20,17,8,12,7,9,19,21;9,17,8,7,20,12,19,21;9,20,7,17,8,12,19,21;8,7,19,12,21,9,17,20;12,7,8,9,17,20,19,21;8,12,7,9,17,20,19,21;7,8,21,9,12,17,20,19;7,19,8,12,21,9,17,20" },
-					},
-				},
-				{
-					title = "{area:608} reports",
-					goals = {
-						{ t = "turnin", quest = 1440, title = "Return to Vahlarriel", npc = 5642, npcName = "Vahlarriel Demonslayer", map = 1443, x = 66.44, y = 11.82, z = 164.2, f = "e" },
 						{ t = "turnin", quest = 97284, title = "Vahlarriel's Vengeance", npc = 5642, npcName = "Vahlarriel Demonslayer", map = 1443, x = 66.44, y = 11.82, z = 164.2, f = "e" },
+					},
+				},
+				{
+					title = "Centaur bounty",
+					when = { { k = "complete", q = 1387 } },
+					goals = {
+						{ t = "collect", item = 6067, itemName = "Centaur Ear", count = 15, optional = true },
 						{ t = "turnin", quest = 1387, title = "Centaur Bounty", npc = 5752, npcName = "Corporal Melkins", map = 1443, x = 66.74, y = 10.87, z = 163.3, f = "e" },
+					},
+				},
+				{
+					title = "The totems for {npc:5396}",
+					when = { { k = "complete", q = 93224 } },
+					goals = {
 						{ t = "turnin", quest = 93224, title = "Carved Centaur Totems", npc = 5396, npcName = "Captain Pentigast", map = 1443, x = 66.66, y = 10.93, z = 163.1, f = "e" },
-						{ t = "turnin", quest = 1459, title = "Reagents for Reclaimers Inc.", npc = 5638, npcName = "Kreldig Ungor", map = 1443, x = 66.2, y = 9.63, z = 166.8, f = "e" },
+					},
+				},
+				{
+					title = "The shipwreck report",
+					when = { { k = "onquest", q = { 1455 } } },
+					goals = {
 						{ t = "turnin", quest = 1455, title = "The Karnitol Shipwreck", npc = 5638, npcName = "Kreldig Ungor", map = 1443, x = 66.2, y = 9.63, z = 166.8, f = "e" },
 					},
 				},
@@ -9522,15 +11154,16 @@ do
 					title = "The {area:392} flight from {area:608}",
 					via = true,
 					goals = {
+						{ t = "goto", text = "{area:608} flight master", map = 1443, x = 64.67, y = 10.44, f = "e" },
 						{ t = "fly", location = "Ratchet", node = 80, area = 392 },
 					},
 				},
 				{
-					title = "{area:392}'s docks",
+					title = "Before the adult cats and Kurzen's patrols",
+					note = "Check Dizzywig and {npc:3391} for ready reports before boarding the ship. Leave the jungle patrols until 31.",
+					when = { { k = "level", op = "<", n = 31 } },
 					goals = {
-						{ t = "turnin", quest = 1178, title = "Goblin Sponsorship", npc = 3391, npcName = "Gazlowe", map = 1413, x = 62.68, y = 36.23, z = 26.4, f = "e" },
-						{ t = "accept", quest = 1180, title = "Goblin Sponsorship", npc = 3391, npcName = "Gazlowe", minLevel = 29, qlvl = 37, pre = { 1178 }, preTitles = { [1178] = "Goblin Sponsorship" }, map = 1413, x = 62.68, y = 36.23, z = 26.4, f = "e" },
-						{ t = "turnin", quest = 1111, title = "Wharfmaster Dizzywig", npc = 3453, npcName = "Wharfmaster Dizzywig", map = 1413, x = 63.35, y = 38.45, z = 5.2, f = "e" },
+						{ t = "level", level = 31 },
 					},
 				},
 				{
@@ -9546,7 +11179,7 @@ do
 					title = "{quest:1719}",
 					note = "Step on the grate in the ring to call the challengers. {npc:6238} comes last.",
 					only = { classes = { "WARRIOR" } },
-					when = { { k = "onquest", q = { 1719 } } },
+					when = { { k = "level", op = ">=", n = 31 }, { k = "onquest", q = { 1719 } } },
 					goals = {
 						{ t = "kill", quest = 1719, title = "The Affray", target = "Big Will", npc = 6238, npcFaction = "AH", count = 1, oi = 1, map = 1413, x = 68.61, y = 48.72, f = "e" },
 						{ t = "complete", quest = 1719, title = "The Affray", map = 1413, x = 68.61, y = 48.72, f = "e", objs = { { text = "Big Will", count = 1 }, { text = "Step on the grate to begin the Affray", count = 1 } } },
@@ -9556,10 +11189,25 @@ do
 				{
 					title = "The swim back to {area:392}",
 					only = { classes = { "WARRIOR" } },
-					when = { { k = "turnedin", q = 1719 } },
+					when = { { k = "done", neg = true, label = "arena" }, { k = "turnedin", q = 1719 } },
 					via = true,
 					goals = {
 						{ t = "goto", text = "{area:392} docks", map = 1413, x = 63.8, y = 38.75, f = "e", r = 25 },
+					},
+				},
+				{
+					title = "{npc:3442} if you brought the blueprints",
+					when = { { k = "onquest", q = { 1094 } } },
+					goals = {
+						{ t = "turnin", quest = 1094, title = "Further Instructions", npc = 3442, npcName = "Sputtervalve", map = 1413, x = 62.98, y = 37.22, z = 11.6, f = "e" },
+					},
+				},
+				{
+					title = "Dizzywig after the western forest",
+					when = { { k = "onquest", q = { 1039 } } },
+					goals = {
+						{ t = "turnin", quest = 1039, title = "The Barrens Port", npc = 3453, npcName = "Wharfmaster Dizzywig", map = 1413, x = 63.35, y = 38.45, z = 5.2, f = "e" },
+						{ t = "accept", quest = 1040, title = "Passage to Booty Bay", npc = 3453, npcName = "Wharfmaster Dizzywig", minLevel = 25, qlvl = 30, pre = { 1039 }, preTitles = { [1039] = "The Barrens Port" }, map = 1413, x = 63.35, y = 38.45, z = 5.2, f = "e" },
 					},
 				},
 				{
@@ -9579,7 +11227,17 @@ do
 					},
 				},
 				{
+					title = "Ruzzgot near the landing",
+					when = { { k = "onquest", q = { 1040 } } },
+					goals = {
+						{ t = "turnin", quest = 1040, title = "Passage to Booty Bay", npc = 3945, npcName = "Caravaneer Ruzzgot", map = 1434, x = 27.37, y = 74.08, z = 8.6, f = "e" },
+						{ t = "accept", quest = 1041, title = "The Caravan Road", npc = 3945, npcName = "Caravaneer Ruzzgot", minLevel = 25, qlvl = 30, pre = { 1040 }, preTitles = { [1040] = "Passage to Booty Bay" }, map = 1434, x = 27.37, y = 74.08, z = 8.6, f = "e" },
+					},
+				},
+				{
 					title = "{npc:4631}",
+					only = { factions = { "Alliance" } },
+					when = { { k = "onquest", q = { 1180 } } },
 					goals = {
 						{ t = "turnin", quest = 1180, title = "Goblin Sponsorship", npc = 4631, npcName = "Wharfmaster Lozgil", map = 1434, x = 26.35, y = 73.56, z = 8.9, f = "e" },
 						{ t = "accept", quest = 1181, title = "Goblin Sponsorship", npc = 4631, npcName = "Wharfmaster Lozgil", minLevel = 29, qlvl = 37, pre = { 1180 }, preTitles = { [1180] = "Goblin Sponsorship" }, map = 1434, x = 26.35, y = 73.56, z = 8.9, f = "e" },
@@ -9587,22 +11245,1362 @@ do
 				},
 				{
 					title = "{object:56910}",
+					when = { { k = "onquest", q = { 98463 } } },
 					goals = {
 						{ t = "turnin", quest = 98463, title = "Talk of the Town", npc = 2832, npcName = "Nixxrax Fillamug", map = 1434, x = 27.04, y = 77.17, z = 15.2, f = "e" },
+					},
+				},
+				{
+					title = "{npc:2496} above the tavern",
+					only = { factions = { "Alliance" } },
+					when = { { k = "onquest", q = { 1181 } } },
+					goals = {
 						{ t = "turnin", quest = 1181, title = "Goblin Sponsorship", npc = 2496, npcName = "Baron Revilgaz", map = 1434, x = 27.23, y = 76.87, z = 28.9, f = "e" },
-						{ t = "accept", quest = 1182, title = "Goblin Sponsorship", npc = 2496, npcName = "Baron Revilgaz", minLevel = 29, qlvl = 37, pre = { 1181 }, preTitles = { [1181] = "Goblin Sponsorship" }, map = 1434, x = 27.23, y = 76.87, z = 28.9, f = "e", carriedTo = "lions-road/alliance/human-solo/rebel-camp" },
+					},
+				},
+				{
+					title = "{npc:773}'s message for {npc:738}",
+					label = "firstport",
+					goals = {
 						{ t = "accept", quest = 198, title = "Supplies to Private Thorsen", npc = 773, npcName = "Krazek", minLevel = 30, qlvl = 32, map = 1434, x = 26.95, y = 77.21, z = 26.4, f = "e" },
-						{ t = "accept", quest = 201, title = "Investigate the Camp", npc = 773, npcName = "Krazek", minLevel = 28, qlvl = 32, map = 1434, x = 26.95, y = 77.21, z = 26.4, f = "e", carriedTo = "lions-road/alliance/human-solo/rebel-camp" },
+					},
+				},
+				{
+					title = "The investigation in the north",
+					when = { { k = "turnedin", neg = true, q = 201 }, { k = "onquest", neg = true, q = { 201 } } },
+					goals = {
+						{ t = "accept", quest = 201, title = "Investigate the Camp", npc = 773, npcName = "Krazek", minLevel = 28, qlvl = 32, map = 1434, x = 26.95, y = 77.21, z = 26.4, f = "e" },
+					},
+				},
+				{
+					title = "{npc:2495}'s shop",
+					when = { { k = "turnedin", neg = true, q = 575 }, { k = "onquest", neg = true, q = { 575 } } },
+					goals = {
+						{ t = "accept", quest = 575, title = "Supply and Demand", npc = 2495, npcName = "Drizzlik", minLevel = 26, qlvl = 31, map = 1434, x = 28.29, y = 77.59, z = 25.5, f = "e" },
+					},
+				},
+				{
+					title = "The {area:35} flight path",
+					goals = {
+						{ t = "getfp", npc = 2859, npcName = "Gyll", location = "Booty Bay", node = 19, area = 35, map = 1434, x = 27.53, y = 77.79, z = 36.5, f = "e" },
+					},
+				},
+				{
+					title = "The shortcut back to {area:42}",
+					when = { { k = "bound", name = "Darkshire", area = 42 }, { k = "has", n = 1, item = 6948 }, { k = "cooldown", neg = true, item = 6948 } },
+					goals = {
+						{ t = "hearth", location = "Darkshire", area = 42 },
+					},
+				},
+				{
+					title = "{area:42} flight if still in {area:35}",
+					when = { { k = "zone", name = "Stranglethorn Vale", area = 33 } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "{area:35} flight master", map = 1434, x = 27.53, y = 77.67, f = "e" },
+						{ t = "fly", location = "Darkshire", node = 12, area = 42 },
+					},
+				},
+				{
+					title = "The Scarlet Raven Tavern",
+					goals = {
+						{ t = "sethome", npc = 6790, npcName = "Innkeeper Trelayne", location = "Darkshire", area = 42, map = 1431, x = 73.87, y = 44.41, z = 28.1, f = "e" },
+					},
+				},
+				{
+					title = "{npc:267} at the town hall",
+					when = { { k = "onquest", q = { 1041 } } },
+					goals = {
+						{ t = "turnin", quest = 1041, title = "The Caravan Road", npc = 267, npcName = "Clerk Daltry", map = 1431, x = 72.54, y = 46.87, z = 30.1, f = "e" },
+						{ t = "accept", quest = 1042, title = "The Carevin Family", npc = 267, npcName = "Clerk Daltry", minLevel = 25, qlvl = 30, pre = { 1041 }, preTitles = { [1041] = "The Caravan Road" }, map = 1431, x = 72.54, y = 46.87, z = 30.1, f = "e" },
+					},
+				},
+				{
+					title = "The caravan's trail to the Carevin house",
+					note = "Leave the cave investigation until you're ready for the higher-level worgen.",
+					when = { { k = "onquest", q = { 1042 } } },
+					goals = {
+						{ t = "turnin", quest = 1042, title = "The Carevin Family", npc = 661, npcName = "Jonathan Carevin", map = 1431, x = 75.32, y = 49.02, z = 28.5, f = "e" },
+					},
+				},
+				{
+					title = "{npc:268}'s translation for the mayor",
+					when = { { k = "turnedin", q = 401 }, { k = "turnedin", neg = true, q = 252 } },
+					goals = {
+						{ t = "accept", quest = 252, title = "Translation to Ello", npc = 268, npcName = "Sirra Von'Indi", minLevel = 20, qlvl = 30, pre = { 401 }, preTitles = { [401] = "Wait for Sirra to Finish" }, map = 1431, x = 72.62, y = 47.62, z = 29.2, f = "e" },
+						{ t = "turnin", quest = 252, title = "Translation to Ello", npc = 263, npcName = "Lord Ello Ebonlocke", map = 1431, x = 71.93, y = 46.42, z = 31.5, f = "e" },
+					},
+				},
+				{
+					title = "{npc:663} on a first visit to {area:42}",
+					when = { { k = "level", op = "<", n = 33 }, { k = "turnedin", neg = true, q = 173 }, { k = "turnedin", neg = true, q = 221 }, { k = "onquest", neg = true, q = { 189 } } },
+					goals = {
+						{ t = "accept", quest = 173, title = "Worgen in the Woods", npc = 663, npcName = "Calor", minLevel = 23, qlvl = 28, map = 1431, x = 75.75, y = 47.57, z = 26.2, f = "e" },
+					},
+				},
+				{
+					title = "Shadow Weavers by the road west",
+					when = { { k = "onquest", q = { 173 } } },
+					goals = {
+						{ t = "kill", quest = 173, title = "Worgen in the Woods", target = "Nightbane Shadow Weaver", npc = 533, count = 6, oi = 1, map = 1431, x = 64.95, y = 45.75, z = 46.7, f = "e", spots = { { x = 64.95, y = 45.75, z = 46.7, r = 75, n = 3 }, { x = 61.7, y = 46.8, z = 53, r = 43, n = 2 }, { x = 63.1, y = 37, z = 46.3, r = 62, n = 4 }, { x = 60.8, y = 52.4, z = 66, r = 43, n = 2, alt = true }, { x = 62, y = 30.2, z = 42.5, r = 43, n = 1, alt = true }, { x = 57.8, y = 29.9, z = 45.2, r = 43, n = 2, alt = true }, { x = 65.6, y = 68.2, z = 70.6, r = 66, n = 7, alt = true }, { x = 61.6, y = 71.4, z = 58.1, r = 51, n = 4, alt = true }, { x = 66.1, y = 75.3, z = 63.6, r = 43, n = 2, alt = true } }, lvl = 28 },
+					},
+				},
+				{
+					title = "{npc:663}'s report on the way back into town",
+					when = { { k = "complete", q = 173 } },
+					goals = {
+						{ t = "turnin", quest = 173, title = "Worgen in the Woods", npc = 663, npcName = "Calor", map = 1431, x = 75.75, y = 47.57, z = 26.2, f = "e" },
+					},
+				},
+				{
+					title = "The next Nightbane patrol",
+					when = { { k = "level", op = "<", n = 33, frac = 0.1 }, { k = "turnedin", q = 173 }, { k = "turnedin", neg = true, q = 221 }, { k = "onquest", neg = true, q = { 189 } } },
+					goals = {
+						{ t = "accept", quest = 221, title = "Worgen in the Woods", npc = 663, npcName = "Calor", minLevel = 23, qlvl = 29, pre = { 173 }, preTitles = { [173] = "Worgen in the Woods" }, map = 1431, x = 75.75, y = 47.57, z = 26.2, f = "e" },
+					},
+				},
+				{
+					title = "{npc:3133} if you still need a tube",
+					only = { classes = { "WARRIOR", "PALADIN", "HUNTER", "PRIEST", "SHAMAN", "MAGE", "WARLOCK", "DRUID" } },
+					when = { { k = "has", neg = true, n = 1, item = 4371 }, { k = "turnedin", neg = true, q = 174 }, { k = "level", op = "<", n = 32, frac = 0.9 } },
+					goals = {
+						{ t = "buy", npc = 3133, npcName = "Herble Baubbletump", item = 4371, itemName = "Bronze Tube", map = 1431, x = 77.99, y = 48.33, z = 37.1, f = "e", optional = true, note = "Last chance for a {item:4371}. Skip the errand if he has none." },
+					},
+				},
+				{
+					title = "A {item:4371} for {npc:276}",
+					only = { classes = { "WARRIOR", "PALADIN", "HUNTER", "PRIEST", "SHAMAN", "MAGE", "WARLOCK", "DRUID" } },
+					when = { { k = "has", n = 1, item = 4371 }, { k = "level", op = ">=", n = 25 }, { k = "level", op = "<", n = 32, frac = 0.9 }, { k = "turnedin", neg = true, q = 174 } },
+					goals = {
+						{ t = "accept", quest = 174, title = "Look To The Stars", npc = 276, npcName = "Viktori Prism'Antras", minLevel = 20, qlvl = 25, map = 1431, x = 79.8, y = 48.02, z = 50.4, f = "e" },
+						{ t = "collect", item = 4371, itemName = "Bronze Tube", count = 1, optional = true },
+						{ t = "turnin", quest = 174, title = "Look To The Stars", npc = 276, npcName = "Viktori Prism'Antras", map = 1431, x = 79.8, y = 48.02, z = 50.4, f = "e" },
+					},
+				},
+				{
+					title = "{npc:276}'s errand for {npc:302}",
+					when = { { k = "turnedin", q = 174 }, { k = "turnedin", neg = true, q = 175 } },
+					goals = {
+						{ t = "accept", quest = 175, title = "Look To The Stars", npc = 276, npcName = "Viktori Prism'Antras", minLevel = 20, qlvl = 25, pre = { 174 }, preTitles = { [174] = "Look To The Stars" }, map = 1431, x = 79.8, y = 48.02, z = 50.4, f = "e" },
+					},
+				},
+				{
+					title = "{npc:302} on the road south",
+					when = { { k = "onquest", q = { 175 } } },
+					goals = {
+						{ t = "turnin", quest = 175, title = "Look To The Stars", npc = 302, npcName = "Blind Mary", map = 1431, x = 81.99, y = 59.09, z = 39.7, f = "e" },
+						{ t = "accept", quest = 177, title = "Look To The Stars", npc = 302, npcName = "Blind Mary", minLevel = 20, qlvl = 25, pre = { 175 }, preTitles = { [175] = "Look To The Stars" }, map = 1431, x = 81.99, y = 59.09, z = 39.7, f = "e" },
+					},
+				},
+				{
+					title = "The {npc:511} at Tranquil Gardens",
+					note = "If the ghoul is dead, skip the wait and head back to town.",
+					when = { { k = "level", op = ">=", n = 25 }, { k = "onquest", q = { 177 } } },
+					goals = {
+						{ t = "collect", quest = 177, title = "Look To The Stars", item = 1946, itemName = "Mary's Looking Glass", count = 1, oi = 1, map = 1431, x = 80.9, y = 71.96, z = 53.7, f = "e", from = "Insane Ghoul", fromKind = "npc", fromId = 511, fromNpcs = { { npc = 511, npcName = "Insane Ghoul" } } },
+					},
+				},
+				{
+					title = "Mary's looking glass for {npc:276}",
+					when = { { k = "complete", q = 177 } },
+					goals = {
+						{ t = "turnin", quest = 177, title = "Look To The Stars", npc = 276, npcName = "Viktori Prism'Antras", map = 1431, x = 79.8, y = 48.02, z = 50.4, f = "e" },
+					},
+				},
+				{
+					title = "{npc:276}'s last lens",
+					when = { { k = "level", op = ">=", n = 31 }, { k = "level", op = "<", n = 33, frac = 0.35 }, { k = "turnedin", q = 177 }, { k = "turnedin", neg = true, q = 181 } },
+					goals = {
+						{ t = "accept", quest = 181, title = "Look To The Stars", npc = 276, npcName = "Viktori Prism'Antras", minLevel = 20, qlvl = 30, pre = { 177 }, preTitles = { [177] = "Look To The Stars" }, map = 1431, x = 79.8, y = 48.02, z = 50.4, f = "e" },
+					},
+				},
+				{
+					title = "Dark Runners on the road to the ogres",
+					when = { { k = "onquest", q = { 221 } } },
+					goals = {
+						{ t = "kill", quest = 221, title = "Worgen in the Woods", target = "Nightbane Dark Runner", npc = 205, count = 12, oi = 1, map = 1431, x = 66.31, y = 44.84, z = 45, f = "e", spots = { { x = 66.31, y = 44.84, z = 45, r = 90, n = 4 }, { x = 63.9, y = 40.9, z = 44.1, r = 40, n = 1 }, { x = 60.9, y = 42.3, z = 52, r = 59, n = 6 }, { x = 60.8, y = 39.8, z = 50.1, r = 42, n = 5 }, { x = 64, y = 51.1, z = 49.6, r = 40, n = 6, alt = true }, { x = 65.6, y = 68, z = 76.9, r = 52, n = 10, alt = true }, { x = 62.4, y = 74.5, z = 60.5, r = 60, n = 13, alt = true }, { x = 66.2, y = 76.2, z = 65.4, r = 41, n = 8, alt = true } }, lvl = 29 },
+					},
+				},
+				{
+					title = "The {npc:272273} if you missed the bow",
+					note = "Look for the ghost west of the mound. If he's gone, skip the bow. Don't wait for a respawn.",
+					when = { { k = "level", op = ">=", n = 28 }, { k = "level", op = "<", n = 33, frac = 0.15 }, { k = "turnedin", neg = true, q = 96138 }, { k = "onquest", neg = true, q = { 96138 } } },
+					goals = {
+						{ t = "collect", npc = 272273, npcName = "Lost Watcher", item = 281142, itemName = "Merrick's Bow", count = 1, map = 1431, x = 29.42, y = 65.82, f = "e", spots = { { x = 29.42, y = 65.82, r = 85, n = 7 }, { x = 30.8, y = 60.5, r = 58, n = 9, alt = true }, { x = 33.6, y = 60.5, r = 40, n = 1, alt = true }, { x = 38.2, y = 73.1, r = 40, n = 7, alt = true }, { x = 19.5, y = 61.2, r = 47, n = 7, alt = true }, { x = 42.4, y = 66.1, r = 55, n = 8, alt = true }, { x = 16, y = 62.4, r = 46, n = 7, alt = true }, { x = 43.7, y = 71.1, r = 48, n = 6, alt = true }, { x = 45.1, y = 66.7, r = 41, n = 5, alt = true }, { x = 62.3, y = 63.4, r = 40, n = 3, alt = true }, { x = 62.8, y = 67, r = 42, n = 6, alt = true }, { x = 74.7, y = 23.4, r = 55, n = 5, alt = true }, { x = 73.9, y = 21, r = 40, n = 1, alt = true }, { x = 77.4, y = 21, r = 40, n = 3, alt = true } }, lvl = 24 },
+						{ t = "accept", quest = 96138, title = "Merrick's Bow", item = 281142, itemName = "Merrick's Bow", minLevel = 18, qlvl = 30 },
+					},
+				},
+				{
+					title = "Splinter Fist ogres on the road to the monocle",
+					note = "Stay outside the cave. Pull ogres away from the fire weavers. Skip the camp if it won't split.",
+					when = { { k = "level", op = ">=", n = 28 }, { k = "onquest", q = { 96138 } } },
+					goals = {
+						{ t = "kill", quest = 96138, title = "Merrick's Bow", target = "Splinter Fist Taskmaster", npc = 892, count = 4, oi = 2, map = 1431, x = 33.84, y = 70.49, z = 14.9, f = "e", spots = { { x = 33.84, y = 70.49, z = 14.9, r = 42, n = 2 }, { x = 36.6, y = 72.4, z = 15.1, r = 15, n = 1, alt = true }, { x = 39.5, y = 75, z = 16.7, r = 15, n = 1, alt = true } }, lvl = 28 },
+						{ t = "kill", quest = 96138, title = "Merrick's Bow", target = "Splinter Fist Warrior", npc = 212, count = 8, oi = 1, map = 1431, x = 33.08, y = 75.21, z = 14.8, f = "e", spots = { { x = 33.08, y = 75.21, z = 14.8, r = 45, n = 3 }, { x = 36.3, y = 78.9, z = 10.7, r = 29, n = 4 }, { x = 32.6, y = 70, z = 15, r = 22, n = 4, alt = true } }, lvl = 30 },
+					},
+				},
+				{
+					title = "The monocle on the way south",
+					note = "Work in from the edge of the ogre mound. If {npc:300} is dead or you can't separate him from the guards, leave for the {area:99}.",
+					when = { { k = "onquest", q = { 181 } }, { k = "level", op = ">=", n = 31 } },
+					goals = {
+						{ t = "collect", quest = 181, title = "Look To The Stars", npc = 300, npcName = "Zzarc' Vul", item = 1968, itemName = "Ogre's Monocle", count = 1, oi = 1, map = 1431, x = 38, y = 80, f = "e", spots = { { x = 35, y = 80, r = 0 }, { x = 36.81, y = 83.79, r = 0 }, { x = 38, y = 80, r = 0 } }, lvl = 30 },
+					},
+				},
+				{
+					title = "The road south to the {area:99}",
+					via = true,
+					goals = {
+						{ t = "goto", text = "Road to {area:33}", map = 1431, x = 44.5, y = 87.51, f = "e" },
+						{ t = "enter", location = "Stranglethorn Vale", area = 33 },
+					},
+				},
+				{
+					title = "The {area:99}",
+					label = "rebel",
+					goals = {
+						{ t = "turnin", quest = 198, title = "Supplies to Private Thorsen", npc = 738, npcName = "Private Thorsen", map = 1434, x = 39.17, y = 5.92, f = "e", spots = { { x = 40.3, y = 8.4, z = 37.8, r = 15, n = 1 }, { x = 38, y = 3.4, z = 75.6, r = 15, n = 1 } } },
+						{ t = "accept", quest = 203, title = "The Second Rebellion", npc = 733, npcName = "Sergeant Yohwa", minLevel = 30, qlvl = 33, map = 1434, x = 38.02, y = 3.33, z = 75.4, f = "e" },
+					},
+				},
+				{
+					title = "Nesingwary's expedition",
+					when = { { k = "turnedin", neg = true, q = 583 } },
+					goals = {
+						{ t = "accept", quest = 583, title = "Welcome to the Jungle", npc = 716, npcName = "Barnil Stonepot", minLevel = 28, qlvl = 30, map = 1434, x = 35.66, y = 10.53, z = 11.1, f = "e" },
+						{ t = "turnin", quest = 583, title = "Welcome to the Jungle", npc = 715, npcName = "Hemet Nesingwary", map = 1434, x = 35.66, y = 10.81, z = 11, f = "e" },
+					},
+				},
+				{
+					title = "{npc:4452}'s introduction to Hemet",
+					when = { { k = "onquest", q = { 5762 } } },
+					goals = {
+						{ t = "turnin", quest = 5762, title = "Hemet Nesingwary", npc = 715, npcName = "Hemet Nesingwary", map = 1434, x = 35.66, y = 10.81, z = 11, f = "e" },
+					},
+				},
+				{
+					title = "The investigation at the tents",
+					when = { { k = "onquest", q = { 201 } } },
+					goals = {
+						{ t = "complete", quest = 201, title = "Investigate the Camp", map = 1434, x = 35.65, y = 10.59, f = "e", objs = { { text = "Locate the hunters' camp", count = 1 } } },
+					},
+				},
+				{
+					title = "The first tiger hunt",
+					when = { { k = "turnedin", q = 583 }, { k = "turnedin", neg = true, q = 185 } },
+					goals = {
+						{ t = "accept", quest = 185, title = "Tiger Mastery", npc = 717, npcName = "Ajeck Rouack", minLevel = 28, qlvl = 31, pre = { 583 }, preTitles = { [583] = "Welcome to the Jungle" }, map = 1434, x = 35.62, y = 10.62, z = 11.2, f = "e" },
+					},
+				},
+				{
+					title = "The first panther hunt",
+					when = { { k = "turnedin", q = 583 }, { k = "turnedin", neg = true, q = 190 } },
+					goals = {
+						{ t = "accept", quest = 190, title = "Panther Mastery", npc = 718, npcName = "Sir S. J. Erlgadin", minLevel = 28, qlvl = 31, pre = { 583 }, preTitles = { [583] = "Welcome to the Jungle" }, map = 1434, x = 35.55, y = 10.55, z = 11.1, f = "e" },
+					},
+				},
+				{
+					title = "The river by Nesingwary's camp",
+					only = { factions = { "Alliance" } },
+					when = { { k = "level", op = ">=", n = 29 }, { k = "onquest", q = { 575 } } },
+					goals = {
+						{ t = "collect", quest = 575, title = "Supply and Demand", npc = 1150, npcName = "River Crocolisk", item = 4053, itemName = "Large River Crocolisk Skin", count = 2, oi = 1, map = 1434, x = 34.04, y = 9.62, f = "e", spots = { { x = 34.34, y = 9.2, r = 95, n = 3 }, { x = 38.5, y = 11.1, r = 109, n = 3, alt = true }, { x = 40.6, y = 13.6, r = 69, n = 4, alt = true } }, lvl = 31 },
+					},
+				},
+				{
+					title = "Young tigers west of camp",
+					note = "Stay near the river and take young tigers. Leave the adult cats alone.",
+					only = { factions = { "Alliance" } },
+					when = { { k = "level", op = ">=", n = 29 }, { k = "onquest", q = { 185 } } },
+					goals = {
+						{ t = "kill", quest = 185, title = "Tiger Mastery", target = "Young Stranglethorn Tiger", npc = 681, count = 10, oi = 1, map = 1434, x = 33.57, y = 11.15, z = 15.2, f = "e", spots = { { x = 33.57, y = 11.15, z = 15.2, r = 147, n = 6, lvl = 31 }, { x = 34.7, y = 12.7, z = 15.9, r = 72, n = 9, lvl = 31 }, { x = 37.2, y = 11.4, z = 17.1, r = 42, n = 1, lvl = 31 }, { x = 37, y = 14.1, z = 8.5, r = 77, n = 5, lvl = 31 }, { x = 31, y = 8, z = 19, r = 42, n = 2, alt = true, lvl = 31 }, { x = 35.9, y = 7.3, r = 21, alt = true }, { x = 37.21, y = 8.3, r = 19, alt = true }, { x = 34.9, y = 17, z = 30.6, r = 42, n = 2, alt = true, lvl = 31 }, { x = 38.9, y = 14.4, z = 15.9, r = 42, n = 3, alt = true, lvl = 31 }, { x = 39.2, y = 7.1, r = 42, n = 2, alt = true, lvl = 31 }, { x = 40.5, y = 8.8, z = 38, r = 52, n = 3, alt = true, lvl = 31 } } },
+					},
+				},
+				{
+					title = "Young panthers east of camp",
+					note = "Hunt along the riverbank. Turn back before Kurzen's compound.",
+					when = { { k = "level", op = ">=", n = 29 }, { k = "onquest", q = { 190 } } },
+					goals = {
+						{ t = "kill", quest = 190, title = "Panther Mastery", target = "Young Panther", npc = 683, count = 10, oi = 1, map = 1434, x = 38.29, y = 13.45, z = 42.4, f = "e", spots = { { x = 38.29, y = 13.45, z = 42.4, r = 111, n = 3 }, { x = 40.5, y = 11.4, z = 14.9, r = 45, n = 1 }, { x = 41.5, y = 13.1, z = 19, r = 45, n = 3 }, { x = 42.7, y = 13, z = 17.2, r = 45, n = 3 }, { x = 42.2, y = 10.2, z = 21.1, r = 53, n = 4 }, { x = 41.3, y = 8.1, z = 38.2, r = 45, n = 1 }, { x = 37.3, y = 8.3, z = 41.1, r = 45, n = 1 }, { x = 36.1, y = 7.2, z = 32.7, r = 45, n = 1 }, { x = 35.1, y = 14.6, z = 30.6, r = 45, n = 2, alt = true }, { x = 39.2, y = 7.3, z = 45.4, r = 45, n = 2, alt = true } }, spread = true, lvl = 31 },
+					},
+				},
+				{
+					title = "{npc:717} at the expedition",
+					when = { { k = "complete", q = 185 } },
+					goals = {
+						{ t = "turnin", quest = 185, title = "Tiger Mastery", npc = 717, npcName = "Ajeck Rouack", map = 1434, x = 35.62, y = 10.62, z = 11.2, f = "e" },
+					},
+				},
+				{
+					title = "{npc:718} by the tents",
+					when = { { k = "complete", q = 190 } },
+					goals = {
+						{ t = "turnin", quest = 190, title = "Panther Mastery", npc = 718, npcName = "Sir S. J. Erlgadin", map = 1434, x = 35.55, y = 10.55, z = 11.1, f = "e" },
+					},
+				},
+				{
+					title = "The next tiger hunt",
+					only = { factions = { "Alliance" } },
+					when = { { k = "turnedin", q = 185 }, { k = "turnedin", neg = true, q = 186 } },
+					goals = {
+						{ t = "accept", quest = 186, title = "Tiger Mastery", npc = 717, npcName = "Ajeck Rouack", minLevel = 28, qlvl = 33, pre = { 185 }, preTitles = { [185] = "Tiger Mastery" }, map = 1434, x = 35.62, y = 10.62, z = 11.2, f = "e" },
+					},
+				},
+				{
+					title = "The next panther hunt",
+					when = { { k = "turnedin", q = 190 }, { k = "turnedin", neg = true, q = 191 } },
+					goals = {
+						{ t = "accept", quest = 191, title = "Panther Mastery", npc = 718, npcName = "Sir S. J. Erlgadin", minLevel = 28, qlvl = 33, pre = { 190 }, preTitles = { [190] = "Panther Mastery" }, map = 1434, x = 35.55, y = 10.55, z = 11.1, f = "e" },
+					},
+				},
+				{
+					title = "Western tigers",
+					note = "Hunt the adult tigers west of the camp. Leave the elder tigers for later.",
+					when = { { k = "onquest", q = { 186 } } },
+					goals = {
+						{ t = "kill", quest = 186, title = "Tiger Mastery", target = "Stranglethorn Tiger", npc = 682, count = 10, oi = 1, map = 1434, x = 29.4, y = 8.8, z = 44.5, f = "e", spots = { { x = 29.4, y = 8.8, z = 44.5, r = 67, n = 4 }, { x = 28.6, y = 9.9, z = 44.6, r = 54, n = 5 }, { x = 30.8, y = 9.6, z = 39.1, r = 40, n = 2 }, { x = 30.2, y = 10.9, z = 42.7, r = 41, n = 3 }, { x = 30.3, y = 12.9, z = 18.4, r = 40, n = 3 }, { x = 30.9, y = 14.7, z = 15.9, r = 40, n = 2, alt = true }, { x = 30, y = 15.8, z = 22.4, r = 40, n = 4, alt = true }, { x = 35.2, y = 14.6, r = 40, n = 2, alt = true }, { x = 36.3, y = 13.5, r = 40, n = 2, alt = true }, { x = 34.8, y = 16.8, r = 40, n = 2, alt = true }, { x = 37.6, y = 12.5, r = 40, n = 2, alt = true }, { x = 40.2, y = 10, r = 40, n = 1, alt = true }, { x = 43.3, y = 14.8, z = 16.7, r = 40, n = 3, alt = true }, { x = 44, y = 13.4, z = 36.7, r = 40, n = 1, alt = true }, { x = 45.8, y = 10, z = 31.2, r = 40, n = 1, alt = true }, { x = 46.4, y = 12.8, z = 37.8, r = 40, n = 1, alt = true }, { x = 46.1, y = 15.2, z = 40, r = 71, n = 7, alt = true }, { x = 46.7, y = 17.7, z = 21.2, r = 59, n = 6, alt = true }, { x = 47.7, y = 12.4, z = 35.2, r = 55, n = 4, alt = true } }, lvl = 33 },
+					},
+				},
+				{
+					title = "Panthers on the same ridge",
+					when = { { k = "onquest", q = { 191 } } },
+					goals = {
+						{ t = "kill", quest = 191, title = "Panther Mastery", target = "Panther", npc = 736, count = 10, oi = 1, map = 1434, x = 29.99, y = 9.78, z = 42.7, f = "e", spots = { { x = 29.99, y = 9.78, z = 42.7, r = 100, n = 5 }, { x = 28.9, y = 9.8, z = 44.6, r = 54, n = 5 }, { x = 30.4, y = 11.3, z = 42.7, r = 40, n = 4 }, { x = 28.4, y = 12.6, z = 44.5, r = 45, n = 4 }, { x = 30.5, y = 13.4, z = 18.4, r = 47, n = 4 }, { x = 28.9, y = 14.5, z = 43.5, r = 43, n = 4 }, { x = 30.2, y = 15.7, z = 18, r = 40, n = 4 }, { x = 28.5, y = 16.3, z = 43.3, r = 40, n = 3 }, { x = 45.5, y = 10.1, z = 31.2, r = 40, n = 2, alt = true }, { x = 38.3, y = 34.9, r = 40, n = 2, alt = true } }, lvl = 33 },
+					},
+				},
+				{
+					title = "{npc:717}'s second hunt",
+					when = { { k = "complete", q = 186 } },
+					goals = {
+						{ t = "turnin", quest = 186, title = "Tiger Mastery", npc = 717, npcName = "Ajeck Rouack", map = 1434, x = 35.62, y = 10.62, z = 11.2, f = "e" },
+					},
+				},
+				{
+					title = "{npc:718}'s second hunt",
+					when = { { k = "complete", q = 191 } },
+					goals = {
+						{ t = "turnin", quest = 191, title = "Panther Mastery", npc = 718, npcName = "Sir S. J. Erlgadin", map = 1434, x = 35.55, y = 10.55, z = 11.1, f = "e" },
+					},
+				},
+				{
+					title = "The outer patrols",
+					note = "Draw the fighters away from the huts. Stay out of the cave.",
+					when = { { k = "onquest", q = { 203 } } },
+					goals = {
+						{ t = "kill", quest = 203, title = "The Second Rebellion", target = "Kurzen Jungle Fighter", npc = 937, count = 15, oi = 1, map = 1434, x = 45.3, y = 11.27, z = 30.3, f = "e", spots = { { x = 45.3, y = 11.27, z = 30.3, r = 64, n = 3, lvl = 33 }, { x = 44, y = 9.8, z = 28.9, r = 34, n = 3, lvl = 33 }, { x = 44.9, y = 8.5, z = 31.3, r = 15, n = 2, lvl = 33 }, { x = 46.1, y = 12, z = 42.5, r = 32, n = 3, alt = true, lvl = 33 }, { x = 47, y = 10.5, z = 41.4, r = 15, n = 1, alt = true, lvl = 33 }, { x = 46.6, y = 7.82, r = 30, alt = true } } },
+					},
+				},
+				{
+					title = "The patrol report",
+					when = { { k = "complete", q = 203 } },
+					goals = {
+						{ t = "turnin", quest = 203, title = "The Second Rebellion", npc = 733, npcName = "Sergeant Yohwa", map = 1434, x = 38.02, y = 3.33, z = 75.4, f = "e" },
+					},
+				},
+				{
+					title = "{npc:733}'s medicine order",
+					only = { factions = { "Alliance" } },
+					when = { { k = "onquest", neg = true, q = { 204 } }, { k = "turnedin", neg = true, q = 204 } },
+					goals = {
+						{ t = "accept", quest = 204, title = "Bad Medicine", npc = 733, npcName = "Sergeant Yohwa", minLevel = 30, qlvl = 34, map = 1434, x = 38.02, y = 3.33, z = 75.4, f = "e" },
+					},
+				},
+				{
+					title = "{npc:738}'s message",
+					note = "Only take this if you caught the ambush and saved Thorsen. If he has no quest, skip it. Don't wait for a patrol.",
+					when = { { k = "level", op = ">=", n = 32 } },
+					goals = {
+						{ t = "accept", quest = 215, title = "Jungle Secrets", npc = 738, npcName = "Private Thorsen", minLevel = 30, qlvl = 33, map = 1434, x = 38, y = 3.4, z = 75.6, f = "e", spots = { { x = 38, y = 3.4, z = 75.6, r = 15, n = 1 }, { x = 40.3, y = 8.4, z = 37.8, r = 15, n = 1 } } },
+					},
+				},
+				{
+					title = "Doren at the camp",
+					when = { { k = "onquest", q = { 215 } } },
+					goals = {
+						{ t = "turnin", quest = 215, title = "Jungle Secrets", npc = 469, npcName = "Lieutenant Doren", map = 1434, x = 38.04, y = 3.01, z = 75.9, f = "e" },
+						{ t = "accept", quest = 200, title = "Bookie Herod", npc = 469, npcName = "Lieutenant Doren", minLevel = 30, qlvl = 35, pre = { 215 }, preTitles = { [215] = "Jungle Secrets" }, map = 1434, x = 38.04, y = 3.01, z = 75.9, f = "e" },
+					},
+				},
+				{
+					title = "The next hunts",
+					note = "Check the camp and the expedition for patrol and hunting reports. Leave the raptors until 32.",
+					when = { { k = "level", op = "<", n = 32 } },
+					goals = {
+						{ t = "level", level = 32 },
+					},
+				},
+				{
+					title = "The cookery request for {npc:773}",
+					when = { { k = "turnedin", neg = true, q = 210 }, { k = "onquest", neg = true, q = { 210 } } },
+					goals = {
+						{ t = "accept", quest = 210, title = "Krazek's Cookery", npc = 770, npcName = "Corporal Kaleb", minLevel = 32, qlvl = 37, map = 1434, x = 37.74, y = 3.3, z = 75.6, f = "e" },
+					},
+				},
+				{
+					title = "The outside of Kurzen's compound",
+					note = "Pull fighters and medicine men away from the huts. Check the supply crate for the fern extract. Stay outside the cave and skip any remaining remedies after one circuit.",
+					when = { { k = "onquest", q = { 204 } } },
+					goals = {
+						{ t = "collect", quest = 204, title = "Bad Medicine", npc = 940, npcName = "Kurzen Medicine Man", item = 2633, itemName = "Jungle Remedy", count = 7, oi = 1, map = 1434, x = 43.89, y = 9.79, f = "e", spots = { { x = 43.89, y = 9.79, r = 68, n = 7 }, { x = 44.6, y = 11.4, r = 49, n = 5 }, { x = 43.9, y = 7.1, r = 15, n = 1, alt = true }, { x = 46.6, y = 9.5, r = 15, n = 1, alt = true }, { x = 46.5, y = 11.3, r = 15, n = 1, alt = true }, { x = 47.1, y = 7.4, r = 15, n = 1, alt = true } }, lvl = 33 },
+						{ t = "collect", quest = 204, title = "Bad Medicine", item = 2634, itemName = "Venom Fern Extract", count = 1, oi = 2, map = 1434, x = 44.49, y = 9.72, f = "e", spots = { { x = 44.1, y = 9.54, z = 27.9, r = 0 }, { x = 44.49, y = 9.72, r = 0 } }, from = "Kurzen Supplies", fromKind = "object", fromId = 263 },
+					},
+				},
+				{
+					title = "Herod's records",
+					note = "Leave the strongbox in the back of the cave for later.",
+					when = { { k = "onquest", q = { 200 } } },
+					goals = {
+						{ t = "turnin", quest = 200, title = "Bookie Herod", object = 287, objName = "Bookie Herod's Records", map = 1434, x = 43.67, y = 9.37, z = 33.8, f = "e" },
+					},
+				},
+				{
+					title = "Medicine for the {area:99}",
+					when = { { k = "complete", q = 204 } },
+					goals = {
+						{ t = "turnin", quest = 204, title = "Bad Medicine", npc = 733, npcName = "Sergeant Yohwa", map = 1434, x = 38.02, y = 3.33, z = 75.4, f = "e" },
+					},
+				},
+				{
+					title = "The raptor hunt",
+					when = { { k = "level", op = ">=", n = 32 }, { k = "turnedin", q = 583 } },
+					goals = {
+						{ t = "accept", quest = 194, title = "Raptor Mastery", npc = 715, npcName = "Hemet Nesingwary", minLevel = 28, qlvl = 34, pre = { 583 }, preTitles = { [583] = "Welcome to the Jungle" }, map = 1434, x = 35.66, y = 10.81, z = 11, f = "e" },
+					},
+				},
+				{
+					title = "Raptors west of the river",
+					when = { { k = "level", op = ">=", n = 32 }, { k = "onquest", q = { 194 } } },
+					goals = {
+						{ t = "kill", quest = 194, title = "Raptor Mastery", target = "Stranglethorn Raptor", npc = 685, count = 10, oi = 1, map = 1434, x = 26.55, y = 16.03, z = 46.1, f = "e", spots = { { x = 27.18, y = 16, z = 47.8, r = 89, n = 7 }, { x = 24.2, y = 15.8, z = 44.9, r = 35, n = 5, alt = true } }, lvl = 34 },
+					},
+				},
+				{
+					title = "Hemet by the river",
+					when = { { k = "complete", q = 194 } },
+					goals = {
+						{ t = "turnin", quest = 194, title = "Raptor Mastery", npc = 715, npcName = "Hemet Nesingwary", map = 1434, x = 35.66, y = 10.81, z = 11, f = "e" },
+					},
+				},
+				{
+					title = "Back to {area:42} with the camp reports",
+					when = { { k = "bound", name = "Darkshire", area = 42 }, { k = "has", n = 1, item = 6948 }, { k = "cooldown", neg = true, item = 6948 } },
+					goals = {
+						{ t = "hearth", location = "Darkshire", area = 42 },
+					},
+				},
+				{
+					title = "North on foot if the hearthstone is cooling",
+					when = { { k = "zone", name = "Stranglethorn Vale", area = 33 } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "Road to {area:10}", map = 1434, x = 40.81, y = 4.19, f = "e" },
+						{ t = "enter", location = "Duskwood", area = 10 },
+					},
+				},
+				{
+					title = "{npc:276} back in {area:42}",
+					when = { { k = "complete", q = 181 } },
+					goals = {
+						{ t = "turnin", quest = 181, title = "Look To The Stars", npc = 276, npcName = "Viktori Prism'Antras", map = 1431, x = 79.8, y = 48.02, z = 50.4, f = "e" },
+					},
+				},
+				{
+					title = "Daltry's last page for Althea",
+					when = { { k = "turnedin", q = 80 }, { k = "turnedin", neg = true, q = 97 } },
+					goals = {
+						{ t = "accept", quest = 97, title = "The Legend of Stalvan", npc = 267, npcName = "Clerk Daltry", minLevel = 22, qlvl = 28, pre = { 80 }, preTitles = { [80] = "The Legend of Stalvan" }, map = 1431, x = 72.54, y = 46.87, z = 30.1, f = "e" },
+						{ t = "turnin", quest = 97, title = "The Legend of Stalvan", npc = 264, npcName = "Commander Althea Ebonlocke", map = 1431, x = 73.54, y = 46.82, z = 28.1, f = "e" },
+					},
+				},
+				{
+					title = "Althea's last lead",
+					when = { { k = "level", op = ">=", n = 32 }, { k = "turnedin", q = 97 }, { k = "turnedin", neg = true, q = 98 }, { k = "onquest", neg = true, q = { 98 } } },
+					goals = {
+						{ t = "accept", quest = 98, title = "The Legend of Stalvan", npc = 264, npcName = "Commander Althea Ebonlocke", minLevel = 22, qlvl = 35, pre = { 97 }, preTitles = { [97] = "The Legend of Stalvan" }, map = 1431, x = 73.54, y = 46.82, z = 28.1, f = "e" },
+					},
+				},
+				{
+					title = "{npc:315} at Mistmantle Manor",
+					note = "Pull {npc:315} outside. Use single-target attacks. Area damage and traps can hit the invisible Unseen around the house.",
+					only = { factions = { "Alliance" } },
+					when = { { k = "level", op = ">=", n = 32 }, { k = "onquest", q = { 98 } } },
+					goals = {
+						{ t = "collect", quest = 98, title = "The Legend of Stalvan", npc = 315, npcName = "Stalvan Mistmantle", item = 3629, itemName = "Mistmantle Family Ring", count = 1, oi = 1, map = 1431, x = 77.35, y = 36.19, f = "e" },
+					},
+				},
+				{
+					title = "The ring for {npc:265}",
+					only = { factions = { "Alliance" } },
+					when = { { k = "level", op = ">=", n = 32 }, { k = "complete", q = 98 } },
+					goals = {
+						{ t = "turnin", quest = 98, title = "The Legend of Stalvan", npc = 265, npcName = "Madame Eva", map = 1431, x = 75.79, y = 45.32, z = 28.1, f = "e" },
+					},
+				},
+				{
+					title = "{npc:663} after the river hunts",
+					when = { { k = "complete", q = 221 } },
+					goals = {
+						{ t = "turnin", quest = 221, title = "Worgen in the Woods", npc = 663, npcName = "Calor", map = 1431, x = 75.75, y = 47.57, z = 26.2, f = "e" },
+					},
+				},
+				{
+					title = "The dens near {area:2161}",
+					when = { { k = "turnedin", q = 221 }, { k = "turnedin", neg = true, q = 222 }, { k = "onquest", neg = true, q = { 189 } }, { k = "level", op = "<", n = 33, frac = 0.5 } },
+					goals = {
+						{ t = "accept", quest = 222, title = "Worgen in the Woods", npc = 663, npcName = "Calor", minLevel = 23, qlvl = 31, pre = { 221 }, preTitles = { [221] = "Worgen in the Woods" }, map = 1431, x = 75.75, y = 47.57, z = 26.2, f = "e" },
+					},
+				},
+				{
+					title = "{npc:661}'s lead",
+					when = { { k = "level", op = ">=", n = 32 }, { k = "turnedin", q = 1042 }, { k = "turnedin", neg = true, q = 1043 } },
+					goals = {
+						{ t = "accept", quest = 1043, title = "The Scythe of Elune", npc = 661, npcName = "Jonathan Carevin", minLevel = 25, qlvl = 30, pre = { 1042 }, preTitles = { [1042] = "The Carevin Family" }, map = 1431, x = 75.32, y = 49.02, z = 28.5, f = "e" },
+					},
+				},
+				{
+					title = "Vile Fangs on the way to {area:2161}",
+					note = "Work from the edge of the den. Avoid Nefaru.",
+					when = { { k = "onquest", q = { 222 } } },
+					goals = {
+						{ t = "kill", quest = 222, title = "Worgen in the Woods", target = "Nightbane Vile Fang", npc = 206, count = 8, oi = 1, map = 1431, x = 71.06, y = 71.49, z = 47.6, f = "e", spots = { { x = 71.06, y = 71.49, z = 47.6, r = 78, n = 9, lvl = 30 }, { x = 72.9, y = 69.2, z = 40.2, r = 40, n = 7, lvl = 30 }, { x = 62.1, y = 80.8, z = 77.5, r = 40, n = 5, alt = true, lvl = 30 }, { x = 57.59, y = 77.03, r = 46, alt = true } } },
+					},
+				},
+				{
+					title = "The mound in {area:2161}",
+					note = "Pull the worgen out first. Avoid Nefaru. Skip the mound if the tunnel is blocked.",
+					when = { { k = "level", op = ">=", n = 32 }, { k = "onquest", q = { 1043 } } },
+					goals = {
+						{ t = "complete", quest = 1043, title = "The Scythe of Elune", map = 1431, x = 73.53, y = 79.14, f = "e", objs = { { text = "Find evidence of the Scythe of Elune", count = 1 } } },
+					},
+				},
+				{
+					title = "Tainted Ones on the way out",
+					note = "Stay outside the den. Pull the Tainted Ones onto clear ground.",
+					when = { { k = "onquest", q = { 222 } } },
+					goals = {
+						{ t = "kill", quest = 222, title = "Worgen in the Woods", target = "Nightbane Tainted One", npc = 920, count = 8, oi = 2, map = 1431, x = 63.6, y = 84.2, z = 80.1, f = "e", spots = { { x = 60.1, y = 80.18, z = 73.7, r = 93, n = 5 }, { x = 73.8, y = 77.19, z = 42.3, r = 37, n = 5 } }, lvl = 31 },
+					},
+				},
+				{
+					title = "{npc:663} at the Carevin house",
+					when = { { k = "complete", q = 222 } },
+					goals = {
+						{ t = "turnin", quest = 222, title = "Worgen in the Woods", npc = 663, npcName = "Calor", map = 1431, x = 75.75, y = 47.57, z = 26.2, f = "e" },
+					},
+				},
+				{
+					title = "{npc:663}'s report for Jonathan",
+					when = { { k = "turnedin", q = 222 }, { k = "turnedin", neg = true, q = 223 } },
+					goals = {
+						{ t = "accept", quest = 223, title = "Worgen in the Woods", npc = 663, npcName = "Calor", minLevel = 23, qlvl = 31, pre = { 222 }, preTitles = { [222] = "Worgen in the Woods" }, map = 1431, x = 75.75, y = 47.57, z = 26.2, f = "e" },
+						{ t = "turnin", quest = 223, title = "Worgen in the Woods", npc = 661, npcName = "Jonathan Carevin", map = 1431, x = 75.32, y = 49.02, z = 28.5, f = "e" },
+					},
+				},
+				{
+					title = "Back to {npc:661}",
+					when = { { k = "level", op = ">=", n = 32 }, { k = "complete", q = 1043 } },
+					goals = {
+						{ t = "turnin", quest = 1043, title = "The Scythe of Elune", npc = 661, npcName = "Jonathan Carevin", map = 1431, x = 75.32, y = 49.02, z = 28.5, f = "e" },
+					},
+				},
+				{
+					title = "Merrick's bow for {npc:268}",
+					when = { { k = "complete", q = 96138 } },
+					goals = {
+						{ t = "turnin", quest = 96138, title = "Merrick's Bow", npc = 268, npcName = "Sirra Von'Indi", map = 1431, x = 72.62, y = 47.62, z = 29.2, f = "e" },
+					},
+				},
+				{
+					title = "The reply if you just came through {zone:1457}",
+					note = "Hand this in on the flight out of {area:405}.",
+					when = { { k = "level", op = "<", n = 33, frac = 0.4 }, { k = "turnedin", q = 1038 }, { k = "turnedin", q = 1043 }, { k = "taxi", neg = true, name = "Rut'theran Village", node = 27 } },
+					goals = {
+						{ t = "accept", quest = 1044, title = "Answered Questions", npc = 661, npcName = "Jonathan Carevin", minLevel = 25, qlvl = 30, pre = { 1043 }, preTitles = { [1043] = "The Scythe of Elune" }, map = 1431, x = 75.32, y = 49.02, z = 28.5, f = "e" },
+					},
+				},
+				{
+					title = "Jonathan's report for {npc:8026}",
+					note = "Save this for the flight out of {area:608}.",
+					when = { { k = "level", op = "<", n = 33, frac = 0.1 }, { k = "turnedin", q = 1043 }, { k = "taxi", name = "Rut'theran Village", node = 27 } },
+					goals = {
+						{ t = "accept", quest = 1044, title = "Answered Questions", npc = 661, npcName = "Jonathan Carevin", minLevel = 25, qlvl = 30, pre = { 1043 }, preTitles = { [1043] = "The Scythe of Elune" }, map = 1431, x = 75.32, y = 49.02, z = 28.5, f = "e" },
+					},
+				},
+				{
+					title = "{zone:1453} with {npc:11826}'s pelts",
+					when = { { k = "onquest", q = { 98156 } }, { k = "level", op = "<", n = 33, frac = 0.7 } },
+					skipto = { { to = "cape", when = { k = "level", op = ">=", n = 33, frac = 0.7 } } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "{area:42} flight master", map = 1431, x = 77.59, y = 44.38, f = "e" },
+						{ t = "fly", location = "Stormwind", node = 2 },
+					},
+				},
+				{
+					title = "{npc:11826}'s package for Kimberly",
+					when = { { k = "level", op = "<", n = 33, frac = 0.7 }, { k = "onquest", q = { 98156 } } },
+					goals = {
+						{ t = "turnin", quest = 98156, title = "Packaged Pristine Pelts", npc = 11827, npcName = "Kimberly Grant", map = 1453, x = 37.78, y = 64.8, z = 90 },
+					},
+				},
+				{
+					title = "A message for {area:320}",
+					when = { { k = "turnedin", q = 98156 }, { k = "onquest", neg = true, q = { 690 } }, { k = "turnedin", neg = true, q = 690 } },
+					goals = {
+						{ t = "accept", quest = 690, title = "Malin's Request", npc = 2708, npcName = "Archmage Malin", minLevel = 30, qlvl = 32, closedBy = { 691 }, endNpcs = { 2789 }, xp = 1950, preTitles = { [691] = "Worth Its Weight in Gold" }, map = 1453, x = 50.5, y = 87.47, z = 105.9 },
+					},
+				},
+				{
+					title = "North from {zone:1453}",
+					when = { { k = "zone", name = "Stormwind City", area = 1519 } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "{zone:1453} flight master", map = 1453, x = 66.3, y = 62.67, f = "e" },
+						{ t = "fly", location = "Refuge Pointe", node = 16, area = 320 },
+					},
+				},
+				{
+					title = "The short route north from {area:42}",
+					when = { { k = "zone", name = "Duskwood", area = 10 }, { k = "onquest", q = { 690 } } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "{area:42} flight master", map = 1431, x = 77.59, y = 44.38, f = "e" },
+						{ t = "fly", location = "Refuge Pointe", node = 16, area = 320 },
+					},
+				},
+				{
+					title = "{npc:2789}'s message while passing through Arathi",
+					when = { { k = "onquest", q = { 690 } } },
+					goals = {
+						{ t = "turnin", quest = 690, title = "Malin's Request", npc = 2789, npcName = "Skuerto", map = 1417, x = 46.65, y = 47.01, z = 21.7, f = "e" },
+					},
+				},
+				{
+					title = "{npc:2700} if you're joining at the flats",
+					when = { { k = "level", op = "<", n = 33 }, { k = "turnedin", neg = true, q = 681 } },
+					goals = {
+						{ t = "accept", quest = 681, title = "Northfold Manor", npc = 2700, npcName = "Captain Nials", minLevel = 30, qlvl = 31, map = 1417, x = 45.83, y = 47.56, z = 21.5, f = "e" },
+					},
+				},
+				{
+					title = "The Syndicate farm if you missed {area:320}",
+					note = "Stay on the edge of the farm. Watch for Singer and stealthed Pathstalkers.",
+					when = { { k = "level", op = ">=", n = 32 }, { k = "onquest", q = { 681 } } },
+					goals = {
+						{ t = "kill", quest = 681, title = "Northfold Manor", target = "Syndicate Highwayman", npc = 2586, count = 10, oi = 1, map = 1417, x = 34.66, y = 31.69, z = 45.9, f = "e", spots = { { x = 34.3, y = 30.5, z = 35.1, r = 32, n = 4 }, { x = 32.7, y = 32.1, z = 49.6, r = 49, n = 6 }, { x = 34.4, y = 27.2, z = 34.7, r = 30, n = 4 }, { x = 30, y = 28.4, z = 34.3, r = 49, n = 5 }, { x = 31.1, y = 25.1, z = 34.4, r = 38, n = 4 } }, lvl = 31 },
+						{ t = "kill", quest = 681, title = "Northfold Manor", target = "Syndicate Mercenary", npc = 2589, count = 6, oi = 2, map = 1417, x = 33.75, y = 27.34, z = 35, f = "e", spots = { { x = 33.75, y = 27.34, z = 35, r = 18, n = 1 }, { x = 31.7, y = 26.6, z = 34.4, r = 58, n = 7 }, { x = 32.7, y = 30.4, z = 34.8, r = 43, n = 6 } }, lvl = 32 },
+					},
+				},
+				{
+					title = "Report to {npc:2700}",
+					when = { { k = "complete", q = 681 } },
+					goals = {
+						{ t = "turnin", quest = 681, title = "Northfold Manor", npc = 2700, npcName = "Captain Nials", map = 1417, x = 45.83, y = 47.56, z = 21.5, f = "e" },
+					},
+				},
+				{
+					title = "{npc:2712} by {area:314}",
+					note = "Approach from the north. Don't enter the farm or follow the courier.",
+					when = { { k = "onquest", q = { 659 } } },
+					goals = {
+						{ t = "turnin", quest = 659, title = "Hints of a New Plague?", npc = 2712, npcName = "Quae", map = 1417, x = 60.18, y = 53.85, z = 32.9, f = "e" },
+					},
+				},
+				{
+					title = "{npc:1075}'s report if the first crossing came too early",
+					when = { { k = "turnedin", q = 632 }, { k = "turnedin", neg = true, q = 633 }, { k = "level", op = ">=", n = 32 }, { k = "level", op = "<", n = 32, frac = 0.97 }, { k = "turnedin", q = 659 } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "South across the intact span", map = 1417, x = 45.45, y = 89.06, f = "e" },
+						{ t = "enter", location = "Wetlands", area = 11 },
+					},
+				},
+				{
+					title = "{npc:1075} at the south end of the bridge",
+					when = { { k = "turnedin", q = 632 }, { k = "turnedin", neg = true, q = 633 }, { k = "level", op = ">=", n = 32 }, { k = "level", op = "<", n = 32, frac = 0.97 }, { k = "turnedin", q = 659 } },
+					goals = {
+						{ t = "accept", quest = 633, title = "The Thandol Span", npc = 1075, npcName = "Rhag Garmason", minLevel = 26, qlvl = 31, pre = { 632 }, preTitles = { [632] = "The Thandol Span" }, map = 1437, x = 49.9, y = 18.24, z = 80.2, f = "e" },
+					},
+				},
+				{
+					title = "The cache on the east bank",
+					note = "Pull the casters away from the cache first. Skip this if they won't split. Stay out of {area:205}.",
+					when = { { k = "onquest", q = { 633 } }, { k = "level", op = ">=", n = 32 } },
+					goals = {
+						{ t = "enter", location = "Arathi Highlands", area = 45 },
+						{ t = "interact", quest = 633, title = "The Thandol Span", object = 2704, objName = "Cache of Explosives", oi = 1, map = 1417, x = 48.79, y = 88.05, z = 77.7, f = "e" },
+					},
+				},
+				{
+					title = "{npc:1075}'s plea",
+					when = { { k = "complete", q = 633 } },
+					goals = {
+						{ t = "enter", location = "Wetlands", area = 11 },
+						{ t = "turnin", quest = 633, title = "The Thandol Span", npc = 1075, npcName = "Rhag Garmason", map = 1437, x = 49.9, y = 18.24, z = 80.2, f = "e" },
+						{ t = "accept", quest = 634, title = "Plea To The Alliance", npc = 1075, npcName = "Rhag Garmason", minLevel = 28, qlvl = 31, pre = { 633 }, preTitles = { [633] = "The Thandol Span" }, map = 1437, x = 49.9, y = 18.24, z = 80.2, f = "e" },
+					},
+				},
+				{
+					title = "Back over the span for Nials",
+					when = { { k = "onquest", q = { 634 } } },
+					goals = {
+						{ t = "goto", text = "North over the intact span", map = 1417, x = 45.45, y = 89.06, f = "e" },
+						{ t = "turnin", quest = 634, title = "Plea To The Alliance", npc = 2700, npcName = "Captain Nials", map = 1417, x = 45.83, y = 47.56, z = 21.5, f = "e" },
+					},
+				},
+				{
+					title = "The flight west to {area:271}",
+					when = { { k = "zone", name = "Arathi Highlands", area = 45 } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "{area:320} flight master", map = 1417, x = 45.79, y = 46.13, f = "e" },
+						{ t = "fly", location = "Southshore", node = 14, area = 271 },
+					},
+				},
+				{
+					title = "{area:271} if you're still in {area:42}",
+					when = { { k = "zone", name = "Duskwood", area = 10 }, { k = "level", op = "<", n = 33, frac = 0.7 } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "{area:42} flight master", map = 1431, x = 77.59, y = 44.38, f = "e" },
+						{ t = "fly", location = "Southshore", node = 14, area = 271 },
+					},
+				},
+				{
+					title = "Jessen if you missed the river",
+					when = { { k = "level", op = "<", n = 33, frac = 0.5 }, { k = "turnedin", neg = true, q = 555 }, { k = "onquest", neg = true, q = { 555 } } },
+					goals = {
+						{ t = "accept", quest = 555, title = "Soothing Turtle Bisque", npc = 2430, npcName = "Chef Jessen", minLevel = 28, qlvl = 31, closedBy = { 7321 }, endNpcs = { 2430 }, xp = 2500, preTitles = { [7321] = "Soothing Turtle Bisque" }, map = 1424, x = 51.89, y = 58.68, z = 11.7, f = "e" },
+						{ t = "buy", npc = 2381, npcName = "Micha Yance", item = 3713, itemName = "Soothing Spices", count = 1, map = 1424, x = 48.94, y = 55.03, z = 18.9, f = "e" },
+					},
+				},
+				{
+					title = "The river turtles",
+					note = "Walk north along the river. Pull lone Snapjaws. Leave if you reach the bridge without all ten pieces.",
+					when = { { k = "level", op = ">=", n = 32 }, { k = "onquest", q = { 555 } } },
+					goals = {
+						{ t = "collect", quest = 555, title = "Soothing Turtle Bisque", item = 3712, itemName = "Turtle Meat", count = 10, oi = 1, map = 1424, x = 55.94, y = 53.95, z = 6.5, f = "e", spots = { { x = 56.1, y = 53.9, z = 6.5, r = 72, n = 3, lvl = 31 }, { x = 50.45, y = 58.59, r = 15 }, { x = 59.2, y = 45, z = 5.5, r = 93, n = 3, lvl = 31 }, { x = 65.9, y = 37.8, z = 33.5, r = 80, n = 3, lvl = 31 }, { x = 68.1, y = 28.9, z = 36.5, r = 71, n = 3, lvl = 31 }, { x = 68.4, y = 18.2, z = 36.1, r = 103, n = 4, lvl = 31 }, { x = 76.08, y = 3.34, z = 34.8, r = 145 } }, spread = true, fromNpcs = { { npc = 2408, npcName = "Snapjaw" } } },
+					},
+				},
+				{
+					title = "{npc:2430}",
+					when = { { k = "complete", q = 555 } },
+					goals = {
+						{ t = "turnin", quest = 555, title = "Soothing Turtle Bisque", npc = 2430, npcName = "Chef Jessen", map = 1424, x = 51.89, y = 58.68, z = 11.7, f = "e" },
+					},
+				},
+				{
+					title = "Lieutenant Farren's first orders",
+					when = { { k = "level", op = ">=", n = 32 }, { k = "level", op = "<", n = 33, frac = 0.5 }, { k = "turnedin", neg = true, q = 536 }, { k = "onquest", neg = true, q = { 536 } } },
+					goals = {
+						{ t = "accept", quest = 536, title = "Down the Coast", npc = 2228, npcName = "Lieutenant Farren Orinelle", minLevel = 25, qlvl = 30, crumbs = { 98219 }, preTitles = { [98219] = "The Shamed Lieutenant" }, map = 1424, x = 51.46, y = 58.39, z = 11.7, f = "e" },
+					},
+				},
+				{
+					title = "The western shore",
+					note = "Pull one murloc at a time from the edge of the beach. Leave if the camp won't split.",
+					when = { { k = "level", op = ">=", n = 30 }, { k = "onquest", q = { 536 } } },
+					goals = {
+						{ t = "kill", quest = 536, title = "Down the Coast", target = "Torn Fin Tidehunter", npc = 2377, count = 10, oi = 1, map = 1424, x = 46.42, y = 66.47, z = -1.8, f = "e", spots = { { x = 46.42, y = 66.47, z = -1.8, r = 90, n = 4 }, { x = 44.2, y = 67.7, z = 3.4, r = 32, n = 4 }, { x = 42.6, y = 71.7, z = -8.8, r = 22, n = 2 }, { x = 40.8, y = 68.8, z = 2.9, r = 21, n = 3 }, { x = 49.4, y = 67.6, z = -3, r = 15, n = 1, alt = true }, { x = 40.3, y = 71.3, z = -0.4, r = 35, n = 2, alt = true }, { x = 37.1, y = 70.3, z = -1.7, r = 51, n = 4, alt = true } }, lvl = 32 },
+						{ t = "kill", quest = 536, title = "Down the Coast", target = "Torn Fin Oracle", npc = 2376, count = 10, oi = 2, map = 1424, x = 47.15, y = 68.34, z = -5.6, f = "e", spots = { { x = 47.15, y = 68.34, z = -5.6, r = 140, n = 9 }, { x = 41.2, y = 69.6, z = 1.9, r = 50, n = 4 }, { x = 46.3, y = 63, z = 11.4, r = 15, n = 1, alt = true }, { x = 38, y = 72.8, z = -8.3, r = 15, n = 1, alt = true }, { x = 36.6, y = 68, z = 1.5, r = 47, n = 5, alt = true } }, lvl = 31 },
+					},
+				},
+				{
+					title = "{npc:2228}",
+					when = { { k = "complete", q = 536 } },
+					goals = {
+						{ t = "turnin", quest = 536, title = "Down the Coast", npc = 2228, npcName = "Lieutenant Farren Orinelle", map = 1424, x = 51.46, y = 58.39, z = 11.7, f = "e" },
+						{ t = "accept", quest = 559, title = "Farren's Proof", npc = 2228, npcName = "Lieutenant Farren Orinelle", minLevel = 25, qlvl = 32, pre = { 536 }, preTitles = { [536] = "Down the Coast" }, map = 1424, x = 51.46, y = 58.39, z = 11.7, f = "e" },
+					},
+				},
+				{
+					title = "The murloc heads if you missed Farren's next order",
+					when = { { k = "turnedin", q = 536 }, { k = "turnedin", neg = true, q = 559 }, { k = "onquest", neg = true, q = { 559 } }, { k = "level", op = "<", n = 33, frac = 0.5 } },
+					goals = {
+						{ t = "accept", quest = 559, title = "Farren's Proof", npc = 2228, npcName = "Lieutenant Farren Orinelle", minLevel = 25, qlvl = 32, pre = { 536 }, preTitles = { [536] = "Down the Coast" }, map = 1424, x = 51.46, y = 58.39, z = 11.7, f = "e" },
+					},
+				},
+				{
+					title = "The {area:295} on the return to {area:271}",
+					note = "Take lone murlocs as you cross the beach. If the shore is still crowded, skip straight to the hills.",
+					when = { { k = "level", op = ">=", n = 30 }, { k = "onquest", q = { 559 } } },
+					goals = {
+						{ t = "collect", quest = 559, title = "Farren's Proof", npc = 2376, npcName = "Torn Fin Oracle", item = 3716, itemName = "Murloc Head", count = 10, oi = 1, map = 1424, x = 47.15, y = 68.34, f = "e", spots = { { x = 47.15, y = 68.34, r = 140, n = 9 }, { x = 46.3, y = 63, r = 15, n = 1 }, { x = 41.2, y = 69.6, r = 50, n = 4 }, { x = 38, y = 72.8, r = 15, n = 1 }, { x = 36.6, y = 68, r = 47, n = 5 } }, lvl = 31 },
+					},
+				},
+				{
+					title = "The lieutenant's orders",
+					when = { { k = "complete", q = 559 } },
+					goals = {
+						{ t = "turnin", quest = 559, title = "Farren's Proof", npc = 2228, npcName = "Lieutenant Farren Orinelle", map = 1424, x = 51.46, y = 58.39, z = 11.7, f = "e" },
+						{ t = "accept", quest = 560, title = "Farren's Proof", npc = 2228, npcName = "Lieutenant Farren Orinelle", minLevel = 25, qlvl = 32, pre = { 559 }, preTitles = { [559] = "Farren's Proof" }, map = 1424, x = 51.46, y = 58.39, z = 11.7, f = "e" },
+						{ t = "turnin", quest = 560, title = "Farren's Proof", npc = 2263, npcName = "Marshal Redpath", map = 1424, x = 49.47, y = 58.73, z = 12.1, f = "e" },
+						{ t = "accept", quest = 561, title = "Farren's Proof", npc = 2263, npcName = "Marshal Redpath", minLevel = 25, qlvl = 32, pre = { 560 }, preTitles = { [560] = "Farren's Proof" }, map = 1424, x = 49.47, y = 58.73, z = 12.1, f = "e" },
+						{ t = "turnin", quest = 561, title = "Farren's Proof", npc = 2228, npcName = "Lieutenant Farren Orinelle", map = 1424, x = 51.46, y = 58.39, z = 11.7, f = "e" },
+						{ t = "accept", quest = 562, title = "Stormwind Ho!", npc = 2228, npcName = "Lieutenant Farren Orinelle", minLevel = 25, qlvl = 32, pre = { 561 }, preTitles = { [561] = "Farren's Proof" }, map = 1424, x = 51.46, y = 58.39, z = 11.7, f = "e" },
+					},
+				},
+				{
+					title = "Farren's letter if you stopped after the murlocs",
+					when = { { k = "turnedin", q = 559 }, { k = "turnedin", neg = true, q = 560 }, { k = "level", op = "<", n = 33, frac = 0.5 } },
+					goals = {
+						{ t = "accept", quest = 560, title = "Farren's Proof", npc = 2228, npcName = "Lieutenant Farren Orinelle", minLevel = 25, qlvl = 32, pre = { 559 }, preTitles = { [559] = "Farren's Proof" }, map = 1424, x = 51.46, y = 58.39, z = 11.7, f = "e" },
+						{ t = "turnin", quest = 560, title = "Farren's Proof", npc = 2263, npcName = "Marshal Redpath", map = 1424, x = 49.47, y = 58.73, z = 12.1, f = "e" },
+					},
+				},
+				{
+					title = "Redpath's report if you missed the lieutenant",
+					when = { { k = "turnedin", q = 560 }, { k = "turnedin", neg = true, q = 561 }, { k = "level", op = "<", n = 33, frac = 0.5 } },
+					goals = {
+						{ t = "accept", quest = 561, title = "Farren's Proof", npc = 2263, npcName = "Marshal Redpath", minLevel = 25, qlvl = 32, pre = { 560 }, preTitles = { [560] = "Farren's Proof" }, map = 1424, x = 49.47, y = 58.73, z = 12.1, f = "e" },
+						{ t = "turnin", quest = 561, title = "Farren's Proof", npc = 2228, npcName = "Lieutenant Farren Orinelle", map = 1424, x = 51.46, y = 58.39, z = 11.7, f = "e" },
+					},
+				},
+				{
+					title = "Lieutenant Farren if you left after his report",
+					when = { { k = "turnedin", q = 561 }, { k = "turnedin", neg = true, q = 562 }, { k = "onquest", neg = true, q = { 562 } }, { k = "level", op = "<", n = 33, frac = 0.5 } },
+					goals = {
+						{ t = "accept", quest = 562, title = "Stormwind Ho!", npc = 2228, npcName = "Lieutenant Farren Orinelle", minLevel = 25, qlvl = 32, pre = { 561 }, preTitles = { [561] = "Farren's Proof" }, map = 1424, x = 51.46, y = 58.39, z = 11.7, f = "e" },
+					},
+				},
+				{
+					title = "The shore east of town",
+					when = { { k = "level", op = ">=", n = 30 }, { k = "onquest", q = { 562 } } },
+					goals = {
+						{ t = "kill", quest = 562, title = "Stormwind Ho!", target = "Daggerspine Shorehunter", npc = 2369, count = 10, oi = 1, map = 1424, x = 53.7, y = 66.75, z = -2.7, f = "e", spots = { { x = 53.7, y = 66.75, z = -2.7, r = 89, n = 5 }, { x = 55.3, y = 67.5, z = -3.1, r = 29, n = 2 }, { x = 57.9, y = 68.5, z = -0.5, r = 48, n = 3 }, { x = 58.2, y = 72.7, z = -0.8, r = 75, n = 4 }, { x = 58.4, y = 76.8, z = -6, r = 27, n = 2, alt = true }, { x = 60.6, y = 74.7, z = 5.9, r = 15, n = 1, alt = true } }, lvl = 31 },
+						{ t = "kill", quest = 562, title = "Stormwind Ho!", target = "Daggerspine Siren", npc = 2371, count = 10, oi = 2, map = 1424, x = 57.24, y = 68.35, z = -1.3, f = "e", spots = { { x = 57.24, y = 66.69, z = 0.2, r = 118, n = 11 }, { x = 60.1, y = 73.3, z = 10.6, r = 15, n = 1, alt = true }, { x = 57, y = 77.3, z = -44.6, r = 15, n = 1, alt = true }, { x = 61.7, y = 81.8, z = -6.1, r = 15, n = 1, alt = true } }, lvl = 32 },
+					},
+				},
+				{
+					title = "{area:271} reports",
+					when = { { k = "complete", q = 562 } },
+					goals = {
+						{ t = "turnin", quest = 562, title = "Stormwind Ho!", npc = 2228, npcName = "Lieutenant Farren Orinelle", map = 1424, x = 51.46, y = 58.39, z = 11.7, f = "e" },
+						{ t = "accept", quest = 563, title = "Reassignment", npc = 2228, npcName = "Lieutenant Farren Orinelle", minLevel = 25, qlvl = 32, pre = { 562 }, preTitles = { [562] = "Stormwind Ho!" }, map = 1424, x = 51.46, y = 58.39, z = 11.7, f = "e" },
+					},
+				},
+				{
+					title = "Farren's report if you cleared the eastern shore",
+					when = { { k = "turnedin", q = 562 }, { k = "turnedin", neg = true, q = 563 }, { k = "onquest", neg = true, q = { 563 } } },
+					goals = {
+						{ t = "accept", quest = 563, title = "Reassignment", npc = 2228, npcName = "Lieutenant Farren Orinelle", minLevel = 25, qlvl = 32, pre = { 562 }, preTitles = { [562] = "Stormwind Ho!" }, map = 1424, x = 51.46, y = 58.39, z = 11.7, f = "e" },
+					},
+				},
+				{
+					title = "{npc:2711}'s message for the next trip",
+					when = { { k = "turnedin", neg = true, q = 659 }, { k = "onquest", neg = true, q = { 659 } } },
+					goals = {
+						{ t = "accept", quest = 659, title = "Hints of a New Plague?", npc = 2711, npcName = "Phin Odelic", minLevel = 30, qlvl = 33, map = 1424, x = 50.35, y = 59.05, z = 10.1, f = "e", carriedTo = "lions-road/alliance/human-solo/arathi-cove" },
+					},
+				},
+				{
+					title = "{npc:2382} in {area:271}",
+					when = { { k = "turnedin", neg = true, q = 564 } },
+					goals = {
+						{ t = "accept", quest = 564, title = "Costly Menace", npc = 2382, npcName = "Darren Malvew", minLevel = 30, qlvl = 34, map = 1424, x = 52.42, y = 55.96, z = 15.2, f = "e" },
+					},
+				},
+				{
+					title = "{npc:2263} before the mountain road",
+					when = { { k = "level", op = ">=", n = 32, frac = 0.94 }, { k = "level", op = "<", n = 33, frac = 0.52 }, { k = "turnedin", neg = true, q = 500 } },
+					goals = {
+						{ t = "accept", quest = 500, title = "Crushridge Bounty", npc = 2263, npcName = "Marshal Redpath", minLevel = 30, qlvl = 36, map = 1424, x = 49.47, y = 58.73, z = 12.1, f = "e" },
+					},
+				},
+				{
+					title = "Maleb's patrols on the same road",
+					when = { { k = "level", op = ">=", n = 32 }, { k = "level", op = "<", n = 33, frac = 0.4 }, { k = "turnedin", neg = true, q = 505 } },
+					goals = {
+						{ t = "accept", quest = 505, title = "Syndicate Assassins", npc = 2276, npcName = "Magistrate Henry Maleb", minLevel = 26, qlvl = 33, map = 1424, x = 48.14, y = 59.11, z = 13.4, f = "e" },
+					},
+				},
+				{
+					title = "Lions on the southern slopes of Alterac",
+					note = "Hunt across the low hills north of {area:271}. Stay on the west side of the road and out of the Syndicate camps.",
+					when = { { k = "onquest", q = { 564 } }, { k = "level", op = ">=", n = 32 } },
+					goals = {
+						{ t = "kill", quest = 564, title = "Costly Menace", target = "Mountain Lion", npc = 2406, count = 8, oi = 1, map = 1424, x = 38.8, y = 24.62, z = 113.4, f = "e" },
+						{ t = "kill", quest = 564, title = "Costly Menace", target = "Hulking Mountain Lion", npc = 2407, count = 10, oi = 2, map = 1424, x = 41.3, y = 27.1, z = 151.6, f = "e", spots = { { x = 41.3, y = 27.1, z = 151.6, r = 138, n = 3 }, { x = 48.7, y = 18, z = 142.8, r = 114, n = 4 }, { x = 35.9, y = 22.6, z = 136.9, r = 83, n = 1, alt = true }, { x = 81.7, y = 3.6, z = 64.9, r = 83, n = 2, alt = true } }, lvl = 34 },
+					},
+				},
+				{
+					title = "{npc:2382} if the hunt left you below 33",
+					when = { { k = "level", op = "<", n = 33 }, { k = "complete", q = 564 } },
+					goals = {
+						{ t = "turnin", quest = 564, title = "Costly Menace", npc = 2382, npcName = "Darren Malvew", map = 1424, x = 52.42, y = 55.96, z = 15.2, f = "e" },
+					},
+				},
+				{
+					title = "The second assignment after {npc:2382}",
+					when = { { k = "level", op = ">=", n = 32, frac = 0.9 }, { k = "level", op = "<", n = 33, frac = 0.52 }, { k = "turnedin", q = 564 }, { k = "turnedin", neg = true, q = 500 } },
+					goals = {
+						{ t = "accept", quest = 500, title = "Crushridge Bounty", npc = 2263, npcName = "Marshal Redpath", minLevel = 30, qlvl = 36, map = 1424, x = 49.47, y = 58.73, z = 12.1, f = "e" },
+					},
+				},
+				{
+					title = "Maleb after the lions",
+					when = { { k = "level", op = ">=", n = 32 }, { k = "level", op = "<", n = 33, frac = 0.4 }, { k = "turnedin", q = 564 }, { k = "turnedin", neg = true, q = 505 } },
+					goals = {
+						{ t = "accept", quest = 505, title = "Syndicate Assassins", npc = 2276, npcName = "Magistrate Henry Maleb", minLevel = 26, qlvl = 33, map = 1424, x = 48.14, y = 59.11, z = 13.4, f = "e" },
+					},
+				},
+				{
+					title = "Patrols on the {area:287} side",
+					note = "Pull singles back toward the road. Skip any stragglers if you run out of clear pulls. Don't enter the camps or go after the documents.",
+					when = { { k = "onquest", q = { 505 } }, { k = "level", op = ">=", n = 32 }, { k = "level", op = "<", n = 33 } },
+					goals = {
+						{ t = "kill", quest = 505, title = "Syndicate Assassins", target = "Syndicate Footpad", npc = 2240, count = 12, oi = 1, map = 1424, x = 51.2, y = 17.8, z = 146.8, f = "e", spots = { { x = 50.85, y = 20.07, z = 151.2, r = 47, n = 8 }, { x = 59.9, y = 7.9, z = 148, r = 63, n = 13, alt = true } }, lvl = 33 },
+						{ t = "kill", quest = 505, title = "Syndicate Assassins", target = "Syndicate Thief", npc = 2241, count = 8, oi = 2, map = 1424, x = 51.2, y = 17.8, f = "e", spots = { { x = 50.71, y = 20.17, z = 151.5, r = 44, n = 9 }, { x = 60, y = 8.2, z = 146.9, r = 31, n = 11, alt = true } }, lvl = 34 },
+					},
+				},
+				{
+					title = "Footpads and thieves outside the southern camp",
+					note = "Take singles from the west and north edges. Leave the tents and papers alone. Skip the rest if you would have to wait for respawns.",
+					when = { { k = "onquest", q = { 505 } }, { k = "level", op = ">=", n = 33 } },
+					goals = {
+						{ t = "kill", quest = 505, title = "Syndicate Assassins", target = "Syndicate Thief", npc = 2241, count = 8, oi = 2, map = 1416, x = 46.56, y = 81.49, z = 149.7, f = "e", spots = { { x = 47.84, y = 81.98, z = 151.5, r = 44, n = 6 }, { x = 58.3, y = 68.8, z = 146.9, r = 23, n = 5, alt = true } }, lvl = 34 },
+						{ t = "kill", quest = 505, title = "Syndicate Assassins", target = "Syndicate Footpad", npc = 2240, count = 12, oi = 1, map = 1416, x = 48.34, y = 79.29, z = 146.8, f = "e", spots = { { x = 48, y = 81.87, z = 151.2, r = 47, n = 3 }, { x = 58.2, y = 67.2, z = 146.9, r = 53, n = 7, alt = true } }, lvl = 33 },
+					},
+				},
+				{
+					title = "The pass after the patrols",
+					when = { { k = "level", op = ">=", n = 33 }, { k = "zone", name = "Hillsbrad Foothills", area = 267 }, { k = "onquest", q = { 500 } } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "Pass into the mountains", map = 1424, x = 55.5, y = 16.6, f = "e" },
+						{ t = "enter", location = "Alterac Mountains", area = 36 },
+					},
+				},
+				{
+					title = "The outer slope below the Crushridge camp",
+					note = "Pull single Crushridge Ogres. Avoid the brutes, the ruins and the Syndicate tents. Skip any missing bones after one pass up the slope.",
+					when = { { k = "onquest", q = { 500 } }, { k = "level", op = ">=", n = 33 } },
+					goals = {
+						{ t = "collect", quest = 500, title = "Crushridge Bounty", npc = 2252, npcName = "Crushridge Ogre", item = 2843, itemName = "Dirty Knucklebones", count = 9, oi = 1, map = 1416, x = 44.92, y = 60.2, f = "e", spots = { { x = 44.92, y = 60.2, r = 98, n = 5, lvl = 35 }, { x = 49.7, y = 60.3, r = 40, n = 2, lvl = 35 }, { x = 49.6, y = 54.6, r = 52, n = 4, lvl = 35 }, { x = 54.3, y = 53.7, r = 55, n = 5, lvl = 35 }, { x = 38.09, y = 57.16, r = 49, alt = true }, { x = 39.19, y = 49.27, r = 127, alt = true }, { x = 52.5, y = 46.1, r = 42, n = 5, alt = true, lvl = 35 }, { x = 50, y = 41.9, r = 43, n = 3, alt = true, lvl = 35 }, { x = 46.4, y = 39.9, r = 40, n = 1, alt = true, lvl = 35 }, { x = 53.7, y = 41.6, r = 54, n = 5, alt = true, lvl = 35 }, { x = 44.9, y = 35.6, r = 59, n = 4, alt = true, lvl = 35 }, { x = 50.1, y = 36.7, r = 52, n = 6, alt = true, lvl = 35 }, { x = 53.1, y = 37.1, r = 40, n = 2, alt = true, lvl = 35 }, { x = 49.9, y = 32.2, r = 40, n = 2, alt = true, lvl = 35 }, { x = 45.8, y = 31.1, r = 40, n = 2, alt = true, lvl = 35 }, { x = 41.5, y = 30.6, r = 40, n = 1, alt = true, lvl = 35 } } },
+					},
+				},
+				{
+					title = "Back down the slope to {area:271}",
+					when = { { k = "zone", name = "Alterac Mountains", area = 36 } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "{area:271} town hall", map = 1424, x = 48.14, y = 59.11, f = "e" },
+					},
+				},
+				{
+					title = "Knucklebones for {npc:2263}",
+					when = { { k = "level", op = ">=", n = 33 }, { k = "complete", q = 500 } },
+					goals = {
+						{ t = "turnin", quest = 500, title = "Crushridge Bounty", npc = 2263, npcName = "Marshal Redpath", map = 1424, x = 49.47, y = 58.73, z = 12.1, f = "e" },
+					},
+				},
+				{
+					title = "The patrol report for Maleb",
+					when = { { k = "level", op = ">=", n = 32 }, { k = "complete", q = 505 } },
+					goals = {
+						{ t = "turnin", quest = 505, title = "Syndicate Assassins", npc = 2276, npcName = "Magistrate Henry Maleb", map = 1424, x = 48.14, y = 59.11, z = 13.4, f = "e" },
+					},
+				},
+				{
+					title = "{npc:2382} after the hunt",
+					when = { { k = "complete", q = 564 } },
+					goals = {
+						{ t = "turnin", quest = 564, title = "Costly Menace", npc = 2382, npcName = "Darren Malvew", map = 1424, x = 52.42, y = 55.96, z = 15.2, f = "e" },
+					},
+				},
+				{
+					title = "The report for {object:2117}",
+					when = { { k = "onquest", q = { 563 } } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "{area:271} flight master", map = 1424, x = 49.44, y = 52.1, f = "e" },
+						{ t = "fly", location = "Stormwind", node = 2 },
+					},
+				},
+				{
+					title = "Farren's report at the keep",
+					when = { { k = "onquest", q = { 563 } } },
+					goals = {
+						{ t = "turnin", quest = 563, title = "Reassignment", npc = 2439, npcName = "Major Samuelson", map = 1453, x = 75.83, y = 36.72, z = 121 },
+					},
+				},
+				{
+					title = "South from the capital",
+					when = { { k = "zone", name = "Stormwind City", area = 1519 } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "{zone:1453} flight master", map = 1453, x = 66.3, y = 62.67, f = "e" },
+						{ t = "fly", location = "Booty Bay", node = 19, area = 35 },
+					},
+				},
+				{
+					title = "{area:271} to {area:35}",
+					when = { { k = "zone", name = "Hillsbrad Foothills", area = 267 } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "{area:271} flight master", map = 1424, x = 49.44, y = 52.1, f = "e" },
+						{ t = "fly", location = "Booty Bay", node = 19, area = 35 },
+					},
+				},
+				{
+					title = "{area:42} to {area:35}",
+					label = "cape",
+					when = { { k = "zone", name = "Duskwood", area = 10 } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "{area:42} flight master", map = 1431, x = 77.59, y = 44.38, f = "e" },
+						{ t = "fly", location = "Booty Bay", node = 19, area = 35 },
+					},
+				},
+				{
+					title = "{npc:2495} if you still have the skins",
+					when = { { k = "complete", q = 575 } },
+					goals = {
+						{ t = "turnin", quest = 575, title = "Supply and Demand", npc = 2495, npcName = "Drizzlik", map = 1434, x = 28.29, y = 77.59, z = 25.5, f = "e" },
+					},
+				},
+				{
+					title = "{npc:773} in the tavern",
+					when = { { k = "onquest", q = { 210 } } },
+					goals = {
+						{ t = "turnin", quest = 210, title = "Krazek's Cookery", npc = 773, npcName = "Krazek", map = 1434, x = 26.95, y = 77.21, z = 26.4, f = "e" },
+					},
+				},
+				{
+					title = "The investigation report",
+					when = { { k = "complete", q = 201 } },
+					goals = {
+						{ t = "turnin", quest = 201, title = "Investigate the Camp", npc = 773, npcName = "Krazek", map = 1434, x = 26.95, y = 77.21, z = 26.4, f = "e" },
+					},
+				},
+				{
+					title = "Before the southern flats",
+					note = "Give {npc:2495} any finished skins and check the tavern for reports. Save the southern basilisks for 33.",
+					when = { { k = "level", op = "<", n = 33 } },
+					goals = {
+						{ t = "level", level = 33 },
+					},
+				},
+				{
+					title = "The pier for the return trip",
+					when = { { k = "turnedin", q = 616 } },
+					skipto = { { to = "tavern", when = { k = "level", op = ">=", n = 34 } } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "{area:392} boat", map = 1434, x = 25.67, y = 73.08, f = "e" },
+					},
+				},
+				{
+					title = "The {area:392} ship",
+					via = true,
+					goals = {
+						{ t = "goto", text = "{area:392} boat", map = 1434, x = 25.67, y = 73.08, f = "e" },
+						{ t = "enter", location = "The Barrens", area = 17 },
+						{ t = "goto", text = "{area:392} landing", map = 1413, x = 63.8, y = 38.75, f = "e" },
+					},
+				},
+				{
+					title = "{quest:1112} if you already brought the letter",
+					when = { { k = "turnedin", q = 1111 }, { k = "turnedin", neg = true, q = 1112 }, { k = "onquest", neg = true, q = { 1112 } } },
+					goals = {
+						{ t = "accept", quest = 1112, title = "Parts for Kravel", npc = 3453, npcName = "Wharfmaster Dizzywig", minLevel = 30, qlvl = 36, pre = { 1111 }, preTitles = { [1111] = "Wharfmaster Dizzywig" }, map = 1413, x = 63.35, y = 38.45, z = 5.2, f = "e" },
+					},
+				},
+				{
+					title = "{area:976} from {area:392}",
+					via = true,
+					goals = {
+						{ t = "goto", text = "{area:392} flight master", map = 1413, x = 63.12, y = 37.11, f = "e" },
+						{ t = "fly", location = "Gadgetzan", node = 39, area = 976 },
+					},
+				},
+				{
+					title = "The pass into the flats",
+					via = true,
+					goals = {
+						{ t = "goto", text = "{area:400} pass", map = 1446, x = 50.68, y = 24.29, f = "e" },
+						{ t = "enter", location = "Thousand Needles", area = 400 },
+					},
+				},
+				{
+					title = "The south end of the track",
+					note = "Pull one at a time. Leave space for the roaming vultures.",
+					when = { { k = "onquest", q = { 1175 } } },
+					goals = {
+						{ t = "kill", quest = 1175, title = "A Bump in the Road", target = "Saltstone Crystalhide", npc = 4151, count = 10, oi = 2, map = 1441, x = 78.3, y = 86.54, z = -58.7, f = "e", spots = { { x = 78, y = 87.29, z = -58.7, r = 93, n = 15, lvl = 33 }, { x = 72.9, y = 77.8, z = -58.6, r = 70, n = 3, alt = true, lvl = 33 }, { x = 87, y = 79.6, z = -58.6, r = 51, n = 1, alt = true, lvl = 33 }, { x = 69, y = 77.7, z = -58.4, r = 51, n = 1, alt = true, lvl = 33 }, { x = 76.1, y = 69.7, z = -58.6, r = 51, n = 1, alt = true, lvl = 33 }, { x = 79.4, y = 69.4, z = -58.6, r = 55, n = 3, alt = true, lvl = 33 }, { x = 83.7, y = 69.4, z = -58.6, r = 51, n = 1, alt = true, lvl = 33 }, { x = 87.5, y = 73.2, z = -58.6, r = 51, n = 2, alt = true, lvl = 33 }, { x = 72.11, y = 69.24, r = 29, alt = true }, { x = 76.7, y = 66.1, z = -59.3, r = 62, n = 3, alt = true, lvl = 33 }, { x = 83.2, y = 63.8, z = -58.6, r = 51, n = 3, alt = true, lvl = 33 }, { x = 86.7, y = 63.1, z = -58.6, r = 51, n = 1, alt = true, lvl = 33 }, { x = 83.4, y = 59.54, r = 57, alt = true }, { x = 86.2, y = 59.3, z = -58.7, r = 51, n = 2, alt = true, lvl = 33 }, { x = 80, y = 55.6, z = -58.6, r = 51, n = 2, alt = true, lvl = 33 }, { x = 80, y = 51.7, z = -58.5, r = 51, n = 1, alt = true, lvl = 33 } } },
+						{ t = "kill", quest = 1175, title = "A Bump in the Road", target = "Saltstone Gazer", npc = 4150, count = 6, oi = 3, map = 1441, x = 77.95, y = 89.18, z = -58.7, f = "e", spots = { { x = 77.95, y = 89.18, z = -58.7, r = 96, n = 7 }, { x = 79.3, y = 88.3, z = -58.6, r = 42, n = 4 }, { x = 76.5, y = 86.3, z = -58.6, r = 42, n = 2 }, { x = 77.7, y = 83.6, z = -58.6, r = 42, n = 1 }, { x = 72.9, y = 87.9, z = -58.6, r = 42, n = 1, alt = true }, { x = 83.1, y = 85.6, z = -58.6, r = 42, n = 1, alt = true }, { x = 71.2, y = 90.7, z = -58.6, r = 42, n = 1, alt = true }, { x = 83.5, y = 78.8, z = -58.6, r = 42, n = 1, alt = true } }, lvl = 35 },
+					},
+				},
+				{
+					title = "Zherin at the stands",
+					when = { { k = "complete", q = 1175 } },
+					goals = {
+						{ t = "turnin", quest = 1175, title = "A Bump in the Road", npc = 4629, npcName = "Trackmaster Zherin", map = 1441, x = 81.63, y = 77.95, z = -58.7, f = "e" },
+					},
+				},
+				{
+					title = "Wreckage still missing from your first visit",
+					when = { { k = "onquest", q = { 1110 } } },
+					goals = {
+						{ t = "collect", quest = 1110, title = "Rocket Car Parts", item = 5798, itemName = "Rocket Car Parts", count = 30, oi = 1, map = 1441, x = 74.12, y = 63.69, z = -58.7, f = "e", spots = { { x = 74.12, y = 63.69, z = -58.7, r = 41, n = 6 }, { x = 74.1, y = 63.64, z = -58.7, r = 15, n = 6 }, { x = 72.3, y = 62.8, z = -59.8, r = 40, n = 6 }, { x = 73.9, y = 60.2, z = -58.7, r = 41, n = 18 }, { x = 70.7, y = 63.9, z = -58.4, r = 40, n = 14 }, { x = 70.9, y = 66.4, z = -58.7, r = 40, n = 12 }, { x = 72.4, y = 69.1, z = -58.7, r = 40, n = 18 }, { x = 70.1, y = 60.3, z = -58.5, r = 51, n = 30 }, { x = 72.9, y = 56.9, z = -58.7, r = 45, n = 14 }, { x = 70.7, y = 57.1, z = -58.5, r = 40, n = 24 }, { x = 75.3, y = 55.2, z = -58.7, r = 41, n = 24 }, { x = 71.8, y = 72.1, z = -58.7, r = 40, n = 12 }, { x = 79.5, y = 59.1, z = -60.1, r = 40, n = 6 }, { x = 71.7, y = 74.5, z = -58.7, r = 40, n = 12 }, { x = 78.8, y = 55.1, z = -58.7, r = 44, n = 11, alt = true }, { x = 77.6, y = 53, r = 40, n = 8, alt = true }, { x = 80.6, y = 55.7, z = -58.7, r = 45, n = 9, alt = true }, { x = 82.9, y = 64.7, r = 40, n = 2, alt = true }, { x = 72.3, y = 76.8, z = -58.7, r = 40, n = 6, alt = true }, { x = 82.9, y = 55.9, r = 40, n = 6, alt = true }, { x = 70.8, y = 78.2, z = -58.7, r = 40, n = 24, alt = true }, { x = 72.1, y = 80.4, z = -58.7, r = 40, n = 12, alt = true }, { x = 86, y = 61.9, z = -60.1, r = 54, n = 12, alt = true }, { x = 86, y = 58.5, r = 40, n = 8, alt = true }, { x = 86.7, y = 69.7, z = -58.7, r = 40, n = 8, alt = true }, { x = 87.5, y = 65.8, z = -58.7, r = 52, n = 18, alt = true }, { x = 87.8, y = 61.9, r = 40, n = 4, alt = true }, { x = 87.2, y = 71.7, z = -58.7, r = 40, n = 12, alt = true }, { x = 77.5, y = 84.6, z = -58.8, r = 40, n = 17, alt = true }, { x = 88.3, y = 67.2, z = -58.7, r = 70, n = 14, alt = true }, { x = 87.2, y = 74.6, z = -58.7, r = 51, n = 24, alt = true }, { x = 76.8, y = 86.2, z = -58.7, r = 53, n = 19, alt = true }, { x = 79.6, y = 86.7, z = -58.7, r = 43, n = 18, alt = true }, { x = 88.1, y = 77.2, z = -58.7, r = 40, n = 18, alt = true }, { x = 82.5, y = 86.9, z = -58.7, r = 56, n = 26, alt = true }, { x = 77.3, y = 90, z = -58.7, r = 51, n = 17, alt = true }, { x = 88.2, y = 80.4, z = -58.7, r = 40, n = 12, alt = true }, { x = 80.7, y = 89.1, z = -58.7, r = 40, n = 6, alt = true }, { x = 82.3, y = 90, r = 40, n = 2, alt = true } }, from = "Rocket Car Rubble", fromKind = "object", fromId = 19868 },
+						{ t = "turnin", quest = 1110, title = "Rocket Car Parts", npc = 4452, npcName = "Kravel Koalbeard", map = 1441, x = 77.79, y = 77.27, z = -58.7, f = "e" },
+					},
+				},
+				{
+					title = "Fizzle if you left the venom for the return trip",
+					when = { { k = "onquest", neg = true, q = { 1104 } }, { k = "turnedin", neg = true, q = 1104 } },
+					goals = {
+						{ t = "accept", quest = 1104, title = "Salt Flat Venom", npc = 4454, npcName = "Fizzle Brassbolts", minLevel = 28, qlvl = 30, map = 1441, x = 78.06, y = 77.13, z = -58.7, f = "e" },
+					},
+				},
+				{
+					title = "Venom if the earlier pass came up short",
+					note = "Hunt the Reavers to the northwest. Leave any missing venom behind at the far end of the track.",
+					when = { { k = "onquest", q = { 1104 } } },
+					goals = {
+						{ t = "collect", quest = 1104, title = "Salt Flat Venom", npc = 4140, npcName = "Scorpid Reaver", item = 5794, itemName = "Salty Scorpid Venom", count = 6, oi = 1, map = 1441, x = 72.36, y = 57.46, f = "e", spots = { { x = 72.36, y = 57.46, r = 102, n = 5, lvl = 32 }, { x = 74.8, y = 59.7, r = 59, n = 3, lvl = 32 }, { x = 77, y = 52.8, r = 77, n = 4, lvl = 32 }, { x = 78.2, y = 55.9, r = 59, n = 2, lvl = 32 }, { x = 75.4, y = 68.5, r = 89, n = 3, lvl = 32 }, { x = 78.9, y = 67.9, r = 59, n = 3, lvl = 32 }, { x = 69.7, y = 64.2, r = 59, n = 2, alt = true, lvl = 32 }, { x = 70.4, y = 68.9, r = 59, n = 1, alt = true, lvl = 32 }, { x = 71.7, y = 73.3, r = 59, n = 3, alt = true, lvl = 32 }, { x = 83.7, y = 61.2, r = 67, n = 3, alt = true, lvl = 32 }, { x = 82.8, y = 67.7, r = 59, n = 2, alt = true, lvl = 32 }, { x = 86.5, y = 59.5, r = 59, n = 2, alt = true, lvl = 32 }, { x = 83.94, y = 76.22, r = 46, alt = true }, { x = 76.79, y = 83.43, r = 51, alt = true }, { x = 87.6, y = 74.22, r = 71, alt = true }, { x = 83.85, y = 80.03, r = 39, alt = true }, { x = 73.14, y = 87.84, r = 40, alt = true }, { x = 82.12, y = 87.12, r = 77, alt = true } } },
+					},
+				},
+				{
+					title = "Fizzle on the way back to the stands",
+					when = { { k = "complete", q = 1104 } },
+					goals = {
+						{ t = "turnin", quest = 1104, title = "Salt Flat Venom", npc = 4454, npcName = "Fizzle Brassbolts", map = 1441, x = 78.06, y = 77.13, z = -58.7, f = "e" },
+					},
+				},
+				{
+					title = "Dizzywig's parts for {npc:4452}",
+					when = { { k = "onquest", q = { 1112 } } },
+					goals = {
+						{ t = "turnin", quest = 1112, title = "Parts for Kravel", npc = 4452, npcName = "Kravel Koalbeard", map = 1441, x = 77.79, y = 77.27, z = -58.7, f = "e" },
+						{ t = "accept", quest = 1114, title = "Delivery to the Gnomes", npc = 4452, npcName = "Kravel Koalbeard", minLevel = 30, qlvl = 36, pre = { 1112 }, preTitles = { [1112] = "Parts for Kravel" }, map = 1441, x = 77.79, y = 77.27, z = -58.7, f = "e" },
+						{ t = "turnin", quest = 1114, title = "Delivery to the Gnomes", npc = 4454, npcName = "Fizzle Brassbolts", map = 1441, x = 78.06, y = 77.13, z = -58.7, f = "e" },
+						{ t = "accept", quest = 1115, title = "The Rumormonger", npc = 4452, npcName = "Kravel Koalbeard", minLevel = 30, qlvl = 36, pre = { 1114 }, preTitles = { [1114] = "Delivery to the Gnomes" }, map = 1441, x = 77.79, y = 77.27, z = -58.7, f = "e" },
+					},
+				},
+				{
+					title = "{npc:4452}'s letter if you missed the first introduction",
+					when = { { k = "turnedin", neg = true, q = 5762 }, { k = "onquest", neg = true, q = { 5762 } } },
+					goals = {
+						{ t = "accept", quest = 5762, title = "Hemet Nesingwary", npc = 4452, npcName = "Kravel Koalbeard", minLevel = 28, qlvl = 31, map = 1441, x = 77.79, y = 77.27, z = -58.7, f = "e" },
+					},
+				},
+				{
+					title = "Fizzle's letter for Martek",
+					when = { { k = "turnedin", q = 1104 } },
+					goals = {
+						{ t = "accept", quest = 1106, title = "Martek the Exiled", npc = 4454, npcName = "Fizzle Brassbolts", minLevel = 26, qlvl = 35, preAll = { 1104, 1105 }, preTitles = { [1104] = "Salt Flat Venom", [1105] = "Hardened Shells" }, map = 1441, x = 78.06, y = 77.13, z = -58.7, f = "e", carriedTo = "lions-road/alliance/human-solo/badlands" },
+					},
+				},
+				{
+					title = "The southern pass",
+					via = true,
+					goals = {
+						{ t = "goto", text = "{area:440} pass", map = 1441, x = 74.24, y = 93.62, f = "e" },
+						{ t = "enter", location = "Tanaris", area = 440 },
+					},
+				},
+				{
+					title = "Back to {area:608}",
+					via = true,
+					goals = {
+						{ t = "goto", text = "{area:976} flight master", map = 1446, x = 50.95, y = 29.33, f = "e" },
+						{ t = "fly", location = "Nijel's Point", node = 37, area = 608 },
+					},
+				},
+				{
+					title = "The satyrs on the return to {area:608}",
+					note = "Check the north edge of {area:603} for any missing reagents. Skip this if the camp is still crowded or you reach the road without both stacks.",
+					only = { factions = { "Alliance" } },
+					when = { { k = "level", op = "<", n = 33, frac = 0.65 }, { k = "onquest", q = { 1458 } }, { k = "complete", neg = true, q = 1458 } },
+					goals = {
+						{ t = "collect", quest = 1458, title = "Reagents for Reclaimers Inc.", npc = 4670, npcName = "Hatefury Rogue", item = 6246, itemName = "Hatefury Claw", count = 10, oi = 1, map = 1443, x = 73.81, y = 16.77, f = "e", spots = { { x = 73.81, y = 16.77, r = 137, n = 4, lvl = 32 }, { x = 74.69, y = 12.46, r = 39 }, { x = 76.7, y = 14.9, r = 15, n = 1, lvl = 32 }, { x = 74.9, y = 23.5, r = 83, n = 4, lvl = 32 }, { x = 79.1, y = 20, r = 55, n = 2, lvl = 32 }, { x = 75.92, y = 28.45, r = 56, alt = true } } },
+						{ t = "collect", quest = 1458, title = "Reagents for Reclaimers Inc.", npc = 4670, npcName = "Hatefury Rogue", item = 6247, itemName = "Hatefury Horn", count = 10, oi = 2, map = 1443, x = 73.81, y = 16.77, f = "e", spots = { { x = 73.81, y = 16.77, r = 137, n = 4 }, { x = 76.7, y = 14.9, r = 15, n = 1 }, { x = 74.9, y = 23.5, r = 83, n = 4 }, { x = 79.1, y = 20, r = 55, n = 2 }, { x = 73.7, y = 10.4, r = 42, n = 3, alt = true } }, lvl = 32 },
+					},
+				},
+				{
+					title = "{npc:5638} on the return from {area:603}",
+					only = { factions = { "Alliance" } },
+					when = { { k = "complete", q = 1458 } },
+					goals = {
+						{ t = "turnin", quest = 1458, title = "Reagents for Reclaimers Inc.", npc = 5638, npcName = "Kreldig Ungor", map = 1443, x = 66.2, y = 9.63, z = 166.8, f = "e" },
+						{ t = "accept", quest = 1459, title = "Reagents for Reclaimers Inc.", npc = 5638, npcName = "Kreldig Ungor", minLevel = 30, qlvl = 35, pre = { 1458 }, preTitles = { [1458] = "Reagents for Reclaimers Inc." }, map = 1443, x = 66.2, y = 9.63, z = 166.8, f = "e" },
+					},
+				},
+				{
+					title = "Venom on the road to {npc:11596}",
+					note = "Take the Snappers along the ridge. Skip the rest when you turn west to the graveyard.",
+					only = { factions = { "Alliance" } },
+					when = { { k = "onquest", q = { 1459 } }, { k = "has", neg = true, n = 7, item = 6248 } },
+					goals = {
+						{ t = "collect", quest = 1459, title = "Reagents for Reclaimers Inc.", npc = 4696, npcName = "Scorpashi Snapper", item = 6248, itemName = "Scorpashi Venom", count = 7, oi = 1, map = 1443, x = 73.91, y = 31.35, f = "e", spots = { { x = 74.91, y = 33.81, r = 74, n = 3, lvl = 31 }, { x = 72.1, y = 35.3, r = 37 }, { x = 72.11, y = 28.33, r = 15, n = 1, lvl = 31 }, { x = 69.72, y = 26.58, r = 33, n = 1, lvl = 31 }, { x = 64.9, y = 21.6, r = 67, n = 3, lvl = 31 }, { x = 63.18, y = 17.64, r = 39, n = 2, lvl = 31 }, { x = 60.51, y = 14.84, r = 37 }, { x = 60.61, y = 22.05, r = 27 }, { x = 58.8, y = 27.1, r = 31, n = 1, lvl = 31 }, { x = 61.48, y = 29.23, r = 43, n = 1, lvl = 31 }, { x = 64.2, y = 36.1, r = 60, n = 3, lvl = 31 }, { x = 80.1, y = 36.4, r = 55, n = 2, alt = true, lvl = 31 }, { x = 66, y = 26.6, r = 98, n = 7, alt = true, lvl = 31 }, { x = 68.3, y = 18.5, r = 55, n = 2, alt = true, lvl = 31 }, { x = 59.9, y = 33.5, r = 55, n = 1, alt = true, lvl = 31 }, { x = 71.17, y = 56.16, r = 20, alt = true }, { x = 57.7, y = 19.4, r = 55, n = 1, alt = true, lvl = 31 }, { x = 54.3, y = 20.4, r = 55, n = 2, alt = true, lvl = 31 }, { x = 58, y = 10.7, r = 56, n = 3, alt = true, lvl = 31 }, { x = 70.51, y = 62.54, r = 55, alt = true }, { x = 55.1, y = 14.4, r = 55, n = 2, alt = true, lvl = 31 }, { x = 64.1, y = 63.8, r = 55, n = 1, alt = true, lvl = 31 }, { x = 67.33, y = 66.46, r = 20, alt = true }, { x = 54.6, y = 6.9, r = 55, n = 1, alt = true, lvl = 31 }, { x = 52.2, y = 11.3, r = 55, n = 1, alt = true, lvl = 31 }, { x = 59.5, y = 64.2, r = 55, n = 1, alt = true, lvl = 31 }, { x = 51.1, y = 7.4, r = 60, n = 3, alt = true, lvl = 31 }, { x = 56, y = 64.7, r = 55, n = 1, alt = true, lvl = 31 }, { x = 53.2, y = 68.9, r = 55, n = 1, alt = true, lvl = 31 }, { x = 37.44, y = 73.61, r = 24, alt = true } }, spread = true },
+					},
+				},
+				{
+					title = "The tower on the road to the graveyard",
+					note = "Clear the bottom of the stairs. Skip the sceptre if the tower is crowded or the seer is gone.",
+					only = { factions = { "Alliance" } },
+					when = { { k = "level", op = ">=", n = 33 }, { k = "level", op = "<", n = 33, frac = 0.68 }, { k = "onquest", q = { 5741 } }, { k = "complete", neg = true, q = 5741 } },
+					goals = {
+						{ t = "collect", quest = 5741, title = "Sceptre of Light", npc = 13019, npcName = "Burning Blade Seer", item = 15750, itemName = "Sceptre of Light", count = 1, oi = 1, map = 1443, x = 55.17, y = 30.15, f = "e" },
+					},
+				},
+				{
+					title = "{npc:11863} before the graveyard",
+					only = { factions = { "Alliance" } },
+					when = { { k = "complete", q = 5741 } },
+					goals = {
+						{ t = "turnin", quest = 5741, title = "Sceptre of Light", npc = 11863, npcName = "Azore Aldamort", map = 1443, x = 38.88, y = 27.16, z = 75.5, f = "e" },
+					},
+				},
+				{
+					title = "The campfire by the graveyard",
+					only = { factions = { "Alliance" } },
+					goals = {
+						{ t = "accept", quest = 79229, title = "Highway Robbery", object = 417353, objName = "Extinguished Campfire", minLevel = 30, qlvl = 40, map = 1443, x = 47.53, y = 54.6, f = "e" },
+					},
+				},
+				{
+					title = "Aged kodos below the campfire",
+					only = { factions = { "Alliance" } },
+					when = { { k = "onquest", q = { 1459 } } },
+					goals = {
+						{ t = "collect", quest = 1459, title = "Reagents for Reclaimers Inc.", npc = 4700, npcName = "Aged Kodo", item = 6249, itemName = "Aged Kodo Hide", count = 3, oi = 2, map = 1443, x = 51.95, y = 56.1, f = "e", spots = { { x = 51.95, y = 56.1, r = 75, n = 2, lvl = 35 }, { x = 53.1, y = 57.1, r = 40, n = 2, alt = true, lvl = 35 }, { x = 51.5, y = 60.9, r = 40, n = 2, alt = true, lvl = 35 }, { x = 48.3, y = 60.3, r = 40, n = 1, alt = true, lvl = 35 }, { x = 60.72, y = 60.97, r = 27, alt = true }, { x = 49.4, y = 40.6, r = 40, n = 3, alt = true, lvl = 35 }, { x = 57.8, y = 71.1, r = 40, n = 1, alt = true, lvl = 35 }, { x = 52.1, y = 35.06, r = 36, alt = true }, { x = 66.39, y = 65.37, r = 45, alt = true }, { x = 58.5, y = 34.5, r = 40, n = 3, alt = true, lvl = 35 }, { x = 43.59, y = 34.9, r = 40, alt = true }, { x = 56.8, y = 82.5, r = 40, n = 2, alt = true, lvl = 35 }, { x = 59.69, y = 28.1, r = 49, alt = true }, { x = 44.8, y = 19.3, r = 40, n = 2, alt = true, lvl = 35 } } },
+					},
+				},
+				{
+					title = "Scrabblescrew's camp",
+					only = { factions = { "Alliance" } },
+					goals = {
+						{ t = "accept", quest = 5561, title = "Kodo Roundup", npc = 11596, npcName = "Smeed Scrabblescrew", minLevel = 30, qlvl = 34, map = 1443, x = 60.86, y = 61.86, z = 61.4, f = "e" },
+					},
+				},
+				{
+					title = "Kodos at the graveyard",
+					note = "Lead each tamed kodo back to {npc:11596} and speak to it for credit.",
+					only = { factions = { "Alliance" } },
+					goals = {
+						{ t = "use", quest = 5561, title = "Kodo Roundup", item = 13892, itemName = "Kodo Kombobulator", oi = 1, map = 1443, x = 48.29, y = 60.25, z = 50.3, f = "e", fromNpcs = { { npc = 4700, npcName = "Aged Kodo" }, { npc = 4701, npcName = "Dying Kodo" }, { npc = 4702, npcName = "Ancient Kodo" } } },
+					},
+				},
+				{
+					title = "{npc:11596} at the camp",
+					only = { factions = { "Alliance" } },
+					goals = {
+						{ t = "turnin", quest = 5561, title = "Kodo Roundup", npc = 11596, npcName = "Smeed Scrabblescrew", map = 1443, x = 60.86, y = 61.86, z = 61.4, f = "e" },
+					},
+				},
+				{
+					title = "{npc:11438}'s hut",
+					only = { factions = { "Alliance" } },
+					goals = {
+						{ t = "turnin", quest = 79229, title = "Highway Robbery", npc = 11438, npcName = "Bibbly F'utzbuckle", map = 1443, x = 62.33, y = 38.99, z = 90.4, f = "e" },
+						{ t = "accept", quest = 79235, title = "On the Lam", npc = 11438, npcName = "Bibbly F'utzbuckle", minLevel = 30, qlvl = 40, pre = { 79229 }, preTitles = { [79229] = "Highway Robbery" }, map = 1443, x = 62.33, y = 38.99, z = 90.4, f = "e" },
+					},
+				},
+				{
+					title = "Reagents for {npc:5638}",
+					when = { { k = "complete", q = 1459 } },
+					goals = {
+						{ t = "turnin", quest = 1459, title = "Reagents for Reclaimers Inc.", npc = 5638, npcName = "Kreldig Ungor", map = 1443, x = 66.2, y = 9.63, z = 166.8, f = "e" },
+					},
+				},
+				{
+					title = "Jonathan's report from {area:608}",
+					when = { { k = "level", op = "<", n = 33, frac = 0.74 }, { k = "onquest", q = { 1044 } } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "{area:608} flight master", map = 1443, x = 64.67, y = 10.44, f = "e" },
+						{ t = "fly", location = "Rut'theran Village", node = 27, area = 702 },
+					},
+				},
+				{
+					title = "The portal above the pier",
+					when = { { k = "level", op = "<", n = 33, frac = 0.74 }, { k = "onquest", q = { 1044 } } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "{object:176498}", map = 1438, x = 55.87, y = 89.34, f = "e" },
+						{ t = "enter", location = "Darnassus", area = 1657 },
+					},
+				},
+				{
+					title = "{npc:8026} in the {area:1660}",
+					when = { { k = "level", op = "<", n = 33, frac = 0.74 }, { k = "onquest", q = { 1044 } } },
+					goals = {
+						{ t = "turnin", quest = 1044, title = "Answered Questions", npc = 8026, npcName = "Thyn'tel Bladeweaver", map = 1457, x = 61.77, y = 39.18, z = 1341.5, f = "e" },
+					},
+				},
+				{
+					title = "Back through the village portal",
+					when = { { k = "zone", name = "Darnassus", area = 1657 } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "Portal to {area:702}", map = 1457, x = 29.13, y = 41.21, f = "e" },
+						{ t = "enter", location = "Teldrassil", area = 141 },
+					},
+				},
+				{
+					title = "The {area:392} flight after the report",
+					when = { { k = "zone", name = "Teldrassil", area = 141 } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "{area:702} flight master", map = 1438, x = 58.4, y = 93.93, f = "e" },
+						{ t = "fly", location = "Ratchet", node = 80, area = 392 },
+					},
+				},
+				{
+					title = "The flight back to the ship",
+					when = { { k = "zone", name = "Desolace", area = 405 } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "{area:608} flight master", map = 1443, x = 64.67, y = 10.44, f = "e" },
+						{ t = "fly", location = "Ratchet", node = 80, area = 392 },
+					},
+				},
+				{
+					title = "The ship back to {area:35}",
+					via = true,
+					goals = {
+						{ t = "goto", text = "{area:35} boat", map = 1413, x = 63.8, y = 38.75, f = "e" },
+						{ t = "enter", location = "Stranglethorn Vale", area = 33 },
+						{ t = "goto", text = "{area:35} landing", map = 1434, x = 25.67, y = 73.08, f = "e" },
+					},
+				},
+				{
+					title = "{npc:4452}'s lead",
+					when = { { k = "onquest", q = { 1115 } } },
+					goals = {
+						{ t = "turnin", quest = 1115, title = "The Rumormonger", npc = 773, npcName = "Krazek", map = 1434, x = 26.95, y = 77.21, z = 26.4, f = "e" },
+					},
+				},
+				{
+					title = "{npc:2495}'s next order",
+					label = "tavern",
+					when = { { k = "turnedin", q = 575 } },
+					goals = {
+						{ t = "accept", quest = 577, title = "Some Assembly Required", npc = 2495, npcName = "Drizzlik", minLevel = 31, qlvl = 36, pre = { 575 }, preTitles = { [575] = "Supply and Demand" }, map = 1434, x = 28.29, y = 77.59, z = 25.5, f = "e", carriedTo = "lions-road/alliance/human-solo/rebel-camp" },
+					},
+				},
+				{
+					title = "{npc:773} and the other patrons",
+					goals = {
 						{ t = "accept", quest = 616, title = "The Haunted Isle", npc = 773, npcName = "Krazek", minLevel = 32, qlvl = 37, map = 1434, x = 26.95, y = 77.21, z = 26.4, f = "e" },
 						{ t = "turnin", quest = 616, title = "The Haunted Isle", npc = 2496, npcName = "Baron Revilgaz", map = 1434, x = 27.23, y = 76.87, z = 28.9, f = "e" },
 						{ t = "accept", quest = 578, title = "The Stone of the Tides", npc = 2496, npcName = "Baron Revilgaz", minLevel = 32, qlvl = 37, pre = { 616 }, preTitles = { [616] = "The Haunted Isle" }, map = 1434, x = 27.23, y = 76.87, z = 28.9, f = "e", carriedTo = "lions-road/alliance/human-solo/rebel-camp" },
-						{ t = "accept", quest = 189, title = "Bloodscalp Ears", npc = 737, npcName = "Kebok", minLevel = 30, qlvl = 35, map = 1434, x = 27, y = 77.13, z = 26.4, f = "e", carriedTo = "lions-road/alliance/human-solo/rebel-camp" },
 						{ t = "accept", quest = 213, title = "Hostile Takeover", npc = 737, npcName = "Kebok", minLevel = 31, qlvl = 36, map = 1434, x = 27, y = 77.13, z = 26.4, f = "e", carriedTo = "lions-road/alliance/human-solo/rebel-camp" },
-						{ t = "accept", quest = 605, title = "Singing Blue Shards", npc = 2498, npcName = "Crank Fizzlebub", minLevel = 30, qlvl = 35, map = 1434, x = 27.12, y = 77.21, z = 15.2, f = "e", carriedTo = "lions-road/alliance/human-solo/rebel-camp" },
+						{ t = "accept", quest = 605, title = "Singing Blue Shards", npc = 2498, npcName = "Crank Fizzlebub", minLevel = 30, qlvl = 35, map = 1434, x = 27.12, y = 77.21, z = 15.2, f = "e" },
+					},
+				},
+				{
+					title = "{npc:2496} if you missed him",
+					when = { { k = "onquest", q = { 1181 } } },
+					goals = {
+						{ t = "turnin", quest = 1181, title = "Goblin Sponsorship", npc = 2496, npcName = "Baron Revilgaz", map = 1434, x = 27.23, y = 76.87, z = 28.9, f = "e" },
 					},
 				},
 				{
 					title = "{npc:215643} at the tavern",
+					only = { factions = { "Alliance" } },
 					goals = {
 						{ t = "turnin", quest = 79235, title = "On the Lam", npc = 215643, npcName = "Tokal", map = 1434, x = 26.98, y = 77.29, f = "e" },
 						{ t = "accept", quest = 79236, title = "Cherry for Your Thoughts?", npc = 215643, npcName = "Tokal", minLevel = 30, qlvl = 40, pre = { 79235 }, preTitles = { [79235] = "On the Lam" }, map = 1434, x = 26.98, y = 77.29, f = "e" },
@@ -9611,147 +12609,283 @@ do
 					},
 				},
 				{
-					title = "{npc:2495}'s shop and the gryphon",
+					title = "The gryphon to {area:42}",
+					via = true,
 					goals = {
-						{ t = "accept", quest = 575, title = "Supply and Demand", npc = 2495, npcName = "Drizzlik", minLevel = 26, qlvl = 31, map = 1434, x = 28.29, y = 77.59, z = 25.5, f = "e", carriedTo = "lions-road/alliance/human-solo/rebel-camp" },
-						{ t = "getfp", npc = 2859, npcName = "Gyll", location = "Booty Bay", node = 19, area = 35, map = 1434, x = 27.53, y = 77.79, z = 36.5, f = "e" },
+						{ t = "goto", text = "{area:35} flight master", map = 1434, x = 27.53, y = 77.67, f = "e" },
+						{ t = "fly", location = "Darkshire", node = 12, area = 42 },
 					},
 				},
 				{
-					title = "The shortcut back to {area:42}",
-					when = { { k = "cooldown", neg = true, item = 6948 } },
+					title = "The southern road from {area:42}",
+					via = true,
+					goals = {
+						{ t = "goto", text = "Road to {area:33}", map = 1431, x = 44.5, y = 87.51, f = "e" },
+						{ t = "enter", location = "Stranglethorn Vale", area = 33 },
+					},
+				},
+				{
+					title = "The supply crate on the return to Kurzen",
+					note = "Check outside the huts for medicine men and the fern extract. Skip any missing supplies when you reach the cave mouth.",
+					when = { { k = "onquest", q = { 204 } }, { k = "complete", neg = true, q = 204 }, { k = "level", op = "<", n = 33, frac = 0.8 } },
+					goals = {
+						{ t = "collect", quest = 204, title = "Bad Medicine", npc = 940, npcName = "Kurzen Medicine Man", item = 2633, itemName = "Jungle Remedy", count = 7, oi = 1, map = 1434, x = 43.89, y = 9.79, f = "e", spots = { { x = 43.89, y = 9.79, r = 68, n = 7 }, { x = 44.6, y = 11.4, r = 49, n = 5 }, { x = 43.9, y = 7.1, r = 15, n = 1, alt = true }, { x = 46.6, y = 9.5, r = 15, n = 1, alt = true }, { x = 46.5, y = 11.3, r = 15, n = 1, alt = true }, { x = 47.1, y = 7.4, r = 15, n = 1, alt = true } }, lvl = 33 },
+						{ t = "collect", quest = 204, title = "Bad Medicine", item = 2634, itemName = "Venom Fern Extract", count = 1, oi = 2, map = 1434, x = 44.49, y = 9.72, f = "e", spots = { { x = 44.1, y = 9.54, z = 27.9, r = 0 }, { x = 44.49, y = 9.72, r = 0 } }, from = "Kurzen Supplies", fromKind = "object", fromId = 263 },
+					},
+				},
+				{
+					title = "Missing remedies for {npc:733}",
+					when = { { k = "complete", q = 204 } },
+					goals = {
+						{ t = "turnin", quest = 204, title = "Bad Medicine", npc = 733, npcName = "Sergeant Yohwa", map = 1434, x = 38.02, y = 3.33, z = 75.4, f = "e" },
+					},
+				},
+				{
+					title = "The camp's second patrol",
+					when = { { k = "turnedin", q = 203 }, { k = "turnedin", q = 204 } },
+					goals = {
+						{ t = "accept", quest = 574, title = "Special Forces", npc = 733, npcName = "Sergeant Yohwa", minLevel = 30, qlvl = 38, preAll = { 203, 204 }, preTitles = { [203] = "The Second Rebellion", [204] = "Bad Medicine" }, map = 1434, x = 38.02, y = 3.33, z = 75.4, f = "e" },
+					},
+				},
+				{
+					title = "Commandos outside Kurzen's cave",
+					note = "Fight at the entrance. Pull one at a time. Don't go deeper for Wendel or {npc:813}. Skip the rest if the patrols won't split.",
+					when = { { k = "onquest", q = { 574 } }, { k = "level", op = ">=", n = 33 } },
+					goals = {
+						{ t = "kill", quest = 574, title = "Special Forces", target = "Kurzen Commando", npc = 938, count = 10, oi = 1, map = 1434, x = 45.96, y = 8.66, z = 36.4, f = "e", spots = { { x = 46.16, y = 7.85, z = 31.8, r = 72, n = 6 }, { x = 44.4, y = 8.2, z = 36.3, r = 21, n = 2, alt = true }, { x = 48.4, y = 7.1, z = 36.9, r = 15, n = 1, alt = true } }, lvl = 35 },
+						{ t = "kill", quest = 574, title = "Special Forces", target = "Kurzen Headshrinker", npc = 941, count = 6, oi = 2, map = 1434, x = 46.43, y = 7.87, z = 29.9, f = "e", spots = { { x = 46.43, y = 7.87, z = 29.9, r = 49, n = 3 }, { x = 48.1, y = 7.7, z = 36, r = 30, n = 4 } }, lvl = 35 },
+					},
+				},
+				{
+					title = "{quest:574} report",
+					when = { { k = "complete", q = 574 } },
+					goals = {
+						{ t = "turnin", quest = 574, title = "Special Forces", npc = 469, npcName = "Lieutenant Doren", map = 1434, x = 38.04, y = 3.01, z = 75.9, f = "e" },
+					},
+				},
+				{
+					title = "Any finished tablet report",
+					note = "Leave any missing tablets. The shore by the second tablet is guarded by elite murlocs.",
+					when = { { k = "complete", q = 207 } },
+					goals = {
+						{ t = "collect", item = 2005, itemName = "The First Troll Legend", count = 1, optional = true },
+						{ t = "collect", item = 2006, itemName = "The Second Troll Legend", count = 1, optional = true },
+						{ t = "collect", item = 2007, itemName = "The Third Troll Legend", count = 1, optional = true },
+						{ t = "collect", item = 2008, itemName = "The Fourth Troll Legend", count = 1, optional = true },
+						{ t = "turnin", quest = 207, title = "Kurzen's Mystery", npc = 739, npcName = "Brother Nimetz", map = 1434, x = 37.83, y = 3.56, z = 76.2, f = "e" },
+					},
+				},
+				{
+					title = "{npc:739} if you already have his report",
+					note = "Keep this for the Skullsplitter camps on the later trip south.",
+					when = { { k = "turnedin", q = 207 } },
+					goals = {
+						{ t = "accept", quest = 205, title = "Troll Witchery", npc = 739, npcName = "Brother Nimetz", minLevel = 30, qlvl = 40, pre = { 207 }, preTitles = { [207] = "Kurzen's Mystery" }, map = 1434, x = 37.83, y = 3.56, z = 76.2, f = "e", carriedTo = "lions-road/alliance/human-solo/gurubashi" },
+					},
+				},
+				{
+					title = "Hemet if {npc:4452} sent you back to the tents",
+					when = { { k = "onquest", q = { 5762 } } },
+					goals = {
+						{ t = "turnin", quest = 5762, title = "Hemet Nesingwary", npc = 715, npcName = "Hemet Nesingwary", map = 1434, x = 35.66, y = 10.81, z = 11, f = "e" },
+					},
+				},
+				{
+					title = "{npc:717} at the river",
+					when = { { k = "turnedin", q = 186 } },
+					goals = {
+						{ t = "accept", quest = 187, title = "Tiger Mastery", npc = 717, npcName = "Ajeck Rouack", minLevel = 28, qlvl = 35, pre = { 186 }, preTitles = { [186] = "Tiger Mastery" }, map = 1434, x = 35.62, y = 10.62, z = 11.2, f = "e" },
+					},
+				},
+				{
+					title = "The elder tigers west of the road",
+					when = { { k = "onquest", q = { 187 } } },
+					goals = {
+						{ t = "kill", quest = 187, title = "Tiger Mastery", target = "Elder Stranglethorn Tiger", npc = 1085, count = 10, oi = 1, map = 1434, x = 32.09, y = 18.99, z = 15.6, f = "e", spots = { { x = 32.09, y = 18.99, z = 15.6, r = 72, n = 4 }, { x = 31.5, y = 17, z = 16, r = 53, n = 3 }, { x = 33.8, y = 18.4, z = 15.7, r = 46, n = 3 }, { x = 35.5, y = 19.1, z = 16, r = 36, n = 4, alt = true } }, lvl = 35 },
+					},
+				},
+				{
+					title = "Scavenged supplies on the way to the ridge",
+					note = "Cross the river west of the expedition. Check the supplies by the scavengers on the way to Zul'Kunda.",
+					when = { { k = "level", op = ">=", n = 33 }, { k = "level", op = "<", n = 35 } },
+					goals = {
+						{ t = "accept", quest = 97328, title = "Anything of Value", object = 661516, objName = "Thoroughly Scavenged Supplies", minLevel = 30, qlvl = 35, map = 1434, x = 31.47, y = 12.88, f = "e" },
+					},
+				},
+				{
+					title = "The shipments on the path to {npc:268992}",
+					when = { { k = "onquest", q = { 97328 } }, { k = "level", op = ">=", n = 33 } },
+					along = "zimmix",
+					goals = {
+						{ t = "collect", quest = 97328, title = "Anything of Value", item = 277953, itemName = "Stolen Shipment", count = 8, oi = 1, map = 1434, x = 24.25, y = 12.24, f = "e", spots = { { x = 24.25, y = 12.24, r = 0 }, { x = 24.94, y = 9.59, r = 0 } }, from = "Stolen Shipment", fromKind = "object", fromId = 661518 },
+					},
+				},
+				{
+					title = "The edge of the ruins",
+					note = "Approach {npc:268992} from the east. Leave if the trolls won't split. Stay south of the berserkers.",
+					when = { { k = "onquest", q = { 97328 } }, { k = "level", op = ">=", n = 33 } },
+					goals = {
+						{ t = "accept", quest = 97329, title = "Where's the Key?", npc = 268992, npcName = "Zimmix Sputterspark", minLevel = 30, qlvl = 35, map = 1434, x = 23.5, y = 12.8, z = 50.6, f = "e" },
+					},
+				},
+				{
+					title = "The key on the south edge of the ruins",
+					note = "Pull lone scouts back toward the ridge. Hunters and mystics also drop the key. Skip if the path is crowded.",
+					label = "zimmix",
+					when = { { k = "onquest", q = { 97329 } }, { k = "level", op = ">=", n = 33 } },
+					goals = {
+						{ t = "collect", quest = 97329, title = "Where's the Key?", npc = 588, npcName = "Bloodscalp Scout", item = 277957, itemName = "Primitive Key", count = 1, oi = 1, map = 1434, x = 25.09, y = 13.41, f = "e", spots = { { x = 25.09, y = 13.41, r = 85, n = 7 }, { x = 25, y = 10.9, r = 41, n = 5 }, { x = 22.9, y = 12.5, r = 48, n = 4 }, { x = 27.6, y = 11.7, r = 15, n = 1, alt = true }, { x = 25.8, y = 9.3, r = 41, n = 5, alt = true } }, lvl = 35 },
+					},
+				},
+				{
+					title = "Give {npc:268992} the key",
+					when = { { k = "complete", q = 97329 } },
+					goals = {
+						{ t = "turnin", quest = 97329, title = "Where's the Key?", npc = 268992, npcName = "Zimmix Sputterspark", map = 1434, x = 23.5, y = 12.8, z = 50.6, f = "e" },
+					},
+				},
+				{
+					title = "Shipments near the cage",
+					note = "Check the crates on your way south. If you're short, skip the rest. Don't wait for respawns or climb to the upper camp.",
+					when = { { k = "onquest", q = { 97328 } }, { k = "level", op = ">=", n = 33 } },
+					goals = {
+						{ t = "collect", quest = 97328, title = "Anything of Value", item = 277953, itemName = "Stolen Shipment", count = 8, oi = 1, map = 1434, x = 24.25, y = 12.24, f = "e", spots = { { x = 24.25, y = 12.24, r = 0 }, { x = 24.94, y = 9.59, r = 0 } }, from = "Stolen Shipment", fromKind = "object", fromId = 661518 },
+					},
+				},
+				{
+					title = "{npc:268992} if the path is clear",
+					note = "Start the escort only if {npc:268992} is here and you cleared his way out. Skip it if the trolls have respawned.",
+					when = { { k = "turnedin", q = 97329 }, { k = "level", op = ">=", n = 33 } },
+					goals = {
+						{ t = "accept", quest = 97331, title = "Zimmix's Great Escape", npc = 268992, npcName = "Zimmix Sputterspark", minLevel = 30, qlvl = 35, pre = { 97329 }, preTitles = { [97329] = "Where's the Key?" }, map = 1434, x = 23.5, y = 12.8, z = 50.6, f = "e", escort = true },
+					},
+				},
+				{
+					title = "The trail out of the ruins",
+					note = "Stay beside {npc:268992} until he's clear. If he dies, keep going.",
+					when = { { k = "onquest", q = { 97331 } } },
+					goals = {
+						{ t = "complete", quest = 97331, title = "Zimmix's Great Escape", map = 1434, x = 26.8, y = 11.4, f = "e", escort = true, objs = { { text = "Escort Zimmix Sputterspark to safety", count = 1 } } },
+					},
+				},
+				{
+					title = "Crystal Spine Basilisks",
+					note = "Work west along the ridge. Skip any missing shards at the coast. Stay out of the water.",
+					when = { { k = "level", op = ">=", n = 33 }, { k = "onquest", q = { 605 } } },
+					goals = {
+						{ t = "collect", quest = 605, title = "Singing Blue Shards", npc = 689, npcName = "Crystal Spine Basilisk", item = 3918, itemName = "Singing Crystal Shard", count = 10, oi = 1, map = 1434, x = 24.19, y = 17.72, f = "e", spots = { { x = 24.19, y = 17.72, r = 84, n = 6, lvl = 35 }, { x = 26.7, y = 18.3, r = 45, n = 2, alt = true, lvl = 35 }, { x = 30.7, y = 3.27, r = 39, alt = true }, { x = 35.16, y = 6.86, r = 94, alt = true }, { x = 30.85, y = 37.18, r = 36, alt = true }, { x = 28.88, y = 38.91, r = 40, alt = true }, { x = 28.2, y = 41.43, r = 46, alt = true }, { x = 35.21, y = 38.77, r = 35, alt = true }, { x = 36.35, y = 41.17, r = 64, alt = true }, { x = 47.3, y = 6.1, r = 48, n = 3, alt = true, lvl = 35 }, { x = 48.7, y = 9.3, r = 59, n = 4, alt = true, lvl = 35 } } },
+					},
+				},
+				{
+					title = "{npc:717}'s report",
+					note = "Leave {npc:729} for a later hunt.",
+					when = { { k = "complete", q = 187 } },
+					goals = {
+						{ t = "turnin", quest = 187, title = "Tiger Mastery", npc = 717, npcName = "Ajeck Rouack", map = 1434, x = 35.62, y = 10.62, z = 11.2, f = "e" },
+					},
+				},
+				{
+					title = "Back to {area:42} with just the shipment",
+					when = { { k = "complete", neg = true, q = 605 }, { k = "complete", q = 97328 }, { k = "level", op = "<", n = 34 }, { k = "bound", name = "Darkshire", area = 42 }, { k = "has", n = 1, item = 6948 }, { k = "cooldown", neg = true, item = 6948 } },
 					goals = {
 						{ t = "hearth", location = "Darkshire", area = 42 },
 					},
 				},
 				{
-					title = "{area:42} flight if still in {area:35}",
+					title = "North with the shipment on foot",
+					when = { { k = "complete", neg = true, q = 605 }, { k = "complete", q = 97328 }, { k = "level", op = "<", n = 34 }, { k = "zone", name = "Stranglethorn Vale", area = 33 } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "Road to {area:10}", map = 1434, x = 40.81, y = 4.19, f = "e" },
+						{ t = "enter", location = "Duskwood", area = 10 },
+					},
+				},
+				{
+					title = "The shipment flight",
+					when = { { k = "complete", neg = true, q = 605 }, { k = "complete", q = 97328 }, { k = "level", op = "<", n = 34 }, { k = "zone", name = "Duskwood", area = 10 } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "{area:42} flight master", map = 1431, x = 77.59, y = 44.38, f = "e" },
+						{ t = "fly", location = "Booty Bay", node = 19, area = 35 },
+					},
+				},
+				{
+					title = "Back to {area:42} if you need the reports",
+					when = { { k = "complete", q = 605 }, { k = "level", op = "<", n = 34 }, { k = "bound", name = "Darkshire", area = 42 }, { k = "has", n = 1, item = 6948 }, { k = "cooldown", neg = true, item = 6948 } },
+					goals = {
+						{ t = "hearth", location = "Darkshire", area = 42 },
+					},
+				},
+				{
+					title = "The road back when your hearthstone is cooling",
+					when = { { k = "complete", q = 605 }, { k = "level", op = "<", n = 34 }, { k = "zone", name = "Stranglethorn Vale", area = 33 } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "Road to {area:10}", map = 1434, x = 40.81, y = 4.19, f = "e" },
+						{ t = "enter", location = "Duskwood", area = 10 },
+					},
+				},
+				{
+					title = "The return flight for the reports",
+					when = { { k = "complete", q = 605 }, { k = "zone", name = "Duskwood", area = 10 } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "{area:42} flight master", map = 1431, x = 77.59, y = 44.38, f = "e" },
+						{ t = "fly", location = "Booty Bay", node = 19, area = 35 },
+					},
+				},
+				{
+					title = "{npc:4631} if you only have the shipment",
+					when = { { k = "level", op = "<", n = 34 }, { k = "complete", neg = true, q = 605 }, { k = "complete", q = 97328 } },
+					goals = {
+						{ t = "turnin", quest = 97328, title = "Anything of Value", npc = 4631, npcName = "Wharfmaster Lozgil", map = 1434, x = 26.35, y = 73.56, z = 8.9, f = "e" },
+					},
+				},
+				{
+					title = "{npc:2498}'s shards at the tavern",
+					when = { { k = "level", op = "<", n = 34 }, { k = "complete", q = 605 } },
+					goals = {
+						{ t = "turnin", quest = 605, title = "Singing Blue Shards", npc = 2498, npcName = "Crank Fizzlebub", map = 1434, x = 27.12, y = 77.21, z = 15.2, f = "e" },
+					},
+				},
+				{
+					title = "The shipments for {npc:4631}",
+					when = { { k = "turnedin", q = 605 }, { k = "complete", q = 97328 } },
+					goals = {
+						{ t = "turnin", quest = 97328, title = "Anything of Value", npc = 4631, npcName = "Wharfmaster Lozgil", map = 1434, x = 26.35, y = 73.56, z = 8.9, f = "e" },
+					},
+				},
+				{
+					title = "Lozgil if {npc:268992} got away",
+					when = { { k = "turnedin", q = 605 }, { k = "complete", q = 97331 } },
+					goals = {
+						{ t = "turnin", quest = 97331, title = "Zimmix's Great Escape", npc = 4631, npcName = "Wharfmaster Lozgil", map = 1434, x = 26.35, y = 73.56, z = 8.9, f = "e" },
+					},
+				},
+				{
+					title = "North by gryphon from {area:35}",
 					when = { { k = "subzone", name = "Booty Bay", area = 35 } },
 					via = true,
 					goals = {
+						{ t = "goto", text = "{area:35} flight master", map = 1434, x = 27.53, y = 77.67, f = "e" },
 						{ t = "fly", location = "Darkshire", node = 12, area = 42 },
 					},
 				},
 				{
-					title = "Mistmantle Manor",
-					goals = {
-						{ t = "collect", quest = 98, title = "The Legend of Stalvan", item = 3629, itemName = "Mistmantle Family Ring", count = 1, oi = 1, map = 1431, x = 77.35, y = 36.19, z = 35.9, f = "e", from = "Stalvan Mistmantle", fromKind = "npc", fromId = 315, fromNpcs = { { npc = 315, npcName = "Stalvan Mistmantle" } } },
-					},
-				},
-				{
-					title = "{npc:265} in {area:42}",
-					goals = {
-						{ t = "turnin", quest = 98, title = "The Legend of Stalvan", npc = 265, npcName = "Madame Eva", map = 1431, x = 75.79, y = 45.32, z = 28.1, f = "e" },
-					},
-				},
-				{
-					title = "The road south to the {area:99}",
+					title = "Back to the expedition",
+					when = { { k = "zone", name = "Duskwood", area = 10 } },
 					via = true,
 					goals = {
+						{ t = "goto", text = "Road to {area:33}", map = 1431, x = 44.5, y = 87.51, f = "e" },
 						{ t = "enter", location = "Stranglethorn Vale", area = 33 },
 					},
 				},
 				{
-					title = "The {area:99}",
-					goals = {
-						{ t = "turnin", quest = 198, title = "Supplies to Private Thorsen", npc = 738, npcName = "Private Thorsen", map = 1434, x = 39.17, y = 5.92, f = "e", spots = { { x = 40.3, y = 8.4, z = 37.8, r = 15, n = 1 }, { x = 38, y = 3.4, z = 75.6, r = 15, n = 1 } } },
-						{ t = "accept", quest = 203, title = "The Second Rebellion", npc = 733, npcName = "Sergeant Yohwa", minLevel = 30, qlvl = 33, map = 1434, x = 38.02, y = 3.33, z = 75.4, f = "e" },
-						{ t = "accept", quest = 204, title = "Bad Medicine", npc = 733, npcName = "Sergeant Yohwa", minLevel = 30, qlvl = 34, map = 1434, x = 38.02, y = 3.33, z = 75.4, f = "e" },
-						{ t = "accept", quest = 210, title = "Krazek's Cookery", npc = 770, npcName = "Corporal Kaleb", minLevel = 32, qlvl = 37, map = 1434, x = 37.74, y = 3.3, z = 75.6, f = "e", carriedTo = "lions-road/alliance/human-solo/rebel-camp" },
-					},
-				},
-				{
-					title = "Nesingwary's expedition",
-					goals = {
-						{ t = "turnin", quest = 5762, title = "Hemet Nesingwary", npc = 715, npcName = "Hemet Nesingwary", map = 1434, x = 35.66, y = 10.81, z = 11, f = "e" },
-						{ t = "accept", quest = 583, title = "Welcome to the Jungle", npc = 716, npcName = "Barnil Stonepot", minLevel = 28, qlvl = 30, map = 1434, x = 35.66, y = 10.53, z = 11.1, f = "e" },
-						{ t = "turnin", quest = 583, title = "Welcome to the Jungle", npc = 715, npcName = "Hemet Nesingwary", map = 1434, x = 35.66, y = 10.81, z = 11, f = "e" },
-						{ t = "accept", quest = 185, title = "Tiger Mastery", npc = 717, npcName = "Ajeck Rouack", minLevel = 28, qlvl = 31, pre = { 583 }, preTitles = { [583] = "Welcome to the Jungle" }, map = 1434, x = 35.62, y = 10.62, z = 11.2, f = "e" },
-						{ t = "accept", quest = 190, title = "Panther Mastery", npc = 718, npcName = "Sir S. J. Erlgadin", minLevel = 28, qlvl = 31, pre = { 583 }, preTitles = { [583] = "Welcome to the Jungle" }, map = 1434, x = 35.55, y = 10.55, z = 11.1, f = "e" },
-						{ t = "accept", quest = 194, title = "Raptor Mastery", npc = 715, npcName = "Hemet Nesingwary", minLevel = 28, qlvl = 34, pre = { 583 }, preTitles = { [583] = "Welcome to the Jungle" }, map = 1434, x = 35.66, y = 10.81, z = 11, f = "e", carriedTo = "lions-road/alliance/human-solo/rebel-camp" },
-						{ t = "complete", quest = 201, title = "Investigate the Camp", map = 1434, x = 35.65, y = 10.59, f = "e", objs = { { text = "Locate the hunters' camp", count = 1 } }, carriedTo = "lions-road/alliance/human-solo/rebel-camp" },
-					},
-				},
-				{
-					title = "The river above camp",
-					goals = {
-						{ t = "collect", quest = 575, title = "Supply and Demand", item = 4053, itemName = "Large River Crocolisk Skin", count = 2, oi = 1, map = 1434, x = 34.58, y = 10.46, z = 14.6, f = "e", spots = { { x = 34.34, y = 9.2, z = 16.2, r = 95, n = 3 }, { x = 36.84, y = 10.43, z = 16.2, r = 22, n = 1 }, { x = 40.6, y = 13.6, z = 16.9, r = 69, n = 4 } }, lvl = 31, from = "River Crocolisk", fromKind = "npc", fromId = 1150, fromNpcs = { { npc = 1150, npcName = "River Crocolisk" } }, carriedTo = "lions-road/alliance/human-solo/rebel-camp" },
-					},
-				},
-				{
-					title = "The young tigers",
-					goals = {
-						{ t = "kill", quest = 185, title = "Tiger Mastery", target = "Young Stranglethorn Tiger", npc = 681, count = 10, oi = 1, map = 1434, x = 34.07, y = 11.33, z = 17.9, f = "e", spots = { { x = 34.7, y = 12.7, z = 15.9, r = 72, n = 9, lvl = 31 }, { x = 32.9, y = 10.2, z = 17.4, r = 88, n = 6, lvl = 31 }, { x = 31, y = 8, z = 19, r = 42, n = 2, lvl = 31 }, { x = 35.9, y = 7.3, r = 21 }, { x = 37.21, y = 8.3, r = 19 }, { x = 37.2, y = 11.4, z = 17.1, r = 42, n = 1, lvl = 31 }, { x = 37, y = 14.1, z = 8.5, r = 77, n = 5, lvl = 31 }, { x = 38.9, y = 14.4, z = 15.9, r = 42, n = 3, lvl = 31 }, { x = 40.5, y = 8.8, z = 38, r = 52, n = 3, lvl = 31 }, { x = 39.2, y = 7.1, r = 42, n = 2, lvl = 31 }, { x = 34.9, y = 17, z = 30.6, r = 42, n = 2, lvl = 31 } }, spread = true },
-					},
-				},
-				{
-					title = "{quest:185} on the way back through camp",
-					goals = {
-						{ t = "turnin", quest = 185, title = "Tiger Mastery", npc = 717, npcName = "Ajeck Rouack", map = 1434, x = 35.62, y = 10.62, z = 11.2, f = "e" },
-						{ t = "accept", quest = 186, title = "Tiger Mastery", npc = 717, npcName = "Ajeck Rouack", minLevel = 28, qlvl = 33, pre = { 185 }, preTitles = { [185] = "Tiger Mastery" }, map = 1434, x = 35.62, y = 10.62, z = 11.2, f = "e", carriedTo = "lions-road/alliance/human-solo/rebel-camp" },
-					},
-				},
-				{
-					title = "Cats on the road to Kurzen's compound",
-					along = "huntwest",
-					goals = {
-						{ t = "kill", quest = 190, title = "Panther Mastery", target = "Young Panther", npc = 683, count = 10, oi = 1, map = 1434, x = 41.39, y = 10.46, z = 16.5, f = "e", spots = { { x = 41.39, y = 10.46, z = 16.5, r = 106, n = 4 }, { x = 40.5, y = 11.4, z = 14.9, r = 45, n = 1 }, { x = 41.3, y = 8.1, z = 38.2, r = 45, n = 1 }, { x = 41.5, y = 13.1, z = 19, r = 45, n = 3 }, { x = 42.7, y = 13, z = 17.2, r = 45, n = 3 }, { x = 39.2, y = 7.3, z = 45.4, r = 45, n = 2, alt = true }, { x = 37.6, y = 13.3, z = 41.2, r = 66, n = 3, alt = true }, { x = 37.3, y = 8.3, z = 41.1, r = 45, n = 1, alt = true }, { x = 36.1, y = 7.2, z = 32.7, r = 45, n = 1, alt = true }, { x = 35.1, y = 14.6, z = 30.6, r = 45, n = 2, alt = true } }, lvl = 31 },
-						{ t = "kill", quest = 186, title = "Tiger Mastery", target = "Stranglethorn Tiger", npc = 682, count = 10, oi = 1, map = 1434, x = 40.2, y = 10, f = "e", spots = { { x = 40.4, y = 10.2, r = 25, n = 1 }, { x = 37.6, y = 12.5, r = 40, n = 2 }, { x = 35.14, y = 14.47, r = 33, n = 2 }, { x = 34.97, y = 16.76, r = 31, n = 1 }, { x = 30.3, y = 12.9, z = 18.4, r = 40, n = 3 }, { x = 30.2, y = 10.9, z = 42.7, r = 41, n = 3 }, { x = 30.8, y = 9.6, z = 39.1, r = 40, n = 2 }, { x = 29.7, y = 8.4, z = 44.5, r = 41, n = 4 }, { x = 28.6, y = 9.9, z = 44.6, r = 54, n = 5 }, { x = 44, y = 13.4, z = 36.7, r = 40, n = 1 }, { x = 46.1, y = 15.2, z = 40, r = 71, n = 7 }, { x = 46.4, y = 12.8, z = 37.8, r = 40, n = 1 }, { x = 47.7, y = 12.4, z = 35.2, r = 55, n = 4 }, { x = 46.7, y = 17.7, z = 21.2, r = 59, n = 6 }, { x = 43.3, y = 14.8, z = 16.7, r = 40, n = 3, alt = true }, { x = 36.3, y = 13.5, r = 40, n = 2, alt = true }, { x = 45.8, y = 10, z = 31.2, r = 40, n = 1, alt = true }, { x = 30.9, y = 14.7, z = 15.9, r = 40, n = 2, alt = true }, { x = 30, y = 15.8, z = 22.4, r = 40, n = 4, alt = true } }, spread = true, lvl = 33, carriedTo = "lions-road/alliance/human-solo/rebel-camp" },
-					},
-				},
-				{
-					title = "Kurzen's compound",
-					note = "Hunt young panthers and adult tigers as you go. Finish the tigers west of camp later.\nThe medicine men drop remedies. The fern extract is in a supply crate.",
-					goals = {
-						{ t = "kill", quest = 203, title = "The Second Rebellion", target = "Kurzen Jungle Fighter", npc = 937, count = 15, oi = 1, map = 1434, x = 43.57, y = 9.73, z = 29, f = "e", spots = { { x = 44, y = 9.8, z = 28.9, r = 34, n = 3, lvl = 33 }, { x = 44.9, y = 8.5, z = 31.3, r = 15, n = 2, lvl = 33 }, { x = 44.8, y = 11.3, z = 31.5, r = 32, n = 3, lvl = 33 }, { x = 46.1, y = 12, z = 42.5, r = 32, n = 3, lvl = 33 }, { x = 46.6, y = 7.82, r = 30 }, { x = 47, y = 10.5, z = 41.4, r = 15, n = 1, alt = true, lvl = 33 } } },
-						{ t = "collect", quest = 204, title = "Bad Medicine", item = 2633, itemName = "Jungle Remedy", count = 7, oi = 1, map = 1434, x = 43.7, y = 9.53, z = 33.9, f = "e", spots = { { x = 44.2, y = 9.6, z = 28.2, r = 46, n = 7 }, { x = 44.6, y = 11.4, z = 30, r = 49, n = 5 }, { x = 46.5, y = 8.7, z = 34.8, r = 36, n = 2, lvl = 35 }, { x = 47.1, y = 6.2, z = 15, r = 59, n = 4, lvl = 37 }, { x = 47.6, y = 7.2, z = 14.5, r = 43, n = 6, lvl = 37 }, { x = 48.4, y = 8.2, z = 28.8, r = 38, n = 3, lvl = 37 }, { x = 43.9, y = 7.1, z = 35.1, r = 15, n = 1, alt = true }, { x = 46.5, y = 11.3, z = 32.7, r = 15, n = 1, alt = true }, { x = 49.5, y = 7.6, z = 30.8, r = 31, n = 3, alt = true, lvl = 37 } }, lvl = 33, from = "Kurzen Witch Doctor", fromKind = "npc", fromAlso = "Kurzen Headshrinker", fromId = 942, fromAlsoId = 941, fromNpcs = { { npc = 940, npcName = "Kurzen Medicine Man" }, { npc = 942, npcName = "Kurzen Witch Doctor" }, { npc = 941, npcName = "Kurzen Headshrinker" } } },
-						{ t = "collect", quest = 204, title = "Bad Medicine", item = 2634, itemName = "Venom Fern Extract", count = 1, oi = 2, map = 1434, x = 44.1, y = 9.54, z = 27.9, f = "e", spots = { { x = 44.1, y = 9.54, z = 27.9, r = 0 }, { x = 44.49, y = 9.72, r = 0 } }, from = "Kurzen Supplies", fromKind = "object", fromId = 263 },
-					},
-				},
-				{
-					title = "Panthers near the compound",
-					goals = {
-						{ t = "kill", quest = 190, title = "Panther Mastery", target = "Young Panther", npc = 683, count = 10, oi = 1, map = 1434, x = 42.47, y = 9.56, z = 27.9, f = "e", spots = { { x = 42.47, y = 9.56, z = 27.9, r = 86, n = 4 }, { x = 41.3, y = 8.1, z = 38.2, r = 45, n = 1 }, { x = 42.7, y = 13, z = 17.2, r = 45, n = 3 }, { x = 40.5, y = 11.4, z = 14.9, r = 45, n = 1 }, { x = 41.5, y = 13.1, z = 19, r = 45, n = 3 }, { x = 39.2, y = 7.3, z = 45.4, r = 45, n = 2, alt = true }, { x = 37.3, y = 8.3, z = 41.1, r = 45, n = 1, alt = true }, { x = 37.6, y = 13.3, z = 41.2, r = 66, n = 3, alt = true }, { x = 36.1, y = 7.2, z = 32.7, r = 45, n = 1, alt = true }, { x = 35.1, y = 14.6, z = 30.6, r = 45, n = 2, alt = true } }, lvl = 31 },
-						{ t = "kill", quest = 186, title = "Tiger Mastery", target = "Stranglethorn Tiger", npc = 682, count = 10, oi = 1, map = 1434, x = 40.2, y = 10, f = "e", spots = { { x = 40.4, y = 10.2, r = 25, n = 1 }, { x = 37.6, y = 12.5, r = 40, n = 2 }, { x = 35.14, y = 14.47, r = 33, n = 2 }, { x = 34.97, y = 16.76, r = 31, n = 1 }, { x = 30.3, y = 12.9, z = 18.4, r = 40, n = 3 }, { x = 30.2, y = 10.9, z = 42.7, r = 41, n = 3 }, { x = 30.8, y = 9.6, z = 39.1, r = 40, n = 2 }, { x = 29.7, y = 8.4, z = 44.5, r = 41, n = 4 }, { x = 28.6, y = 9.9, z = 44.6, r = 54, n = 5 }, { x = 44, y = 13.4, z = 36.7, r = 40, n = 1 }, { x = 46.1, y = 15.2, z = 40, r = 71, n = 7 }, { x = 46.4, y = 12.8, z = 37.8, r = 40, n = 1 }, { x = 47.7, y = 12.4, z = 35.2, r = 55, n = 4 }, { x = 46.7, y = 17.7, z = 21.2, r = 59, n = 6 }, { x = 43.3, y = 14.8, z = 16.7, r = 40, n = 3, alt = true }, { x = 36.3, y = 13.5, r = 40, n = 2, alt = true }, { x = 45.8, y = 10, z = 31.2, r = 40, n = 1, alt = true }, { x = 30.9, y = 14.7, z = 15.9, r = 40, n = 2, alt = true }, { x = 30, y = 15.8, z = 22.4, r = 40, n = 4, alt = true } }, spread = true, lvl = 33, optional = true, carriedTo = "lions-road/alliance/human-solo/rebel-camp" },
-					},
-				},
-				{
-					title = "Report to the {area:99}",
-					goals = {
-						{ t = "turnin", quest = 203, title = "The Second Rebellion", npc = 733, npcName = "Sergeant Yohwa", map = 1434, x = 38.02, y = 3.33, z = 75.4, f = "e" },
-						{ t = "turnin", quest = 204, title = "Bad Medicine", npc = 733, npcName = "Sergeant Yohwa", map = 1434, x = 38.02, y = 3.33, z = 75.4, f = "e" },
-						{ t = "accept", quest = 574, title = "Special Forces", npc = 733, npcName = "Sergeant Yohwa", minLevel = 30, qlvl = 38, preAll = { 203, 204 }, preTitles = { [203] = "The Second Rebellion", [204] = "Bad Medicine" }, map = 1434, x = 38.02, y = 3.33, z = 75.4, f = "e", carriedTo = "lions-road/alliance/human-solo/rebel-camp" },
-						{ t = "accept", quest = 207, title = "Kurzen's Mystery", npc = 739, npcName = "Brother Nimetz", minLevel = 30, qlvl = 38, preAll = { 204, 203 }, preTitles = { [203] = "The Second Rebellion", [204] = "Bad Medicine" }, map = 1434, x = 37.83, y = 3.56, z = 76.2, f = "e", carriedTo = "lions-road/alliance/human-solo/rebel-camp" },
-					},
-				},
-				{
-					title = "{npc:717} if you still have the young tiger hunt",
-					when = { { k = "onquest", q = { 185 } } },
-					goals = {
-						{ t = "kill", quest = 185, title = "Tiger Mastery", target = "Young Stranglethorn Tiger", npc = 681, count = 10, oi = 1, map = 1434, x = 39.2, y = 6.4, f = "e", spots = { { x = 39.2, y = 7.1, r = 42, n = 2, lvl = 31 }, { x = 40.5, y = 8.8, z = 38, r = 52, n = 3, lvl = 31 }, { x = 37.21, y = 8.3, r = 19 }, { x = 35.9, y = 7.3, r = 21 }, { x = 37.2, y = 11.4, z = 17.1, r = 42, n = 1, lvl = 31 }, { x = 37, y = 14.1, z = 8.5, r = 77, n = 5, lvl = 31 }, { x = 38.9, y = 14.4, z = 15.9, r = 42, n = 3, lvl = 31 }, { x = 34.7, y = 12.7, z = 15.9, r = 72, n = 9, lvl = 31 }, { x = 32.9, y = 10.2, z = 17.4, r = 88, n = 6, lvl = 31 }, { x = 31, y = 8, z = 19, r = 42, n = 2, lvl = 31 }, { x = 34.9, y = 17, z = 30.6, r = 42, n = 2, lvl = 31 } }, spread = true },
-						{ t = "turnin", quest = 185, title = "Tiger Mastery", npc = 717, npcName = "Ajeck Rouack", map = 1434, x = 35.62, y = 10.62, z = 11.2, f = "e" },
-					},
-				},
-				{
-					title = "{npc:717}'s next hunt before leaving the expedition",
-					when = { { k = "turnedin", q = 185 }, { k = "onquest", neg = true, q = { 186 } }, { k = "turnedin", neg = true, q = 186 } },
-					goals = {
-						{ t = "accept", quest = 186, title = "Tiger Mastery", npc = 717, npcName = "Ajeck Rouack", minLevel = 28, qlvl = 33, pre = { 185 }, preTitles = { [185] = "Tiger Mastery" }, map = 1434, x = 35.62, y = 10.62, z = 11.2, f = "e", only = { factions = { "Alliance" } }, carriedTo = "lions-road/alliance/human-solo/rebel-camp" },
-					},
-				},
-				{
-					title = "Return to the expedition",
-					goals = {
-						{ t = "turnin", quest = 190, title = "Panther Mastery", npc = 718, npcName = "Sir S. J. Erlgadin", map = 1434, x = 35.55, y = 10.55, z = 11.1, f = "e" },
-						{ t = "accept", quest = 191, title = "Panther Mastery", npc = 718, npcName = "Sir S. J. Erlgadin", minLevel = 28, qlvl = 33, pre = { 190 }, preTitles = { [190] = "Panther Mastery" }, map = 1434, x = 35.55, y = 10.55, z = 11.1, f = "e", carriedTo = "lions-road/alliance/human-solo/rebel-camp" },
-					},
-				},
-				{
-					title = "Finish level 34 west of the expedition",
-					label = "huntwest",
+					title = "Before the river crossing",
+					note = "Check {npc:717} for the elder tigers and {npc:4631} for shipments or the escort. Leave the river until 34.",
 					when = { { k = "level", op = "<", n = 34 } },
 					goals = {
-						{ t = "level", npcName = "Stranglethorn Tiger", level = 34, grind = 682, map = 1434, x = 36.4, y = 13.8, f = "e", spots = { { x = 36.3, y = 13.5, r = 40, n = 2 }, { x = 34.8, y = 16.8, r = 40, n = 2 }, { x = 30, y = 15.8, z = 22.4, r = 40, n = 4 }, { x = 30.3, y = 12.9, z = 18.4, r = 40, n = 3 }, { x = 30.8, y = 9.6, z = 39.1, r = 40, n = 2 }, { x = 28.6, y = 9.9, z = 44.6, r = 54, n = 5 }, { x = 40.2, y = 10, r = 40, n = 1 }, { x = 43.3, y = 14.8, z = 16.7, r = 40, n = 3 }, { x = 46.1, y = 15.2, z = 40, r = 71, n = 7 }, { x = 46.7, y = 17.7, z = 21.2, r = 59, n = 6 }, { x = 47.7, y = 12.4, z = 35.2, r = 55, n = 4 }, { x = 45.8, y = 10, z = 31.2, r = 40, n = 1 } }, spread = true, lvl = 33 },
+						{ t = "level", level = 34 },
 					},
 				},
 			},
@@ -9766,7 +12900,7 @@ do
 		Polestar.RegisterGuide({
 			id = "lions-road/alliance/human-solo/rebel-camp",
 			pack = "lions-road",
-			title = "{area:94} to Nesingwary's expedition",
+			title = "The northern river and {area:35}",
 			faction = "Alliance",
 			minLevel = 34,
 			maxLevel = 35,
@@ -9776,234 +12910,137 @@ do
 			zoneName = "Stranglethorn Vale",
 			next = "lions-road/alliance/human-solo/arathi-cove",
 			author = "Michael Pearce",
-			version = 5,
-			names = { ["area:35"] = "Booty Bay", ["area:42"] = "Darkshire", ["area:94"] = "Raven Hill", ["area:99"] = "Rebel Camp", ["npc:218230"] = "Wendel Mathers", ["npc:268992"] = "Zimmix Sputterspark", ["npc:4723"] = "Foreman Cozzle", ["npc:689"] = "Crystal Spine Basilisk", ["npc:729"] = "Sin'Dall", ["object:56910"] = "The Salty Sailor Tavern" },
-			written = { ["Escort {npc:268992} along the path you cleared."] = "Escort Zimmix along the path you cleared.", ["The last tablet and ears north of {npc:268992}"] = "The last tablet and ears north of Zimmix", ["The third tablet on the way to {npc:268992}"] = "The third tablet on the way to Zimmix", ["{npc:218230}"] = "Wendel", ["{npc:218230} in the compound"] = "Wendel in the compound", ["{npc:268992}"] = "Zimmix" },
-			fresh = { from = "lions-road/alliance/human-solo/raceway", share = 72, xp = 48955, needs = { 186, 207, 191, 574, 578, 1182, 213, 194 } },
+			version = 7,
+			names = { ["area:10"] = "Duskwood", ["area:35"] = "Booty Bay", ["area:392"] = "Ratchet", ["area:42"] = "Darkshire", ["area:608"] = "Nijel's Point", ["area:99"] = "Rebel Camp", ["npc:11863"] = "Azore Aldamort", ["npc:11876"] = "Demon Spirit", ["npc:2495"] = "Drizzlik", ["npc:4723"] = "Foreman Cozzle", ["npc:5638"] = "Kreldig Ungor", ["npc:5643"] = "Tyranis Malem", ["npc:5644"] = "Dalinda Malem", ["npc:729"] = "Sin'Dall", ["npc:737"] = "Kebok", ["npc:739"] = "Brother Nimetz", ["npc:773"] = "Krazek", ["object:56910"] = "The Salty Sailor Tavern", ["zone:2548"] = "Riverglades" },
+			written = { ["Back to the {object:56910}"] = "Back to the Salty Sailor Tavern", ["Clear the doorway first. Skip {npc:5643} if the room won't split."] = "Clear the doorway first. Skip Tyranis if the room won't split.", ["Follow {npc:5644} out. If she dies, leave for the coast."] = "Follow Dalinda out. If she dies, leave for the coast.", ["Out of the fortress with {npc:5644}"] = "Out of the fortress with Dalinda", ["The pendant for {npc:5644}"] = "The pendant for Dalinda", ["The satchel for {npc:5638}"] = "The satchel for Kreldig", ["The search for {npc:5643}"] = "The search for Tyranis", ["The ship to the {object:56910}"] = "The ship to the Salty Sailor Tavern", ["The tower if you still have {npc:11863}'s request"] = "The tower if you still have Azore's request", ["{npc:5643} in the next building"] = "Tyranis in the next building", ["{npc:5644} after {npc:5643}"] = "Dalinda after Tyranis", ["{npc:5644} if you missed the main building"] = "Dalinda if you missed the main building" },
+			fresh = { from = "lions-road/alliance/human-solo/raceway", share = 83, xp = 48305, needs = { 1465, 210, 1455, 578, 213, 194, 605, 97328 } },
 			steps = {
 				{
-					title = "Tigers and panthers on the way to the supplies",
-					along = "cats",
+					title = "Raptors on the west bank if you're returning",
+					when = { { k = "onquest", q = { 194 } } },
 					goals = {
-						{ t = "kill", quest = 186, title = "Tiger Mastery", target = "Stranglethorn Tiger", npc = 682, count = 10, oi = 1, map = 1434, x = 37.56, y = 13.18, f = "e", spots = { { x = 37.6, y = 12.5, r = 40, n = 2 }, { x = 35.14, y = 14.47, r = 33, n = 2 }, { x = 34.97, y = 16.76, r = 31, n = 1 }, { x = 30, y = 15.8, z = 22.4, r = 40, n = 4 }, { x = 30.3, y = 12.9, z = 18.4, r = 40, n = 3 }, { x = 30.2, y = 10.9, z = 42.7, r = 41, n = 3 }, { x = 30.8, y = 9.6, z = 39.1, r = 40, n = 2 }, { x = 29.7, y = 8.4, z = 44.5, r = 41, n = 4 }, { x = 28.6, y = 9.9, z = 44.6, r = 54, n = 5 }, { x = 40.4, y = 10.2, r = 25, n = 1 }, { x = 44, y = 13.4, z = 36.7, r = 40, n = 1 }, { x = 43.3, y = 14.8, z = 16.7, r = 40, n = 3 }, { x = 46.1, y = 15.2, z = 40, r = 71, n = 7 }, { x = 46.4, y = 12.8, z = 37.8, r = 40, n = 1 }, { x = 47.7, y = 12.4, z = 35.2, r = 55, n = 4 }, { x = 45.8, y = 10, z = 31.2, r = 40, n = 1 }, { x = 46.7, y = 17.7, z = 21.2, r = 59, n = 6 }, { x = 36.3, y = 13.5, r = 40, n = 2, alt = true }, { x = 30.9, y = 14.7, z = 15.9, r = 40, n = 2, alt = true } }, spread = true, lvl = 33 },
-						{ t = "kill", quest = 191, title = "Panther Mastery", target = "Panther", npc = 736, count = 10, oi = 1, map = 1434, x = 30.8, y = 11.2, z = 37.4, f = "e", spots = { { x = 30.4, y = 11.3, z = 42.7, r = 40, n = 4 }, { x = 30.5, y = 13.4, z = 18.4, r = 47, n = 4 }, { x = 30.3, y = 9, z = 39.1, r = 61, n = 5 }, { x = 28.9, y = 9.8, z = 44.6, r = 54, n = 5 }, { x = 28.4, y = 12.6, z = 44.5, r = 45, n = 4 }, { x = 28.9, y = 14.5, z = 43.5, r = 43, n = 4 }, { x = 30.2, y = 15.7, z = 18, r = 40, n = 4 }, { x = 28.5, y = 16.3, z = 43.3, r = 40, n = 3 }, { x = 45.5, y = 10.1, z = 31.2, r = 40, n = 2, alt = true }, { x = 38.3, y = 34.9, r = 40, n = 2, alt = true } }, lvl = 33 },
-					},
-				},
-				{
-					title = "Ears from both Bloodscalp camps",
-					along = "ears",
-					goals = {
-						{ t = "collect", quest = 189, title = "Bloodscalp Ears", item = 1519, itemName = "Bloodscalp Ear", count = 15, oi = 1, map = 1434, x = 31.41, y = 11.43, z = 40.3, f = "e", spots = { { x = 31.4, y = 12.2, z = 43.3, r = 40, n = 4 }, { x = 31.7, y = 14, z = 21.1, r = 40, n = 2 }, { x = 33, y = 13.5, z = 24.2, r = 40, n = 3 }, { x = 34.3, y = 14.6, z = 16.1, r = 40, n = 1 }, { x = 33.9, y = 16.1, z = 14.5, r = 48, n = 6 }, { x = 30.5, y = 17.4, z = 12.3, r = 40, n = 2 }, { x = 30.7, y = 19.4, z = 16.2, r = 40, n = 1 }, { x = 30, y = 21.2, z = 3.8, r = 40, n = 2 }, { x = 26.1, y = 12.4, z = 50.3, r = 49, n = 11, lvl = 35 }, { x = 24.6, y = 12.6, z = 49.7, r = 66, n = 15, lvl = 35 }, { x = 25.3, y = 10.3, z = 49.6, r = 54, n = 15, lvl = 37 }, { x = 25.8, y = 9.1, z = 50.6, r = 45, n = 13, lvl = 35 }, { x = 27.5, y = 11.3, z = 43.1, r = 40, n = 4, lvl = 35 }, { x = 23.5, y = 9.5, z = 59.5, r = 78, n = 11, lvl = 37 }, { x = 22.9, y = 12.3, z = 50.7, r = 55, n = 14, lvl = 37 }, { x = 20.98, y = 11.22, z = 3.1, r = 37, n = 1, lvl = 37 }, { x = 20.7, y = 11.2, z = 3.1, r = 40, n = 1, lvl = 37 }, { x = 19.8, y = 12.2, z = 4, r = 40, n = 4, lvl = 37 }, { x = 29.4, y = 19.5, z = 1.8, r = 43, n = 8, alt = true } }, spread = true, lvl = 34, fromNpcs = { { npc = 702, npcName = "Bloodscalp Scavenger" }, { npc = 694, npcName = "Bloodscalp Axe Thrower" }, { npc = 697, npcName = "Bloodscalp Shaman" }, { npc = 587, npcName = "Bloodscalp Warrior" }, { npc = 701, npcName = "Bloodscalp Mystic" }, { npc = 588, npcName = "Bloodscalp Scout" }, { npc = 595, npcName = "Bloodscalp Hunter" }, { npc = 597, npcName = "Bloodscalp Berserker" }, { npc = 699, npcName = "Bloodscalp Beastmaster" } }, fromNpcsAt = "1,5,6,8,7,2,3,9,4;1,5,6,8,7,2,3,9,4;1,4,5,6,8,7,2,3,9;4,5,6,8,7,2,1,3,9;2,4,5,6,8,7,1,3,9;3,5,6,8,7,2,1,9,4;3,5,6,8,7,2,1,9,4;3,4,5,6,8,7,2,1,9;5,7,6,9,8,2,1,3,4;6,5,7,8,2,1,3,9,4;5,6,7,9,8,2,1,3,4;5,6,7,9,8,2,1,3,4;5,6,9,8,7,2,1,3,4;8,7,9,5,6,2,1,3,4;5,6,7,9,8,2,1,3,4;8,5,6,7,2,1,3,9,4;8,5,6,7,2,1,3,9,4;8,5,6,7,2,1,3,9,4;2,3,4,5,6,8,7,1,9" },
-					},
-				},
-				{
-					title = "The scavenged supplies",
-					note = "Loot Bloodscalp scavengers for ears as you approach.",
-					goals = {
-						{ t = "accept", quest = 97328, title = "Anything of Value", object = 661516, objName = "Thoroughly Scavenged Supplies", minLevel = 30, qlvl = 35, map = 1434, x = 31.47, y = 12.88, f = "e" },
-					},
-				},
-				{
-					title = "The western cats",
-					label = "cats",
-					goals = {
-						{ t = "kill", quest = 186, title = "Tiger Mastery", target = "Stranglethorn Tiger", npc = 682, count = 10, oi = 1, map = 1434, x = 30.4, y = 12.4, f = "e", spots = { { x = 30.3, y = 12.9, z = 18.4, r = 40, n = 3 }, { x = 30.2, y = 10.9, z = 42.7, r = 41, n = 3 }, { x = 30.8, y = 9.6, z = 39.1, r = 40, n = 2 }, { x = 29.7, y = 8.4, z = 44.5, r = 41, n = 4 }, { x = 28.6, y = 9.9, z = 44.6, r = 54, n = 5 }, { x = 30, y = 15.8, z = 22.4, r = 40, n = 4 }, { x = 34.97, y = 16.76, r = 31, n = 1 }, { x = 35.14, y = 14.47, r = 33, n = 2 }, { x = 37.6, y = 12.5, r = 40, n = 2 }, { x = 40.4, y = 10.2, r = 25, n = 1 }, { x = 44, y = 13.4, z = 36.7, r = 40, n = 1 }, { x = 43.3, y = 14.8, z = 16.7, r = 40, n = 3 }, { x = 46.1, y = 15.2, z = 40, r = 71, n = 7 }, { x = 46.4, y = 12.8, z = 37.8, r = 40, n = 1 }, { x = 47.7, y = 12.4, z = 35.2, r = 55, n = 4 }, { x = 45.8, y = 10, z = 31.2, r = 40, n = 1 }, { x = 46.7, y = 17.7, z = 21.2, r = 59, n = 6 }, { x = 30.9, y = 14.7, z = 15.9, r = 40, n = 2, alt = true }, { x = 36.3, y = 13.5, r = 40, n = 2, alt = true } }, spread = true, lvl = 33 },
-						{ t = "kill", quest = 191, title = "Panther Mastery", target = "Panther", npc = 736, count = 10, oi = 1, map = 1434, x = 30.4, y = 12.4, f = "e", spots = { { x = 30.5, y = 13.4, z = 18.4, r = 47, n = 4 }, { x = 30.4, y = 11.3, z = 42.7, r = 40, n = 4 }, { x = 28.4, y = 12.6, z = 44.5, r = 45, n = 4 }, { x = 28.9, y = 14.5, z = 43.5, r = 43, n = 4 }, { x = 30.2, y = 15.7, z = 18, r = 40, n = 4 }, { x = 30.3, y = 9, z = 39.1, r = 61, n = 5 }, { x = 28.9, y = 9.8, z = 44.6, r = 54, n = 5 }, { x = 28.5, y = 16.3, z = 43.3, r = 40, n = 3 }, { x = 45.5, y = 10.1, z = 31.2, r = 40, n = 2, alt = true }, { x = 38.3, y = 34.9, r = 40, n = 2, alt = true } }, lvl = 33 },
-					},
-				},
-				{
-					title = "Crystal shards on the way to the coast",
-					along = "basilisks",
-					goals = {
-						{ t = "collect", quest = 605, title = "Singing Blue Shards", npc = 689, npcName = "Crystal Spine Basilisk", item = 3918, itemName = "Singing Crystal Shard", count = 10, oi = 1, map = 1434, x = 27.09, y = 18.55, f = "e", spots = { { x = 26.7, y = 18.3, r = 45, n = 2, lvl = 35 }, { x = 24.2, y = 17.5, r = 74, n = 6, lvl = 35 }, { x = 47.3, y = 6.1, r = 48, n = 3, lvl = 35 }, { x = 48.7, y = 9.3, r = 59, n = 4, lvl = 35 }, { x = 30.7, y = 3.27, r = 39, alt = true }, { x = 35.16, y = 6.86, r = 94, alt = true }, { x = 30.85, y = 37.18, r = 36, alt = true }, { x = 28.88, y = 38.91, r = 40, alt = true }, { x = 28.2, y = 41.43, r = 46, alt = true }, { x = 35.21, y = 38.77, r = 35, alt = true }, { x = 36.35, y = 41.17, r = 64, alt = true } }, spread = true },
-					},
-				},
-				{
-					title = "Raptors west of the river",
-					goals = {
-						{ t = "kill", quest = 194, title = "Raptor Mastery", target = "Stranglethorn Raptor", npc = 685, count = 10, oi = 1, map = 1434, x = 26.75, y = 17.61, z = 46, f = "e", spots = { { x = 26.6, y = 16.8, z = 46.1, r = 72, n = 6 }, { x = 27.6, y = 14.9, z = 47.8, r = 28, n = 2 }, { x = 24.2, y = 15.8, z = 44.9, r = 35, n = 5 } }, lvl = 34 },
-					},
-				},
-				{
-					title = "The first tablet at the southern ruins",
-					note = "The axe throwers and shamans here also drop Bloodscalp ears.",
-					goals = {
-						{ t = "collect", quest = 207, title = "Kurzen's Mystery", item = 2005, itemName = "The First Troll Legend", count = 1, oi = 1, map = 1434, x = 29.48, y = 19.14, z = 2.9, f = "e", from = "Moon Over the Vale", fromKind = "object", fromId = 57 },
-					},
-				},
-				{
-					title = "Crystal Spine Basilisks",
-					label = "basilisks",
-					goals = {
-						{ t = "collect", quest = 605, title = "Singing Blue Shards", npc = 689, npcName = "Crystal Spine Basilisk", item = 3918, itemName = "Singing Crystal Shard", count = 10, oi = 1, map = 1434, x = 27.09, y = 18.55, f = "e", spots = { { x = 27.09, y = 18.55, r = 73, n = 2 }, { x = 24.2, y = 17.5, r = 74, n = 6, alt = true }, { x = 47.3, y = 6.1, r = 48, n = 3, alt = true }, { x = 48.7, y = 9.3, r = 59, n = 4, alt = true } }, lvl = 35 },
-					},
-				},
-				{
-					title = "The second tablet on the shore",
-					goals = {
-						{ t = "collect", quest = 207, title = "Kurzen's Mystery", item = 2006, itemName = "The Second Troll Legend", count = 1, oi = 2, map = 1434, x = 24.77, y = 22.88, z = -70.1, f = "e", spots = { { x = 24.77, y = 22.88, z = -70.1, r = 0 }, { x = 24.82, y = 23.03, z = -70.1, r = 0 } }, from = "Gri'lek the Wanderer", fromKind = "object", fromId = 58, group = { kind = "elite", lvl = 37, near = true, rank = 1 } },
-					},
-				},
-				{
-					title = "The haunted island",
-					goals = {
-						{ t = "complete", quest = 578, title = "The Stone of the Tides", map = 1434, x = 20.79, y = 23.15, f = "e", objs = { { text = "Locate the haunted island", count = 1 } }, startItem = 3898, startItemName = "Library Scrip" },
-					},
-				},
-				{
-					title = "The third tablet on the way to {npc:268992}",
-					goals = {
-						{ t = "collect", quest = 207, title = "Kurzen's Mystery", item = 2007, itemName = "The Third Troll Legend", count = 1, oi = 3, map = 1434, x = 22.95, y = 12.02, z = 50.6, f = "e", from = "Fall of Gurubashi", fromKind = "object", fromId = 52 },
-						{ t = "accept", quest = 97329, title = "Where's the Key?", npc = 268992, npcName = "Zimmix Sputterspark", minLevel = 30, qlvl = 35, map = 1434, x = 23.5, y = 12.8, z = 50.6, f = "e" },
-					},
-				},
-				{
-					title = "The northern Bloodscalp ruins",
-					note = "Loot the trolls for the key and ears as you collect the shipments.",
-					goals = {
-						{ t = "collect", quest = 97328, title = "Anything of Value", item = 277953, itemName = "Stolen Shipment", count = 8, oi = 1, map = 1434, x = 24.25, y = 12.24, f = "e", spots = { { x = 24.25, y = 12.24, r = 0 }, { x = 24.94, y = 9.59, r = 0 } }, from = "Stolen Shipment", fromKind = "object", fromId = 661518 },
-						{ t = "collect", quest = 97329, title = "Where's the Key?", item = 277957, itemName = "Primitive Key", count = 1, oi = 1, map = 1434, x = 24.46, y = 12.32, z = 48.8, f = "e", spots = { { x = 24.6, y = 12.7, z = 49.7, r = 64, n = 14, lvl = 35 }, { x = 24.9, y = 10.4, z = 59.7, r = 54, n = 19 }, { x = 22.9, y = 12.6, z = 49.7, r = 46, n = 11, lvl = 35 }, { x = 26.1, y = 12.3, z = 50.3, r = 56, n = 12, lvl = 35 }, { x = 23, y = 10.7, z = 40, r = 49, n = 9 }, { x = 23.5, y = 9.1, z = 59.9, r = 69, n = 18 }, { x = 25.8, y = 9.2, z = 50.8, r = 45, n = 15, alt = true, lvl = 35 }, { x = 27.5, y = 11.3, z = 43.1, r = 19, n = 4, alt = true, lvl = 35 }, { x = 21.3, y = 10.2, z = 0.9, r = 15, n = 1, alt = true }, { x = 20.6, y = 13.5, z = 2.8, r = 35, n = 5, alt = true }, { x = 20.9, y = 15.4, z = 4.2, r = 15, n = 1, alt = true }, { x = 20, y = 11.9, z = 4.3, r = 58, n = 10, alt = true } }, lvl = 37, fromNpcs = { { npc = 595, npcName = "Bloodscalp Hunter" }, { npc = 588, npcName = "Bloodscalp Scout" }, { npc = 597, npcName = "Bloodscalp Berserker" }, { npc = 660, npcName = "Bloodscalp Witch Doctor" }, { npc = 671, npcName = "Bloodscalp Headhunter" }, { npc = 701, npcName = "Bloodscalp Mystic" }, { npc = 699, npcName = "Bloodscalp Beastmaster" } }, fromNpcsAt = "2,6,1,3,5,4,7;6,2,3,5,1,4,7;2,6,1,3,5,4,7;6,1,2,7,3,5,4;5,3,1,7,6,2,4;3,5,4,7,6,2,1;6,2,1,7,3,5,4;6,2,7,3,1,5,4;5,6,2,3,1,4,7;4,5,6,2,3,1,7;4,6,2,3,1,5,7;3,4,5,6,2,1,7" },
-					},
-				},
-				{
-					title = "The last tablet and ears north of {npc:268992}",
-					label = "ears",
-					goals = {
-						{ t = "collect", quest = 207, title = "Kurzen's Mystery", item = 2008, itemName = "The Fourth Troll Legend", count = 1, oi = 4, map = 1434, x = 24.7, y = 8.93, z = 60, f = "e", from = "The Emperor's Tomb", fromKind = "object", fromId = 54 },
-						{ t = "collect", quest = 189, title = "Bloodscalp Ears", npc = 588, npcName = "Bloodscalp Scout", item = 1519, itemName = "Bloodscalp Ear", count = 15, oi = 1, map = 1434, x = 23.43, y = 12.37, f = "e", spots = { { x = 23.43, y = 12.37, r = 83, n = 4, lvl = 35 }, { x = 25, y = 12.9, r = 62, n = 7, lvl = 35 }, { x = 25, y = 10.9, r = 41, n = 5, lvl = 35 }, { x = 25.8, y = 9.3, r = 41, n = 5, lvl = 35 }, { x = 20.98, y = 11.22, r = 37, alt = true }, { x = 20.01, y = 12.61, r = 79, alt = true }, { x = 27.6, y = 11.7, r = 15, n = 1, alt = true, lvl = 35 }, { x = 31.9, y = 15.66, r = 223, alt = true } } },
-					},
-				},
-				{
-					title = "{npc:268992}",
-					goals = {
-						{ t = "turnin", quest = 97329, title = "Where's the Key?", npc = 268992, npcName = "Zimmix Sputterspark", map = 1434, x = 23.5, y = 12.8, z = 50.6, f = "e" },
-						{ t = "accept", quest = 97331, title = "Zimmix's Great Escape", npc = 268992, npcName = "Zimmix Sputterspark", minLevel = 30, qlvl = 35, pre = { 97329 }, preTitles = { [97329] = "Where's the Key?" }, map = 1434, x = 23.5, y = 12.8, z = 50.6, f = "e", escort = true },
-					},
-				},
-				{
-					title = "Out of the ruins",
-					goals = {
-						{ t = "complete", quest = 97331, title = "Zimmix's Great Escape", map = 1434, x = 26.8, y = 11.4, f = "e", note = "Escort {npc:268992} along the path you cleared.", escort = true, objs = { { text = "Escort Zimmix Sputterspark to safety", count = 1 } } },
-					},
-				},
-				{
-					title = "Unfinished island and tablet work after the northern ruins",
-					when = { { k = "onquest", q = { 207, 578 } } },
-					goals = {
-						{ t = "complete", quest = 578, title = "The Stone of the Tides", map = 1434, x = 20.79, y = 23.15, f = "e", objs = { { text = "Locate the haunted island", count = 1 } }, startItem = 3898, startItemName = "Library Scrip" },
-						{ t = "collect", quest = 207, title = "Kurzen's Mystery", item = 2006, itemName = "The Second Troll Legend", count = 1, oi = 2, map = 1434, x = 24.77, y = 22.88, z = -70.1, f = "e", spots = { { x = 24.77, y = 22.88, z = -70.1, r = 0 }, { x = 24.82, y = 23.03, z = -70.1, r = 0 } }, from = "Gri'lek the Wanderer", fromKind = "object", fromId = 58, group = { kind = "elite", lvl = 37, near = true, rank = 1 } },
-						{ t = "collect", quest = 207, title = "Kurzen's Mystery", item = 2005, itemName = "The First Troll Legend", count = 1, oi = 1, map = 1434, x = 29.48, y = 19.14, z = 2.9, f = "e", from = "Moon Over the Vale", fromKind = "object", fromId = 57 },
-					},
-				},
-				{
-					title = "Nesingwary's expedition",
-					goals = {
+						{ t = "kill", quest = 194, title = "Raptor Mastery", target = "Stranglethorn Raptor", npc = 685, count = 10, oi = 1, map = 1434, x = 26.55, y = 16.03, z = 46.1, f = "e", spots = { { x = 27.18, y = 16, z = 47.8, r = 89, n = 7 }, { x = 24.2, y = 15.8, z = 44.9, r = 35, n = 5, alt = true } }, lvl = 34 },
 						{ t = "turnin", quest = 194, title = "Raptor Mastery", npc = 715, npcName = "Hemet Nesingwary", map = 1434, x = 35.66, y = 10.81, z = 11, f = "e" },
-						{ t = "accept", quest = 195, title = "Raptor Mastery", npc = 715, npcName = "Hemet Nesingwary", minLevel = 28, qlvl = 36, pre = { 194 }, preTitles = { [194] = "Raptor Mastery" }, map = 1434, x = 35.66, y = 10.81, z = 11, f = "e" },
+					},
+				},
+				{
+					title = "The tigers west of camp if you're returning",
+					when = { { k = "onquest", q = { 186 } } },
+					goals = {
+						{ t = "kill", quest = 186, title = "Tiger Mastery", target = "Stranglethorn Tiger", npc = 682, count = 10, oi = 1, map = 1434, x = 29.4, y = 8.8, z = 44.5, f = "e", spots = { { x = 29.4, y = 8.8, z = 44.5, r = 67, n = 4 }, { x = 28.6, y = 9.9, z = 44.6, r = 54, n = 5 }, { x = 30.8, y = 9.6, z = 39.1, r = 40, n = 2 }, { x = 30.2, y = 10.9, z = 42.7, r = 41, n = 3 }, { x = 30.3, y = 12.9, z = 18.4, r = 40, n = 3 }, { x = 30.9, y = 14.7, z = 15.9, r = 40, n = 2, alt = true }, { x = 30, y = 15.8, z = 22.4, r = 40, n = 4, alt = true }, { x = 35.2, y = 14.6, r = 40, n = 2, alt = true }, { x = 36.3, y = 13.5, r = 40, n = 2, alt = true }, { x = 34.8, y = 16.8, r = 40, n = 2, alt = true }, { x = 37.6, y = 12.5, r = 40, n = 2, alt = true }, { x = 40.2, y = 10, r = 40, n = 1, alt = true }, { x = 43.3, y = 14.8, z = 16.7, r = 40, n = 3, alt = true }, { x = 44, y = 13.4, z = 36.7, r = 40, n = 1, alt = true }, { x = 45.8, y = 10, z = 31.2, r = 40, n = 1, alt = true }, { x = 46.4, y = 12.8, z = 37.8, r = 40, n = 1, alt = true }, { x = 46.1, y = 15.2, z = 40, r = 71, n = 7, alt = true }, { x = 46.7, y = 17.7, z = 21.2, r = 59, n = 6, alt = true }, { x = 47.7, y = 12.4, z = 35.2, r = 55, n = 4, alt = true } }, lvl = 33 },
 						{ t = "turnin", quest = 186, title = "Tiger Mastery", npc = 717, npcName = "Ajeck Rouack", map = 1434, x = 35.62, y = 10.62, z = 11.2, f = "e" },
-						{ t = "accept", quest = 187, title = "Tiger Mastery", npc = 717, npcName = "Ajeck Rouack", minLevel = 28, qlvl = 35, pre = { 186 }, preTitles = { [186] = "Tiger Mastery" }, map = 1434, x = 35.62, y = 10.62, z = 11.2, f = "e" },
+					},
+				},
+				{
+					title = "The panthers west of camp if you're returning",
+					when = { { k = "onquest", q = { 191 } } },
+					goals = {
+						{ t = "kill", quest = 191, title = "Panther Mastery", target = "Panther", npc = 736, count = 10, oi = 1, map = 1434, x = 29.99, y = 9.78, z = 42.7, f = "e", spots = { { x = 29.99, y = 9.78, z = 42.7, r = 100, n = 5 }, { x = 28.9, y = 9.8, z = 44.6, r = 54, n = 5 }, { x = 30.4, y = 11.3, z = 42.7, r = 40, n = 4 }, { x = 28.4, y = 12.6, z = 44.5, r = 45, n = 4 }, { x = 30.5, y = 13.4, z = 18.4, r = 47, n = 4 }, { x = 28.9, y = 14.5, z = 43.5, r = 43, n = 4 }, { x = 30.2, y = 15.7, z = 18, r = 40, n = 4 }, { x = 28.5, y = 16.3, z = 43.3, r = 40, n = 3 }, { x = 45.5, y = 10.1, z = 31.2, r = 40, n = 2, alt = true }, { x = 38.3, y = 34.9, r = 40, n = 2, alt = true } }, lvl = 33 },
 						{ t = "turnin", quest = 191, title = "Panther Mastery", npc = 718, npcName = "Sir S. J. Erlgadin", map = 1434, x = 35.55, y = 10.55, z = 11.1, f = "e" },
-						{ t = "accept", quest = 192, title = "Panther Mastery", npc = 718, npcName = "Sir S. J. Erlgadin", minLevel = 28, qlvl = 38, pre = { 191 }, preTitles = { [191] = "Panther Mastery" }, map = 1434, x = 35.55, y = 10.55, z = 11.1, f = "e" },
 					},
 				},
 				{
-					title = "{npc:218230} in the compound",
+					title = "Hemet's next hunt",
+					note = "The Lashtails are south of camp. Leave the panthers and {npc:729} for a later hunt.",
+					when = { { k = "turnedin", q = 194 } },
 					goals = {
-						{ t = "accept", quest = 97047, title = "The Cook in the Cage", npc = 218230, npcName = "Wendel Mathers", minLevel = 30, qlvl = 38, map = 1434, x = 44.3, y = 7.9, z = 36.3, f = "e" },
+						{ t = "accept", quest = 195, title = "Raptor Mastery", npc = 715, npcName = "Hemet Nesingwary", minLevel = 28, qlvl = 36, pre = { 194 }, preTitles = { [194] = "Raptor Mastery" }, map = 1434, x = 35.66, y = 10.81, z = 11, f = "e" },
 					},
 				},
 				{
-					title = "Kurzen's cave",
-					note = "Subchiefs carry the cage key. Look for the uniform in a supply crate.",
+					title = "{npc:739} if you already have all four tablets",
+					when = { { k = "complete", q = 207 } },
 					goals = {
-						{ t = "kill", quest = 574, title = "Special Forces", target = "Kurzen Commando", npc = 938, count = 10, oi = 1, map = 1434, x = 44.15, y = 7.91, z = 36.3, f = "e", spots = { { x = 44.4, y = 8.2, z = 36.3, r = 21, n = 2 }, { x = 46, y = 7.9, z = 34.3, r = 51, n = 6 }, { x = 47.3, y = 7.6, z = 32.1, r = 15, n = 1, alt = true }, { x = 48.4, y = 7.1, z = 36.9, r = 15, n = 1, alt = true } }, lvl = 35 },
-						{ t = "kill", quest = 574, title = "Special Forces", target = "Kurzen Headshrinker", npc = 941, count = 6, oi = 2, map = 1434, x = 46.33, y = 6.96, z = 31.3, f = "e", spots = { { x = 46.6, y = 7.4, z = 31.8, r = 26, n = 3 }, { x = 48.1, y = 7.7, z = 36, r = 30, n = 4 } }, lvl = 35 },
-						{ t = "collect", quest = 97047, title = "The Cook in the Cage", npc = 978, npcName = "Kurzen Subchief", item = 216616, itemName = "Compound Cage Key", oi = 1, map = 1434, x = 48.72, y = 5.81, f = "e", spots = { { x = 49.4, y = 4.2, r = 42, n = 4, lvl = 36 }, { x = 48.81, y = 8.23, r = 69 } } },
-						{ t = "collect", quest = 97047, title = "The Cook in the Cage", item = 216617, itemName = "Kurzen Fighter's Uniform", oi = 2, map = 1434, x = 49.6, y = 7.8, z = 29, f = "e", from = "Kurzen Supply Crate", fromKind = "object", fromId = 424002 },
-					},
-				},
-				{
-					title = "{npc:218230}",
-					goals = {
-						{ t = "turnin", quest = 97047, title = "The Cook in the Cage", npc = 218230, npcName = "Wendel Mathers", map = 1434, x = 44.3, y = 7.9, z = 36.3, f = "e" },
-						{ t = "accept", quest = 97048, title = "Returning to Port", npc = 218230, npcName = "Wendel Mathers", minLevel = 30, qlvl = 38, pre = { 97047 }, preTitles = { [97047] = "The Cook in the Cage" }, map = 1434, x = 44.3, y = 7.9, z = 36.3, f = "e" },
-					},
-				},
-				{
-					title = "The {area:99}",
-					goals = {
-						{ t = "turnin", quest = 574, title = "Special Forces", npc = 469, npcName = "Lieutenant Doren", map = 1434, x = 38.04, y = 3.01, z = 75.9, f = "e" },
+						{ t = "collect", item = 2005, itemName = "The First Troll Legend", count = 1, optional = true },
+						{ t = "collect", item = 2006, itemName = "The Second Troll Legend", count = 1, optional = true },
+						{ t = "collect", item = 2007, itemName = "The Third Troll Legend", count = 1, optional = true },
+						{ t = "collect", item = 2008, itemName = "The Fourth Troll Legend", count = 1, optional = true },
 						{ t = "turnin", quest = 207, title = "Kurzen's Mystery", npc = 739, npcName = "Brother Nimetz", map = 1434, x = 37.83, y = 3.56, z = 76.2, f = "e" },
-						{ t = "accept", quest = 205, title = "Troll Witchery", npc = 739, npcName = "Brother Nimetz", minLevel = 30, qlvl = 40, pre = { 207 }, preTitles = { [207] = "Kurzen's Mystery" }, map = 1434, x = 37.83, y = 3.56, z = 76.2, f = "e", carriedTo = "lions-road/alliance/human-solo/gurubashi" },
 					},
 				},
 				{
-					title = "Geologists on the way to Cozzle",
+					title = "Lashtail raptors on the way to the river",
+					when = { { k = "onquest", q = { 195 } } },
+					along = "lashtail",
 					goals = {
-						{ t = "collect", quest = 213, title = "Hostile Takeover", npc = 1096, npcName = "Venture Co. Geologist", item = 4106, itemName = "Tumbled Crystal", count = 8, oi = 1, map = 1434, x = 44.44, y = 16.42, f = "e", spots = { { x = 44.44, y = 16.42, r = 63, n = 1 }, { x = 44.2, y = 17.9, r = 40, n = 3 }, { x = 42.7, y = 18.9, r = 40, n = 5 }, { x = 46.5, y = 19.2, r = 47, n = 3 }, { x = 44, y = 20.7, r = 54, n = 4 }, { x = 45.7, y = 20.4, r = 48, n = 4 }, { x = 46.3, y = 22.1, r = 40, n = 2 }, { x = 44.8, y = 22.8, r = 40, n = 3 }, { x = 43.6, y = 23, r = 40, n = 3 }, { x = 47.7, y = 19, r = 40, n = 1, alt = true }, { x = 42.5, y = 22.7, r = 40, n = 2, alt = true }, { x = 46.5, y = 23.9, r = 40, n = 1, alt = true }, { x = 28.4, y = 7.6, r = 54, n = 3, alt = true } }, lvl = 36 },
+						{ t = "kill", quest = 195, title = "Raptor Mastery", target = "Lashtail Raptor", npc = 686, count = 10, oi = 1, map = 1434, x = 38.24, y = 20.49, z = 18, f = "e", spots = { { x = 38.24, y = 20.49, z = 18, r = 83, n = 5 }, { x = 39, y = 21.9, z = 16.4, r = 40, n = 2 }, { x = 38.7, y = 25.3, z = 16.6, r = 40, n = 3 }, { x = 37.8, y = 27.5, z = 20.2, r = 40, n = 2 }, { x = 35.8, y = 26.7, z = 31.4, r = 40, n = 2 }, { x = 33.7, y = 25, z = 19.2, r = 40, n = 2 }, { x = 32.2, y = 21.1, z = 18, r = 40, n = 2 }, { x = 32.5, y = 23.9, z = 17.3, r = 40, n = 4 }, { x = 39.3, y = 19.1, z = 27.1, r = 40, n = 1, alt = true }, { x = 30.6, y = 22.5, z = 2.8, r = 40, n = 1, alt = true }, { x = 30.6, y = 23.8, z = 2.1, r = 43, n = 4, alt = true } }, lvl = 36 },
 					},
 				},
 				{
-					title = "Level 35 before the lumber camp",
-					note = "{npc:4723} is level 38. Stay with the geologists until 35.",
-					when = { { k = "level", op = "<", n = 35 } },
+					title = "Snapjaws on the crossing",
+					when = { { k = "onquest", q = { 577 } } },
+					along = "snapjaw",
 					goals = {
-						{ t = "level", npcName = "Venture Co. Geologist", level = 35, grind = 1096, map = 1434, x = 44.76, y = 16.42, z = 15.5, f = "e", spots = { { x = 44.8, y = 16.4, z = 15.5, r = 40, n = 1 }, { x = 44.2, y = 17.9, z = 16.4, r = 40, n = 3 }, { x = 42.7, y = 18.9, z = 30.5, r = 40, n = 5 }, { x = 44, y = 20.7, z = 13, r = 54, n = 4 }, { x = 44.8, y = 22.8, z = 13.6, r = 40, n = 3 }, { x = 46.3, y = 22.1, z = 14.3, r = 40, n = 2 }, { x = 46.5, y = 23.9, z = 15.4, r = 40, n = 1 }, { x = 45.7, y = 20.4, z = 16.8, r = 48, n = 4 }, { x = 46.5, y = 19.2, z = 15.4, r = 47, n = 3 }, { x = 47.7, y = 19, z = 32.3, r = 40, n = 1 }, { x = 42.5, y = 22.7, z = 32.6, r = 40, n = 2 }, { x = 28.4, y = 7.6, z = 59.3, r = 54, n = 3 } }, spread = true, lvl = 36 },
+						{ t = "collect", quest = 577, title = "Some Assembly Required", npc = 1152, npcName = "Snapjaw Crocolisk", item = 4104, itemName = "Snapjaw Crocolisk Skin", count = 5, oi = 1, map = 1434, x = 40.15, y = 22.88, f = "e", spots = { { x = 40.15, y = 22.88, r = 116, n = 4 }, { x = 41.1, y = 20.6, r = 97, n = 6 }, { x = 39.7, y = 28.5, r = 64, n = 5, alt = true }, { x = 40.2, y = 17, r = 52, n = 3, alt = true }, { x = 41.9, y = 16.3, r = 56, n = 4, alt = true }, { x = 38.8, y = 31.3, r = 83, n = 5, alt = true } }, lvl = 36 },
 					},
 				},
 				{
-					title = "The Venture Company lumber camp",
+					title = "Geologists east of the river",
+					note = "Cross the river south of the mill. Loot geologists on the lower slopes. Skip any missing crystals after one pass. Stay away from {npc:4723}.",
+					when = { { k = "onquest", q = { 213 } } },
 					goals = {
-						{ t = "collect", item = 5851, itemName = "Cozzle's Key", count = 1, map = 1434, x = 42.64, y = 18.35, z = 30.7, f = "e", note = "{npc:4723} carries the key to his footlocker.", from = "Foreman Cozzle", fromKind = "npc", fromId = 4723, fromNpcs = { { npc = 4723, npcName = "Foreman Cozzle" } } },
-						{ t = "collect", quest = 1182, title = "Goblin Sponsorship", item = 5852, itemName = "Fuel Regulator Blueprints", count = 1, oi = 1, map = 1434, x = 43.33, y = 20.33, z = 14.5, f = "e", from = "Cozzle's Footlocker", fromKind = "object", fromId = 20691 },
+						{ t = "collect", quest = 213, title = "Hostile Takeover", npc = 1096, npcName = "Venture Co. Geologist", item = 4106, itemName = "Tumbled Crystal", count = 8, oi = 1, map = 1434, x = 42.35, y = 22.22, f = "e", spots = { { x = 42.35, y = 22.22, r = 30 }, { x = 44.67, y = 22.17, r = 30 } }, spread = true },
 					},
 				},
 				{
-					title = "Shadowmaw panthers south of the lumber camp",
+					title = "Snapjaws on the way back",
+					note = "Check both banks as you head west. Skip the skins if you're short at the far bank.",
+					label = "snapjaw",
+					when = { { k = "onquest", q = { 577 } } },
 					goals = {
-						{ t = "kill", quest = 192, title = "Panther Mastery", target = "Shadowmaw Panther", npc = 684, count = 10, oi = 1, map = 1434, x = 46.45, y = 22.54, z = 14, f = "e", spots = { { x = 46.45, y = 22.54, z = 14, r = 160, n = 6, lvl = 38 }, { x = 45.9, y = 26.6, z = 17, r = 63, n = 5, lvl = 38 }, { x = 49, y = 20.7, z = 43.3, r = 62, n = 5, lvl = 38 }, { x = 49.6, y = 24.1, z = 33.2, r = 60, n = 7, lvl = 38 }, { x = 47.2, y = 28.2, z = 31.5, r = 61, n = 5, lvl = 38 }, { x = 50.5, y = 21.2, z = 49.5, r = 43, n = 2, lvl = 38 }, { x = 40.3, y = 31.7, z = 16.5, r = 43, n = 1, alt = true, lvl = 38 }, { x = 41.3, y = 35.6, z = 18.5, r = 43, n = 2, alt = true, lvl = 38 }, { x = 38.5, y = 33.5, z = 17.4, r = 60, n = 4, alt = true, lvl = 38 }, { x = 39.1, y = 35.4, z = 19.7, r = 43, n = 3, alt = true, lvl = 38 }, { x = 41.9, y = 38.4, z = 15, r = 43, n = 3, alt = true, lvl = 38 }, { x = 40.2, y = 37.7, z = 10.2, r = 43, n = 2, alt = true, lvl = 38 }, { x = 38.5, y = 37.4, z = 32.9, r = 71, n = 5, alt = true, lvl = 38 }, { x = 41.1, y = 40.3, z = 9.3, r = 43, n = 3, alt = true, lvl = 38 }, { x = 36.5, y = 35.2, z = 16.8, r = 62, n = 5, alt = true, lvl = 38 }, { x = 39.7, y = 40.5, z = 13.1, r = 54, n = 5, alt = true, lvl = 38 }, { x = 37.3, y = 39.1, z = 10.4, r = 51, n = 3, alt = true, lvl = 38 }, { x = 35.8, y = 37.2, z = 5, r = 57, n = 5, alt = true, lvl = 38 }, { x = 39.5, y = 42.2, z = 13.8, r = 43, n = 2, alt = true, lvl = 38 }, { x = 39.4, y = 44.9, z = 10.1, r = 43, n = 2, alt = true, lvl = 38 }, { x = 37.46, y = 43.92, r = 15, alt = true }, { x = 37.3, y = 45.3, z = -1.6, r = 43, n = 1, alt = true, lvl = 38 } } },
+						{ t = "collect", quest = 577, title = "Some Assembly Required", npc = 1152, npcName = "Snapjaw Crocolisk", item = 4104, itemName = "Snapjaw Crocolisk Skin", count = 5, oi = 1, map = 1434, x = 41.32, y = 21.52, f = "e", spots = { { x = 41.32, y = 21.52, r = 139, n = 6 }, { x = 40.3, y = 23.7, r = 79, n = 4 }, { x = 40.2, y = 17, r = 52, n = 3, alt = true }, { x = 41.9, y = 16.3, r = 56, n = 4, alt = true }, { x = 39.7, y = 28.5, r = 64, n = 5, alt = true }, { x = 38.8, y = 31.3, r = 83, n = 5, alt = true } }, lvl = 36 },
 					},
 				},
 				{
-					title = "Lashtail raptors and elder tigers on the way back to camp",
-					note = "Hunt west through the raptors. Take any elder tigers as you go.",
+					title = "Last Lashtails on the way back to Hemet",
+					note = "Follow the west bank north. Stay east of {npc:729} and the murlocs.",
+					label = "lashtail",
+					when = { { k = "onquest", q = { 195 } } },
 					goals = {
-						{ t = "kill", quest = 195, title = "Raptor Mastery", target = "Lashtail Raptor", npc = 686, count = 10, oi = 1, map = 1434, x = 38.28, y = 19.16, z = 19.4, f = "e", spots = { { x = 38.28, y = 19.16, z = 19.4, r = 106, n = 5 }, { x = 39, y = 21.9, z = 16.4, r = 40, n = 2 }, { x = 38.7, y = 25.3, z = 16.6, r = 40, n = 3 }, { x = 37.8, y = 27.5, z = 20.2, r = 40, n = 2 }, { x = 35.8, y = 26.7, z = 31.4, r = 40, n = 2 }, { x = 33.7, y = 25, z = 19.2, r = 40, n = 2 }, { x = 32.2, y = 21.1, z = 18, r = 40, n = 2 }, { x = 32.5, y = 23.9, z = 17.3, r = 40, n = 4 }, { x = 39.3, y = 19.1, z = 27.1, r = 40, n = 1, alt = true }, { x = 30.6, y = 22.5, z = 2.8, r = 40, n = 1, alt = true }, { x = 30.6, y = 23.8, z = 2.1, r = 43, n = 4, alt = true } }, lvl = 36 },
-						{ t = "kill", quest = 187, title = "Tiger Mastery", target = "Elder Stranglethorn Tiger", npc = 1085, count = 10, oi = 1, map = 1434, x = 36.04, y = 18.86, z = 3.7, f = "e", spots = { { x = 35.5, y = 19.1, z = 16, r = 36, n = 4 }, { x = 33.8, y = 18.4, z = 15.7, r = 46, n = 3 }, { x = 32.2, y = 19.1, z = 15.6, r = 63, n = 4 }, { x = 31.5, y = 17, z = 16, r = 53, n = 3 } }, lvl = 35 },
+						{ t = "kill", quest = 195, title = "Raptor Mastery", target = "Lashtail Raptor", npc = 686, count = 10, oi = 1, map = 1434, x = 39.07, y = 22.09, z = 16.4, f = "e", spots = { { x = 39.07, y = 22.09, z = 16.4, r = 30 }, { x = 38.24, y = 20.49, z = 18, r = 30 }, { x = 38.28, y = 19.16, z = 19.4, r = 30 } }, spread = true },
 					},
 				},
 				{
-					title = "Nesingwary's expedition",
+					title = "Hemet at the expedition",
+					when = { { k = "complete", q = 195 } },
 					goals = {
 						{ t = "turnin", quest = 195, title = "Raptor Mastery", npc = 715, npcName = "Hemet Nesingwary", map = 1434, x = 35.66, y = 10.81, z = 11, f = "e" },
+					},
+				},
+				{
+					title = "The jungle stalker contract",
+					note = "Save the jungle stalkers for the return from {zone:2548}.",
+					when = { { k = "turnedin", q = 195 } },
+					goals = {
 						{ t = "accept", quest = 196, title = "Raptor Mastery", npc = 715, npcName = "Hemet Nesingwary", minLevel = 28, qlvl = 41, pre = { 195 }, preTitles = { [195] = "Raptor Mastery" }, map = 1434, x = 35.66, y = 10.81, z = 11, f = "e", carriedTo = "lions-road/alliance/human-solo/gurubashi" },
-						{ t = "turnin", quest = 192, title = "Panther Mastery", npc = 718, npcName = "Sir S. J. Erlgadin", map = 1434, x = 35.55, y = 10.55, z = 11.1, f = "e" },
-						{ t = "turnin", quest = 187, title = "Tiger Mastery", npc = 717, npcName = "Ajeck Rouack", map = 1434, x = 35.62, y = 10.62, z = 11.2, f = "e" },
-						{ t = "accept", quest = 188, title = "Tiger Mastery", npc = 717, npcName = "Ajeck Rouack", minLevel = 28, qlvl = 37, pre = { 187 }, preTitles = { [187] = "Tiger Mastery" }, map = 1434, x = 35.62, y = 10.62, z = 11.2, f = "e" },
 					},
 				},
 				{
-					title = "{npc:729}",
+					title = "Discover the island from the north",
+					note = "Approach from the north and turn back as soon as the island registers. Stay away from the elite murlocs by the southern tablet.",
+					when = { { k = "onquest", q = { 578 } }, { k = "level", op = ">=", n = 35 } },
 					goals = {
-						{ t = "collect", quest = 188, title = "Tiger Mastery", item = 3879, itemName = "Paw of Sin'Dall", count = 1, oi = 1, map = 1434, x = 31.47, y = 15.5, f = "e", spots = { { x = 31.47, y = 15.5, r = 0 }, { x = 32.21, y = 17.39, z = 41.4, r = 0 } }, lvl = 37, from = "Sin'Dall", fromKind = "npc", fromId = 729, fromNpcs = { { npc = 729, npcName = "Sin'Dall" } } },
-					},
-				},
-				{
-					title = "Cat mastery",
-					goals = {
-						{ t = "turnin", quest = 188, title = "Tiger Mastery", npc = 717, npcName = "Ajeck Rouack", map = 1434, x = 35.62, y = 10.62, z = 11.2, f = "e" },
+						{ t = "complete", quest = 578, title = "The Stone of the Tides", map = 1434, x = 21.6, y = 21.8, f = "e", objs = { { text = "Locate the haunted island", count = 1 } }, startItem = 3898, startItemName = "Library Scrip" },
 					},
 				},
 				{
 					title = "{area:42} return",
-					when = { { k = "cooldown", neg = true, item = 6948 } },
+					when = { { k = "bound", name = "Darkshire", area = 42 }, { k = "has", n = 1, item = 6948 }, { k = "cooldown", neg = true, item = 6948 } },
 					goals = {
 						{ t = "hearth", location = "Darkshire", area = 42 },
 					},
 				},
 				{
+					title = "The road north if you can't hearth",
+					when = { { k = "zone", name = "Stranglethorn Vale", area = 33 } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "Road to {area:10}", map = 1434, x = 40.81, y = 4.19, f = "e" },
+						{ t = "enter", location = "Duskwood", area = 10 },
+					},
+				},
+				{
 					title = "{area:35} flight from {area:42}",
-					when = { { k = "zone", name = "Duskwood", area = 10 } },
 					via = true,
 					goals = {
 						{ t = "goto", text = "{area:42} flight master", map = 1431, x = 77.59, y = 44.38, f = "e" },
@@ -10011,35 +13048,263 @@ do
 					},
 				},
 				{
-					title = "Southern road to {area:35}",
-					via = true,
+					title = "Lozgil at the docks",
+					when = { { k = "complete", q = 97328 } },
 					goals = {
-						{ t = "enter", location = "Booty Bay", area = 35 },
+						{ t = "turnin", quest = 97328, title = "Anything of Value", npc = 4631, npcName = "Wharfmaster Lozgil", map = 1434, x = 26.35, y = 73.56, z = 8.9, f = "e" },
 					},
 				},
 				{
-					title = "{area:35} hand-ins",
+					title = "Zimmix's escape if you still have the report",
+					when = { { k = "complete", q = 97331 } },
 					goals = {
-						{ t = "turnin", quest = 97328, title = "Anything of Value", npc = 4631, npcName = "Wharfmaster Lozgil", map = 1434, x = 26.35, y = 73.56, z = 8.9, f = "e" },
 						{ t = "turnin", quest = 97331, title = "Zimmix's Great Escape", npc = 4631, npcName = "Wharfmaster Lozgil", map = 1434, x = 26.35, y = 73.56, z = 8.9, f = "e" },
-						{ t = "turnin", quest = 97048, title = "Returning to Port", npc = 218229, npcName = "Captain Aransas", map = 1434, x = 27.69, y = 76.66, f = "e" },
+					},
+				},
+				{
+					title = "{npc:2495}'s snapjaw skins",
+					when = { { k = "complete", q = 577 } },
+					goals = {
+						{ t = "turnin", quest = 577, title = "Some Assembly Required", npc = 2495, npcName = "Drizzlik", map = 1434, x = 28.29, y = 77.59, z = 25.5, f = "e" },
+					},
+				},
+				{
+					title = "The skins if you still have them",
+					when = { { k = "complete", q = 575 } },
+					goals = {
 						{ t = "turnin", quest = 575, title = "Supply and Demand", npc = 2495, npcName = "Drizzlik", map = 1434, x = 28.29, y = 77.59, z = 25.5, f = "e" },
-						{ t = "accept", quest = 577, title = "Some Assembly Required", npc = 2495, npcName = "Drizzlik", minLevel = 31, qlvl = 36, pre = { 575 }, preTitles = { [575] = "Supply and Demand" }, map = 1434, x = 28.29, y = 77.59, z = 25.5, f = "e", carriedTo = "lions-road/alliance/human-solo/arathi-cove" },
-						{ t = "turnin", quest = 189, title = "Bloodscalp Ears", npc = 737, npcName = "Kebok", map = 1434, x = 27, y = 77.13, z = 26.4, f = "e" },
-						{ t = "turnin", quest = 213, title = "Hostile Takeover", npc = 737, npcName = "Kebok", map = 1434, x = 27, y = 77.13, z = 26.4, f = "e" },
+					},
+				},
+				{
+					title = "The investigation if you still have it",
+					when = { { k = "complete", q = 201 } },
+					goals = {
 						{ t = "turnin", quest = 201, title = "Investigate the Camp", npc = 773, npcName = "Krazek", map = 1434, x = 26.95, y = 77.21, z = 26.4, f = "e" },
+					},
+				},
+				{
+					title = "The cookery request if you still have it",
+					when = { { k = "onquest", q = { 210 } } },
+					goals = {
 						{ t = "turnin", quest = 210, title = "Krazek's Cookery", npc = 773, npcName = "Krazek", map = 1434, x = 26.95, y = 77.21, z = 26.4, f = "e" },
-						{ t = "turnin", quest = 1182, title = "Goblin Sponsorship", npc = 2496, npcName = "Baron Revilgaz", map = 1434, x = 27.23, y = 76.87, z = 28.9, f = "e" },
-						{ t = "turnin", quest = 578, title = "The Stone of the Tides", npc = 2496, npcName = "Baron Revilgaz", map = 1434, x = 27.23, y = 76.87, z = 28.9, f = "e" },
-						{ t = "accept", quest = 601, title = "Water Elementals", npc = 2496, npcName = "Baron Revilgaz", minLevel = 32, qlvl = 37, pre = { 578 }, preTitles = { [578] = "The Stone of the Tides" }, map = 1434, x = 27.23, y = 76.87, z = 28.9, f = "e", carriedTo = "lions-road/alliance/human-solo/arathi-cove" },
+					},
+				},
+				{
+					title = "The shards if you still have them",
+					when = { { k = "complete", q = 605 } },
+					goals = {
 						{ t = "turnin", quest = 605, title = "Singing Blue Shards", npc = 2498, npcName = "Crank Fizzlebub", map = 1434, x = 27.12, y = 77.21, z = 15.2, f = "e" },
-						{ t = "accept", quest = 600, title = "Venture Company Mining", npc = 2498, npcName = "Crank Fizzlebub", minLevel = 30, qlvl = 41, pre = { 605 }, preTitles = { [605] = "Singing Blue Shards" }, map = 1434, x = 27.12, y = 77.21, z = 15.2, f = "e", carriedTo = "lions-road/alliance/human-solo/gurubashi" },
+					},
+				},
+				{
+					title = "An old Bloodscalp collection",
+					when = { { k = "complete", q = 189 } },
+					goals = {
+						{ t = "collect", item = 1519, itemName = "Bloodscalp Ear", count = 15, optional = true },
+						{ t = "turnin", quest = 189, title = "Bloodscalp Ears", npc = 737, npcName = "Kebok", map = 1434, x = 27, y = 77.13, z = 26.4, f = "e" },
+					},
+				},
+				{
+					title = "{npc:737}'s crystals",
+					when = { { k = "complete", q = 213 } },
+					goals = {
+						{ t = "turnin", quest = 213, title = "Hostile Takeover", npc = 737, npcName = "Kebok", map = 1434, x = 27, y = 77.13, z = 26.4, f = "e" },
+					},
+				},
+				{
+					title = "The island report if you already have it",
+					when = { { k = "level", op = ">=", n = 35 }, { k = "complete", q = 578 } },
+					goals = {
+						{ t = "turnin", quest = 578, title = "The Stone of the Tides", npc = 2496, npcName = "Baron Revilgaz", map = 1434, x = 27.23, y = 76.87, z = 28.9, f = "e" },
+					},
+				},
+				{
+					title = "The baron's bracer order",
+					when = { { k = "level", op = ">=", n = 35 }, { k = "turnedin", q = 578 } },
+					goals = {
+						{ t = "accept", quest = 601, title = "Water Elementals", npc = 2496, npcName = "Baron Revilgaz", minLevel = 32, qlvl = 37, pre = { 578 }, preTitles = { [578] = "The Stone of the Tides" }, map = 1434, x = 27.23, y = 76.87, z = 28.9, f = "e", carriedTo = "lions-road/alliance/human-solo/arathi-cove" },
+					},
+				},
+				{
+					title = "{npc:773} if you already have four pieces of ore",
+					note = "Keep the return letter for the next trip to the {area:99}.",
+					when = { { k = "turnedin", q = 210 }, { k = "has", n = 4, item = 4278 } },
+					goals = {
+						{ t = "accept", quest = 627, title = "Favor for Krazek", npc = 773, npcName = "Krazek", minLevel = 32, qlvl = 37, pre = { 210 }, preTitles = { [210] = "Krazek's Cookery" }, map = 1434, x = 26.95, y = 77.21, z = 26.4, f = "e" },
+						{ t = "collect", item = 4278, itemName = "Lesser Bloodstone Ore", count = 4 },
+						{ t = "turnin", quest = 627, title = "Favor for Krazek", npc = 773, npcName = "Krazek", map = 1434, x = 26.95, y = 77.21, z = 26.4, f = "e" },
+						{ t = "accept", quest = 622, title = "Return to Corporal Kaleb", npc = 773, npcName = "Krazek", minLevel = 32, qlvl = 37, pre = { 627 }, preTitles = { [627] = "Favor for Krazek" }, map = 1434, x = 26.95, y = 77.21, z = 26.4, f = "e", carriedTo = "lions-road/alliance/human-solo/gurubashi" },
 					},
 				},
 				{
 					title = "{object:56910}",
 					goals = {
 						{ t = "sethome", npc = 6807, npcName = "Innkeeper Skindle", location = "Booty Bay", area = 35, map = 1434, x = 27.04, y = 77.31, z = 15.2, f = "e" },
+					},
+				},
+				{
+					title = "The {area:392} ship for the northern ruins",
+					when = { { k = "level", op = "<", n = 35, frac = 0.5 }, { k = "turnedin", q = 1465 }, { k = "turnedin", q = 1455 }, { k = "turnedin", neg = true, q = 1439 }, { k = "turnedin", neg = true, q = 1456 } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "{area:392} boat", map = 1434, x = 25.67, y = 73.08, f = "e" },
+						{ t = "enter", location = "The Barrens", area = 17 },
+						{ t = "goto", text = "{area:392} landing", map = 1413, x = 63.8, y = 38.75, f = "e" },
+					},
+				},
+				{
+					title = "Flight to the northern ruins",
+					when = { { k = "level", op = "<", n = 35, frac = 0.5 }, { k = "turnedin", q = 1465 }, { k = "turnedin", q = 1455 }, { k = "turnedin", neg = true, q = 1439 }, { k = "turnedin", neg = true, q = 1456 } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "{area:392} flight master", map = 1413, x = 63.12, y = 37.11, f = "e" },
+						{ t = "fly", location = "Nijel's Point", node = 37, area = 608 },
+					},
+				},
+				{
+					title = "The satchel and the missing caravan",
+					when = { { k = "level", op = "<", n = 35, frac = 0.5 }, { k = "turnedin", q = 1465 }, { k = "turnedin", q = 1455 }, { k = "turnedin", neg = true, q = 1439 }, { k = "turnedin", neg = true, q = 1456 } },
+					goals = {
+						{ t = "accept", quest = 1456, title = "The Karnitol Shipwreck", npc = 5638, npcName = "Kreldig Ungor", minLevel = 30, qlvl = 39, pre = { 1455 }, preTitles = { [1455] = "The Karnitol Shipwreck" }, map = 1443, x = 66.2, y = 9.63, z = 166.8, f = "e" },
+						{ t = "accept", quest = 1438, title = "Vahlarriel's Search", npc = 5642, npcName = "Vahlarriel Demonslayer", minLevel = 30, qlvl = 33, pre = { 1465 }, preTitles = { [1465] = "Vahlarriel's Search" }, map = 1443, x = 66.44, y = 11.82, z = 164.2, f = "e" },
+					},
+				},
+				{
+					title = "{npc:5644} if you missed the main building",
+					note = "Approach from the north. Skip the room if a {npc:11876} is up.",
+					when = { { k = "onquest", q = { 1438 } } },
+					goals = {
+						{ t = "turnin", quest = 1438, title = "Vahlarriel's Search", npc = 5644, npcName = "Dalinda Malem", map = 1443, x = 54.86, y = 26.13, z = 139.6, f = "e" },
+					},
+				},
+				{
+					title = "The search for {npc:5643}",
+					when = { { k = "level", op = ">=", n = 35 }, { k = "turnedin", q = 1438 }, { k = "zone", name = "Desolace", area = 405 } },
+					goals = {
+						{ t = "accept", quest = 1439, title = "Search for Tyranis", npc = 5644, npcName = "Dalinda Malem", minLevel = 30, qlvl = 33, pre = { 1438 }, preTitles = { [1438] = "Vahlarriel's Search" }, map = 1443, x = 54.86, y = 26.13, z = 139.6, f = "e" },
+					},
+				},
+				{
+					title = "{npc:5643} in the next building",
+					note = "Clear the doorway first. Skip {npc:5643} if the room won't split.",
+					when = { { k = "level", op = ">=", n = 35 }, { k = "onquest", q = { 1439 } } },
+					goals = {
+						{ t = "collect", quest = 1439, title = "Search for Tyranis", npc = 5643, npcName = "Tyranis Malem", item = 6767, itemName = "Tyranis' Pendant", count = 1, oi = 1, map = 1443, x = 53.01, y = 29.08, f = "e" },
+					},
+				},
+				{
+					title = "The pendant for {npc:5644}",
+					when = { { k = "complete", q = 1439 } },
+					goals = {
+						{ t = "turnin", quest = 1439, title = "Search for Tyranis", npc = 5644, npcName = "Dalinda Malem", map = 1443, x = 54.86, y = 26.13, z = 139.6, f = "e" },
+					},
+				},
+				{
+					title = "{npc:5644} after {npc:5643}",
+					note = "Skip the escort unless the way back to the gate is still clear.",
+					when = { { k = "level", op = ">=", n = 35 }, { k = "turnedin", q = 1439 }, { k = "zone", name = "Desolace", area = 405 } },
+					goals = {
+						{ t = "accept", quest = 1440, title = "Return to Vahlarriel", npc = 5644, npcName = "Dalinda Malem", minLevel = 30, qlvl = 33, pre = { 1439 }, preTitles = { [1439] = "Search for Tyranis" }, map = 1443, x = 54.86, y = 26.13, z = 139.6, f = "e", escort = true },
+					},
+				},
+				{
+					title = "Out of the fortress with {npc:5644}",
+					when = { { k = "level", op = ">=", n = 35 }, { k = "onquest", q = { 1440 } } },
+					goals = {
+						{ t = "complete", quest = 1440, title = "Return to Vahlarriel", map = 1443, x = 54.86, y = 26.13, f = "e", note = "Follow {npc:5644} out. If she dies, leave for the coast.", escort = true, objs = { { text = "Rescue Dalinda Malem", count = 1 } } },
+					},
+				},
+				{
+					title = "The tower if you still have {npc:11863}'s request",
+					note = "Check the tower on your way west. If the seer is gone, keep going to the wreck.",
+					when = { { k = "zone", name = "Desolace", area = 405 }, { k = "onquest", q = { 5741 } }, { k = "complete", neg = true, q = 5741 } },
+					goals = {
+						{ t = "collect", quest = 5741, title = "Sceptre of Light", npc = 13019, npcName = "Burning Blade Seer", item = 15750, itemName = "Sceptre of Light", count = 1, oi = 1, map = 1443, x = 55.17, y = 30.15, f = "e" },
+					},
+				},
+				{
+					title = "The sceptre on the way to the coast",
+					when = { { k = "zone", name = "Desolace", area = 405 }, { k = "complete", q = 5741 } },
+					goals = {
+						{ t = "turnin", quest = 5741, title = "Sceptre of Light", npc = 11863, npcName = "Azore Aldamort", map = 1443, x = 38.88, y = 27.16, z = 75.5, f = "e" },
+					},
+				},
+				{
+					title = "Rackmore's log on the path to the naga",
+					when = { { k = "onquest", q = { 1456 } } },
+					goals = {
+						{ t = "accept", quest = 6161, title = "Claim Rackmore's Treasure!", object = 177787, objName = "Rackmore's Log", minLevel = 30, qlvl = 36, map = 1443, x = 36.07, y = 30.41, z = 2.1, f = "e" },
+					},
+				},
+				{
+					title = "Crabs at the wreck",
+					note = "Loot crawlers and pincers as you cross the beach. Leave the key if you reach the naga without it.",
+					when = { { k = "onquest", q = { 6161 } } },
+					goals = {
+						{ t = "collect", quest = 6161, title = "Claim Rackmore's Treasure!", npc = 11562, npcName = "Drysnap Crawler", item = 15878, itemName = "Rackmore's Silver Key", count = 1, oi = 1, map = 1443, x = 31.4, y = 27.86, f = "e", spots = { { x = 31.4, y = 27.86, r = 128, n = 3, lvl = 34 }, { x = 34.6, y = 33.5, r = 64, n = 4, lvl = 34 }, { x = 31.3, y = 35.8, r = 52, n = 1, alt = true, lvl = 34 }, { x = 26.48, y = 39.56, r = 52, alt = true }, { x = 20, y = 71.1, r = 52, n = 2, alt = true, lvl = 34 }, { x = 26.6, y = 76.6, r = 52, n = 1, alt = true, lvl = 34 }, { x = 24.3, y = 79.7, r = 52, n = 4, alt = true, lvl = 34 }, { x = 18.5, y = 77.4, r = 65, n = 4, alt = true, lvl = 34 }, { x = 23.5, y = 82.8, r = 52, n = 3, alt = true, lvl = 34 }, { x = 18.8, y = 82.4, r = 52, n = 1, alt = true, lvl = 34 } } },
+					},
+				},
+				{
+					title = "The naga near the beach",
+					note = "Stick to the shore. Skip the second key if it hasn't dropped by the last group.",
+					when = { { k = "onquest", q = { 6161 } }, { k = "has", n = 1, item = 15878 } },
+					goals = {
+						{ t = "collect", quest = 6161, title = "Claim Rackmore's Treasure!", npc = 4711, npcName = "Slitherblade Naga", item = 15881, itemName = "Rackmore's Golden Key", count = 1, oi = 2, map = 1443, x = 35.16, y = 27.79, f = "e", spots = { { x = 35.16, y = 27.79, r = 30 }, { x = 36.25, y = 23.14, r = 30 }, { x = 36.48, y = 20.4, r = 30 } }, spread = true },
+					},
+				},
+				{
+					title = "Sea witches on the northern coast",
+					note = "Pull Sea Witches onto the beach. Avoid the Tidehunters. Skip the satchel at the end of the beach if it hasn't dropped.",
+					when = { { k = "onquest", q = { 1456 } } },
+					goals = {
+						{ t = "collect", quest = 1456, title = "The Karnitol Shipwreck", npc = 4719, npcName = "Slitherblade Sea Witch", item = 6245, itemName = "Karnitol's Satchel", count = 1, oi = 1, map = 1443, x = 34.97, y = 16.77, f = "e", spots = { { x = 34.97, y = 16.77, r = 30 }, { x = 34.53, y = 9.92, r = 30 }, { x = 30.7, y = 10.98, r = 30 } }, spread = true },
+					},
+				},
+				{
+					title = "Rackmore's treasure if the island is clear",
+					note = "Approach the chest from the east. Wait for the Tidehunter to move away. Skip if the guards won't split.",
+					when = { { k = "complete", q = 6161 } },
+					goals = {
+						{ t = "turnin", quest = 6161, title = "Claim Rackmore's Treasure!", object = 177786, objName = "Rackmore's Chest", map = 1443, x = 30, y = 8.71, z = 3, f = "e" },
+					},
+				},
+				{
+					title = "The satchel for {npc:5638}",
+					when = { { k = "complete", q = 1456 } },
+					goals = {
+						{ t = "turnin", quest = 1456, title = "The Karnitol Shipwreck", npc = 5638, npcName = "Kreldig Ungor", map = 1443, x = 66.2, y = 9.63, z = 166.8, f = "e" },
+						{ t = "accept", quest = 1457, title = "The Karnitol Shipwreck", npc = 5638, npcName = "Kreldig Ungor", minLevel = 30, qlvl = 39, pre = { 1456 }, preTitles = { [1456] = "The Karnitol Shipwreck" }, map = 1443, x = 66.2, y = 9.63, z = 166.8, f = "e", carriedTo = "lions-road/alliance/human-solo/arathi-cove" },
+					},
+				},
+				{
+					title = "The rescue report at {area:608}",
+					when = { { k = "complete", q = 1440 } },
+					goals = {
+						{ t = "turnin", quest = 1440, title = "Return to Vahlarriel", npc = 5642, npcName = "Vahlarriel Demonslayer", map = 1443, x = 66.44, y = 11.82, z = 164.2, f = "e" },
+					},
+				},
+				{
+					title = "Back to the {object:56910}",
+					when = { { k = "zone", name = "Desolace", area = 405 }, { k = "bound", name = "Booty Bay", area = 35 }, { k = "has", n = 1, item = 6948 }, { k = "cooldown", neg = true, item = 6948 } },
+					goals = {
+						{ t = "hearth", location = "Booty Bay", area = 35 },
+					},
+				},
+				{
+					title = "Flight to {area:392} if your hearthstone is cooling",
+					when = { { k = "zone", name = "Desolace", area = 405 } },
+					goals = {
+						{ t = "goto", text = "{area:608} flight master", map = 1443, x = 64.67, y = 10.44, f = "e" },
+						{ t = "fly", location = "Ratchet", node = 80, area = 392 },
+					},
+				},
+				{
+					title = "The ship to the {object:56910}",
+					when = { { k = "zone", name = "The Barrens", area = 17 } },
+					goals = {
+						{ t = "goto", text = "{area:35} boat", map = 1413, x = 63.8, y = 38.75, f = "e" },
+						{ t = "enter", location = "Stranglethorn Vale", area = 33 },
+						{ t = "goto", text = "{area:35} landing", map = 1434, x = 25.67, y = 73.08, f = "e" },
 					},
 				},
 			},
@@ -10529,10 +13794,9 @@ do
 			zoneName = "Tanaris",
 			next = "lions-road/alliance/human-solo/badlands",
 			author = "Michael Pearce",
-			version = 6,
-			names = { ["area:16685"] = "Twilight's Shroud", ["area:16724"] = "Farholde Keep", ["area:16726"] = "Bolder'ok", ["area:16727"] = "Powderfuse Port", ["area:16729"] = "Terral's Watch", ["area:16736"] = "Turner's Logging Camp", ["area:16743"] = "Rog'mar", ["item:268632"] = "Beast Entrails", ["item:271653"] = "Goblin Degreaser", ["item:271654"] = "Expired Poison", ["item:271657"] = "Fresh Chum", ["item:271823"] = "Wildflower", ["npc:255897"] = "Friz Frazzlespark", ["npc:258023"] = "Sergeant Riftan", ["npc:259057"] = "Dunston Willis", ["npc:259961"] = "Wharfmaster Whizzbuzz", ["npc:259962"] = "Fimbo Greasemitz", ["npc:260231"] = "Argo Brinewhistle", ["npc:260235"] = "Trapclaw", ["npc:260487"] = "Gritta Chumwater", ["npc:260560"] = "Krikshank", ["npc:260565"] = "Kor'gar", ["npc:262031"] = "Sister Rowland", ["npc:262399"] = "Gelinda Coppergleam", ["npc:263089"] = "Tessa Dawnbright", ["npc:263367"] = "Sleebo Fizzlespout", ["npc:263613"] = "Brother Lowley" },
-			written = { ["Escort {npc:259057} out of {area:16726}. Clear the nearby patrols before starting."] = "Escort Dunston out of Bolder'ok. Clear the nearby patrols before starting.", ["Loot shore crawlers for {item:268632} on the way to {npc:259962}."] = "Loot shore crawlers for Beast Entrails on the way to Fimbo.", ["Loot the crawlers for both the innkeeper and {npc:260231}."] = "Loot the crawlers for both the innkeeper and Argo.", ["The wharfmaster and {npc:259962}"] = "The wharfmaster and Fimbo", ["The wharfmaster and {npc:260231}"] = "The wharfmaster and Argo", ["Wildflowers on the way to {npc:263089}"] = "Wildflowers on the way to Tessa", ["{npc:255897}, {npc:259962} and the innkeeper"] = "Friz, Fimbo and the innkeeper", ["{npc:259962} if you still have the catches"] = "Fimbo if you still have the catches", ["{npc:260231} at {area:16727}"] = "Argo at Powderfuse Port", ["{npc:260231}'s bait"] = "Argo's bait", ["{npc:262399}'s claim"] = "Gelinda's claim", ["{npc:263367} in the marsh"] = "Sleebo in the marsh", ["{npc:263367}'s machine"] = "Sleebo's machine" },
-			fresh = { from = "lions-road/alliance/human-solo/farholde", share = 31, xp = 115730, needs = { 94877, 94879, 94881, 95943, 95144 } },
+			version = 7,
+			names = { ["area:16685"] = "Twilight's Shroud", ["area:16723"] = "Sunnyglade", ["area:16724"] = "Farholde Keep", ["area:16726"] = "Bolder'ok", ["area:16727"] = "Powderfuse Port", ["area:16729"] = "Terral's Watch", ["area:16736"] = "Turner's Logging Camp", ["area:16743"] = "Rog'mar", ["item:268632"] = "Beast Entrails", ["item:271653"] = "Goblin Degreaser", ["item:271654"] = "Expired Poison", ["item:271657"] = "Fresh Chum", ["item:271823"] = "Wildflower", ["npc:255897"] = "Friz Frazzlespark", ["npc:256831"] = "Apprentice Claire", ["npc:256952"] = "Twilight Raider", ["npc:257034"] = "Mad Marrius", ["npc:257591"] = "Ashe Amberhall", ["npc:258023"] = "Sergeant Riftan", ["npc:258697"] = "Farmer Elbrim", ["npc:258935"] = "Curly", ["npc:258963"] = "Hurley", ["npc:259057"] = "Dunston Willis", ["npc:259158"] = "Fuzzle", ["npc:259961"] = "Wharfmaster Whizzbuzz", ["npc:259962"] = "Fimbo Greasemitz", ["npc:260231"] = "Argo Brinewhistle", ["npc:260235"] = "Trapclaw", ["npc:260487"] = "Gritta Chumwater", ["npc:260560"] = "Krikshank", ["npc:260565"] = "Kor'gar", ["npc:262031"] = "Sister Rowland", ["npc:262399"] = "Gelinda Coppergleam", ["npc:263089"] = "Tessa Dawnbright", ["npc:263367"] = "Sleebo Fizzlespout", ["npc:263613"] = "Brother Lowley" },
+			written = { ["Escort {npc:259057} out of {area:16726}. Clear the nearby patrols before starting."] = "Escort Dunston out of Bolder'ok. Clear the nearby patrols before starting.", ["Loot shore crawlers for {item:268632} on the way to {npc:259962}."] = "Loot shore crawlers for Beast Entrails on the way to Fimbo.", ["Loot the crawlers for both the innkeeper and {npc:260231}."] = "Loot the crawlers for both the innkeeper and Argo.", ["The wharfmaster and {npc:259962}"] = "The wharfmaster and Fimbo", ["The wharfmaster and {npc:260231}"] = "The wharfmaster and Argo", ["Wildflowers on the way to {npc:263089}"] = "Wildflowers on the way to Tessa", ["{npc:255897}, {npc:259962} and the innkeeper"] = "Friz, Fimbo and the innkeeper", ["{npc:257591} after the conduit"] = "Ashe after the conduit", ["{npc:257591} if you have the charms"] = "Ashe if you have the charms", ["{npc:257591}'s soulstone"] = "Ashe's soulstone", ["{npc:259962} if you still have the catches"] = "Fimbo if you still have the catches", ["{npc:260231} at {area:16727}"] = "Argo at Powderfuse Port", ["{npc:260231}'s bait"] = "Argo's bait", ["{npc:262399}'s claim"] = "Gelinda's claim", ["{npc:263367} in the marsh"] = "Sleebo in the marsh", ["{npc:263367}'s machine"] = "Sleebo's machine" },
 			steps = {
 				{
 					title = "Steamwheedle's eastern dock",
@@ -10624,9 +13888,157 @@ do
 					title = "{area:16724}",
 					goals = {
 						{ t = "turnin", quest = 95059, title = "Frazzlespark's Crate", npc = 257558, npcName = "Demar Brant", map = 2548, x = 66.67, y = 81.01, z = 61.1 },
+						{ t = "accept", quest = 94877, title = "Saving Sunnyglade", npc = 257558, npcName = "Demar Brant", minLevel = 36, qlvl = 40, map = 2548, x = 66.67, y = 81.01, z = 61.1 },
+						{ t = "accept", quest = 94879, title = "Scraps of Knowledge", npc = 257591, npcName = "Ashe Amberhall", minLevel = 36, qlvl = 40, map = 2548, x = 66.75, y = 81.1, z = 61.1 },
+						{ t = "accept", quest = 94881, title = "Curious Trinkets", npc = 257591, npcName = "Ashe Amberhall", minLevel = 36, qlvl = 38, map = 2548, x = 66.75, y = 81.1, z = 61.1 },
+					},
+				},
+				{
+					title = "Twilight cultists on the way into {area:16723}",
+					along = "ruins",
+					goals = {
+						{ t = "collect", quest = 94879, title = "Scraps of Knowledge", item = 266424, itemName = "Twilight Page", count = 5, oi = 1, map = 2548, x = 48.12, y = 47.25, spots = { { x = 43.36, y = 47.65, r = 0 }, { x = 43.9, y = 47.22, r = 0 }, { x = 44.22, y = 50.38, r = 0 }, { x = 45.06, y = 50.35, r = 0 }, { x = 45.07, y = 51.85, r = 0 }, { x = 45.08, y = 49.49, r = 0 }, { x = 45.25, y = 45.98, r = 0 }, { x = 45.59, y = 55.89, r = 0 }, { x = 45.82, y = 50.12, r = 0 }, { x = 46.18, y = 48.01, r = 0 }, { x = 46.27, y = 52.22, r = 0 }, { x = 46.46, y = 52.77, r = 0 }, { x = 47.25, y = 51.3, r = 0 }, { x = 47.55, y = 45.12, r = 0 }, { x = 47.88, y = 45.98, r = 0 }, { x = 47.89, y = 48.11, r = 0 }, { x = 48.24, y = 46.57, r = 0 }, { x = 48.44, y = 48.79, r = 0 }, { x = 48.8, y = 47.29, r = 0 }, { x = 49.42, y = 49.8, r = 0 }, { x = 50.9, y = 49.32, r = 0 } }, from = "Twilight Page", fromKind = "object", fromId = 623246 },
+						{ t = "kill", quest = 94877, title = "Saving Sunnyglade", target = "Twilight Shadowmancer", npc = 254560, count = 8, oi = 2, map = 2548, x = 48.47, y = 47.44, spots = { { x = 49.3, y = 47.3, r = 51, n = 10 }, { x = 47.3, y = 49, r = 59, n = 10 }, { x = 48.7, y = 50, r = 46, n = 7 }, { x = 48.4, y = 44.4, r = 60, n = 15 }, { x = 46.6, y = 46.1, r = 62, n = 14 }, { x = 50.9, y = 47.5, r = 40, n = 5 }, { x = 46.8, y = 51, r = 34, n = 6 }, { x = 50.5, y = 44.7, r = 56, n = 10, alt = true }, { x = 44.8, y = 47.6, r = 76, n = 15, alt = true }, { x = 44.9, y = 50.8, r = 58, n = 13, alt = true }, { x = 45.6, y = 53.9, r = 60, n = 9, alt = true } }, lvl = 40 },
+						{ t = "kill", quest = 94877, title = "Saving Sunnyglade", target = "Twilight Neophyte", npc = 256798, count = 8, oi = 3, map = 2548, x = 48.13, y = 48.41, spots = { { x = 47.4, y = 49.3, r = 59, n = 11 }, { x = 48.7, y = 50.5, r = 40, n = 6 }, { x = 49.6, y = 52.2, r = 40, n = 4 }, { x = 50.7, y = 54.5, r = 60, n = 10 }, { x = 46.7, y = 51.6, r = 48, n = 7 }, { x = 44.9, y = 51.1, r = 60, n = 15 }, { x = 44, y = 48.2, r = 59, n = 12 }, { x = 42.5, y = 46.4, r = 69, n = 10 }, { x = 46.1, y = 47.1, r = 68, n = 14 }, { x = 47.5, y = 45.4, r = 67, n = 16 }, { x = 49.3, y = 47.3, r = 72, n = 15 }, { x = 50.2, y = 44.3, r = 65, n = 12 }, { x = 51.6, y = 46.8, r = 48, n = 10 }, { x = 52.97, y = 44.44, r = 42, n = 9 }, { x = 45.5, y = 54.3, r = 43, n = 7 } }, spread = true, lvl = 38 },
+						{ t = "collect", quest = 94881, title = "Curious Trinkets", item = 266425, itemName = "Twilight Charm", count = 25, oi = 1, map = 2548, x = 48.13, y = 48.41, spots = { { x = 47.4, y = 49.1, r = 63, n = 24 }, { x = 48.7, y = 50.4, r = 40, n = 11 }, { x = 49.4, y = 47.4, r = 51, n = 26 }, { x = 48.3, y = 44.8, r = 66, n = 30 }, { x = 46.3, y = 46.4, r = 74, n = 35 }, { x = 44.6, y = 48.4, r = 68, n = 27 }, { x = 44.9, y = 51.3, r = 56, n = 23 }, { x = 46.7, y = 51.7, r = 55, n = 14 }, { x = 45.5, y = 54.2, r = 50, n = 14 }, { x = 50.7, y = 54.5, r = 60, n = 10, lvl = 38 }, { x = 51.5, y = 47, r = 53, n = 13 }, { x = 50.6, y = 44.4, r = 63, n = 20 }, { x = 53, y = 44, r = 48, n = 11, lvl = 38 }, { x = 42.7, y = 46.7, r = 79, n = 13 }, { x = 49.6, y = 52.2, r = 40, n = 4, alt = true, lvl = 38 }, { x = 53, y = 46, r = 40, n = 5, alt = true, lvl = 38 } }, spread = true, lvl = 40, from = "Twilight Shadowmancer", fromKind = "npc", fromAlso = "Twilight Neophyte", fromId = 254560, fromAlsoId = 256798, fromNpcs = { { npc = 256798, npcName = "Twilight Neophyte" }, { npc = 254560, npcName = "Twilight Shadowmancer" } } },
+					},
+				},
+				{
+					title = "{npc:259158} on the edge of {area:16723}",
+					goals = {
+						{ t = "accept", quest = 94961, title = "Biting the Hand", npc = 259158, npcName = "Fuzzle", minLevel = 36, qlvl = 40, map = 2548, x = 47, y = 50, z = 32.1, spots = { { x = 47.1, y = 50.6, z = 32.1, r = 20, n = 2 }, { x = 45.6, y = 47.8, r = 15, n = 1 } } },
+					},
+				},
+				{
+					title = "Finger bones on the way north",
+					along = "ruins",
+					goals = {
+						{ t = "collect", quest = 94961, title = "Biting the Hand", item = 267073, itemName = "Twilight Finger Bone", count = 20, oi = 1, map = 2548, x = 46.78, y = 50.16, spots = { { x = 47.4, y = 49.2, r = 64, n = 37 }, { x = 48.9, y = 50.3, r = 66, n = 17 }, { x = 49.6, y = 52.2, r = 40, n = 7 }, { x = 50.7, y = 54.7, r = 61, n = 21 }, { x = 51, y = 58.9, r = 40, n = 7 }, { x = 51.4, y = 49.6, r = 40, n = 5 }, { x = 49.3, y = 47.6, r = 63, n = 33 }, { x = 48.3, y = 44.8, r = 66, n = 44 }, { x = 46.4, y = 46.4, r = 73, n = 49 }, { x = 42.5, y = 46.2, r = 84, n = 19 }, { x = 45.5, y = 54.2, r = 56, n = 18 }, { x = 53, y = 44, r = 59, n = 21 }, { x = 68.6, y = 31, r = 44, n = 8 }, { x = 73.3, y = 32.5, r = 40, n = 3 }, { x = 75.9, y = 30.5, r = 40, n = 6 }, { x = 74.7, y = 26.1, r = 77, n = 13 }, { x = 46.6, y = 51.7, r = 55, n = 21, alt = true }, { x = 45, y = 51.2, r = 59, n = 35, alt = true }, { x = 44.5, y = 48.2, r = 71, n = 44, alt = true }, { x = 50.7, y = 46.6, r = 50, n = 22, alt = true }, { x = 51.7, y = 47.6, r = 40, n = 8, alt = true }, { x = 50.7, y = 44.1, r = 58, n = 29, alt = true }, { x = 49.9, y = 57.6, r = 57, n = 10, alt = true }, { x = 53, y = 46, r = 60, n = 15, alt = true }, { x = 52, y = 56.8, r = 58, n = 9, alt = true } }, spread = true, lvl = 40, fromNpcs = { { npc = 256798, npcName = "Twilight Neophyte" }, { npc = 254560, npcName = "Twilight Shadowmancer" }, { npc = 256952, npcName = "Twilight Raider" }, { npc = 260969, npcName = "Twilight Instigator" } } },
+					},
+				},
+				{
+					title = "Elbrim's farm",
+					note = "Loot shadowmancers and neophytes on the way. Take Elbrim's quest before clearing the raiders.",
+					goals = {
+						{ t = "accept", quest = 94829, title = "What We Lost", npc = 258697, npcName = "Farmer Elbrim", minLevel = 36, qlvl = 40, map = 2548, x = 52.8, y = 42.4, z = 52.4 },
+					},
+				},
+				{
+					title = "{area:16723} ruins",
+					note = "Loot charms and finger bones while clearing the ruins. Leave any missing drops behind when you head to Claire.",
+					label = "ruins",
+					goals = {
+						{ t = "kill", quest = 94877, title = "Saving Sunnyglade", target = "Twilight Raider", npc = 256952, count = 8, oi = 1, map = 2548, x = 54.16, y = 43.54, spots = { { x = 53.5, y = 45, r = 58, n = 11 }, { x = 49.8, y = 44.7, r = 60, n = 16 }, { x = 47.4, y = 45.1, r = 62, n = 12 }, { x = 48, y = 49.9, r = 56, n = 11 }, { x = 49.5, y = 52, r = 40, n = 4 }, { x = 50.7, y = 54.8, r = 61, n = 11 }, { x = 52, y = 56.8, r = 58, n = 9 }, { x = 51, y = 58.9, r = 40, n = 7 }, { x = 49.9, y = 57.6, r = 57, n = 10 }, { x = 45.4, y = 55.9, r = 40, n = 1 }, { x = 45.3, y = 50.4, r = 69, n = 17 }, { x = 44.5, y = 47.5, r = 72, n = 14 }, { x = 42.4, y = 45.8, r = 72, n = 8 }, { x = 51, y = 49.2, r = 63, n = 9 }, { x = 51.7, y = 43.8, r = 58, n = 9, alt = true }, { x = 51.9, y = 46.5, r = 55, n = 9, alt = true }, { x = 49.3, y = 47.6, r = 64, n = 13, alt = true }, { x = 46.8, y = 47.8, r = 60, n = 11, alt = true }, { x = 45.9, y = 52.7, r = 50, n = 9, alt = true } }, spread = true, lvl = 40 },
+						{ t = "collect", item = 266148, itemName = "Farmers' Mementos", count = 5, map = 2548, x = 54.16, y = 43.54, spots = { { x = 53.5, y = 45, r = 58, n = 11 }, { x = 49.8, y = 44.7, r = 60, n = 16 }, { x = 47.4, y = 45.1, r = 62, n = 12 }, { x = 48, y = 49.9, r = 56, n = 11 }, { x = 49.5, y = 52, r = 40, n = 4 }, { x = 50.7, y = 54.8, r = 61, n = 11 }, { x = 51, y = 58.9, r = 40, n = 7 }, { x = 45.4, y = 55.9, r = 40, n = 1 }, { x = 45.3, y = 50.4, r = 69, n = 17 }, { x = 44.5, y = 47.5, r = 72, n = 14 }, { x = 42.4, y = 45.8, r = 72, n = 8 }, { x = 51, y = 49.2, r = 63, n = 9 }, { x = 51.7, y = 43.8, r = 58, n = 9, alt = true }, { x = 51.9, y = 46.5, r = 55, n = 9, alt = true }, { x = 49.3, y = 47.6, r = 64, n = 13, alt = true }, { x = 46.8, y = 47.8, r = 60, n = 11, alt = true }, { x = 52, y = 56.8, r = 58, n = 9, alt = true }, { x = 45.9, y = 52.7, r = 50, n = 9, alt = true }, { x = 49.9, y = 57.6, r = 57, n = 10, alt = true } }, spread = true, lvl = 40, note = "The Twilight Raiders carry the farmers' mementos.", from = "Twilight Raider", fromKind = "npc", fromId = 256952, fromNpcs = { { npc = 256952, npcName = "Twilight Raider" } } },
+						{ t = "kill", quest = 94877, title = "Saving Sunnyglade", target = "Twilight Shadowmancer", npc = 254560, count = 8, oi = 2, map = 2548, x = 51.29, y = 44.94, spots = { { x = 50.5, y = 44.7, r = 56, n = 10 }, { x = 50.9, y = 47.5, r = 40, n = 5 }, { x = 49.3, y = 47.3, r = 51, n = 10 }, { x = 48.4, y = 44.4, r = 60, n = 15 }, { x = 48.7, y = 50, r = 46, n = 7 }, { x = 46.6, y = 46.1, r = 62, n = 14 }, { x = 47.3, y = 49, r = 59, n = 10 }, { x = 46.8, y = 51, r = 34, n = 6 }, { x = 44.8, y = 47.6, r = 76, n = 15, alt = true }, { x = 44.9, y = 50.8, r = 58, n = 13, alt = true }, { x = 45.6, y = 53.9, r = 60, n = 9, alt = true } }, lvl = 40 },
+						{ t = "kill", quest = 94877, title = "Saving Sunnyglade", target = "Twilight Neophyte", npc = 256798, count = 8, oi = 3, map = 2548, x = 51.67, y = 44.5, spots = { { x = 52.97, y = 44.44, r = 42, n = 9 }, { x = 51.6, y = 46.8, r = 48, n = 10 }, { x = 50.2, y = 44.3, r = 65, n = 12 }, { x = 49.3, y = 47.3, r = 72, n = 15 }, { x = 47.5, y = 45.4, r = 67, n = 16 }, { x = 46.1, y = 47.1, r = 68, n = 14 }, { x = 47.4, y = 49.3, r = 59, n = 11 }, { x = 48.7, y = 50.5, r = 40, n = 6 }, { x = 49.6, y = 52.2, r = 40, n = 4 }, { x = 50.7, y = 54.5, r = 60, n = 10 }, { x = 46.7, y = 51.6, r = 48, n = 7 }, { x = 44.9, y = 51.1, r = 60, n = 15 }, { x = 44, y = 48.2, r = 59, n = 12 }, { x = 42.5, y = 46.4, r = 69, n = 10 }, { x = 45.5, y = 54.3, r = 43, n = 7 } }, spread = true, lvl = 38 },
+						{ t = "collect", quest = 94879, title = "Scraps of Knowledge", item = 266424, itemName = "Twilight Page", count = 5, oi = 1, map = 2548, x = 46.18, y = 48.01, spots = { { x = 43.36, y = 47.65, r = 0 }, { x = 43.9, y = 47.22, r = 0 }, { x = 44.22, y = 50.38, r = 0 }, { x = 45.06, y = 50.35, r = 0 }, { x = 45.07, y = 51.85, r = 0 }, { x = 45.08, y = 49.49, r = 0 }, { x = 45.25, y = 45.98, r = 0 }, { x = 45.59, y = 55.89, r = 0 }, { x = 45.82, y = 50.12, r = 0 }, { x = 46.18, y = 48.01, r = 0 }, { x = 46.27, y = 52.22, r = 0 }, { x = 46.46, y = 52.77, r = 0 }, { x = 47.25, y = 51.3, r = 0 }, { x = 47.55, y = 45.12, r = 0 }, { x = 47.88, y = 45.98, r = 0 }, { x = 47.89, y = 48.11, r = 0 }, { x = 48.24, y = 46.57, r = 0 }, { x = 48.44, y = 48.79, r = 0 }, { x = 48.8, y = 47.29, r = 0 }, { x = 49.42, y = 49.8, r = 0 }, { x = 50.9, y = 49.32, r = 0 } }, from = "Twilight Page", fromKind = "object", fromId = 623246 },
+						{ t = "collect", quest = 94881, title = "Curious Trinkets", item = 266425, itemName = "Twilight Charm", count = 25, oi = 1, map = 2548, x = 45.86, y = 47.68, spots = { { x = 46.3, y = 46.4, r = 74, n = 35 }, { x = 47.4, y = 49.1, r = 63, n = 24 }, { x = 48.7, y = 50.4, r = 40, n = 11 }, { x = 49.4, y = 47.4, r = 51, n = 26 }, { x = 48.3, y = 44.8, r = 66, n = 30 }, { x = 50.6, y = 44.4, r = 63, n = 20 }, { x = 51.5, y = 47, r = 53, n = 13 }, { x = 53, y = 44, r = 48, n = 11, lvl = 38 }, { x = 50.7, y = 54.5, r = 60, n = 10, lvl = 38 }, { x = 46.7, y = 51.7, r = 55, n = 14 }, { x = 45.5, y = 54.2, r = 50, n = 14 }, { x = 44.6, y = 48.4, r = 68, n = 27 }, { x = 42.7, y = 46.7, r = 79, n = 13 }, { x = 44.9, y = 51.3, r = 56, n = 23, alt = true }, { x = 49.6, y = 52.2, r = 40, n = 4, alt = true, lvl = 38 }, { x = 53, y = 46, r = 40, n = 5, alt = true, lvl = 38 } }, spread = true, lvl = 40, optional = true, from = "Twilight Shadowmancer", fromKind = "npc", fromAlso = "Twilight Neophyte", fromId = 254560, fromAlsoId = 256798, fromNpcs = { { npc = 256798, npcName = "Twilight Neophyte" }, { npc = 254560, npcName = "Twilight Shadowmancer" } } },
+						{ t = "collect", quest = 94961, title = "Biting the Hand", item = 267073, itemName = "Twilight Finger Bone", count = 20, oi = 1, map = 2548, x = 45.86, y = 47.68, spots = { { x = 46.4, y = 46.4, r = 73, n = 49 }, { x = 47.4, y = 49.2, r = 64, n = 37 }, { x = 48.9, y = 50.3, r = 66, n = 17 }, { x = 49.6, y = 52.2, r = 40, n = 7 }, { x = 51.4, y = 49.6, r = 40, n = 5 }, { x = 49.3, y = 47.6, r = 63, n = 33 }, { x = 48.3, y = 44.8, r = 66, n = 44 }, { x = 53, y = 44, r = 59, n = 21 }, { x = 45.5, y = 54.2, r = 56, n = 18 }, { x = 42.5, y = 46.2, r = 84, n = 19 }, { x = 51, y = 58.9, r = 40, n = 7 }, { x = 68.6, y = 31, r = 44, n = 8 }, { x = 73.3, y = 32.5, r = 40, n = 3 }, { x = 75.9, y = 30.5, r = 40, n = 6 }, { x = 74.7, y = 26.1, r = 77, n = 13 }, { x = 44.5, y = 48.2, r = 71, n = 44, alt = true }, { x = 45, y = 51.2, r = 59, n = 35, alt = true }, { x = 46.6, y = 51.7, r = 55, n = 21, alt = true }, { x = 50.7, y = 46.6, r = 50, n = 22, alt = true }, { x = 50.7, y = 44.1, r = 58, n = 29, alt = true }, { x = 51.7, y = 47.6, r = 40, n = 8, alt = true }, { x = 50.7, y = 54.7, r = 61, n = 21, alt = true }, { x = 53, y = 46, r = 60, n = 15, alt = true }, { x = 49.9, y = 57.6, r = 57, n = 10, alt = true }, { x = 52, y = 56.8, r = 58, n = 9, alt = true } }, spread = true, lvl = 40, optional = true, fromNpcs = { { npc = 256798, npcName = "Twilight Neophyte" }, { npc = 254560, npcName = "Twilight Shadowmancer" }, { npc = 256952, npcName = "Twilight Raider" }, { npc = 260969, npcName = "Twilight Instigator" } } },
+					},
+				},
+				{
+					title = "{npc:256831}",
+					goals = {
+						{ t = "accept", quest = 95642, title = "Abominable Magics", npc = 256831, npcName = "Apprentice Claire", minLevel = 36, qlvl = 40, map = 2548, x = 47.6, y = 47.2, z = -45.8 },
+						{ t = "accept", quest = 95643, title = "Indiscriminate Purge", npc = 256831, npcName = "Apprentice Claire", minLevel = 36, qlvl = 40, map = 2548, x = 47.6, y = 47.2, z = -45.8 },
+					},
+				},
+				{
+					title = "Caves below {area:16723}",
+					goals = {
+						{ t = "use", quest = 95642, title = "Abominable Magics", item = 269990, itemName = "Crystal Catalyst", oi = 1, map = 2548, x = 47.68, y = 49.94, note = "Absorb magic from the ritual circles and cultists." },
+						{ t = "kill", quest = 95643, title = "Indiscriminate Purge", target = "Empowered Brute", npc = 261711, count = 5, oi = 1, map = 2548, x = 48.07, y = 50.69, spots = { { x = 48.07, y = 50.69, r = 68, n = 21 } }, lvl = 39 },
+						{ t = "kill", quest = 95643, title = "Indiscriminate Purge", target = "Twilight Ritualist", npc = 262169, count = 5, oi = 2, map = 2548, x = 47.3, y = 49.97, spots = { { x = 47.3, y = 49.97, r = 72, n = 18 }, { x = 49.7, y = 49.3, r = 45, n = 8, alt = true }, { x = 49.8, y = 46.8, r = 28, n = 4, alt = true } }, lvl = 41 },
+					},
+				},
+				{
+					title = "{npc:256831}",
+					goals = {
+						{ t = "turnin", quest = 95642, title = "Abominable Magics", npc = 256831, npcName = "Apprentice Claire", map = 2548, x = 47.6, y = 47.2, z = -45.8 },
+						{ t = "turnin", quest = 95643, title = "Indiscriminate Purge", npc = 256831, npcName = "Apprentice Claire", map = 2548, x = 47.6, y = 47.2, z = -45.8 },
+					},
+				},
+				{
+					title = "{npc:259158} if you have the bones",
+					when = { { k = "complete", q = 94961 } },
+					goals = {
+						{ t = "turnin", quest = 94961, title = "Biting the Hand", npc = 259158, npcName = "Fuzzle", map = 2548, x = 47, y = 50, z = 32.1, spots = { { x = 47.1, y = 50.6, z = 32.1, r = 20, n = 2 }, { x = 45.6, y = 47.8, r = 15, n = 1 } } },
+					},
+				},
+				{
+					title = "{npc:259158}'s treasure",
+					when = { { k = "turnedin", q = 94961 } },
+					goals = {
+						{ t = "accept", quest = 94963, title = "Biting the Hand", npc = 259158, npcName = "Fuzzle", minLevel = 36, qlvl = 40, pre = { 94961 }, preTitles = { [94961] = "Biting the Hand" }, map = 2548, x = 47, y = 50, z = 32.1, spots = { { x = 47.1, y = 50.6, z = 32.1, r = 20, n = 2 }, { x = 45.6, y = 47.8, r = 15, n = 1 } }, escort = true },
+					},
+				},
+				{
+					title = "The western bridge",
+					when = { { k = "onquest", q = { 94963 } } },
+					goals = {
+						{ t = "complete", quest = 94963, title = "Biting the Hand", map = 2548, x = 41.6, y = 47.7, note = "Follow {npc:259158} to his buried treasure, clearing cultists ahead of him.", escort = true, objs = { { text = "Help Fuzzle escape Sunnyglade.", count = 1 } } },
+					},
+				},
+				{
+					title = "The treasure by the bridge",
+					when = { { k = "complete", q = 94963 } },
+					goals = {
+						{ t = "turnin", quest = 94963, title = "Biting the Hand", object = 625582, objName = "Fuzzle's Treasure", map = 2548, x = 41.6, y = 47.7 },
+					},
+				},
+				{
+					title = "The graveyard on the way back to Elbrim",
+					goals = {
+						{ t = "interact", quest = 94829, title = "What We Lost", object = 621813, objName = "Loose Soil", oi = 1, map = 2548, x = 48.6, y = 43.8, note = "Leave a memento in each patch of loose soil." },
+					},
+				},
+				{
+					title = "Elbrim's farm",
+					goals = {
+						{ t = "turnin", quest = 94829, title = "What We Lost", npc = 258697, npcName = "Farmer Elbrim", map = 2548, x = 52.8, y = 42.4, z = 52.4 },
+						{ t = "accept", quest = 94858, title = "All That's Left", npc = 258697, npcName = "Farmer Elbrim", minLevel = 36, qlvl = 40, pre = { 94829 }, preTitles = { [94829] = "What We Lost" }, map = 2548, x = 52.8, y = 42.4, z = 52.4 },
+					},
+				},
+				{
+					title = "The family barn",
+					goals = {
+						{ t = "collect", quest = 94858, title = "All That's Left", item = 266251, itemName = "Discarded Doll", count = 1, oi = 1, map = 2548, x = 53.68, y = 44.84, from = "Discarded Doll", fromKind = "object", fromId = 622001 },
+						{ t = "collect", quest = 94858, title = "All That's Left", item = 266252, itemName = "Damaged Locket", count = 1, oi = 2, map = 2548, x = 53.54, y = 44.95, spots = { { x = 53.54, y = 44.95, r = 15, n = 1 } }, lvl = 41, from = "Converted Farmer", fromKind = "npc", fromId = 259258, fromNpcs = { { npc = 259258, npcName = "Converted Farmer" } } },
+					},
+				},
+				{
+					title = "{npc:258697}",
+					goals = {
+						{ t = "turnin", quest = 94858, title = "All That's Left", npc = 258697, npcName = "Farmer Elbrim", map = 2548, x = 52.8, y = 42.4, z = 52.4 },
+					},
+				},
+				{
+					title = "The reports at Farholde",
+					goals = {
+						{ t = "turnin", quest = 94879, title = "Scraps of Knowledge", npc = 257591, npcName = "Ashe Amberhall", map = 2548, x = 66.75, y = 81.1, z = 61.1 },
+						{ t = "turnin", quest = 94877, title = "Saving Sunnyglade", npc = 257558, npcName = "Demar Brant", map = 2548, x = 66.67, y = 81.01, z = 61.1 },
+					},
+				},
+				{
+					title = "{npc:257591} if you have the charms",
+					when = { { k = "complete", q = 94881 } },
+					goals = {
+						{ t = "turnin", quest = 94881, title = "Curious Trinkets", npc = 257591, npcName = "Ashe Amberhall", map = 2548, x = 66.75, y = 81.1, z = 61.1 },
+					},
+				},
+				{
+					title = "{npc:257591}'s soulstone",
+					when = { { k = "turnedin", q = 94881 } },
+					goals = {
+						{ t = "accept", quest = 94907, title = "A Small Favor", npc = 257591, npcName = "Ashe Amberhall", minLevel = 36, qlvl = 44, pre = { 94881 }, preTitles = { [94881] = "Curious Trinkets" }, map = 2548, x = 66.75, y = 81.1, z = 61.1 },
+					},
+				},
+				{
+					title = "The keep before the western front",
+					goals = {
 						{ t = "accept", quest = 94886, title = "The Western Front", npc = 257558, npcName = "Demar Brant", minLevel = 38, qlvl = 44, pre = { 94879 }, preTitles = { [94879] = "Scraps of Knowledge" }, map = 2548, x = 66.67, y = 81.01, z = 61.1 },
 						{ t = "accept", quest = 95329, title = "Out in the Field", npc = 257558, npcName = "Demar Brant", minLevel = 36, qlvl = 38, pre = { 94877 }, preTitles = { [94877] = "Saving Sunnyglade" }, map = 2548, x = 66.67, y = 81.01, z = 61.1 },
-						{ t = "accept", quest = 94907, title = "A Small Favor", npc = 257591, npcName = "Ashe Amberhall", minLevel = 36, qlvl = 44, pre = { 94881 }, preTitles = { [94881] = "Curious Trinkets" }, map = 2548, x = 66.75, y = 81.1, z = 61.1 },
 						{ t = "accept", quest = 96009, title = "High Stakes", npc = 260070, npcName = "Bertrand Ironbrow", minLevel = 36, qlvl = 38, pre = { 95943 }, preTitles = { [95943] = "Foreman's Plight" }, map = 2548, x = 63.39, y = 80.64, z = 41.1 },
 						{ t = "accept", quest = 95561, title = "Apple of My Eye", npc = 263089, npcName = "Tessa Dawnbright", minLevel = 36, qlvl = 38, pre = { 94877 }, preTitles = { [94877] = "Saving Sunnyglade" }, map = 2548, x = 63.84, y = 82.22, z = 37.9 },
 					},
@@ -10646,9 +14058,46 @@ do
 					},
 				},
 				{
+					title = "{npc:258935} at the fallen tree",
+					note = "Watch for Ghostmaw and {npc:257034} along the river. Leave the water if either approaches.",
+					goals = {
+						{ t = "accept", quest = 94857, title = "If a Tree Falls, and No One Hears...", npc = 258935, npcName = "Curly", minLevel = 36, qlvl = 39, map = 2548, x = 46.1, y = 71.02, z = 14.4 },
+					},
+				},
+				{
 					title = "{area:16736}",
 					goals = {
 						{ t = "collect", quest = 96009, title = "High Stakes", item = 271877, itemName = "Wood Bundle", count = 10, oi = 1, map = 2548, x = 39.56, y = 62.22, spots = { { x = 37.25, y = 63.31, r = 0 }, { x = 37.45, y = 65.76, r = 0 }, { x = 37.46, y = 61.26, r = 0 }, { x = 37.71, y = 59.97, r = 0 }, { x = 37.83, y = 58.37, r = 0 }, { x = 38.27, y = 63.54, r = 0 }, { x = 38.63, y = 65.56, r = 0 }, { x = 38.73, y = 62.49, r = 0 }, { x = 38.79, y = 59.95, r = 0 }, { x = 39.56, y = 62.22, r = 0 }, { x = 39.84, y = 62.8, r = 0 }, { x = 39.97, y = 59.13, r = 0 }, { x = 40.32, y = 60.6, r = 0 }, { x = 40.41, y = 57.79, r = 0 }, { x = 41.25, y = 64.85, r = 0 }, { x = 41.53, y = 61.1, r = 0 }, { x = 41.54, y = 62.18, r = 0 } }, from = "Bundle of Wood", fromKind = "object", fromId = 645516 },
+					},
+				},
+				{
+					title = "{npc:258935}'s report",
+					when = { { k = "onquest", q = { 94857 } } },
+					goals = {
+						{ t = "turnin", quest = 94857, title = "If a Tree Falls, and No One Hears...", npc = 258963, npcName = "Hurley", map = 2548, x = 41.41, y = 64.46, z = 12.6 },
+					},
+				},
+				{
+					title = "{npc:258963} at the logging camp",
+					note = "Skip the escort if Ghostmaw or {npc:257034} is on the river.",
+					when = { { k = "turnedin", q = 94857 } },
+					goals = {
+						{ t = "accept", quest = 94861, title = "Helping Hands", npc = 258963, npcName = "Hurley", minLevel = 36, qlvl = 39, pre = { 94857 }, preTitles = { [94857] = "If a Tree Falls, and No One Hears..." }, map = 2548, x = 41.41, y = 64.46, z = 12.6, escort = true },
+					},
+				},
+				{
+					title = "{npc:258963}'s rescue",
+					note = "Stay with {npc:258963} through both pairs of crocolisks. Avoid Ghostmaw and {npc:257034}.",
+					when = { { k = "onquest", q = { 94861 } } },
+					goals = {
+						{ t = "complete", quest = 94861, title = "Helping Hands", map = 2548, x = 46.1, y = 71.02, note = "Stay with {npc:258963} until {npc:258935} is safe.", escort = true, objs = { { text = "Go with Hurley to save Curly.", count = 1 } } },
+					},
+				},
+				{
+					title = "Back to {npc:258963}",
+					when = { { k = "complete", q = 94861 } },
+					goals = {
+						{ t = "turnin", quest = 94861, title = "Helping Hands", npc = 256438, npcName = "Halligan Turner", map = 2548, x = 41.2, y = 62.9, z = 13.3 },
 					},
 				},
 				{
@@ -10695,6 +14144,7 @@ do
 				{
 					title = "The twilight conduit",
 					note = "Take the patrols on the way in. Free scouts as you work north toward the mine.",
+					when = { { k = "onquest", q = { 94907 } } },
 					goals = {
 						{ t = "use", quest = 94907, title = "A Small Favor", item = 268646, itemName = "Amberhall's Soulstone", oi = 1, map = 2548, x = 26.61, y = 47.77, note = "Summon the thrall at the conduit and use the soulstone on it." },
 					},
@@ -10815,8 +14265,14 @@ do
 						{ t = "turnin", quest = 96009, title = "High Stakes", npc = 260070, npcName = "Bertrand Ironbrow", map = 2548, x = 63.39, y = 80.64, z = 41.1 },
 						{ t = "turnin", quest = 95913, title = "Fit for a Princess", npc = 263089, npcName = "Tessa Dawnbright", map = 2548, x = 63.84, y = 82.22, z = 37.9 },
 						{ t = "accept", quest = 95961, title = "Stepped Out", npc = 263089, npcName = "Tessa Dawnbright", minLevel = 36, qlvl = 38, pre = { 95913 }, preTitles = { [95913] = "Fit for a Princess" }, map = 2548, x = 63.84, y = 82.22, z = 37.9 },
-						{ t = "turnin", quest = 94907, title = "A Small Favor", npc = 257591, npcName = "Ashe Amberhall", map = 2548, x = 66.75, y = 81.1, z = 61.1 },
 						{ t = "turnin", quest = 95066, title = "The Rog'mar Situation", npc = 257558, npcName = "Demar Brant", map = 2548, x = 66.67, y = 81.01, z = 61.1 },
+					},
+				},
+				{
+					title = "{npc:257591} after the conduit",
+					when = { { k = "complete", q = 94907 } },
+					goals = {
+						{ t = "turnin", quest = 94907, title = "A Small Favor", npc = 257591, npcName = "Ashe Amberhall", map = 2548, x = 66.75, y = 81.1, z = 61.1 },
 					},
 				},
 				{
@@ -11950,10 +15406,10 @@ do
 			zoneName = "Stranglethorn Vale",
 			next = "lions-road/alliance/human-solo/riverglades",
 			author = "Michael Pearce",
-			version = 7,
-			names = { ["area:16724"] = "Farholde Keep", ["area:35"] = "Booty Bay", ["area:392"] = "Ratchet", ["area:510"] = "Dragonmurk", ["area:976"] = "Gadgetzan", ["area:977"] = "Steamwheedle Port", ["item:280092"] = "Wyrmtail", ["item:4338"] = "Mageweave Cloth", ["npc:270723"] = "Drazzit Dripvalve", ["npc:270727"] = "Gizzix Grimegurgle", ["npc:271167"] = "Guard Jameson", ["npc:5089"] = "Balos Jacken", ["npc:6251"] = "Strahad Farsan", ["zone:1425"] = "Hinterlands" },
-			written = { ["Defeat {npc:5089} if he challenges you, then speak to him when he yields."] = "Defeat Balos if he challenges you, then speak to him when he yields.", ["Hunt east from {npc:270723}. Loot the whelps for scales and gather {item:280092} between pulls."] = "Hunt east from Drazzit. Loot the whelps for scales and gather Wyrmtail between pulls.", ["Loot the oozes on the way west from Theramore to {npc:5089}."] = "Loot the oozes on the way west from Theramore to Balos.", ["{npc:270723} and {npc:270727}"] = "Drazzit and Gizzix", ["{npc:5089} and the deserters"] = "Balos and the deserters", ["{npc:6251}'s tower"] = "Strahad's tower" },
-			fresh = { from = "lions-road/alliance/human-solo/raceway", share = 39, xp = 24510, needs = { 1285, 623, 2864, 2872, 4488 } },
+			version = 8,
+			names = { ["area:16724"] = "Farholde Keep", ["area:35"] = "Booty Bay", ["area:392"] = "Ratchet", ["area:503"] = "Sentry Point", ["area:510"] = "Dragonmurk", ["area:976"] = "Gadgetzan", ["area:977"] = "Steamwheedle Port", ["item:280092"] = "Wyrmtail", ["item:4338"] = "Mageweave Cloth", ["npc:270723"] = "Drazzit Dripvalve", ["npc:270727"] = "Gizzix Grimegurgle", ["npc:272384"] = "Elder Daggermaw", ["npc:4392"] = "Corrosive Swamp Ooze", ["npc:4394"] = "Bubbling Swamp Ooze", ["npc:4794"] = "Morgan Stern", ["npc:4964"] = "Commander Samaul", ["npc:4966"] = "Private Hendel", ["npc:4967"] = "Archmage Tervosh", ["npc:5089"] = "Balos Jacken", ["npc:6251"] = "Strahad Farsan", ["quest:1324"] = "The Missing Diplomat", ["zone:1425"] = "Hinterlands" },
+			written = { ["Defeat {npc:5089} if he challenges you, then speak to him when he yields."] = "Defeat Balos if he challenges you, then speak to him when he yields.", ["Hunt east from {npc:270723}. Loot the whelps for scales and gather {item:280092} between pulls."] = "Hunt east from Drazzit. Loot the whelps for scales and gather Wyrmtail between pulls.", ["{npc:270723} and {npc:270727}"] = "Drazzit and Gizzix", ["{npc:5089} and the deserters"] = "Balos and the deserters", ["{npc:6251}'s tower"] = "Strahad's tower" },
+			fresh = { from = "lions-road/alliance/human-solo/arathi-cove", share = 50, xp = 36085, needs = { 1264, 1285, 623, 2864, 2872, 4488 } },
 			steps = {
 				{
 					title = "The {area:392} boat",
@@ -11999,10 +15455,106 @@ do
 					},
 				},
 				{
-					title = "The corrosive oozes",
-					note = "Loot the oozes on the way west from Theramore to {npc:5089}.",
+					title = "{npc:4964}",
+					when = { { k = "onquest", q = { 1264 } } },
 					goals = {
-						{ t = "collect", quest = 98233, title = "Sword in the Slime", npc = 4392, npcName = "Corrosive Swamp Ooze", item = 280203, itemName = "Jameson's Training Sword", oi = 1, map = 1445, x = 49.08, y = 54.13, f = "e", spots = { { x = 49.08, y = 54.13, r = 44 }, { x = 49.63, y = 51.49, r = 27 }, { x = 44.8, y = 57.3, r = 109, n = 3, alt = true, lvl = 40 }, { x = 54, y = 55.1, r = 109, n = 3, alt = true, lvl = 40 } } },
+						{ t = "turnin", quest = 1264, title = "The Missing Diplomat", npc = 4964, npcName = "Commander Samaul", map = 1445, x = 68.02, y = 48.71, z = 27.1, f = "e" },
+						{ t = "accept", quest = 1265, title = "The Missing Diplomat", npc = 4964, npcName = "Commander Samaul", minLevel = 28, qlvl = 35, pre = { 1264 }, preTitles = { [1264] = "The Missing Diplomat" }, map = 1445, x = 68.02, y = 48.71, z = 27.1, f = "e" },
+					},
+				},
+				{
+					title = "{area:503}",
+					note = "Enter the tower. Take the next quest from {npc:4967} when he appears. If he leaves, speak to him in Theramore.",
+					when = { { k = "onquest", q = { 1265 } } },
+					goals = {
+						{ t = "complete", quest = 1265, title = "The Missing Diplomat", map = 1445, x = 59.92, y = 40.9, f = "e", objs = { { text = "Sentry Point explored", count = 1 } } },
+						{ t = "turnin", quest = 1265, title = "The Missing Diplomat", npc = 4967, npcName = "Archmage Tervosh", map = 1445, x = 66.42, y = 49.26, z = 65.1, f = "e" },
+						{ t = "accept", quest = 1266, title = "The Missing Diplomat", npc = 4967, npcName = "Archmage Tervosh", minLevel = 28, qlvl = 36, pre = { 1265 }, preTitles = { [1265] = "The Missing Diplomat" }, map = 1445, x = 66.42, y = 49.26, z = 65.1, f = "e" },
+					},
+				},
+				{
+					title = "{npc:4966}",
+					when = { { k = "onquest", q = { 1266 } } },
+					goals = {
+						{ t = "turnin", quest = 1266, title = "The Missing Diplomat", npc = 4966, npcName = "Private Hendel", map = 1445, x = 45.24, y = 24.65, z = 31.4, f = "e" },
+					},
+				},
+				{
+					title = "The marsh patrol",
+					label = "pick-hendel",
+					when = { { k = "turnedin", q = 1266 } },
+					goals = {
+						{ t = "task", text = "Confront Hendel", note = "Check this task to take this route." },
+						{ t = "note", text = "If you skip this step, return to Theramore via the manor." },
+						{ t = "note", text = "Hendel is level 35 and sentries stand nearby. Take the escort only if Stinky is ready and the path is clear." },
+					},
+				},
+				{
+					title = "Confront {npc:4966}",
+					when = { { k = "turnedin", q = 1266 }, { k = "done", label = "pick-hendel" } },
+					goals = {
+						{ t = "accept", quest = 1324, title = "The Missing Diplomat", npc = 4966, npcName = "Private Hendel", minLevel = 28, qlvl = 38, pre = { 1266 }, preTitles = { [1266] = "The Missing Diplomat" }, map = 1445, x = 45.24, y = 24.65, z = 31.4, f = "e" },
+					},
+				},
+				{
+					title = "Subdue Hendel",
+					note = "If {npc:4967} appears here, hand in {quest:1324} and take the follow-up.",
+					when = { { k = "onquest", q = { 1324 } } },
+					goals = {
+						{ t = "kill", quest = 1324, title = "The Missing Diplomat", target = "Private Hendel", npc = 4966, npcFaction = "A", oi = 1, map = 1445, x = 45.24, y = 24.65, z = 31.4, f = "e" },
+					},
+				},
+				{
+					title = "Stinky’s escort",
+					label = "pick-escort",
+					when = { { k = "done", label = "pick-hendel" } },
+					goals = {
+						{ t = "task", text = "Escort Stinky", note = "Skip this step to leave out the escort." },
+					},
+				},
+				{
+					title = "Stinky north of the manor",
+					when = { { k = "done", label = "pick-escort" } },
+					goals = {
+						{ t = "accept", quest = 1222, title = "Stinky's Escape", npc = 4880, npcName = "\"Stinky\" Ignatz", minLevel = 30, qlvl = 37, map = 1445, x = 46.88, y = 17.52, z = 35.4, f = "e", escort = true },
+					},
+				},
+				{
+					title = "The bogbean leaves",
+					note = "Avoid Dart. If the escort fails, abandon it and head back to Theramore.",
+					when = { { k = "onquest", q = { 1222 } } },
+					goals = {
+						{ t = "complete", quest = 1222, title = "Stinky's Escape", map = 1445, x = 46.88, y = 17.52, f = "e", note = "Escort Stinky while he looks for bogbean leaves.", escort = true, objs = { { text = "Help Stinky find Bogbean Leaves", count = 1 } } },
+					},
+				},
+				{
+					title = "{npc:4794} at Theramore",
+					when = { { k = "onquest", q = { 1222 } } },
+					goals = {
+						{ t = "turnin", quest = 1222, title = "Stinky's Escape", npc = 4794, npcName = "Morgan Stern", map = 1445, x = 66.34, y = 45.47, z = 13.7, f = "e" },
+					},
+				},
+				{
+					title = "{npc:4967} at Theramore",
+					when = { { k = "onquest", q = { 1324 } } },
+					goals = {
+						{ t = "turnin", quest = 1324, title = "The Missing Diplomat", npc = 4967, npcName = "Archmage Tervosh", map = 1445, x = 66.42, y = 49.26, z = 65.1, f = "e" },
+					},
+				},
+				{
+					title = "Jaina at Theramore",
+					when = { { k = "turnedin", q = 1324 } },
+					goals = {
+						{ t = "accept", quest = 1267, title = "The Missing Diplomat", npc = 4968, npcName = "Lady Jaina Proudmoore", minLevel = 28, qlvl = 38, pre = { 1324 }, preTitles = { [1324] = "The Missing Diplomat" }, map = 1445, x = 66.27, y = 49.04, z = 65, f = "e" },
+						{ t = "turnin", quest = 1267, title = "The Missing Diplomat", npc = 4968, npcName = "Lady Jaina Proudmoore", map = 1445, x = 66.27, y = 49.04, z = 65, f = "e" },
+					},
+				},
+				{
+					title = "The corrosive oozes",
+					note = "Look for Jameson's sword on Corrosive Swamp Oozes as you go west. Avoid Elder Daggermaws and Bubbling Swamp Oozes. Skip after one pass.",
+					when = { { k = "onquest", q = { 98233 } } },
+					goals = {
+						{ t = "collect", quest = 98233, title = "Sword in the Slime", npc = 4392, npcName = "Corrosive Swamp Ooze", item = 280203, itemName = "Jameson's Training Sword", oi = 1, map = 1445, x = 50.97, y = 50.28, f = "e", spots = { { x = 50.97, y = 50.28, r = 30 }, { x = 44.93, y = 54.9, r = 30 } }, spread = true },
 					},
 				},
 				{
@@ -12054,9 +15606,15 @@ do
 					},
 				},
 				{
-					title = "{npc:271167} and Captain Vimes",
+					title = "Jameson's sword",
+					when = { { k = "complete", q = 98233 } },
 					goals = {
 						{ t = "turnin", quest = 98233, title = "Sword in the Slime", npc = 271167, npcName = "Guard Jameson", map = 1445, x = 65.5, y = 45.39, z = 9.8, f = "e" },
+					},
+				},
+				{
+					title = "Captain Vimes",
+					goals = {
 						{ t = "turnin", quest = 1287, title = "The Deserters", npc = 4944, npcName = "Captain Garran Vimes", map = 1445, x = 68.21, y = 48.62, z = 27.2, f = "e" },
 					},
 				},
@@ -12105,19 +15663,19 @@ do
 		Polestar.RegisterGuide({
 			id = "lions-road/alliance/human-solo/swamp",
 			pack = "lions-road",
-			title = "{area:76} and Nethergarde",
+			title = "{area:657} and {area:76}",
 			faction = "Alliance",
-			minLevel = 37,
-			maxLevel = 38,
+			minLevel = 34,
+			maxLevel = 40,
 			category = "Leveling",
 			folder = "Lion's Road 3.0 - Alliance solo 1-60",
 			zone = 1431,
 			zoneName = "Duskwood",
 			next = "lions-road/alliance/human-solo/farholde",
 			author = "Michael Pearce",
-			version = 5,
-			names = { ["area:1438"] = "Nethergarde Keep", ["area:657"] = "The Harborage", ["area:69"] = "Lakeshire", ["area:76"] = "Fallow Sanctuary", ["area:8"] = "Swamp of Sorrows", ["npc:254770"] = "Pelluk", ["npc:254797"] = "Lost One", ["npc:255597"] = "Father Tuttle", ["npc:5391"] = "Galen Goodward", ["npc:5476"] = "Watcher Biggs", ["npc:5477"] = "Noboru the Cudgel", ["zone:1419"] = "Blasted Lands", ["zone:1430"] = "Deadwind Pass" },
-			written = { ["Clear a path to {npc:5391}"] = "Clear a path to Galen", ["Crystals and Lost Ones on the way to {npc:5477}"] = "Crystals and Lost Ones on the way to Noboru", ["Escort {npc:255597} north to the {area:657}."] = "Escort Father Tuttle north to the Harborage.", ["{npc:254797} fishermen on the way back to the {area:657}"] = "Lost One fishermen on the way back to the Harborage", ["{npc:5391}'s escape"] = "Galen's escape", ["{npc:5477} near {area:76}"] = "Noboru near Fallow Sanctuary" },
+			version = 6,
+			names = { ["area:116"] = "Misty Valley", ["area:1438"] = "Nethergarde Keep", ["area:4"] = "Blasted Lands", ["area:657"] = "The Harborage", ["area:69"] = "Lakeshire", ["area:76"] = "Fallow Sanctuary", ["area:8"] = "Swamp of Sorrows", ["npc:11198"] = "Draenei Exile", ["npc:14448"] = "Molt Thorn", ["npc:1776"] = "Magtoor", ["npc:254770"] = "Pelluk", ["npc:254775"] = "Karana", ["npc:254797"] = "Lost One", ["npc:255597"] = "Father Tuttle", ["npc:5391"] = "Galen Goodward", ["npc:5476"] = "Watcher Biggs", ["npc:763"] = "Lost One Chieftain", ["zone:1430"] = "Deadwind Pass" },
+			written = { ["Biggs if you reached 35 on the {area:657} trail"] = "Biggs if you reached 35 on the Harborage trail", ["Clear a path to {npc:5391}"] = "Clear a path to Galen", ["Clear the first stretch before {npc:5391} sets off. If the escort fails, take the reagents back to Biggs."] = "Clear the first stretch before Galen sets off. If the escort fails, take the reagents back to Biggs.", ["Escort {npc:255597} north to the {area:657}."] = "Escort Father Tuttle north to the Harborage.", ["Keep to the road, avoid {npc:14448} and leave the Draenei Exiles alone at the {area:657}."] = "Keep to the road, avoid Molt Thorn and leave the Draenei Exiles alone at the Harborage.", ["Tuttle at the {area:657}"] = "Tuttle at the Harborage", ["{npc:254775} at the {area:657}"] = "Karana at the Harborage", ["{npc:254797} fishermen on the way back to the {area:657}"] = "Lost One fishermen on the way back to the Harborage", ["{npc:5391}'s escape"] = "Galen's escape", ["{npc:5391}'s strongbox"] = "Galen's strongbox" },
 			steps = {
 				{
 					title = "{zone:1430}",
@@ -12136,44 +15694,76 @@ do
 				},
 				{
 					title = "{npc:5476}",
+					when = { { k = "level", op = ">=", n = 34, frac = 0.9 } },
 					goals = {
 						{ t = "accept", quest = 1396, title = "Encroaching Wildlife", npc = 5476, npcName = "Watcher Biggs", minLevel = 30, qlvl = 37, map = 1435, x = 26.74, y = 59.83, z = 21.9, f = "e" },
 					},
 				},
 				{
-					title = "The western swamp",
+					title = "Crocolisks by the western road",
+					note = "Work the pools near the road. At 34, take only young crocolisks. Stay clear of {npc:14448}.",
+					when = { { k = "level", op = ">=", n = 34, frac = 0.9 }, { k = "onquest", q = { 1396 } } },
 					goals = {
-						{ t = "kill", quest = 1396, title = "Encroaching Wildlife", target = "Young Sawtooth Crocolisk", npc = 1084, count = 8, oi = 1, map = 1435, x = 27.1, y = 55.13, z = 17.7, f = "e", spots = { { x = 28, y = 54.5, z = 17.7, r = 61, n = 4 }, { x = 24, y = 45.9, z = 17.9, r = 68, n = 3 }, { x = 34.7, y = 50.1, z = 17.6, r = 77, n = 3 }, { x = 28.2, y = 36.9, z = 18.4, r = 91, n = 5 }, { x = 35.3, y = 36, z = 17.5, r = 77, n = 4 }, { x = 42.1, y = 34.4, z = 18.7, r = 15, n = 1, alt = true } }, lvl = 36 },
-						{ t = "kill", quest = 1396, title = "Encroaching Wildlife", target = "Sorrow Spinner", npc = 858, count = 10, oi = 2, map = 1435, x = 29.34, y = 53.26, z = 23.1, f = "e", spots = { { x = 30.5, y = 51.9, z = 21.9, r = 50, n = 2 }, { x = 34.5, y = 55.2, z = 23.4, r = 50, n = 1 }, { x = 26.7, y = 46.9, z = 24.2, r = 59, n = 4 }, { x = 21.9, y = 40.1, z = 23.4, r = 50, n = 2 }, { x = 18.7, y = 53.1, z = 23, r = 50, n = 2 }, { x = 25.24, y = 61.1, z = 25.7, r = 57, n = 3 }, { x = 38.8, y = 37.5, z = 22, r = 50, n = 1 }, { x = 41.2, y = 29.9, z = 21.8, r = 50, n = 3 }, { x = 36.1, y = 30.1, z = 23.3, r = 69, n = 4 }, { x = 47.96, y = 34.1, z = 22.5, r = 28, n = 1 }, { x = 71.4, y = 30, z = 21.9, r = 50, n = 1, alt = true } }, spread = true, lvl = 37 },
-						{ t = "kill", quest = 1396, title = "Encroaching Wildlife", target = "Swamp Jaguar", npc = 767, count = 10, oi = 3, map = 1435, x = 32.03, y = 49.96, z = 22.2, f = "e", spots = { { x = 33.6, y = 51.8, z = 22.1, r = 85, n = 5 }, { x = 27.5, y = 45.5, z = 24, r = 53, n = 2 }, { x = 23.8, y = 40.9, z = 22.2, r = 88, n = 5 }, { x = 27.8, y = 34.3, z = 21.9, r = 53, n = 2 }, { x = 33.2, y = 31.7, z = 23.3, r = 59, n = 3 }, { x = 38.7, y = 31.1, z = 23.3, r = 53, n = 2 }, { x = 38, y = 40.2, z = 22.1, r = 121, n = 9 }, { x = 42.2, y = 44.3, z = 21.8, r = 85, n = 6 }, { x = 47.7, y = 40.8, z = 22, r = 53, n = 1 }, { x = 53.28, y = 39.21, z = 22.6, r = 35, n = 1 }, { x = 26.02, y = 60.41, z = 22.4, r = 68, n = 3 }, { x = 12, y = 59.4, z = 22.3, r = 53, n = 1 }, { x = 14.6, y = 46.1, z = 25.1, r = 53, n = 1 }, { x = 16.7, y = 60.1, z = 24.1, r = 53, n = 1, alt = true } }, spread = true, lvl = 37 },
+						{ t = "kill", quest = 1396, title = "Encroaching Wildlife", target = "Young Sawtooth Crocolisk", npc = 1084, count = 8, oi = 1, map = 1435, x = 24.1, y = 50.33, z = 17.7, f = "e", spots = { { x = 24.1, y = 50.33, z = 17.7, r = 136, n = 3 }, { x = 28, y = 54.5, z = 17.7, r = 61, n = 4 }, { x = 34.7, y = 50.1, z = 17.6, r = 77, n = 3 }, { x = 28.2, y = 36.9, z = 18.4, r = 91, n = 5, alt = true }, { x = 35.3, y = 36, z = 17.5, r = 77, n = 4, alt = true }, { x = 42.1, y = 34.4, z = 18.7, r = 15, n = 1, alt = true } }, lvl = 36 },
+					},
+				},
+				{
+					title = "The western swamp",
+					note = "Work south through the trees to the road. Stay out of the water near {area:116}. Avoid {npc:14448}.",
+					when = { { k = "onquest", q = { 1396 } }, { k = "level", op = ">=", n = 35 } },
+					goals = {
+						{ t = "kill", quest = 1396, title = "Encroaching Wildlife", target = "Swamp Jaguar", npc = 767, count = 10, oi = 3, map = 1435, x = 23.06, y = 42.36, z = 22.2, f = "e", spots = { { x = 23.06, y = 42.36, z = 22.2, r = 117, n = 5 }, { x = 27.5, y = 45.5, z = 24, r = 53, n = 2 }, { x = 27.8, y = 34.3, z = 21.9, r = 53, n = 2 }, { x = 33.6, y = 51.8, z = 22.1, r = 85, n = 5 }, { x = 33.2, y = 31.7, z = 23.3, r = 59, n = 3 }, { x = 38, y = 40.2, z = 22.1, r = 121, n = 9 }, { x = 14.6, y = 46.1, z = 25.1, r = 53, n = 1, alt = true }, { x = 24.8, y = 60.7, z = 22.8, r = 74, n = 4, alt = true }, { x = 16.7, y = 60.1, z = 24.1, r = 53, n = 1, alt = true }, { x = 12, y = 59.4, z = 22.3, r = 53, n = 1, alt = true }, { x = 38.7, y = 31.1, z = 23.3, r = 53, n = 2, alt = true }, { x = 42.2, y = 44.3, z = 21.8, r = 85, n = 6, alt = true }, { x = 47.7, y = 40.8, z = 22, r = 53, n = 1, alt = true }, { x = 54.8, y = 42.3, z = 24, r = 70, n = 4, alt = true } }, lvl = 37 },
+						{ t = "kill", quest = 1396, title = "Encroaching Wildlife", target = "Sorrow Spinner", npc = 858, count = 10, oi = 2, map = 1435, x = 19.79, y = 52.86, z = 22.4, f = "e", spots = { { x = 19.6, y = 54.36, z = 22.4, r = 61, n = 2 }, { x = 26.7, y = 46.9, z = 24.2, r = 59, n = 4 }, { x = 30.5, y = 51.9, z = 21.9, r = 50, n = 2 }, { x = 24.9, y = 61.4, z = 25.7, r = 80, n = 6, alt = true }, { x = 21.9, y = 40.1, z = 23.4, r = 50, n = 2, alt = true }, { x = 34.5, y = 55.2, z = 23.4, r = 50, n = 1, alt = true }, { x = 38.8, y = 37.5, z = 22, r = 50, n = 1, alt = true }, { x = 36.1, y = 30.1, z = 23.3, r = 69, n = 4, alt = true }, { x = 41.2, y = 29.9, z = 21.8, r = 50, n = 3, alt = true }, { x = 47.8, y = 33.8, z = 22.5, r = 50, n = 1, alt = true }, { x = 71.4, y = 30, z = 21.9, r = 50, n = 1, alt = true } }, lvl = 37 },
 					},
 				},
 				{
 					title = "Return to Biggs",
+					when = { { k = "level", op = ">=", n = 35 }, { k = "complete", q = 1396 } },
 					goals = {
 						{ t = "turnin", quest = 1396, title = "Encroaching Wildlife", npc = 5476, npcName = "Watcher Biggs", map = 1435, x = 26.74, y = 59.83, z = 21.9, f = "e" },
+					},
+				},
+				{
+					title = "Biggs's lost caravan",
+					when = { { k = "turnedin", q = 1396 }, { k = "level", op = ">=", n = 36 } },
+					goals = {
 						{ t = "accept", quest = 1421, title = "The Lost Caravan", npc = 5476, npcName = "Watcher Biggs", minLevel = 30, qlvl = 35, pre = { 1396 }, preTitles = { [1396] = "Encroaching Wildlife" }, map = 1435, x = 26.74, y = 59.83, z = 21.9, f = "e" },
 					},
 				},
 				{
 					title = "{npc:255597}",
+					note = "Skip the escort if Tuttle is away. Keep to the road and avoid {npc:14448}.",
 					goals = {
 						{ t = "accept", quest = 93585, title = "This Light of Mine", npc = 255597, npcName = "Father Tuttle", minLevel = 30, qlvl = 34, map = 1435, x = 22.31, y = 50.41, z = 22.9, f = "e", escort = true },
 					},
 				},
 				{
 					title = "{area:657} trail",
+					note = "Keep to the road, avoid {npc:14448} and leave the Draenei Exiles alone at the {area:657}.",
+					when = { { k = "onquest", q = { 93585 } } },
 					goals = {
 						{ t = "complete", quest = 93585, title = "This Light of Mine", map = 1435, x = 26, y = 31.7, f = "e", note = "Escort {npc:255597} north to the {area:657}.", escort = true, objs = { { text = "Escort Father Tuttle to The Harborage", count = 1 } } },
 					},
 				},
 				{
-					title = "{area:657}",
+					title = "Tuttle at the {area:657}",
+					when = { { k = "complete", q = 93585 } },
 					goals = {
 						{ t = "turnin", quest = 93585, title = "This Light of Mine", npc = 1776, npcName = "Magtoor", map = 1435, x = 25.98, y = 31.4, z = 22.1, f = "e" },
+					},
+				},
+				{
+					title = "{area:657}",
+					goals = {
+						{ t = "accept", quest = 93430, title = "Taking the Bait Back", npc = 254770, npcName = "Pelluk", minLevel = 30, qlvl = 35, map = 1435, x = 26.51, y = 30.35, z = 28.3, f = "e" },
+					},
+				},
+				{
+					title = "{npc:1776} and {npc:254775}",
+					when = { { k = "level", op = ">=", n = 35 } },
+					goals = {
 						{ t = "accept", quest = 1389, title = "Draenethyst Crystals", npc = 1776, npcName = "Magtoor", minLevel = 30, qlvl = 35, map = 1435, x = 25.98, y = 31.4, z = 22.1, f = "e" },
 						{ t = "accept", quest = 93429, title = "Blood of My Blood", npc = 254775, npcName = "Karana", minLevel = 30, qlvl = 35, map = 1435, x = 24.72, y = 32.64, z = 28, f = "e" },
-						{ t = "accept", quest = 93430, title = "Taking the Bait Back", npc = 254770, npcName = "Pelluk", minLevel = 30, qlvl = 35, map = 1435, x = 26.51, y = 30.35, z = 28.3, f = "e" },
 					},
 				},
 				{
@@ -12184,7 +15774,8 @@ do
 					},
 				},
 				{
-					title = "Crystals and Lost Ones on the way to {npc:5477}",
+					title = "Crystals and Lost Ones on the way to Noboru",
+					when = { { k = "onquest", q = { 93429 } }, { k = "level", op = ">=", n = 35 } },
 					along = "huts",
 					goals = {
 						{ t = "collect", quest = 1389, title = "Draenethyst Crystals", item = 6071, itemName = "Draenethyst Crystal", count = 6, oi = 1, map = 1435, x = 55.09, y = 30.08, z = 23.7, f = "e", spots = { { x = 55.09, y = 30.08, z = 23.7, r = 0 }, { x = 55.73, y = 28.94, z = 23.1, r = 0 }, { x = 57.41, y = 24.94, z = 22.9, r = 0 }, { x = 60.17, y = 22.18, z = 22.2, r = 0 }, { x = 62.08, y = 22.45, z = 22.1, r = 0 }, { x = 62.31, y = 23.57, z = 21.8, r = 0 }, { x = 64.76, y = 22.7, z = 22.2, r = 0 }, { x = 65.37, y = 20.35, z = 21.7, r = 0 } }, from = "Draenethyst Crystals", fromKind = "object", fromId = 22550 },
@@ -12192,7 +15783,9 @@ do
 					},
 				},
 				{
-					title = "{npc:5477} near {area:76}",
+					title = "Noboru near {area:76}",
+					note = "Take Noboru if he is on the path and the guards are clear. Skip the cudgel if he isn't there.",
+					when = { { k = "level", op = ">=", n = 38 } },
 					goals = {
 						{ t = "collect", item = 6196, itemName = "Noboru's Cudgel", count = 1, map = 1435, x = 54.9, y = 34.1, f = "e", from = "Noboru the Cudgel", fromKind = "npc", fromId = 5477, fromNpcs = { { npc = 5477, npcName = "Noboru the Cudgel" } } },
 						{ t = "accept", quest = 1392, title = "Noboru the Cudgel", item = 6196, itemName = "Noboru's Cudgel", minLevel = 29, qlvl = 39 },
@@ -12200,58 +15793,136 @@ do
 				},
 				{
 					title = "Clear a path to {npc:5391}",
-					note = "Work northeast through the huts. Hunters, muckdwellers, seers and riftseekers all count. Check the fishermen for {npc:254770}'s lure.",
+					note = "Stay along the first huts. Pull hunters and muckdwellers to the road. Leave the seers and riftseekers alone.",
 					label = "huts",
+					when = { { k = "onquest", q = { 93429 } }, { k = "level", op = ">=", n = 35 } },
 					goals = {
-						{ t = "kill", quest = 93429, title = "Blood of My Blood", target = "Lost One Hunter", npc = 759, count = 10, oi = 1, map = 1435, x = 64.75, y = 23.02, z = 23.4, f = "e", spots = { { x = 64.75, y = 23.02, z = 23.4, r = 90, n = 4 }, { x = 57.1, y = 25.1, z = 22, r = 45, n = 6 }, { x = 55.5, y = 29.7, z = 23, r = 15, n = 2 } }, lvl = 37, fromNpcs = { { npc = 759, npcName = "Lost One Hunter" }, { npc = 760, npcName = "Lost One Muckdweller" }, { npc = 761, npcName = "Lost One Seer" }, { npc = 762, npcName = "Lost One Riftseeker" } } },
+						{ t = "kill", quest = 93429, title = "Blood of My Blood", target = "Lost One Hunter", npc = 759, count = 10, oi = 1, map = 1435, x = 55.78, y = 29.12, z = 23, f = "e", spots = { { x = 55.78, y = 29.12, z = 23, r = 26, n = 2 }, { x = 57.1, y = 25.1, z = 22, r = 45, n = 6 }, { x = 62.8, y = 23.3, z = 21.9, r = 45, n = 4 } }, lvl = 37, fromNpcs = { { npc = 759, npcName = "Lost One Hunter" }, { npc = 760, npcName = "Lost One Muckdweller" }, { npc = 761, npcName = "Lost One Seer" }, { npc = 762, npcName = "Lost One Riftseeker" } } },
 					},
 				},
 				{
-					title = "Last crystals and the caravan supplies",
+					title = "Crystals among the huts",
+					when = { { k = "level", op = ">=", n = 35 }, { k = "onquest", q = { 1389 } } },
 					goals = {
-						{ t = "collect", quest = 1389, title = "Draenethyst Crystals", item = 6071, itemName = "Draenethyst Crystal", count = 6, oi = 1, map = 1435, x = 65.37, y = 20.35, z = 21.7, f = "e", spots = { { x = 55.09, y = 30.08, z = 23.7, r = 0 }, { x = 55.73, y = 28.94, z = 23.1, r = 0 }, { x = 57.41, y = 24.94, z = 22.9, r = 0 }, { x = 60.17, y = 22.18, z = 22.2, r = 0 }, { x = 62.08, y = 22.45, z = 22.1, r = 0 }, { x = 62.31, y = 23.57, z = 21.8, r = 0 }, { x = 64.76, y = 22.7, z = 22.2, r = 0 }, { x = 65.37, y = 20.35, z = 21.7, r = 0 } }, from = "Draenethyst Crystals", fromKind = "object", fromId = 22550 },
+						{ t = "collect", quest = 1389, title = "Draenethyst Crystals", item = 6071, itemName = "Draenethyst Crystal", count = 6, oi = 1, map = 1435, x = 55.73, y = 28.94, z = 23.1, f = "e", spots = { { x = 55.09, y = 30.08, z = 23.7, r = 0 }, { x = 55.73, y = 28.94, z = 23.1, r = 0 }, { x = 57.41, y = 24.94, z = 22.9, r = 0 }, { x = 60.17, y = 22.18, z = 22.2, r = 0 }, { x = 62.08, y = 22.45, z = 22.1, r = 0 }, { x = 62.31, y = 23.57, z = 21.8, r = 0 }, { x = 64.76, y = 22.7, z = 22.2, r = 0 }, { x = 65.37, y = 20.35, z = 21.7, r = 0 } }, from = "Draenethyst Crystals", fromKind = "object", fromId = 22550 },
+					},
+				},
+				{
+					title = "The missing caravan supplies",
+					note = "Approach from the south. Skip the supplies and escort if the {npc:763} is near the cage.",
+					when = { { k = "level", op = ">=", n = 36 }, { k = "onquest", q = { 1421 } } },
+					goals = {
 						{ t = "collect", quest = 1421, title = "The Lost Caravan", item = 6170, itemName = "Wizards' Reagents", count = 1, oi = 1, map = 1435, x = 64.46, y = 18.3, z = 22.5, f = "e", from = "Caravan Chest", fromKind = "object", fromId = 28024 },
 					},
 				},
 				{
 					title = "{npc:5391}",
+					when = { { k = "level", op = ">=", n = 36 }, { k = "complete", q = 1421 } },
 					goals = {
 						{ t = "accept", quest = 1393, title = "Galen's Escape", npc = 5391, npcName = "Galen Goodward", minLevel = 30, qlvl = 38, map = 1435, x = 65.47, y = 18.16, z = 22.4, f = "e", escort = true },
 					},
 				},
 				{
 					title = "{npc:5391}'s escape",
+					note = "Clear the first stretch before {npc:5391} sets off. If the escort fails, take the reagents back to Biggs.",
+					when = { { k = "onquest", q = { 1393 } }, { k = "level", op = ">=", n = 36 } },
 					goals = {
 						{ t = "complete", quest = 1393, title = "Galen's Escape", map = 1435, x = 53.08, y = 29.55, f = "e", escort = true, objs = { { text = "Escort Galen out of the Fallow Sanctuary.", count = 1 } } },
+					},
+				},
+				{
+					title = "{npc:5391}'s strongbox",
+					when = { { k = "complete", q = 1393 } },
+					goals = {
 						{ t = "turnin", quest = 1393, title = "Galen's Escape", object = 32569, objName = "Galen's Strongbox", map = 1435, x = 47.81, y = 39.76, z = 22.4, f = "e" },
 					},
 				},
 				{
 					title = "{npc:254797} fishermen on the way back to the {area:657}",
+					note = "Take fishermen near the first pool. Leave the lure behind at the west bank. Avoid {npc:14448}.",
 					label = "lure",
+					when = { { k = "onquest", q = { 93430 } } },
 					goals = {
-						{ t = "collect", quest = 93430, title = "Taking the Bait Back", npc = 757, npcName = "Lost One Fisherman", item = 258530, itemName = "Lucky Lure", oi = 1, map = 1435, x = 43.36, y = 38.54, f = "e", spots = { { x = 43.36, y = 38.54, r = 17, n = 1 }, { x = 44, y = 31.3, r = 15, n = 1, alt = true }, { x = 51.9, y = 30.8, r = 75, n = 4, alt = true }, { x = 57.8, y = 28.8, r = 51, n = 3, alt = true } }, lvl = 36 },
+						{ t = "collect", quest = 93430, title = "Taking the Bait Back", npc = 757, npcName = "Lost One Fisherman", item = 258530, itemName = "Lucky Lure", oi = 1, map = 1435, x = 48.66, y = 30.44, f = "e", spots = { { x = 48.02, y = 30.13, r = 19, n = 1 }, { x = 44, y = 31.3, r = 15, n = 1 }, { x = 54.99, y = 31.02, r = 41, n = 3 }, { x = 59.9, y = 27.59, r = 20, n = 1 }, { x = 43.4, y = 38.5, r = 15, n = 1, alt = true } }, lvl = 36 },
+					},
+				},
+				{
+					title = "{npc:254770}'s lure",
+					when = { { k = "complete", q = 93430 } },
+					goals = {
 						{ t = "turnin", quest = 93430, title = "Taking the Bait Back", npc = 254770, npcName = "Pelluk", map = 1435, x = 26.51, y = 30.35, z = 28.3, f = "e" },
+					},
+				},
+				{
+					title = "The crystals for {npc:1776}",
+					when = { { k = "complete", q = 1389 } },
+					goals = {
 						{ t = "turnin", quest = 1389, title = "Draenethyst Crystals", npc = 1776, npcName = "Magtoor", map = 1435, x = 25.98, y = 31.4, z = 22.1, f = "e" },
+					},
+				},
+				{
+					title = "Noboru's cudgel for {npc:1776}",
+					when = { { k = "onquest", q = { 1392 } } },
+					goals = {
 						{ t = "turnin", quest = 1392, title = "Noboru the Cudgel", npc = 1776, npcName = "Magtoor", map = 1435, x = 25.98, y = 31.4, z = 22.1, f = "e" },
+					},
+				},
+				{
+					title = "{npc:254775} at the {area:657}",
+					when = { { k = "complete", q = 93429 } },
+					goals = {
 						{ t = "turnin", quest = 93429, title = "Blood of My Blood", npc = 254775, npcName = "Karana", map = 1435, x = 24.72, y = 32.64, z = 28, f = "e" },
 					},
 				},
 				{
-					title = "{npc:5476}",
+					title = "Biggs if you reached 35 on the {area:657} trail",
+					when = { { k = "level", op = ">=", n = 35 }, { k = "turnedin", neg = true, q = 1396 }, { k = "onquest", neg = true, q = { 1396 } } },
+					goals = {
+						{ t = "accept", quest = 1396, title = "Encroaching Wildlife", npc = 5476, npcName = "Watcher Biggs", minLevel = 30, qlvl = 37, map = 1435, x = 26.74, y = 59.83, z = 21.9, f = "e" },
+					},
+				},
+				{
+					title = "Wildlife on the western road back to Biggs",
+					note = "Take lone beasts from the road. Stay clear of {npc:14448}. Skip any unfinished hunt when you reach Biggs.",
+					when = { { k = "onquest", q = { 1396 } }, { k = "level", op = ">=", n = 35 }, { k = "complete", neg = true, q = 1396 } },
+					goals = {
+						{ t = "kill", quest = 1396, title = "Encroaching Wildlife", target = "Swamp Jaguar", npc = 767, count = 10, oi = 3, map = 1435, x = 23.06, y = 42.36, z = 22.2, f = "e", spots = { { x = 23.06, y = 42.36, z = 22.2, r = 117, n = 5 }, { x = 27.5, y = 45.5, z = 24, r = 53, n = 2 }, { x = 27.8, y = 34.3, z = 21.9, r = 53, n = 2 }, { x = 33.6, y = 51.8, z = 22.1, r = 85, n = 5 }, { x = 33.2, y = 31.7, z = 23.3, r = 59, n = 3 }, { x = 38, y = 40.2, z = 22.1, r = 121, n = 9 }, { x = 14.6, y = 46.1, z = 25.1, r = 53, n = 1, alt = true }, { x = 24.8, y = 60.7, z = 22.8, r = 74, n = 4, alt = true }, { x = 16.7, y = 60.1, z = 24.1, r = 53, n = 1, alt = true }, { x = 12, y = 59.4, z = 22.3, r = 53, n = 1, alt = true }, { x = 38.7, y = 31.1, z = 23.3, r = 53, n = 2, alt = true }, { x = 42.2, y = 44.3, z = 21.8, r = 85, n = 6, alt = true }, { x = 47.7, y = 40.8, z = 22, r = 53, n = 1, alt = true }, { x = 54.8, y = 42.3, z = 24, r = 70, n = 4, alt = true } }, lvl = 37 },
+						{ t = "kill", quest = 1396, title = "Encroaching Wildlife", target = "Sorrow Spinner", npc = 858, count = 10, oi = 2, map = 1435, x = 19.79, y = 52.86, z = 22.4, f = "e", spots = { { x = 19.6, y = 54.36, z = 22.4, r = 61, n = 2 }, { x = 26.7, y = 46.9, z = 24.2, r = 59, n = 4 }, { x = 30.5, y = 51.9, z = 21.9, r = 50, n = 2 }, { x = 24.9, y = 61.4, z = 25.7, r = 80, n = 6, alt = true }, { x = 21.9, y = 40.1, z = 23.4, r = 50, n = 2, alt = true }, { x = 34.5, y = 55.2, z = 23.4, r = 50, n = 1, alt = true }, { x = 38.8, y = 37.5, z = 22, r = 50, n = 1, alt = true }, { x = 36.1, y = 30.1, z = 23.3, r = 69, n = 4, alt = true }, { x = 41.2, y = 29.9, z = 21.8, r = 50, n = 3, alt = true }, { x = 47.8, y = 33.8, z = 22.5, r = 50, n = 1, alt = true }, { x = 71.4, y = 30, z = 21.9, r = 50, n = 1, alt = true } }, lvl = 37 },
+						{ t = "kill", quest = 1396, title = "Encroaching Wildlife", target = "Young Sawtooth Crocolisk", npc = 1084, count = 8, oi = 1, map = 1435, x = 24.1, y = 50.33, z = 17.7, f = "e", spots = { { x = 24.1, y = 50.33, z = 17.7, r = 136, n = 3 }, { x = 28, y = 54.5, z = 17.7, r = 61, n = 4 }, { x = 34.7, y = 50.1, z = 17.6, r = 77, n = 3 }, { x = 28.2, y = 36.9, z = 18.4, r = 91, n = 5, alt = true }, { x = 35.3, y = 36, z = 17.5, r = 77, n = 4, alt = true }, { x = 42.1, y = 34.4, z = 18.7, r = 15, n = 1, alt = true } }, lvl = 36 },
+					},
+				},
+				{
+					title = "The wildlife report on the way south",
+					when = { { k = "level", op = ">=", n = 35 }, { k = "complete", q = 1396 } },
+					goals = {
+						{ t = "turnin", quest = 1396, title = "Encroaching Wildlife", npc = 5476, npcName = "Watcher Biggs", map = 1435, x = 26.74, y = 59.83, z = 21.9, f = "e" },
+					},
+				},
+				{
+					title = "Biggs at the western camp",
+					when = { { k = "complete", q = 1421 } },
 					goals = {
 						{ t = "turnin", quest = 1421, title = "The Lost Caravan", npc = 5476, npcName = "Watcher Biggs", map = 1435, x = 26.74, y = 59.83, z = 21.9, f = "e" },
+					},
+				},
+				{
+					title = "Driftwood if you have outleveled the sanctuary",
+					when = { { k = "level", op = ">=", n = 40 }, { k = "turnedin", q = 1421 } },
+					goals = {
 						{ t = "accept", quest = 1398, title = "Driftwood", npc = 5476, npcName = "Watcher Biggs", minLevel = 30, qlvl = 42, pre = { 1421 }, preTitles = { [1421] = "The Lost Caravan" }, map = 1435, x = 26.74, y = 59.83, z = 21.9, f = "e" },
 					},
 				},
 				{
-					title = "The eastern shore",
+					title = "The northeastern shore",
+					note = "Work along the waterline and avoid Gilmorian. Skip missing pieces if the banks are crowded.",
+					when = { { k = "level", op = ">=", n = 40 }, { k = "onquest", q = { 1398 } } },
 					goals = {
-						{ t = "collect", quest = 1398, title = "Driftwood", item = 6146, itemName = "Sundried Driftwood", count = 8, oi = 1, map = 1435, x = 82.35, y = 92.29, z = 2.4, f = "e", spots = { { x = 79.85, y = 7.98, z = -1.2, r = 0 }, { x = 80.54, y = 9.42, z = 1.1, r = 0 }, { x = 82.35, y = 92.29, z = 2.4, r = 0 }, { x = 83.51, y = 13.78, z = 1.7, r = 0 }, { x = 83.69, y = 89.05, z = 4.3, r = 0 }, { x = 84.56, y = 83.83, z = 5.7, r = 0 }, { x = 84.81, y = 87.72, z = 5.7, r = 0 }, { x = 86.15, y = 84.97, z = 2.2, r = 0 }, { x = 86.35, y = 81.45, z = 4.9, r = 0 }, { x = 87.11, y = 19.09, z = 3, r = 0 }, { x = 87.47, y = 78.11, z = 4.9, r = 0 }, { x = 89.79, y = 22.36, z = 1.2, r = 0 }, { x = 89.8, y = 74.08, z = 2.4, r = 0 }, { x = 89.98, y = 25.91, z = 4.5, r = 0 }, { x = 90.68, y = 72.38, z = 0.1, r = 0 }, { x = 91.12, y = 27.65, z = 0.6, r = 0 }, { x = 91.88, y = 68.64, z = 2.1, r = 0 }, { x = 91.94, y = 31.94, z = -1.1, r = 0 }, { x = 93.25, y = 36.51, z = 0.4, r = 0 }, { x = 93.44, y = 66.26, z = 2.4, r = 0 }, { x = 93.78, y = 64.08, z = 3.2, r = 0 }, { x = 93.96, y = 57.09, z = 5.9, r = 0 }, { x = 94.45, y = 41.5, z = -0.5, r = 0 }, { x = 94.65, y = 49.99, z = 3.7, r = 0 }, { x = 94.8, y = 44.68, z = 0.9, r = 0 }, { x = 94.9, y = 59.79, z = 0.5, r = 0 }, { x = 94.93, y = 52.08, z = 3.4, r = 0 } }, from = "Sundried Driftwood", fromKind = "object", fromId = 24798 },
+						{ t = "collect", quest = 1398, title = "Driftwood", item = 6146, itemName = "Sundried Driftwood", count = 8, oi = 1, map = 1435, x = 91.12, y = 27.65, z = 0.6, f = "e", spots = { { x = 91.12, y = 27.65, z = 0.6, r = 30 }, { x = 91.94, y = 31.94, z = -1.1, r = 30 } }, spread = true, from = "Sundried Driftwood", fromKind = "object", fromId = 24798 },
 					},
 				},
 				{
-					title = "Return to Biggs",
+					title = "Biggs with the driftwood",
+					when = { { k = "complete", q = 1398 } },
 					goals = {
 						{ t = "turnin", quest = 1398, title = "Driftwood", npc = 5476, npcName = "Watcher Biggs", map = 1435, x = 26.74, y = 59.83, z = 21.9, f = "e" },
 						{ t = "accept", quest = 1425, title = "Deliver the Shipment", npc = 5476, npcName = "Watcher Biggs", minLevel = 30, qlvl = 42, pre = { 1398 }, preTitles = { [1398] = "Driftwood" }, map = 1435, x = 26.74, y = 59.83, z = 21.9, f = "e" },
@@ -12259,11 +15930,26 @@ do
 					},
 				},
 				{
-					title = "{area:1438}",
+					title = "The south road",
+					via = true,
 					goals = {
-						{ t = "goto", text = "Follow the south road into the {zone:1419}", map = 1419, x = 52.03, y = 5.6, f = "e" },
-						{ t = "turnin", quest = 1425, title = "Deliver the Shipment", npc = 5393, npcName = "Quartermaster Lungertz", map = 1419, x = 66.52, y = 21.39, z = 65, f = "e" },
+						{ t = "goto", text = "Road to the {area:4}", map = 1435, x = 33.83, y = 66.07, f = "e" },
+						{ t = "enter", location = "Blasted Lands", area = 4 },
+					},
+				},
+				{
+					title = "{area:1438}",
+					note = "Stay on the road. Avoid the beasts on both sides.",
+					goals = {
+						{ t = "goto", text = "South road to Nethergarde", map = 1419, x = 52.03, y = 5.6, f = "e" },
 						{ t = "getfp", npc = 8609, npcName = "Alexandra Constantine", location = "Nethergarde Keep", node = 45, area = 1438, map = 1419, x = 65.54, y = 24.34, z = 79.3, f = "e" },
+					},
+				},
+				{
+					title = "The shipment for Lungertz",
+					when = { { k = "onquest", q = { 1425 } } },
+					goals = {
+						{ t = "turnin", quest = 1425, title = "Deliver the Shipment", npc = 5393, npcName = "Quartermaster Lungertz", map = 1419, x = 66.52, y = 21.39, z = 65, f = "e" },
 					},
 				},
 				{
@@ -12408,11 +16094,616 @@ do
 			zoneName = "Wetlands",
 			next = "lions-road/alliance/human-solo/raceway",
 			author = "Michael Pearce",
-			version = 8,
-			names = { ["area:1537"] = "Ironforge", ["area:205"] = "Dun Modr", ["area:2104"] = "Deepwater Tavern", ["area:271"] = "Southshore", ["area:287"] = "Hillsbrad", ["area:290"] = "Dun Garok", ["area:295"] = "Western Strand", ["area:320"] = "Refuge Pointe", ["area:392"] = "Ratchet", ["area:42"] = "Darkshire", ["area:497"] = "Swamplight Manor", ["area:536"] = "Addle's Stead", ["area:720"] = "Fray Island", ["area:880"] = "Thandol Span", ["area:94"] = "Raven Hill", ["item:279386"] = "Sealed Company Request", ["npc:1017"] = "Highland Scytheclaw", ["npc:1073"] = "Ashlan Stonesmirk", ["npc:1075"] = "Rhag Garmason", ["npc:1078"] = "Ormer Ironbraid", ["npc:11406"] = "High Priest Rohan", ["npc:1160"] = "Captain Halyndor", ["npc:1200"] = "Morbent Fel", ["npc:1217"] = "Glorin Steelbrow", ["npc:2092"] = "Pilot Longbeard", ["npc:2228"] = "Lieutenant Farren Orinelle", ["npc:2374"] = "Torn Fin Muckdweller", ["npc:2430"] = "Chef Jessen", ["npc:2489"] = "Milstaff Stormeye", ["npc:251493"] = "Captain McManus", ["npc:258098"] = "Eldrun Stormbreaker", ["npc:258785"] = "High Priestess Mims", ["npc:259023"] = "Veyric Thunderhame", ["npc:2695"] = "Sara Balloo", ["npc:2700"] = "Captain Nials", ["npc:2705"] = "Brewmeister Bilger", ["npc:270589"] = "Nightveiled Rotheap", ["npc:270637"] = "Howin Kindfeather", ["npc:2711"] = "Phin Odelic", ["npc:2790"] = "Grand Mason Marblesten", ["npc:289"] = "Abercrombie", ["npc:311"] = "Sven Yorgen", ["npc:482"] = "Elling Trias", ["npc:4960"] = "Bishop DeLavey", ["npc:4982"] = "Thomas", ["npc:5479"] = "Wu Shen", ["npc:661"] = "Jonathan Carevin", ["npc:663"] = "Calor", ["npc:840"] = "Watcher Backus", ["object:179729"] = "Command Center", ["object:2098"] = "Cathedral Square", ["object:2117"] = "Stormwind Keep", ["object:2705"] = "Shards of Myzrael", ["object:32356"] = "Hall of Explorers", ["object:32362"] = "Mystic Ward", ["object:32372"] = "Great Forge", ["quest:292"] = "The Eye of Paleth", ["quest:5641"] = "A Lack of Fear", ["quest:631"] = "The Thandol Span", ["quest:94818"] = "Contingency Plan", ["spell:3562"] = "Teleport: Ironforge", ["zone:1453"] = "Stormwind", ["zone:1455"] = "Ironforge" },
-			written = { ["Hunt razormaws for {npc:270637}"] = "Hunt razormaws for Howin", ["Incisors for {npc:270637}"] = "Incisors for Howin", ["Perfect eggs for {npc:270637}"] = "Perfect eggs for Howin", ["The eye for {npc:1217} at {area:2104}"] = "The eye for Glorin at Deepwater Tavern", ["The mountain path to {npc:259023}"] = "The mountain path to Veyric", ["The path to {npc:259023} climbs to the left of the floating {object:2705} and continues over the rocky ledge."] = "The path to Veyric climbs to the left of the floating Shards of Myzrael and continues over the rocky ledge.", ["{npc:1075}'s cache assignment"] = "Rhag's cache assignment", ["{npc:1078} if you brought Sarltooth's talon"] = "Ormer if you brought Sarltooth's talon", ["{npc:1217}'s delivery if you lifted the curse after {area:94}"] = "Glorin's delivery if you lifted the curse after Raven Hill", ["{npc:1217}'s delivery on the later visit"] = "Glorin's delivery on the later visit", ["{npc:2489} teaches {spell:3562}."] = "Milstaff teaches Teleport: Ironforge.", ["{npc:258098}’s air totem lesson"] = "Eldrun’s air totem lesson", ["{npc:270637} on the road to {area:205}"] = "Howin on the road to Dun Modr", ["{npc:311} on the way to {area:536}"] = "Sven on the way to Addle's Stead", ["{npc:311}'s weapon"] = "Sven's weapon", ["{npc:482}'s docket"] = "Elling's docket" },
-			fresh = { from = "lions-road/alliance/human-solo/wetlands", share = 24, xp = 76210, needs = { 221, 289, 134, 322, 161, 472, 98219 } },
+			version = 9,
+			names = { ["area:1276"] = "Talondeep Path", ["area:148"] = "Darkshore", ["area:1537"] = "Ironforge", ["area:1660"] = "Warrior's Terrace", ["area:17"] = "Barrens", ["area:205"] = "Dun Modr", ["area:2104"] = "Deepwater Tavern", ["area:2358"] = "Forest Song", ["area:271"] = "Southshore", ["area:287"] = "Hillsbrad", ["area:290"] = "Dun Garok", ["area:295"] = "Western Strand", ["area:320"] = "Refuge Pointe", ["area:33"] = "Stranglethorn Vale", ["area:331"] = "Ashenvale", ["area:35"] = "Booty Bay", ["area:357"] = "Feralas", ["area:378"] = "Camp Taurajo", ["area:392"] = "Ratchet", ["area:400"] = "Thousand Needles", ["area:411"] = "Bathran's Haunt", ["area:413"] = "Maestra's Post", ["area:414"] = "Zoram Strand", ["area:415"] = "Astranaar", ["area:416"] = "Shrine of Aessina", ["area:419"] = "Howling Vale", ["area:42"] = "Darkshire", ["area:420"] = "Silverwind Refuge", ["area:428"] = "Night Run", ["area:429"] = "Xavian", ["area:430"] = "Satyrnaar", ["area:440"] = "Tanaris", ["area:442"] = "Auberdine", ["area:460"] = "Sun Rock Retreat", ["area:461"] = "Windshear Crag", ["area:465"] = "Charred Vale", ["area:467"] = "Stonetalon Peak", ["area:482"] = "Highperch", ["area:484"] = "Freewind Post", ["area:485"] = "Great Lift", ["area:489"] = "Thalanaar", ["area:497"] = "Swamplight Manor", ["area:513"] = "Theramore Isle", ["area:536"] = "Addle's Stead", ["area:702"] = "Rut'theran Village", ["area:720"] = "Fray Island", ["area:880"] = "Thandol Span", ["area:94"] = "Raven Hill", ["area:976"] = "Gadgetzan", ["item:279386"] = "Sealed Company Request", ["item:5456"] = "Divining Scroll", ["item:5475"] = "Wooden Key", ["npc:10647"] = "Prince Raze", ["npc:1073"] = "Ashlan Stonesmirk", ["npc:1075"] = "Rhag Garmason", ["npc:1078"] = "Ormer Ironbraid", ["npc:11406"] = "High Priest Rohan", ["npc:1160"] = "Captain Halyndor", ["npc:11826"] = "Kristy Grant", ["npc:1200"] = "Morbent Fel", ["npc:1217"] = "Glorin Steelbrow", ["npc:1480"] = "Caitlin Grassman", ["npc:1481"] = "Bart Tidewater", ["npc:2086"] = "Valstag Ironjaw", ["npc:2092"] = "Pilot Longbeard", ["npc:2097"] = "Harlo Barnaby", ["npc:221269"] = "Maseara Autumnmoon", ["npc:2228"] = "Lieutenant Farren Orinelle", ["npc:2366"] = "Barkeep Kelly", ["npc:2430"] = "Chef Jessen", ["npc:2489"] = "Milstaff Stormeye", ["npc:251493"] = "Captain McManus", ["npc:258098"] = "Eldrun Stormbreaker", ["npc:258785"] = "High Priestess Mims", ["npc:259023"] = "Veyric Thunderhame", ["npc:265"] = "Madame Eva", ["npc:267"] = "Clerk Daltry", ["npc:268"] = "Sirra Von'Indi", ["npc:2695"] = "Sara Balloo", ["npc:2700"] = "Captain Nials", ["npc:2705"] = "Brewmeister Bilger", ["npc:270589"] = "Nightveiled Rotheap", ["npc:270637"] = "Howin Kindfeather", ["npc:270844"] = "Sylessa Duskwhisper", ["npc:2711"] = "Phin Odelic", ["npc:272273"] = "Lost Watcher", ["npc:272284"] = "Lost Defender", ["npc:2790"] = "Grand Mason Marblesten", ["npc:289"] = "Abercrombie", ["npc:311"] = "Sven Yorgen", ["npc:3442"] = "Sputtervalve", ["npc:3453"] = "Wharfmaster Dizzywig", ["npc:3649"] = "Thundris Windweaver", ["npc:3663"] = "Delgren the Purifier", ["npc:3664"] = "Ilkrud Magthrull", ["npc:3691"] = "Raene Wolfrunner", ["npc:3792"] = "Terrowulf Packlord", ["npc:3834"] = "Crazed Ancient", ["npc:3845"] = "Shindrell Swiftfire", ["npc:3846"] = "Talen", ["npc:3847"] = "Orendil Broadleaf", ["npc:3848"] = "Kayneth Stillwind", ["npc:3894"] = "Pelturas Whitemoon", ["npc:3916"] = "Shael'dryn", ["npc:3919"] = "Withered Ancient", ["npc:3955"] = "Shandrina", ["npc:3961"] = "Maliynn", ["npc:3986"] = "Sarilus Foulborne", ["npc:3987"] = "Dal Bloodclaw", ["npc:3994"] = "Keeper Albagorm", ["npc:4048"] = "Falfindel Waywarder", ["npc:4077"] = "Gaxim Rustfizzle", ["npc:4080"] = "Kaela Shadowspear", ["npc:4081"] = "Lomac Gearstrip", ["npc:4150"] = "Saltstone Gazer", ["npc:4276"] = "Piznik", ["npc:4452"] = "Kravel Koalbeard", ["npc:4453"] = "Wizzle Brassbolts", ["npc:4456"] = "Fiora Longears", ["npc:482"] = "Elling Trias", ["npc:4960"] = "Bishop DeLavey", ["npc:4961"] = "Dashel Stonefist", ["npc:4982"] = "Thomas", ["npc:4984"] = "Argos Nightwhisper", ["npc:522"] = "Mor'Ladim", ["npc:5479"] = "Wu Shen", ["npc:5928"] = "Sorrow Wing", ["npc:661"] = "Jonathan Carevin", ["npc:663"] = "Calor", ["npc:716"] = "Barnil Stonepot", ["npc:717"] = "Ajeck Rouack", ["npc:718"] = "Sir S. J. Erlgadin", ["npc:7950"] = "Master Mechanic Castpipe", ["npc:8026"] = "Thyn'tel Bladeweaver", ["npc:840"] = "Watcher Backus", ["npc:8997"] = "Gershala Nightwhisper", ["object:171524"] = "Tinker Town", ["object:176498"] = "Portal to Darnassus", ["object:179729"] = "Command Center", ["object:2098"] = "Cathedral Square", ["object:2100"] = "Old Town", ["object:2117"] = "Stormwind Keep", ["object:2705"] = "Shards of Myzrael", ["object:32356"] = "Hall of Explorers", ["object:32359"] = "Military Ward", ["object:32362"] = "Mystic Ward", ["object:32372"] = "Great Forge", ["quest:1009"] = "Ruuzel", ["quest:1033"] = "Elune's Tear", ["quest:1035"] = "Fallen Sky Lake", ["quest:1057"] = "Reclaiming the Charred Vale", ["quest:292"] = "The Eye of Paleth", ["quest:5641"] = "A Lack of Fear", ["quest:631"] = "The Thandol Span", ["quest:94818"] = "Contingency Plan", ["spell:3562"] = "Teleport: Ironforge", ["zone:1453"] = "Stormwind", ["zone:1455"] = "Ironforge" },
+			written = { ["Back up to {npc:4077}"] = "Back up to Gaxim", ["Dal's skull for {npc:3691}"] = "Dal's skull for Raene", ["Hunt razormaws for {npc:270637}"] = "Hunt razormaws for Howin", ["Incisors for {npc:270637}"] = "Incisors for Howin", ["Lonebrow's journal for {npc:4048}"] = "Lonebrow's journal for Falfindel", ["Merrick's bow for {npc:268}"] = "Merrick's bow for Sirra", ["Pelts for {npc:11826}"] = "Pelts for Kristy", ["Perfect eggs for {npc:270637}"] = "Perfect eggs for Howin", ["Rocket parts for {npc:4452}"] = "Rocket parts for Kravel", ["Shells for {npc:4453}"] = "Shells for Wizzle", ["Silvia's sword for {npc:268}"] = "Silvia's sword for Sirra", ["Stardust for {npc:3894}"] = "Stardust for Pelturas", ["The delivery for {npc:1481} at the docks"] = "The delivery for Bart at the docks", ["The docket for {npc:482}"] = "The docket for Elling", ["The eye for {npc:1217} at {area:2104}"] = "The eye for Glorin at Deepwater Tavern", ["The gem for {npc:3663}"] = "The gem for Delgren", ["The grave on the path to {npc:311}"] = "The grave on the path to Sven", ["The hermit's ribs on the way to {npc:311}"] = "The hermit's ribs on the way to Sven", ["The inscription for {npc:268}"] = "The inscription for Sirra", ["The mountain path to {npc:259023}"] = "The mountain path to Veyric", ["The parts for {npc:4452} before the hunt"] = "The parts for Kravel before the hunt", ["The path to {npc:259023} climbs to the left of the floating {object:2705} and continues over the rocky ledge."] = "The path to Veyric climbs to the left of the floating Shards of Myzrael and continues over the rocky ledge.", ["The report for {npc:3663}"] = "The report for Delgren", ["The scroll for {npc:221269} near {area:2358}"] = "The scroll for Maseara near Forest Song", ["Through {area:1276} to {npc:4080} and {npc:4077}"] = "Through Talondeep Path to Kaela and Gaxim", ["{area:482} venom for {npc:4456}"] = "Highperch venom for Fiora", ["{area:976} and the flight back to {npc:4456}"] = "Gadgetzan and the flight back to Fiora", ["{npc:1075}'s cache assignment"] = "Rhag's cache assignment", ["{npc:1078} if you brought Sarltooth's talon"] = "Ormer if you brought Sarltooth's talon", ["{npc:11826} by the flight master"] = "Kristy by the flight master", ["{npc:11826}'s package for Kimberly"] = "Kristy's package for Kimberly", ["{npc:1217} at the tavern if you still need the delivery"] = "Glorin at the tavern if you still need the delivery", ["{npc:1217}'s delivery if you lifted the curse after {area:94}"] = "Glorin's delivery if you lifted the curse after Raven Hill", ["{npc:1217}'s delivery on the later visit"] = "Glorin's delivery on the later visit", ["{npc:1480} before the bridge"] = "Caitlin before the bridge", ["{npc:2086} and the captain on your way out"] = "Valstag and the captain on your way out", ["{npc:221269} before the barrow"] = "Maseara before the barrow", ["{npc:2489} teaches {spell:3562}."] = "Milstaff teaches Teleport: Ironforge.", ["{npc:258098}’s air totem lesson"] = "Eldrun’s air totem lesson", ["{npc:270637} on the road to {area:205}"] = "Howin on the road to Dun Modr", ["{npc:270844}'s delivery for {area:442}"] = "Sylessa's delivery for Auberdine", ["{npc:311} on the way to {area:536}"] = "Sven on the way to Addle's Stead", ["{npc:311}'s weapon"] = "Sven's weapon", ["{npc:3649} at the north end of town"] = "Thundris at the north end of town", ["{npc:3663} after the shrine"] = "Delgren after the shrine", ["{npc:3663} if you brought the report"] = "Delgren if you brought the report", ["{npc:3663} if you left the circles for later"] = "Delgren if you left the circles for later", ["{npc:3663} on the way back from the shrine"] = "Delgren on the way back from the shrine", ["{npc:3664} on the way past the shrine"] = "Ilkrud on the way past the shrine", ["{npc:3691} after the Foulweald camps"] = "Raene after the Foulweald camps", ["{npc:3691} if the gem dropped"] = "Raene if the gem dropped", ["{npc:3691} if you handed in the gem earlier"] = "Raene if you handed in the gem earlier", ["{npc:3691} in {area:415}"] = "Raene in Astranaar", ["{npc:3691} on the way back through {area:415}"] = "Raene on the way back through Astranaar", ["{npc:3691}'s gem on the second visit"] = "Raene's gem on the second visit", ["{npc:3845} by the flight master"] = "Shindrell by the flight master", ["{npc:3845} if you have all twelve sacs"] = "Shindrell if you have all twelve sacs", ["{npc:3845} if you missed the hermit's errands"] = "Shindrell if you missed the hermit's errands", ["{npc:3845}'s Pridewing hunt"] = "Shindrell's Pridewing hunt", ["{npc:3847} if you missed {area:331}"] = "Orendil if you missed Ashenvale", ["{npc:3847}'s cure for {area:415}"] = "Orendil's cure for Astranaar", ["{npc:3894} and the fallen moonstone"] = "Pelturas and the fallen moonstone", ["{npc:3894} and the ruins south of town"] = "Pelturas and the ruins south of town", ["{npc:3894} at the east end of town"] = "Pelturas at the east end of town", ["{npc:3894} back in {area:415}"] = "Pelturas back in Astranaar", ["{npc:3986} on the hill"] = "Sarilus on the hill", ["{npc:3986}'s head for Velene"] = "Sarilus's head for Velene", ["{npc:4048} at the west end of the canyon"] = "Falfindel at the west end of the canyon", ["{npc:4077}'s colleague on the later visit"] = "Gaxim's colleague on the later visit", ["{npc:4077}'s letter for {npc:4081}"] = "Gaxim's letter for Lomac", ["{npc:4077}'s message for Castpipe"] = "Gaxim's message for Castpipe", ["{npc:4081} at {object:171524}"] = "Lomac at Tinker Town", ["{npc:4452}'s introduction to Hemet"] = "Kravel's introduction to Hemet", ["{npc:4456} on {area:513}"] = "Fiora on Theramore Isle", ["{npc:482} at the cheese shop"] = "Elling at the cheese shop", ["{npc:482}'s docket"] = "Elling's docket", ["{npc:482}'s lead in Menethil"] = "Elling's lead in Menethil", ["{npc:4961} in {object:2100}"] = "Dashel in Old Town", ["{npc:4984}'s message for {area:442}"] = "Argos's message for Auberdine", ["{npc:716} and Hemet by the river"] = "Barnil and Hemet by the river", ["{npc:717} at the expedition"] = "Ajeck at the expedition", ["{npc:8026} in the {area:1660}"] = "Thyn'tel in the Warrior's Terrace", ["{npc:8026}'s lead in {area:392}"] = "Thyn'tel's lead in Ratchet", ["{npc:8997} on the way to {npc:3649}"] = "Gershala on the way to Thundris" },
+			fresh = { from = "lions-road/alliance/human-solo/wetlands", share = 18, xp = 193625, needs = { 966, 133, 221, 74, 101, 289, 322, 288 } },
 			steps = {
+				{
+					title = "The {area:442} ship if you missed {area:331}",
+					when = { { k = "level", op = "<", n = 28, frac = 0.55 }, { k = "turnedin", neg = true, q = 95737 }, { k = "turnedin", neg = true, q = 1010 }, { k = "turnedin", neg = true, q = 1034 }, { k = "turnedin", neg = true, q = 1057 }, { k = "turnedin", neg = true, q = 472 } },
+					via = true,
+					goals = {
+						{ t = "note", text = "Stay aboard at {area:271}. Get off at {area:442}." },
+						{ t = "goto", text = "{area:442} ship", map = 1437, x = 4.49, y = 56.66, f = "e" },
+						{ t = "enter", location = "Darkshore", area = 148 },
+						{ t = "goto", text = "{area:442} landing", map = 1439, x = 32.34, y = 44.13, f = "e" },
+					},
+				},
+				{
+					title = "{area:442} for the forest road",
+					when = { { k = "level", op = "<", n = 28, frac = 0.55 }, { k = "turnedin", neg = true, q = 95737 }, { k = "turnedin", neg = true, q = 1010 }, { k = "turnedin", neg = true, q = 1034 }, { k = "turnedin", neg = true, q = 1057 }, { k = "turnedin", neg = true, q = 472 } },
+					goals = {
+						{ t = "getfp", npc = 3841, npcName = "Caylais Moonfeather", location = "Auberdine", node = 26, area = 442, map = 1439, x = 36.34, y = 45.58, z = 16.1, f = "e" },
+					},
+				},
+				{
+					title = "The road to {area:413}",
+					when = { { k = "level", op = "<", n = 28, frac = 0.55 }, { k = "turnedin", neg = true, q = 95737 }, { k = "turnedin", neg = true, q = 1010 }, { k = "turnedin", neg = true, q = 1034 }, { k = "turnedin", neg = true, q = 1057 }, { k = "turnedin", neg = true, q = 472 } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "{area:331} road", map = 1439, x = 43.69, y = 94.7, f = "e" },
+						{ t = "enter", location = "Ashenvale", area = 331 },
+					},
+				},
+				{
+					title = "{npc:3847} if you missed {area:331}",
+					label = "missedforest",
+					when = { { k = "level", op = "<", n = 28, frac = 0.55 }, { k = "turnedin", neg = true, q = 95737 }, { k = "turnedin", neg = true, q = 1010 }, { k = "turnedin", neg = true, q = 1034 }, { k = "turnedin", neg = true, q = 1057 }, { k = "turnedin", neg = true, q = 472 } },
+					goals = {
+						{ t = "accept", quest = 1010, title = "Bathran's Hair", npc = 3847, npcName = "Orendil Broadleaf", minLevel = 20, qlvl = 20, map = 1440, x = 26.44, y = 38.59, z = 4.7, f = "e" },
+					},
+				},
+				{
+					title = "Plant bundles in {area:411}",
+					note = "Open the plant bundles on the ground among the ruins.",
+					when = { { k = "done", label = "missedforest" }, { k = "turnedin", neg = true, q = 95737 }, { k = "onquest", q = { 1010 } } },
+					goals = {
+						{ t = "collect", quest = 1010, title = "Bathran's Hair", item = 5437, itemName = "Bathran's Hair", count = 5, oi = 1, map = 1440, x = 30.44, y = 25.49, z = -1.3, f = "e", spots = { { x = 30.12, y = 24.73, z = -2.4, r = 0 }, { x = 30.44, y = 25.49, z = -1.3, r = 0 }, { x = 30.66, y = 22.78, z = 4.7, r = 0 }, { x = 30.66, y = 23.67, z = -0.8, r = 0 }, { x = 30.93, y = 20.98, z = 6.7, r = 0 }, { x = 31.42, y = 21.71, z = 2, r = 0 }, { x = 31.86, y = 22.94, z = 0.6, r = 0 }, { x = 32.07, y = 23.51, z = 2.3, r = 0 }, { x = 32.18, y = 21.73, z = 0.4, r = 0 }, { x = 32.21, y = 24.53, z = 6.1, r = 0 }, { x = 32.34, y = 22.68, z = 1, r = 0 }, { x = 32.57, y = 23.16, z = 4.1, r = 0 }, { x = 33.09, y = 22.11, z = 3.3, r = 0 }, { x = 33.86, y = 21.32, z = 7.9, r = 0 } }, from = "Plant Bundle", fromKind = "object", fromId = 17282 },
+					},
+				},
+				{
+					title = "{npc:3847}'s cure for {area:415}",
+					when = { { k = "done", label = "missedforest" }, { k = "turnedin", neg = true, q = 95737 }, { k = "complete", q = 1010 } },
+					goals = {
+						{ t = "turnin", quest = 1010, title = "Bathran's Hair", npc = 3847, npcName = "Orendil Broadleaf", map = 1440, x = 26.44, y = 38.59, z = 4.7, f = "e" },
+						{ t = "accept", quest = 1020, title = "Orendil's Cure", npc = 3847, npcName = "Orendil Broadleaf", minLevel = 20, qlvl = 20, pre = { 1010 }, preTitles = { [1010] = "Bathran's Hair" }, map = 1440, x = 26.44, y = 38.59, z = 4.7, f = "e" },
+					},
+				},
+				{
+					title = "The {area:415} flight path",
+					when = { { k = "done", label = "missedforest" }, { k = "turnedin", neg = true, q = 95737 } },
+					goals = {
+						{ t = "getfp", npc = 4267, npcName = "Daelyshia", location = "Astranaar", node = 28, area = 415, map = 1440, x = 34.41, y = 47.99, z = 106.7, f = "e" },
+						{ t = "accept", quest = 1008, title = "The Zoram Strand", npc = 3845, npcName = "Shindrell Swiftfire", minLevel = 14, qlvl = 19, map = 1440, x = 34.67, y = 48.84, z = 107.2, f = "e" },
+					},
+				},
+				{
+					title = "A message for Menethil",
+					when = { { k = "done", label = "missedforest" }, { k = "turnedin", neg = true, q = 95737 }, { k = "turnedin", neg = true, q = 95647 }, { k = "onquest", neg = true, q = { 95647 } }, { k = "level", op = ">=", n = 24 } },
+					goals = {
+						{ t = "accept", quest = 95737, title = "Seeking Caitlin", npc = 3970, npcName = "Llana", minLevel = 24, qlvl = 31, closedBy = { 95647 }, endNpcs = { 1480 }, xp = 1250, preTitles = { [95647] = "Lost in the Thicket Things" }, map = 1440, x = 34.98, y = 48.46, z = 109.1, f = "e" },
+					},
+				},
+				{
+					title = "{npc:3691} in {area:415}",
+					when = { { k = "done", label = "missedforest" }, { k = "turnedin", neg = true, q = 95737 } },
+					goals = {
+						{ t = "accept", quest = 991, title = "Raene's Cleansing", npc = 3691, npcName = "Raene Wolfrunner", minLevel = 18, qlvl = 19, map = 1440, x = 36.62, y = 49.58, z = 111.5, f = "e" },
+						{ t = "accept", quest = 1054, title = "Culling the Threat", npc = 3691, npcName = "Raene Wolfrunner", minLevel = 18, qlvl = 25, map = 1440, x = 36.62, y = 49.58, z = 111.5, f = "e" },
+					},
+				},
+				{
+					title = "{npc:3894} at the east end of town",
+					when = { { k = "done", label = "missedforest" }, { k = "turnedin", neg = true, q = 95737 }, { k = "onquest", q = { 1020 } } },
+					goals = {
+						{ t = "turnin", quest = 1020, title = "Orendil's Cure", npc = 3894, npcName = "Pelturas Whitemoon", map = 1440, x = 37.37, y = 51.79, z = 109.2, f = "e" },
+						{ t = "accept", quest = 1033, title = "Elune's Tear", npc = 3894, npcName = "Pelturas Whitemoon", minLevel = 20, qlvl = 22, pre = { 1020 }, preTitles = { [1020] = "Orendil's Cure" }, map = 1440, x = 37.37, y = 51.79, z = 109.2, f = "e" },
+					},
+				},
+				{
+					title = "Teronis on the lakeshore",
+					when = { { k = "done", label = "missedforest" }, { k = "turnedin", neg = true, q = 95737 }, { k = "onquest", q = { 991 } } },
+					goals = {
+						{ t = "turnin", quest = 991, title = "Raene's Cleansing", npc = 3891, npcName = "Teronis' Corpse", map = 1440, x = 20.31, y = 42.33, z = 4.9, f = "e" },
+						{ t = "accept", quest = 1023, title = "Raene's Cleansing", npc = 3891, npcName = "Teronis' Corpse", minLevel = 18, qlvl = 21, pre = { 991 }, preTitles = { [991] = "Raene's Cleansing" }, map = 1440, x = 20.31, y = 42.33, z = 4.9, f = "e" },
+					},
+				},
+				{
+					title = "The Saltspittle camp by Teronis",
+					note = "Kill the Saltspittles on your way out. If the gem doesn't drop, skip this step and continue to {npc:3846}.",
+					when = { { k = "done", label = "missedforest" }, { k = "turnedin", neg = true, q = 95737 }, { k = "onquest", q = { 1023 } } },
+					goals = {
+						{ t = "collect", quest = 1023, title = "Raene's Cleansing", npc = 3742, npcName = "Saltspittle Oracle", item = 5463, itemName = "Glowing Gem", count = 1, oi = 1, map = 1440, x = 20.48, y = 43.25, f = "e", spots = { { x = 20.48, y = 43.25, r = 61, n = 4 }, { x = 20.6, y = 40.7, r = 15, n = 1 } }, lvl = 21 },
+					},
+				},
+				{
+					title = "{npc:3846} on the {area:414}",
+					when = { { k = "done", label = "missedforest" }, { k = "turnedin", neg = true, q = 95737 } },
+					goals = {
+						{ t = "accept", quest = 1007, title = "The Ancient Statuette", npc = 3846, npcName = "Talen", minLevel = 19, qlvl = 20, map = 1440, x = 14.79, y = 31.29, z = 5.5, f = "e" },
+					},
+				},
+				{
+					title = "Wrathtails along the beach",
+					when = { { k = "done", label = "missedforest" }, { k = "turnedin", neg = true, q = 95737 }, { k = "onquest", q = { 1008 } } },
+					along = "wrathtails",
+					goals = {
+						{ t = "collect", item = 5490, itemName = "Wrathtail Head", count = 20 },
+					},
+				},
+				{
+					title = "The statuette on the beach",
+					note = "Loot every Wrathtail on your way up the beach and back to {npc:3846}.",
+					when = { { k = "done", label = "missedforest" }, { k = "turnedin", neg = true, q = 95737 }, { k = "onquest", q = { 1007 } } },
+					goals = {
+						{ t = "collect", quest = 1007, title = "The Ancient Statuette", item = 5424, itemName = "Ancient Statuette", count = 1, oi = 1, map = 1440, x = 14.2, y = 20.64, z = 0.7, f = "e", from = "Ancient Statuette", fromKind = "object", fromId = 17783 },
+					},
+				},
+				{
+					title = "The statuette for {npc:3846}",
+					when = { { k = "done", label = "missedforest" }, { k = "turnedin", neg = true, q = 95737 }, { k = "complete", q = 1007 } },
+					goals = {
+						{ t = "turnin", quest = 1007, title = "The Ancient Statuette", npc = 3846, npcName = "Talen", map = 1440, x = 14.79, y = 31.29, z = 5.5, f = "e" },
+						{ t = "accept", quest = 1009, title = "Ruuzel", npc = 3846, npcName = "Talen", minLevel = 20, qlvl = 25, pre = { 1007 }, preTitles = { [1007] = "The Ancient Statuette" }, map = 1440, x = 14.79, y = 31.29, z = 5.5, f = "e" },
+					},
+				},
+				{
+					title = "{quest:1009} off the north end of the beach",
+					note = "Clear the guards before approaching {quest:1009}. If the island is crowded or she's dead, skip the ring.",
+					when = { { k = "done", label = "missedforest" }, { k = "turnedin", neg = true, q = 95737 }, { k = "onquest", q = { 1009 } } },
+					goals = {
+						{ t = "collect", quest = 1009, title = "Ruuzel", npc = 3943, npcName = "Ruuzel", item = 5445, itemName = "Ring of Zoram", count = 1, oi = 1, map = 1440, x = 7.22, y = 13.06, f = "e" },
+					},
+				},
+				{
+					title = "Wrathtails on the way back to {npc:3846}",
+					note = "Any Wrathtail here counts.",
+					label = "wrathtails",
+					when = { { k = "done", label = "missedforest" }, { k = "turnedin", neg = true, q = 95737 }, { k = "onquest", q = { 1008 } } },
+					goals = {
+						{ t = "collect", quest = 1008, title = "The Zoram Strand", npc = 3713, npcName = "Wrathtail Wave Rider", item = 5490, itemName = "Wrathtail Head", count = 20, oi = 1, map = 1440, x = 15.29, y = 26.5, f = "e", spots = { { x = 15.29, y = 26.5, r = 70, n = 1, lvl = 19 }, { x = 12.4, y = 29.2, r = 69, n = 1, lvl = 19 }, { x = 14.9, y = 21.1, r = 69, n = 3, lvl = 19 }, { x = 11.8, y = 24.8, r = 69, n = 1, lvl = 19 }, { x = 15.1, y = 16.7, r = 69, n = 3, alt = true, lvl = 19 }, { x = 11.06, y = 13.81, r = 23, alt = true }, { x = 7.18, y = 13.45, r = 78, alt = true } } },
+					},
+				},
+				{
+					title = "{npc:3846}'s ring",
+					when = { { k = "done", label = "missedforest" }, { k = "turnedin", neg = true, q = 95737 }, { k = "complete", q = 1009 } },
+					goals = {
+						{ t = "turnin", quest = 1009, title = "Ruuzel", npc = 3846, npcName = "Talen", map = 1440, x = 14.79, y = 31.29, z = 5.5, f = "e" },
+					},
+				},
+				{
+					title = "Melyria on the way past the shrine",
+					note = "Keep the book for the return through {area:331} at level 28 or later.",
+					when = { { k = "done", label = "missedforest" }, { k = "turnedin", neg = true, q = 95737 }, { k = "level", op = ">=", n = 25 }, { k = "level", op = "<", n = 28, frac = 0.75 }, { k = "turnedin", neg = true, q = 1022 } },
+					goals = {
+						{ t = "accept", quest = 1022, title = "The Howling Vale", npc = 3880, npcName = "Sentinel Melyria Frostshadow", minLevel = 25, qlvl = 30, map = 1440, x = 22.23, y = 52.98, z = 74.2, f = "e" },
+					},
+				},
+				{
+					title = "{npc:3845} by the flight master",
+					when = { { k = "done", label = "missedforest" }, { k = "turnedin", neg = true, q = 95737 }, { k = "complete", q = 1008 } },
+					goals = {
+						{ t = "turnin", quest = 1008, title = "The Zoram Strand", npc = 3845, npcName = "Shindrell Swiftfire", map = 1440, x = 34.67, y = 48.84, z = 107.2, f = "e" },
+					},
+				},
+				{
+					title = "{npc:3691} if the gem dropped",
+					when = { { k = "done", label = "missedforest" }, { k = "turnedin", neg = true, q = 95737 }, { k = "complete", q = 1023 } },
+					goals = {
+						{ t = "turnin", quest = 1023, title = "Raene's Cleansing", npc = 3691, npcName = "Raene Wolfrunner", map = 1440, x = 36.62, y = 49.58, z = 111.5, f = "e" },
+						{ t = "accept", quest = 1024, title = "Raene's Cleansing", npc = 3691, npcName = "Raene Wolfrunner", minLevel = 18, qlvl = 21, pre = { 1023 }, preTitles = { [1023] = "Raene's Cleansing" }, map = 1440, x = 36.62, y = 49.58, z = 111.5, f = "e" },
+						{ t = "accept", quest = 1025, title = "An Aggressive Defense", npc = 3691, npcName = "Raene Wolfrunner", minLevel = 18, qlvl = 24, pre = { 1023 }, preTitles = { [1023] = "Raene's Cleansing" }, map = 1440, x = 36.62, y = 49.58, z = 111.5, f = "e" },
+					},
+				},
+				{
+					title = "{npc:3987} north of {area:415}",
+					note = "Pull the guards away first. Skip Dal if you can't get him alone.",
+					when = { { k = "done", label = "missedforest" }, { k = "turnedin", neg = true, q = 95737 }, { k = "onquest", q = { 1054 } } },
+					goals = {
+						{ t = "collect", quest = 1054, title = "Culling the Threat", item = 5544, itemName = "Dal Bloodclaw's Skull", count = 1, oi = 1, map = 1440, x = 39.61, y = 36.31, f = "e", from = "Dal Bloodclaw", fromKind = "npc", fromId = 3987, fromNpcs = { { npc = 3987, npcName = "Dal Bloodclaw" } } },
+					},
+				},
+				{
+					title = "{quest:1033} on the island",
+					when = { { k = "done", label = "missedforest" }, { k = "turnedin", neg = true, q = 95737 }, { k = "onquest", q = { 1033 } } },
+					goals = {
+						{ t = "collect", quest = 1033, title = "Elune's Tear", item = 5493, itemName = "Elune's Tear", count = 1, oi = 1, map = 1440, x = 46.07, y = 46.56, z = 197.7, f = "e", spots = { { x = 46.07, y = 46.56, z = 197.7, r = 0 }, { x = 46.24, y = 45.96, z = 201.5, r = 0 }, { x = 46.34, y = 46.93, z = 197, r = 0 }, { x = 46.6, y = 45.98, z = 199.1, r = 0 }, { x = 46.7, y = 46.58, z = 197.6, r = 0 } }, from = "Elune's Tear", fromKind = "object", fromId = 19015 },
+					},
+				},
+				{
+					title = "{npc:3894} and the ruins south of town",
+					when = { { k = "done", label = "missedforest" }, { k = "turnedin", neg = true, q = 95737 }, { k = "complete", q = 1033 } },
+					goals = {
+						{ t = "turnin", quest = 1033, title = "Elune's Tear", npc = 3894, npcName = "Pelturas Whitemoon", map = 1440, x = 37.37, y = 51.79, z = 109.2, f = "e" },
+						{ t = "accept", quest = 1034, title = "The Ruins of Stardust", npc = 3894, npcName = "Pelturas Whitemoon", minLevel = 20, qlvl = 23, pre = { 1033 }, preTitles = { [1033] = "Elune's Tear" }, map = 1440, x = 37.37, y = 51.79, z = 109.2, f = "e" },
+					},
+				},
+				{
+					title = "Dal's skull for {npc:3691}",
+					when = { { k = "done", label = "missedforest" }, { k = "turnedin", neg = true, q = 95737 }, { k = "complete", q = 1054 } },
+					goals = {
+						{ t = "turnin", quest = 1054, title = "Culling the Threat", npc = 3691, npcName = "Raene Wolfrunner", map = 1440, x = 36.62, y = 49.58, z = 111.5, f = "e" },
+					},
+				},
+				{
+					title = "Foulweald camps on the south road",
+					note = "Pull from the edges. Take the Den Watcher and Ursas when you see them. Avoid Oakpaw. Skip any missing kills if the camp is crowded.",
+					when = { { k = "done", label = "missedforest" }, { k = "turnedin", neg = true, q = 95737 }, { k = "onquest", q = { 1025 } } },
+					goals = {
+						{ t = "kill", quest = 1025, title = "An Aggressive Defense", target = "Foulweald Den Watcher", npc = 3746, count = 1, oi = 1, map = 1440, x = 49.97, y = 59.9, z = 90.8, f = "e", spots = { { x = 50.1, y = 60.2, z = 89.3, r = 15, n = 2 }, { x = 54.4, y = 61.7, z = 86.9, r = 19, n = 2 } }, lvl = 25 },
+						{ t = "kill", quest = 1025, title = "An Aggressive Defense", target = "Foulweald Ursa", npc = 3749, count = 2, oi = 2, map = 1440, x = 50.19, y = 59.63, z = 89.6, f = "e", spots = { { x = 50.2, y = 59.9, z = 89.2, r = 15, n = 2 }, { x = 54.2, y = 61.8, z = 86.4, r = 29, n = 2 } }, lvl = 25 },
+						{ t = "kill", quest = 1025, title = "An Aggressive Defense", target = "Foulweald Totemic", npc = 3750, count = 10, oi = 3, map = 1440, x = 50.65, y = 60.67, z = 86.1, f = "e", spots = { { x = 50.2, y = 61.2, z = 86.5, r = 48, n = 3 }, { x = 53.3, y = 63, z = 84.6, r = 18, n = 2 }, { x = 54, y = 64.5, z = 89.7, r = 15, n = 2 }, { x = 55.4, y = 62.7, z = 90.5, r = 20, n = 3 }, { x = 56, y = 64.9, z = 96.7, r = 15, n = 1 }, { x = 57.6, y = 64, z = 87.2, r = 15, n = 1, alt = true } }, lvl = 24 },
+						{ t = "kill", quest = 1025, title = "An Aggressive Defense", target = "Foulweald Warrior", npc = 3743, count = 12, oi = 4, map = 1440, x = 51.12, y = 60.51, z = 87.2, f = "e", spots = { { x = 51.4, y = 60.5, z = 87.6, r = 17, n = 2 }, { x = 49.8, y = 61.2, z = 87, r = 40, n = 3 }, { x = 53.5, y = 60.9, z = 88.9, r = 15, n = 1 }, { x = 53.8, y = 63.5, z = 86.4, r = 52, n = 5 }, { x = 56, y = 62.1, z = 90.7, r = 18, n = 2 }, { x = 56.7, y = 64.8, z = 86, r = 17, n = 2 } }, lvl = 24 },
+					},
+				},
+				{
+					title = "Velene at {area:420}",
+					when = { { k = "done", label = "missedforest" }, { k = "turnedin", neg = true, q = 95737 } },
+					goals = {
+						{ t = "accept", quest = 1016, title = "Elemental Bracers", npc = 3885, npcName = "Sentinel Velene Starstrike", minLevel = 20, qlvl = 24, map = 1440, x = 49.8, y = 67.21, z = 101.9, f = "e" },
+					},
+				},
+				{
+					title = "The shore below Silverwind",
+					note = "Stay clear of Tideress. Make one pass along the shore. If you're short, skip the rest and head for the stardust.",
+					when = { { k = "done", label = "missedforest" }, { k = "turnedin", neg = true, q = 95737 }, { k = "onquest", q = { 1016 } }, { k = "has", neg = true, n = 1, item = 5455 } },
+					goals = {
+						{ t = "collect", npc = 3917, npcName = "Befouled Water Elemental", item = 12220, itemName = "Intact Elemental Bracer", count = 5, map = 1440, x = 46.97, y = 70.61, f = "e", spots = { { x = 46.97, y = 70.61, r = 96, n = 5 }, { x = 45.9, y = 69.6, r = 49, n = 4, alt = true }, { x = 47.8, y = 69.1, r = 39, n = 4, alt = true }, { x = 46.8, y = 67.4, r = 24, n = 2, alt = true }, { x = 48.8, y = 72.3, r = 32, n = 2, alt = true }, { x = 49.9, y = 70.1, r = 44, n = 5, alt = true }, { x = 50.8, y = 72.1, r = 55, n = 5, alt = true }, { x = 50.9, y = 67.4, r = 15, n = 1, alt = true }, { x = 51.7, y = 70, r = 21, n = 3, alt = true }, { x = 52.1, y = 72.5, r = 15, n = 2, alt = true } }, lvl = 25 },
+					},
+				},
+				{
+					title = "The {item:5456}",
+					when = { { k = "done", label = "missedforest" }, { k = "turnedin", neg = true, q = 95737 }, { k = "onquest", q = { 1016 } }, { k = "has", n = 5, item = 12220 } },
+					goals = {
+						{ t = "use", quest = 1016, title = "Elemental Bracers", item = 5456, itemName = "Divining Scroll", oi = 1, map = 1440, x = 46.97, y = 70.61, f = "e", note = "Use the scroll with all five bracers in your bags." },
+					},
+				},
+				{
+					title = "The divined scroll for Velene",
+					when = { { k = "done", label = "missedforest" }, { k = "turnedin", neg = true, q = 95737 }, { k = "complete", q = 1016 } },
+					goals = {
+						{ t = "turnin", quest = 1016, title = "Elemental Bracers", npc = 3885, npcName = "Sentinel Velene Starstrike", map = 1440, x = 49.8, y = 67.21, z = 101.9, f = "e" },
+					},
+				},
+				{
+					title = "Stardust on the way back to {area:415}",
+					note = "Search the bushes in the ruins as you head back to {area:415}.",
+					when = { { k = "done", label = "missedforest" }, { k = "turnedin", neg = true, q = 95737 }, { k = "onquest", q = { 1034 } } },
+					goals = {
+						{ t = "collect", quest = 1034, title = "The Ruins of Stardust", item = 5494, itemName = "Handful of Stardust", count = 5, oi = 1, map = 1440, x = 33.94, y = 66.57, z = 97.5, f = "e", spots = { { x = 32.58, y = 66.91, z = 96.8, r = 0 }, { x = 32.81, y = 68.44, z = 97.1, r = 0 }, { x = 33.11, y = 68.6, z = 98.7, r = 0 }, { x = 33.27, y = 67.2, z = 97.1, r = 0 }, { x = 33.33, y = 67.98, z = 97.1, r = 0 }, { x = 33.42, y = 68.65, z = 96.4, r = 0 }, { x = 33.5, y = 67.64, z = 97.1, r = 0 }, { x = 33.94, y = 66.57, z = 97.5, r = 0 }, { x = 34.17, y = 67.65, z = 94, r = 0 } }, from = "Stardust Covered Bush", fromKind = "object", fromId = 19016 },
+					},
+				},
+				{
+					title = "Stardust for {npc:3894}",
+					when = { { k = "done", label = "missedforest" }, { k = "turnedin", neg = true, q = 95737 }, { k = "complete", q = 1034 } },
+					goals = {
+						{ t = "turnin", quest = 1034, title = "The Ruins of Stardust", npc = 3894, npcName = "Pelturas Whitemoon", map = 1440, x = 37.37, y = 51.79, z = 109.2, f = "e" },
+					},
+				},
+				{
+					title = "{npc:3691} after the Foulweald camps",
+					when = { { k = "done", label = "missedforest" }, { k = "turnedin", neg = true, q = 95737 }, { k = "complete", q = 1025 } },
+					goals = {
+						{ t = "turnin", quest = 1025, title = "An Aggressive Defense", npc = 3691, npcName = "Raene Wolfrunner", map = 1440, x = 36.62, y = 49.58, z = 111.5, f = "e" },
+					},
+				},
+				{
+					title = "The two Stonetalon reports",
+					when = { { k = "done", label = "missedforest" }, { k = "turnedin", neg = true, q = 95737 } },
+					skipto = { { to = "oldeast", when = { k = "level", op = ">=", n = 29 } } },
+					goals = {
+						{ t = "accept", quest = 1070, title = "On Guard in Stonetalon", npc = 4079, npcName = "Sentinel Thenysil", minLevel = 17, qlvl = 21, map = 1440, x = 34.89, y = 49.79, z = 110.9, f = "e" },
+						{ t = "accept", quest = 1056, title = "Journey to Stonetalon Peak", npc = 3996, npcName = "Faldreas Goeth'Shael", minLevel = 18, qlvl = 18, closedBy = { 1057 }, endNpcs = { 3994 }, xp = 680, preTitles = { [1057] = "Reclaiming the Charred Vale" }, map = 1440, x = 35.77, y = 49.1, z = 107.4, f = "e" },
+					},
+				},
+				{
+					title = "{npc:3845}'s Pridewing hunt",
+					when = { { k = "onquest", q = { 1070 } }, { k = "done", label = "missedforest" }, { k = "turnedin", neg = true, q = 95737 }, { k = "turnedin", q = 1008 }, { k = "turnedin", neg = true, q = 1134 } },
+					goals = {
+						{ t = "accept", quest = 1134, title = "Pridewings of Stonetalon", npc = 3845, npcName = "Shindrell Swiftfire", minLevel = 18, qlvl = 21, pre = { 1008 }, preTitles = { [1008] = "The Zoram Strand" }, map = 1440, x = 34.67, y = 48.84, z = 107.2, f = "e" },
+					},
+				},
+				{
+					title = "Through {area:1276} to {npc:4080} and {npc:4077}",
+					when = { { k = "done", label = "missedforest" }, { k = "turnedin", neg = true, q = 95737 }, { k = "onquest", q = { 1070 } } },
+					goals = {
+						{ t = "goto", text = "{area:1276} to Stonetalon", map = 1440, x = 42.34, y = 70.96, f = "e" },
+						{ t = "enter", location = "Stonetalon Mountains", area = 406 },
+						{ t = "turnin", quest = 1070, title = "On Guard in Stonetalon", npc = 4080, npcName = "Kaela Shadowspear", map = 1442, x = 59.9, y = 66.85, z = 63.4, f = "e" },
+						{ t = "accept", quest = 1085, title = "On Guard in Stonetalon", npc = 4080, npcName = "Kaela Shadowspear", minLevel = 17, qlvl = 21, pre = { 1070 }, preTitles = { [1070] = "On Guard in Stonetalon" }, map = 1442, x = 59.9, y = 66.85, z = 63.4, f = "e" },
+						{ t = "turnin", quest = 1085, title = "On Guard in Stonetalon", npc = 4077, npcName = "Gaxim Rustfizzle", map = 1442, x = 59.52, y = 67.15, z = 64.5, f = "e" },
+						{ t = "accept", quest = 1071, title = "A Gnome's Respite", npc = 4077, npcName = "Gaxim Rustfizzle", minLevel = 17, qlvl = 21, pre = { 1085 }, preTitles = { [1085] = "On Guard in Stonetalon" }, map = 1442, x = 59.52, y = 67.15, z = 64.5, f = "e" },
+					},
+				},
+				{
+					title = "Ziz on the way down to the mill",
+					when = { { k = "done", label = "missedforest" }, { k = "turnedin", neg = true, q = 95737 }, { k = "turnedin", q = 1070 } },
+					goals = {
+						{ t = "accept", quest = 1093, title = "Super Reaper 6000", npc = 4201, npcName = "Ziz Fizziks", minLevel = 16, qlvl = 21, crumbs = { 1483 }, preTitles = { [1483] = "Ziz Fizziks" }, map = 1442, x = 58.99, y = 62.6, z = 23.3, f = "e" },
+					},
+				},
+				{
+					title = "Blueprints from the operators",
+					when = { { k = "done", label = "missedforest" }, { k = "turnedin", neg = true, q = 95737 }, { k = "onquest", q = { 1093 } } },
+					along = "mill",
+					goals = {
+						{ t = "collect", item = 5734, itemName = "Super Reaper 6000 Blueprints", count = 1 },
+					},
+				},
+				{
+					title = "The logging crews at {area:461}",
+					note = "Loot any operators mixed in with the loggers. Don't stay for the blueprints once both crews are done.",
+					when = { { k = "done", label = "missedforest" }, { k = "turnedin", neg = true, q = 95737 }, { k = "onquest", q = { 1071 } } },
+					goals = {
+						{ t = "kill", quest = 1071, title = "A Gnome's Respite", target = "Venture Co. Logger", npc = 3989, count = 10, oi = 1, map = 1442, x = 66.3, y = 51.12, z = -5.5, f = "e", spots = { { x = 66.3, y = 51.12, z = -5.5, r = 107, n = 12 }, { x = 68.28, y = 50.49, z = 2.5, r = 27, n = 2 }, { x = 68.2, y = 49.9, z = 2.5, r = 40, n = 4 }, { x = 64.9, y = 47.8, z = 11.9, r = 40, n = 3 }, { x = 66.8, y = 55.6, z = -2.1, r = 40, n = 3 }, { x = 69.6, y = 54, z = -2, r = 40, n = 5 }, { x = 63.1, y = 55.1, z = 1.7, r = 80, n = 5 }, { x = 64.8, y = 57.1, z = 7.7, r = 40, n = 3 }, { x = 68, y = 57.2, z = 10.4, r = 40, n = 1 }, { x = 66.6, y = 45.8, z = 23.9, r = 40, n = 3, alt = true }, { x = 70.2, y = 50.3, z = 1.9, r = 40, n = 1, alt = true }, { x = 64.6, y = 45.6, z = 15.8, r = 75, n = 5, alt = true }, { x = 71.2, y = 55.9, z = -1.2, r = 55, n = 4, alt = true }, { x = 72.2, y = 49.2, z = 3.6, r = 40, n = 1, alt = true }, { x = 60.3, y = 53.6, z = 17.5, r = 61, n = 5, alt = true }, { x = 72.7, y = 51.3, z = 4.8, r = 40, n = 2, alt = true }, { x = 71.4, y = 43.8, z = 23.8, r = 40, n = 3, alt = true }, { x = 73.1, y = 54, z = 0.4, r = 40, n = 1, alt = true }, { x = 75.1, y = 55.2, z = 13.7, r = 40, n = 1, alt = true }, { x = 74.5, y = 59.2, z = 8.5, r = 40, n = 3, alt = true } }, lvl = 19 },
+						{ t = "kill", quest = 1071, title = "A Gnome's Respite", target = "Venture Co. Deforester", npc = 3991, count = 10, oi = 2, map = 1442, x = 65.84, y = 50.57, z = -2.3, f = "e", spots = { { x = 65.84, y = 50.57, z = -2.3, r = 54, n = 4 }, { x = 66.8, y = 51.7, z = -5.5, r = 40, n = 3 }, { x = 67.6, y = 48.2, z = 7, r = 40, n = 1 }, { x = 65.5, y = 54.4, z = -4.6, r = 40, n = 2 }, { x = 64.3, y = 47, z = 14.3, r = 67, n = 4 }, { x = 68.1, y = 56, z = 2.2, r = 40, n = 3 }, { x = 61.7, y = 54.2, z = 3.1, r = 40, n = 2 }, { x = 63.4, y = 56.8, z = 9.8, r = 40, n = 1 }, { x = 66.4, y = 57.9, z = 14.6, r = 40, n = 2 }, { x = 60.6, y = 51.8, z = 19.1, r = 40, n = 2, alt = true }, { x = 71.3, y = 48, z = -2.6, r = 40, n = 2, alt = true }, { x = 70.9, y = 54.6, z = 1.8, r = 40, n = 2, alt = true }, { x = 70.9, y = 57.1, z = 4.4, r = 40, n = 1, alt = true }, { x = 73.7, y = 54.2, z = 3.8, r = 40, n = 2, alt = true }, { x = 74.7, y = 59.1, z = 8.1, r = 40, n = 4, alt = true } }, lvl = 20 },
+					},
+				},
+				{
+					title = "{npc:4276} at the mine",
+					note = "Take the side path into the mine only if {npc:4276} is free. Skip the defense if another player has already started it.",
+					when = { { k = "done", label = "missedforest" }, { k = "turnedin", neg = true, q = 95737 }, { k = "onquest", q = { 1071 } } },
+					goals = {
+						{ t = "accept", quest = 1090, title = "Gerenzo's Orders", npc = 4276, npcName = "Piznik", minLevel = 17, qlvl = 22, map = 1442, x = 71.87, y = 60, z = -5.3, f = "e" },
+					},
+				},
+				{
+					title = "Guard {npc:4276} while he mines",
+					note = "Keep the tunnel clear. If he dies, skip the ore and go straight back to Ziz.",
+					when = { { k = "done", label = "missedforest" }, { k = "turnedin", neg = true, q = 95737 }, { k = "onquest", q = { 1090 } } },
+					goals = {
+						{ t = "talk", quest = 1090, title = "Gerenzo's Orders", npc = 4276, npcName = "Piznik", oi = 1, map = 1442, x = 71.87, y = 60, z = -5.3, f = "e" },
+					},
+				},
+				{
+					title = "The ore for Ziz",
+					when = { { k = "done", label = "missedforest" }, { k = "turnedin", neg = true, q = 95737 }, { k = "complete", q = 1090 } },
+					goals = {
+						{ t = "turnin", quest = 1090, title = "Gerenzo's Orders", npc = 4276, npcName = "Piznik", map = 1442, x = 71.87, y = 60, z = -5.3, f = "e" },
+						{ t = "accept", quest = 1092, title = "Gerenzo's Orders", npc = 4276, npcName = "Piznik", minLevel = 17, qlvl = 22, pre = { 1090 }, preTitles = { [1090] = "Gerenzo's Orders" }, map = 1442, x = 71.87, y = 60, z = -5.3, f = "e" },
+					},
+				},
+				{
+					title = "{npc:4276}'s report",
+					when = { { k = "done", label = "missedforest" }, { k = "turnedin", neg = true, q = 95737 }, { k = "onquest", q = { 1092 } } },
+					goals = {
+						{ t = "turnin", quest = 1092, title = "Gerenzo's Orders", npc = 4201, npcName = "Ziz Fizziks", map = 1442, x = 58.99, y = 62.6, z = 23.3, f = "e" },
+					},
+				},
+				{
+					title = "Blueprints for Ziz if they dropped",
+					label = "mill",
+					when = { { k = "done", label = "missedforest" }, { k = "turnedin", neg = true, q = 95737 }, { k = "complete", q = 1093 } },
+					goals = {
+						{ t = "turnin", quest = 1093, title = "Super Reaper 6000", npc = 4201, npcName = "Ziz Fizziks", map = 1442, x = 58.99, y = 62.6, z = 23.3, f = "e" },
+						{ t = "accept", quest = 1094, title = "Further Instructions", npc = 4201, npcName = "Ziz Fizziks", minLevel = 16, qlvl = 21, pre = { 1093 }, preTitles = { [1093] = "Super Reaper 6000" }, map = 1442, x = 58.99, y = 62.6, z = 23.3, f = "e" },
+					},
+				},
+				{
+					title = "Back up to {npc:4077}",
+					when = { { k = "done", label = "missedforest" }, { k = "turnedin", neg = true, q = 95737 }, { k = "complete", q = 1071 } },
+					goals = {
+						{ t = "turnin", quest = 1071, title = "A Gnome's Respite", npc = 4077, npcName = "Gaxim Rustfizzle", map = 1442, x = 59.52, y = 67.15, z = 64.5, f = "e" },
+						{ t = "accept", quest = 1075, title = "A Scroll from Mauren", npc = 4077, npcName = "Gaxim Rustfizzle", minLevel = 17, qlvl = 21, pre = { 1071 }, preTitles = { [1071] = "A Gnome's Respite" }, map = 1442, x = 59.52, y = 67.15, z = 64.5, f = "e" },
+						{ t = "accept", quest = 1072, title = "An Old Colleague", npc = 4077, npcName = "Gaxim Rustfizzle", minLevel = 17, qlvl = 21, pre = { 1071 }, preTitles = { [1071] = "A Gnome's Respite" }, map = 1442, x = 59.52, y = 67.15, z = 64.5, f = "e" },
+					},
+				},
+				{
+					title = "The message for {zone:1455}",
+					when = { { k = "done", label = "missedforest" }, { k = "turnedin", neg = true, q = 95737 }, { k = "level", op = ">=", n = 25 }, { k = "turnedin", q = 1071 } },
+					goals = {
+						{ t = "accept", quest = 2931, title = "Castpipe's Task", npc = 4077, npcName = "Gaxim Rustfizzle", minLevel = 25, qlvl = 28, closedBy = { 2930 }, endNpcs = { 7950 }, xp = 230, preTitles = { [2930] = "Data Rescue" }, map = 1442, x = 59.52, y = 67.15, z = 64.5, f = "e" },
+					},
+				},
+				{
+					title = "The courier below {area:467}",
+					when = { { k = "done", label = "missedforest" }, { k = "turnedin", neg = true, q = 95737 }, { k = "turnedin", q = 1070 } },
+					goals = {
+						{ t = "accept", quest = 86574, title = "Stonetalon Supply Run", npc = 268925, npcName = "Night Elf Courier", minLevel = 20, qlvl = 24, map = 1442, x = 48.69, y = 39.86, f = "e" },
+					},
+				},
+				{
+					title = "Venom sacs on the climb",
+					when = { { k = "done", label = "missedforest" }, { k = "turnedin", neg = true, q = 95737 }, { k = "onquest", q = { 1134 } } },
+					along = "peak",
+					goals = {
+						{ t = "collect", item = 5808, itemName = "Pridewing Venom Sac", count = 12 },
+					},
+				},
+				{
+					title = "Supplies on the climb",
+					note = "Loot Pridewings as you climb toward the peak. Avoid {npc:5928}. If you're short at the top, skip the supplies.",
+					when = { { k = "done", label = "missedforest" }, { k = "turnedin", neg = true, q = 95737 }, { k = "onquest", q = { 86574 } } },
+					goals = {
+						{ t = "collect", quest = 86574, title = "Stonetalon Supply Run", npc = 4014, npcName = "Pridewing Consort", item = 277917, itemName = "Stonetalon Supply Bundle", count = 6, oi = 1, map = 1442, x = 49.02, y = 40.22, f = "e", spots = { { x = 49.02, y = 40.22, r = 79, n = 2 }, { x = 51.1, y = 44.4, r = 54, n = 2, alt = true }, { x = 52.5, y = 39.1, r = 54, n = 1, alt = true }, { x = 45.4, y = 46.2, r = 54, n = 2, alt = true }, { x = 53.9, y = 35, r = 54, n = 1, alt = true }, { x = 42.9, y = 38.5, r = 54, n = 1, alt = true }, { x = 55.3, y = 42, r = 58, n = 3, alt = true } }, lvl = 23 },
+					},
+				},
+				{
+					title = "{area:467}",
+					label = "peak",
+					when = { { k = "done", label = "missedforest" }, { k = "turnedin", neg = true, q = 95737 }, { k = "turnedin", q = 1070 } },
+					goals = {
+						{ t = "getfp", npc = 4407, npcName = "Teloren", location = "Stonetalon Peak", node = 33, area = 467, map = 1442, x = 36.44, y = 7.18, z = 233.8, f = "e" },
+					},
+				},
+				{
+					title = "The courier's supplies for Faralia",
+					when = { { k = "done", label = "missedforest" }, { k = "turnedin", neg = true, q = 95737 }, { k = "complete", q = 86574 } },
+					goals = {
+						{ t = "turnin", quest = 86574, title = "Stonetalon Supply Run", npc = 16458, npcName = "Innkeeper Faralia", map = 1442, x = 35.79, y = 5.74, z = 237.6, f = "e" },
+					},
+				},
+				{
+					title = "{npc:3994} on the peak",
+					when = { { k = "done", label = "missedforest" }, { k = "turnedin", neg = true, q = 95737 }, { k = "onquest", q = { 1056 } } },
+					goals = {
+						{ t = "turnin", quest = 1056, title = "Journey to Stonetalon Peak", npc = 3994, npcName = "Keeper Albagorm", map = 1442, x = 37.1, y = 8.1, z = 226.4, f = "e" },
+					},
+				},
+				{
+					title = "{quest:1057}",
+					when = { { k = "done", label = "missedforest" }, { k = "turnedin", neg = true, q = 95737 }, { k = "turnedin", q = 1070 } },
+					goals = {
+						{ t = "accept", quest = 1057, title = "Reclaiming the Charred Vale", npc = 3994, npcName = "Keeper Albagorm", minLevel = 20, qlvl = 27, crumbs = { 1056 }, preTitles = { [1056] = "Journey to Stonetalon Peak" }, map = 1442, x = 37.1, y = 8.1, z = 226.4, f = "e" },
+					},
+				},
+				{
+					title = "Bloodfury harpies in the {area:465}",
+					note = "Avoid {area:460}. Start with the harpies and ambushers, then work southeast toward the slayers and roguefeathers.",
+					when = { { k = "done", label = "missedforest" }, { k = "turnedin", neg = true, q = 95737 }, { k = "onquest", q = { 1057 } } },
+					goals = {
+						{ t = "kill", quest = 1057, title = "Reclaiming the Charred Vale", target = "Bloodfury Harpy", npc = 4022, count = 7, oi = 1, map = 1442, x = 31.34, y = 60.42, z = -14.7, f = "e", spots = { { x = 30.8, y = 61.84, z = -14.7, r = 64, n = 1, lvl = 24 }, { x = 33.93, y = 61.88, r = 41 }, { x = 37.4, y = 49.1, z = 103.3, r = 78, n = 1, alt = true, lvl = 24 }, { x = 37.8, y = 44.1, z = 141.1, r = 78, n = 1, alt = true, lvl = 24 } } },
+						{ t = "kill", quest = 1057, title = "Reclaiming the Charred Vale", target = "Bloodfury Ambusher", npc = 4025, count = 7, oi = 2, map = 1442, x = 32.07, y = 60.43, z = -12.2, f = "e", spots = { { x = 32.07, y = 60.43, z = -12.2, r = 78, n = 2 }, { x = 30.1, y = 61.9, z = -7.3, r = 40, n = 3 }, { x = 30.8, y = 65.3, z = -20.3, r = 15, n = 1 }, { x = 35.4, y = 63.8, r = 20, n = 2, alt = true } }, lvl = 24 },
+						{ t = "kill", quest = 1057, title = "Reclaiming the Charred Vale", target = "Bloodfury Roguefeather", npc = 4023, count = 7, oi = 4, map = 1442, x = 35.46, y = 66.56, z = -21.3, f = "e", spots = { { x = 35.46, y = 66.56, z = -21.3, r = 64, n = 3 }, { x = 36.8, y = 67.7, z = -12.1, r = 15, n = 1, alt = true }, { x = 35, y = 69.9, z = -14.8, r = 32, n = 3, alt = true }, { x = 29.8, y = 69.3, z = -12.7, r = 51, n = 4, alt = true } }, lvl = 26 },
+						{ t = "kill", quest = 1057, title = "Reclaiming the Charred Vale", target = "Bloodfury Slayer", npc = 4024, count = 7, oi = 3, map = 1442, x = 37.28, y = 65.74, z = -14, f = "e", spots = { { x = 37.28, y = 65.74, z = -14, r = 195, n = 5 }, { x = 30.1, y = 68.6, z = -13.6, r = 66, n = 2, alt = true }, { x = 27.8, y = 70.1, z = -8.3, r = 77, n = 3, alt = true } }, lvl = 26 },
+					},
+				},
+				{
+					title = "Back to {npc:3994}",
+					when = { { k = "done", label = "missedforest" }, { k = "turnedin", neg = true, q = 95737 }, { k = "complete", q = 1057 } },
+					goals = {
+						{ t = "turnin", quest = 1057, title = "Reclaiming the Charred Vale", npc = 3994, npcName = "Keeper Albagorm", map = 1442, x = 37.1, y = 8.1, z = 226.4, f = "e" },
+						{ t = "accept", quest = 1059, title = "Reclaiming the Charred Vale", npc = 3994, npcName = "Keeper Albagorm", minLevel = 20, qlvl = 27, pre = { 1057 }, preTitles = { [1057] = "Reclaiming the Charred Vale" }, map = 1442, x = 37.1, y = 8.1, z = 226.4, f = "e" },
+					},
+				},
+				{
+					title = "The flight from the peak",
+					when = { { k = "done", label = "missedforest" }, { k = "turnedin", neg = true, q = 95737 }, { k = "zone", name = "Stonetalon Mountains", area = 406 } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "{area:467} flight master", map = 1442, x = 36.54, y = 7.23, f = "e" },
+						{ t = "fly", location = "Astranaar", node = 28, area = 415 },
+					},
+				},
+				{
+					title = "{npc:3845} if you have all twelve sacs",
+					when = { { k = "done", label = "missedforest" }, { k = "turnedin", neg = true, q = 95737 }, { k = "complete", q = 1134 } },
+					goals = {
+						{ t = "turnin", quest = 1134, title = "Pridewings of Stonetalon", npc = 3845, npcName = "Shindrell Swiftfire", map = 1440, x = 34.67, y = 48.84, z = 107.2, f = "e" },
+					},
+				},
+				{
+					title = "{npc:3916} east of the island",
+					when = { { k = "done", label = "missedforest" }, { k = "turnedin", neg = true, q = 95737 }, { k = "onquest", q = { 1024 } } },
+					goals = {
+						{ t = "turnin", quest = 1024, title = "Raene's Cleansing", npc = 3916, npcName = "Shael'dryn", map = 1440, x = 53.54, y = 46.22, z = 208.1, f = "e" },
+					},
+				},
+				{
+					title = "The key for the moonwell",
+					when = { { k = "done", label = "missedforest" }, { k = "turnedin", neg = true, q = 95737 }, { k = "level", op = ">=", n = 26 }, { k = "turnedin", q = 1024 }, { k = "turnedin", neg = true, q = 1026 } },
+					goals = {
+						{ t = "accept", quest = 1026, title = "Raene's Cleansing", npc = 3916, npcName = "Shael'dryn", minLevel = 18, qlvl = 27, pre = { 1024 }, preTitles = { [1024] = "Raene's Cleansing" }, map = 1440, x = 53.54, y = 46.22, z = 208.1, f = "e" },
+					},
+				},
+				{
+					title = "Withered Ancients above the moonwell",
+					note = "Loot a {item:5475} for the chest. Stay west of the Crazed Ancients.",
+					when = { { k = "done", label = "missedforest" }, { k = "turnedin", neg = true, q = 95737 }, { k = "level", op = ">=", n = 26 }, { k = "onquest", q = { 1026 } }, { k = "has", neg = true, n = 1, item = 5464 } },
+					goals = {
+						{ t = "collect", npc = 3919, npcName = "Withered Ancient", item = 5475, itemName = "Wooden Key", count = 1, map = 1440, x = 54.48, y = 34.07, f = "e", spots = { { x = 54.48, y = 34.07, r = 64, n = 4 }, { x = 58.2, y = 33.7, r = 50, n = 1, alt = true }, { x = 58.5, y = 41.9, r = 50, n = 2, alt = true } }, lvl = 27 },
+					},
+				},
+				{
+					title = "The chest under the trees",
+					when = { { k = "done", label = "missedforest" }, { k = "turnedin", neg = true, q = 95737 }, { k = "level", op = ">=", n = 26 }, { k = "onquest", q = { 1026 } }, { k = "has", n = 1, item = 5475 } },
+					goals = {
+						{ t = "collect", quest = 1026, title = "Raene's Cleansing", item = 5464, itemName = "Iron Shaft", count = 1, oi = 1, map = 1440, x = 54.42, y = 35.4, z = 176.3, f = "e", from = "Worn Chest", fromKind = "object", fromId = 19022 },
+					},
+				},
+				{
+					title = "The shaft for {npc:3916}",
+					note = "Leave the next piece of the rod. The road east leads to the {area:17}.",
+					when = { { k = "done", label = "missedforest" }, { k = "turnedin", neg = true, q = 95737 }, { k = "complete", q = 1026 } },
+					goals = {
+						{ t = "turnin", quest = 1026, title = "Raene's Cleansing", npc = 3916, npcName = "Shael'dryn", map = 1440, x = 53.54, y = 46.22, z = 208.1, f = "e" },
+					},
+				},
+				{
+					title = "Velene and the summoner",
+					label = "oldeast",
+					when = { { k = "done", label = "missedforest" }, { k = "turnedin", neg = true, q = 95737 }, { k = "turnedin", q = 1016 }, { k = "turnedin", neg = true, q = 1017 } },
+					goals = {
+						{ t = "accept", quest = 1017, title = "Mage Summoner", npc = 3885, npcName = "Sentinel Velene Starstrike", minLevel = 20, qlvl = 25, pre = { 1016 }, preTitles = { [1016] = "Elemental Bracers" }, map = 1440, x = 49.8, y = 67.21, z = 101.9, f = "e" },
+					},
+				},
+				{
+					title = "The pendant on the road east",
+					note = "Look for the pendant on the ground. If it is gone, carry on to the {area:17}.",
+					when = { { k = "done", label = "missedforest" }, { k = "turnedin", neg = true, q = 95737 } },
+					goals = {
+						{ t = "accept", quest = 98027, title = "Gleaming Crescent Necklace", object = 669176, objName = "Gleaming Crescent Pendant", minLevel = 22, qlvl = 26, map = 1440, x = 62.99, y = 71.57, f = "e" },
+					},
+				},
+				{
+					title = "The pass beside Mor'shan",
+					when = { { k = "done", label = "missedforest" }, { k = "turnedin", neg = true, q = 95737 } },
+					via = true,
+					goals = {
+						{ t = "note", text = "Use the gap east of the guarded gate. Stay off the road through the Horde camp." },
+						{ t = "goto", text = "Pass into the {area:17}", map = 1440, x = 68.63, y = 86.25, f = "e" },
+						{ t = "enter", location = "The Barrens", area = 17 },
+					},
+				},
+				{
+					title = "{npc:3986} on the hill",
+					note = "Take the path up the hill. Leave if the summoner is already dead.",
+					when = { { k = "done", label = "missedforest" }, { k = "turnedin", neg = true, q = 95737 }, { k = "onquest", q = { 1017 } } },
+					goals = {
+						{ t = "collect", quest = 1017, title = "Mage Summoner", npc = 3986, npcName = "Sarilus Foulborne", item = 5537, itemName = "Sarilus Foulborne's Head", count = 1, oi = 1, map = 1413, x = 48.22, y = 19.15, f = "e" },
+					},
+				},
+				{
+					title = "{area:392} by the eastern road",
+					note = "Cut east before the Crossroads. Stay outside the Horde town.",
+					when = { { k = "done", label = "missedforest" }, { k = "turnedin", neg = true, q = 95737 } },
+					goals = {
+						{ t = "getfp", npc = 16227, npcName = "Bragok", location = "Ratchet", node = 80, area = 392, map = 1413, x = 63.08, y = 37.16, z = 11.8, f = "e" },
+					},
+				},
+				{
+					title = "Ziz's report for {npc:3442}",
+					when = { { k = "done", label = "missedforest" }, { k = "turnedin", neg = true, q = 95737 }, { k = "onquest", q = { 1094 } } },
+					goals = {
+						{ t = "turnin", quest = 1094, title = "Further Instructions", npc = 3442, npcName = "Sputtervalve", map = 1413, x = 62.98, y = 37.22, z = 11.6, f = "e" },
+					},
+				},
+				{
+					title = "{area:35} from {area:392}",
+					when = { { k = "done", label = "missedforest" }, { k = "turnedin", neg = true, q = 95737 } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "{area:35} boat", map = 1413, x = 63.8, y = 38.75, f = "e" },
+						{ t = "enter", location = "Stranglethorn Vale", area = 33 },
+						{ t = "goto", text = "{area:35} landing", map = 1434, x = 25.67, y = 73.08, f = "e" },
+					},
+				},
+				{
+					title = "The gryphon at {area:35}",
+					when = { { k = "done", label = "missedforest" }, { k = "turnedin", neg = true, q = 95737 } },
+					goals = {
+						{ t = "getfp", npc = 2859, npcName = "Gyll", location = "Booty Bay", node = 19, area = 35, map = 1434, x = 27.53, y = 77.79, z = 36.5, f = "e" },
+					},
+				},
+				{
+					title = "Menethil before the bridge",
+					when = { { k = "done", label = "missedforest" }, { k = "turnedin", neg = true, q = 95737 } },
+					via = true,
+					goals = {
+						{ t = "fly", location = "Menethil Harbor", node = 7, area = 150 },
+					},
+				},
+				{
+					title = "{npc:1480} before the bridge",
+					when = { { k = "done", label = "missedforest" }, { k = "turnedin", neg = true, q = 95737 }, { k = "onquest", q = { 95737 } } },
+					goals = {
+						{ t = "turnin", quest = 95737, title = "Seeking Caitlin", npc = 1480, npcName = "Caitlin Grassman", map = 1437, x = 11.88, y = 58.82, z = 11, f = "e" },
+					},
+				},
+				{
+					title = "{npc:1217} at the tavern if you still need the delivery",
+					when = { { k = "turnedin", q = 292 }, { k = "turnedin", neg = true, q = 293 }, { k = "onquest", neg = true, q = { 293 } }, { k = "turnedin", neg = true, q = 472 } },
+					goals = {
+						{ t = "accept", quest = 293, title = "Cleansing the Eye", npc = 1217, npcName = "Glorin Steelbrow", minLevel = 22, qlvl = 30, pre = { 292 }, preTitles = { [292] = "The Eye of Paleth" }, map = 1437, x = 10.58, y = 60.59, z = 9.7, f = "e" },
+					},
+				},
+				{
+					title = "{npc:2086} and the captain on your way out",
+					note = "Leave the Dragonmaw camps alone.",
+					when = { { k = "turnedin", neg = true, q = 473 }, { k = "turnedin", neg = true, q = 472 }, { k = "onquest", neg = true, q = { 472 } } },
+					goals = {
+						{ t = "accept", quest = 473, title = "Report to Captain Stoutfist", npc = 2086, npcName = "Valstag Ironjaw", minLevel = 23, qlvl = 28, pre = { 455 }, closedBy = { 464 }, endNpcs = { 2104 }, xp = 230, preTitles = { [455] = "The Algaz Gauntlet", [464] = "War Banners" }, map = 1437, x = 10.1, y = 56.9, z = 10.1, f = "e" },
+						{ t = "turnin", quest = 473, title = "Report to Captain Stoutfist", npc = 2104, npcName = "Captain Stoutfist", map = 1437, x = 9.86, y = 57.49, z = 26.8, f = "e" },
+					},
+				},
+				{
+					title = "{npc:2097} before leaving the harbor",
+					when = { { k = "onquest", neg = true, q = { 472 } }, { k = "turnedin", neg = true, q = 472 } },
+					goals = {
+						{ t = "accept", quest = 472, title = "Fall of Dun Modr", npc = 2097, npcName = "Harlo Barnaby", minLevel = 25, qlvl = 30, closedBy = { 304 }, endNpcs = { 1071 }, xp = 1200, preTitles = { [304] = "A Grim Task" }, map = 1437, x = 10.85, y = 55.9, z = 11.2, f = "e" },
+					},
+				},
 				{
 					title = "Optional stop at the northern wreck",
 					label = "pick-wreck",
@@ -12541,14 +16832,6 @@ do
 					},
 				},
 				{
-					title = "Before the northern end of the bridge",
-					note = "MacKreel needs level 28. If you're short, hunt Highland Scytheclaws south of {area:205}. Leave the cache for level 30.",
-					when = { { k = "level", op = "<", n = 28 } },
-					goals = {
-						{ t = "level", npcName = "Highland Scytheclaw", level = 28, grind = 1017, map = 1437, x = 58.74, y = 21.52, z = 60.5, f = "e", spots = { { x = 59.1, y = 21.3, z = 59.5, r = 40, n = 3 }, { x = 57.5, y = 27.4, z = 28.4, r = 40, n = 3 }, { x = 56.4, y = 31.4, z = 10.4, r = 40, n = 1 }, { x = 37.4, y = 22.8, z = 24.8, r = 40, n = 5 }, { x = 37.7, y = 19.7, z = 16, r = 40, n = 3 }, { x = 35, y = 21.3, z = 12, r = 40, n = 2 }, { x = 33, y = 18.1, z = 9.8, r = 40, n = 1 }, { x = 30.8, y = 16.5, z = 9.4, r = 40, n = 2 } }, spread = true, lvl = 26 },
-					},
-				},
-				{
 					title = "The Dark Iron cache",
 					note = "The guards are level 30-32. Skip the cache if you can't reach it safely.",
 					when = { { k = "level", op = ">=", n = 30 }, { k = "onquest", q = { 633 } } },
@@ -12581,8 +16864,74 @@ do
 					},
 				},
 				{
+					title = "{area:320} if the letter will get you to 28",
+					note = "Save MacKreel's timed delivery for the trip back from {zone:1455}.",
+					when = { { k = "level", op = ">=", n = 27, frac = 0.88 }, { k = "level", op = "<", n = 28 }, { k = "onquest", q = { 637 } } },
+					goals = {
+						{ t = "getfp", npc = 2835, npcName = "Cedrik Prose", location = "Refuge Pointe", node = 16, area = 320, map = 1417, x = 45.73, y = 46.1, z = 22.2, f = "e" },
+					},
+				},
+				{
+					title = "The envelope to {area:1537}",
+					when = { { k = "level", op = ">=", n = 27, frac = 0.88 }, { k = "level", op = "<", n = 28 }, { k = "onquest", q = { 637 } } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "{area:320} flight master", map = 1417, x = 45.79, y = 46.13, f = "e" },
+						{ t = "fly", location = "Ironforge", node = 6, area = 1537 },
+					},
+				},
+				{
+					title = "Sara before the courier",
+					when = { { k = "level", op = ">=", n = 27, frac = 0.88 }, { k = "level", op = "<", n = 28 }, { k = "onquest", q = { 637 } } },
+					goals = {
+						{ t = "turnin", quest = 637, title = "Sully Balloo's Letter", npc = 2695, npcName = "Sara Balloo", map = 1455, x = 63.5, y = 67.3, z = 502.6, f = "e" },
+						{ t = "accept", quest = 683, title = "Sara Balloo's Plea", npc = 2695, npcName = "Sara Balloo", minLevel = 25, qlvl = 30, pre = { 637 }, preTitles = { [637] = "Sully Balloo's Letter" }, map = 1455, x = 63.5, y = 67.3, z = 502.6, f = "e" },
+					},
+				},
+				{
+					title = "The king's letter for the mason",
+					when = { { k = "onquest", q = { 683 } } },
+					goals = {
+						{ t = "turnin", quest = 683, title = "Sara Balloo's Plea", npc = 2784, npcName = "King Magni Bronzebeard", map = 1455, x = 39.09, y = 56.2, z = 505.8, f = "e" },
+						{ t = "accept", quest = 686, title = "A King's Tribute", npc = 2784, npcName = "King Magni Bronzebeard", minLevel = 25, qlvl = 30, pre = { 683 }, preTitles = { [683] = "Sara Balloo's Plea" }, map = 1455, x = 39.09, y = 56.2, z = 505.8, f = "e" },
+						{ t = "turnin", quest = 686, title = "A King's Tribute", npc = 2790, npcName = "Grand Mason Marblesten", map = 1455, x = 39.04, y = 88.05, z = 508.9, f = "e" },
+						{ t = "accept", quest = 689, title = "A King's Tribute", npc = 2790, npcName = "Grand Mason Marblesten", minLevel = 25, qlvl = 31, pre = { 686 }, preTitles = { [686] = "A King's Tribute" }, map = 1455, x = 39.04, y = 88.05, z = 508.9, f = "e" },
+					},
+				},
+				{
+					title = "Castpipe before the courier",
+					when = { { k = "turnedin", q = 686 }, { k = "onquest", q = { 2931 } } },
+					goals = {
+						{ t = "turnin", quest = 2931, title = "Castpipe's Task", npc = 7950, npcName = "Master Mechanic Castpipe", map = 1455, x = 69.83, y = 48.1, z = 502, f = "e" },
+					},
+				},
+				{
+					title = "{npc:4077}'s letter for {npc:4081}",
+					when = { { k = "turnedin", q = 686 }, { k = "onquest", q = { 1072 } } },
+					goals = {
+						{ t = "turnin", quest = 1072, title = "An Old Colleague", npc = 4081, npcName = "Lomac Gearstrip", map = 1455, x = 72.08, y = 51.88, z = 502, f = "e" },
+					},
+				},
+				{
+					title = "Longbeard's letter for the raceway",
+					when = { { k = "level", op = ">=", n = 28 }, { k = "turnedin", q = 686 }, { k = "turnedin", neg = true, q = 1179 }, { k = "onquest", neg = true, q = { 1179 } } },
+					goals = {
+						{ t = "accept", quest = 1179, title = "The Brassbolts Brothers", npc = 2092, npcName = "Pilot Longbeard", minLevel = 28, qlvl = 30, map = 1455, x = 72.73, y = 94.01, z = 502, f = "e" },
+					},
+				},
+				{
+					title = "Back to {area:320} before the timer",
+					when = { { k = "zone", name = "Ironforge", area = 1537 } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "{zone:1455} flight master", map = 1455, x = 55.89, y = 47.87, f = "e" },
+						{ t = "fly", location = "Refuge Pointe", node = 16, area = 320 },
+					},
+				},
+				{
 					title = "MacKreel at the far end of the bridge",
 					note = "The moonshine lasts 15 minutes. Learn the flight path at {area:320} and head straight to {area:271}. If the timer runs out, abandon the delivery and continue in town.",
+					when = { { k = "level", op = ">=", n = 28 } },
 					goals = {
 						{ t = "accept", quest = 647, title = "MacKreel's Moonshine", npc = 2696, npcName = "Foggy MacKreel", minLevel = 28, qlvl = 30, map = 1417, x = 43.24, y = 92.64, z = 74.9, f = "e" },
 					},
@@ -12621,14 +16970,6 @@ do
 					},
 				},
 				{
-					title = "{area:271} market",
-					goals = {
-						{ t = "accept", quest = 555, title = "Soothing Turtle Bisque", npc = 2430, npcName = "Chef Jessen", minLevel = 28, qlvl = 31, closedBy = { 7321 }, endNpcs = { 2430 }, xp = 2500, preTitles = { [7321] = "Soothing Turtle Bisque" }, map = 1424, x = 51.89, y = 58.68, z = 11.7, f = "e" },
-						{ t = "accept", quest = 98463, title = "Talk of the Town", npc = 2366, npcName = "Barkeep Kelly", minLevel = 28, qlvl = 33, map = 1424, x = 51.57, y = 58.57, z = 11.7, f = "e", carriedTo = "lions-road/alliance/human-solo/raceway" },
-						{ t = "buy", npc = 2381, npcName = "Micha Yance", item = 3713, itemName = "Soothing Spices", count = 4, map = 1424, x = 48.94, y = 55.03, z = 18.9, f = "e", note = "One for {npc:2430}. Save three for {area:497}." },
-					},
-				},
-				{
 					title = "Lord Grayson's message for Lieutenant Farren",
 					when = { { k = "onquest", q = { 98219 } } },
 					goals = {
@@ -12636,9 +16977,16 @@ do
 					},
 				},
 				{
+					title = "The library's letter for Dibbs",
+					when = { { k = "onquest", q = { 538 } } },
+					goals = {
+						{ t = "turnin", quest = 538, title = "Southshore", npc = 2277, npcName = "Loremaster Dibbs", map = 1424, x = 50.57, y = 57.09, z = 15.4, f = "e" },
+					},
+				},
+				{
 					title = "Tom at the docks",
 					goals = {
-						{ t = "accept", quest = 98459, title = "A Lack of Virtue", npc = 254078, npcName = "Tom \"Half-fish\" Wilson", minLevel = 18, qlvl = 21, map = 1424, x = 51.19, y = 66.45, z = 6.7, f = "e", carriedTo = "lions-road/alliance/human-solo/raceway" },
+						{ t = "accept", quest = 98459, title = "A Lack of Virtue", npc = 254078, npcName = "Tom \"Half-fish\" Wilson", minLevel = 18, qlvl = 21, map = 1424, x = 51.19, y = 66.45, z = 6.7, f = "e" },
 					},
 				},
 				{
@@ -12673,13 +17021,103 @@ do
 					},
 				},
 				{
-					title = "{zone:1453} from {area:271}",
-					when = { { k = "turnedin", neg = true, q = 1243 } },
+					title = "{area:271} market",
+					when = { { k = "level", op = ">=", n = 28 } },
+					goals = {
+						{ t = "accept", quest = 555, title = "Soothing Turtle Bisque", npc = 2430, npcName = "Chef Jessen", minLevel = 28, qlvl = 31, closedBy = { 7321 }, endNpcs = { 2430 }, xp = 2500, preTitles = { [7321] = "Soothing Turtle Bisque" }, map = 1424, x = 51.89, y = 58.68, z = 11.7, f = "e" },
+						{ t = "accept", quest = 98463, title = "Talk of the Town", npc = 2366, npcName = "Barkeep Kelly", minLevel = 28, qlvl = 33, map = 1424, x = 51.57, y = 58.57, z = 11.7, f = "e" },
+						{ t = "buy", npc = 2381, npcName = "Micha Yance", item = 3713, itemName = "Soothing Spices", count = 4, map = 1424, x = 48.94, y = 55.03, z = 18.9, f = "e", note = "One for {npc:2430}. Save three for {area:497}." },
+					},
+				},
+				{
+					title = "The letter on the way to {zone:1453}",
+					when = { { k = "level", op = "<", n = 30 }, { k = "turnedin", neg = true, q = 536 }, { k = "onquest", q = { 637 } } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "{area:271} flight master", map = 1424, x = 49.44, y = 52.1, f = "e" },
+						{ t = "fly", location = "Ironforge", node = 6, area = 1537 },
+					},
+				},
+				{
+					title = "{npc:2695} in the {object:32359}",
+					label = "late-sara",
+					when = { { k = "onquest", q = { 637 } } },
 					skipto = { { to = "river", when = { k = "level", op = ">=", n = 30 } }, { to = "river", when = { k = "turnedin", q = 536 } } },
+					goals = {
+						{ t = "turnin", quest = 637, title = "Sully Balloo's Letter", npc = 2695, npcName = "Sara Balloo", map = 1455, x = 63.5, y = 67.3, z = 502.6, f = "e" },
+						{ t = "accept", quest = 683, title = "Sara Balloo's Plea", npc = 2695, npcName = "Sara Balloo", minLevel = 25, qlvl = 30, pre = { 637 }, preTitles = { [637] = "Sully Balloo's Letter" }, map = 1455, x = 63.5, y = 67.3, z = 502.6, f = "e" },
+					},
+				},
+				{
+					title = "The king and the mason",
+					when = { { k = "onquest", q = { 683 } } },
+					goals = {
+						{ t = "turnin", quest = 683, title = "Sara Balloo's Plea", npc = 2784, npcName = "King Magni Bronzebeard", map = 1455, x = 39.09, y = 56.2, z = 505.8, f = "e" },
+						{ t = "accept", quest = 686, title = "A King's Tribute", npc = 2784, npcName = "King Magni Bronzebeard", minLevel = 25, qlvl = 30, pre = { 683 }, preTitles = { [683] = "Sara Balloo's Plea" }, map = 1455, x = 39.09, y = 56.2, z = 505.8, f = "e" },
+						{ t = "turnin", quest = 686, title = "A King's Tribute", npc = 2790, npcName = "Grand Mason Marblesten", map = 1455, x = 39.04, y = 88.05, z = 508.9, f = "e" },
+						{ t = "accept", quest = 689, title = "A King's Tribute", npc = 2790, npcName = "Grand Mason Marblesten", minLevel = 25, qlvl = 31, pre = { 686 }, preTitles = { [686] = "A King's Tribute" }, map = 1455, x = 39.04, y = 88.05, z = 508.9, f = "e" },
+					},
+				},
+				{
+					title = "{npc:4077}'s message for Castpipe",
+					when = { { k = "onquest", q = { 2931 } } },
+					goals = {
+						{ t = "turnin", quest = 2931, title = "Castpipe's Task", npc = 7950, npcName = "Master Mechanic Castpipe", map = 1455, x = 69.83, y = 48.1, z = 502, f = "e" },
+					},
+				},
+				{
+					title = "{npc:4081} at {object:171524}",
+					when = { { k = "onquest", q = { 1072 } } },
+					goals = {
+						{ t = "turnin", quest = 1072, title = "An Old Colleague", npc = 4081, npcName = "Lomac Gearstrip", map = 1455, x = 72.08, y = 51.88, z = 502, f = "e" },
+					},
+				},
+				{
+					title = "{npc:2092} before the flight",
+					when = { { k = "done", label = "late-sara" }, { k = "level", op = ">=", n = 28 }, { k = "turnedin", q = 686 }, { k = "turnedin", neg = true, q = 1179 }, { k = "onquest", neg = true, q = { 1179 } } },
+					goals = {
+						{ t = "accept", quest = 1179, title = "The Brassbolts Brothers", npc = 2092, npcName = "Pilot Longbeard", minLevel = 28, qlvl = 30, map = 1455, x = 72.73, y = 94.01, z = 502, f = "e" },
+					},
+				},
+				{
+					title = "Before the journey south",
+					note = "Check the letters from the bridge and Stonetalon before leaving {zone:1455}.",
+					when = { { k = "level", op = "<", n = 28 } },
+					goals = {
+						{ t = "level", level = 28 },
+					},
+				},
+				{
+					title = "{zone:1453} after the letter",
+					when = { { k = "zone", name = "Ironforge", area = 1537 } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "{zone:1455} flight master", map = 1455, x = 55.89, y = 47.87, f = "e" },
+						{ t = "fly", location = "Stormwind", node = 2 },
+					},
+				},
+				{
+					title = "{zone:1453} from {area:271}",
+					when = { { k = "zone", name = "Hillsbrad Foothills", area = 267 } },
 					via = true,
 					goals = {
 						{ t = "goto", text = "{area:271} flight master", map = 1424, x = 49.44, y = 52.1, f = "e" },
 						{ t = "fly", location = "Stormwind", node = 2 },
+					},
+				},
+				{
+					title = "The scroll from the logging camp",
+					when = { { k = "onquest", q = { 1075 } } },
+					goals = {
+						{ t = "turnin", quest = 1075, title = "A Scroll from Mauren", npc = 4078, npcName = "Collin Mauren", map = 1453, x = 53.02, y = 86.64, z = 105.5 },
+					},
+				},
+				{
+					title = "{npc:4984}'s message for {area:442}",
+					note = "Keep the message for your next stop in {area:442}.",
+					when = { { k = "level", op = "<", n = 28, frac = 0.45 }, { k = "turnedin", neg = true, q = 681 }, { k = "turnedin", neg = true, q = 1135 }, { k = "turnedin", neg = true, q = 3765 }, { k = "onquest", neg = true, q = { 3765 } }, { k = "turnedin", neg = true, q = 1275 }, { k = "onquest", neg = true, q = { 1275 } } },
+					goals = {
+						{ t = "accept", quest = 3765, title = "The Corruption Abroad", npc = 4984, npcName = "Argos Nightwhisper", minLevel = 18, qlvl = 24, closedBy = { 1275 }, endNpcs = { 8997 }, xp = 1450, preTitles = { [1275] = "Researching the Corruption" }, map = 1453, x = 36.24, y = 67.61, z = 92.6 },
 					},
 				},
 				{
@@ -12719,6 +17157,7 @@ do
 				{
 					title = "The missing diplomat",
 					goals = {
+						{ t = "note", text = "Finish the Keep deliveries before flying to {area:42}." },
 						{ t = "turnin", quest = 1274, title = "The Missing Diplomat", npc = 4960, npcName = "Bishop DeLavey", map = 1453, x = 80.24, y = 44.07, z = 120.9 },
 						{ t = "accept", quest = 1241, title = "The Missing Diplomat", npc = 4960, npcName = "Bishop DeLavey", minLevel = 28, qlvl = 28, pre = { 1274 }, preTitles = { [1274] = "The Missing Diplomat" }, map = 1453, x = 80.24, y = 44.07, z = 120.9 },
 						{ t = "turnin", quest = 1241, title = "The Missing Diplomat", npc = 4959, npcName = "Jorgen", map = 1453, x = 76.29, y = 85.12, z = 76 },
@@ -12728,7 +17167,43 @@ do
 					},
 				},
 				{
+					title = "Eastvale instead of the {area:42} flight",
+					when = { { k = "onquest", q = { 74 } } },
+					goals = {
+						{ t = "goto", text = "Leave {zone:1453} through the main gate", map = 1429, x = 32.33, y = 49.86, f = "e" },
+						{ t = "turnin", quest = 74, title = "The Legend of Stalvan", npc = 294, npcName = "Marshal Haggard", map = 1429, x = 84.61, y = 69.38, z = 54.1, f = "e" },
+						{ t = "accept", quest = 75, title = "The Legend of Stalvan", npc = 294, npcName = "Marshal Haggard", minLevel = 22, qlvl = 28, pre = { 74 }, preTitles = { [74] = "The Legend of Stalvan" }, map = 1429, x = 84.61, y = 69.38, z = 54.1, f = "e" },
+						{ t = "collect", quest = 75, title = "The Legend of Stalvan", item = 921, itemName = "A Faded Journal Page", count = 1, oi = 1, map = 1429, x = 85.7, y = 69.54, z = 62.3, f = "e", from = "Marshal Haggard's Chest", fromKind = "object", fromId = 1562 },
+						{ t = "turnin", quest = 75, title = "The Legend of Stalvan", npc = 294, npcName = "Marshal Haggard", map = 1429, x = 84.61, y = 69.38, z = 54.1, f = "e" },
+						{ t = "accept", quest = 78, title = "The Legend of Stalvan", npc = 294, npcName = "Marshal Haggard", minLevel = 22, qlvl = 28, pre = { 75 }, preTitles = { [75] = "The Legend of Stalvan" }, map = 1429, x = 84.61, y = 69.38, z = 54.1, f = "e" },
+					},
+				},
+				{
+					title = "Back across the river for Smitts",
+					when = { { k = "onquest", q = { 78 } } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "Cross the river south to {area:42}", map = 1429, x = 73.3, y = 89.2, f = "e" },
+						{ t = "enter", location = "Duskwood", area = 10 },
+					},
+				},
+				{
+					title = "Smitts and the town hall",
+					note = "Leave the fight at Mistmantle Manor until the return from Stranglethorn.",
+					when = { { k = "onquest", q = { 78 } } },
+					goals = {
+						{ t = "turnin", quest = 78, title = "The Legend of Stalvan", npc = 273, npcName = "Tavernkeep Smitts", map = 1431, x = 73.78, y = 44.49, z = 28.1, f = "e" },
+						{ t = "accept", quest = 79, title = "The Legend of Stalvan", npc = 273, npcName = "Tavernkeep Smitts", minLevel = 22, qlvl = 28, pre = { 78 }, preTitles = { [78] = "The Legend of Stalvan" }, map = 1431, x = 73.78, y = 44.49, z = 28.1, f = "e" },
+						{ t = "turnin", quest = 79, title = "The Legend of Stalvan", npc = 264, npcName = "Commander Althea Ebonlocke", map = 1431, x = 73.54, y = 46.82, z = 28.1, f = "e" },
+						{ t = "accept", quest = 80, title = "The Legend of Stalvan", npc = 264, npcName = "Commander Althea Ebonlocke", minLevel = 22, qlvl = 28, pre = { 79 }, preTitles = { [79] = "The Legend of Stalvan" }, map = 1431, x = 73.54, y = 46.82, z = 28.1, f = "e" },
+						{ t = "turnin", quest = 80, title = "The Legend of Stalvan", npc = 267, npcName = "Clerk Daltry", map = 1431, x = 72.54, y = 46.87, z = 30.1, f = "e" },
+						{ t = "accept", quest = 97, title = "The Legend of Stalvan", npc = 267, npcName = "Clerk Daltry", minLevel = 22, qlvl = 28, pre = { 80 }, preTitles = { [80] = "The Legend of Stalvan" }, map = 1431, x = 72.54, y = 46.87, z = 30.1, f = "e" },
+						{ t = "turnin", quest = 97, title = "The Legend of Stalvan", npc = 264, npcName = "Commander Althea Ebonlocke", map = 1431, x = 73.54, y = 46.82, z = 28.1, f = "e" },
+					},
+				},
+				{
 					title = "The flight to {area:42}",
+					when = { { k = "zone", name = "Stormwind City", area = 1519 } },
 					via = true,
 					goals = {
 						{ t = "fly", location = "Darkshire", node = 12, area = 42 },
@@ -12736,10 +17211,44 @@ do
 				},
 				{
 					title = "{npc:840}",
-					note = "Save your {area:42} hearth for the return from {area:536}.",
 					goals = {
+						{ t = "note", text = "Keep your hearth set to {area:42} for the return from {area:536}." },
 						{ t = "turnin", quest = 1243, title = "The Missing Diplomat", npc = 840, npcName = "Watcher Backus", map = 1431, x = 74.83, y = 44.22, z = 28.2, f = "e", spots = { { x = 73.36, y = 38.4, z = 23.3, r = 114, n = 1 } } },
 						{ t = "accept", quest = 1244, title = "The Missing Diplomat", npc = 840, npcName = "Watcher Backus", minLevel = 28, qlvl = 30, pre = { 1243 }, preTitles = { [1243] = "The Missing Diplomat" }, map = 1431, x = 74.83, y = 44.22, z = 28.2, f = "e", spots = { { x = 73.36, y = 38.4, z = 23.3, r = 114, n = 1 } } },
+					},
+				},
+				{
+					title = "The {npc:272273} on the ogre road",
+					note = "Look for the ghost west of the mound. If he's gone, skip the bow. Don't wait for a respawn.",
+					when = { { k = "level", op = ">=", n = 28 }, { k = "level", op = "<", n = 29 }, { k = "onquest", q = { 1244 } }, { k = "turnedin", neg = true, q = 96138 }, { k = "onquest", neg = true, q = { 96138 } } },
+					goals = {
+						{ t = "collect", npc = 272273, npcName = "Lost Watcher", item = 281142, itemName = "Merrick's Bow", count = 1, map = 1431, x = 29.42, y = 65.82, f = "e", spots = { { x = 29.42, y = 65.82, r = 85, n = 7 }, { x = 30.8, y = 60.5, r = 58, n = 9, alt = true }, { x = 33.6, y = 60.5, r = 40, n = 1, alt = true }, { x = 38.2, y = 73.1, r = 40, n = 7, alt = true }, { x = 19.5, y = 61.2, r = 47, n = 7, alt = true }, { x = 42.4, y = 66.1, r = 55, n = 8, alt = true }, { x = 16, y = 62.4, r = 46, n = 7, alt = true }, { x = 43.7, y = 71.1, r = 48, n = 6, alt = true }, { x = 45.1, y = 66.7, r = 41, n = 5, alt = true }, { x = 62.3, y = 63.4, r = 40, n = 3, alt = true }, { x = 62.8, y = 67, r = 42, n = 6, alt = true }, { x = 74.7, y = 23.4, r = 55, n = 5, alt = true }, { x = 73.9, y = 21, r = 40, n = 1, alt = true }, { x = 77.4, y = 21, r = 40, n = 3, alt = true } }, lvl = 24 },
+						{ t = "accept", quest = 96138, title = "Merrick's Bow", item = 281142, itemName = "Merrick's Bow", minLevel = 18, qlvl = 30 },
+					},
+				},
+				{
+					title = "The western edge of the ogre mound",
+					note = "Stay outside the cave. Pull ogres away from the fire weavers. Skip the camp if it won't split.",
+					when = { { k = "level", op = ">=", n = 28 }, { k = "onquest", q = { 96138 } } },
+					goals = {
+						{ t = "kill", quest = 96138, title = "Merrick's Bow", target = "Splinter Fist Taskmaster", npc = 892, count = 4, oi = 2, map = 1431, x = 33.84, y = 70.49, z = 14.9, f = "e", spots = { { x = 33.84, y = 70.49, z = 14.9, r = 42, n = 2 }, { x = 36.6, y = 72.4, z = 15.1, r = 15, n = 1, alt = true }, { x = 39.5, y = 75, z = 16.7, r = 15, n = 1, alt = true } }, lvl = 28 },
+						{ t = "kill", quest = 96138, title = "Merrick's Bow", target = "Splinter Fist Warrior", npc = 212, count = 8, oi = 1, map = 1431, x = 33.08, y = 75.21, z = 14.8, f = "e", spots = { { x = 33.08, y = 75.21, z = 14.8, r = 45, n = 3 }, { x = 36.3, y = 78.9, z = 10.7, r = 29, n = 4 }, { x = 32.6, y = 70, z = 15, r = 22, n = 4, alt = true } }, lvl = 30 },
+					},
+				},
+				{
+					title = "The hermit's path on the second visit",
+					note = "Check the ghouls along the path once. If you're short at the turnoff, skip straight to the cemetery.",
+					when = { { k = "level", op = "<", n = 29 }, { k = "onquest", q = { 133 } } },
+					goals = {
+						{ t = "collect", quest = 133, title = "Ghoulish Effigy", npc = 3, npcName = "Flesh Eater", item = 884, itemName = "Ghoul Rib", count = 7, oi = 1, map = 1431, x = 25.37, y = 39.03, f = "e", spots = { { x = 25.37, y = 39.03, r = 104, n = 6, lvl = 25 }, { x = 25.5, y = 35.2, r = 16, n = 2, lvl = 25 }, { x = 22, y = 32.6, r = 15, n = 1, lvl = 25 }, { x = 17.28, y = 33.7, r = 41, alt = true } } },
+					},
+				},
+				{
+					title = "The hermit's ribs on the way to {npc:311}",
+					when = { { k = "complete", q = 133 } },
+					goals = {
+						{ t = "turnin", quest = 133, title = "Ghoulish Effigy", npc = 289, npcName = "Abercrombie", map = 1431, x = 28.11, y = 31.46, z = 38.9, f = "e" },
+						{ t = "accept", quest = 134, title = "Ogre Thieves", npc = 289, npcName = "Abercrombie", minLevel = 20, qlvl = 30, pre = { 133 }, preTitles = { [133] = "Ghoulish Effigy" }, map = 1431, x = 28.11, y = 31.46, z = 38.9, f = "e" },
 					},
 				},
 				{
@@ -12758,6 +17267,14 @@ do
 					},
 				},
 				{
+					title = "The grave on the path to {npc:311}",
+					note = "Read the headstone as you pass the cemetery. Stay clear of {npc:522} and skip it if he is nearby.",
+					when = { { k = "level", op = ">=", n = 28 }, { k = "level", op = "<", n = 29, frac = 0.5 }, { k = "onquest", q = { 325 } }, { k = "turnedin", neg = true, q = 225 } },
+					goals = {
+						{ t = "accept", quest = 225, title = "The Weathered Grave", object = 61, objName = "A Weathered Grave", minLevel = 28, qlvl = 35, map = 1431, x = 17.73, y = 29.08, z = 50.4, f = "e" },
+					},
+				},
+				{
 					title = "{npc:311} on the way to {area:536}",
 					note = "Leave {npc:1200} for a group.",
 					when = { { k = "onquest", q = { 325 } } },
@@ -12766,8 +17283,28 @@ do
 					},
 				},
 				{
-					title = "{area:536}",
+					title = "The {npc:272284} above {area:536}",
+					note = "Look for the ghost on your way into the farm. If she's gone, skip straight to the docket.",
+					when = { { k = "level", op = "<", n = 29, frac = 0.5 }, { k = "onquest", q = { 1244 } }, { k = "turnedin", neg = true, q = 79363 }, { k = "onquest", neg = true, q = { 79363 } } },
 					goals = {
+						{ t = "collect", npc = 272284, npcName = "Lost Defender", item = 281145, itemName = "Silvia's Sword", count = 1, map = 1431, x = 21.37, y = 67.91, f = "e", spots = { { x = 21.37, y = 67.91, r = 124, n = 26 }, { x = 24.7, y = 67.2, r = 40, n = 4, alt = true }, { x = 49.2, y = 75.2, r = 53, n = 9, alt = true }, { x = 52.1, y = 73, r = 50, n = 7, alt = true }, { x = 52, y = 76, r = 40, n = 3, alt = true }, { x = 61.3, y = 71.4, r = 66, n = 11, alt = true }, { x = 64.3, y = 69.1, r = 42, n = 5, alt = true }, { x = 65.3, y = 71.7, r = 40, n = 4, alt = true }, { x = 72.9, y = 54.3, r = 51, n = 8, alt = true }, { x = 75.1, y = 52, r = 52, n = 7, alt = true }, { x = 76.5, y = 56.2, r = 52, n = 7, alt = true } }, lvl = 24 },
+						{ t = "accept", quest = 79363, title = "Silvia's Sword", item = 281145, itemName = "Silvia's Sword", minLevel = 18, qlvl = 27 },
+					},
+				},
+				{
+					title = "The farmhands around the docket",
+					note = "Pull the Defias from the edge of the farm. Move behind a wall to draw enchanters out.",
+					when = { { k = "level", op = ">=", n = 28 }, { k = "onquest", q = { 79363 } } },
+					goals = {
+						{ t = "kill", quest = 79363, title = "Silvia's Sword", target = "Defias Night Blade", npc = 909, count = 7, oi = 1, map = 1431, x = 19.93, y = 70.78, z = 28.2, f = "e", spots = { { x = 19.93, y = 70.78, z = 28.2, r = 136, n = 10 }, { x = 49, y = 76.8, z = 33, r = 42, n = 5, alt = true } }, lvl = 26 },
+						{ t = "kill", quest = 79363, title = "Silvia's Sword", target = "Defias Enchanter", npc = 910, count = 7, oi = 2, map = 1431, x = 21.27, y = 71.96, z = 27, f = "e", spots = { { x = 21.27, y = 71.96, z = 27, r = 70, n = 4 }, { x = 49.6, y = 77.4, z = 33, r = 23, n = 2, alt = true } }, lvl = 27 },
+					},
+				},
+				{
+					title = "{area:536}",
+					when = { { k = "onquest", q = { 1244 } } },
+					goals = {
+						{ t = "note", text = "Take the docket before leaving the farm." },
 						{ t = "collect", quest = 1244, title = "The Missing Diplomat", item = 5947, itemName = "Defias Docket", count = 1, oi = 1, map = 1431, x = 23.92, y = 72.07, z = 28.8, f = "e", from = "Defias Strongbox", fromKind = "object", fromId = 21052 },
 					},
 				},
@@ -12776,20 +17313,50 @@ do
 					when = { { k = "onquest", q = { 1244 } }, { k = "bound", name = "Darkshire", area = 42 }, { k = "has", n = 1, item = 6948 }, { k = "cooldown", neg = true, item = 6948 } },
 					goals = {
 						{ t = "hearth", location = "Darkshire", area = 42 },
-						{ t = "turnin", quest = 1244, title = "The Missing Diplomat", npc = 840, npcName = "Watcher Backus", map = 1431, x = 74.83, y = 44.22, z = 28.2, f = "e", spots = { { x = 73.36, y = 38.4, z = 23.3, r = 114, n = 1 } } },
 					},
 				},
 				{
 					title = "Return to {npc:840}",
-					when = { { k = "onquest", q = { 1244 } } },
 					goals = {
 						{ t = "turnin", quest = 1244, title = "The Missing Diplomat", npc = 840, npcName = "Watcher Backus", map = 1431, x = 74.83, y = 44.22, z = 28.2, f = "e", spots = { { x = 73.36, y = 38.4, z = 23.3, r = 114, n = 1 } } },
+						{ t = "accept", quest = 1245, title = "The Missing Diplomat", npc = 840, npcName = "Watcher Backus", minLevel = 28, qlvl = 30, pre = { 1244 }, preTitles = { [1244] = "The Missing Diplomat" }, map = 1431, x = 74.83, y = 44.22, z = 28.2, f = "e", spots = { { x = 73.36, y = 38.4, z = 23.3, r = 114, n = 1 } } },
 					},
 				},
 				{
-					title = "The docket for {npc:482}",
+					title = "{npc:265} if the last fangs dropped",
+					when = { { k = "complete", q = 101 } },
 					goals = {
-						{ t = "accept", quest = 1245, title = "The Missing Diplomat", npc = 840, npcName = "Watcher Backus", minLevel = 28, qlvl = 30, pre = { 1244 }, preTitles = { [1244] = "The Missing Diplomat" }, map = 1431, x = 74.83, y = 44.22, z = 28.2, f = "e", spots = { { x = 73.36, y = 38.4, z = 23.3, r = 114, n = 1 } } },
+						{ t = "turnin", quest = 101, title = "The Totem of Infliction", npc = 265, npcName = "Madame Eva", map = 1431, x = 75.79, y = 45.32, z = 28.1, f = "e" },
+					},
+				},
+				{
+					title = "The inscription for {npc:268}",
+					when = { { k = "onquest", q = { 225 } } },
+					goals = {
+						{ t = "turnin", quest = 225, title = "The Weathered Grave", npc = 268, npcName = "Sirra Von'Indi", map = 1431, x = 72.62, y = 47.62, z = 29.2, f = "e" },
+						{ t = "accept", quest = 227, title = "Morgan Ladimore", npc = 268, npcName = "Sirra Von'Indi", minLevel = 28, qlvl = 35, pre = { 225 }, preTitles = { [225] = "The Weathered Grave" }, map = 1431, x = 72.62, y = 47.62, z = 29.2, f = "e" },
+					},
+				},
+				{
+					title = "The story for Althea",
+					note = "Leave {npc:522} for a group.",
+					when = { { k = "onquest", q = { 227 } } },
+					goals = {
+						{ t = "turnin", quest = 227, title = "Morgan Ladimore", npc = 264, npcName = "Commander Althea Ebonlocke", map = 1431, x = 73.54, y = 46.82, z = 28.1, f = "e" },
+					},
+				},
+				{
+					title = "Merrick's bow for {npc:268}",
+					when = { { k = "complete", q = 96138 } },
+					goals = {
+						{ t = "turnin", quest = 96138, title = "Merrick's Bow", npc = 268, npcName = "Sirra Von'Indi", map = 1431, x = 72.62, y = 47.62, z = 29.2, f = "e" },
+					},
+				},
+				{
+					title = "Silvia's sword for {npc:268}",
+					when = { { k = "complete", q = 79363 } },
+					goals = {
+						{ t = "turnin", quest = 79363, title = "Silvia's Sword", npc = 268, npcName = "Sirra Von'Indi", map = 1431, x = 72.62, y = 47.62, z = 29.2, f = "e" },
 					},
 				},
 				{
@@ -12813,11 +17380,915 @@ do
 					},
 				},
 				{
+					title = "Menethil from {area:42}",
+					when = { { k = "turnedin", neg = true, q = 681 }, { k = "level", op = "<", n = 30, frac = 0.1 }, { k = "turnedin", neg = true, q = 1135 } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "{area:42} flight master", map = 1431, x = 77.59, y = 44.38, f = "e" },
+						{ t = "fly", location = "Menethil Harbor", node = 7, area = 150 },
+					},
+				},
+				{
+					title = "{npc:270844}'s delivery for {area:442}",
+					skipto = { { to = "dens", when = { k = "turnedin", q = 681 } }, { to = "dens", when = { k = "level", op = ">=", n = 30, frac = 0.1 } }, { to = "dens", when = { k = "turnedin", q = 1135 } } },
+					goals = {
+						{ t = "accept", quest = 98209, title = "Bloom of the Heavens", npc = 270844, npcName = "Sylessa Duskwhisper", minLevel = 22, qlvl = 29, pre = { 98208 }, preTitles = { [98208] = "Bloom of the Heavens" }, map = 1437, x = 7.92, y = 55.8, z = 11.2, f = "e" },
+					},
+				},
+				{
+					title = "The southern wreck if you arrived too early",
+					when = { { k = "level", op = ">=", n = 28 }, { k = "turnedin", q = 288 }, { k = "turnedin", neg = true, q = 289 }, { k = "onquest", neg = true, q = { 289 } } },
+					goals = {
+						{ t = "accept", quest = 289, title = "The Cursed Crew", npc = 1239, npcName = "First Mate Fitzsimmons", minLevel = 22, qlvl = 29, pre = { 288 }, preTitles = { [288] = "The Third Fleet" }, map = 1437, x = 10.9, y = 59.64, z = 10, f = "e" },
+					},
+				},
+				{
+					title = "Snellig before leaving Menethil",
+					note = "Clear sailors from shore before approaching Snellig. Avoid {npc:270589}. Skip the wreck if the crew won't split.",
+					when = { { k = "level", op = ">=", n = 28 }, { k = "onquest", q = { 289 } } },
+					goals = {
+						{ t = "collect", quest = 289, title = "The Cursed Crew", item = 3619, itemName = "Snellig's Snuffbox", count = 1, oi = 3, map = 1437, x = 13.79, y = 30.18, z = -7.2, f = "e", from = "First Mate Snellig", fromKind = "npc", fromId = 1159, fromNpcs = { { npc = 1159, npcName = "First Mate Snellig" } } },
+						{ t = "kill", quest = 289, title = "The Cursed Crew", target = "Cursed Sailor", npc = 1157, count = 13, oi = 1, map = 1437, x = 13.99, y = 30.18, z = -6, f = "e", spots = { { x = 13.91, y = 30, z = -6, r = 23, n = 6 }, { x = 15, y = 23.7, z = 4.3, r = 15, n = 1 } }, lvl = 27 },
+						{ t = "kill", quest = 289, title = "The Cursed Crew", target = "Cursed Marine", npc = 1158, count = 5, oi = 2, map = 1437, x = 13.95, y = 29.96, z = 6.9, f = "e", spots = { { x = 13.95, y = 29.96, z = 6.9, r = 56, n = 6 }, { x = 14.6, y = 24, z = -13.1, r = 38, n = 13, alt = true } }, lvl = 28 },
+					},
+				},
+				{
+					title = "Fitzsimmons before the boat",
+					when = { { k = "complete", q = 289 } },
+					goals = {
+						{ t = "turnin", quest = 289, title = "The Cursed Crew", npc = 1239, npcName = "First Mate Fitzsimmons", map = 1437, x = 10.9, y = 59.64, z = 10, f = "e" },
+					},
+				},
+				{
+					title = "The delivery for {npc:1481} at the docks",
+					when = { { k = "onquest", q = { 98459 } } },
+					goals = {
+						{ t = "turnin", quest = 98459, title = "A Lack of Virtue", npc = 1481, npcName = "Bart Tidewater", map = 1437, x = 9.41, y = 58.76, z = 8.9, f = "e", spots = { { x = 8.7, y = 58.7, z = 8, r = 39, n = 5 } } },
+					},
+				},
+				{
+					title = "The south dock for Theramore",
+					via = true,
+					goals = {
+						{ t = "note", text = "Take the southern boat. Learn the Theramore flight path before you leave the island." },
+						{ t = "goto", text = "Theramore ferry", map = 1437, x = 4.74, y = 63.76, f = "e", r = 25 },
+						{ t = "enter", location = "Dustwallow Marsh", area = 15 },
+						{ t = "goto", text = "Theramore landing", map = 1445, x = 71.73, y = 56.66, f = "e" },
+					},
+				},
+				{
+					title = "{npc:4456} on {area:513}",
+					when = { { k = "turnedin", neg = true, q = 681 } },
+					goals = {
+						{ t = "accept", quest = 1135, title = "Highperch Venom", npc = 4456, npcName = "Fiora Longears", minLevel = 25, qlvl = 30, map = 1445, x = 66.46, y = 45.15, z = 13.6, f = "e" },
+						{ t = "getfp", npc = 4321, npcName = "Baldruc", location = "Theramore", node = 32, map = 1445, x = 67.48, y = 51.3, z = 10.7, f = "e" },
+					},
+				},
+				{
+					title = "Menethil connection if you missed the northern flight path",
+					when = { { k = "taxi", neg = true, name = "Auberdine", node = 26 } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "Menethil ferry", map = 1445, x = 71.73, y = 56.66, f = "e" },
+						{ t = "enter", location = "Wetlands", area = 11 },
+						{ t = "goto", text = "Menethil landing", map = 1437, x = 4.74, y = 63.76, f = "e" },
+					},
+				},
+				{
+					title = "The ship to {area:442} if you missed the forest",
+					when = { { k = "taxi", neg = true, name = "Auberdine", node = 26 } },
+					via = true,
+					goals = {
+						{ t = "note", text = "Stay aboard at {area:271}. Get off at {area:442}." },
+						{ t = "goto", text = "{area:442} ship", map = 1437, x = 4.49, y = 56.66, f = "e" },
+						{ t = "enter", location = "Darkshore", area = 148 },
+						{ t = "goto", text = "{area:442} landing", map = 1439, x = 32.34, y = 44.13, f = "e" },
+					},
+				},
+				{
+					title = "The flight north from Theramore",
+					when = { { k = "zone", name = "Dustwallow Marsh", area = 15 } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "Theramore flight master", map = 1445, x = 67.46, y = 51.2, f = "e" },
+						{ t = "fly", location = "Auberdine", node = 26, area = 442 },
+					},
+				},
+				{
+					title = "{area:442} on the way to {area:415}",
+					goals = {
+						{ t = "getfp", npc = 3841, npcName = "Caylais Moonfeather", location = "Auberdine", node = 26, area = 442, map = 1439, x = 36.34, y = 45.58, z = 16.1, f = "e" },
+					},
+				},
+				{
+					title = "{npc:8997} on the way to {npc:3649}",
+					note = "Leave the dungeon follow-up here.",
+					when = { { k = "onquest", q = { 3765 } } },
+					goals = {
+						{ t = "turnin", quest = 3765, title = "The Corruption Abroad", npc = 8997, npcName = "Gershala Nightwhisper", map = 1439, x = 38.33, y = 43.04, z = 13.7, f = "e" },
+					},
+				},
+				{
+					title = "{npc:3649} at the north end of town",
+					when = { { k = "onquest", q = { 98209 } } },
+					goals = {
+						{ t = "turnin", quest = 98209, title = "Bloom of the Heavens", npc = 3649, npcName = "Thundris Windweaver", map = 1439, x = 37.4, y = 40.13, z = 8.3, f = "e" },
+					},
+				},
+				{
+					title = "Parchments if you left them at the tower",
+					note = "Check the camp outside the tower on the road north. Skip the parchments if the camp is empty.",
+					when = { { k = "onquest", q = { 966 } }, { k = "level", op = "<", n = 29, frac = 0.35 } },
+					goals = {
+						{ t = "collect", quest = 966, title = "The Tower of Althalaxx", npc = 2336, npcName = "Dark Strand Fanatic", item = 5348, itemName = "Worn Parchment", count = 4, oi = 1, map = 1439, x = 56.07, y = 27.37, f = "e", spots = { { x = 56.01, y = 26.91, r = 66, n = 13 } }, lvl = 17 },
+					},
+				},
+				{
+					title = "The report for {npc:3663}",
+					when = { { k = "complete", q = 966 } },
+					goals = {
+						{ t = "turnin", quest = 966, title = "The Tower of Althalaxx", npc = 3661, npcName = "Balthule Shadowstrike", map = 1439, x = 54.97, y = 24.89, z = 34.6, f = "e" },
+						{ t = "accept", quest = 967, title = "The Tower of Althalaxx", npc = 3661, npcName = "Balthule Shadowstrike", minLevel = 13, qlvl = 18, pre = { 966 }, preTitles = { [966] = "The Tower of Althalaxx" }, map = 1439, x = 54.97, y = 24.89, z = 34.6, f = "e" },
+					},
+				},
+				{
+					title = "{area:415} from the docks",
+					when = { { k = "taxi", name = "Astranaar", node = 28 } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "{area:442} flight master", map = 1439, x = 36.4, y = 45.62, f = "e" },
+						{ t = "fly", location = "Astranaar", node = 28, area = 415 },
+					},
+				},
+				{
+					title = "The road to {area:415} if you missed the flight path",
+					when = { { k = "taxi", neg = true, name = "Astranaar", node = 28 } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "{area:331} road", map = 1439, x = 43.69, y = 94.7, f = "e" },
+						{ t = "enter", location = "Ashenvale", area = 331 },
+					},
+				},
+				{
+					title = "{area:415} on the way to Silverwind",
+					when = { { k = "turnedin", neg = true, q = 681 } },
+					goals = {
+						{ t = "getfp", npc = 4267, npcName = "Daelyshia", location = "Astranaar", node = 28, area = 415, map = 1440, x = 34.41, y = 47.99, z = 106.7, f = "e" },
+					},
+				},
+				{
+					title = "{npc:3663} if you brought the report",
+					when = { { k = "onquest", q = { 967 } } },
+					goals = {
+						{ t = "turnin", quest = 967, title = "The Tower of Althalaxx", npc = 3663, npcName = "Delgren the Purifier", map = 1440, x = 26.2, y = 38.7, z = 4.8, f = "e" },
+						{ t = "accept", quest = 970, title = "The Tower of Althalaxx", npc = 3663, npcName = "Delgren the Purifier", minLevel = 13, qlvl = 21, pre = { 967 }, preTitles = { [967] = "The Tower of Althalaxx" }, map = 1440, x = 26.2, y = 38.7, z = 4.8, f = "e" },
+					},
+				},
+				{
+					title = "The soul gem if you missed the first camp",
+					note = "Take a single pass between the ruins and the road. Skip the gem if it doesn't drop.",
+					when = { { k = "onquest", q = { 970 } } },
+					goals = {
+						{ t = "collect", quest = 970, title = "The Tower of Althalaxx", npc = 3725, npcName = "Dark Strand Cultist", item = 5366, itemName = "Glowing Soul Gem", count = 1, oi = 1, map = 1440, x = 30.99, y = 30.89, f = "e", spots = { { x = 31.49, y = 30.7, r = 59, n = 4 } }, lvl = 19 },
+					},
+				},
+				{
+					title = "The gem for {npc:3663}",
+					when = { { k = "complete", q = 970 } },
+					goals = {
+						{ t = "turnin", quest = 970, title = "The Tower of Althalaxx", npc = 3663, npcName = "Delgren the Purifier", map = 1440, x = 26.2, y = 38.7, z = 4.8, f = "e" },
+						{ t = "accept", quest = 973, title = "The Tower of Althalaxx", npc = 3663, npcName = "Delgren the Purifier", minLevel = 13, qlvl = 24, pre = { 970 }, preTitles = { [970] = "The Tower of Althalaxx" }, map = 1440, x = 26.2, y = 38.7, z = 4.8, f = "e" },
+					},
+				},
+				{
+					title = "{npc:3664} on the way past the shrine",
+					note = "Take the Felslayers first. If the camp is busy, keep going.",
+					when = { { k = "onquest", q = { 973 } } },
+					goals = {
+						{ t = "collect", quest = 973, title = "The Tower of Althalaxx", npc = 3664, npcName = "Ilkrud Magthrull", item = 5533, itemName = "Ilkrud Magthrull's Tome", count = 1, oi = 1, map = 1440, x = 25.28, y = 60.69, f = "e" },
+					},
+				},
+				{
+					title = "{npc:3663} after the shrine",
+					when = { { k = "complete", q = 973 } },
+					goals = {
+						{ t = "turnin", quest = 973, title = "The Tower of Althalaxx", npc = 3663, npcName = "Delgren the Purifier", map = 1440, x = 26.2, y = 38.7, z = 4.8, f = "e" },
+						{ t = "accept", quest = 1140, title = "The Tower of Althalaxx", npc = 3663, npcName = "Delgren the Purifier", minLevel = 13, qlvl = 28, pre = { 973 }, preTitles = { [973] = "The Tower of Althalaxx" }, map = 1440, x = 26.2, y = 38.7, z = 4.8, f = "e" },
+					},
+				},
+				{
+					title = "{npc:3663} if you left the circles for later",
+					when = { { k = "turnedin", q = 973 }, { k = "turnedin", neg = true, q = 1140 }, { k = "onquest", neg = true, q = { 1140 } }, { k = "level", op = "<", n = 29, frac = 0.25 } },
+					goals = {
+						{ t = "accept", quest = 1140, title = "The Tower of Althalaxx", npc = 3663, npcName = "Delgren the Purifier", minLevel = 13, qlvl = 28, pre = { 973 }, preTitles = { [973] = "The Tower of Althalaxx" }, map = 1440, x = 26.2, y = 38.7, z = 4.8, f = "e" },
+					},
+				},
+				{
+					title = "Melyria if you missed the tome",
+					note = "Read the tome on the way back from Silverwind.",
+					when = { { k = "turnedin", neg = true, q = 1022 }, { k = "onquest", neg = true, q = { 1022 } }, { k = "level", op = "<", n = 29, frac = 0.25 } },
+					goals = {
+						{ t = "accept", quest = 1022, title = "The Howling Vale", npc = 3880, npcName = "Sentinel Melyria Frostshadow", minLevel = 25, qlvl = 30, map = 1440, x = 22.23, y = 52.98, z = 74.2, f = "e" },
+					},
+				},
+				{
+					title = "{npc:3961} in {area:415}",
+					when = { { k = "onquest", q = { 98027 } } },
+					goals = {
+						{ t = "turnin", quest = 98027, title = "Gleaming Crescent Necklace", npc = 3961, npcName = "Maliynn", map = 1440, x = 36.62, y = 49.98, z = 111.5, f = "e" },
+					},
+				},
+				{
+					title = "Teronis's shore if you still need the gem",
+					note = "Check the Saltspittles by the lake once. If the gem doesn't drop, skip ahead. Don't wait for respawns.",
+					when = { { k = "level", op = "<", n = 29 }, { k = "onquest", q = { 1023 } }, { k = "complete", neg = true, q = 1023 } },
+					goals = {
+						{ t = "collect", quest = 1023, title = "Raene's Cleansing", npc = 3742, npcName = "Saltspittle Oracle", item = 5463, itemName = "Glowing Gem", count = 1, oi = 1, map = 1440, x = 20.48, y = 43.25, f = "e", spots = { { x = 20.48, y = 43.25, r = 61, n = 4 }, { x = 20.6, y = 40.7, r = 15, n = 1 } }, lvl = 21 },
+					},
+				},
+				{
+					title = "{npc:3691}'s gem on the second visit",
+					when = { { k = "complete", q = 1023 } },
+					goals = {
+						{ t = "turnin", quest = 1023, title = "Raene's Cleansing", npc = 3691, npcName = "Raene Wolfrunner", map = 1440, x = 36.62, y = 49.58, z = 111.5, f = "e" },
+						{ t = "accept", quest = 1024, title = "Raene's Cleansing", npc = 3691, npcName = "Raene Wolfrunner", minLevel = 18, qlvl = 21, pre = { 1023 }, preTitles = { [1023] = "Raene's Cleansing" }, map = 1440, x = 36.62, y = 49.58, z = 111.5, f = "e" },
+						{ t = "accept", quest = 1025, title = "An Aggressive Defense", npc = 3691, npcName = "Raene Wolfrunner", minLevel = 18, qlvl = 24, pre = { 1023 }, preTitles = { [1023] = "Raene's Cleansing" }, map = 1440, x = 36.62, y = 49.58, z = 111.5, f = "e" },
+					},
+				},
+				{
+					title = "{npc:3845} if you missed the hermit's errands",
+					when = { { k = "level", op = "<", n = 28, frac = 0.81 }, { k = "turnedin", neg = true, q = 4581 } },
+					goals = {
+						{ t = "accept", quest = 4581, title = "Kayneth Stillwind", npc = 3845, npcName = "Shindrell Swiftfire", minLevel = 24, qlvl = 29, map = 1440, x = 34.67, y = 48.84, z = 107.2, f = "e" },
+					},
+				},
+				{
+					title = "{npc:3894} and the fallen moonstone",
+					when = { { k = "turnedin", q = 1034 }, { k = "turnedin", neg = true, q = 1035 }, { k = "level", op = ">=", n = 29 } },
+					goals = {
+						{ t = "accept", quest = 1035, title = "Fallen Sky Lake", npc = 3894, npcName = "Pelturas Whitemoon", minLevel = 20, qlvl = 30, pre = { 1034 }, preTitles = { [1034] = "The Ruins of Stardust" }, map = 1440, x = 37.37, y = 51.79, z = 109.2, f = "e" },
+					},
+				},
+				{
+					title = "{npc:3691} if you handed in the gem earlier",
+					when = { { k = "level", op = "<", n = 29 }, { k = "turnedin", q = 1023 }, { k = "turnedin", neg = true, q = 1025 }, { k = "onquest", neg = true, q = { 1025 } } },
+					goals = {
+						{ t = "accept", quest = 1025, title = "An Aggressive Defense", npc = 3691, npcName = "Raene Wolfrunner", minLevel = 18, qlvl = 24, pre = { 1023 }, preTitles = { [1023] = "Raene's Cleansing" }, map = 1440, x = 36.62, y = 49.58, z = 111.5, f = "e" },
+					},
+				},
+				{
+					title = "The Foulweald on the way to Silverwind",
+					note = "Work the edges of the camps on the road south. Skip any missing kills when you reach Silverwind.",
+					when = { { k = "onquest", q = { 1025 } }, { k = "level", op = "<", n = 29, frac = 0.1 } },
+					goals = {
+						{ t = "kill", quest = 1025, title = "An Aggressive Defense", target = "Foulweald Den Watcher", npc = 3746, count = 1, oi = 1, map = 1440, x = 49.97, y = 59.9, z = 90.8, f = "e", spots = { { x = 50.1, y = 60.2, z = 89.3, r = 15, n = 2 }, { x = 54.4, y = 61.7, z = 86.9, r = 19, n = 2 } }, lvl = 25 },
+						{ t = "kill", quest = 1025, title = "An Aggressive Defense", target = "Foulweald Ursa", npc = 3749, count = 2, oi = 2, map = 1440, x = 50.19, y = 59.63, z = 89.6, f = "e", spots = { { x = 50.2, y = 59.9, z = 89.2, r = 15, n = 2 }, { x = 54.2, y = 61.8, z = 86.4, r = 29, n = 2 } }, lvl = 25 },
+						{ t = "kill", quest = 1025, title = "An Aggressive Defense", target = "Foulweald Totemic", npc = 3750, count = 10, oi = 3, map = 1440, x = 50.65, y = 60.67, z = 86.1, f = "e", spots = { { x = 50.2, y = 61.2, z = 86.5, r = 48, n = 3 }, { x = 53.3, y = 63, z = 84.6, r = 18, n = 2 }, { x = 54, y = 64.5, z = 89.7, r = 15, n = 2 }, { x = 55.4, y = 62.7, z = 90.5, r = 20, n = 3 }, { x = 56, y = 64.9, z = 96.7, r = 15, n = 1 }, { x = 57.6, y = 64, z = 87.2, r = 15, n = 1, alt = true } }, lvl = 24 },
+						{ t = "kill", quest = 1025, title = "An Aggressive Defense", target = "Foulweald Warrior", npc = 3743, count = 12, oi = 4, map = 1440, x = 51.12, y = 60.51, z = 87.2, f = "e", spots = { { x = 51.4, y = 60.5, z = 87.6, r = 17, n = 2 }, { x = 49.8, y = 61.2, z = 87, r = 40, n = 3 }, { x = 53.5, y = 60.9, z = 88.9, r = 15, n = 1 }, { x = 53.8, y = 63.5, z = 86.4, r = 52, n = 5 }, { x = 56, y = 62.1, z = 90.7, r = 18, n = 2 }, { x = 56.7, y = 64.8, z = 86, r = 17, n = 2 } }, lvl = 24 },
+					},
+				},
+				{
+					title = "Bracers left over from the first visit",
+					note = "Take the elementals you pass on the shore. Skip any missing bracers at the refuge.",
+					when = { { k = "level", op = "<", n = 29 }, { k = "onquest", q = { 1016 } }, { k = "has", neg = true, n = 1, item = 5455 } },
+					goals = {
+						{ t = "collect", npc = 3917, npcName = "Befouled Water Elemental", item = 12220, itemName = "Intact Elemental Bracer", count = 5, map = 1440, x = 46.97, y = 70.61, f = "e", spots = { { x = 46.97, y = 70.61, r = 96, n = 5 }, { x = 45.9, y = 69.6, r = 49, n = 4, alt = true }, { x = 47.8, y = 69.1, r = 39, n = 4, alt = true }, { x = 46.8, y = 67.4, r = 24, n = 2, alt = true }, { x = 48.8, y = 72.3, r = 32, n = 2, alt = true }, { x = 49.9, y = 70.1, r = 44, n = 5, alt = true }, { x = 50.8, y = 72.1, r = 55, n = 5, alt = true }, { x = 50.9, y = 67.4, r = 15, n = 1, alt = true }, { x = 51.7, y = 70, r = 21, n = 3, alt = true }, { x = 52.1, y = 72.5, r = 15, n = 2, alt = true } }, lvl = 25 },
+					},
+				},
+				{
+					title = "Velene's scroll on the return trip",
+					when = { { k = "onquest", q = { 1016 } }, { k = "has", n = 5, item = 12220 } },
+					goals = {
+						{ t = "use", quest = 1016, title = "Elemental Bracers", item = 5456, itemName = "Divining Scroll", oi = 1, map = 1440, x = 46.97, y = 70.61, f = "e", note = "Use the scroll with all five bracers." },
+					},
+				},
+				{
+					title = "The scroll for Velene",
+					when = { { k = "complete", q = 1016 } },
+					goals = {
+						{ t = "turnin", quest = 1016, title = "Elemental Bracers", npc = 3885, npcName = "Sentinel Velene Starstrike", map = 1440, x = 49.8, y = 67.21, z = 101.9, f = "e" },
+					},
+				},
+				{
+					title = "{npc:3955} at Silverwind",
+					when = { { k = "turnedin", neg = true, q = 681 }, { k = "level", op = ">=", n = 28 }, { k = "turnedin", neg = true, q = 86757 } },
+					goals = {
+						{ t = "accept", quest = 86757, title = "Slowing the Orc Advance", npc = 3955, npcName = "Shandrina", minLevel = 25, qlvl = 30, map = 1440, x = 49.48, y = 67.09, z = 101.9, f = "e" },
+					},
+				},
+				{
+					title = "The oracle on {quest:1035}",
+					note = "Clear the lower-level trees first. Pull the oracle alone and skip the moonstone if the spot is taken.",
+					when = { { k = "onquest", q = { 1035 } }, { k = "level", op = ">=", n = 29 } },
+					goals = {
+						{ t = "collect", quest = 1035, title = "Fallen Sky Lake", npc = 3931, npcName = "Shadethicket Oracle", item = 5508, itemName = "Fallen Moonstone", count = 1, oi = 1, map = 1440, x = 66.66, y = 82.17, f = "e" },
+					},
+				},
+				{
+					title = "The scouts at the edge of the camp",
+					note = "Take the scouts on the outside. Leave the camp if you can't get a single pull.",
+					when = { { k = "level", op = ">=", n = 28 }, { k = "onquest", q = { 86757 } } },
+					goals = {
+						{ t = "collect", quest = 86757, title = "Slowing the Orc Advance", npc = 11680, npcName = "Horde Scout", item = 279507, itemName = "Curved Orcish Dagger", count = 4, oi = 2, map = 1440, x = 69.47, y = 83.68, f = "e", spots = { { x = 69.47, y = 83.68, r = 84, n = 4 }, { x = 71.6, y = 82, r = 46, n = 2, alt = true }, { x = 72, y = 79, r = 45, n = 2, alt = true }, { x = 73.5, y = 80.3, r = 45, n = 2, alt = true }, { x = 83.1, y = 62.1, r = 45, n = 1, alt = true }, { x = 87.2, y = 64.7, r = 45, n = 3, alt = true }, { x = 86, y = 62.3, r = 45, n = 2, alt = true }, { x = 84.7, y = 59.5, r = 49, n = 3, alt = true }, { x = 87.9, y = 61.9, r = 45, n = 2, alt = true }, { x = 86.9, y = 59.1, r = 62, n = 4, alt = true }, { x = 86, y = 56.5, r = 69, n = 4, alt = true }, { x = 89.6, y = 62.5, r = 45, n = 3, alt = true }, { x = 88.2, y = 57.7, r = 45, n = 1, alt = true }, { x = 87.5, y = 53.6, r = 45, n = 1, alt = true }, { x = 89.2, y = 53.7, r = 45, n = 2, alt = true }, { x = 89.2, y = 50.1, r = 45, n = 4, alt = true }, { x = 92, y = 54.2, r = 45, n = 2, alt = true } }, lvl = 28 },
+					},
+				},
+				{
+					title = "The grunts on the north side",
+					note = "Stay away from the shamans. Skip if you would have to fight a group.",
+					when = { { k = "level", op = ">=", n = 28 }, { k = "onquest", q = { 86757 } } },
+					goals = {
+						{ t = "collect", quest = 86757, title = "Slowing the Orc Advance", npc = 11682, npcName = "Horde Grunt", item = 279505, itemName = "Jagged Orcish Sword", count = 6, oi = 1, map = 1440, x = 71.71, y = 80.47, f = "e", spots = { { x = 72.34, y = 80.6, r = 39, n = 3 }, { x = 88.6, y = 57.9, r = 40, n = 2, alt = true }, { x = 89.2, y = 57.3, r = 79, n = 5, alt = true }, { x = 90.9, y = 57.8, r = 40, n = 2, alt = true } }, lvl = 30 },
+					},
+				},
+				{
+					title = "{npc:3848} at {area:2358}",
+					when = { { k = "onquest", q = { 4581 } } },
+					goals = {
+						{ t = "turnin", quest = 4581, title = "Kayneth Stillwind", npc = 3848, npcName = "Kayneth Stillwind", map = 1440, x = 85.24, y = 44.71, z = 169.2, f = "e" },
+						{ t = "accept", quest = 1011, title = "Forsaken Diseases", npc = 3848, npcName = "Kayneth Stillwind", minLevel = 24, qlvl = 29, pre = { 4581 }, preTitles = { [4581] = "Kayneth Stillwind" }, map = 1440, x = 85.24, y = 44.71, z = 169.2, f = "e", carriedTo = "lions-road/alliance/human-solo/raceway" },
+					},
+				},
+				{
+					title = "The eastern circle in {area:430}",
+					note = "Avoid {npc:10647} and Kurothel. Stay outside the nightmare portal. Skip this circle if a rare is guarding it.",
+					when = { { k = "onquest", q = { 1140 } }, { k = "level", op = ">=", n = 28 } },
+					goals = {
+						{ t = "interact", quest = 1140, title = "The Tower of Althalaxx", object = 20352, objName = "Circle of Imprisonment", oi = 2, map = 1440, x = 81.6, y = 48.57, z = 157.1, f = "e" },
+					},
+				},
+				{
+					title = "The scroll for {npc:221269} near {area:2358}",
+					note = "Stay outside the nightmare portal. Avoid {npc:10647} and Kurothel. If the satyrs are grouped around the scroll, skip it.",
+					when = { { k = "level", op = "<", n = 28, frac = 0.7 }, { k = "turnedin", q = 4581 }, { k = "turnedin", neg = true, q = 98417 } },
+					goals = {
+						{ t = "accept", quest = 98417, title = "Vengeful Trail", npc = 221269, npcName = "Maseara Autumnmoon", minLevel = 23, qlvl = 28, map = 1440, x = 86.24, y = 45.86, z = 160, f = "e" },
+						{ t = "collect", quest = 98417, title = "Vengeful Trail", item = 281014, itemName = "Vine-Wrapped Scroll", oi = 1, map = 1440, x = 81.06, y = 49.48, f = "e", from = "Kurothel's Knapsack", fromKind = "object", fromId = 673431 },
+					},
+				},
+				{
+					title = "{npc:221269} before the barrow",
+					note = "Leave the {area:429} hunt for the next visit.",
+					when = { { k = "complete", q = 98417 } },
+					goals = {
+						{ t = "turnin", quest = 98417, title = "Vengeful Trail", npc = 221269, npcName = "Maseara Autumnmoon", map = 1440, x = 86.24, y = 45.86, z = 160, f = "e" },
+					},
+				},
+				{
+					title = "The bottle outside the barrow",
+					note = "Watch for stealthed guards. Skip the bottle if you can't reach it from outside. Keep it until you return to {area:2358}.",
+					when = { { k = "onquest", q = { 1011 } }, { k = "level", op = ">=", n = 28 } },
+					goals = {
+						{ t = "collect", quest = 1011, title = "Forsaken Diseases", item = 5440, itemName = "Bottle of Disease", count = 1, oi = 1, map = 1440, x = 75.27, y = 71.8, z = 83.1, f = "e", spots = { { x = 75.27, y = 71.8, z = 83.1, r = 0 }, { x = 75.29, y = 72.22, z = 83.9, r = 0 } }, from = "Bottle of Disease", fromKind = "object", fromId = 18036, carriedTo = "lions-road/alliance/human-solo/raceway" },
+					},
+				},
+				{
+					title = "The western circle at {area:428}",
+					note = "Pull the stealthed satyrs away from the circle. Skip it if you can't get a clear path.",
+					when = { { k = "onquest", q = { 1140 } }, { k = "level", op = ">=", n = 28 } },
+					goals = {
+						{ t = "interact", quest = 1140, title = "The Tower of Althalaxx", object = 19901, objName = "Circle of Imprisonment", oi = 1, map = 1440, x = 66.62, y = 57, z = 201.5, f = "e" },
+					},
+				},
+				{
+					title = "Weapons for {npc:3955}",
+					when = { { k = "complete", q = 86757 } },
+					goals = {
+						{ t = "turnin", quest = 86757, title = "Slowing the Orc Advance", npc = 3955, npcName = "Shandrina", map = 1440, x = 49.48, y = 67.09, z = 101.9, f = "e" },
+					},
+				},
+				{
+					title = "{npc:3986}'s head for Velene",
+					when = { { k = "complete", q = 1017 } },
+					goals = {
+						{ t = "turnin", quest = 1017, title = "Mage Summoner", npc = 3885, npcName = "Sentinel Velene Starstrike", map = 1440, x = 49.8, y = 67.21, z = 101.9, f = "e" },
+					},
+				},
+				{
+					title = "{npc:3894} back in {area:415}",
+					when = { { k = "complete", q = 1035 } },
+					goals = {
+						{ t = "turnin", quest = 1035, title = "Fallen Sky Lake", npc = 3894, npcName = "Pelturas Whitemoon", map = 1440, x = 37.37, y = 51.79, z = 109.2, f = "e" },
+					},
+				},
+				{
+					title = "{npc:3691} on the way back through {area:415}",
+					when = { { k = "complete", q = 1025 } },
+					goals = {
+						{ t = "turnin", quest = 1025, title = "An Aggressive Defense", npc = 3691, npcName = "Raene Wolfrunner", map = 1440, x = 36.62, y = 49.58, z = 111.5, f = "e" },
+					},
+				},
+				{
+					title = "{npc:3916} on the way to the vale",
+					when = { { k = "onquest", q = { 1024 } } },
+					goals = {
+						{ t = "turnin", quest = 1024, title = "Raene's Cleansing", npc = 3916, npcName = "Shael'dryn", map = 1440, x = 53.54, y = 46.22, z = 208.1, f = "e" },
+					},
+				},
+				{
+					title = "{npc:3916}'s chest key",
+					when = { { k = "level", op = "<", n = 30, frac = 0.1 }, { k = "turnedin", q = 1024 }, { k = "turnedin", neg = true, q = 1026 }, { k = "onquest", neg = true, q = { 1026 } } },
+					goals = {
+						{ t = "accept", quest = 1026, title = "Raene's Cleansing", npc = 3916, npcName = "Shael'dryn", minLevel = 18, qlvl = 27, pre = { 1024 }, preTitles = { [1024] = "Raene's Cleansing" }, map = 1440, x = 53.54, y = 46.22, z = 208.1, f = "e" },
+					},
+				},
+				{
+					title = "Withered Ancients by the spring",
+					note = "Look for the key on the way to the chest. Skip it if it doesn't drop.",
+					when = { { k = "onquest", q = { 1026 } }, { k = "has", neg = true, n = 1, item = 5464 } },
+					goals = {
+						{ t = "collect", npc = 3919, npcName = "Withered Ancient", item = 5475, itemName = "Wooden Key", count = 1, map = 1440, x = 54.48, y = 34.07, f = "e", spots = { { x = 54.48, y = 34.07, r = 64, n = 4 }, { x = 58.2, y = 33.7, r = 50, n = 1, alt = true }, { x = 58.5, y = 41.9, r = 50, n = 2, alt = true } }, lvl = 27 },
+					},
+				},
+				{
+					title = "The iron shaft on the way out",
+					when = { { k = "onquest", q = { 1026 } }, { k = "has", n = 1, item = 5475 } },
+					goals = {
+						{ t = "collect", quest = 1026, title = "Raene's Cleansing", item = 5464, itemName = "Iron Shaft", count = 1, oi = 1, map = 1440, x = 54.42, y = 35.4, z = 176.3, f = "e", from = "Worn Chest", fromKind = "object", fromId = 19022 },
+					},
+				},
+				{
+					title = "The shaft at the moonwell",
+					when = { { k = "complete", q = 1026 } },
+					goals = {
+						{ t = "turnin", quest = 1026, title = "Raene's Cleansing", npc = 3916, npcName = "Shael'dryn", map = 1440, x = 53.54, y = 46.22, z = 208.1, f = "e" },
+					},
+				},
+				{
+					title = "The tome in the {area:419}",
+					note = "Take the tunnel into the vale. Pull one worgen at a time. Skip the book if the {npc:3792} is at the camp.",
+					when = { { k = "level", op = ">=", n = 28 }, { k = "level", op = "<", n = 30, frac = 0.1 }, { k = "onquest", q = { 1022 } } },
+					goals = {
+						{ t = "interact", quest = 1022, title = "The Howling Vale", object = 19027, objName = "Tome of Mel'Thandris", oi = 1, map = 1440, x = 50.49, y = 39.13, z = 217, f = "e" },
+					},
+				},
+				{
+					title = "Melyria at the {area:416}",
+					when = { { k = "complete", q = 1022 } },
+					goals = {
+						{ t = "turnin", quest = 1022, title = "The Howling Vale", npc = 3880, npcName = "Sentinel Melyria Frostshadow", map = 1440, x = 22.23, y = 52.98, z = 74.2, f = "e" },
+						{ t = "accept", quest = 1037, title = "Velinde Starsong", npc = 3880, npcName = "Sentinel Melyria Frostshadow", minLevel = 25, qlvl = 30, pre = { 1022 }, preTitles = { [1022] = "The Howling Vale" }, map = 1440, x = 22.23, y = 52.98, z = 74.2, f = "e" },
+					},
+				},
+				{
+					title = "{npc:3663} on the way back from the shrine",
+					note = "Leave the tower in {area:148} for later.",
+					when = { { k = "complete", q = 1140 } },
+					goals = {
+						{ t = "turnin", quest = 1140, title = "The Tower of Althalaxx", npc = 3663, npcName = "Delgren the Purifier", map = 1440, x = 26.2, y = 38.7, z = 4.8, f = "e" },
+					},
+				},
+				{
+					title = "Back to the {area:442} pier",
+					when = { { k = "onquest", q = { 1037 } } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "{area:415} flight master", map = 1440, x = 34.5, y = 48.02, f = "e" },
+						{ t = "fly", location = "Auberdine", node = 26, area = 442 },
+					},
+				},
+				{
+					title = "The ship at the north pier",
+					when = { { k = "onquest", q = { 1037 } } },
+					via = true,
+					goals = {
+						{ t = "note", text = "The north pier serves {area:702}." },
+						{ t = "goto", text = "Rut'theran ship", map = 1439, x = 33.31, y = 39.82, f = "e" },
+						{ t = "enter", location = "Teldrassil", area = 141 },
+					},
+				},
+				{
+					title = "The portal above the landing",
+					when = { { k = "onquest", q = { 1037 } } },
+					goals = {
+						{ t = "getfp", npc = 3838, npcName = "Vesprystus", location = "Rut'theran Village", node = 27, area = 702, map = 1438, x = 58.4, y = 94.02, z = 23.3, f = "e" },
+						{ t = "goto", text = "{object:176498}", map = 1438, x = 55.87, y = 89.34, f = "e" },
+						{ t = "enter", location = "Darnassus", area = 1657 },
+					},
+				},
+				{
+					title = "{npc:8026} in the {area:1660}",
+					when = { { k = "onquest", q = { 1037 } } },
+					goals = {
+						{ t = "turnin", quest = 1037, title = "Velinde Starsong", npc = 8026, npcName = "Thyn'tel Bladeweaver", map = 1457, x = 61.77, y = 39.18, z = 1341.5, f = "e" },
+						{ t = "accept", quest = 1038, title = "Velinde's Effects", npc = 8026, npcName = "Thyn'tel Bladeweaver", minLevel = 25, qlvl = 30, pre = { 1037 }, preTitles = { [1037] = "Velinde Starsong" }, map = 1457, x = 61.77, y = 39.18, z = 1341.5, f = "e" },
+					},
+				},
+				{
+					title = "Velinde's locker",
+					when = { { k = "onquest", q = { 1038 } } },
+					goals = {
+						{ t = "collect", quest = 1038, title = "Velinde's Effects", item = 5520, itemName = "Velinde's Journal", count = 1, oi = 1, map = 1457, x = 62.29, y = 83.29, z = 1346.6, f = "e", from = "Velinde's Locker", fromKind = "object", fromId = 19877 },
+					},
+				},
+				{
+					title = "{npc:8026}'s lead in {area:392}",
+					when = { { k = "complete", q = 1038 } },
+					goals = {
+						{ t = "turnin", quest = 1038, title = "Velinde's Effects", npc = 8026, npcName = "Thyn'tel Bladeweaver", map = 1457, x = 61.77, y = 39.18, z = 1341.5, f = "e" },
+						{ t = "accept", quest = 1039, title = "The Barrens Port", npc = 8026, npcName = "Thyn'tel Bladeweaver", minLevel = 25, qlvl = 30, pre = { 1038 }, preTitles = { [1038] = "Velinde's Effects" }, map = 1457, x = 61.77, y = 39.18, z = 1341.5, f = "e" },
+					},
+				},
+				{
+					title = "The village portal behind the bank",
+					when = { { k = "zone", name = "Darnassus", area = 1657 } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "Portal to {area:702}", map = 1457, x = 29.13, y = 41.21, f = "e" },
+						{ t = "enter", location = "Teldrassil", area = 141 },
+					},
+				},
+				{
+					title = "{area:392} from {area:702}",
+					when = { { k = "zone", name = "Teldrassil", area = 141 }, { k = "taxi", name = "Ratchet", node = 80 } },
+					via = true,
+					goals = {
+						{ t = "fly", location = "Ratchet", node = 80, area = 392 },
+					},
+				},
+				{
+					title = "Back to {area:331} without the {area:392} flight path",
+					when = { { k = "zone", name = "Teldrassil", area = 141 }, { k = "taxi", neg = true, name = "Ratchet", node = 80 } },
+					via = true,
+					goals = {
+						{ t = "fly", location = "Astranaar", node = 28, area = 415 },
+					},
+				},
+				{
+					title = "{area:392} from {area:415}",
+					when = { { k = "zone", name = "Ashenvale", area = 331 }, { k = "taxi", name = "Ratchet", node = 80 } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "{area:415} flight master", map = 1440, x = 34.5, y = 48.02, f = "e" },
+						{ t = "fly", location = "Ratchet", node = 80, area = 392 },
+					},
+				},
+				{
+					title = "The pass for first-time visitors",
+					when = { { k = "taxi", neg = true, name = "Ratchet", node = 80 } },
+					via = true,
+					goals = {
+						{ t = "note", text = "Take the gap east of the guarded road. Stay off the road through Mor'shan." },
+						{ t = "goto", text = "Pass into the {area:17}", map = 1440, x = 68.63, y = 86.25, f = "e" },
+						{ t = "enter", location = "The Barrens", area = 17 },
+					},
+				},
+				{
+					title = "The {area:392} flight path",
+					note = "Cut east before the Crossroads. Stay outside the Horde town.",
+					when = { { k = "taxi", neg = true, name = "Ratchet", node = 80 } },
+					goals = {
+						{ t = "getfp", npc = 16227, npcName = "Bragok", location = "Ratchet", node = 80, area = 392, map = 1413, x = 63.08, y = 37.16, z = 11.8, f = "e" },
+					},
+				},
+				{
+					title = "{npc:3453} at the pier",
+					when = { { k = "onquest", q = { 1039 } } },
+					goals = {
+						{ t = "turnin", quest = 1039, title = "The Barrens Port", npc = 3453, npcName = "Wharfmaster Dizzywig", map = 1413, x = 63.35, y = 38.45, z = 5.2, f = "e" },
+						{ t = "accept", quest = 1040, title = "Passage to Booty Bay", npc = 3453, npcName = "Wharfmaster Dizzywig", minLevel = 25, qlvl = 30, pre = { 1039 }, preTitles = { [1039] = "The Barrens Port" }, map = 1413, x = 63.35, y = 38.45, z = 5.2, f = "e" },
+					},
+				},
+				{
+					title = "South to the {area:485}",
+					via = true,
+					goals = {
+						{ t = "note", text = "Stay east of the Crossroads and {area:378}. Take the lift down without attacking the guards." },
+						{ t = "goto", text = "{area:485}", map = 1413, x = 44.15, y = 91.23, f = "e" },
+						{ t = "enter", location = "Thousand Needles", area = 400 },
+					},
+				},
+				{
+					title = "Lonebrow at the foot of the lift",
+					when = { { k = "turnedin", neg = true, q = 681 }, { k = "level", op = ">=", n = 29 }, { k = "turnedin", neg = true, q = 1100 } },
+					goals = {
+						{ t = "collect", item = 5791, itemName = "Henrig Lonebrow's Journal", count = 1, map = 1441, x = 31.29, y = 28.05, f = "e", from = "Henrig Lonebrow's Journal", fromKind = "object", fromId = 19861 },
+						{ t = "accept", quest = 1100, title = "Lonebrow's Journal", item = 5791, itemName = "Henrig Lonebrow's Journal", minLevel = 29, qlvl = 34 },
+					},
+				},
+				{
+					title = "{npc:4048} at the west end of the canyon",
+					when = { { k = "onquest", q = { 1059 } } },
+					goals = {
+						{ t = "turnin", quest = 1059, title = "Reclaiming the Charred Vale", npc = 4048, npcName = "Falfindel Waywarder", map = 1441, x = 8.1, y = 19, z = -41.6, f = "e", spots = { { x = 7.84, y = 18.4, z = -41.6, r = 21, n = 1 } } },
+					},
+				},
+				{
+					title = "Lonebrow's journal for {npc:4048}",
+					when = { { k = "onquest", q = { 1100 } } },
+					goals = {
+						{ t = "turnin", quest = 1100, title = "Lonebrow's Journal", npc = 4048, npcName = "Falfindel Waywarder", map = 1441, x = 8.1, y = 19, z = -41.6, f = "e", spots = { { x = 7.84, y = 18.4, z = -41.6, r = 21, n = 1 } } },
+					},
+				},
+				{
+					title = "{area:489} at the {area:357} border",
+					via = true,
+					goals = {
+						{ t = "goto", text = "{area:357} road", map = 1441, x = 7.98, y = 10.93, f = "e" },
+						{ t = "enter", location = "Feralas", area = 357 },
+					},
+				},
+				{
+					title = "{npc:11826} by the flight master",
+					when = { { k = "turnedin", neg = true, q = 681 } },
+					goals = {
+						{ t = "getfp", npc = 4319, npcName = "Thyssiana", location = "Thalanaar", node = 31, area = 489, map = 1444, x = 89.5, y = 45.85, z = -40.1, f = "e" },
+						{ t = "accept", quest = 98155, title = "Pristine Pesterhide Pelts", npc = 11826, npcName = "Kristy Grant", minLevel = 24, qlvl = 29, map = 1444, x = 89.42, y = 45.99, z = -37.6, f = "e" },
+					},
+				},
+				{
+					title = "The trail back into {area:400}",
+					via = true,
+					goals = {
+						{ t = "goto", text = "{area:400} road", map = 1444, x = 89.1, y = 41.14, f = "e" },
+						{ t = "enter", location = "Thousand Needles", area = 400 },
+					},
+				},
+				{
+					title = "Snarlers on the way to {area:482}",
+					note = "Loot the snarlers as you head south. Skip any missing pelts if the trail is clear.",
+					when = { { k = "onquest", q = { 98155 } } },
+					goals = {
+						{ t = "collect", npc = 4249, npcName = "Pesterhide Snarler", item = 279472, itemName = "Pristine Pesterhide Pelt", count = 5, map = 1441, x = 11.7, y = 24.99, f = "e", spots = { { x = 11.7, y = 24.99, r = 97, n = 1 }, { x = 15.7, y = 30.8, r = 64, n = 1, alt = true }, { x = 11.5, y = 15.7, r = 64, n = 3, alt = true }, { x = 17.7, y = 19.9, r = 64, n = 1, alt = true }, { x = 13.4, y = 12.9, r = 64, n = 3, alt = true }, { x = 20.2, y = 33.8, r = 68, n = 3, alt = true }, { x = 9.6, y = 9.3, r = 64, n = 1, alt = true }, { x = 53.2, y = 46.7, r = 64, n = 1, alt = true }, { x = 53.9, y = 54.6, r = 64, n = 1, alt = true }, { x = 58.7, y = 49.2, r = 64, n = 1, alt = true }, { x = 59.8, y = 56.1, r = 70, n = 4, alt = true }, { x = 64, y = 48.4, r = 88, n = 3, alt = true }, { x = 64.3, y = 54.6, r = 64, n = 2, alt = true }, { x = 63.2, y = 60.4, r = 64, n = 2, alt = true }, { x = 66.3, y = 50.8, r = 64, n = 4, alt = true }, { x = 67.9, y = 57.5, r = 64, n = 1, alt = true }, { x = 67.3, y = 62, r = 64, n = 2, alt = true } }, lvl = 29 },
+					},
+				},
+				{
+					title = "The lower ledges at {area:482}",
+					note = "Pull single wyverns from the edge. Leave the patriarchs alone.",
+					when = { { k = "onquest", q = { 1135 } } },
+					goals = {
+						{ t = "collect", quest = 1135, title = "Highperch Venom", npc = 4107, npcName = "Highperch Wyvern", item = 5809, itemName = "Highperch Venom Sac", count = 10, oi = 1, map = 1441, x = 10.34, y = 35.67, f = "e", spots = { { x = 10.34, y = 35.67, r = 82, n = 5 }, { x = 11, y = 39.1, r = 52, n = 3 }, { x = 11.2, y = 32.3, r = 43, n = 2 }, { x = 13.7, y = 38.3, r = 43, n = 3, alt = true }, { x = 16.2, y = 41.2, r = 43, n = 2, alt = true }, { x = 17.9, y = 42.2, r = 43, n = 2, alt = true } }, lvl = 29 },
+					},
+				},
+				{
+					title = "Back to {area:489}",
+					via = true,
+					goals = {
+						{ t = "goto", text = "{area:357} road", map = 1441, x = 7.98, y = 10.93, f = "e" },
+						{ t = "enter", location = "Feralas", area = 357 },
+					},
+				},
+				{
+					title = "Pelts for {npc:11826}",
+					when = { { k = "complete", q = 98155 } },
+					goals = {
+						{ t = "turnin", quest = 98155, title = "Pristine Pesterhide Pelts", npc = 11826, npcName = "Kristy Grant", map = 1444, x = 89.42, y = 45.99, z = -37.6, f = "e" },
+						{ t = "accept", quest = 98156, title = "Packaged Pristine Pelts", npc = 11826, npcName = "Kristy Grant", minLevel = 24, qlvl = 29, pre = { 98155 }, preTitles = { [98155] = "Pristine Pesterhide Pelts" }, map = 1444, x = 89.42, y = 45.99, z = -37.6, f = "e" },
+					},
+				},
+				{
+					title = "Back into the canyon",
+					when = { { k = "level", op = ">=", n = 28 }, { k = "level", op = "<", n = 29, frac = 0.8 } },
+					via = true,
+					goals = {
+						{ t = "note", text = "Follow the road east through the canyon. Stay south of {area:484}." },
+						{ t = "goto", text = "{area:400} road", map = 1444, x = 89.1, y = 41.14, f = "e" },
+						{ t = "enter", location = "Thousand Needles", area = 400 },
+					},
+				},
+				{
+					title = "The northern end of the track",
+					note = "Pick up rocket parts around the stands. Stay north of the track for shells and basilisks.",
+					when = { { k = "level", op = ">=", n = 28 }, { k = "level", op = "<", n = 29, frac = 0.8 } },
+					goals = {
+						{ t = "accept", quest = 1105, title = "Hardened Shells", npc = 4453, npcName = "Wizzle Brassbolts", minLevel = 28, qlvl = 30, map = 1441, x = 78.14, y = 77.12, z = -58.7, f = "e" },
+						{ t = "accept", quest = 1110, title = "Rocket Car Parts", npc = 4452, npcName = "Kravel Koalbeard", minLevel = 28, qlvl = 31, map = 1441, x = 77.79, y = 77.27, z = -58.7, f = "e" },
+						{ t = "accept", quest = 5762, title = "Hemet Nesingwary", npc = 4452, npcName = "Kravel Koalbeard", minLevel = 28, qlvl = 31, map = 1441, x = 77.79, y = 77.27, z = -58.7, f = "e" },
+						{ t = "accept", quest = 1175, title = "A Bump in the Road", npc = 4629, npcName = "Trackmaster Zherin", minLevel = 28, qlvl = 33, map = 1441, x = 81.63, y = 77.95, z = -58.7, f = "e", carriedTo = "lions-road/alliance/human-solo/raceway" },
+					},
+				},
+				{
+					title = "{npc:2092}'s message",
+					when = { { k = "onquest", q = { 1105 } }, { k = "onquest", q = { 1179 } } },
+					goals = {
+						{ t = "turnin", quest = 1179, title = "The Brassbolts Brothers", npc = 4453, npcName = "Wizzle Brassbolts", map = 1441, x = 78.14, y = 77.12, z = -58.7, f = "e" },
+					},
+				},
+				{
+					title = "Rocket parts first if you're below 29",
+					note = "Pick up wreckage along the edge. Stay clear of the basilisks until 29.",
+					when = { { k = "onquest", q = { 1110 } }, { k = "level", op = "<", n = 29 } },
+					goals = {
+						{ t = "collect", quest = 1110, title = "Rocket Car Parts", item = 5798, itemName = "Rocket Car Parts", count = 30, oi = 1, map = 1441, x = 74.12, y = 63.69, z = -58.7, f = "e", spots = { { x = 74.12, y = 63.69, z = -58.7, r = 41, n = 6 }, { x = 74.1, y = 63.64, z = -58.7, r = 15, n = 6 }, { x = 72.3, y = 62.8, z = -59.8, r = 40, n = 6 }, { x = 73.9, y = 60.2, z = -58.7, r = 41, n = 18 }, { x = 70.7, y = 63.9, z = -58.4, r = 40, n = 14 }, { x = 70.9, y = 66.4, z = -58.7, r = 40, n = 12 }, { x = 72.4, y = 69.1, z = -58.7, r = 40, n = 18 }, { x = 70.1, y = 60.3, z = -58.5, r = 51, n = 30 }, { x = 72.9, y = 56.9, z = -58.7, r = 45, n = 14 }, { x = 70.7, y = 57.1, z = -58.5, r = 40, n = 24 }, { x = 75.3, y = 55.2, z = -58.7, r = 41, n = 24 }, { x = 71.8, y = 72.1, z = -58.7, r = 40, n = 12 }, { x = 79.5, y = 59.1, z = -60.1, r = 40, n = 6 }, { x = 71.7, y = 74.5, z = -58.7, r = 40, n = 12 }, { x = 78.8, y = 55.1, z = -58.7, r = 44, n = 11, alt = true }, { x = 77.6, y = 53, r = 40, n = 8, alt = true }, { x = 80.6, y = 55.7, z = -58.7, r = 45, n = 9, alt = true }, { x = 82.9, y = 64.7, r = 40, n = 2, alt = true }, { x = 72.3, y = 76.8, z = -58.7, r = 40, n = 6, alt = true }, { x = 82.9, y = 55.9, r = 40, n = 6, alt = true }, { x = 70.8, y = 78.2, z = -58.7, r = 40, n = 24, alt = true }, { x = 72.1, y = 80.4, z = -58.7, r = 40, n = 12, alt = true }, { x = 86, y = 61.9, z = -60.1, r = 54, n = 12, alt = true }, { x = 86, y = 58.5, r = 40, n = 8, alt = true }, { x = 86.7, y = 69.7, z = -58.7, r = 40, n = 8, alt = true }, { x = 87.5, y = 65.8, z = -58.7, r = 52, n = 18, alt = true }, { x = 87.8, y = 61.9, r = 40, n = 4, alt = true }, { x = 87.2, y = 71.7, z = -58.7, r = 40, n = 12, alt = true }, { x = 77.5, y = 84.6, z = -58.8, r = 40, n = 17, alt = true }, { x = 88.3, y = 67.2, z = -58.7, r = 70, n = 14, alt = true }, { x = 87.2, y = 74.6, z = -58.7, r = 51, n = 24, alt = true }, { x = 76.8, y = 86.2, z = -58.7, r = 53, n = 19, alt = true }, { x = 79.6, y = 86.7, z = -58.7, r = 43, n = 18, alt = true }, { x = 88.1, y = 77.2, z = -58.7, r = 40, n = 18, alt = true }, { x = 82.5, y = 86.9, z = -58.7, r = 56, n = 26, alt = true }, { x = 77.3, y = 90, z = -58.7, r = 51, n = 17, alt = true }, { x = 88.2, y = 80.4, z = -58.7, r = 40, n = 12, alt = true }, { x = 80.7, y = 89.1, z = -58.7, r = 40, n = 6, alt = true }, { x = 82.3, y = 90, r = 40, n = 2, alt = true } }, from = "Rocket Car Rubble", fromKind = "object", fromId = 19868 },
+					},
+				},
+				{
+					title = "The parts for {npc:4452} before the hunt",
+					when = { { k = "level", op = "<", n = 29 }, { k = "complete", q = 1110 } },
+					goals = {
+						{ t = "turnin", quest = 1110, title = "Rocket Car Parts", npc = 4452, npcName = "Kravel Koalbeard", map = 1441, x = 77.79, y = 77.27, z = -58.7, f = "e" },
+					},
+				},
+				{
+					title = "Parts on the way to the tortoises",
+					when = { { k = "onquest", q = { 1110 } } },
+					along = "northernparts",
+					goals = {
+						{ t = "collect", item = 5798, itemName = "Rocket Car Parts", count = 30 },
+					},
+				},
+				{
+					title = "Turtle meat while you hunt for shells",
+					when = { { k = "onquest", q = { 555 } }, { k = "onquest", q = { 1105 } } },
+					along = "northernparts",
+					goals = {
+						{ t = "collect", item = 3712, itemName = "Turtle Meat", count = 10 },
+					},
+				},
+				{
+					title = "Basilisks among the tortoises",
+					when = { { k = "level", op = ">=", n = 29 }, { k = "onquest", q = { 1175 } } },
+					along = "northbasilisks",
+					goals = {
+						{ t = "kill", quest = 1175, title = "A Bump in the Road", target = "Saltstone Basilisk", npc = 4147, count = 10, oi = 1, map = 1441, x = 75.35, y = 61.47, z = -58.7, f = "e", spots = { { x = 75.35, y = 61.47, z = -58.7, r = 99, n = 2 }, { x = 77.4, y = 59.3, z = -59.7, r = 55, n = 4 }, { x = 77.6, y = 64.9, z = -62.8, r = 52, n = 1 }, { x = 74.4, y = 56.1, z = -58.7, r = 85, n = 5 }, { x = 76.3, y = 53.3, z = -58.6, r = 52, n = 2 }, { x = 71.1, y = 66.9, z = -58.6, r = 52, n = 4 }, { x = 68.7, y = 61.9, z = -53.6, r = 52, n = 1 }, { x = 80.6, y = 64.2, z = -60.5, r = 52, n = 1, alt = true } }, lvl = 31, carriedTo = "lions-road/alliance/human-solo/raceway" },
+					},
+				},
+				{
+					title = "Tortoises north of the stands",
+					note = "Take meat and shells as you cross the flats. Leave missing shells for the return trip. Avoid crystalhides and gazers.",
+					when = { { k = "level", op = ">=", n = 29 }, { k = "onquest", q = { 1105 } } },
+					goals = {
+						{ t = "collect", quest = 1105, title = "Hardened Shells", npc = 4142, npcName = "Sparkleshell Tortoise", item = 5795, itemName = "Hardened Tortoise Shell", count = 9, oi = 1, map = 1441, x = 75.38, y = 63.11, f = "e", spots = { { x = 75.38, y = 63.11, r = 84, n = 3, lvl = 31 }, { x = 76.2, y = 58.6, r = 54, n = 1, lvl = 31 }, { x = 73.7, y = 57.4, r = 54, n = 2, lvl = 31 }, { x = 76.5, y = 53.8, r = 65, n = 3, lvl = 31 }, { x = 82.6, y = 54.6, r = 80, n = 7, lvl = 31 }, { x = 72.7, y = 68.7, r = 54, n = 1, alt = true, lvl = 31 }, { x = 69.8, y = 65.6, r = 66, n = 3, alt = true, lvl = 31 }, { x = 71.9, y = 55.5, r = 54, n = 2, alt = true, lvl = 31 }, { x = 71.98, y = 78, r = 93, alt = true }, { x = 76.86, y = 83.49, r = 31, alt = true }, { x = 87.39, y = 74.8, r = 137, alt = true }, { x = 81.83, y = 87.23, r = 72, alt = true }, { x = 72.89, y = 89.01, r = 64, alt = true } } },
+					},
+				},
+				{
+					title = "The last saltstone basilisks",
+					label = "northbasilisks",
+					when = { { k = "level", op = ">=", n = 29 }, { k = "onquest", q = { 1175 } } },
+					goals = {
+						{ t = "kill", quest = 1175, title = "A Bump in the Road", target = "Saltstone Basilisk", npc = 4147, count = 10, oi = 1, map = 1441, x = 75.35, y = 61.47, z = -58.7, f = "e", spots = { { x = 75.35, y = 61.47, z = -58.7, r = 99, n = 2 }, { x = 77.4, y = 59.3, z = -59.7, r = 55, n = 4 }, { x = 77.6, y = 64.9, z = -62.8, r = 52, n = 1 }, { x = 74.4, y = 56.1, z = -58.7, r = 85, n = 5 }, { x = 76.3, y = 53.3, z = -58.6, r = 52, n = 2 }, { x = 71.1, y = 66.9, z = -58.6, r = 52, n = 4 }, { x = 68.7, y = 61.9, z = -53.6, r = 52, n = 1 }, { x = 80.6, y = 64.2, z = -60.5, r = 52, n = 1, alt = true } }, lvl = 31, carriedTo = "lions-road/alliance/human-solo/raceway" },
+					},
+				},
+				{
+					title = "Rocket parts on the way back",
+					note = "Check the wreckage across the northern flats. Skip any missing parts when you reach the stands.",
+					label = "northernparts",
+					when = { { k = "onquest", q = { 1110 } } },
+					goals = {
+						{ t = "collect", quest = 1110, title = "Rocket Car Parts", item = 5798, itemName = "Rocket Car Parts", count = 30, oi = 1, map = 1441, x = 74.12, y = 63.69, z = -58.7, f = "e", spots = { { x = 74.12, y = 63.69, z = -58.7, r = 41, n = 6 }, { x = 74.1, y = 63.64, z = -58.7, r = 15, n = 6 }, { x = 72.3, y = 62.8, z = -59.8, r = 40, n = 6 }, { x = 73.9, y = 60.2, z = -58.7, r = 41, n = 18 }, { x = 70.7, y = 63.9, z = -58.4, r = 40, n = 14 }, { x = 70.9, y = 66.4, z = -58.7, r = 40, n = 12 }, { x = 72.4, y = 69.1, z = -58.7, r = 40, n = 18 }, { x = 70.1, y = 60.3, z = -58.5, r = 51, n = 30 }, { x = 72.9, y = 56.9, z = -58.7, r = 45, n = 14 }, { x = 70.7, y = 57.1, z = -58.5, r = 40, n = 24 }, { x = 75.3, y = 55.2, z = -58.7, r = 41, n = 24 }, { x = 71.8, y = 72.1, z = -58.7, r = 40, n = 12 }, { x = 79.5, y = 59.1, z = -60.1, r = 40, n = 6 }, { x = 71.7, y = 74.5, z = -58.7, r = 40, n = 12 }, { x = 78.8, y = 55.1, z = -58.7, r = 44, n = 11, alt = true }, { x = 77.6, y = 53, r = 40, n = 8, alt = true }, { x = 80.6, y = 55.7, z = -58.7, r = 45, n = 9, alt = true }, { x = 82.9, y = 64.7, r = 40, n = 2, alt = true }, { x = 72.3, y = 76.8, z = -58.7, r = 40, n = 6, alt = true }, { x = 82.9, y = 55.9, r = 40, n = 6, alt = true }, { x = 70.8, y = 78.2, z = -58.7, r = 40, n = 24, alt = true }, { x = 72.1, y = 80.4, z = -58.7, r = 40, n = 12, alt = true }, { x = 86, y = 61.9, z = -60.1, r = 54, n = 12, alt = true }, { x = 86, y = 58.5, r = 40, n = 8, alt = true }, { x = 86.7, y = 69.7, z = -58.7, r = 40, n = 8, alt = true }, { x = 87.5, y = 65.8, z = -58.7, r = 52, n = 18, alt = true }, { x = 87.8, y = 61.9, r = 40, n = 4, alt = true }, { x = 87.2, y = 71.7, z = -58.7, r = 40, n = 12, alt = true }, { x = 77.5, y = 84.6, z = -58.8, r = 40, n = 17, alt = true }, { x = 88.3, y = 67.2, z = -58.7, r = 70, n = 14, alt = true }, { x = 87.2, y = 74.6, z = -58.7, r = 51, n = 24, alt = true }, { x = 76.8, y = 86.2, z = -58.7, r = 53, n = 19, alt = true }, { x = 79.6, y = 86.7, z = -58.7, r = 43, n = 18, alt = true }, { x = 88.1, y = 77.2, z = -58.7, r = 40, n = 18, alt = true }, { x = 82.5, y = 86.9, z = -58.7, r = 56, n = 26, alt = true }, { x = 77.3, y = 90, z = -58.7, r = 51, n = 17, alt = true }, { x = 88.2, y = 80.4, z = -58.7, r = 40, n = 12, alt = true }, { x = 80.7, y = 89.1, z = -58.7, r = 40, n = 6, alt = true }, { x = 82.3, y = 90, r = 40, n = 2, alt = true } }, from = "Rocket Car Rubble", fromKind = "object", fromId = 19868 },
+					},
+				},
+				{
+					title = "Shells for {npc:4453}",
+					when = { { k = "level", op = ">=", n = 29 }, { k = "complete", q = 1105 } },
+					goals = {
+						{ t = "turnin", quest = 1105, title = "Hardened Shells", npc = 4453, npcName = "Wizzle Brassbolts", map = 1441, x = 78.14, y = 77.12, z = -58.7, f = "e" },
+					},
+				},
+				{
+					title = "Rocket parts for {npc:4452}",
+					when = { { k = "complete", q = 1110 } },
+					goals = {
+						{ t = "turnin", quest = 1110, title = "Rocket Car Parts", npc = 4452, npcName = "Kravel Koalbeard", map = 1441, x = 77.79, y = 77.27, z = -58.7, f = "e" },
+					},
+				},
+				{
+					title = "The pass to {area:976}",
+					when = { { k = "onquest", q = { 1175 } } },
+					via = true,
+					goals = {
+						{ t = "note", text = "Follow the west edge south to the pass. Stay away from the Saltstone Gazers." },
+						{ t = "goto", text = "{area:440} pass", map = 1441, x = 74.24, y = 93.62, f = "e" },
+						{ t = "enter", location = "Tanaris", area = 440 },
+					},
+				},
+				{
+					title = "{area:976} and the flight back to {npc:4456}",
+					when = { { k = "onquest", q = { 1175 } } },
+					goals = {
+						{ t = "getfp", npc = 7823, npcName = "Bera Stonehammer", location = "Gadgetzan", node = 39, area = 976, map = 1446, x = 51.01, y = 29.34, z = 8.5, f = "e" },
+						{ t = "fly", location = "Theramore", node = 32 },
+					},
+				},
+				{
+					title = "{area:489} to Theramore if you left the Flats for later",
+					when = { { k = "zone", name = "Feralas", area = 357 } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "{area:489} flight master", map = 1444, x = 89.46, y = 45.87, f = "e" },
+						{ t = "fly", location = "Theramore", node = 32 },
+					},
+				},
+				{
+					title = "{area:482} venom for {npc:4456}",
+					when = { { k = "complete", q = 1135 } },
+					goals = {
+						{ t = "turnin", quest = 1135, title = "Highperch Venom", npc = 4456, npcName = "Fiora Longears", map = 1445, x = 66.46, y = 45.15, z = 13.6, f = "e" },
+					},
+				},
+				{
+					title = "{area:392} for the {area:35} ship",
+					when = { { k = "onquest", q = { 1040 } } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "Theramore flight master", map = 1445, x = 67.46, y = 51.2, f = "e" },
+						{ t = "fly", location = "Ratchet", node = 80, area = 392 },
+					},
+				},
+				{
+					title = "The boat for the caravan",
+					when = { { k = "onquest", q = { 1040 } } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "{area:35} boat", map = 1413, x = 63.8, y = 38.75, f = "e" },
+						{ t = "note", text = "Leave the ship at {area:35}." },
+						{ t = "enter", location = "Stranglethorn Vale", area = 33 },
+						{ t = "goto", text = "{area:35} landing", map = 1434, x = 25.67, y = 73.08, f = "e" },
+					},
+				},
+				{
+					title = "Ruzzgot near the landing",
+					when = { { k = "onquest", q = { 1040 } } },
+					goals = {
+						{ t = "turnin", quest = 1040, title = "Passage to Booty Bay", npc = 3945, npcName = "Caravaneer Ruzzgot", map = 1434, x = 27.37, y = 74.08, z = 8.6, f = "e" },
+						{ t = "accept", quest = 1041, title = "The Caravan Road", npc = 3945, npcName = "Caravaneer Ruzzgot", minLevel = 25, qlvl = 30, pre = { 1040 }, preTitles = { [1040] = "Passage to Booty Bay" }, map = 1434, x = 27.37, y = 74.08, z = 8.6, f = "e" },
+					},
+				},
+				{
+					title = "{npc:2366}'s message",
+					when = { { k = "onquest", q = { 1041 } }, { k = "onquest", q = { 98463 } } },
+					goals = {
+						{ t = "turnin", quest = 98463, title = "Talk of the Town", npc = 2832, npcName = "Nixxrax Fillamug", map = 1434, x = 27.04, y = 77.17, z = 15.2, f = "e" },
+					},
+				},
+				{
+					title = "The caravan stop in {area:35}",
+					when = { { k = "onquest", q = { 1041 } } },
+					goals = {
+						{ t = "getfp", npc = 2859, npcName = "Gyll", location = "Booty Bay", node = 19, area = 35, map = 1434, x = 27.53, y = 77.79, z = 36.5, f = "e" },
+					},
+				},
+				{
+					title = "The camp and the river north of {area:35}",
+					when = { { k = "onquest", q = { 1041 } }, { k = "level", op = "<", n = 29, frac = 0.7 } },
+					goals = {
+						{ t = "accept", quest = 201, title = "Investigate the Camp", npc = 773, npcName = "Krazek", minLevel = 28, qlvl = 32, map = 1434, x = 26.95, y = 77.21, z = 26.4, f = "e" },
+						{ t = "accept", quest = 575, title = "Supply and Demand", npc = 2495, npcName = "Drizzlik", minLevel = 26, qlvl = 31, map = 1434, x = 28.29, y = 77.59, z = 25.5, f = "e" },
+					},
+				},
+				{
+					title = "Hearth from the caravan",
+					when = { { k = "onquest", q = { 1041 } }, { k = "bound", name = "Darkshire", area = 42 }, { k = "has", n = 1, item = 6948 }, { k = "cooldown", neg = true, item = 6948 } },
+					goals = {
+						{ t = "hearth", location = "Darkshire", area = 42 },
+					},
+				},
+				{
+					title = "{area:35} to {area:42}",
+					when = { { k = "zone", name = "Stranglethorn Vale", area = 33 }, { k = "onquest", q = { 1041 } } },
+					via = true,
+					goals = {
+						{ t = "fly", location = "Darkshire", node = 12, area = 42 },
+					},
+				},
+				{
+					title = "{npc:267} at the town hall",
+					when = { { k = "onquest", q = { 1041 } } },
+					goals = {
+						{ t = "turnin", quest = 1041, title = "The Caravan Road", npc = 267, npcName = "Clerk Daltry", map = 1431, x = 72.54, y = 46.87, z = 30.1, f = "e" },
+						{ t = "accept", quest = 1042, title = "The Carevin Family", npc = 267, npcName = "Clerk Daltry", minLevel = 25, qlvl = 30, pre = { 1041 }, preTitles = { [1041] = "The Caravan Road" }, map = 1431, x = 72.54, y = 46.87, z = 30.1, f = "e" },
+					},
+				},
+				{
+					title = "The caravan's trail to the Carevin house",
+					note = "Leave the cave investigation until you're ready for the higher-level worgen.",
+					when = { { k = "onquest", q = { 1042 } } },
+					goals = {
+						{ t = "turnin", quest = 1042, title = "The Carevin Family", npc = 661, npcName = "Jonathan Carevin", map = 1431, x = 75.32, y = 49.02, z = 28.5, f = "e" },
+					},
+				},
+				{
+					title = "Hearth after the wyverns",
+					when = { { k = "zone", name = "Dustwallow Marsh", area = 15 }, { k = "bound", name = "Darkshire", area = 42 }, { k = "has", n = 1, item = 6948 }, { k = "cooldown", neg = true, item = 6948 } },
+					goals = {
+						{ t = "hearth", location = "Darkshire", area = 42 },
+					},
+				},
+				{
+					title = "The ferry back to Menethil",
+					when = { { k = "zone", name = "Dustwallow Marsh", area = 15 } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "Menethil ferry", map = 1445, x = 71.73, y = 56.66, f = "e" },
+						{ t = "enter", location = "Wetlands", area = 11 },
+						{ t = "goto", text = "Menethil landing", map = 1437, x = 4.74, y = 63.76, f = "e" },
+					},
+				},
+				{
+					title = "The flight to {area:42} from Menethil",
+					when = { { k = "zone", name = "Wetlands", area = 11 } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "Menethil flight master", map = 1437, x = 9.52, y = 59.66, f = "e" },
+						{ t = "fly", location = "Darkshire", node = 12, area = 42 },
+					},
+				},
+				{
 					title = "Before the southern dens",
-					note = "Stay near the road and take single dark runners or shadow weavers. Avoid Fenros. Leave the dens until 29.",
+					note = "Turn in any letters for the clerk or the mayor before the worgen dens. Avoid Fenros.",
+					label = "dens",
 					when = { { k = "level", op = "<", n = 29 } },
 					goals = {
-						{ t = "level", npcName = "Nightbane Dark Runner", level = 29, grind = 205, map = 1431, x = 67.59, y = 45.86, z = 52.7, f = "e", spots = { { x = 66.8, y = 47, z = 48.4, r = 48, n = 4 }, { x = 64, y = 51.1, z = 49.6, r = 40, n = 6 }, { x = 60.9, y = 42.3, z = 52, r = 59, n = 6 }, { x = 60.8, y = 39.8, z = 50.1, r = 42, n = 5 }, { x = 63.9, y = 40.9, z = 44.1, r = 40, n = 1 }, { x = 65.6, y = 68, z = 76.9, r = 52, n = 10 }, { x = 62.4, y = 74.5, z = 60.5, r = 60, n = 13 }, { x = 66.2, y = 76.2, z = 65.4, r = 41, n = 8 } }, spread = true, lvl = 29 },
+						{ t = "level", level = 29 },
 					},
 				},
 				{
@@ -12845,7 +18316,233 @@ do
 					},
 				},
 				{
+					title = "The trail to the expedition",
+					when = { { k = "turnedin", neg = true, q = 681 }, { k = "level", op = ">=", n = 29 }, { k = "level", op = "<", n = 30, frac = 0.15 }, { k = "turnedin", neg = true, q = 190 } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "Road to {area:33}", map = 1431, x = 44.5, y = 87.51, f = "e" },
+						{ t = "enter", location = "Stranglethorn Vale", area = 33 },
+					},
+				},
+				{
+					title = "{npc:716} and Hemet by the river",
+					skipto = { { to = "citybound", when = { k = "turnedin", q = 681 } }, { to = "citybound", when = { k = "level", op = ">=", n = 30, frac = 0.15 } }, { to = "citybound", when = { k = "turnedin", q = 190 } }, { to = "citybound", when = { k = "level", op = "<", n = 29 } } },
+					goals = {
+						{ t = "accept", quest = 583, title = "Welcome to the Jungle", npc = 716, npcName = "Barnil Stonepot", minLevel = 28, qlvl = 30, map = 1434, x = 35.66, y = 10.53, z = 11.1, f = "e" },
+						{ t = "turnin", quest = 583, title = "Welcome to the Jungle", npc = 715, npcName = "Hemet Nesingwary", map = 1434, x = 35.66, y = 10.81, z = 11, f = "e" },
+					},
+				},
+				{
+					title = "{npc:4452}'s introduction to Hemet",
+					when = { { k = "onquest", q = { 5762 } } },
+					goals = {
+						{ t = "turnin", quest = 5762, title = "Hemet Nesingwary", npc = 715, npcName = "Hemet Nesingwary", map = 1434, x = 35.66, y = 10.81, z = 11, f = "e" },
+					},
+				},
+				{
+					title = "The investigation at the tents",
+					when = { { k = "onquest", q = { 201 } } },
+					goals = {
+						{ t = "complete", quest = 201, title = "Investigate the Camp", map = 1434, x = 35.65, y = 10.59, f = "e", objs = { { text = "Locate the hunters' camp", count = 1 } } },
+					},
+				},
+				{
+					title = "The first tiger hunt",
+					when = { { k = "turnedin", q = 583 }, { k = "turnedin", neg = true, q = 185 } },
+					goals = {
+						{ t = "accept", quest = 185, title = "Tiger Mastery", npc = 717, npcName = "Ajeck Rouack", minLevel = 28, qlvl = 31, pre = { 583 }, preTitles = { [583] = "Welcome to the Jungle" }, map = 1434, x = 35.62, y = 10.62, z = 11.2, f = "e" },
+					},
+				},
+				{
+					title = "The first panther hunt",
+					when = { { k = "turnedin", q = 583 }, { k = "turnedin", neg = true, q = 190 } },
+					goals = {
+						{ t = "accept", quest = 190, title = "Panther Mastery", npc = 718, npcName = "Sir S. J. Erlgadin", minLevel = 28, qlvl = 31, pre = { 583 }, preTitles = { [583] = "Welcome to the Jungle" }, map = 1434, x = 35.55, y = 10.55, z = 11.1, f = "e" },
+					},
+				},
+				{
+					title = "The river by Nesingwary's camp",
+					when = { { k = "level", op = ">=", n = 29 }, { k = "onquest", q = { 575 } } },
+					goals = {
+						{ t = "collect", quest = 575, title = "Supply and Demand", npc = 1150, npcName = "River Crocolisk", item = 4053, itemName = "Large River Crocolisk Skin", count = 2, oi = 1, map = 1434, x = 34.04, y = 9.62, f = "e", spots = { { x = 34.34, y = 9.2, r = 95, n = 3 }, { x = 38.5, y = 11.1, r = 109, n = 3, alt = true }, { x = 40.6, y = 13.6, r = 69, n = 4, alt = true } }, lvl = 31 },
+					},
+				},
+				{
+					title = "Young tigers west of camp",
+					note = "Stay near the river and take young tigers. Leave the adult cats alone.",
+					when = { { k = "level", op = ">=", n = 29 }, { k = "onquest", q = { 185 } } },
+					goals = {
+						{ t = "kill", quest = 185, title = "Tiger Mastery", target = "Young Stranglethorn Tiger", npc = 681, count = 10, oi = 1, map = 1434, x = 33.57, y = 11.15, z = 15.2, f = "e", spots = { { x = 33.57, y = 11.15, z = 15.2, r = 147, n = 6, lvl = 31 }, { x = 34.7, y = 12.7, z = 15.9, r = 72, n = 9, lvl = 31 }, { x = 37.2, y = 11.4, z = 17.1, r = 42, n = 1, lvl = 31 }, { x = 37, y = 14.1, z = 8.5, r = 77, n = 5, lvl = 31 }, { x = 31, y = 8, z = 19, r = 42, n = 2, alt = true, lvl = 31 }, { x = 35.9, y = 7.3, r = 21, alt = true }, { x = 37.21, y = 8.3, r = 19, alt = true }, { x = 34.9, y = 17, z = 30.6, r = 42, n = 2, alt = true, lvl = 31 }, { x = 38.9, y = 14.4, z = 15.9, r = 42, n = 3, alt = true, lvl = 31 }, { x = 39.2, y = 7.1, r = 42, n = 2, alt = true, lvl = 31 }, { x = 40.5, y = 8.8, z = 38, r = 52, n = 3, alt = true, lvl = 31 } } },
+					},
+				},
+				{
+					title = "Young panthers east of camp",
+					note = "Hunt along the riverbank. Turn back before Kurzen's compound.",
+					when = { { k = "level", op = ">=", n = 29 }, { k = "onquest", q = { 190 } } },
+					goals = {
+						{ t = "kill", quest = 190, title = "Panther Mastery", target = "Young Panther", npc = 683, count = 10, oi = 1, map = 1434, x = 38.29, y = 13.45, z = 42.4, f = "e", spots = { { x = 38.29, y = 13.45, z = 42.4, r = 111, n = 3 }, { x = 40.5, y = 11.4, z = 14.9, r = 45, n = 1 }, { x = 41.5, y = 13.1, z = 19, r = 45, n = 3 }, { x = 42.7, y = 13, z = 17.2, r = 45, n = 3 }, { x = 42.2, y = 10.2, z = 21.1, r = 53, n = 4 }, { x = 41.3, y = 8.1, z = 38.2, r = 45, n = 1 }, { x = 37.3, y = 8.3, z = 41.1, r = 45, n = 1 }, { x = 36.1, y = 7.2, z = 32.7, r = 45, n = 1 }, { x = 35.1, y = 14.6, z = 30.6, r = 45, n = 2, alt = true }, { x = 39.2, y = 7.3, z = 45.4, r = 45, n = 2, alt = true } }, spread = true, lvl = 31 },
+					},
+				},
+				{
+					title = "{npc:717} at the expedition",
+					when = { { k = "complete", q = 185 } },
+					goals = {
+						{ t = "turnin", quest = 185, title = "Tiger Mastery", npc = 717, npcName = "Ajeck Rouack", map = 1434, x = 35.62, y = 10.62, z = 11.2, f = "e" },
+					},
+				},
+				{
+					title = "{npc:718} by the tents",
+					when = { { k = "complete", q = 190 } },
+					goals = {
+						{ t = "turnin", quest = 190, title = "Panther Mastery", npc = 718, npcName = "Sir S. J. Erlgadin", map = 1434, x = 35.55, y = 10.55, z = 11.1, f = "e" },
+					},
+				},
+				{
+					title = "Hearth from the expedition",
+					when = { { k = "bound", name = "Darkshire", area = 42 }, { k = "has", n = 1, item = 6948 }, { k = "cooldown", neg = true, item = 6948 } },
+					goals = {
+						{ t = "hearth", location = "Darkshire", area = 42 },
+					},
+				},
+				{
+					title = "The north road if your hearth is down",
+					when = { { k = "zone", name = "Stranglethorn Vale", area = 33 } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "Road to {area:42}", map = 1434, x = 40.81, y = 4.19, f = "e" },
+						{ t = "enter", location = "Duskwood", area = 10 },
+					},
+				},
+				{
+					title = "The {area:35} flight with both errands",
+					when = { { k = "level", op = "<", n = 29, frac = 0.8 }, { k = "complete", q = 201 }, { k = "complete", q = 575 }, { k = "taxi", name = "Booty Bay", node = 19 } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "{area:42} flight master", map = 1431, x = 77.59, y = 44.38, f = "e" },
+						{ t = "fly", location = "Booty Bay", node = 19, area = 35 },
+					},
+				},
+				{
+					title = "Both expedition reports in {area:35}",
+					label = "earlybay",
+					when = { { k = "level", op = "<", n = 29, frac = 0.8 }, { k = "complete", q = 201 }, { k = "complete", q = 575 }, { k = "taxi", name = "Booty Bay", node = 19 } },
+					goals = {
+						{ t = "turnin", quest = 575, title = "Supply and Demand", npc = 2495, npcName = "Drizzlik", map = 1434, x = 28.29, y = 77.59, z = 25.5, f = "e" },
+						{ t = "turnin", quest = 201, title = "Investigate the Camp", npc = 773, npcName = "Krazek", map = 1434, x = 26.95, y = 77.21, z = 26.4, f = "e" },
+					},
+				},
+				{
+					title = "{zone:1453} from {area:35}",
+					when = { { k = "zone", name = "Stranglethorn Vale", area = 33 }, { k = "done", label = "earlybay" } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "{area:35} flight master", map = 1434, x = 27.53, y = 77.67, f = "e" },
+						{ t = "fly", location = "Stormwind", node = 2 },
+					},
+				},
+				{
+					title = "The flight back from {area:42}",
+					label = "citybound",
+					when = { { k = "done", neg = true, label = "earlybay" }, { k = "onquest", q = { 1245 } } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "{area:42} flight master", map = 1431, x = 77.59, y = 44.38, f = "e" },
+						{ t = "fly", location = "Stormwind", node = 2 },
+					},
+				},
+				{
+					title = "{npc:11826}'s package for Kimberly",
+					when = { { k = "onquest", q = { 98156 } } },
+					goals = {
+						{ t = "turnin", quest = 98156, title = "Packaged Pristine Pelts", npc = 11827, npcName = "Kimberly Grant", map = 1453, x = 37.78, y = 64.8, z = 90 },
+					},
+				},
+				{
+					title = "The docket for {npc:482}",
+					when = { { k = "onquest", q = { 1245 } } },
+					goals = {
+						{ t = "turnin", quest = 1245, title = "The Missing Diplomat", npc = 482, npcName = "Elling Trias", map = 1453, x = 66.03, y = 74.1, z = 101.2 },
+					},
+				},
+				{
+					title = "The lead in {object:2100}",
+					when = { { k = "turnedin", q = 1245 }, { k = "turnedin", neg = true, q = 1447 } },
+					goals = {
+						{ t = "accept", quest = 1246, title = "The Missing Diplomat", npc = 482, npcName = "Elling Trias", minLevel = 28, qlvl = 31, pre = { 1245 }, preTitles = { [1245] = "The Missing Diplomat" }, map = 1453, x = 66.03, y = 74.1, z = 101.2 },
+						{ t = "turnin", quest = 1246, title = "The Missing Diplomat", npc = 4961, npcName = "Dashel Stonefist", map = 1453, x = 74.26, y = 59.17, z = 99.3 },
+						{ t = "accept", quest = 1447, title = "The Missing Diplomat", npc = 4961, npcName = "Dashel Stonefist", minLevel = 28, qlvl = 31, pre = { 1246 }, preTitles = { [1246] = "The Missing Diplomat" }, map = 1453, x = 74.26, y = 59.17, z = 99.3 },
+					},
+				},
+				{
+					title = "{npc:4961} in {object:2100}",
+					when = { { k = "onquest", q = { 1447 } } },
+					goals = {
+						{ t = "kill", quest = 1447, title = "The Missing Diplomat", target = "Dashel Stonefist", npc = 4961, npcFaction = "A", oi = 1, map = 1453, x = 74.26, y = 59.17, z = 99.3 },
+						{ t = "turnin", quest = 1447, title = "The Missing Diplomat", npc = 4961, npcName = "Dashel Stonefist", map = 1453, x = 74.26, y = 59.17, z = 99.3 },
+						{ t = "accept", quest = 1247, title = "The Missing Diplomat", npc = 4961, npcName = "Dashel Stonefist", minLevel = 28, qlvl = 31, pre = { 1447 }, preTitles = { [1447] = "The Missing Diplomat" }, map = 1453, x = 74.26, y = 59.17, z = 99.3 },
+					},
+				},
+				{
+					title = "{npc:482} at the cheese shop",
+					when = { { k = "onquest", q = { 1247 } } },
+					goals = {
+						{ t = "turnin", quest = 1247, title = "The Missing Diplomat", npc = 482, npcName = "Elling Trias", map = 1453, x = 66.03, y = 74.1, z = 101.2 },
+					},
+				},
+				{
+					title = "{npc:482}'s lead in Menethil",
+					when = { { k = "turnedin", q = 1247 }, { k = "turnedin", neg = true, q = 1248 }, { k = "onquest", neg = true, q = { 1248 } } },
+					goals = {
+						{ t = "accept", quest = 1248, title = "The Missing Diplomat", npc = 482, npcName = "Elling Trias", minLevel = 28, qlvl = 33, pre = { 1247 }, preTitles = { [1247] = "The Missing Diplomat" }, map = 1453, x = 66.03, y = 74.1, z = 101.2, carriedTo = "lions-road/alliance/human-solo/raceway" },
+					},
+				},
+				{
+					title = "{area:320} if you missed the courier",
+					when = { { k = "level", op = ">=", n = 29 }, { k = "level", op = "<", n = 29, frac = 0.91 }, { k = "turnedin", neg = true, q = 647 }, { k = "onquest", neg = true, q = { 647 } } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "{zone:1453} flight master", map = 1453, x = 66.3, y = 62.67, f = "e" },
+						{ t = "fly", location = "Refuge Pointe", node = 16, area = 320 },
+					},
+				},
+				{
+					title = "MacKreel if you crossed before level 28",
+					note = "Go straight back to {area:320} for the flight. Skip the jump if the ledge looks unsafe.",
+					when = { { k = "level", op = ">=", n = 29 }, { k = "level", op = "<", n = 29, frac = 0.91 }, { k = "turnedin", neg = true, q = 647 }, { k = "onquest", neg = true, q = { 647 } } },
+					goals = {
+						{ t = "note", text = "Check that you can fly to {area:271} before starting the 15-minute delivery." },
+						{ t = "accept", quest = 647, title = "MacKreel's Moonshine", npc = 2696, npcName = "Foggy MacKreel", minLevel = 28, qlvl = 30, map = 1417, x = 43.24, y = 92.64, z = 74.9, f = "e" },
+					},
+				},
+				{
+					title = "The flight with the moonshine",
+					when = { { k = "onquest", q = { 647 } } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "{area:320} flight master", map = 1417, x = 45.79, y = 46.13, f = "e" },
+						{ t = "fly", location = "Southshore", node = 14, area = 271 },
+					},
+				},
+				{
+					title = "Bilger by the inn",
+					when = { { k = "onquest", q = { 647 } } },
+					goals = {
+						{ t = "note", text = "Hand in the moonshine before going down to the river. If the timer ran out, abandon the delivery." },
+						{ t = "turnin", quest = 647, title = "MacKreel's Moonshine", npc = 2705, npcName = "Brewmeister Bilger", map = 1424, x = 52.13, y = 58.74, z = 4.5, f = "e" },
+					},
+				},
+				{
+					title = "The flight north from {zone:1453}",
+					when = { { k = "zone", name = "Stormwind City", area = 1519 } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "{zone:1453} flight master", map = 1453, x = 66.3, y = 62.67, f = "e" },
+						{ t = "fly", location = "Southshore", node = 14, area = 271 },
+					},
+				},
+				{
 					title = "Return to {area:271} from {area:42}",
+					when = { { k = "zone", name = "Duskwood", area = 10 } },
 					via = true,
 					goals = {
 						{ t = "goto", text = "{area:42} flight master", map = 1431, x = 77.59, y = 44.38, f = "e" },
@@ -12853,12 +18550,21 @@ do
 					},
 				},
 				{
+					title = "The market if you arrived before level 28",
+					label = "river",
+					when = { { k = "onquest", neg = true, q = { 555 } }, { k = "turnedin", neg = true, q = 555 } },
+					goals = {
+						{ t = "accept", quest = 555, title = "Soothing Turtle Bisque", npc = 2430, npcName = "Chef Jessen", minLevel = 28, qlvl = 31, closedBy = { 7321 }, endNpcs = { 2430 }, xp = 2500, preTitles = { [7321] = "Soothing Turtle Bisque" }, map = 1424, x = 51.89, y = 58.68, z = 11.7, f = "e" },
+						{ t = "accept", quest = 98463, title = "Talk of the Town", npc = 2366, npcName = "Barkeep Kelly", minLevel = 28, qlvl = 33, map = 1424, x = 51.57, y = 58.57, z = 11.7, f = "e", carriedTo = "lions-road/alliance/human-solo/raceway" },
+						{ t = "buy", npc = 2381, npcName = "Micha Yance", item = 3713, itemName = "Soothing Spices", count = 4, map = 1424, x = 48.94, y = 55.03, z = 18.9, f = "e", note = "One for the bisque and three for the manor." },
+					},
+				},
+				{
 					title = "The river turtles",
 					note = "Walk north along the river. Pull lone Snapjaws. Leave if you reach the bridge without all ten pieces.",
-					label = "river",
 					when = { { k = "level", op = ">=", n = 29 }, { k = "onquest", q = { 555 } } },
 					goals = {
-						{ t = "collect", quest = 555, title = "Soothing Turtle Bisque", item = 3712, itemName = "Turtle Meat", count = 10, oi = 1, map = 1424, x = 63.84, y = 35.58, f = "e", spots = { { x = 65.9, y = 37.8, z = 33.5, r = 80, n = 3, lvl = 31 }, { x = 68.1, y = 28.9, z = 36.5, r = 71, n = 3, lvl = 31 }, { x = 68.4, y = 18.2, z = 36.1, r = 103, n = 4, lvl = 31 }, { x = 76.08, y = 3.34, z = 34.8, r = 145 }, { x = 59.2, y = 45, z = 5.5, r = 93, n = 3, lvl = 31 }, { x = 56.1, y = 53.9, z = 6.5, r = 72, n = 3, lvl = 31 }, { x = 50.45, y = 58.59, r = 15 } }, spread = true, fromNpcs = { { npc = 2408, npcName = "Snapjaw" } } },
+						{ t = "collect", quest = 555, title = "Soothing Turtle Bisque", item = 3712, itemName = "Turtle Meat", count = 10, oi = 1, map = 1424, x = 55.94, y = 53.95, z = 6.5, f = "e", spots = { { x = 56.1, y = 53.9, z = 6.5, r = 72, n = 3, lvl = 31 }, { x = 50.45, y = 58.59, r = 15 }, { x = 59.2, y = 45, z = 5.5, r = 93, n = 3, lvl = 31 }, { x = 65.9, y = 37.8, z = 33.5, r = 80, n = 3, lvl = 31 }, { x = 68.1, y = 28.9, z = 36.5, r = 71, n = 3, lvl = 31 }, { x = 68.4, y = 18.2, z = 36.1, r = 103, n = 4, lvl = 31 }, { x = 76.08, y = 3.34, z = 34.8, r = 145 } }, spread = true, fromNpcs = { { npc = 2408, npcName = "Snapjaw" } } },
 					},
 				},
 				{
@@ -12869,18 +18575,26 @@ do
 					},
 				},
 				{
-					title = "Before the {area:295}",
-					note = "Hunt Torn Fin Muckdwellers and Coastrunners west of the Tidehunters. For a change, hunt lions and gnolls east of {area:271}. Leave the level 31-32 camps until 30.",
-					when = { { k = "level", op = "<", n = 30 } },
+					title = "Lieutenant Farren's first orders",
+					when = { { k = "level", op = ">=", n = 29 }, { k = "turnedin", neg = true, q = 536 }, { k = "onquest", neg = true, q = { 536 } } },
 					goals = {
-						{ t = "level", npcName = "Torn Fin Muckdweller", level = 30, grind = 2374, map = 1424, x = 33.06, y = 70.01, z = 8, f = "e", spots = { { x = 32.9, y = 72.1, z = 0.5, r = 45, n = 5 }, { x = 29.3, y = 73.3, z = 1.3, r = 49, n = 3 }, { x = 25.5, y = 71.1, z = 1.2, r = 24, n = 3 }, { x = 25.1, y = 73.2, z = -5.2, r = 55, n = 3 }, { x = 24, y = 65, z = 5.8, r = 33, n = 4 }, { x = 20.8, y = 65.7, z = -10.8, r = 26, n = 2 } }, lvl = 29 },
+						{ t = "accept", quest = 536, title = "Down the Coast", npc = 2228, npcName = "Lieutenant Farren Orinelle", minLevel = 25, qlvl = 30, crumbs = { 98219 }, preTitles = { [98219] = "The Shamed Lieutenant" }, map = 1424, x = 51.46, y = 58.39, z = 11.7, f = "e" },
 					},
 				},
 				{
-					title = "Lieutenant Farren's first orders",
-					when = { { k = "level", op = ">=", n = 30 }, { k = "turnedin", neg = true, q = 536 }, { k = "onquest", neg = true, q = { 536 } } },
+					title = "Oracles at the west end of {area:271}",
+					note = "Pull lone oracles from the beach. Leave the tidehunters until 30.",
+					when = { { k = "level", op = ">=", n = 29 }, { k = "level", op = "<", n = 30 }, { k = "onquest", q = { 536 } } },
 					goals = {
-						{ t = "accept", quest = 536, title = "Down the Coast", npc = 2228, npcName = "Lieutenant Farren Orinelle", minLevel = 25, qlvl = 30, crumbs = { 98219 }, preTitles = { [98219] = "The Shamed Lieutenant" }, map = 1424, x = 51.46, y = 58.39, z = 11.7, f = "e" },
+						{ t = "kill", quest = 536, title = "Down the Coast", target = "Torn Fin Oracle", npc = 2376, count = 10, oi = 2, map = 1424, x = 47.15, y = 68.34, z = -5.6, f = "e", spots = { { x = 47.15, y = 68.34, z = -5.6, r = 140, n = 9 }, { x = 41.2, y = 69.6, z = 1.9, r = 50, n = 4 }, { x = 46.3, y = 63, z = 11.4, r = 15, n = 1, alt = true }, { x = 38, y = 72.8, z = -8.3, r = 15, n = 1, alt = true }, { x = 36.6, y = 68, z = 1.5, r = 47, n = 5, alt = true } }, lvl = 31 },
+					},
+				},
+				{
+					title = "Before the {area:295}",
+					note = "Check {npc:2430} for a ready hand-in. Leave the tidehunters until 30.",
+					when = { { k = "level", op = "<", n = 30 } },
+					goals = {
+						{ t = "level", level = 30 },
 					},
 				},
 				{
@@ -12902,7 +18616,7 @@ do
 				},
 				{
 					title = "Torn Fin murlocs",
-					note = "Any Torn Fin counts. If the camp is crowded, the weaker murlocs farther west also drop heads.",
+					note = "Work west along the beach. Any Torn Fin counts. Leave missing heads for the next trip through {area:271}.",
 					when = { { k = "level", op = ">=", n = 30 }, { k = "onquest", q = { 559 } } },
 					goals = {
 						{ t = "collect", quest = 559, title = "Farren's Proof", npc = 2376, npcName = "Torn Fin Oracle", item = 3716, itemName = "Murloc Head", count = 10, oi = 1, map = 1424, x = 47.15, y = 68.34, f = "e", spots = { { x = 47.15, y = 68.34, r = 140, n = 9 }, { x = 46.3, y = 63, r = 15, n = 1 }, { x = 41.2, y = 69.6, r = 50, n = 4 }, { x = 38, y = 72.8, r = 15, n = 1 }, { x = 36.6, y = 68, r = 47, n = 5 } }, lvl = 31 },
@@ -12959,9 +18673,17 @@ do
 					},
 				},
 				{
+					title = "Granite while you're still at {area:271}",
+					note = "Check the walls at the mouth of the yeti cave. Pull one yeti at a time. If the entrance is crowded, leave the rest for Alterac.",
+					when = { { k = "turnedin", neg = true, q = 681 }, { k = "onquest", neg = true, q = { 681 } }, { k = "level", op = ">=", n = 30 }, { k = "onquest", q = { 689 } } },
+					goals = {
+						{ t = "collect", quest = 689, title = "A King's Tribute", item = 4521, itemName = "Alterac Granite", count = 5, oi = 1, map = 1424, x = 43.05, y = 32.91, z = 44.2, f = "e", spots = { { x = 43.05, y = 32.91, z = 44.2, r = 0 }, { x = 43.14, y = 27.96, z = 74, r = 0 }, { x = 43.54, y = 30.19, z = 46.4, r = 0 }, { x = 43.85, y = 31.42, z = 64.4, r = 0 }, { x = 45.16, y = 28.29, z = 48.7, r = 0 }, { x = 45.21, y = 25.2, z = 53.2, r = 0 } }, from = "Alterac Granite", fromKind = "object", fromId = 2714 },
+					},
+				},
+				{
 					title = "{npc:2711}",
 					goals = {
-						{ t = "accept", quest = 659, title = "Hints of a New Plague?", npc = 2711, npcName = "Phin Odelic", minLevel = 30, qlvl = 33, map = 1424, x = 50.35, y = 59.05, z = 10.1, f = "e", carriedTo = "lions-road/alliance/human-solo/arathi-cove" },
+						{ t = "accept", quest = 659, title = "Hints of a New Plague?", npc = 2711, npcName = "Phin Odelic", minLevel = 30, qlvl = 33, map = 1424, x = 50.35, y = 59.05, z = 10.1, f = "e", carriedTo = "lions-road/alliance/human-solo/raceway" },
 					},
 				},
 				{
@@ -13001,6 +18723,7 @@ do
 				},
 				{
 					title = "{npc:2695}",
+					when = { { k = "onquest", q = { 637 } } },
 					goals = {
 						{ t = "turnin", quest = 637, title = "Sully Balloo's Letter", npc = 2695, npcName = "Sara Balloo", map = 1455, x = 63.5, y = 67.3, z = 502.6, f = "e" },
 						{ t = "accept", quest = 683, title = "Sara Balloo's Plea", npc = 2695, npcName = "Sara Balloo", minLevel = 25, qlvl = 30, pre = { 637 }, preTitles = { [637] = "Sully Balloo's Letter" }, map = 1455, x = 63.5, y = 67.3, z = 502.6, f = "e" },
@@ -13011,6 +18734,29 @@ do
 					when = { { k = "onquest", q = { 514 } } },
 					goals = {
 						{ t = "turnin", quest = 514, title = "Letter to Stormpike", npc = 1356, npcName = "Prospector Stormpike", map = 1455, x = 74.64, y = 11.74, z = 503.5, f = "e" },
+					},
+				},
+				{
+					title = "{npc:7950} on the later visit",
+					when = { { k = "onquest", q = { 2931 } } },
+					goals = {
+						{ t = "turnin", quest = 2931, title = "Castpipe's Task", npc = 7950, npcName = "Master Mechanic Castpipe", map = 1455, x = 69.83, y = 48.1, z = 502, f = "e" },
+					},
+				},
+				{
+					title = "{npc:4077}'s colleague on the later visit",
+					when = { { k = "onquest", q = { 1072 } } },
+					goals = {
+						{ t = "turnin", quest = 1072, title = "An Old Colleague", npc = 4081, npcName = "Lomac Gearstrip", map = 1455, x = 72.08, y = 51.88, z = 502, f = "e" },
+					},
+				},
+				{
+					title = "{npc:2790} if you brought the granite",
+					when = { { k = "complete", q = 689 } },
+					goals = {
+						{ t = "turnin", quest = 689, title = "A King's Tribute", npc = 2790, npcName = "Grand Mason Marblesten", map = 1455, x = 39.04, y = 88.05, z = 508.9, f = "e" },
+						{ t = "accept", quest = 700, title = "A King's Tribute", npc = 2790, npcName = "Grand Mason Marblesten", minLevel = 25, qlvl = 31, pre = { 689 }, preTitles = { [689] = "A King's Tribute" }, map = 1455, x = 39.04, y = 88.05, z = 508.9, f = "e" },
+						{ t = "turnin", quest = 700, title = "A King's Tribute", npc = 2784, npcName = "King Magni Bronzebeard", map = 1455, x = 39.09, y = 56.2, z = 505.8, f = "e" },
 					},
 				},
 				{
@@ -13042,6 +18788,7 @@ do
 				},
 				{
 					title = "King Magni and {npc:2790}",
+					when = { { k = "onquest", q = { 683 } } },
 					goals = {
 						{ t = "turnin", quest = 683, title = "Sara Balloo's Plea", npc = 2784, npcName = "King Magni Bronzebeard", map = 1455, x = 39.09, y = 56.2, z = 505.8, f = "e" },
 						{ t = "accept", quest = 686, title = "A King's Tribute", npc = 2784, npcName = "King Magni Bronzebeard", minLevel = 25, qlvl = 30, pre = { 683 }, preTitles = { [683] = "Sara Balloo's Plea" }, map = 1455, x = 39.09, y = 56.2, z = 505.8, f = "e" },
@@ -13091,6 +18838,13 @@ do
 					},
 				},
 				{
+					title = "Kimberly if you kept the pelts",
+					when = { { k = "onquest", q = { 98156 } } },
+					goals = {
+						{ t = "turnin", quest = 98156, title = "Packaged Pristine Pelts", npc = 11827, npcName = "Kimberly Grant", map = 1453, x = 37.78, y = 64.8, z = 90 },
+					},
+				},
+				{
 					title = "{npc:1217}'s delivery on the later visit",
 					when = { { k = "onquest", q = { 293 } } },
 					goals = {
@@ -13137,8 +18891,43 @@ do
 					},
 				},
 				{
+					title = "Eastvale on the later visit",
+					when = { { k = "onquest", q = { 74 } } },
+					goals = {
+						{ t = "goto", text = "Leave {zone:1453} through the main gate", map = 1429, x = 32.33, y = 49.86, f = "e" },
+						{ t = "turnin", quest = 74, title = "The Legend of Stalvan", npc = 294, npcName = "Marshal Haggard", map = 1429, x = 84.61, y = 69.38, z = 54.1, f = "e" },
+						{ t = "accept", quest = 75, title = "The Legend of Stalvan", npc = 294, npcName = "Marshal Haggard", minLevel = 22, qlvl = 28, pre = { 74 }, preTitles = { [74] = "The Legend of Stalvan" }, map = 1429, x = 84.61, y = 69.38, z = 54.1, f = "e" },
+						{ t = "collect", quest = 75, title = "The Legend of Stalvan", item = 921, itemName = "A Faded Journal Page", count = 1, oi = 1, map = 1429, x = 85.7, y = 69.54, z = 62.3, f = "e", from = "Marshal Haggard's Chest", fromKind = "object", fromId = 1562 },
+						{ t = "turnin", quest = 75, title = "The Legend of Stalvan", npc = 294, npcName = "Marshal Haggard", map = 1429, x = 84.61, y = 69.38, z = 54.1, f = "e" },
+						{ t = "accept", quest = 78, title = "The Legend of Stalvan", npc = 294, npcName = "Marshal Haggard", minLevel = 22, qlvl = 28, pre = { 75 }, preTitles = { [75] = "The Legend of Stalvan" }, map = 1429, x = 84.61, y = 69.38, z = 54.1, f = "e" },
+					},
+				},
+				{
+					title = "The crossing after Eastvale",
+					when = { { k = "onquest", q = { 78 } } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "Cross the river south to {area:42}", map = 1429, x = 73.3, y = 89.2, f = "e" },
+						{ t = "enter", location = "Duskwood", area = 10 },
+					},
+				},
+				{
+					title = "The journal on the later visit",
+					note = "Leave the fight at Mistmantle Manor until the return from Stranglethorn.",
+					when = { { k = "onquest", q = { 78 } } },
+					goals = {
+						{ t = "turnin", quest = 78, title = "The Legend of Stalvan", npc = 273, npcName = "Tavernkeep Smitts", map = 1431, x = 73.78, y = 44.49, z = 28.1, f = "e" },
+						{ t = "accept", quest = 79, title = "The Legend of Stalvan", npc = 273, npcName = "Tavernkeep Smitts", minLevel = 22, qlvl = 28, pre = { 78 }, preTitles = { [78] = "The Legend of Stalvan" }, map = 1431, x = 73.78, y = 44.49, z = 28.1, f = "e" },
+						{ t = "turnin", quest = 79, title = "The Legend of Stalvan", npc = 264, npcName = "Commander Althea Ebonlocke", map = 1431, x = 73.54, y = 46.82, z = 28.1, f = "e" },
+						{ t = "accept", quest = 80, title = "The Legend of Stalvan", npc = 264, npcName = "Commander Althea Ebonlocke", minLevel = 22, qlvl = 28, pre = { 79 }, preTitles = { [79] = "The Legend of Stalvan" }, map = 1431, x = 73.54, y = 46.82, z = 28.1, f = "e" },
+						{ t = "turnin", quest = 80, title = "The Legend of Stalvan", npc = 267, npcName = "Clerk Daltry", map = 1431, x = 72.54, y = 46.87, z = 30.1, f = "e" },
+						{ t = "accept", quest = 97, title = "The Legend of Stalvan", npc = 267, npcName = "Clerk Daltry", minLevel = 22, qlvl = 28, pre = { 80 }, preTitles = { [80] = "The Legend of Stalvan" }, map = 1431, x = 72.54, y = 46.87, z = 30.1, f = "e" },
+						{ t = "turnin", quest = 97, title = "The Legend of Stalvan", npc = 264, npcName = "Commander Althea Ebonlocke", map = 1431, x = 73.54, y = 46.82, z = 28.1, f = "e" },
+					},
+				},
+				{
 					title = "{area:42} from {object:2117}",
-					when = { { k = "turnedin", neg = true, q = 1244 } },
+					when = { { k = "zone", name = "Stormwind City", area = 1519 }, { k = "turnedin", neg = true, q = 1244 } },
 					via = true,
 					goals = {
 						{ t = "goto", text = "{zone:1453} flight master", map = 1453, x = 66.3, y = 62.67, f = "e" },
@@ -13251,6 +19040,7 @@ do
 				},
 				{
 					title = "{npc:482}",
+					when = { { k = "onquest", q = { 1245 } } },
 					goals = {
 						{ t = "turnin", quest = 1245, title = "The Missing Diplomat", npc = 482, npcName = "Elling Trias", map = 1453, x = 66.03, y = 74.1, z = 101.2 },
 						{ t = "accept", quest = 1246, title = "The Missing Diplomat", npc = 482, npcName = "Elling Trias", minLevel = 28, qlvl = 31, pre = { 1245 }, preTitles = { [1245] = "The Missing Diplomat" }, map = 1453, x = 66.03, y = 74.1, z = 101.2 },
@@ -13258,6 +19048,7 @@ do
 				},
 				{
 					title = "The Old Town brawl",
+					when = { { k = "onquest", q = { 1246 } } },
 					goals = {
 						{ t = "turnin", quest = 1246, title = "The Missing Diplomat", npc = 4961, npcName = "Dashel Stonefist", map = 1453, x = 74.26, y = 59.17, z = 99.3 },
 						{ t = "accept", quest = 1447, title = "The Missing Diplomat", npc = 4961, npcName = "Dashel Stonefist", minLevel = 28, qlvl = 31, pre = { 1246 }, preTitles = { [1246] = "The Missing Diplomat" }, map = 1453, x = 74.26, y = 59.17, z = 99.3 },
@@ -13268,9 +19059,17 @@ do
 				},
 				{
 					title = "The cheese shop",
+					when = { { k = "onquest", q = { 1247 } } },
 					goals = {
 						{ t = "turnin", quest = 1247, title = "The Missing Diplomat", npc = 482, npcName = "Elling Trias", map = 1453, x = 66.03, y = 74.1, z = 101.2 },
 						{ t = "accept", quest = 1248, title = "The Missing Diplomat", npc = 482, npcName = "Elling Trias", minLevel = 28, qlvl = 33, pre = { 1247 }, preTitles = { [1247] = "The Missing Diplomat" }, map = 1453, x = 66.03, y = 74.1, z = 101.2, carriedTo = "lions-road/alliance/human-solo/raceway" },
+					},
+				},
+				{
+					title = "A message for {area:320}",
+					when = { { k = "level", op = ">=", n = 30 }, { k = "turnedin", neg = true, q = 690 } },
+					goals = {
+						{ t = "accept", quest = 690, title = "Malin's Request", npc = 2708, npcName = "Archmage Malin", minLevel = 30, qlvl = 32, closedBy = { 691 }, endNpcs = { 2789 }, xp = 1950, preTitles = { [691] = "Worth Its Weight in Gold" }, map = 1453, x = 50.5, y = 87.47, z = 105.9, carriedTo = "lions-road/alliance/human-solo/raceway" },
 					},
 				},
 				{
@@ -14739,10 +20538,10 @@ do
 			zoneName = "Wetlands",
 			next = "lions-road/alliance/human-solo/thandol",
 			author = "Michael Pearce",
-			version = 8,
-			names = { ["area:1022"] = "Bluegill Marsh", ["area:108"] = "Sentinel Hill", ["area:11"] = "Wetlands", ["area:1276"] = "Talondeep Path", ["area:144"] = "Thelsamar", ["area:146"] = "Stonewrought Dam", ["area:148"] = "Darkshore", ["area:150"] = "Menethil Harbor", ["area:2103"] = "Menethil Keep", ["area:2104"] = "Deepwater Tavern", ["area:271"] = "Southshore", ["area:331"] = "Ashenvale", ["area:38"] = "Loch Modan", ["area:40"] = "Westfall", ["area:411"] = "Bathran's Haunt", ["area:413"] = "Maestra's Post", ["area:414"] = "Zoram Strand", ["area:415"] = "Astranaar", ["area:42"] = "Darkshire", ["area:442"] = "Auberdine", ["area:460"] = "Sun Rock Retreat", ["area:461"] = "Windshear Crag", ["area:465"] = "Charred Vale", ["area:467"] = "Stonetalon Peak", ["area:536"] = "Addle's Stead", ["area:69"] = "Lakeshire", ["area:71"] = "Stonewatch Falls", ["area:836"] = "Dun Algaz", ["area:94"] = "Raven Hill", ["item:1598"] = "Rot Blossom", ["item:279915"] = "Nord'el", ["item:4371"] = "Bronze Tube", ["item:5177"] = "Water Totem", ["item:6637"] = "Water Sapta", ["npc:1040"] = "Fen Creeper", ["npc:1076"] = "Merrin Rockweaver", ["npc:1078"] = "Ormer Ironbraid", ["npc:1217"] = "Glorin Steelbrow", ["npc:1239"] = "First Mate Fitzsimmons", ["npc:1242"] = "Karl Boran", ["npc:1244"] = "Rethiel the Greenwarden", ["npc:1302"] = "Bernard Gump", ["npc:1326"] = "Sloan McCoy", ["npc:1340"] = "Mountaineer Kadrell", ["npc:1418"] = "Bluegill Raider", ["npc:1448"] = "Neal Allen", ["npc:1480"] = "Caitlin Grassman", ["npc:2096"] = "Tarrel Rockweaver", ["npc:2104"] = "Captain Stoutfist", ["npc:2111"] = "Sida", ["npc:258043"] = "Norric Lochthane", ["npc:258203"] = "Hervdana Saegrund", ["npc:265"] = "Madame Eva", ["npc:268"] = "Sirra Von'Indi", ["npc:270589"] = "Nightveiled Rotheap", ["npc:270637"] = "Howin Kindfeather", ["npc:270844"] = "Sylessa Duskwhisper", ["npc:270892"] = "Goaz Warder", ["npc:276"] = "Viktori Prism'Antras", ["npc:3"] = "Flesh Eater", ["npc:302"] = "Blind Mary", ["npc:311"] = "Sven Yorgen", ["npc:3691"] = "Raene Wolfrunner", ["npc:3845"] = "Shindrell Swiftfire", ["npc:3846"] = "Talen", ["npc:3847"] = "Orendil Broadleaf", ["npc:3894"] = "Pelturas Whitemoon", ["npc:3970"] = "Llana", ["npc:3987"] = "Dal Bloodclaw", ["npc:3994"] = "Keeper Albagorm", ["npc:4077"] = "Gaxim Rustfizzle", ["npc:4080"] = "Kaela Shadowspear", ["npc:4982"] = "Thomas", ["npc:503"] = "Lord Malathrom", ["npc:511"] = "Insane Ghoul", ["npc:522"] = "Mor'Ladim", ["npc:5519"] = "Billibub Cogspinner", ["npc:5928"] = "Sorrow Wing", ["npc:663"] = "Calor", ["npc:7024"] = "Agent Kearnen", ["npc:7051"] = "Malformed Defias Drone", ["npc:7207"] = "Doc Mixilpixil", ["npc:771"] = "Commander Felstrom", ["npc:785"] = "Skeletal Warder", ["npc:930"] = "Black Widow Hatchling", ["object:123214"] = "Duskwood Chest", ["object:2098"] = "Cathedral Square", ["object:2117"] = "Stormwind Keep", ["object:2177"] = "The Finest Thread", ["quest:1009"] = "Ruuzel", ["quest:1033"] = "Elune's Tear", ["quest:1057"] = "Reclaiming the Charred Vale", ["quest:2359"] = "Klaven's Tower", ["quest:275"] = "Blisters on The Land", ["quest:276"] = "Tramping Paws", ["quest:464"] = "War Banners", ["quest:79362"] = "Grant's Shield", ["quest:98221"] = "From the Ashes", ["spell:9810"] = "Touch of Zanzil", ["zone:1453"] = "Stormwind" },
-			written = { ["A {item:4371} for {npc:276}"] = "A Bronze Tube for Viktori", ["Back up to {npc:4077}"] = "Back up to Gaxim", ["Crocolisk skins on the way back to {npc:258203}"] = "Crocolisk skins on the way back to Hervdana", ["Dal's skull for {npc:3691}"] = "Dal's skull for Raene", ["Grant's mace for {npc:268}"] = "Grant's mace for Sirra", ["Hollee's note for {npc:2096}"] = "Hollee's note for Tarrel", ["Mary's looking glass for {npc:276}"] = "Mary's looking glass for Viktori", ["Return to {npc:1078}"] = "Return to Ormer", ["Return to {npc:311}"] = "Return to Sven", ["Stardust for {npc:3894}"] = "Stardust for Pelturas", ["Stay by {npc:311}'s road and pick off single healers and raiders. Leave the level 28-29 warders until 27."] = "Stay by Sven's road and pick off single healers and raiders. Leave the level 28-29 warders until 27.", ["Stay on the west edge by {npc:311}'s road. Avoid {npc:522} and {npc:771}. Use {quest:79362} if it drops."] = "Stay on the west edge by Sven's road. Avoid Mor'Ladim and Commander Felstrom. Use Grant's Shield if it drops.", ["Take a {item:4371} for {area:42} if {npc:1448} has one in stock."] = "Take a Bronze Tube for Darkshire if Neal has one in stock.", ["Take the rib quest before heading down to the mausoleum. Finish the eastern graves before heading west to {npc:311}."] = "Take the rib quest before heading down to the mausoleum. Finish the eastern graves before heading west to Sven.", ["The flight master on the way to {npc:1242}"] = "The flight master on the way to Karl", ["Through {area:1276} to {npc:4080} and {npc:4077}"] = "Through Talondeep Path to Kaela and Gaxim", ["Walk down from {npc:258203}’s cave and wade into the pool at the foot of the falls."] = "Walk down from Hervdana’s cave and wade into the pool at the foot of the falls.", ["{npc:1076} at the excavation"] = "Merrin at the excavation", ["{npc:1078} and Whelgar on the north side"] = "Ormer and Whelgar on the north side", ["{npc:1078} if you already have Sarltooth's talon"] = "Ormer if you already have Sarltooth's talon", ["{npc:1078} on the quarry ramp"] = "Ormer on the quarry ramp", ["{npc:1217} at the tavern if you have the eye"] = "Glorin at the tavern if you have the eye", ["{npc:1217} at {area:2104}"] = "Glorin at Deepwater Tavern", ["{npc:1217}'s delivery for {zone:1453}"] = "Glorin's delivery for Stormwind", ["{npc:1217}'s errand at {object:2098}"] = "Glorin's errand at Cathedral Square", ["{npc:1242} before taking the road east"] = "Karl before taking the road east", ["{npc:1242} if you still have the statuette"] = "Karl if you still have the statuette", ["{npc:1242}'s statuette for {npc:2104}"] = "Karl's statuette for Captain Stoutfist", ["{npc:1244} if you already finished {quest:275}"] = "Rethiel if you already finished Blisters on The Land", ["{npc:1244} if you already finished {quest:276}"] = "Rethiel if you already finished Tramping Paws", ["{npc:1244} if you already have the flint"] = "Rethiel if you already have the flint", ["{npc:1480} if you have the gland"] = "Caitlin if you have the gland", ["{npc:2096} on the harbor road"] = "Tarrel on the harbor road", ["{npc:2096} on the way out of Menethil"] = "Tarrel on the way out of Menethil", ["{npc:258043} and the remaining drops"] = "Norric and the remaining drops", ["{npc:258043} beneath {area:146}"] = "Norric beneath Stonewrought Dam", ["{npc:258043}’s {item:5177}"] = "Norric’s Water Totem", ["{npc:258203} and the red waterskin"] = "Hervdana and the red waterskin", ["{npc:270637} if you already have all 10 incisors"] = "Howin if you already have all 10 incisors", ["{npc:270637} if you already have all 12 eggs"] = "Howin if you already have all 12 eggs", ["{npc:270844} before the Flying Osprey"] = "Sylessa before the Flying Osprey", ["{npc:270844} if you already have {item:279915}"] = "Sylessa if you already have Nord'el", ["{npc:270844} on the way back to the tavern"] = "Sylessa on the way back to the tavern", ["{npc:276}'s errand for {npc:302}"] = "Viktori's errand for Blind Mary", ["{npc:3691} after the Foulweald camps"] = "Raene after the Foulweald camps", ["{npc:3691} if the gem dropped"] = "Raene if the gem dropped", ["{npc:3691} in {area:415}"] = "Raene in Astranaar", ["{npc:3845} by the flight master"] = "Shindrell by the flight master", ["{npc:3847} at {area:413}"] = "Orendil at Maestra's Post", ["{npc:3847}'s cure for {area:415}"] = "Orendil's cure for Astranaar", ["{npc:3894} and the ruins south of town"] = "Pelturas and the ruins south of town", ["{npc:3894} at the east end of town"] = "Pelturas at the east end of town", ["{npc:3970}’s message for {npc:1480}"] = "Llana’s message for Caitlin", ["{npc:5519} stocks one tube at a time. The Auction House is the fallback."] = "Billibub stocks one tube at a time. The Auction House is the fallback." },
-			fresh = { from = "lions-road/alliance/human-solo/duskwood", share = 28, xp = 134915, needs = { 94494, 156, 323, 2360, 101, 58, 57, 221 } },
+			version = 9,
+			names = { ["area:10"] = "Duskwood", ["area:1022"] = "Bluegill Marsh", ["area:108"] = "Sentinel Hill", ["area:11"] = "Wetlands", ["area:1276"] = "Talondeep Path", ["area:144"] = "Thelsamar", ["area:146"] = "Stonewrought Dam", ["area:148"] = "Darkshore", ["area:150"] = "Menethil Harbor", ["area:1617"] = "Valley of Heroes", ["area:17"] = "Barrens", ["area:2103"] = "Menethil Keep", ["area:2104"] = "Deepwater Tavern", ["area:24"] = "Northshire Abbey", ["area:331"] = "Ashenvale", ["area:35"] = "Booty Bay", ["area:38"] = "Loch Modan", ["area:392"] = "Ratchet", ["area:40"] = "Westfall", ["area:411"] = "Bathran's Haunt", ["area:413"] = "Maestra's Post", ["area:414"] = "Zoram Strand", ["area:415"] = "Astranaar", ["area:42"] = "Darkshire", ["area:420"] = "Silverwind Refuge", ["area:442"] = "Auberdine", ["area:445"] = "Cliffspring Falls", ["area:460"] = "Sun Rock Retreat", ["area:461"] = "Windshear Crag", ["area:465"] = "Charred Vale", ["area:467"] = "Stonetalon Peak", ["area:536"] = "Addle's Stead", ["area:69"] = "Lakeshire", ["area:71"] = "Stonewatch Falls", ["area:836"] = "Dun Algaz", ["area:87"] = "Goldshire", ["area:94"] = "Raven Hill", ["item:13536"] = "Horn of Awakening", ["item:279915"] = "Nord'el", ["item:281146"] = "Grant's Mace", ["item:4371"] = "Bronze Tube", ["item:5177"] = "Water Totem", ["item:5251"] = "Phial of Scrying", ["item:5456"] = "Divining Scroll", ["item:5475"] = "Wooden Key", ["item:6637"] = "Water Sapta", ["npc:10216"] = "Gubber Blump", ["npc:10323"] = "Murkdeep", ["npc:1040"] = "Fen Creeper", ["npc:1076"] = "Merrin Rockweaver", ["npc:1078"] = "Ormer Ironbraid", ["npc:11218"] = "Kerlonian Evershade", ["npc:11219"] = "Liladris Moonriver", ["npc:1217"] = "Glorin Steelbrow", ["npc:1239"] = "First Mate Fitzsimmons", ["npc:1242"] = "Karl Boran", ["npc:1244"] = "Rethiel the Greenwarden", ["npc:1302"] = "Bernard Gump", ["npc:1326"] = "Sloan McCoy", ["npc:1340"] = "Mountaineer Kadrell", ["npc:1418"] = "Bluegill Raider", ["npc:1444"] = "Brother Kristoff", ["npc:1448"] = "Neal Allen", ["npc:1480"] = "Caitlin Grassman", ["npc:2096"] = "Tarrel Rockweaver", ["npc:2104"] = "Captain Stoutfist", ["npc:210451"] = "Lady Sedorax", ["npc:2111"] = "Sida", ["npc:258043"] = "Norric Lochthane", ["npc:258203"] = "Hervdana Saegrund", ["npc:265"] = "Madame Eva", ["npc:268"] = "Sirra Von'Indi", ["npc:270269"] = "Arbal", ["npc:270589"] = "Nightveiled Rotheap", ["npc:270637"] = "Howin Kindfeather", ["npc:270844"] = "Sylessa Duskwhisper", ["npc:270892"] = "Goaz Warder", ["npc:272260"] = "Lost Stalker", ["npc:272284"] = "Lost Defender", ["npc:272291"] = "Lost Knight", ["npc:276"] = "Viktori Prism'Antras", ["npc:3"] = "Flesh Eater", ["npc:302"] = "Blind Mary", ["npc:311"] = "Sven Yorgen", ["npc:3133"] = "Herble Baubbletump", ["npc:341"] = "Foreman Oslow", ["npc:3442"] = "Sputtervalve", ["npc:3495"] = "Gagsprocket", ["npc:3583"] = "Barithras Moonshade", ["npc:3616"] = "Onu", ["npc:3649"] = "Thundris Windweaver", ["npc:3661"] = "Balthule Shadowstrike", ["npc:3663"] = "Delgren the Purifier", ["npc:3664"] = "Ilkrud Magthrull", ["npc:3691"] = "Raene Wolfrunner", ["npc:3834"] = "Crazed Ancient", ["npc:3845"] = "Shindrell Swiftfire", ["npc:3846"] = "Talen", ["npc:3847"] = "Orendil Broadleaf", ["npc:3894"] = "Pelturas Whitemoon", ["npc:3916"] = "Shael'dryn", ["npc:3919"] = "Withered Ancient", ["npc:3970"] = "Llana", ["npc:3986"] = "Sarilus Foulborne", ["npc:3987"] = "Dal Bloodclaw", ["npc:3994"] = "Keeper Albagorm", ["npc:4077"] = "Gaxim Rustfizzle", ["npc:4078"] = "Collin Mauren", ["npc:4080"] = "Kaela Shadowspear", ["npc:4276"] = "Piznik", ["npc:4982"] = "Thomas", ["npc:503"] = "Lord Malathrom", ["npc:511"] = "Insane Ghoul", ["npc:522"] = "Mor'Ladim", ["npc:5519"] = "Billibub Cogspinner", ["npc:5928"] = "Sorrow Wing", ["npc:663"] = "Calor", ["npc:7024"] = "Agent Kearnen", ["npc:7051"] = "Malformed Defias Drone", ["npc:7207"] = "Doc Mixilpixil", ["npc:771"] = "Commander Felstrom", ["npc:785"] = "Skeletal Warder", ["npc:8997"] = "Gershala Nightwhisper", ["object:123214"] = "Duskwood Chest", ["object:12666"] = "Twilight Tome", ["object:2098"] = "Cathedral Square", ["object:2101"] = "Mage Quarter", ["object:2117"] = "Stormwind Keep", ["object:2177"] = "The Finest Thread", ["quest:1009"] = "Ruuzel", ["quest:1033"] = "Elune's Tear", ["quest:1057"] = "Reclaiming the Charred Vale", ["quest:2359"] = "Klaven's Tower", ["quest:275"] = "Blisters on The Land", ["quest:276"] = "Tramping Paws", ["quest:337"] = "An Old History Book", ["quest:464"] = "War Banners", ["quest:538"] = "Southshore", ["quest:944"] = "The Master's Glaive", ["quest:948"] = "Onu", ["quest:98221"] = "From the Ashes", ["spell:9810"] = "Touch of Zanzil", ["zone:1453"] = "Stormwind", ["zone:1455"] = "Ironforge" },
+			written = { ["A {item:4371} for {npc:276}"] = "A Bronze Tube for Viktori", ["Back to Menethil with {npc:1076}'s report"] = "Back to Menethil with Merrin's report", ["Back up to {npc:4077}"] = "Back up to Gaxim", ["Cross the river west of {npc:311}"] = "Cross the river west of Sven", ["Dal's skull for {npc:3691}"] = "Dal's skull for Raene", ["Follow {npc:11218} into {area:331}. If he dies, keep going."] = "Follow Kerlonian into Ashenvale. If he dies, keep going.", ["Grant's mace for {npc:268}"] = "Grant's mace for Sirra", ["Hollee's note for {npc:2096}"] = "Hollee's note for Tarrel", ["Ira's dagger for {npc:268}"] = "Ira's dagger for Sirra", ["Keep the horn handy and use it when {npc:11218} falls asleep."] = "Keep the horn handy and use it when Kerlonian falls asleep.", ["Mary's looking glass for {npc:276}"] = "Mary's looking glass for Viktori", ["One {item:4371} starts {npc:276}'s errands. Skip it if the shop is sold out."] = "One Bronze Tube starts Viktori's errands. Skip it if the shop is sold out.", ["Return to {npc:1078}"] = "Return to Ormer", ["Return to {npc:311}"] = "Return to Sven", ["Stardust for {npc:3894}"] = "Stardust for Pelturas", ["Stay on the west edge by {npc:311}'s road. Avoid {npc:522} and {npc:771}. Check the healers for {item:281146}."] = "Stay on the west edge by Sven's road. Avoid Mor'Ladim and Commander Felstrom. Check the healers for Grant's Mace.", ["Take a {item:4371} for {area:42} if {npc:1448} has one in stock."] = "Take a Bronze Tube for Darkshire if Neal has one in stock.", ["Take the rib quest before heading down to the mausoleum. Finish the eastern graves before heading west to {npc:311}."] = "Take the rib quest before heading down to the mausoleum. Finish the eastern graves before heading west to Sven.", ["The flight master on the way to {npc:1242}"] = "The flight master on the way to Karl", ["The schoolhouse across the river from {npc:311}"] = "The schoolhouse across the river from Sven", ["The tome for {npc:3663}"] = "The tome for Delgren", ["Through {area:1276} to {npc:4080} and {npc:4077}"] = "Through Talondeep Path to Kaela and Gaxim", ["Walk down from {npc:258203}’s cave and wade into the pool at the foot of the falls."] = "Walk down from Hervdana’s cave and wade into the pool at the foot of the falls.", ["Whelgar and {npc:1078} on the quarry ramp"] = "Whelgar and Ormer on the quarry ramp", ["{area:536} if you missed {npc:3691}'s camp"] = "Addle's Stead if you missed Raene's camp", ["{npc:10216} at the dock"] = "Gubber at the dock", ["{npc:1076} after the ship"] = "Merrin after the ship", ["{npc:1076} at the excavation"] = "Merrin at the excavation", ["{npc:1078} if you already have Sarltooth's talon"] = "Ormer if you already have Sarltooth's talon", ["{npc:1078} if you arrive before level 26"] = "Ormer if you arrive before level 26", ["{npc:11218} on the way to {area:413}"] = "Kerlonian on the way to Maestra's Post", ["{npc:11219} at {area:413}"] = "Liladris at Maestra's Post", ["{npc:1217} at the tavern if you have the eye"] = "Glorin at the tavern if you have the eye", ["{npc:1217} at {area:2104}"] = "Glorin at Deepwater Tavern", ["{npc:1217}'s delivery for {zone:1453}"] = "Glorin's delivery for Stormwind", ["{npc:1217}'s errand at {object:2098}"] = "Glorin's errand at Cathedral Square", ["{npc:1242} before taking the road east"] = "Karl before taking the road east", ["{npc:1242} if you still have the statuette"] = "Karl if you still have the statuette", ["{npc:1242}'s statuette for {npc:2104}"] = "Karl's statuette for Captain Stoutfist", ["{npc:1244} if you already finished {quest:275}"] = "Rethiel if you already finished Blisters on The Land", ["{npc:1244} if you already finished {quest:276}"] = "Rethiel if you already finished Tramping Paws", ["{npc:1244} if you already have the flint"] = "Rethiel if you already have the flint", ["{npc:1480} if you have the gland"] = "Caitlin if you have the gland", ["{npc:2096} if you came in below level 26"] = "Tarrel if you came in below level 26", ["{npc:2096} on the harbor road"] = "Tarrel on the harbor road", ["{npc:2096} on the way out of Menethil"] = "Tarrel on the way out of Menethil", ["{npc:258043} and the remaining drops"] = "Norric and the remaining drops", ["{npc:258043} beneath {area:146}"] = "Norric beneath Stonewrought Dam", ["{npc:258043}’s {item:5177}"] = "Norric’s Water Totem", ["{npc:258203} and the red waterskin"] = "Hervdana and the red waterskin", ["{npc:270637} if you already have all 10 incisors"] = "Howin if you already have all 10 incisors", ["{npc:270637} if you already have all 12 eggs"] = "Howin if you already have all 12 eggs", ["{npc:270844} before the Flying Osprey"] = "Sylessa before the Flying Osprey", ["{npc:270844} if you already have {item:279915}"] = "Sylessa if you already have Nord'el", ["{npc:270844} on the way back to the tavern"] = "Sylessa on the way back to the tavern", ["{npc:276}'s errand for {npc:302}"] = "Viktori's errand for Blind Mary", ["{npc:3133} near {npc:276}"] = "Herble near Viktori", ["{npc:3583} and the Cliffspring road"] = "Barithras and the Cliffspring road", ["{npc:3583} back in {area:442}"] = "Barithras back in Auberdine", ["{npc:3649} if the eye dropped"] = "Thundris if the eye dropped", ["{npc:3661} on the road north"] = "Balthule on the road north", ["{npc:3661}'s report for {area:413}"] = "Balthule's report for Maestra's Post", ["{npc:3663} at {area:413}"] = "Delgren at Maestra's Post", ["{npc:3663} if the gem dropped"] = "Delgren if the gem dropped", ["{npc:3663}'s two circles"] = "Delgren's two circles", ["{npc:3664} south of the shrine"] = "Ilkrud south of the shrine", ["{npc:3691} after the Foulweald camps"] = "Raene after the Foulweald camps", ["{npc:3691} after the flight from Stonetalon"] = "Raene after the flight from Stonetalon", ["{npc:3691} before the moonwell"] = "Raene before the moonwell", ["{npc:3691} if the gem dropped"] = "Raene if the gem dropped", ["{npc:3691} in {area:415}"] = "Raene in Astranaar", ["{npc:3845} by the flight master"] = "Shindrell by the flight master", ["{npc:3845} if you have all twelve sacs"] = "Shindrell if you have all twelve sacs", ["{npc:3845}'s Pridewing hunt"] = "Shindrell's Pridewing hunt", ["{npc:3847} at {area:413}"] = "Orendil at Maestra's Post", ["{npc:3847}'s cure for {area:415}"] = "Orendil's cure for Astranaar", ["{npc:3894} and the ruins south of town"] = "Pelturas and the ruins south of town", ["{npc:3894} at the east end of town"] = "Pelturas at the east end of town", ["{npc:3970}’s message for {npc:1480}"] = "Llana’s message for Caitlin", ["{npc:3986} on the hill"] = "Sarilus on the hill", ["{npc:4078} if you're in town for the library"] = "Collin if you're in town for the library", ["{npc:4078} in the {object:2101}"] = "Collin in the Mage Quarter", ["{npc:5519} beside the Keep"] = "Billibub beside the Keep", ["{npc:5519} stocks one tube at a time. The Auction House is the fallback."] = "Billibub stocks one tube at a time. The Auction House is the fallback.", ["{npc:8997} if you have Argos's message"] = "Gershala if you have Argos's message" },
+			fresh = { from = "lions-road/alliance/human-solo/duskwood", share = 20, xp = 187210, needs = { 94494, 156, 323, 2360, 101, 58, 57, 221 } },
 			steps = {
 				{
 					title = "{npc:1340}",
@@ -14904,572 +20703,12 @@ do
 					},
 				},
 				{
-					title = "Timber and iron on the way to the ship",
-					only = { classes = { "SHAMAN" }, races = { "Dwarf" } },
-					when = { { k = "onquest", q = { 94500 } }, { k = "onquest", q = { 98197 } } },
-					along = "darkshore",
-					goals = {
-						{ t = "collect", item = 279821, itemName = "Khaz Modan Timber", count = 6, map = 1437, x = 16.71, y = 58.03, f = "e", spots = { { x = 3.46, y = 63.39, r = 0 }, { x = 3.89, y = 59.78, r = 0 }, { x = 4, y = 55.26, r = 0 }, { x = 4.72, y = 50.63, r = 0 }, { x = 5.1, y = 67.52, r = 0 }, { x = 5.55, y = 55.51, r = 0 }, { x = 5.78, y = 58.44, r = 0 }, { x = 5.86, y = 51.78, r = 0 }, { x = 5.9, y = 52.93, r = 0 }, { x = 6.01, y = 61.81, r = 0 }, { x = 6.83, y = 48.45, r = 0 }, { x = 7.06, y = 65.56, r = 0 }, { x = 8.04, y = 50.56, r = 0 }, { x = 8.24, y = 63.51, r = 0 }, { x = 9.05, y = 65.11, r = 0 }, { x = 9.23, y = 47.87, r = 0 }, { x = 10.78, y = 50.93, r = 0 }, { x = 12.17, y = 53.26, r = 0 }, { x = 13.41, y = 52.26, r = 0 }, { x = 13.77, y = 60.71, r = 0 }, { x = 14.02, y = 53.8, r = 0 }, { x = 14.58, y = 56.66, r = 0 }, { x = 15.57, y = 53.92, r = 0 }, { x = 16.71, y = 58.03, r = 0 }, { x = 16.92, y = 53.88, r = 0 } } },
-						{ t = "collect", item = 279822, itemName = "Khaz Modan Iron", count = 30, map = 1437, x = 17.44, y = 58.38, f = "e", spots = { { x = 2.66, y = 56.45, r = 0 }, { x = 3.12, y = 62.08, r = 0 }, { x = 3.43, y = 58.68, r = 0 }, { x = 4.97, y = 52.49, r = 0 }, { x = 5.19, y = 56.14, r = 0 }, { x = 6.02, y = 58.07, r = 0 }, { x = 6.29, y = 47.48, r = 0 }, { x = 6.86, y = 51.47, r = 0 }, { x = 7.13, y = 62.81, r = 0 }, { x = 7.95, y = 64.3, r = 0 }, { x = 9.35, y = 46.68, r = 0 }, { x = 9.84, y = 50.85, r = 0 }, { x = 11.33, y = 52.99, r = 0 }, { x = 14.08, y = 52.67, r = 0 }, { x = 14.71, y = 56.1, r = 0 }, { x = 15.28, y = 60.58, r = 0 }, { x = 15.99, y = 52.62, r = 0 }, { x = 16.21, y = 54.29, r = 0 }, { x = 17.12, y = 57.04, r = 0 }, { x = 17.44, y = 58.38, r = 0 }, { x = 19.12, y = 58.13, r = 0 } }, from = "Khaz Modan Iron", fromKind = "object", fromId = 670774 },
-					},
-				},
-				{
-					title = "Young crocolisks on the road to Menethil",
-					only = { classes = { "SHAMAN" }, races = { "Dwarf" } },
-					when = { { k = "onquest", q = { 94500 } }, { k = "onquest", q = { 484 } } },
-					along = "darkshore",
-					goals = {
-						{ t = "collect", npc = 1417, npcName = "Young Wetlands Crocolisk", item = 3397, itemName = "Young Crocolisk Skin", count = 4, map = 1437, x = 37.31, y = 37.11, f = "e", spots = { { x = 37.31, y = 37.11, r = 84, n = 3 }, { x = 34.4, y = 36.3, r = 44, n = 3, alt = true }, { x = 40.3, y = 36.1, r = 44, n = 1, alt = true }, { x = 29.4, y = 38, r = 58, n = 3, alt = true }, { x = 27.8, y = 33.3, r = 53, n = 4, alt = true }, { x = 27.2, y = 40.4, r = 44, n = 2, alt = true }, { x = 51.6, y = 32.9, r = 62, n = 4, alt = true }, { x = 52, y = 37.4, r = 62, n = 6, alt = true }, { x = 53.4, y = 42, r = 44, n = 3, alt = true }, { x = 21.4, y = 44.6, r = 44, n = 1, alt = true }, { x = 53.9, y = 32.1, r = 44, n = 3, alt = true }, { x = 55.1, y = 45.7, r = 44, n = 1, alt = true }, { x = 19.4, y = 46.6, r = 45, n = 4, alt = true }, { x = 57.2, y = 47.7, r = 44, n = 2, alt = true }, { x = 18, y = 51, r = 56, n = 3, alt = true }, { x = 15.5, y = 47.1, r = 44, n = 2, alt = true }, { x = 59.1, y = 51.2, r = 63, n = 4, alt = true }, { x = 14.9, y = 51.9, r = 44, n = 2, alt = true }, { x = 14, y = 54, r = 44, n = 2, alt = true }, { x = 61.2, y = 54.8, r = 61, n = 4, alt = true }, { x = 14.4, y = 59.9, r = 44, n = 1, alt = true }, { x = 61.3, y = 62.1, r = 54, n = 4, alt = true }, { x = 62.6, y = 59.4, r = 44, n = 1, alt = true }, { x = 63.5, y = 66, r = 44, n = 2, alt = true }, { x = 63.6, y = 74, r = 64, n = 6, alt = true }, { x = 65.6, y = 71, r = 70, n = 6, alt = true } }, lvl = 22 },
-					},
-				},
-				{
-					title = "Before the harbor hunts",
-					label = "pick-astranaar",
-					when = { { k = "level", op = "<", n = 27 }, { k = "onquest", neg = true, q = { 279 } }, { k = "turnedin", neg = true, q = 279 }, { k = "turnedin", neg = true, q = 94500 } },
-					goals = {
-						{ t = "task", text = "Quest in {area:331} before the coast", note = "Check this for {area:331}. Skip it to go straight to the coastal hunts." },
-						{ t = "note", text = "Take {area:331} and Stonetalon for quest XP through 26. Staying on the coast saves the crossing but can mean more grinding before 30. The {item:5177} still needs the ship." },
-					},
-				},
-				{
-					title = "Bind at the tavern for the trip back",
-					when = { { k = "done", label = "pick-astranaar" }, { k = "onquest", neg = true, q = { 94500 } }, { k = "turnedin", neg = true, q = 94500 }, { k = "onquest", neg = true, q = { 279 } }, { k = "turnedin", neg = true, q = 279 } },
-					goals = {
-						{ t = "sethome", npc = 1464, npcName = "Innkeeper Helbrek", location = "Deepwater Tavern", area = 2104, map = 1437, x = 10.7, y = 60.95, z = 10.1, f = "e" },
-					},
-				},
-				{
-					title = "{npc:270844} if you already have {item:279915}",
-					when = { { k = "complete", q = 98208 } },
-					goals = {
-						{ t = "collect", item = 279915, itemName = "Nord'el", count = 1, optional = true },
-						{ t = "turnin", quest = 98208, title = "Bloom of the Heavens", npc = 270844, npcName = "Sylessa Duskwhisper", map = 1437, x = 7.92, y = 55.8, z = 11.2, f = "e" },
-					},
-				},
-				{
-					title = "The ship for {area:148}",
-					note = "Loot young crocolisks for James on the road. Gather timber and iron at the docks.",
-					only = { classes = { "SHAMAN" }, races = { "Dwarf" } },
-					when = { { k = "onquest", q = { 94500 } } },
-					via = true,
-					goals = {
-						{ t = "goto", text = "{area:442} ship", map = 1437, x = 4.49, y = 56.66, f = "e" },
-						{ t = "note", text = "Leave the ship when it docks at {area:442}." },
-						{ t = "enter", location = "Darkshore", area = 148 },
-					},
-				},
-				{
-					title = "{area:331} by way of {area:442}",
-					when = { { k = "done", label = "pick-astranaar" }, { k = "onquest", neg = true, q = { 94500 } }, { k = "turnedin", neg = true, q = 94500 }, { k = "onquest", neg = true, q = { 279 } }, { k = "turnedin", neg = true, q = 279 } },
-					via = true,
-					goals = {
-						{ t = "goto", text = "{area:442} ship", map = 1437, x = 4.49, y = 56.66, f = "e" },
-						{ t = "note", text = "Stay aboard at {area:271}. Get off at {area:442}." },
-						{ t = "enter", location = "Darkshore", area = 148 },
-					},
-				},
-				{
-					title = "Hollee's note for the excavation team",
-					label = "darkshore",
-					when = { { k = "done", label = "pick-astranaar" }, { k = "onquest", neg = true, q = { 305 } }, { k = "turnedin", neg = true, q = 305 } },
-					goals = {
-						{ t = "goto", text = "{area:442} ship landing", map = 1439, x = 32.34, y = 44.13, f = "e" },
-						{ t = "accept", quest = 98461, title = "Unrequited Love", npc = 2913, npcName = "Archaeologist Hollee", minLevel = 18, qlvl = 21, closedBy = { 305 }, endNpcs = { 2096 }, xp = 165, preTitles = { [305] = "In Search of The Excavation Team" }, map = 1439, x = 37.44, y = 41.84, z = 6.8, f = "e" },
-					},
-				},
-				{
-					title = "The south road from {area:442}",
-					when = { { k = "done", label = "pick-astranaar" } },
-					goals = {
-						{ t = "getfp", npc = 3841, npcName = "Caylais Moonfeather", location = "Auberdine", node = 26, area = 442, map = 1439, x = 36.34, y = 45.58, z = 16.1, f = "e" },
-						{ t = "goto", text = "Road south into {area:331}", map = 1439, x = 43.69, y = 94.7, f = "e" },
-						{ t = "enter", location = "Ashenvale", area = 331 },
-					},
-				},
-				{
-					title = "The south road for the {item:5177}",
-					only = { classes = { "SHAMAN" }, races = { "Dwarf" } },
-					when = { { k = "onquest", q = { 94500 } }, { k = "done", neg = true, label = "pick-astranaar" } },
-					goals = {
-						{ t = "getfp", npc = 3841, npcName = "Caylais Moonfeather", location = "Auberdine", node = 26, area = 442, map = 1439, x = 36.34, y = 45.58, z = 16.1, f = "e" },
-						{ t = "goto", text = "Road south into {area:331}", map = 1439, x = 43.69, y = 94.7, f = "e" },
-						{ t = "enter", location = "Ashenvale", area = 331 },
-					},
-				},
-				{
-					title = "{npc:3847} at {area:413}",
-					when = { { k = "done", label = "pick-astranaar" } },
-					goals = {
-						{ t = "accept", quest = 1010, title = "Bathran's Hair", npc = 3847, npcName = "Orendil Broadleaf", minLevel = 20, qlvl = 20, map = 1440, x = 26.44, y = 38.59, z = 4.7, f = "e" },
-					},
-				},
-				{
-					title = "Plant bundles in {area:411}",
-					note = "Open the plant bundles on the ground among the ruins.",
-					when = { { k = "onquest", q = { 1010 } } },
-					goals = {
-						{ t = "collect", quest = 1010, title = "Bathran's Hair", item = 5437, itemName = "Bathran's Hair", count = 5, oi = 1, map = 1440, x = 30.44, y = 25.49, z = -1.3, f = "e", spots = { { x = 30.12, y = 24.73, z = -2.4, r = 0 }, { x = 30.44, y = 25.49, z = -1.3, r = 0 }, { x = 30.66, y = 22.78, z = 4.7, r = 0 }, { x = 30.66, y = 23.67, z = -0.8, r = 0 }, { x = 30.93, y = 20.98, z = 6.7, r = 0 }, { x = 31.42, y = 21.71, z = 2, r = 0 }, { x = 31.86, y = 22.94, z = 0.6, r = 0 }, { x = 32.07, y = 23.51, z = 2.3, r = 0 }, { x = 32.18, y = 21.73, z = 0.4, r = 0 }, { x = 32.21, y = 24.53, z = 6.1, r = 0 }, { x = 32.34, y = 22.68, z = 1, r = 0 }, { x = 32.57, y = 23.16, z = 4.1, r = 0 }, { x = 33.09, y = 22.11, z = 3.3, r = 0 }, { x = 33.86, y = 21.32, z = 7.9, r = 0 } }, from = "Plant Bundle", fromKind = "object", fromId = 17282 },
-					},
-				},
-				{
-					title = "{npc:3847}'s cure for {area:415}",
-					when = { { k = "complete", q = 1010 } },
-					goals = {
-						{ t = "turnin", quest = 1010, title = "Bathran's Hair", npc = 3847, npcName = "Orendil Broadleaf", map = 1440, x = 26.44, y = 38.59, z = 4.7, f = "e" },
-						{ t = "accept", quest = 1020, title = "Orendil's Cure", npc = 3847, npcName = "Orendil Broadleaf", minLevel = 20, qlvl = 20, pre = { 1010 }, preTitles = { [1010] = "Bathran's Hair" }, map = 1440, x = 26.44, y = 38.59, z = 4.7, f = "e" },
-					},
-				},
-				{
-					title = "The lake at {area:415}",
-					only = { classes = { "SHAMAN" }, races = { "Dwarf" } },
-					when = { { k = "onquest", q = { 94500 } } },
-					goals = {
-						{ t = "getfp", npc = 4267, npcName = "Daelyshia", location = "Astranaar", node = 28, area = 415, map = 1440, x = 34.41, y = 47.99, z = 106.7, f = "e" },
-						{ t = "use", quest = 94500, title = "Call of Water", item = 265772, itemName = "Unfilled Blue Waterskin", oi = 1, map = 1440, x = 32.7, y = 50.6, note = "Fill the blue waterskin in the lake beside the island." },
-					},
-				},
-				{
-					title = "The {area:415} flight path",
-					when = { { k = "done", label = "pick-astranaar" } },
-					goals = {
-						{ t = "getfp", npc = 4267, npcName = "Daelyshia", location = "Astranaar", node = 28, area = 415, map = 1440, x = 34.41, y = 47.99, z = 106.7, f = "e" },
-						{ t = "accept", quest = 1008, title = "The Zoram Strand", npc = 3845, npcName = "Shindrell Swiftfire", minLevel = 14, qlvl = 19, map = 1440, x = 34.67, y = 48.84, z = 107.2, f = "e" },
-					},
-				},
-				{
-					title = "A message for Menethil",
-					when = { { k = "done", label = "pick-astranaar" }, { k = "turnedin", neg = true, q = 95647 }, { k = "onquest", neg = true, q = { 95647 } } },
-					goals = {
-						{ t = "accept", quest = 95737, title = "Seeking Caitlin", npc = 3970, npcName = "Llana", minLevel = 24, qlvl = 31, closedBy = { 95647 }, endNpcs = { 1480 }, xp = 1250, preTitles = { [95647] = "Lost in the Thicket Things" }, map = 1440, x = 34.98, y = 48.46, z = 109.1, f = "e", optional = true },
-					},
-				},
-				{
-					title = "{npc:3691} in {area:415}",
-					when = { { k = "done", label = "pick-astranaar" } },
-					goals = {
-						{ t = "accept", quest = 991, title = "Raene's Cleansing", npc = 3691, npcName = "Raene Wolfrunner", minLevel = 18, qlvl = 19, map = 1440, x = 36.62, y = 49.58, z = 111.5, f = "e" },
-						{ t = "accept", quest = 1054, title = "Culling the Threat", npc = 3691, npcName = "Raene Wolfrunner", minLevel = 18, qlvl = 25, map = 1440, x = 36.62, y = 49.58, z = 111.5, f = "e" },
-					},
-				},
-				{
-					title = "{npc:3894} at the east end of town",
-					when = { { k = "onquest", q = { 1020 } } },
-					goals = {
-						{ t = "turnin", quest = 1020, title = "Orendil's Cure", npc = 3894, npcName = "Pelturas Whitemoon", map = 1440, x = 37.37, y = 51.79, z = 109.2, f = "e" },
-						{ t = "accept", quest = 1033, title = "Elune's Tear", npc = 3894, npcName = "Pelturas Whitemoon", minLevel = 20, qlvl = 22, pre = { 1020 }, preTitles = { [1020] = "Orendil's Cure" }, map = 1440, x = 37.37, y = 51.79, z = 109.2, f = "e" },
-					},
-				},
-				{
-					title = "Teronis on the lakeshore",
-					when = { { k = "onquest", q = { 991 } } },
-					goals = {
-						{ t = "turnin", quest = 991, title = "Raene's Cleansing", npc = 3891, npcName = "Teronis' Corpse", map = 1440, x = 20.31, y = 42.33, z = 4.9, f = "e" },
-						{ t = "accept", quest = 1023, title = "Raene's Cleansing", npc = 3891, npcName = "Teronis' Corpse", minLevel = 18, qlvl = 21, pre = { 991 }, preTitles = { [991] = "Raene's Cleansing" }, map = 1440, x = 20.31, y = 42.33, z = 4.9, f = "e" },
-					},
-				},
-				{
-					title = "The Saltspittle camp by Teronis",
-					note = "Kill the Saltspittles on your way out. If the gem doesn't drop, skip this step and continue to {npc:3846}.",
-					when = { { k = "onquest", q = { 1023 } } },
-					goals = {
-						{ t = "collect", quest = 1023, title = "Raene's Cleansing", npc = 3742, npcName = "Saltspittle Oracle", item = 5463, itemName = "Glowing Gem", count = 1, oi = 1, map = 1440, x = 20.48, y = 43.25, f = "e", spots = { { x = 20.48, y = 43.25, r = 61, n = 4 }, { x = 20.6, y = 40.7, r = 15, n = 1 } }, lvl = 21 },
-					},
-				},
-				{
-					title = "{npc:3846} on the {area:414}",
-					when = { { k = "done", label = "pick-astranaar" } },
-					goals = {
-						{ t = "accept", quest = 1007, title = "The Ancient Statuette", npc = 3846, npcName = "Talen", minLevel = 19, qlvl = 20, map = 1440, x = 14.79, y = 31.29, z = 5.5, f = "e" },
-					},
-				},
-				{
-					title = "Wrathtails along the beach",
-					when = { { k = "onquest", q = { 1008 } } },
-					along = "wrathtails",
-					goals = {
-						{ t = "collect", item = 5490, itemName = "Wrathtail Head", count = 20 },
-					},
-				},
-				{
-					title = "The statuette on the beach",
-					note = "Loot every Wrathtail on your way up the beach and back to {npc:3846}.",
-					when = { { k = "onquest", q = { 1007 } } },
-					goals = {
-						{ t = "collect", quest = 1007, title = "The Ancient Statuette", item = 5424, itemName = "Ancient Statuette", count = 1, oi = 1, map = 1440, x = 14.2, y = 20.64, z = 0.7, f = "e", from = "Ancient Statuette", fromKind = "object", fromId = 17783 },
-					},
-				},
-				{
-					title = "The statuette for {npc:3846}",
-					when = { { k = "complete", q = 1007 } },
-					goals = {
-						{ t = "turnin", quest = 1007, title = "The Ancient Statuette", npc = 3846, npcName = "Talen", map = 1440, x = 14.79, y = 31.29, z = 5.5, f = "e" },
-						{ t = "accept", quest = 1009, title = "Ruuzel", npc = 3846, npcName = "Talen", minLevel = 20, qlvl = 25, pre = { 1007 }, preTitles = { [1007] = "The Ancient Statuette" }, map = 1440, x = 14.79, y = 31.29, z = 5.5, f = "e" },
-					},
-				},
-				{
-					title = "{quest:1009} off the north end of the beach",
-					note = "Clear the guards before approaching {quest:1009}. If the island is crowded or she's dead, skip the ring.",
-					when = { { k = "onquest", q = { 1009 } } },
-					goals = {
-						{ t = "collect", quest = 1009, title = "Ruuzel", npc = 3943, npcName = "Ruuzel", item = 5445, itemName = "Ring of Zoram", count = 1, oi = 1, map = 1440, x = 7.22, y = 13.06, f = "e" },
-					},
-				},
-				{
-					title = "Wrathtails on the way back to {npc:3846}",
-					note = "Any Wrathtail here counts.",
-					label = "wrathtails",
-					when = { { k = "onquest", q = { 1008 } } },
-					goals = {
-						{ t = "collect", quest = 1008, title = "The Zoram Strand", npc = 3713, npcName = "Wrathtail Wave Rider", item = 5490, itemName = "Wrathtail Head", count = 20, oi = 1, map = 1440, x = 15.29, y = 26.5, f = "e", spots = { { x = 15.29, y = 26.5, r = 70, n = 1, lvl = 19 }, { x = 12.4, y = 29.2, r = 69, n = 1, lvl = 19 }, { x = 14.9, y = 21.1, r = 69, n = 3, lvl = 19 }, { x = 11.8, y = 24.8, r = 69, n = 1, lvl = 19 }, { x = 15.1, y = 16.7, r = 69, n = 3, alt = true, lvl = 19 }, { x = 11.06, y = 13.81, r = 23, alt = true }, { x = 7.18, y = 13.45, r = 78, alt = true } } },
-					},
-				},
-				{
-					title = "{npc:3846}'s ring",
-					when = { { k = "complete", q = 1009 } },
-					goals = {
-						{ t = "turnin", quest = 1009, title = "Ruuzel", npc = 3846, npcName = "Talen", map = 1440, x = 14.79, y = 31.29, z = 5.5, f = "e" },
-					},
-				},
-				{
-					title = "{npc:3845} by the flight master",
-					when = { { k = "complete", q = 1008 } },
-					goals = {
-						{ t = "turnin", quest = 1008, title = "The Zoram Strand", npc = 3845, npcName = "Shindrell Swiftfire", map = 1440, x = 34.67, y = 48.84, z = 107.2, f = "e" },
-					},
-				},
-				{
-					title = "{npc:3691} if the gem dropped",
-					when = { { k = "complete", q = 1023 } },
-					goals = {
-						{ t = "turnin", quest = 1023, title = "Raene's Cleansing", npc = 3691, npcName = "Raene Wolfrunner", map = 1440, x = 36.62, y = 49.58, z = 111.5, f = "e" },
-						{ t = "accept", quest = 1025, title = "An Aggressive Defense", npc = 3691, npcName = "Raene Wolfrunner", minLevel = 18, qlvl = 24, pre = { 1023 }, preTitles = { [1023] = "Raene's Cleansing" }, map = 1440, x = 36.62, y = 49.58, z = 111.5, f = "e" },
-					},
-				},
-				{
-					title = "{npc:3987} north of {area:415}",
-					note = "Pull the guards away first. Skip Dal if you can't get him alone.",
-					when = { { k = "onquest", q = { 1054 } } },
-					goals = {
-						{ t = "collect", quest = 1054, title = "Culling the Threat", item = 5544, itemName = "Dal Bloodclaw's Skull", count = 1, oi = 1, map = 1440, x = 39.61, y = 36.31, f = "e", from = "Dal Bloodclaw", fromKind = "npc", fromId = 3987, fromNpcs = { { npc = 3987, npcName = "Dal Bloodclaw" } } },
-					},
-				},
-				{
-					title = "{quest:1033} on the island",
-					when = { { k = "onquest", q = { 1033 } } },
-					goals = {
-						{ t = "collect", quest = 1033, title = "Elune's Tear", item = 5493, itemName = "Elune's Tear", count = 1, oi = 1, map = 1440, x = 46.07, y = 46.56, z = 197.7, f = "e", spots = { { x = 46.07, y = 46.56, z = 197.7, r = 0 }, { x = 46.24, y = 45.96, z = 201.5, r = 0 }, { x = 46.34, y = 46.93, z = 197, r = 0 }, { x = 46.6, y = 45.98, z = 199.1, r = 0 }, { x = 46.7, y = 46.58, z = 197.6, r = 0 } }, from = "Elune's Tear", fromKind = "object", fromId = 19015 },
-					},
-				},
-				{
-					title = "{npc:3894} and the ruins south of town",
-					when = { { k = "complete", q = 1033 } },
-					goals = {
-						{ t = "turnin", quest = 1033, title = "Elune's Tear", npc = 3894, npcName = "Pelturas Whitemoon", map = 1440, x = 37.37, y = 51.79, z = 109.2, f = "e" },
-						{ t = "accept", quest = 1034, title = "The Ruins of Stardust", npc = 3894, npcName = "Pelturas Whitemoon", minLevel = 20, qlvl = 23, pre = { 1033 }, preTitles = { [1033] = "Elune's Tear" }, map = 1440, x = 37.37, y = 51.79, z = 109.2, f = "e" },
-					},
-				},
-				{
-					title = "Dal's skull for {npc:3691}",
-					when = { { k = "complete", q = 1054 } },
-					goals = {
-						{ t = "turnin", quest = 1054, title = "Culling the Threat", npc = 3691, npcName = "Raene Wolfrunner", map = 1440, x = 36.62, y = 49.58, z = 111.5, f = "e" },
-					},
-				},
-				{
-					title = "Foulweald camps on the south road",
-					note = "Pull from the edges. Take the Den Watcher and Ursas when you see them. Avoid Oakpaw. Skip any missing kills if the camp is crowded.",
-					when = { { k = "onquest", q = { 1025 } } },
-					goals = {
-						{ t = "kill", quest = 1025, title = "An Aggressive Defense", target = "Foulweald Den Watcher", npc = 3746, count = 1, oi = 1, map = 1440, x = 49.97, y = 59.9, z = 90.8, f = "e", spots = { { x = 50.1, y = 60.2, z = 89.3, r = 15, n = 2 }, { x = 54.4, y = 61.7, z = 86.9, r = 19, n = 2 } }, lvl = 25 },
-						{ t = "kill", quest = 1025, title = "An Aggressive Defense", target = "Foulweald Ursa", npc = 3749, count = 2, oi = 2, map = 1440, x = 50.19, y = 59.63, z = 89.6, f = "e", spots = { { x = 50.2, y = 59.9, z = 89.2, r = 15, n = 2 }, { x = 54.2, y = 61.8, z = 86.4, r = 29, n = 2 } }, lvl = 25 },
-						{ t = "kill", quest = 1025, title = "An Aggressive Defense", target = "Foulweald Totemic", npc = 3750, count = 10, oi = 3, map = 1440, x = 50.65, y = 60.67, z = 86.1, f = "e", spots = { { x = 50.2, y = 61.2, z = 86.5, r = 48, n = 3 }, { x = 53.3, y = 63, z = 84.6, r = 18, n = 2 }, { x = 54, y = 64.5, z = 89.7, r = 15, n = 2 }, { x = 55.4, y = 62.7, z = 90.5, r = 20, n = 3 }, { x = 56, y = 64.9, z = 96.7, r = 15, n = 1 }, { x = 57.6, y = 64, z = 87.2, r = 15, n = 1, alt = true } }, lvl = 24 },
-						{ t = "kill", quest = 1025, title = "An Aggressive Defense", target = "Foulweald Warrior", npc = 3743, count = 12, oi = 4, map = 1440, x = 51.12, y = 60.51, z = 87.2, f = "e", spots = { { x = 51.4, y = 60.5, z = 87.6, r = 17, n = 2 }, { x = 49.8, y = 61.2, z = 87, r = 40, n = 3 }, { x = 53.5, y = 60.9, z = 88.9, r = 15, n = 1 }, { x = 53.8, y = 63.5, z = 86.4, r = 52, n = 5 }, { x = 56, y = 62.1, z = 90.7, r = 18, n = 2 }, { x = 56.7, y = 64.8, z = 86, r = 17, n = 2 } }, lvl = 24 },
-					},
-				},
-				{
-					title = "Stardust on the way back to {area:415}",
-					note = "Search the bushes in the ruins. Return to {area:415} for the hand-ins and a flight back to {area:442} if you need it.",
-					when = { { k = "onquest", q = { 1034 } } },
-					goals = {
-						{ t = "collect", quest = 1034, title = "The Ruins of Stardust", item = 5494, itemName = "Handful of Stardust", count = 5, oi = 1, map = 1440, x = 33.94, y = 66.57, z = 97.5, f = "e", spots = { { x = 32.58, y = 66.91, z = 96.8, r = 0 }, { x = 32.81, y = 68.44, z = 97.1, r = 0 }, { x = 33.11, y = 68.6, z = 98.7, r = 0 }, { x = 33.27, y = 67.2, z = 97.1, r = 0 }, { x = 33.33, y = 67.98, z = 97.1, r = 0 }, { x = 33.42, y = 68.65, z = 96.4, r = 0 }, { x = 33.5, y = 67.64, z = 97.1, r = 0 }, { x = 33.94, y = 66.57, z = 97.5, r = 0 }, { x = 34.17, y = 67.65, z = 94, r = 0 } }, from = "Stardust Covered Bush", fromKind = "object", fromId = 19016 },
-					},
-				},
-				{
-					title = "Stardust for {npc:3894}",
-					when = { { k = "complete", q = 1034 } },
-					goals = {
-						{ t = "turnin", quest = 1034, title = "The Ruins of Stardust", npc = 3894, npcName = "Pelturas Whitemoon", map = 1440, x = 37.37, y = 51.79, z = 109.2, f = "e" },
-					},
-				},
-				{
-					title = "{npc:3691} after the Foulweald camps",
-					when = { { k = "complete", q = 1025 } },
-					goals = {
-						{ t = "turnin", quest = 1025, title = "An Aggressive Defense", npc = 3691, npcName = "Raene Wolfrunner", map = 1440, x = 36.62, y = 49.58, z = 111.5, f = "e" },
-					},
-				},
-				{
-					title = "Extra quests south of {area:415}",
-					label = "pick-stonetalon",
-					when = { { k = "done", label = "pick-astranaar" }, { k = "level", op = "<", n = 27 } },
-					goals = {
-						{ t = "task", text = "Quest in Stonetalon before sailing back", note = "Check for Stonetalon. Skip to return to Menethil." },
-						{ t = "note", text = "Take the mountain route if you still need XP. To return, hearth to Menethil or fly to {area:442} and take the ship." },
-					},
-				},
-				{
-					title = "The two Stonetalon reports",
-					when = { { k = "done", label = "pick-astranaar" }, { k = "done", label = "pick-stonetalon" } },
-					goals = {
-						{ t = "accept", quest = 1070, title = "On Guard in Stonetalon", npc = 4079, npcName = "Sentinel Thenysil", minLevel = 17, qlvl = 21, map = 1440, x = 34.89, y = 49.79, z = 110.9, f = "e" },
-						{ t = "accept", quest = 1056, title = "Journey to Stonetalon Peak", npc = 3996, npcName = "Faldreas Goeth'Shael", minLevel = 18, qlvl = 18, closedBy = { 1057 }, endNpcs = { 3994 }, xp = 680, preTitles = { [1057] = "Reclaiming the Charred Vale" }, map = 1440, x = 35.77, y = 49.1, z = 107.4, f = "e" },
-					},
-				},
-				{
-					title = "Through {area:1276} to {npc:4080} and {npc:4077}",
-					when = { { k = "onquest", q = { 1070 } } },
-					goals = {
-						{ t = "goto", text = "{area:1276} to Stonetalon", map = 1440, x = 42.34, y = 70.96, f = "e" },
-						{ t = "enter", location = "Stonetalon Mountains", area = 406 },
-						{ t = "turnin", quest = 1070, title = "On Guard in Stonetalon", npc = 4080, npcName = "Kaela Shadowspear", map = 1442, x = 59.9, y = 66.85, z = 63.4, f = "e" },
-						{ t = "accept", quest = 1085, title = "On Guard in Stonetalon", npc = 4080, npcName = "Kaela Shadowspear", minLevel = 17, qlvl = 21, pre = { 1070 }, preTitles = { [1070] = "On Guard in Stonetalon" }, map = 1442, x = 59.9, y = 66.85, z = 63.4, f = "e" },
-						{ t = "turnin", quest = 1085, title = "On Guard in Stonetalon", npc = 4077, npcName = "Gaxim Rustfizzle", map = 1442, x = 59.52, y = 67.15, z = 64.5, f = "e" },
-						{ t = "accept", quest = 1071, title = "A Gnome's Respite", npc = 4077, npcName = "Gaxim Rustfizzle", minLevel = 17, qlvl = 21, pre = { 1085 }, preTitles = { [1085] = "On Guard in Stonetalon" }, map = 1442, x = 59.52, y = 67.15, z = 64.5, f = "e" },
-					},
-				},
-				{
-					title = "Ziz on the way down to the mill",
-					when = { { k = "done", label = "pick-astranaar" }, { k = "done", label = "pick-stonetalon" } },
-					goals = {
-						{ t = "accept", quest = 1093, title = "Super Reaper 6000", npc = 4201, npcName = "Ziz Fizziks", minLevel = 16, qlvl = 21, crumbs = { 1483 }, preTitles = { [1483] = "Ziz Fizziks" }, map = 1442, x = 58.99, y = 62.6, z = 23.3, f = "e" },
-					},
-				},
-				{
-					title = "Blueprints from the operators",
-					when = { { k = "onquest", q = { 1093 } } },
-					along = "mill",
-					goals = {
-						{ t = "collect", item = 5734, itemName = "Super Reaper 6000 Blueprints", count = 1 },
-					},
-				},
-				{
-					title = "The logging crews at {area:461}",
-					note = "Loot any operators mixed in with the loggers. Don't stay for the blueprints once both crews are done.",
-					when = { { k = "onquest", q = { 1071 } } },
-					goals = {
-						{ t = "kill", quest = 1071, title = "A Gnome's Respite", target = "Venture Co. Logger", npc = 3989, count = 10, oi = 1, map = 1442, x = 66.3, y = 51.12, z = -5.5, f = "e", spots = { { x = 66.3, y = 51.12, z = -5.5, r = 107, n = 12 }, { x = 68.28, y = 50.49, z = 2.5, r = 27, n = 2 }, { x = 68.2, y = 49.9, z = 2.5, r = 40, n = 4 }, { x = 64.9, y = 47.8, z = 11.9, r = 40, n = 3 }, { x = 66.8, y = 55.6, z = -2.1, r = 40, n = 3 }, { x = 69.6, y = 54, z = -2, r = 40, n = 5 }, { x = 63.1, y = 55.1, z = 1.7, r = 80, n = 5 }, { x = 64.8, y = 57.1, z = 7.7, r = 40, n = 3 }, { x = 68, y = 57.2, z = 10.4, r = 40, n = 1 }, { x = 66.6, y = 45.8, z = 23.9, r = 40, n = 3, alt = true }, { x = 70.2, y = 50.3, z = 1.9, r = 40, n = 1, alt = true }, { x = 64.6, y = 45.6, z = 15.8, r = 75, n = 5, alt = true }, { x = 71.2, y = 55.9, z = -1.2, r = 55, n = 4, alt = true }, { x = 72.2, y = 49.2, z = 3.6, r = 40, n = 1, alt = true }, { x = 60.3, y = 53.6, z = 17.5, r = 61, n = 5, alt = true }, { x = 72.7, y = 51.3, z = 4.8, r = 40, n = 2, alt = true }, { x = 71.4, y = 43.8, z = 23.8, r = 40, n = 3, alt = true }, { x = 73.1, y = 54, z = 0.4, r = 40, n = 1, alt = true }, { x = 75.1, y = 55.2, z = 13.7, r = 40, n = 1, alt = true }, { x = 74.5, y = 59.2, z = 8.5, r = 40, n = 3, alt = true } }, lvl = 19 },
-						{ t = "kill", quest = 1071, title = "A Gnome's Respite", target = "Venture Co. Deforester", npc = 3991, count = 10, oi = 2, map = 1442, x = 65.84, y = 50.57, z = -2.3, f = "e", spots = { { x = 65.84, y = 50.57, z = -2.3, r = 54, n = 4 }, { x = 66.8, y = 51.7, z = -5.5, r = 40, n = 3 }, { x = 67.6, y = 48.2, z = 7, r = 40, n = 1 }, { x = 65.5, y = 54.4, z = -4.6, r = 40, n = 2 }, { x = 64.3, y = 47, z = 14.3, r = 67, n = 4 }, { x = 68.1, y = 56, z = 2.2, r = 40, n = 3 }, { x = 61.7, y = 54.2, z = 3.1, r = 40, n = 2 }, { x = 63.4, y = 56.8, z = 9.8, r = 40, n = 1 }, { x = 66.4, y = 57.9, z = 14.6, r = 40, n = 2 }, { x = 60.6, y = 51.8, z = 19.1, r = 40, n = 2, alt = true }, { x = 71.3, y = 48, z = -2.6, r = 40, n = 2, alt = true }, { x = 70.9, y = 54.6, z = 1.8, r = 40, n = 2, alt = true }, { x = 70.9, y = 57.1, z = 4.4, r = 40, n = 1, alt = true }, { x = 73.7, y = 54.2, z = 3.8, r = 40, n = 2, alt = true }, { x = 74.7, y = 59.1, z = 8.1, r = 40, n = 4, alt = true } }, lvl = 20 },
-					},
-				},
-				{
-					title = "Blueprints for Ziz if they dropped",
-					label = "mill",
-					when = { { k = "complete", q = 1093 } },
-					goals = {
-						{ t = "turnin", quest = 1093, title = "Super Reaper 6000", npc = 4201, npcName = "Ziz Fizziks", map = 1442, x = 58.99, y = 62.6, z = 23.3, f = "e" },
-					},
-				},
-				{
-					title = "Back up to {npc:4077}",
-					when = { { k = "complete", q = 1071 } },
-					goals = {
-						{ t = "turnin", quest = 1071, title = "A Gnome's Respite", npc = 4077, npcName = "Gaxim Rustfizzle", map = 1442, x = 59.52, y = 67.15, z = 64.5, f = "e" },
-					},
-				},
-				{
-					title = "The courier below {area:467}",
-					when = { { k = "done", label = "pick-astranaar" }, { k = "done", label = "pick-stonetalon" } },
-					goals = {
-						{ t = "accept", quest = 86574, title = "Stonetalon Supply Run", npc = 268925, npcName = "Night Elf Courier", minLevel = 20, qlvl = 24, map = 1442, x = 48.69, y = 39.86, f = "e" },
-					},
-				},
-				{
-					title = "Supplies on the climb",
-					note = "Loot Pridewings as you climb toward the peak. Avoid {npc:5928}. If you're short at the top, skip the supplies.",
-					when = { { k = "onquest", q = { 86574 } } },
-					goals = {
-						{ t = "collect", quest = 86574, title = "Stonetalon Supply Run", npc = 4014, npcName = "Pridewing Consort", item = 277917, itemName = "Stonetalon Supply Bundle", oi = 1, map = 1442, x = 49.02, y = 40.22, f = "e", spots = { { x = 49.02, y = 40.22, r = 79, n = 2 }, { x = 51.1, y = 44.4, r = 54, n = 2, alt = true }, { x = 52.5, y = 39.1, r = 54, n = 1, alt = true }, { x = 45.4, y = 46.2, r = 54, n = 2, alt = true }, { x = 53.9, y = 35, r = 54, n = 1, alt = true }, { x = 42.9, y = 38.5, r = 54, n = 1, alt = true }, { x = 55.3, y = 42, r = 58, n = 3, alt = true } }, lvl = 23 },
-					},
-				},
-				{
-					title = "{area:467}",
-					when = { { k = "done", label = "pick-astranaar" }, { k = "done", label = "pick-stonetalon" } },
-					goals = {
-						{ t = "getfp", npc = 4407, npcName = "Teloren", location = "Stonetalon Peak", node = 33, area = 467, map = 1442, x = 36.44, y = 7.18, z = 233.8, f = "e" },
-					},
-				},
-				{
-					title = "The courier's supplies for Faralia",
-					when = { { k = "complete", q = 86574 } },
-					goals = {
-						{ t = "turnin", quest = 86574, title = "Stonetalon Supply Run", npc = 16458, npcName = "Innkeeper Faralia", map = 1442, x = 35.79, y = 5.74, z = 237.6, f = "e" },
-					},
-				},
-				{
-					title = "{npc:3994} on the peak",
-					when = { { k = "onquest", q = { 1056 } } },
-					goals = {
-						{ t = "turnin", quest = 1056, title = "Journey to Stonetalon Peak", npc = 3994, npcName = "Keeper Albagorm", map = 1442, x = 37.1, y = 8.1, z = 226.4, f = "e" },
-					},
-				},
-				{
-					title = "{quest:1057}",
-					when = { { k = "done", label = "pick-astranaar" }, { k = "done", label = "pick-stonetalon" } },
-					goals = {
-						{ t = "accept", quest = 1057, title = "Reclaiming the Charred Vale", npc = 3994, npcName = "Keeper Albagorm", minLevel = 20, qlvl = 27, crumbs = { 1056 }, preTitles = { [1056] = "Journey to Stonetalon Peak" }, map = 1442, x = 37.1, y = 8.1, z = 226.4, f = "e" },
-					},
-				},
-				{
-					title = "Bloodfury harpies in the {area:465}",
-					note = "Avoid {area:460}. Start with the harpies and ambushers, then work southeast toward the slayers and roguefeathers.",
-					when = { { k = "onquest", q = { 1057 } } },
-					goals = {
-						{ t = "kill", quest = 1057, title = "Reclaiming the Charred Vale", target = "Bloodfury Harpy", npc = 4022, count = 7, oi = 1, map = 1442, x = 31.34, y = 60.42, z = -14.7, f = "e", spots = { { x = 30.8, y = 61.84, z = -14.7, r = 64, n = 1, lvl = 24 }, { x = 33.93, y = 61.88, r = 41 }, { x = 37.4, y = 49.1, z = 103.3, r = 78, n = 1, alt = true, lvl = 24 }, { x = 37.8, y = 44.1, z = 141.1, r = 78, n = 1, alt = true, lvl = 24 } } },
-						{ t = "kill", quest = 1057, title = "Reclaiming the Charred Vale", target = "Bloodfury Ambusher", npc = 4025, count = 7, oi = 2, map = 1442, x = 32.07, y = 60.43, z = -12.2, f = "e", spots = { { x = 32.07, y = 60.43, z = -12.2, r = 78, n = 2 }, { x = 30.1, y = 61.9, z = -7.3, r = 40, n = 3 }, { x = 30.8, y = 65.3, z = -20.3, r = 15, n = 1 }, { x = 35.4, y = 63.8, r = 20, n = 2, alt = true } }, lvl = 24 },
-						{ t = "kill", quest = 1057, title = "Reclaiming the Charred Vale", target = "Bloodfury Roguefeather", npc = 4023, count = 7, oi = 4, map = 1442, x = 35.46, y = 66.56, z = -21.3, f = "e", spots = { { x = 35.46, y = 66.56, z = -21.3, r = 64, n = 3 }, { x = 36.8, y = 67.7, z = -12.1, r = 15, n = 1, alt = true }, { x = 35, y = 69.9, z = -14.8, r = 32, n = 3, alt = true }, { x = 29.8, y = 69.3, z = -12.7, r = 51, n = 4, alt = true } }, lvl = 26 },
-						{ t = "kill", quest = 1057, title = "Reclaiming the Charred Vale", target = "Bloodfury Slayer", npc = 4024, count = 7, oi = 3, map = 1442, x = 37.28, y = 65.74, z = -14, f = "e", spots = { { x = 37.28, y = 65.74, z = -14, r = 195, n = 5 }, { x = 30.1, y = 68.6, z = -13.6, r = 66, n = 2, alt = true }, { x = 27.8, y = 70.1, z = -8.3, r = 77, n = 3, alt = true } }, lvl = 26 },
-					},
-				},
-				{
-					title = "Back to {npc:3994}",
-					note = "Hearth to Menethil. If your hearth is unavailable, fly to {area:442} and take the ship back.",
-					when = { { k = "complete", q = 1057 } },
-					goals = {
-						{ t = "turnin", quest = 1057, title = "Reclaiming the Charred Vale", npc = 3994, npcName = "Keeper Albagorm", map = 1442, x = 37.1, y = 8.1, z = 226.4, f = "e" },
-					},
-				},
-				{
-					title = "Hearth from the peak to Menethil",
-					when = { { k = "done", label = "pick-astranaar" }, { k = "done", label = "pick-stonetalon" }, { k = "zone", name = "Stonetalon Mountains", area = 406 }, { k = "bound", name = "Deepwater Tavern", area = 2104 }, { k = "has", n = 1, item = 6948 }, { k = "cooldown", neg = true, item = 6948 } },
-					goals = {
-						{ t = "hearth", location = "Deepwater Tavern", area = 2104 },
-					},
-				},
-				{
-					title = "{area:442} from {area:467}",
-					when = { { k = "done", label = "pick-astranaar" }, { k = "done", label = "pick-stonetalon" }, { k = "zone", name = "Stonetalon Mountains", area = 406 } },
-					via = true,
-					goals = {
-						{ t = "goto", text = "{area:467} flight master", map = 1442, x = 36.54, y = 7.23, f = "e" },
-						{ t = "fly", location = "Auberdine", node = 26, area = 442 },
-					},
-				},
-				{
-					title = "Hearth back to the harbor",
-					when = { { k = "done", label = "pick-astranaar" }, { k = "done", neg = true, label = "pick-stonetalon" }, { k = "zone", name = "Ashenvale", area = 331 }, { k = "bound", name = "Deepwater Tavern", area = 2104 }, { k = "has", n = 1, item = 6948 }, { k = "cooldown", neg = true, item = 6948 } },
-					goals = {
-						{ t = "hearth", location = "Deepwater Tavern", area = 2104 },
-					},
-				},
-				{
-					title = "The flight back to {area:442}",
-					when = { { k = "zone", name = "Ashenvale", area = 331 } },
-					via = true,
-					goals = {
-						{ t = "goto", text = "{area:415} flight master", map = 1440, x = 34.5, y = 48.02, f = "e" },
-						{ t = "fly", location = "Auberdine", node = 26, area = 442 },
-					},
-				},
-				{
-					title = "The ship back to Menethil",
-					when = { { k = "zone", name = "Darkshore", area = 148 } },
-					via = true,
-					goals = {
-						{ t = "goto", text = "Menethil ship", map = 1439, x = 32.34, y = 44.13, f = "e" },
-						{ t = "note", text = "Leave the ship in {area:150}." },
-						{ t = "enter", location = "Wetlands", area = 11 },
-						{ t = "goto", text = "Menethil ship landing", map = 1437, x = 4.49, y = 56.66, f = "e" },
-					},
-				},
-				{
-					title = "Crocolisk skins on the way back to {npc:258203}",
-					only = { classes = { "SHAMAN" }, races = { "Dwarf" } },
-					when = { { k = "onquest", q = { 94500 } }, { k = "onquest", q = { 484 } } },
-					along = "tunnel",
-					goals = {
-						{ t = "collect", npc = 1417, npcName = "Young Wetlands Crocolisk", item = 3397, itemName = "Young Crocolisk Skin", count = 4, map = 1437, x = 64.13, y = 75.3, f = "e", spots = { { x = 64.13, y = 75.3, r = 107, n = 6 }, { x = 65.6, y = 71, r = 70, n = 6, alt = true }, { x = 63.5, y = 66, r = 44, n = 2, alt = true }, { x = 61.3, y = 62.1, r = 54, n = 4, alt = true }, { x = 62.6, y = 59.4, r = 44, n = 1, alt = true }, { x = 61.2, y = 54.8, r = 61, n = 4, alt = true }, { x = 59.1, y = 51.2, r = 63, n = 4, alt = true }, { x = 57.2, y = 47.7, r = 44, n = 2, alt = true }, { x = 55.1, y = 45.7, r = 44, n = 1, alt = true }, { x = 53.4, y = 42, r = 44, n = 3, alt = true }, { x = 52, y = 37.4, r = 62, n = 6, alt = true }, { x = 53.9, y = 32.1, r = 44, n = 3, alt = true }, { x = 51.6, y = 32.9, r = 62, n = 4, alt = true }, { x = 40.3, y = 36.1, r = 44, n = 1, alt = true }, { x = 37.8, y = 35.9, r = 44, n = 3, alt = true }, { x = 34.4, y = 36.3, r = 44, n = 3, alt = true }, { x = 29.4, y = 38, r = 58, n = 3, alt = true }, { x = 27.2, y = 40.4, r = 44, n = 2, alt = true }, { x = 27.8, y = 33.3, r = 53, n = 4, alt = true }, { x = 21.4, y = 44.6, r = 44, n = 1, alt = true }, { x = 19.4, y = 46.6, r = 45, n = 4, alt = true }, { x = 18, y = 51, r = 56, n = 3, alt = true }, { x = 14.4, y = 59.9, r = 44, n = 1, alt = true }, { x = 14.9, y = 51.9, r = 44, n = 2, alt = true }, { x = 14, y = 54, r = 44, n = 2, alt = true }, { x = 15.5, y = 47.1, r = 44, n = 2, alt = true } }, lvl = 22 },
-					},
-				},
-				{
-					title = "The finished waterskins",
-					note = "Collect any missing timber and iron as you leave the docks. Stay on the road to the falls.",
-					only = { classes = { "SHAMAN" }, races = { "Dwarf" } },
-					when = { { k = "onquest", q = { 94500 } } },
-					goals = {
-						{ t = "turnin", quest = 94500, title = "Call of Water", npc = 258203, npcName = "Hervdana Saegrund", map = 1437, x = 65.76, y = 76.52, z = 28.3, f = "e" },
-						{ t = "accept", quest = 94501, title = "Call of Water", npc = 258203, npcName = "Hervdana Saegrund", minLevel = 20, qlvl = 23, pre = { 94500 }, preTitles = { [94500] = "Call of Water" }, map = 1437, x = 65.76, y = 76.52, z = 28.3, f = "e" },
-					},
-				},
-				{
-					title = "The road up through {area:836}",
-					label = "tunnel",
-					only = { classes = { "SHAMAN" }, races = { "Dwarf" } },
-					when = { { k = "onquest", q = { 94501 } } },
-					via = true,
-					goals = {
-						{ t = "goto", text = "Tunnel back to {area:38}", map = 1437, x = 53.97, y = 70.33, f = "e" },
-						{ t = "enter", location = "Loch Modan", area = 38 },
-					},
-				},
-				{
-					title = "{npc:258043} and the remaining drops",
-					only = { classes = { "SHAMAN" }, races = { "Dwarf" } },
-					when = { { k = "onquest", q = { 94501 } } },
-					goals = {
-						{ t = "turnin", quest = 94501, title = "Call of Water", npc = 258043, npcName = "Norric Lochthane", map = 1432, x = 41.77, y = 19.05, f = "e" },
-						{ t = "accept", quest = 94502, title = "Call of Water", npc = 258043, npcName = "Norric Lochthane", minLevel = 20, qlvl = 23, pre = { 94501 }, preTitles = { [94501] = "Call of Water" }, map = 1432, x = 41.77, y = 19.05, f = "e" },
-						{ t = "goto", text = "{area:144} flight master", map = 1432, x = 33.94, y = 50.79, f = "e" },
-						{ t = "fly", location = "Sentinel Hill", node = 4, area = 108 },
-					},
-				},
-				{
-					title = "The forgotten water shrine",
-					only = { classes = { "SHAMAN" }, races = { "Dwarf" } },
-					when = { { k = "onquest", q = { 94502 } } },
-					goals = {
-						{ t = "use", quest = 94502, title = "Call of Water", item = 7811, itemName = "Remaining Drops of Purest Water", oi = 1, map = 1436, x = 45.7, y = 60.1, note = "Drink the {item:6637} by Stendel’s Pond." },
-						{ t = "collect", quest = 94502, title = "Call of Water", npc = 5894, npcName = "Corrupt Minor Manifestation of Water", item = 7812, itemName = "Corrupt Manifestation's Bracers", oi = 1, map = 1436, x = 45.7, y = 60.1 },
-						{ t = "turnin", quest = 94502, title = "Call of Water", object = 619896, objName = "Forgotten Shrine", map = 1436, x = 45.59, y = 59.91, f = "e" },
-						{ t = "accept", quest = 94503, title = "Call of Water", object = 619896, objName = "Forgotten Shrine", minLevel = 20, qlvl = 23, pre = { 94502 }, preTitles = { [94502] = "Call of Water" }, map = 1436, x = 45.59, y = 59.91, f = "e" },
-						{ t = "turnin", quest = 94503, title = "Call of Water", npc = 5895, npcName = "Minor Manifestation of Water", map = 1436, x = 46.4, y = 59.2, z = 30.8 },
-						{ t = "accept", quest = 94505, title = "Call of Water", npc = 5895, npcName = "Minor Manifestation of Water", minLevel = 20, qlvl = 23, pre = { 94503 }, preTitles = { [94503] = "Call of Water" }, map = 1436, x = 46.4, y = 59.2, z = 30.8 },
-					},
-				},
-				{
-					title = "{area:40} to {area:144}",
-					only = { classes = { "SHAMAN" }, races = { "Dwarf" } },
-					when = { { k = "onquest", q = { 94505 } } },
-					via = true,
-					goals = {
-						{ t = "goto", text = "{area:108} flight master", map = 1436, x = 56.57, y = 52.67, f = "e" },
-						{ t = "fly", location = "Thelsamar", node = 8, area = 144 },
-					},
-				},
-				{
-					title = "{npc:258043}’s {item:5177}",
-					only = { classes = { "SHAMAN" }, races = { "Dwarf" } },
-					when = { { k = "onquest", q = { 94505 } } },
-					goals = {
-						{ t = "turnin", quest = 94505, title = "Call of Water", npc = 258043, npcName = "Norric Lochthane", map = 1432, x = 41.77, y = 19.05, f = "e" },
-						{ t = "goto", text = "{area:144} flight master", map = 1432, x = 33.94, y = 50.79, f = "e" },
-						{ t = "fly", location = "Menethil Harbor", node = 7, area = 150 },
-					},
-				},
-				{
 					title = "Timber, iron and crocolisks around Menethil",
 					along = "stores",
 					goals = {
-						{ t = "collect", quest = 98197, title = "Spoils of War", item = 279821, itemName = "Khaz Modan Timber", count = 6, oi = 1, map = 1437, x = 8.93, y = 57.12, f = "e", spots = { { x = 3.46, y = 63.39, r = 0 }, { x = 3.89, y = 59.78, r = 0 }, { x = 4, y = 55.26, r = 0 }, { x = 4.72, y = 50.63, r = 0 }, { x = 5.1, y = 67.52, r = 0 }, { x = 5.55, y = 55.51, r = 0 }, { x = 5.78, y = 58.44, r = 0 }, { x = 5.86, y = 51.78, r = 0 }, { x = 5.9, y = 52.93, r = 0 }, { x = 6.01, y = 61.81, r = 0 }, { x = 6.83, y = 48.45, r = 0 }, { x = 7.06, y = 65.56, r = 0 }, { x = 8.04, y = 50.56, r = 0 }, { x = 8.24, y = 63.51, r = 0 }, { x = 9.05, y = 65.11, r = 0 }, { x = 9.23, y = 47.87, r = 0 }, { x = 10.78, y = 50.93, r = 0 }, { x = 12.17, y = 53.26, r = 0 }, { x = 13.41, y = 52.26, r = 0 }, { x = 13.77, y = 60.71, r = 0 }, { x = 14.02, y = 53.8, r = 0 }, { x = 14.58, y = 56.66, r = 0 }, { x = 15.57, y = 53.92, r = 0 }, { x = 16.71, y = 58.03, r = 0 }, { x = 16.92, y = 53.88, r = 0 } } },
-						{ t = "collect", quest = 98197, title = "Spoils of War", item = 279822, itemName = "Khaz Modan Iron", count = 30, oi = 2, map = 1437, x = 6.02, y = 58.07, f = "e", spots = { { x = 2.66, y = 56.45, r = 0 }, { x = 3.12, y = 62.08, r = 0 }, { x = 3.43, y = 58.68, r = 0 }, { x = 4.97, y = 52.49, r = 0 }, { x = 5.19, y = 56.14, r = 0 }, { x = 6.02, y = 58.07, r = 0 }, { x = 6.29, y = 47.48, r = 0 }, { x = 6.86, y = 51.47, r = 0 }, { x = 7.13, y = 62.81, r = 0 }, { x = 7.95, y = 64.3, r = 0 }, { x = 9.35, y = 46.68, r = 0 }, { x = 9.84, y = 50.85, r = 0 }, { x = 11.33, y = 52.99, r = 0 }, { x = 14.08, y = 52.67, r = 0 }, { x = 14.71, y = 56.1, r = 0 }, { x = 15.28, y = 60.58, r = 0 }, { x = 15.99, y = 52.62, r = 0 }, { x = 16.21, y = 54.29, r = 0 }, { x = 17.12, y = 57.04, r = 0 }, { x = 17.44, y = 58.38, r = 0 }, { x = 19.12, y = 58.13, r = 0 } }, from = "Khaz Modan Iron", fromKind = "object", fromId = 670774 },
+						{ t = "collect", quest = 98197, title = "Spoils of War", item = 279821, itemName = "Khaz Modan Timber", count = 6, oi = 1, map = 1437, x = 16.71, y = 58.03, f = "e", spots = { { x = 3.46, y = 63.39, r = 0 }, { x = 3.89, y = 59.78, r = 0 }, { x = 4, y = 55.26, r = 0 }, { x = 4.72, y = 50.63, r = 0 }, { x = 5.1, y = 67.52, r = 0 }, { x = 5.55, y = 55.51, r = 0 }, { x = 5.78, y = 58.44, r = 0 }, { x = 5.86, y = 51.78, r = 0 }, { x = 5.9, y = 52.93, r = 0 }, { x = 6.01, y = 61.81, r = 0 }, { x = 6.83, y = 48.45, r = 0 }, { x = 7.06, y = 65.56, r = 0 }, { x = 8.04, y = 50.56, r = 0 }, { x = 8.24, y = 63.51, r = 0 }, { x = 9.05, y = 65.11, r = 0 }, { x = 9.23, y = 47.87, r = 0 }, { x = 10.78, y = 50.93, r = 0 }, { x = 12.17, y = 53.26, r = 0 }, { x = 13.41, y = 52.26, r = 0 }, { x = 13.77, y = 60.71, r = 0 }, { x = 14.02, y = 53.8, r = 0 }, { x = 14.58, y = 56.66, r = 0 }, { x = 15.57, y = 53.92, r = 0 }, { x = 16.71, y = 58.03, r = 0 }, { x = 16.92, y = 53.88, r = 0 } } },
+						{ t = "collect", quest = 98197, title = "Spoils of War", item = 279822, itemName = "Khaz Modan Iron", count = 30, oi = 2, map = 1437, x = 17.44, y = 58.38, f = "e", spots = { { x = 2.66, y = 56.45, r = 0 }, { x = 3.12, y = 62.08, r = 0 }, { x = 3.43, y = 58.68, r = 0 }, { x = 4.97, y = 52.49, r = 0 }, { x = 5.19, y = 56.14, r = 0 }, { x = 6.02, y = 58.07, r = 0 }, { x = 6.29, y = 47.48, r = 0 }, { x = 6.86, y = 51.47, r = 0 }, { x = 7.13, y = 62.81, r = 0 }, { x = 7.95, y = 64.3, r = 0 }, { x = 9.35, y = 46.68, r = 0 }, { x = 9.84, y = 50.85, r = 0 }, { x = 11.33, y = 52.99, r = 0 }, { x = 14.08, y = 52.67, r = 0 }, { x = 14.71, y = 56.1, r = 0 }, { x = 15.28, y = 60.58, r = 0 }, { x = 15.99, y = 52.62, r = 0 }, { x = 16.21, y = 54.29, r = 0 }, { x = 17.12, y = 57.04, r = 0 }, { x = 17.44, y = 58.38, r = 0 }, { x = 19.12, y = 58.13, r = 0 } }, from = "Khaz Modan Iron", fromKind = "object", fromId = 670774 },
 						{ t = "collect", quest = 484, title = "Young Crocolisk Skins", npc = 1417, npcName = "Young Wetlands Crocolisk", item = 3397, itemName = "Young Crocolisk Skin", count = 4, oi = 1, map = 1437, x = 13.35, y = 54.72, f = "e", spots = { { x = 13.35, y = 54.72, r = 78, n = 2, lvl = 22 }, { x = 14.9, y = 51.9, r = 44, n = 2, lvl = 22 }, { x = 14.4, y = 59.9, r = 44, n = 1, lvl = 22 }, { x = 18, y = 51, r = 56, n = 3, lvl = 22 }, { x = 15.5, y = 47.1, r = 44, n = 2, lvl = 22 }, { x = 19.4, y = 46.6, r = 45, n = 4, lvl = 22 }, { x = 4.91, y = 54.7, r = 15, alt = true }, { x = 6.78, y = 63.43, r = 83, alt = true }, { x = 21.4, y = 44.6, r = 44, n = 1, alt = true, lvl = 22 }, { x = 27.2, y = 40.4, r = 44, n = 2, alt = true, lvl = 22 }, { x = 29.4, y = 38, r = 58, n = 3, alt = true, lvl = 22 }, { x = 27.8, y = 33.3, r = 53, n = 4, alt = true, lvl = 22 }, { x = 34.4, y = 36.3, r = 44, n = 3, alt = true, lvl = 22 }, { x = 37.8, y = 35.9, r = 44, n = 3, alt = true, lvl = 22 }, { x = 40.3, y = 36.1, r = 44, n = 1, alt = true, lvl = 22 }, { x = 52, y = 37.4, r = 62, n = 6, alt = true, lvl = 22 }, { x = 51.6, y = 32.9, r = 62, n = 4, alt = true, lvl = 22 }, { x = 53.4, y = 42, r = 44, n = 3, alt = true, lvl = 22 }, { x = 55.1, y = 45.7, r = 44, n = 1, alt = true, lvl = 22 }, { x = 53.9, y = 32.1, r = 44, n = 3, alt = true, lvl = 22 }, { x = 57.2, y = 47.7, r = 44, n = 2, alt = true, lvl = 22 }, { x = 59.1, y = 51.2, r = 63, n = 4, alt = true, lvl = 22 }, { x = 61.2, y = 54.8, r = 61, n = 4, alt = true, lvl = 22 }, { x = 61.3, y = 62.1, r = 54, n = 4, alt = true, lvl = 22 }, { x = 62.6, y = 59.4, r = 44, n = 1, alt = true, lvl = 22 }, { x = 63.5, y = 66, r = 44, n = 2, alt = true, lvl = 22 }, { x = 63.6, y = 74, r = 64, n = 6, alt = true, lvl = 22 }, { x = 65.6, y = 71, r = 70, n = 6, alt = true, lvl = 22 } } },
-					},
-				},
-				{
-					title = "{npc:3970}’s message for {npc:1480}",
-					label = "llana",
-					when = { { k = "onquest", q = { 95737 } } },
-					goals = {
-						{ t = "turnin", quest = 95737, title = "Seeking Caitlin", npc = 1480, npcName = "Caitlin Grassman", map = 1437, x = 11.88, y = 58.82, z = 11, f = "e" },
 					},
 				},
 				{
@@ -15589,6 +20828,7 @@ do
 				},
 				{
 					title = "{npc:2096} on the way out of Menethil",
+					skipto = { { to = "west", when = { k = "level", op = "<", n = 26 } } },
 					goals = {
 						{ t = "accept", quest = 305, title = "In Search of The Excavation Team", npc = 2096, npcName = "Tarrel Rockweaver", minLevel = 21, qlvl = 24, crumbs = { 98461 }, preTitles = { [98461] = "Unrequited Love" }, map = 1437, x = 11.5, y = 52.17, z = 12.9, f = "e", only = { factions = { "Alliance" } } },
 					},
@@ -15601,8 +20841,17 @@ do
 					},
 				},
 				{
-					title = "{npc:1078} on the quarry ramp",
+					title = "{npc:1078} if you arrive before level 26",
+					when = { { k = "level", op = "<", n = 26 } },
 					goals = {
+						{ t = "accept", quest = 294, title = "Ormer's Revenge", npc = 1078, npcName = "Ormer Ironbraid", minLevel = 22, qlvl = 24, map = 1437, x = 38.18, y = 50.89, z = 114.9, f = "e" },
+					},
+				},
+				{
+					title = "Whelgar and {npc:1078} on the quarry ramp",
+					when = { { k = "level", op = ">=", n = 26 } },
+					goals = {
+						{ t = "accept", quest = 299, title = "Uncovering the Past", npc = 1077, npcName = "Prospector Whelgar", minLevel = 22, qlvl = 27, map = 1437, x = 38.81, y = 52.39, z = 117, f = "e" },
 						{ t = "accept", quest = 294, title = "Ormer's Revenge", npc = 1078, npcName = "Ormer Ironbraid", minLevel = 22, qlvl = 24, map = 1437, x = 38.18, y = 50.89, z = 114.9, f = "e" },
 					},
 				},
@@ -15614,22 +20863,24 @@ do
 					},
 				},
 				{
-					title = "The quarry ramp",
+					title = "The first raptor report before level 26",
+					note = "Leave the north side until level 26.",
+					when = { { k = "level", op = "<", n = 26 } },
 					goals = {
 						{ t = "turnin", quest = 294, title = "Ormer's Revenge", npc = 1078, npcName = "Ormer Ironbraid", map = 1437, x = 38.18, y = 50.89, z = 114.9, f = "e" },
 					},
 				},
 				{
-					title = "{npc:1078} and Whelgar on the north side",
-					when = { { k = "level", op = ">=", n = 25 }, { k = "turnedin", neg = true, q = 295 } },
+					title = "The quarry ramp",
+					when = { { k = "level", op = ">=", n = 26 } },
 					goals = {
+						{ t = "turnin", quest = 294, title = "Ormer's Revenge", npc = 1078, npcName = "Ormer Ironbraid", map = 1437, x = 38.18, y = 50.89, z = 114.9, f = "e" },
 						{ t = "accept", quest = 295, title = "Ormer's Revenge", npc = 1078, npcName = "Ormer Ironbraid", minLevel = 22, qlvl = 27, pre = { 294 }, preTitles = { [294] = "Ormer's Revenge" }, map = 1437, x = 38.18, y = 50.89, z = 114.9, f = "e" },
-						{ t = "accept", quest = 299, title = "Uncovering the Past", npc = 1077, npcName = "Prospector Whelgar", minLevel = 22, qlvl = 27, map = 1437, x = 38.81, y = 52.39, z = 117, f = "e" },
 					},
 				},
 				{
 					title = "Relics along the raptor trail",
-					when = { { k = "onquest", q = { 299 } } },
+					when = { { k = "level", op = ">=", n = 26 }, { k = "onquest", q = { 299 } } },
 					along = "ormer",
 					goals = {
 						{ t = "collect", item = 2658, itemName = "Ados Fragment", count = 1 },
@@ -15641,7 +20892,7 @@ do
 				{
 					title = "Raptors on the north edge of the excavation",
 					note = "Open containers as you go. Stay off Sarltooth's ledge and away from Goaz Warders. Leave missing fragments behind.",
-					when = { { k = "level", op = ">=", n = 25 }, { k = "onquest", q = { 295 } } },
+					when = { { k = "level", op = ">=", n = 26 }, { k = "onquest", q = { 295 } } },
 					goals = {
 						{ t = "kill", quest = 295, title = "Ormer's Revenge", target = "Mottled Scytheclaw", npc = 1022, count = 10, oi = 1, map = 1437, x = 34.43, y = 43.67, z = 24.7, f = "e", spots = { { x = 34.43, y = 43.67, z = 24.7, r = 76, n = 4 }, { x = 35.7, y = 49.1, z = 23.5, r = 25, n = 3 }, { x = 34.5, y = 51.2, z = 25.3, r = 70, n = 4 }, { x = 31.2, y = 48, z = 54.1, r = 41, n = 3, alt = true } }, lvl = 26 },
 						{ t = "kill", quest = 295, title = "Ormer's Revenge", target = "Mottled Razormaw", npc = 1023, count = 10, oi = 2, map = 1437, x = 33.31, y = 46.95, z = 23.9, f = "e", spots = { { x = 34.3, y = 47.92, z = 17.3, r = 64, n = 8 } }, lvl = 27 },
@@ -15710,7 +20961,7 @@ do
 				},
 				{
 					title = "{npc:2096} on the harbor road",
-					note = "Go straight back to Menethil. Skip unfinished attack plans, banners, oozes and Fen Creepers.",
+					note = "Go straight back to Menethil. If your log is full, you can drop unfinished attack plans, banners, oozes and Fen Creepers.",
 					when = { { k = "onquest", q = { 306 } } },
 					goals = {
 						{ t = "turnin", quest = 306, title = "In Search of The Excavation Team", npc = 2096, npcName = "Tarrel Rockweaver", map = 1437, x = 11.5, y = 52.17, z = 12.9, f = "e" },
@@ -15785,6 +21036,1294 @@ do
 					},
 				},
 				{
+					title = "{npc:270844} if you already have {item:279915}",
+					label = "west",
+					when = { { k = "complete", q = 98208 } },
+					goals = {
+						{ t = "collect", item = 279915, itemName = "Nord'el", count = 1, optional = true },
+						{ t = "turnin", quest = 98208, title = "Bloom of the Heavens", npc = 270844, npcName = "Sylessa Duskwhisper", map = 1437, x = 7.92, y = 55.8, z = 11.2, f = "e" },
+					},
+				},
+				{
+					title = "{area:331} by way of {area:442}",
+					note = "Stay aboard at {quest:538}. Get off at {area:442}.",
+					skipto = { { to = "water-ship", when = { k = "onquest", q = { 94500 } } }, { to = "homebound", when = { k = "level", op = ">=", n = 28, frac = 0.5 } }, { to = "homebound", when = { k = "turnedin", q = 1057 } }, { to = "homebound", when = { k = "turnedin", q = 1034 } } },
+					goals = {
+						{ t = "sethome", npc = 1464, npcName = "Innkeeper Helbrek", location = "Deepwater Tavern", area = 2104, map = 1437, x = 10.7, y = 60.95, z = 10.1, f = "e" },
+						{ t = "goto", text = "{area:442} ship", map = 1437, x = 4.49, y = 56.66, f = "e" },
+						{ t = "enter", location = "Darkshore", area = 148 },
+					},
+				},
+				{
+					title = "The ship for {area:148}",
+					label = "water-ship",
+					only = { classes = { "SHAMAN" }, races = { "Dwarf" } },
+					when = { { k = "onquest", q = { 94500 } } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "{area:442} ship", map = 1437, x = 4.49, y = 56.66, f = "e" },
+						{ t = "note", text = "Stay aboard at {quest:538}. Get off at {area:442}." },
+						{ t = "enter", location = "Darkshore", area = 148 },
+					},
+				},
+				{
+					title = "{area:442} landing",
+					goals = {
+						{ t = "goto", text = "{area:442} ship landing", map = 1439, x = 32.34, y = 44.13, f = "e" },
+						{ t = "getfp", npc = 3841, npcName = "Caylais Moonfeather", location = "Auberdine", node = 26, area = 442, map = 1439, x = 36.34, y = 45.58, z = 16.1, f = "e" },
+					},
+				},
+				{
+					title = "{npc:8997} if you have Argos's message",
+					when = { { k = "onquest", q = { 3765 } } },
+					goals = {
+						{ t = "turnin", quest = 3765, title = "The Corruption Abroad", npc = 8997, npcName = "Gershala Nightwhisper", map = 1439, x = 38.33, y = 43.04, z = 13.7, f = "e" },
+					},
+				},
+				{
+					title = "{npc:3583} and the Cliffspring road",
+					skipto = { { to = "south", when = { k = "level", op = ">=", n = 26, frac = 0.35 } }, { to = "balthule", when = { k = "turnedin", q = 950 } } },
+					goals = {
+						{ t = "accept", quest = 947, title = "Cave Mushrooms", npc = 3583, npcName = "Barithras Moonshade", minLevel = 12, qlvl = 17, map = 1439, x = 37.32, y = 43.64, z = 8.1, f = "e" },
+					},
+				},
+				{
+					title = "The cave at {area:445}",
+					note = "Pick mushrooms from the floor. Leave {npc:210451} alone.",
+					when = { { k = "onquest", q = { 947 } } },
+					goals = {
+						{ t = "collect", quest = 947, title = "Cave Mushrooms", item = 5271, itemName = "Scaber Stalk", count = 5, oi = 1, map = 1439, x = 54.99, y = 35.62, z = 67.5, f = "e", spots = { { x = 54.99, y = 35.62, z = 67.5, r = 0 }, { x = 55.01, y = 36.81, z = 68.3, r = 0 }, { x = 55.04, y = 33.34, z = 84.2, r = 0 }, { x = 55.09, y = 34.68, z = 86.8, r = 0 }, { x = 55.28, y = 34, z = 83.3, r = 0 }, { x = 55.3, y = 35.58, z = 89.2, r = 0 }, { x = 55.51, y = 35.28, z = 73.2, r = 0 }, { x = 55.54, y = 34.4, z = 64.2, r = 0 }, { x = 55.64, y = 36.59, z = 69.9, r = 0 }, { x = 56.42, y = 34.59, z = 59, r = 0 }, { x = 56.66, y = 35.19, z = 69.7, r = 0 }, { x = 57.05, y = 33.79, z = 62.7, r = 0 } }, from = "Scaber Stalk", fromKind = "object", fromId = 11714, group = { kind = "elite", lvl = 18, near = true, rank = 1 } },
+						{ t = "collect", quest = 947, title = "Cave Mushrooms", item = 5270, itemName = "Death Cap", count = 1, oi = 2, map = 1439, x = 55.36, y = 35.89, z = 69.8, f = "e", spots = { { x = 55.36, y = 35.89, z = 69.8, r = 0 }, { x = 55.45, y = 36.25, z = 89.8, r = 0 }, { x = 55.75, y = 36.2, z = 89.8, r = 0 }, { x = 56.29, y = 34.91, z = 69.9, r = 0 }, { x = 56.37, y = 35.25, z = 69.7, r = 0 } }, from = "Death Cap", fromKind = "object", fromId = 11713, group = { kind = "elite", lvl = 18, near = true, rank = 1 } },
+					},
+				},
+				{
+					title = "{npc:3583} back in {area:442}",
+					when = { { k = "complete", q = 947 } },
+					goals = {
+						{ t = "turnin", quest = 947, title = "Cave Mushrooms", npc = 3583, npcName = "Barithras Moonshade", map = 1439, x = 37.32, y = 43.64, z = 8.1, f = "e" },
+						{ t = "accept", quest = 948, title = "Onu", npc = 3583, npcName = "Barithras Moonshade", minLevel = 12, qlvl = 17, pre = { 947 }, preTitles = { [947] = "Cave Mushrooms" }, map = 1439, x = 37.32, y = 43.64, z = 8.1, f = "e" },
+					},
+				},
+				{
+					title = "Hollee and the dig by the sea",
+					when = { { k = "onquest", q = { 948 } }, { k = "turnedin", neg = true, q = 729 } },
+					goals = {
+						{ t = "accept", quest = 729, title = "The Absent Minded Prospector", npc = 2913, npcName = "Archaeologist Hollee", minLevel = 15, qlvl = 20, crumbs = { 730 }, preTitles = { [730] = "Trouble In Darkshore?" }, map = 1439, x = 37.44, y = 41.84, z = 6.8, f = "e" },
+					},
+				},
+				{
+					title = "The return from the dig",
+					when = { { k = "onquest", q = { 948 } } },
+					goals = {
+						{ t = "sethome", npc = 6737, npcName = "Innkeeper Shaussiy", location = "Auberdine", area = 442, map = 1439, x = 37.04, y = 44.13, z = 8.7, f = "e" },
+						{ t = "accept", quest = 4740, title = "WANTED: Murkdeep!", object = 175320, objName = "WANTED: Murkdeep!", minLevel = 15, qlvl = 18, map = 1439, x = 37.22, y = 44.22, z = 8.1, f = "e" },
+						{ t = "accept", quest = 1138, title = "Fruit of the Sea", npc = 10216, npcName = "Gubber Blump", minLevel = 15, qlvl = 17, map = 1439, x = 36.1, y = 44.93, z = 0.2, f = "e" },
+					},
+				},
+				{
+					title = "{quest:948} on the south road",
+					when = { { k = "onquest", q = { 948 } } },
+					goals = {
+						{ t = "turnin", quest = 948, title = "Onu", npc = 3616, npcName = "Onu", map = 1439, x = 43.55, y = 76.29, z = 52.8, f = "e" },
+						{ t = "accept", quest = 944, title = "The Master's Glaive", npc = 3616, npcName = "Onu", minLevel = 12, qlvl = 17, pre = { 948 }, preTitles = { [948] = "Onu" }, map = 1439, x = 43.55, y = 76.29, z = 52.8, f = "e" },
+					},
+				},
+				{
+					title = "{quest:944}",
+					note = "Use the {item:5251} in the camp and speak to the bowl beside the book.",
+					when = { { k = "onquest", q = { 944 } } },
+					goals = {
+						{ t = "complete", quest = 944, title = "The Master's Glaive", map = 1439, x = 38.48, y = 86.45, f = "e", objs = { { text = "Enter the Master's Glaive", count = 1 } }, startItem = 5251, startItemName = "Phial of Scrying" },
+					},
+				},
+				{
+					title = "The bowl and the {object:12666}",
+					when = { { k = "complete", q = 944 } },
+					goals = {
+						{ t = "turnin", quest = 944, title = "The Master's Glaive", object = 10076, objName = "Scrying Bowl", map = 1439, x = 38.6, y = 86.2, f = "e" },
+						{ t = "accept", quest = 949, title = "The Twilight Camp", object = 10076, objName = "Scrying Bowl", minLevel = 12, qlvl = 17, pre = { 944 }, preTitles = { [944] = "The Master's Glaive" }, map = 1439, x = 38.6, y = 86.2, f = "e" },
+						{ t = "turnin", quest = 949, title = "The Twilight Camp", object = 12666, objName = "Twilight Tome", map = 1439, x = 38.54, y = 86.05, z = 34.9, f = "e" },
+						{ t = "accept", quest = 950, title = "Return to Onu", object = 12666, objName = "Twilight Tome", minLevel = 12, qlvl = 17, pre = { 949 }, preTitles = { [949] = "The Twilight Camp" }, map = 1439, x = 38.54, y = 86.05, z = 34.9, f = "e" },
+						{ t = "accept", quest = 98042, title = "It's All Fun and Games Until...", object = 12666, objName = "Twilight Tome", minLevel = 12, qlvl = 17, pre = { 949 }, preTitles = { [949] = "The Twilight Camp" }, map = 1439, x = 38.54, y = 86.05, z = 34.9, f = "e" },
+					},
+				},
+				{
+					title = "Twilight camp on the way to the dig",
+					note = "Loot the disciples and thugs on your way west. Skip the eye if it hasn't dropped by the edge of camp.",
+					when = { { k = "onquest", q = { 98042 } } },
+					goals = {
+						{ t = "collect", quest = 98042, title = "It's All Fun and Games Until...", npc = 2338, npcName = "Twilight Disciple", item = 279279, itemName = "Peerless Eye", count = 1, oi = 1, map = 1439, x = 38.17, y = 85.7, f = "e", spots = { { x = 38.77, y = 86.35, r = 58, n = 4 }, { x = 39.3, y = 88, r = 15, n = 2, alt = true } }, lvl = 17 },
+					},
+				},
+				{
+					title = "Remtravel at the excavation",
+					note = "If the prospector is away, skip the escort and head for the shore.",
+					when = { { k = "onquest", q = { 729 } } },
+					goals = {
+						{ t = "turnin", quest = 729, title = "The Absent Minded Prospector", npc = 2917, npcName = "Prospector Remtravel", map = 1439, x = 35.73, y = 83.7, z = 18.5, f = "e" },
+						{ t = "accept", quest = 731, title = "The Absent Minded Prospector", npc = 2917, npcName = "Prospector Remtravel", minLevel = 15, qlvl = 20, pre = { 729 }, preTitles = { [729] = "The Absent Minded Prospector" }, map = 1439, x = 35.73, y = 83.7, z = 18.5, f = "e", escort = true },
+					},
+				},
+				{
+					title = "The prospector's fossil",
+					when = { { k = "onquest", q = { 731 } } },
+					goals = {
+						{ t = "complete", quest = 731, title = "The Absent Minded Prospector", map = 1439, x = 35.67, y = 84.03, f = "e", note = "Stay with Remtravel while he searches. Skip if he dies.", escort = true, objs = { { text = "Escort Prospector Remtravel", count = 1 } } },
+					},
+				},
+				{
+					title = "Crawlers on the way to the murlocs",
+					note = "Take the crabs along the beach heading north. Skip any missing chunks when you reach the murlocs.",
+					when = { { k = "onquest", q = { 1138 } } },
+					goals = {
+						{ t = "collect", quest = 1138, title = "Fruit of the Sea", npc = 2233, npcName = "Encrusted Tide Crawler", item = 12237, itemName = "Fine Crab Chunks", count = 6, oi = 1, map = 1439, x = 32.7, y = 81.41, f = "e", spots = { { x = 32.7, y = 81.41, r = 84, n = 3 }, { x = 32.6, y = 83.3, r = 50, n = 2, alt = true }, { x = 51.8, y = 23, r = 50, n = 3, alt = true }, { x = 52, y = 20.9, r = 50, n = 2, alt = true }, { x = 53, y = 18.7, r = 69, n = 5, alt = true } }, lvl = 20 },
+					},
+				},
+				{
+					title = "{npc:10323} on the beach",
+					note = "Clear the murlocs by the huts. Kill the waves coming out of the water. If the first wave doesn't appear, move on.",
+					when = { { k = "onquest", q = { 4740 } } },
+					goals = {
+						{ t = "kill", quest = 4740, title = "WANTED: Murkdeep!", target = "Murkdeep", npc = 10323, count = 1, oi = 1, map = 1439, x = 36.44, y = 76.51, f = "e" },
+					},
+				},
+				{
+					title = "Back to {npc:3616}",
+					when = { { k = "onquest", q = { 950 } } },
+					goals = {
+						{ t = "turnin", quest = 950, title = "Return to Onu", npc = 3616, npcName = "Onu", map = 1439, x = 43.55, y = 76.29, z = 52.8, f = "e" },
+						{ t = "accept", quest = 951, title = "Mathystra Relics", npc = 3616, npcName = "Onu", minLevel = 12, qlvl = 20, pre = { 950 }, preTitles = { [950] = "Return to Onu" }, map = 1439, x = 43.55, y = 76.29, z = 52.8, f = "e" },
+						{ t = "accept", quest = 98013, title = "Swelling Forces", npc = 270269, npcName = "Arbal", minLevel = 12, qlvl = 20, pre = { 950 }, preTitles = { [950] = "Return to Onu" }, map = 1439, x = 43.75, y = 76.5, z = 52.8, f = "e" },
+					},
+				},
+				{
+					title = "Hearth from the grove",
+					when = { { k = "bound", name = "Auberdine", area = 442 }, { k = "has", n = 1, item = 6948 }, { k = "cooldown", neg = true, item = 6948 } },
+					goals = {
+						{ t = "hearth", location = "Auberdine", area = 442 },
+					},
+				},
+				{
+					title = "{npc:10216} at the dock",
+					when = { { k = "complete", q = 1138 } },
+					goals = {
+						{ t = "turnin", quest = 1138, title = "Fruit of the Sea", npc = 10216, npcName = "Gubber Blump", map = 1439, x = 36.1, y = 44.93, z = 0.2, f = "e" },
+					},
+				},
+				{
+					title = "The bounty in {area:442}",
+					when = { { k = "complete", q = 4740 } },
+					goals = {
+						{ t = "turnin", quest = 4740, title = "WANTED: Murkdeep!", npc = 2930, npcName = "Sentinel Glynda Nal'Shea", map = 1439, x = 37.7, y = 43.41, z = 7.9, f = "e" },
+					},
+				},
+				{
+					title = "The fossil for Hollee",
+					when = { { k = "complete", q = 731 } },
+					goals = {
+						{ t = "turnin", quest = 731, title = "The Absent Minded Prospector", npc = 2913, npcName = "Archaeologist Hollee", map = 1439, x = 37.44, y = 41.84, z = 6.8, f = "e" },
+					},
+				},
+				{
+					title = "{npc:3649} if the eye dropped",
+					when = { { k = "complete", q = 98042 } },
+					goals = {
+						{ t = "turnin", quest = 98042, title = "It's All Fun and Games Until...", npc = 3649, npcName = "Thundris Windweaver", map = 1439, x = 37.4, y = 40.13, z = 8.3, f = "e" },
+					},
+				},
+				{
+					title = "Elissa before the north road",
+					label = "balthule",
+					skipto = { { to = "south", when = { k = "turnedin", q = 967 } } },
+					goals = {
+						{ t = "accept", quest = 965, title = "The Tower of Althalaxx", npc = 3657, npcName = "Sentinel Elissa Starbreeze", minLevel = 13, qlvl = 18, map = 1439, x = 39.05, y = 43.55, z = 23.4, f = "e" },
+					},
+				},
+				{
+					title = "{npc:3661} on the road north",
+					when = { { k = "onquest", q = { 965 } } },
+					goals = {
+						{ t = "turnin", quest = 965, title = "The Tower of Althalaxx", npc = 3661, npcName = "Balthule Shadowstrike", map = 1439, x = 54.97, y = 24.89, z = 34.6, f = "e" },
+						{ t = "accept", quest = 966, title = "The Tower of Althalaxx", npc = 3661, npcName = "Balthule Shadowstrike", minLevel = 13, qlvl = 18, pre = { 965 }, preTitles = { [965] = "The Tower of Althalaxx" }, map = 1439, x = 54.97, y = 24.89, z = 34.6, f = "e" },
+					},
+				},
+				{
+					title = "Parchments outside the tower",
+					note = "Stay outside. The tower itself is for higher levels.",
+					when = { { k = "onquest", q = { 966 } } },
+					goals = {
+						{ t = "collect", quest = 966, title = "The Tower of Althalaxx", npc = 2336, npcName = "Dark Strand Fanatic", item = 5348, itemName = "Worn Parchment", count = 4, oi = 1, map = 1439, x = 56.07, y = 27.37, f = "e", spots = { { x = 56.01, y = 26.91, r = 66, n = 13 } }, lvl = 17 },
+					},
+				},
+				{
+					title = "{npc:3661}'s report for {area:413}",
+					when = { { k = "complete", q = 966 } },
+					goals = {
+						{ t = "turnin", quest = 966, title = "The Tower of Althalaxx", npc = 3661, npcName = "Balthule Shadowstrike", map = 1439, x = 54.97, y = 24.89, z = 34.6, f = "e" },
+						{ t = "accept", quest = 967, title = "The Tower of Althalaxx", npc = 3661, npcName = "Balthule Shadowstrike", minLevel = 13, qlvl = 18, pre = { 966 }, preTitles = { [966] = "The Tower of Althalaxx" }, map = 1439, x = 54.97, y = 24.89, z = 34.6, f = "e" },
+					},
+				},
+				{
+					title = "Relics among the Stormscale ruins",
+					when = { { k = "onquest", q = { 951 } } },
+					along = "relics",
+					goals = {
+						{ t = "collect", item = 5273, itemName = "Mathystra Relic", count = 6 },
+					},
+				},
+				{
+					title = "Stormscale ruins",
+					note = "Look for relics around the broken pillars. Start west, then pick up the warriors on the east side.",
+					when = { { k = "onquest", q = { 98013 } } },
+					goals = {
+						{ t = "kill", quest = 98013, title = "Swelling Forces", target = "Stormscale Sorceress", npc = 2182, count = 8, oi = 2, map = 1439, x = 58.35, y = 24.4, z = 33.8, f = "e", spots = { { x = 58.35, y = 24.4, z = 33.8, r = 72, n = 3 }, { x = 58.6, y = 22.5, z = 32.3, r = 22, n = 2 }, { x = 57.4, y = 21.8, z = 18.1, r = 26, n = 2 }, { x = 60.2, y = 22.8, z = 31.7, r = 54, n = 4 }, { x = 58.1, y = 19.9, z = 1.3, r = 48, n = 3 }, { x = 60, y = 19.4, z = -9.8, r = 21, n = 2 }, { x = 61.7, y = 21.5, z = 43.5, r = 39, n = 3 }, { x = 58.5, y = 18.3, z = 20.3, r = 15, n = 1 }, { x = 61.9, y = 19.5, z = 34.7, r = 15, n = 1 }, { x = 61.4, y = 17.3, z = 41.3, r = 15, n = 1, alt = true }, { x = 59.9, y = 15.8, z = 37.7, r = 30, n = 2, alt = true } }, lvl = 20 },
+						{ t = "kill", quest = 98013, title = "Swelling Forces", target = "Stormscale Myrmidon", npc = 2181, count = 12, oi = 1, map = 1439, x = 57.99, y = 20.48, z = 3.8, f = "e", spots = { { x = 57.99, y = 20.48, z = 3.8, r = 123, n = 10 }, { x = 57.3, y = 21.8, z = 11.1, r = 43, n = 5 }, { x = 58.3, y = 24.2, z = 30.3, r = 69, n = 8 }, { x = 60.3, y = 22.4, z = 33.5, r = 35, n = 2 }, { x = 59.7, y = 24, z = 32.9, r = 47, n = 3 }, { x = 58.2, y = 17.3, z = 14.8, r = 53, n = 4, alt = true }, { x = 60.7, y = 16.8, z = 38.1, r = 32, n = 3, alt = true }, { x = 59.7, y = 15.6, z = 36.6, r = 55, n = 5, alt = true } }, lvl = 19 },
+						{ t = "kill", quest = 98013, title = "Swelling Forces", target = "Stormscale Warrior", npc = 2183, count = 6, oi = 3, map = 1439, x = 61.28, y = 20.81, z = 38.5, f = "e", spots = { { x = 60.96, y = 19.84, z = 34.9, r = 113, n = 16 } }, lvl = 21 },
+					},
+				},
+				{
+					title = "Last relics on the way out",
+					label = "relics",
+					when = { { k = "onquest", q = { 951 } } },
+					goals = {
+						{ t = "collect", quest = 951, title = "Mathystra Relics", item = 5273, itemName = "Mathystra Relic", count = 6, oi = 1, map = 1439, x = 58.53, y = 24.25, z = 33.3, f = "e", spots = { { x = 56.71, y = 22.49, r = 0 }, { x = 57.73, y = 19.45, r = 0 }, { x = 58.04, y = 25.86, r = 0 }, { x = 58.07, y = 23.68, r = 0 }, { x = 58.12, y = 20.68, r = 0 }, { x = 58.17, y = 20.07, r = 0 }, { x = 58.26, y = 21.87, r = 0 }, { x = 58.45, y = 25.03, r = 0 }, { x = 58.46, y = 19.29, z = 16.8, r = 0 }, { x = 58.53, y = 24.25, z = 33.3, r = 0 }, { x = 58.96, y = 17.1, r = 0 }, { x = 59.81, y = 19.03, r = 0 }, { x = 59.95, y = 24.02, z = 34.2, r = 0 }, { x = 60.31, y = 21.72, r = 0 }, { x = 60.57, y = 18.94, z = -9.9, r = 0 }, { x = 60.81, y = 23.21, z = 35.5, r = 0 }, { x = 61.29, y = 19.73, r = 0 }, { x = 61.3, y = 18.51, r = 0 }, { x = 61.49, y = 20.48, r = 0 }, { x = 62.06, y = 21.48, r = 0 } }, from = "Mathystra Relic", fromKind = "object", fromId = 12654 },
+					},
+				},
+				{
+					title = "{npc:270269} at the grove",
+					when = { { k = "complete", q = 98013 } },
+					goals = {
+						{ t = "turnin", quest = 98013, title = "Swelling Forces", npc = 270269, npcName = "Arbal", map = 1439, x = 43.75, y = 76.5, z = 52.8, f = "e" },
+					},
+				},
+				{
+					title = "{npc:3616}'s relics",
+					when = { { k = "complete", q = 951 } },
+					goals = {
+						{ t = "turnin", quest = 951, title = "Mathystra Relics", npc = 3616, npcName = "Onu", map = 1439, x = 43.55, y = 76.29, z = 52.8, f = "e" },
+					},
+				},
+				{
+					title = "{npc:11218} on the way to {area:413}",
+					note = "Only take him if he's ready. Open the chest beside him before leaving.",
+					when = { { k = "turnedin", q = 950 }, { k = "turnedin", neg = true, q = 5321 } },
+					goals = {
+						{ t = "accept", quest = 5321, title = "The Sleeper Has Awakened", npc = 11218, npcName = "Kerlonian Evershade", minLevel = 17, qlvl = 20, map = 1439, x = 44.4, y = 76.43, z = 51.6, f = "e", escort = true, escortSecs = 232, escortFail = 0.32 },
+					},
+				},
+				{
+					title = "The {item:13536}",
+					note = "Keep the horn handy and use it when {npc:11218} falls asleep.",
+					when = { { k = "onquest", q = { 5321 } } },
+					goals = {
+						{ t = "collect", item = 13536, itemName = "Horn of Awakening", count = 1, map = 1439, x = 44.39, y = 76.31, z = 50.7, f = "e", from = "Kerlonian's Chest", fromKind = "object", fromId = 176634 },
+					},
+				},
+				{
+					title = "Escort along the road south",
+					when = { { k = "onquest", q = { 5321 } } },
+					goals = {
+						{ t = "complete", quest = 5321, title = "The Sleeper Has Awakened", map = 1439, x = 41.6, y = 89.9, f = "e", note = "Follow {npc:11218} into {area:331}. If he dies, keep going.", escort = true, objs = { { text = "Escort Kerlonian Evershade on the road south to his bag", count = 1 } } },
+					},
+				},
+				{
+					title = "The south road from {area:442}",
+					label = "south",
+					via = true,
+					goals = {
+						{ t = "goto", text = "Road south into {area:331}", map = 1439, x = 43.69, y = 94.7, f = "e" },
+						{ t = "enter", location = "Ashenvale", area = 331 },
+					},
+				},
+				{
+					title = "{npc:11219} at {area:413}",
+					when = { { k = "complete", q = 5321 } },
+					goals = {
+						{ t = "turnin", quest = 5321, title = "The Sleeper Has Awakened", npc = 11219, npcName = "Liladris Moonriver", map = 1440, x = 27.26, y = 35.58, z = 16.2, f = "e" },
+					},
+				},
+				{
+					title = "{npc:3663} at {area:413}",
+					when = { { k = "onquest", q = { 967 } } },
+					goals = {
+						{ t = "turnin", quest = 967, title = "The Tower of Althalaxx", npc = 3663, npcName = "Delgren the Purifier", map = 1440, x = 26.2, y = 38.7, z = 4.8, f = "e" },
+						{ t = "accept", quest = 970, title = "The Tower of Althalaxx", npc = 3663, npcName = "Delgren the Purifier", minLevel = 13, qlvl = 21, pre = { 967 }, preTitles = { [967] = "The Tower of Althalaxx" }, map = 1440, x = 26.2, y = 38.7, z = 4.8, f = "e" },
+					},
+				},
+				{
+					title = "{npc:3847} at {area:413}",
+					goals = {
+						{ t = "accept", quest = 1010, title = "Bathran's Hair", npc = 3847, npcName = "Orendil Broadleaf", minLevel = 20, qlvl = 20, map = 1440, x = 26.44, y = 38.59, z = 4.7, f = "e" },
+					},
+				},
+				{
+					title = "A soul gem among the bundles",
+					when = { { k = "onquest", q = { 970 } } },
+					along = "bathran",
+					goals = {
+						{ t = "collect", item = 5366, itemName = "Glowing Soul Gem", count = 1 },
+					},
+				},
+				{
+					title = "Plant bundles in {area:411}",
+					note = "Open the plant bundles on the ground among the ruins.",
+					when = { { k = "onquest", q = { 1010 } } },
+					goals = {
+						{ t = "collect", quest = 1010, title = "Bathran's Hair", item = 5437, itemName = "Bathran's Hair", count = 5, oi = 1, map = 1440, x = 30.44, y = 25.49, z = -1.3, f = "e", spots = { { x = 30.12, y = 24.73, z = -2.4, r = 0 }, { x = 30.44, y = 25.49, z = -1.3, r = 0 }, { x = 30.66, y = 22.78, z = 4.7, r = 0 }, { x = 30.66, y = 23.67, z = -0.8, r = 0 }, { x = 30.93, y = 20.98, z = 6.7, r = 0 }, { x = 31.42, y = 21.71, z = 2, r = 0 }, { x = 31.86, y = 22.94, z = 0.6, r = 0 }, { x = 32.07, y = 23.51, z = 2.3, r = 0 }, { x = 32.18, y = 21.73, z = 0.4, r = 0 }, { x = 32.21, y = 24.53, z = 6.1, r = 0 }, { x = 32.34, y = 22.68, z = 1, r = 0 }, { x = 32.57, y = 23.16, z = 4.1, r = 0 }, { x = 33.09, y = 22.11, z = 3.3, r = 0 }, { x = 33.86, y = 21.32, z = 7.9, r = 0 } }, from = "Plant Bundle", fromKind = "object", fromId = 17282 },
+					},
+				},
+				{
+					title = "Cultists by the last bundles",
+					note = "Loot the cultists between the ruins and the road. If the gem hasn't dropped by the road, skip it.",
+					when = { { k = "onquest", q = { 970 } }, { k = "complete", neg = true, q = 970 } },
+					goals = {
+						{ t = "collect", quest = 970, title = "The Tower of Althalaxx", npc = 3725, npcName = "Dark Strand Cultist", item = 5366, itemName = "Glowing Soul Gem", count = 1, oi = 1, map = 1440, x = 30.99, y = 30.89, f = "e", spots = { { x = 31.49, y = 30.7, r = 59, n = 4 } }, lvl = 19 },
+					},
+				},
+				{
+					title = "{npc:3847}'s cure for {area:415}",
+					when = { { k = "complete", q = 1010 } },
+					goals = {
+						{ t = "turnin", quest = 1010, title = "Bathran's Hair", npc = 3847, npcName = "Orendil Broadleaf", map = 1440, x = 26.44, y = 38.59, z = 4.7, f = "e" },
+						{ t = "accept", quest = 1020, title = "Orendil's Cure", npc = 3847, npcName = "Orendil Broadleaf", minLevel = 20, qlvl = 20, pre = { 1010 }, preTitles = { [1010] = "Bathran's Hair" }, map = 1440, x = 26.44, y = 38.59, z = 4.7, f = "e" },
+					},
+				},
+				{
+					title = "{npc:3663} if the gem dropped",
+					label = "bathran",
+					when = { { k = "complete", q = 970 } },
+					goals = {
+						{ t = "turnin", quest = 970, title = "The Tower of Althalaxx", npc = 3663, npcName = "Delgren the Purifier", map = 1440, x = 26.2, y = 38.7, z = 4.8, f = "e" },
+						{ t = "accept", quest = 973, title = "The Tower of Althalaxx", npc = 3663, npcName = "Delgren the Purifier", minLevel = 13, qlvl = 24, pre = { 970 }, preTitles = { [970] = "The Tower of Althalaxx" }, map = 1440, x = 26.2, y = 38.7, z = 4.8, f = "e" },
+					},
+				},
+				{
+					title = "The lake at {area:415}",
+					only = { classes = { "SHAMAN" }, races = { "Dwarf" } },
+					when = { { k = "onquest", q = { 94500 } } },
+					goals = {
+						{ t = "getfp", npc = 4267, npcName = "Daelyshia", location = "Astranaar", node = 28, area = 415, map = 1440, x = 34.41, y = 47.99, z = 106.7, f = "e" },
+						{ t = "use", quest = 94500, title = "Call of Water", item = 265772, itemName = "Unfilled Blue Waterskin", oi = 1, map = 1440, x = 32.7, y = 50.6, note = "Fill the blue waterskin in the lake beside the island." },
+					},
+				},
+				{
+					title = "The {area:415} flight path",
+					goals = {
+						{ t = "getfp", npc = 4267, npcName = "Daelyshia", location = "Astranaar", node = 28, area = 415, map = 1440, x = 34.41, y = 47.99, z = 106.7, f = "e" },
+						{ t = "accept", quest = 1008, title = "The Zoram Strand", npc = 3845, npcName = "Shindrell Swiftfire", minLevel = 14, qlvl = 19, map = 1440, x = 34.67, y = 48.84, z = 107.2, f = "e" },
+					},
+				},
+				{
+					title = "A message for Menethil",
+					when = { { k = "turnedin", neg = true, q = 95647 }, { k = "onquest", neg = true, q = { 95647 } }, { k = "level", op = ">=", n = 24 } },
+					goals = {
+						{ t = "accept", quest = 95737, title = "Seeking Caitlin", npc = 3970, npcName = "Llana", minLevel = 24, qlvl = 31, closedBy = { 95647 }, endNpcs = { 1480 }, xp = 1250, preTitles = { [95647] = "Lost in the Thicket Things" }, map = 1440, x = 34.98, y = 48.46, z = 109.1, f = "e" },
+					},
+				},
+				{
+					title = "{npc:3691} in {area:415}",
+					goals = {
+						{ t = "accept", quest = 991, title = "Raene's Cleansing", npc = 3691, npcName = "Raene Wolfrunner", minLevel = 18, qlvl = 19, map = 1440, x = 36.62, y = 49.58, z = 111.5, f = "e" },
+						{ t = "accept", quest = 1054, title = "Culling the Threat", npc = 3691, npcName = "Raene Wolfrunner", minLevel = 18, qlvl = 25, map = 1440, x = 36.62, y = 49.58, z = 111.5, f = "e" },
+					},
+				},
+				{
+					title = "{npc:3894} at the east end of town",
+					when = { { k = "onquest", q = { 1020 } } },
+					goals = {
+						{ t = "turnin", quest = 1020, title = "Orendil's Cure", npc = 3894, npcName = "Pelturas Whitemoon", map = 1440, x = 37.37, y = 51.79, z = 109.2, f = "e" },
+						{ t = "accept", quest = 1033, title = "Elune's Tear", npc = 3894, npcName = "Pelturas Whitemoon", minLevel = 20, qlvl = 22, pre = { 1020 }, preTitles = { [1020] = "Orendil's Cure" }, map = 1440, x = 37.37, y = 51.79, z = 109.2, f = "e" },
+					},
+				},
+				{
+					title = "Teronis on the lakeshore",
+					when = { { k = "onquest", q = { 991 } } },
+					goals = {
+						{ t = "turnin", quest = 991, title = "Raene's Cleansing", npc = 3891, npcName = "Teronis' Corpse", map = 1440, x = 20.31, y = 42.33, z = 4.9, f = "e" },
+						{ t = "accept", quest = 1023, title = "Raene's Cleansing", npc = 3891, npcName = "Teronis' Corpse", minLevel = 18, qlvl = 21, pre = { 991 }, preTitles = { [991] = "Raene's Cleansing" }, map = 1440, x = 20.31, y = 42.33, z = 4.9, f = "e" },
+					},
+				},
+				{
+					title = "The Saltspittle camp by Teronis",
+					note = "Kill the Saltspittles on your way out. If the gem doesn't drop, skip this step and continue to {npc:3846}.",
+					when = { { k = "onquest", q = { 1023 } } },
+					goals = {
+						{ t = "collect", quest = 1023, title = "Raene's Cleansing", npc = 3742, npcName = "Saltspittle Oracle", item = 5463, itemName = "Glowing Gem", count = 1, oi = 1, map = 1440, x = 20.48, y = 43.25, f = "e", spots = { { x = 20.48, y = 43.25, r = 61, n = 4 }, { x = 20.6, y = 40.7, r = 15, n = 1 } }, lvl = 21 },
+					},
+				},
+				{
+					title = "{npc:3846} on the {area:414}",
+					goals = {
+						{ t = "accept", quest = 1007, title = "The Ancient Statuette", npc = 3846, npcName = "Talen", minLevel = 19, qlvl = 20, map = 1440, x = 14.79, y = 31.29, z = 5.5, f = "e" },
+					},
+				},
+				{
+					title = "Wrathtails along the beach",
+					when = { { k = "onquest", q = { 1008 } } },
+					along = "wrathtails",
+					goals = {
+						{ t = "collect", item = 5490, itemName = "Wrathtail Head", count = 20 },
+					},
+				},
+				{
+					title = "The statuette on the beach",
+					note = "Loot every Wrathtail on your way up the beach and back to {npc:3846}.",
+					when = { { k = "onquest", q = { 1007 } } },
+					goals = {
+						{ t = "collect", quest = 1007, title = "The Ancient Statuette", item = 5424, itemName = "Ancient Statuette", count = 1, oi = 1, map = 1440, x = 14.2, y = 20.64, z = 0.7, f = "e", from = "Ancient Statuette", fromKind = "object", fromId = 17783 },
+					},
+				},
+				{
+					title = "The statuette for {npc:3846}",
+					when = { { k = "complete", q = 1007 } },
+					goals = {
+						{ t = "turnin", quest = 1007, title = "The Ancient Statuette", npc = 3846, npcName = "Talen", map = 1440, x = 14.79, y = 31.29, z = 5.5, f = "e" },
+						{ t = "accept", quest = 1009, title = "Ruuzel", npc = 3846, npcName = "Talen", minLevel = 20, qlvl = 25, pre = { 1007 }, preTitles = { [1007] = "The Ancient Statuette" }, map = 1440, x = 14.79, y = 31.29, z = 5.5, f = "e" },
+					},
+				},
+				{
+					title = "{quest:1009} off the north end of the beach",
+					note = "Clear the guards before approaching {quest:1009}. If the island is crowded or she's dead, skip the ring.",
+					when = { { k = "onquest", q = { 1009 } } },
+					goals = {
+						{ t = "collect", quest = 1009, title = "Ruuzel", npc = 3943, npcName = "Ruuzel", item = 5445, itemName = "Ring of Zoram", count = 1, oi = 1, map = 1440, x = 7.22, y = 13.06, f = "e" },
+					},
+				},
+				{
+					title = "Wrathtails on the way back to {npc:3846}",
+					note = "Any Wrathtail here counts.",
+					label = "wrathtails",
+					when = { { k = "onquest", q = { 1008 } } },
+					goals = {
+						{ t = "collect", quest = 1008, title = "The Zoram Strand", npc = 3713, npcName = "Wrathtail Wave Rider", item = 5490, itemName = "Wrathtail Head", count = 20, oi = 1, map = 1440, x = 15.29, y = 26.5, f = "e", spots = { { x = 15.29, y = 26.5, r = 70, n = 1, lvl = 19 }, { x = 12.4, y = 29.2, r = 69, n = 1, lvl = 19 }, { x = 14.9, y = 21.1, r = 69, n = 3, lvl = 19 }, { x = 11.8, y = 24.8, r = 69, n = 1, lvl = 19 }, { x = 15.1, y = 16.7, r = 69, n = 3, alt = true, lvl = 19 }, { x = 11.06, y = 13.81, r = 23, alt = true }, { x = 7.18, y = 13.45, r = 78, alt = true } } },
+					},
+				},
+				{
+					title = "{npc:3846}'s ring",
+					when = { { k = "complete", q = 1009 } },
+					goals = {
+						{ t = "turnin", quest = 1009, title = "Ruuzel", npc = 3846, npcName = "Talen", map = 1440, x = 14.79, y = 31.29, z = 5.5, f = "e" },
+					},
+				},
+				{
+					title = "West shore on the way back from {npc:3846}",
+					note = "Check the west bank as you pass the lake. If the gem is still missing, skip it at the shrine.",
+					when = { { k = "level", op = "<", n = 26, frac = 0.5 }, { k = "onquest", q = { 1023 } }, { k = "complete", neg = true, q = 1023 } },
+					goals = {
+						{ t = "collect", quest = 1023, title = "Raene's Cleansing", npc = 3740, npcName = "Saltspittle Muckdweller", item = 5463, itemName = "Glowing Gem", count = 1, oi = 1, map = 1440, x = 19.22, y = 43.93, f = "e", spots = { { x = 19.22, y = 43.93, r = 0 }, { x = 21.12, y = 42.23, r = 0 } }, lvl = 21 },
+					},
+				},
+				{
+					title = "Melyria on the way past the shrine",
+					note = "Keep the book for the return through {area:331} at level 28 or later.",
+					when = { { k = "level", op = ">=", n = 25 }, { k = "level", op = "<", n = 27, frac = 0.5 }, { k = "turnedin", neg = true, q = 1022 } },
+					goals = {
+						{ t = "accept", quest = 1022, title = "The Howling Vale", npc = 3880, npcName = "Sentinel Melyria Frostshadow", minLevel = 25, qlvl = 30, map = 1440, x = 22.23, y = 52.98, z = 74.2, f = "e", carriedTo = "lions-road/alliance/human-solo/thandol" },
+					},
+				},
+				{
+					title = "{npc:3664} south of the shrine",
+					note = "Pull the Felslayers first. Skip the tome if the guards won't split.",
+					when = { { k = "onquest", q = { 973 } } },
+					goals = {
+						{ t = "collect", quest = 973, title = "The Tower of Althalaxx", npc = 3664, npcName = "Ilkrud Magthrull", item = 5533, itemName = "Ilkrud Magthrull's Tome", count = 1, oi = 1, map = 1440, x = 25.28, y = 60.69, f = "e" },
+					},
+				},
+				{
+					title = "The tome for {npc:3663}",
+					when = { { k = "complete", q = 973 } },
+					goals = {
+						{ t = "turnin", quest = 973, title = "The Tower of Althalaxx", npc = 3663, npcName = "Delgren the Purifier", map = 1440, x = 26.2, y = 38.7, z = 4.8, f = "e" },
+					},
+				},
+				{
+					title = "{npc:3663}'s two circles",
+					note = "Keep this for the return through {area:331} after {quest:538}.",
+					when = { { k = "turnedin", q = 973 }, { k = "level", op = "<", n = 25, frac = 0.85 } },
+					goals = {
+						{ t = "accept", quest = 1140, title = "The Tower of Althalaxx", npc = 3663, npcName = "Delgren the Purifier", minLevel = 13, qlvl = 28, pre = { 973 }, preTitles = { [973] = "The Tower of Althalaxx" }, map = 1440, x = 26.2, y = 38.7, z = 4.8, f = "e", carriedTo = "lions-road/alliance/human-solo/thandol" },
+					},
+				},
+				{
+					title = "{npc:3845} by the flight master",
+					when = { { k = "complete", q = 1008 } },
+					goals = {
+						{ t = "turnin", quest = 1008, title = "The Zoram Strand", npc = 3845, npcName = "Shindrell Swiftfire", map = 1440, x = 34.67, y = 48.84, z = 107.2, f = "e" },
+					},
+				},
+				{
+					title = "{npc:3691} if the gem dropped",
+					when = { { k = "complete", q = 1023 } },
+					goals = {
+						{ t = "turnin", quest = 1023, title = "Raene's Cleansing", npc = 3691, npcName = "Raene Wolfrunner", map = 1440, x = 36.62, y = 49.58, z = 111.5, f = "e" },
+						{ t = "accept", quest = 1024, title = "Raene's Cleansing", npc = 3691, npcName = "Raene Wolfrunner", minLevel = 18, qlvl = 21, pre = { 1023 }, preTitles = { [1023] = "Raene's Cleansing" }, map = 1440, x = 36.62, y = 49.58, z = 111.5, f = "e" },
+						{ t = "accept", quest = 1025, title = "An Aggressive Defense", npc = 3691, npcName = "Raene Wolfrunner", minLevel = 18, qlvl = 24, pre = { 1023 }, preTitles = { [1023] = "Raene's Cleansing" }, map = 1440, x = 36.62, y = 49.58, z = 111.5, f = "e" },
+					},
+				},
+				{
+					title = "{npc:3987} north of {area:415}",
+					note = "Pull the guards away first. Skip Dal if you can't get him alone.",
+					when = { { k = "onquest", q = { 1054 } } },
+					goals = {
+						{ t = "collect", quest = 1054, title = "Culling the Threat", item = 5544, itemName = "Dal Bloodclaw's Skull", count = 1, oi = 1, map = 1440, x = 39.61, y = 36.31, f = "e", from = "Dal Bloodclaw", fromKind = "npc", fromId = 3987, fromNpcs = { { npc = 3987, npcName = "Dal Bloodclaw" } } },
+					},
+				},
+				{
+					title = "{quest:1033} on the island",
+					when = { { k = "onquest", q = { 1033 } } },
+					goals = {
+						{ t = "collect", quest = 1033, title = "Elune's Tear", item = 5493, itemName = "Elune's Tear", count = 1, oi = 1, map = 1440, x = 46.07, y = 46.56, z = 197.7, f = "e", spots = { { x = 46.07, y = 46.56, z = 197.7, r = 0 }, { x = 46.24, y = 45.96, z = 201.5, r = 0 }, { x = 46.34, y = 46.93, z = 197, r = 0 }, { x = 46.6, y = 45.98, z = 199.1, r = 0 }, { x = 46.7, y = 46.58, z = 197.6, r = 0 } }, from = "Elune's Tear", fromKind = "object", fromId = 19015 },
+					},
+				},
+				{
+					title = "{npc:3894} and the ruins south of town",
+					when = { { k = "complete", q = 1033 } },
+					goals = {
+						{ t = "turnin", quest = 1033, title = "Elune's Tear", npc = 3894, npcName = "Pelturas Whitemoon", map = 1440, x = 37.37, y = 51.79, z = 109.2, f = "e" },
+						{ t = "accept", quest = 1034, title = "The Ruins of Stardust", npc = 3894, npcName = "Pelturas Whitemoon", minLevel = 20, qlvl = 23, pre = { 1033 }, preTitles = { [1033] = "Elune's Tear" }, map = 1440, x = 37.37, y = 51.79, z = 109.2, f = "e" },
+					},
+				},
+				{
+					title = "Dal's skull for {npc:3691}",
+					when = { { k = "complete", q = 1054 } },
+					goals = {
+						{ t = "turnin", quest = 1054, title = "Culling the Threat", npc = 3691, npcName = "Raene Wolfrunner", map = 1440, x = 36.62, y = 49.58, z = 111.5, f = "e" },
+					},
+				},
+				{
+					title = "Foulweald camps on the south road",
+					note = "Pull from the edges. Take the Den Watcher and Ursas when you see them. Avoid Oakpaw. Skip any missing kills if the camp is crowded.",
+					when = { { k = "onquest", q = { 1025 } } },
+					goals = {
+						{ t = "kill", quest = 1025, title = "An Aggressive Defense", target = "Foulweald Den Watcher", npc = 3746, count = 1, oi = 1, map = 1440, x = 49.97, y = 59.9, z = 90.8, f = "e", spots = { { x = 50.1, y = 60.2, z = 89.3, r = 15, n = 2 }, { x = 54.4, y = 61.7, z = 86.9, r = 19, n = 2 } }, lvl = 25 },
+						{ t = "kill", quest = 1025, title = "An Aggressive Defense", target = "Foulweald Ursa", npc = 3749, count = 2, oi = 2, map = 1440, x = 50.19, y = 59.63, z = 89.6, f = "e", spots = { { x = 50.2, y = 59.9, z = 89.2, r = 15, n = 2 }, { x = 54.2, y = 61.8, z = 86.4, r = 29, n = 2 } }, lvl = 25 },
+						{ t = "kill", quest = 1025, title = "An Aggressive Defense", target = "Foulweald Totemic", npc = 3750, count = 10, oi = 3, map = 1440, x = 50.65, y = 60.67, z = 86.1, f = "e", spots = { { x = 50.2, y = 61.2, z = 86.5, r = 48, n = 3 }, { x = 53.3, y = 63, z = 84.6, r = 18, n = 2 }, { x = 54, y = 64.5, z = 89.7, r = 15, n = 2 }, { x = 55.4, y = 62.7, z = 90.5, r = 20, n = 3 }, { x = 56, y = 64.9, z = 96.7, r = 15, n = 1 }, { x = 57.6, y = 64, z = 87.2, r = 15, n = 1, alt = true } }, lvl = 24 },
+						{ t = "kill", quest = 1025, title = "An Aggressive Defense", target = "Foulweald Warrior", npc = 3743, count = 12, oi = 4, map = 1440, x = 51.12, y = 60.51, z = 87.2, f = "e", spots = { { x = 51.4, y = 60.5, z = 87.6, r = 17, n = 2 }, { x = 49.8, y = 61.2, z = 87, r = 40, n = 3 }, { x = 53.5, y = 60.9, z = 88.9, r = 15, n = 1 }, { x = 53.8, y = 63.5, z = 86.4, r = 52, n = 5 }, { x = 56, y = 62.1, z = 90.7, r = 18, n = 2 }, { x = 56.7, y = 64.8, z = 86, r = 17, n = 2 } }, lvl = 24 },
+					},
+				},
+				{
+					title = "Velene at {area:420}",
+					goals = {
+						{ t = "accept", quest = 1016, title = "Elemental Bracers", npc = 3885, npcName = "Sentinel Velene Starstrike", minLevel = 20, qlvl = 24, map = 1440, x = 49.8, y = 67.21, z = 101.9, f = "e" },
+					},
+				},
+				{
+					title = "The shore below Silverwind",
+					note = "Stay clear of Tideress. Make one pass along the shore. If you're short, skip the rest and head for the stardust.",
+					when = { { k = "onquest", q = { 1016 } }, { k = "has", neg = true, n = 1, item = 5455 } },
+					goals = {
+						{ t = "collect", npc = 3917, npcName = "Befouled Water Elemental", item = 12220, itemName = "Intact Elemental Bracer", count = 5, map = 1440, x = 46.97, y = 70.61, f = "e", spots = { { x = 46.97, y = 70.61, r = 96, n = 5 }, { x = 45.9, y = 69.6, r = 49, n = 4, alt = true }, { x = 47.8, y = 69.1, r = 39, n = 4, alt = true }, { x = 46.8, y = 67.4, r = 24, n = 2, alt = true }, { x = 48.8, y = 72.3, r = 32, n = 2, alt = true }, { x = 49.9, y = 70.1, r = 44, n = 5, alt = true }, { x = 50.8, y = 72.1, r = 55, n = 5, alt = true }, { x = 50.9, y = 67.4, r = 15, n = 1, alt = true }, { x = 51.7, y = 70, r = 21, n = 3, alt = true }, { x = 52.1, y = 72.5, r = 15, n = 2, alt = true } }, lvl = 25 },
+					},
+				},
+				{
+					title = "The {item:5456}",
+					when = { { k = "onquest", q = { 1016 } }, { k = "has", n = 5, item = 12220 } },
+					goals = {
+						{ t = "use", quest = 1016, title = "Elemental Bracers", item = 5456, itemName = "Divining Scroll", oi = 1, map = 1440, x = 46.97, y = 70.61, f = "e", note = "Use the scroll with all five bracers in your bags." },
+					},
+				},
+				{
+					title = "The divined scroll for Velene",
+					when = { { k = "complete", q = 1016 } },
+					goals = {
+						{ t = "turnin", quest = 1016, title = "Elemental Bracers", npc = 3885, npcName = "Sentinel Velene Starstrike", map = 1440, x = 49.8, y = 67.21, z = 101.9, f = "e" },
+					},
+				},
+				{
+					title = "Stardust on the way back to {area:415}",
+					note = "Search the bushes in the ruins as you head back to {area:415}.",
+					when = { { k = "onquest", q = { 1034 } } },
+					goals = {
+						{ t = "collect", quest = 1034, title = "The Ruins of Stardust", item = 5494, itemName = "Handful of Stardust", count = 5, oi = 1, map = 1440, x = 33.94, y = 66.57, z = 97.5, f = "e", spots = { { x = 32.58, y = 66.91, z = 96.8, r = 0 }, { x = 32.81, y = 68.44, z = 97.1, r = 0 }, { x = 33.11, y = 68.6, z = 98.7, r = 0 }, { x = 33.27, y = 67.2, z = 97.1, r = 0 }, { x = 33.33, y = 67.98, z = 97.1, r = 0 }, { x = 33.42, y = 68.65, z = 96.4, r = 0 }, { x = 33.5, y = 67.64, z = 97.1, r = 0 }, { x = 33.94, y = 66.57, z = 97.5, r = 0 }, { x = 34.17, y = 67.65, z = 94, r = 0 } }, from = "Stardust Covered Bush", fromKind = "object", fromId = 19016 },
+					},
+				},
+				{
+					title = "Stardust for {npc:3894}",
+					when = { { k = "complete", q = 1034 } },
+					goals = {
+						{ t = "turnin", quest = 1034, title = "The Ruins of Stardust", npc = 3894, npcName = "Pelturas Whitemoon", map = 1440, x = 37.37, y = 51.79, z = 109.2, f = "e" },
+					},
+				},
+				{
+					title = "{npc:3691} after the Foulweald camps",
+					when = { { k = "complete", q = 1025 } },
+					goals = {
+						{ t = "turnin", quest = 1025, title = "An Aggressive Defense", npc = 3691, npcName = "Raene Wolfrunner", map = 1440, x = 36.62, y = 49.58, z = 111.5, f = "e" },
+					},
+				},
+				{
+					title = "The two Stonetalon reports",
+					skipto = { { to = "trial", when = { k = "level", op = ">=", n = 28 } }, { to = "trial", when = { k = "turnedin", q = 1057 } } },
+					goals = {
+						{ t = "accept", quest = 1070, title = "On Guard in Stonetalon", npc = 4079, npcName = "Sentinel Thenysil", minLevel = 17, qlvl = 21, map = 1440, x = 34.89, y = 49.79, z = 110.9, f = "e" },
+						{ t = "accept", quest = 1056, title = "Journey to Stonetalon Peak", npc = 3996, npcName = "Faldreas Goeth'Shael", minLevel = 18, qlvl = 18, closedBy = { 1057 }, endNpcs = { 3994 }, xp = 680, preTitles = { [1057] = "Reclaiming the Charred Vale" }, map = 1440, x = 35.77, y = 49.1, z = 107.4, f = "e" },
+					},
+				},
+				{
+					title = "{npc:3845}'s Pridewing hunt",
+					when = { { k = "onquest", q = { 1070 } }, { k = "turnedin", q = 1008 }, { k = "turnedin", neg = true, q = 1134 } },
+					goals = {
+						{ t = "accept", quest = 1134, title = "Pridewings of Stonetalon", npc = 3845, npcName = "Shindrell Swiftfire", minLevel = 18, qlvl = 21, pre = { 1008 }, preTitles = { [1008] = "The Zoram Strand" }, map = 1440, x = 34.67, y = 48.84, z = 107.2, f = "e" },
+					},
+				},
+				{
+					title = "Through {area:1276} to {npc:4080} and {npc:4077}",
+					when = { { k = "onquest", q = { 1070 } } },
+					goals = {
+						{ t = "goto", text = "{area:1276} to Stonetalon", map = 1440, x = 42.34, y = 70.96, f = "e" },
+						{ t = "enter", location = "Stonetalon Mountains", area = 406 },
+						{ t = "turnin", quest = 1070, title = "On Guard in Stonetalon", npc = 4080, npcName = "Kaela Shadowspear", map = 1442, x = 59.9, y = 66.85, z = 63.4, f = "e" },
+						{ t = "accept", quest = 1085, title = "On Guard in Stonetalon", npc = 4080, npcName = "Kaela Shadowspear", minLevel = 17, qlvl = 21, pre = { 1070 }, preTitles = { [1070] = "On Guard in Stonetalon" }, map = 1442, x = 59.9, y = 66.85, z = 63.4, f = "e" },
+						{ t = "turnin", quest = 1085, title = "On Guard in Stonetalon", npc = 4077, npcName = "Gaxim Rustfizzle", map = 1442, x = 59.52, y = 67.15, z = 64.5, f = "e" },
+						{ t = "accept", quest = 1071, title = "A Gnome's Respite", npc = 4077, npcName = "Gaxim Rustfizzle", minLevel = 17, qlvl = 21, pre = { 1085 }, preTitles = { [1085] = "On Guard in Stonetalon" }, map = 1442, x = 59.52, y = 67.15, z = 64.5, f = "e" },
+					},
+				},
+				{
+					title = "Ziz on the way down to the mill",
+					when = { { k = "turnedin", q = 1070 } },
+					goals = {
+						{ t = "accept", quest = 1093, title = "Super Reaper 6000", npc = 4201, npcName = "Ziz Fizziks", minLevel = 16, qlvl = 21, crumbs = { 1483 }, preTitles = { [1483] = "Ziz Fizziks" }, map = 1442, x = 58.99, y = 62.6, z = 23.3, f = "e" },
+					},
+				},
+				{
+					title = "Blueprints from the operators",
+					when = { { k = "onquest", q = { 1093 } } },
+					along = "mill",
+					goals = {
+						{ t = "collect", item = 5734, itemName = "Super Reaper 6000 Blueprints", count = 1 },
+					},
+				},
+				{
+					title = "The logging crews at {area:461}",
+					note = "Loot any operators mixed in with the loggers. Don't stay for the blueprints once both crews are done.",
+					when = { { k = "onquest", q = { 1071 } } },
+					goals = {
+						{ t = "kill", quest = 1071, title = "A Gnome's Respite", target = "Venture Co. Logger", npc = 3989, count = 10, oi = 1, map = 1442, x = 66.3, y = 51.12, z = -5.5, f = "e", spots = { { x = 66.3, y = 51.12, z = -5.5, r = 107, n = 12 }, { x = 68.28, y = 50.49, z = 2.5, r = 27, n = 2 }, { x = 68.2, y = 49.9, z = 2.5, r = 40, n = 4 }, { x = 64.9, y = 47.8, z = 11.9, r = 40, n = 3 }, { x = 66.8, y = 55.6, z = -2.1, r = 40, n = 3 }, { x = 69.6, y = 54, z = -2, r = 40, n = 5 }, { x = 63.1, y = 55.1, z = 1.7, r = 80, n = 5 }, { x = 64.8, y = 57.1, z = 7.7, r = 40, n = 3 }, { x = 68, y = 57.2, z = 10.4, r = 40, n = 1 }, { x = 66.6, y = 45.8, z = 23.9, r = 40, n = 3, alt = true }, { x = 70.2, y = 50.3, z = 1.9, r = 40, n = 1, alt = true }, { x = 64.6, y = 45.6, z = 15.8, r = 75, n = 5, alt = true }, { x = 71.2, y = 55.9, z = -1.2, r = 55, n = 4, alt = true }, { x = 72.2, y = 49.2, z = 3.6, r = 40, n = 1, alt = true }, { x = 60.3, y = 53.6, z = 17.5, r = 61, n = 5, alt = true }, { x = 72.7, y = 51.3, z = 4.8, r = 40, n = 2, alt = true }, { x = 71.4, y = 43.8, z = 23.8, r = 40, n = 3, alt = true }, { x = 73.1, y = 54, z = 0.4, r = 40, n = 1, alt = true }, { x = 75.1, y = 55.2, z = 13.7, r = 40, n = 1, alt = true }, { x = 74.5, y = 59.2, z = 8.5, r = 40, n = 3, alt = true } }, lvl = 19 },
+						{ t = "kill", quest = 1071, title = "A Gnome's Respite", target = "Venture Co. Deforester", npc = 3991, count = 10, oi = 2, map = 1442, x = 65.84, y = 50.57, z = -2.3, f = "e", spots = { { x = 65.84, y = 50.57, z = -2.3, r = 54, n = 4 }, { x = 66.8, y = 51.7, z = -5.5, r = 40, n = 3 }, { x = 67.6, y = 48.2, z = 7, r = 40, n = 1 }, { x = 65.5, y = 54.4, z = -4.6, r = 40, n = 2 }, { x = 64.3, y = 47, z = 14.3, r = 67, n = 4 }, { x = 68.1, y = 56, z = 2.2, r = 40, n = 3 }, { x = 61.7, y = 54.2, z = 3.1, r = 40, n = 2 }, { x = 63.4, y = 56.8, z = 9.8, r = 40, n = 1 }, { x = 66.4, y = 57.9, z = 14.6, r = 40, n = 2 }, { x = 60.6, y = 51.8, z = 19.1, r = 40, n = 2, alt = true }, { x = 71.3, y = 48, z = -2.6, r = 40, n = 2, alt = true }, { x = 70.9, y = 54.6, z = 1.8, r = 40, n = 2, alt = true }, { x = 70.9, y = 57.1, z = 4.4, r = 40, n = 1, alt = true }, { x = 73.7, y = 54.2, z = 3.8, r = 40, n = 2, alt = true }, { x = 74.7, y = 59.1, z = 8.1, r = 40, n = 4, alt = true } }, lvl = 20 },
+					},
+				},
+				{
+					title = "{npc:4276} at the mine",
+					note = "Take the side path into the mine only if {npc:4276} is free. Skip the defense if another player has already started it.",
+					when = { { k = "onquest", q = { 1071 } } },
+					goals = {
+						{ t = "accept", quest = 1090, title = "Gerenzo's Orders", npc = 4276, npcName = "Piznik", minLevel = 17, qlvl = 22, map = 1442, x = 71.87, y = 60, z = -5.3, f = "e" },
+					},
+				},
+				{
+					title = "Guard {npc:4276} while he mines",
+					note = "Keep the tunnel clear. If he dies, skip the ore and go straight back to Ziz.",
+					when = { { k = "onquest", q = { 1090 } } },
+					goals = {
+						{ t = "talk", quest = 1090, title = "Gerenzo's Orders", npc = 4276, npcName = "Piznik", oi = 1, map = 1442, x = 71.87, y = 60, z = -5.3, f = "e" },
+					},
+				},
+				{
+					title = "The ore for Ziz",
+					when = { { k = "complete", q = 1090 } },
+					goals = {
+						{ t = "turnin", quest = 1090, title = "Gerenzo's Orders", npc = 4276, npcName = "Piznik", map = 1442, x = 71.87, y = 60, z = -5.3, f = "e" },
+						{ t = "accept", quest = 1092, title = "Gerenzo's Orders", npc = 4276, npcName = "Piznik", minLevel = 17, qlvl = 22, pre = { 1090 }, preTitles = { [1090] = "Gerenzo's Orders" }, map = 1442, x = 71.87, y = 60, z = -5.3, f = "e" },
+					},
+				},
+				{
+					title = "{npc:4276}'s report",
+					when = { { k = "onquest", q = { 1092 } } },
+					goals = {
+						{ t = "turnin", quest = 1092, title = "Gerenzo's Orders", npc = 4201, npcName = "Ziz Fizziks", map = 1442, x = 58.99, y = 62.6, z = 23.3, f = "e" },
+					},
+				},
+				{
+					title = "Blueprints for Ziz if they dropped",
+					label = "mill",
+					when = { { k = "complete", q = 1093 } },
+					goals = {
+						{ t = "turnin", quest = 1093, title = "Super Reaper 6000", npc = 4201, npcName = "Ziz Fizziks", map = 1442, x = 58.99, y = 62.6, z = 23.3, f = "e" },
+						{ t = "accept", quest = 1094, title = "Further Instructions", npc = 4201, npcName = "Ziz Fizziks", minLevel = 16, qlvl = 21, pre = { 1093 }, preTitles = { [1093] = "Super Reaper 6000" }, map = 1442, x = 58.99, y = 62.6, z = 23.3, f = "e" },
+					},
+				},
+				{
+					title = "Back up to {npc:4077}",
+					when = { { k = "complete", q = 1071 } },
+					goals = {
+						{ t = "turnin", quest = 1071, title = "A Gnome's Respite", npc = 4077, npcName = "Gaxim Rustfizzle", map = 1442, x = 59.52, y = 67.15, z = 64.5, f = "e" },
+						{ t = "accept", quest = 1075, title = "A Scroll from Mauren", npc = 4077, npcName = "Gaxim Rustfizzle", minLevel = 17, qlvl = 21, pre = { 1071 }, preTitles = { [1071] = "A Gnome's Respite" }, map = 1442, x = 59.52, y = 67.15, z = 64.5, f = "e" },
+						{ t = "accept", quest = 1072, title = "An Old Colleague", npc = 4077, npcName = "Gaxim Rustfizzle", minLevel = 17, qlvl = 21, pre = { 1071 }, preTitles = { [1071] = "A Gnome's Respite" }, map = 1442, x = 59.52, y = 67.15, z = 64.5, f = "e", carriedTo = "lions-road/alliance/human-solo/thandol" },
+					},
+				},
+				{
+					title = "The message for {zone:1455}",
+					when = { { k = "level", op = ">=", n = 25 }, { k = "turnedin", q = 1071 } },
+					goals = {
+						{ t = "accept", quest = 2931, title = "Castpipe's Task", npc = 4077, npcName = "Gaxim Rustfizzle", minLevel = 25, qlvl = 28, closedBy = { 2930 }, endNpcs = { 7950 }, xp = 230, preTitles = { [2930] = "Data Rescue" }, map = 1442, x = 59.52, y = 67.15, z = 64.5, f = "e", carriedTo = "lions-road/alliance/human-solo/thandol" },
+					},
+				},
+				{
+					title = "The courier below {area:467}",
+					when = { { k = "turnedin", q = 1070 } },
+					goals = {
+						{ t = "accept", quest = 86574, title = "Stonetalon Supply Run", npc = 268925, npcName = "Night Elf Courier", minLevel = 20, qlvl = 24, map = 1442, x = 48.69, y = 39.86, f = "e" },
+					},
+				},
+				{
+					title = "Venom sacs on the climb",
+					when = { { k = "onquest", q = { 1134 } } },
+					along = "peak",
+					goals = {
+						{ t = "collect", item = 5808, itemName = "Pridewing Venom Sac", count = 12 },
+					},
+				},
+				{
+					title = "Supplies on the climb",
+					note = "Loot Pridewings as you climb toward the peak. Avoid {npc:5928}. If you're short at the top, skip the supplies.",
+					when = { { k = "onquest", q = { 86574 } } },
+					goals = {
+						{ t = "collect", quest = 86574, title = "Stonetalon Supply Run", npc = 4014, npcName = "Pridewing Consort", item = 277917, itemName = "Stonetalon Supply Bundle", count = 6, oi = 1, map = 1442, x = 49.02, y = 40.22, f = "e", spots = { { x = 49.02, y = 40.22, r = 79, n = 2 }, { x = 51.1, y = 44.4, r = 54, n = 2, alt = true }, { x = 52.5, y = 39.1, r = 54, n = 1, alt = true }, { x = 45.4, y = 46.2, r = 54, n = 2, alt = true }, { x = 53.9, y = 35, r = 54, n = 1, alt = true }, { x = 42.9, y = 38.5, r = 54, n = 1, alt = true }, { x = 55.3, y = 42, r = 58, n = 3, alt = true } }, lvl = 23 },
+					},
+				},
+				{
+					title = "{area:467}",
+					label = "peak",
+					when = { { k = "turnedin", q = 1070 } },
+					goals = {
+						{ t = "getfp", npc = 4407, npcName = "Teloren", location = "Stonetalon Peak", node = 33, area = 467, map = 1442, x = 36.44, y = 7.18, z = 233.8, f = "e" },
+					},
+				},
+				{
+					title = "The courier's supplies for Faralia",
+					when = { { k = "complete", q = 86574 } },
+					goals = {
+						{ t = "turnin", quest = 86574, title = "Stonetalon Supply Run", npc = 16458, npcName = "Innkeeper Faralia", map = 1442, x = 35.79, y = 5.74, z = 237.6, f = "e" },
+					},
+				},
+				{
+					title = "{npc:3994} on the peak",
+					when = { { k = "onquest", q = { 1056 } } },
+					goals = {
+						{ t = "turnin", quest = 1056, title = "Journey to Stonetalon Peak", npc = 3994, npcName = "Keeper Albagorm", map = 1442, x = 37.1, y = 8.1, z = 226.4, f = "e" },
+					},
+				},
+				{
+					title = "{quest:1057}",
+					when = { { k = "turnedin", q = 1070 } },
+					goals = {
+						{ t = "accept", quest = 1057, title = "Reclaiming the Charred Vale", npc = 3994, npcName = "Keeper Albagorm", minLevel = 20, qlvl = 27, crumbs = { 1056 }, preTitles = { [1056] = "Journey to Stonetalon Peak" }, map = 1442, x = 37.1, y = 8.1, z = 226.4, f = "e" },
+					},
+				},
+				{
+					title = "Bloodfury harpies in the {area:465}",
+					note = "Avoid {area:460}. Start with the harpies and ambushers, then work southeast toward the slayers and roguefeathers.",
+					when = { { k = "onquest", q = { 1057 } } },
+					goals = {
+						{ t = "kill", quest = 1057, title = "Reclaiming the Charred Vale", target = "Bloodfury Harpy", npc = 4022, count = 7, oi = 1, map = 1442, x = 31.34, y = 60.42, z = -14.7, f = "e", spots = { { x = 30.8, y = 61.84, z = -14.7, r = 64, n = 1, lvl = 24 }, { x = 33.93, y = 61.88, r = 41 }, { x = 37.4, y = 49.1, z = 103.3, r = 78, n = 1, alt = true, lvl = 24 }, { x = 37.8, y = 44.1, z = 141.1, r = 78, n = 1, alt = true, lvl = 24 } } },
+						{ t = "kill", quest = 1057, title = "Reclaiming the Charred Vale", target = "Bloodfury Ambusher", npc = 4025, count = 7, oi = 2, map = 1442, x = 32.07, y = 60.43, z = -12.2, f = "e", spots = { { x = 32.07, y = 60.43, z = -12.2, r = 78, n = 2 }, { x = 30.1, y = 61.9, z = -7.3, r = 40, n = 3 }, { x = 30.8, y = 65.3, z = -20.3, r = 15, n = 1 }, { x = 35.4, y = 63.8, r = 20, n = 2, alt = true } }, lvl = 24 },
+						{ t = "kill", quest = 1057, title = "Reclaiming the Charred Vale", target = "Bloodfury Roguefeather", npc = 4023, count = 7, oi = 4, map = 1442, x = 35.46, y = 66.56, z = -21.3, f = "e", spots = { { x = 35.46, y = 66.56, z = -21.3, r = 64, n = 3 }, { x = 36.8, y = 67.7, z = -12.1, r = 15, n = 1, alt = true }, { x = 35, y = 69.9, z = -14.8, r = 32, n = 3, alt = true }, { x = 29.8, y = 69.3, z = -12.7, r = 51, n = 4, alt = true } }, lvl = 26 },
+						{ t = "kill", quest = 1057, title = "Reclaiming the Charred Vale", target = "Bloodfury Slayer", npc = 4024, count = 7, oi = 3, map = 1442, x = 37.28, y = 65.74, z = -14, f = "e", spots = { { x = 37.28, y = 65.74, z = -14, r = 195, n = 5 }, { x = 30.1, y = 68.6, z = -13.6, r = 66, n = 2, alt = true }, { x = 27.8, y = 70.1, z = -8.3, r = 77, n = 3, alt = true } }, lvl = 26 },
+					},
+				},
+				{
+					title = "Back to {npc:3994}",
+					when = { { k = "complete", q = 1057 } },
+					goals = {
+						{ t = "turnin", quest = 1057, title = "Reclaiming the Charred Vale", npc = 3994, npcName = "Keeper Albagorm", map = 1442, x = 37.1, y = 8.1, z = 226.4, f = "e" },
+						{ t = "accept", quest = 1059, title = "Reclaiming the Charred Vale", npc = 3994, npcName = "Keeper Albagorm", minLevel = 20, qlvl = 27, pre = { 1057 }, preTitles = { [1057] = "Reclaiming the Charred Vale" }, map = 1442, x = 37.1, y = 8.1, z = 226.4, f = "e", carriedTo = "lions-road/alliance/human-solo/thandol" },
+					},
+				},
+				{
+					title = "The flight from the peak",
+					when = { { k = "zone", name = "Stonetalon Mountains", area = 406 } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "{area:467} flight master", map = 1442, x = 36.54, y = 7.23, f = "e" },
+						{ t = "fly", location = "Astranaar", node = 28, area = 415 },
+					},
+				},
+				{
+					title = "{npc:3845} if you have all twelve sacs",
+					when = { { k = "complete", q = 1134 } },
+					goals = {
+						{ t = "turnin", quest = 1134, title = "Pridewings of Stonetalon", npc = 3845, npcName = "Shindrell Swiftfire", map = 1440, x = 34.67, y = 48.84, z = 107.2, f = "e" },
+					},
+				},
+				{
+					title = "The lake after the flight from Stonetalon",
+					note = "Only check the Saltspittles if the shore is clear. If the gem doesn't drop, skip ahead without waiting for respawns.",
+					when = { { k = "level", op = "<", n = 26, frac = 0.2 }, { k = "onquest", q = { 1023 } }, { k = "complete", neg = true, q = 1023 }, { k = "turnedin", q = 1057 } },
+					goals = {
+						{ t = "collect", quest = 1023, title = "Raene's Cleansing", npc = 3742, npcName = "Saltspittle Oracle", item = 5463, itemName = "Glowing Gem", count = 1, oi = 1, map = 1440, x = 20.48, y = 43.25, f = "e", spots = { { x = 20.48, y = 43.25, r = 61, n = 4 }, { x = 20.6, y = 40.7, r = 15, n = 1 } }, lvl = 21 },
+					},
+				},
+				{
+					title = "{npc:3691} after the flight from Stonetalon",
+					when = { { k = "complete", q = 1023 } },
+					goals = {
+						{ t = "turnin", quest = 1023, title = "Raene's Cleansing", npc = 3691, npcName = "Raene Wolfrunner", map = 1440, x = 36.62, y = 49.58, z = 111.5, f = "e" },
+						{ t = "accept", quest = 1024, title = "Raene's Cleansing", npc = 3691, npcName = "Raene Wolfrunner", minLevel = 18, qlvl = 21, pre = { 1023 }, preTitles = { [1023] = "Raene's Cleansing" }, map = 1440, x = 36.62, y = 49.58, z = 111.5, f = "e" },
+						{ t = "accept", quest = 1025, title = "An Aggressive Defense", npc = 3691, npcName = "Raene Wolfrunner", minLevel = 18, qlvl = 24, pre = { 1023 }, preTitles = { [1023] = "Raene's Cleansing" }, map = 1440, x = 36.62, y = 49.58, z = 111.5, f = "e" },
+					},
+				},
+				{
+					title = "The Foulweald south of {area:415}",
+					note = "Pull from the edge. Avoid Oakpaw. Skip the rest if the camp is crowded.",
+					when = { { k = "turnedin", q = 1057 }, { k = "onquest", q = { 1025 } }, { k = "complete", neg = true, q = 1025 }, { k = "level", op = "<", n = 26, frac = 0.3 } },
+					goals = {
+						{ t = "kill", quest = 1025, title = "An Aggressive Defense", target = "Foulweald Den Watcher", npc = 3746, count = 1, oi = 1, map = 1440, x = 49.97, y = 59.9, z = 90.8, f = "e", spots = { { x = 50.1, y = 60.2, z = 89.3, r = 15, n = 2 }, { x = 54.4, y = 61.7, z = 86.9, r = 19, n = 2 } }, lvl = 25 },
+						{ t = "kill", quest = 1025, title = "An Aggressive Defense", target = "Foulweald Ursa", npc = 3749, count = 2, oi = 2, map = 1440, x = 50.19, y = 59.63, z = 89.6, f = "e", spots = { { x = 50.2, y = 59.9, z = 89.2, r = 15, n = 2 }, { x = 54.2, y = 61.8, z = 86.4, r = 29, n = 2 } }, lvl = 25 },
+						{ t = "kill", quest = 1025, title = "An Aggressive Defense", target = "Foulweald Totemic", npc = 3750, count = 10, oi = 3, map = 1440, x = 50.65, y = 60.67, z = 86.1, f = "e", spots = { { x = 50.2, y = 61.2, z = 86.5, r = 48, n = 3 }, { x = 53.3, y = 63, z = 84.6, r = 18, n = 2 }, { x = 54, y = 64.5, z = 89.7, r = 15, n = 2 }, { x = 55.4, y = 62.7, z = 90.5, r = 20, n = 3 }, { x = 56, y = 64.9, z = 96.7, r = 15, n = 1 }, { x = 57.6, y = 64, z = 87.2, r = 15, n = 1, alt = true } }, lvl = 24 },
+						{ t = "kill", quest = 1025, title = "An Aggressive Defense", target = "Foulweald Warrior", npc = 3743, count = 12, oi = 4, map = 1440, x = 51.12, y = 60.51, z = 87.2, f = "e", spots = { { x = 51.4, y = 60.5, z = 87.6, r = 17, n = 2 }, { x = 49.8, y = 61.2, z = 87, r = 40, n = 3 }, { x = 53.5, y = 60.9, z = 88.9, r = 15, n = 1 }, { x = 53.8, y = 63.5, z = 86.4, r = 52, n = 5 }, { x = 56, y = 62.1, z = 90.7, r = 18, n = 2 }, { x = 56.7, y = 64.8, z = 86, r = 17, n = 2 } }, lvl = 24 },
+					},
+				},
+				{
+					title = "{npc:3691} before the moonwell",
+					when = { { k = "complete", q = 1025 } },
+					goals = {
+						{ t = "turnin", quest = 1025, title = "An Aggressive Defense", npc = 3691, npcName = "Raene Wolfrunner", map = 1440, x = 36.62, y = 49.58, z = 111.5, f = "e" },
+					},
+				},
+				{
+					title = "{npc:3916} east of the island",
+					when = { { k = "onquest", q = { 1024 } } },
+					goals = {
+						{ t = "turnin", quest = 1024, title = "Raene's Cleansing", npc = 3916, npcName = "Shael'dryn", map = 1440, x = 53.54, y = 46.22, z = 208.1, f = "e" },
+					},
+				},
+				{
+					title = "The key for the moonwell",
+					when = { { k = "level", op = ">=", n = 26 }, { k = "turnedin", q = 1024 }, { k = "turnedin", neg = true, q = 1026 } },
+					goals = {
+						{ t = "accept", quest = 1026, title = "Raene's Cleansing", npc = 3916, npcName = "Shael'dryn", minLevel = 18, qlvl = 27, pre = { 1024 }, preTitles = { [1024] = "Raene's Cleansing" }, map = 1440, x = 53.54, y = 46.22, z = 208.1, f = "e" },
+					},
+				},
+				{
+					title = "Withered Ancients above the moonwell",
+					note = "Loot a {item:5475} for the chest. Stay west of the Crazed Ancients.",
+					when = { { k = "level", op = ">=", n = 26 }, { k = "onquest", q = { 1026 } }, { k = "has", neg = true, n = 1, item = 5464 } },
+					goals = {
+						{ t = "collect", npc = 3919, npcName = "Withered Ancient", item = 5475, itemName = "Wooden Key", count = 1, map = 1440, x = 54.48, y = 34.07, f = "e", spots = { { x = 54.48, y = 34.07, r = 64, n = 4 }, { x = 58.2, y = 33.7, r = 50, n = 1, alt = true }, { x = 58.5, y = 41.9, r = 50, n = 2, alt = true } }, lvl = 27 },
+					},
+				},
+				{
+					title = "The chest under the trees",
+					when = { { k = "level", op = ">=", n = 26 }, { k = "onquest", q = { 1026 } }, { k = "has", n = 1, item = 5475 } },
+					goals = {
+						{ t = "collect", quest = 1026, title = "Raene's Cleansing", item = 5464, itemName = "Iron Shaft", count = 1, oi = 1, map = 1440, x = 54.42, y = 35.4, z = 176.3, f = "e", from = "Worn Chest", fromKind = "object", fromId = 19022 },
+					},
+				},
+				{
+					title = "The shaft for {npc:3916}",
+					note = "Leave the next piece of the rod. The road east leads to the {area:17}.",
+					when = { { k = "complete", q = 1026 } },
+					goals = {
+						{ t = "turnin", quest = 1026, title = "Raene's Cleansing", npc = 3916, npcName = "Shael'dryn", map = 1440, x = 53.54, y = 46.22, z = 208.1, f = "e" },
+					},
+				},
+				{
+					title = "Return by ship for the water trial",
+					label = "trial",
+					when = { { k = "onquest", q = { 94500 } } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "{area:415} flight master", map = 1440, x = 34.5, y = 48.02, f = "e" },
+						{ t = "fly", location = "Auberdine", node = 26, area = 442 },
+					},
+				},
+				{
+					title = "Menethil for the water trial",
+					when = { { k = "onquest", q = { 94500 } } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "Menethil ship", map = 1439, x = 32.34, y = 44.13, f = "e" },
+						{ t = "note", text = "Leave the ship in {area:150}." },
+						{ t = "enter", location = "Wetlands", area = 11 },
+						{ t = "goto", text = "Menethil ship landing", map = 1437, x = 4.49, y = 56.66, f = "e" },
+					},
+				},
+				{
+					title = "The east shore on the way to Velene",
+					note = "Take the elementals you pass on your way south. Skip any missing bracers as you reach the refuge.",
+					when = { { k = "level", op = "<", n = 26, frac = 0.6 }, { k = "onquest", neg = true, q = { 94500 } }, { k = "onquest", q = { 1016 } }, { k = "has", neg = true, n = 1, item = 5455 } },
+					goals = {
+						{ t = "collect", npc = 3917, npcName = "Befouled Water Elemental", item = 12220, itemName = "Intact Elemental Bracer", count = 5, map = 1440, x = 48, y = 68.14, f = "e", spots = { { x = 48, y = 68.14, r = 78, n = 4 }, { x = 46.8, y = 67.4, r = 24, n = 2, alt = true }, { x = 47.5, y = 71.2, r = 57, n = 5, alt = true }, { x = 49.9, y = 70.1, r = 44, n = 5, alt = true }, { x = 45.9, y = 69.6, r = 49, n = 4, alt = true }, { x = 48.8, y = 72.3, r = 32, n = 2, alt = true }, { x = 50.9, y = 67.4, r = 15, n = 1, alt = true }, { x = 50.8, y = 72.1, r = 55, n = 5, alt = true }, { x = 51.7, y = 70, r = 21, n = 3, alt = true }, { x = 52.1, y = 72.5, r = 15, n = 2, alt = true } }, lvl = 25 },
+					},
+				},
+				{
+					title = "The scroll before leaving the lake",
+					when = { { k = "onquest", q = { 1016 } }, { k = "onquest", neg = true, q = { 94500 } }, { k = "has", n = 5, item = 12220 } },
+					goals = {
+						{ t = "use", quest = 1016, title = "Elemental Bracers", item = 5456, itemName = "Divining Scroll", oi = 1, map = 1440, x = 48, y = 68.14, f = "e", note = "Use the scroll once you have all five bracers." },
+					},
+				},
+				{
+					title = "Velene before the pass",
+					when = { { k = "complete", q = 1016 }, { k = "onquest", neg = true, q = { 94500 } } },
+					goals = {
+						{ t = "turnin", quest = 1016, title = "Elemental Bracers", npc = 3885, npcName = "Sentinel Velene Starstrike", map = 1440, x = 49.8, y = 67.21, z = 101.9, f = "e" },
+					},
+				},
+				{
+					title = "Velene and the summoner",
+					when = { { k = "turnedin", q = 1016 }, { k = "onquest", neg = true, q = { 94500 } }, { k = "turnedin", neg = true, q = 1017 } },
+					goals = {
+						{ t = "accept", quest = 1017, title = "Mage Summoner", npc = 3885, npcName = "Sentinel Velene Starstrike", minLevel = 20, qlvl = 25, pre = { 1016 }, preTitles = { [1016] = "Elemental Bracers" }, map = 1440, x = 49.8, y = 67.21, z = 101.9, f = "e", carriedTo = "lions-road/alliance/human-solo/thandol" },
+					},
+				},
+				{
+					title = "The pendant on the road east",
+					note = "Look for the pendant on the ground. If it is gone, carry on to the {area:17}.",
+					skipto = { { to = "waterreturn", when = { k = "onquest", q = { 94500 } } } },
+					goals = {
+						{ t = "accept", quest = 98027, title = "Gleaming Crescent Necklace", object = 669176, objName = "Gleaming Crescent Pendant", minLevel = 22, qlvl = 26, map = 1440, x = 62.99, y = 71.57, f = "e", carriedTo = "lions-road/alliance/human-solo/thandol" },
+					},
+				},
+				{
+					title = "The pass beside Mor'shan",
+					via = true,
+					goals = {
+						{ t = "note", text = "Use the gap east of the guarded gate. Stay off the road through the Horde camp." },
+						{ t = "goto", text = "Pass into the {area:17}", map = 1440, x = 68.63, y = 86.25, f = "e" },
+						{ t = "enter", location = "The Barrens", area = 17 },
+					},
+				},
+				{
+					title = "{npc:3986} on the hill",
+					note = "Take the path up the hill. Leave if the summoner is already dead.",
+					when = { { k = "onquest", q = { 1017 } } },
+					goals = {
+						{ t = "collect", quest = 1017, title = "Mage Summoner", npc = 3986, npcName = "Sarilus Foulborne", item = 5537, itemName = "Sarilus Foulborne's Head", count = 1, oi = 1, map = 1413, x = 48.22, y = 19.15, f = "e", carriedTo = "lions-road/alliance/human-solo/thandol" },
+					},
+				},
+				{
+					title = "{area:392} by the eastern road",
+					note = "Cut east before the Crossroads. Stay outside the Horde town.",
+					goals = {
+						{ t = "getfp", npc = 16227, npcName = "Bragok", location = "Ratchet", node = 80, area = 392, map = 1413, x = 63.08, y = 37.16, z = 11.8, f = "e" },
+					},
+				},
+				{
+					title = "Ziz's report for {npc:3442}",
+					when = { { k = "onquest", q = { 1094 } } },
+					goals = {
+						{ t = "turnin", quest = 1094, title = "Further Instructions", npc = 3442, npcName = "Sputtervalve", map = 1413, x = 62.98, y = 37.22, z = 11.6, f = "e" },
+					},
+				},
+				{
+					title = "{npc:3495} by the docks",
+					only = { classes = { "WARRIOR", "PALADIN", "HUNTER", "PRIEST", "SHAMAN", "MAGE", "WARLOCK", "DRUID" } },
+					when = { { k = "turnedin", neg = true, q = 174 }, { k = "has", neg = true, n = 1, item = 4371 }, { k = "level", op = "<", n = 27 } },
+					goals = {
+						{ t = "buy", npc = 3495, npcName = "Gagsprocket", item = 4371, itemName = "Bronze Tube", map = 1413, x = 62.64, y = 36.27, z = 26.4, f = "e", optional = true, note = "Check for a {item:4371} for {area:42}. Move on if it's sold out." },
+					},
+				},
+				{
+					title = "{area:35} from {area:392}",
+					via = true,
+					goals = {
+						{ t = "goto", text = "{area:35} boat", map = 1413, x = 63.8, y = 38.75, f = "e" },
+						{ t = "enter", location = "Stranglethorn Vale", area = 33 },
+						{ t = "goto", text = "{area:35} landing", map = 1434, x = 25.67, y = 73.08, f = "e" },
+					},
+				},
+				{
+					title = "The expedition and the river",
+					when = { { k = "level", op = ">=", n = 28 }, { k = "level", op = "<", n = 29, frac = 0.7 } },
+					goals = {
+						{ t = "accept", quest = 201, title = "Investigate the Camp", npc = 773, npcName = "Krazek", minLevel = 28, qlvl = 32, map = 1434, x = 26.95, y = 77.21, z = 26.4, f = "e", carriedTo = "lions-road/alliance/human-solo/thandol" },
+						{ t = "accept", quest = 575, title = "Supply and Demand", npc = 2495, npcName = "Drizzlik", minLevel = 26, qlvl = 31, map = 1434, x = 28.29, y = 77.59, z = 25.5, f = "e", carriedTo = "lions-road/alliance/human-solo/thandol" },
+						{ t = "getfp", npc = 2859, npcName = "Gyll", location = "Booty Bay", node = 19, area = 35, map = 1434, x = 27.53, y = 77.79, z = 36.5, f = "e" },
+					},
+				},
+				{
+					title = "The gryphon at {area:35}",
+					goals = {
+						{ t = "getfp", npc = 2859, npcName = "Gyll", location = "Booty Bay", node = 19, area = 35, map = 1434, x = 27.53, y = 77.79, z = 36.5, f = "e" },
+					},
+				},
+				{
+					title = "Hearth from {area:35}",
+					when = { { k = "bound", name = "Deepwater Tavern", area = 2104 }, { k = "has", n = 1, item = 6948 }, { k = "cooldown", neg = true, item = 6948 } },
+					goals = {
+						{ t = "hearth", location = "Deepwater Tavern", area = 2104 },
+					},
+				},
+				{
+					title = "Menethil if your hearth is down",
+					when = { { k = "zone", name = "Stranglethorn Vale", area = 33 } },
+					via = true,
+					goals = {
+						{ t = "fly", location = "Menethil Harbor", node = 7, area = 150 },
+					},
+				},
+				{
+					title = "{npc:3970}’s message for {npc:1480}",
+					label = "waterreturn",
+					when = { { k = "onquest", q = { 95737 } } },
+					goals = {
+						{ t = "turnin", quest = 95737, title = "Seeking Caitlin", npc = 1480, npcName = "Caitlin Grassman", map = 1437, x = 11.88, y = 58.82, z = 11, f = "e" },
+					},
+				},
+				{
+					title = "The finished waterskins",
+					note = "Stay on the road to the falls.",
+					only = { classes = { "SHAMAN" }, races = { "Dwarf" } },
+					when = { { k = "onquest", q = { 94500 } } },
+					goals = {
+						{ t = "turnin", quest = 94500, title = "Call of Water", npc = 258203, npcName = "Hervdana Saegrund", map = 1437, x = 65.76, y = 76.52, z = 28.3, f = "e" },
+						{ t = "accept", quest = 94501, title = "Call of Water", npc = 258203, npcName = "Hervdana Saegrund", minLevel = 20, qlvl = 23, pre = { 94500 }, preTitles = { [94500] = "Call of Water" }, map = 1437, x = 65.76, y = 76.52, z = 28.3, f = "e" },
+					},
+				},
+				{
+					title = "The road up through {area:836}",
+					only = { classes = { "SHAMAN" }, races = { "Dwarf" } },
+					when = { { k = "onquest", q = { 94501 } } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "Tunnel back to {area:38}", map = 1437, x = 53.97, y = 70.33, f = "e" },
+						{ t = "enter", location = "Loch Modan", area = 38 },
+					},
+				},
+				{
+					title = "{npc:258043} and the remaining drops",
+					only = { classes = { "SHAMAN" }, races = { "Dwarf" } },
+					when = { { k = "onquest", q = { 94501 } } },
+					goals = {
+						{ t = "turnin", quest = 94501, title = "Call of Water", npc = 258043, npcName = "Norric Lochthane", map = 1432, x = 41.77, y = 19.05, f = "e" },
+						{ t = "accept", quest = 94502, title = "Call of Water", npc = 258043, npcName = "Norric Lochthane", minLevel = 20, qlvl = 23, pre = { 94501 }, preTitles = { [94501] = "Call of Water" }, map = 1432, x = 41.77, y = 19.05, f = "e" },
+						{ t = "goto", text = "{area:144} flight master", map = 1432, x = 33.94, y = 50.79, f = "e" },
+						{ t = "fly", location = "Sentinel Hill", node = 4, area = 108 },
+					},
+				},
+				{
+					title = "The forgotten water shrine",
+					only = { classes = { "SHAMAN" }, races = { "Dwarf" } },
+					when = { { k = "onquest", q = { 94502 } } },
+					goals = {
+						{ t = "use", quest = 94502, title = "Call of Water", item = 7811, itemName = "Remaining Drops of Purest Water", oi = 1, map = 1436, x = 45.7, y = 60.1, note = "Drink the {item:6637} by Stendel’s Pond." },
+						{ t = "collect", quest = 94502, title = "Call of Water", npc = 5894, npcName = "Corrupt Minor Manifestation of Water", item = 7812, itemName = "Corrupt Manifestation's Bracers", oi = 1, map = 1436, x = 45.7, y = 60.1 },
+						{ t = "turnin", quest = 94502, title = "Call of Water", object = 619896, objName = "Forgotten Shrine", map = 1436, x = 45.59, y = 59.91, f = "e" },
+						{ t = "accept", quest = 94503, title = "Call of Water", object = 619896, objName = "Forgotten Shrine", minLevel = 20, qlvl = 23, pre = { 94502 }, preTitles = { [94502] = "Call of Water" }, map = 1436, x = 45.59, y = 59.91, f = "e" },
+						{ t = "turnin", quest = 94503, title = "Call of Water", npc = 5895, npcName = "Minor Manifestation of Water", map = 1436, x = 46.4, y = 59.2, z = 30.8 },
+						{ t = "accept", quest = 94505, title = "Call of Water", npc = 5895, npcName = "Minor Manifestation of Water", minLevel = 20, qlvl = 23, pre = { 94503 }, preTitles = { [94503] = "Call of Water" }, map = 1436, x = 46.4, y = 59.2, z = 30.8 },
+					},
+				},
+				{
+					title = "{area:40} to {area:144}",
+					only = { classes = { "SHAMAN" }, races = { "Dwarf" } },
+					when = { { k = "onquest", q = { 94505 } } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "{area:108} flight master", map = 1436, x = 56.57, y = 52.67, f = "e" },
+						{ t = "fly", location = "Thelsamar", node = 8, area = 144 },
+					},
+				},
+				{
+					title = "{npc:258043}’s {item:5177}",
+					only = { classes = { "SHAMAN" }, races = { "Dwarf" } },
+					when = { { k = "onquest", q = { 94505 } } },
+					goals = {
+						{ t = "turnin", quest = 94505, title = "Call of Water", npc = 258043, npcName = "Norric Lochthane", map = 1432, x = 41.77, y = 19.05, f = "e" },
+						{ t = "goto", text = "{area:144} flight master", map = 1432, x = 33.94, y = 50.79, f = "e" },
+						{ t = "fly", location = "Menethil Harbor", node = 7, area = 150 },
+					},
+				},
+				{
+					title = "{npc:2096} if you came in below level 26",
+					label = "homebound",
+					skipto = { { to = "ravens", when = { k = "turnedin", q = 306 } }, { to = "ravens", when = { k = "turnedin", neg = true, q = 286 } } },
+					goals = {
+						{ t = "accept", quest = 305, title = "In Search of The Excavation Team", npc = 2096, npcName = "Tarrel Rockweaver", minLevel = 21, qlvl = 24, crumbs = { 98461 }, preTitles = { [98461] = "Unrequited Love" }, map = 1437, x = 11.5, y = 52.17, z = 12.9, f = "e", only = { factions = { "Alliance" } } },
+					},
+				},
+				{
+					title = "{npc:1076} after the ship",
+					goals = {
+						{ t = "turnin", quest = 305, title = "In Search of The Excavation Team", npc = 1076, npcName = "Merrin Rockweaver", map = 1437, x = 38.91, y = 52.34, z = 117, f = "e" },
+						{ t = "accept", quest = 306, title = "In Search of The Excavation Team", npc = 1076, npcName = "Merrin Rockweaver", minLevel = 21, qlvl = 24, pre = { 305 }, preTitles = { [305] = "In Search of The Excavation Team" }, map = 1437, x = 38.91, y = 52.34, z = 117, f = "e" },
+					},
+				},
+				{
+					title = "{npc:1078} if you arrive before level 26",
+					when = { { k = "level", op = "<", n = 26 } },
+					goals = {
+						{ t = "accept", quest = 294, title = "Ormer's Revenge", npc = 1078, npcName = "Ormer Ironbraid", minLevel = 22, qlvl = 24, map = 1437, x = 38.18, y = 50.89, z = 114.9, f = "e" },
+					},
+				},
+				{
+					title = "Whelgar and {npc:1078} on the quarry ramp",
+					when = { { k = "level", op = ">=", n = 26 } },
+					goals = {
+						{ t = "accept", quest = 299, title = "Uncovering the Past", npc = 1077, npcName = "Prospector Whelgar", minLevel = 22, qlvl = 27, map = 1437, x = 38.81, y = 52.39, z = 117, f = "e" },
+						{ t = "accept", quest = 294, title = "Ormer's Revenge", npc = 1078, npcName = "Ormer Ironbraid", minLevel = 22, qlvl = 24, map = 1437, x = 38.18, y = 50.89, z = 114.9, f = "e" },
+					},
+				},
+				{
+					title = "Raptors below the excavation",
+					goals = {
+						{ t = "kill", quest = 294, title = "Ormer's Revenge", target = "Mottled Raptor", npc = 1020, count = 10, oi = 1, map = 1437, x = 37.07, y = 42.24, z = 34.4, f = "e", spots = { { x = 37.08, y = 43.03, z = 34.4, r = 29, n = 1 }, { x = 31.5, y = 42.1, z = 9.7, r = 40, n = 1 }, { x = 28.4, y = 42.8, z = 10.1, r = 54, n = 4 }, { x = 29.6, y = 46.3, z = 10.3, r = 40, n = 2 }, { x = 26.5, y = 46.9, z = 11.9, r = 40, n = 3 }, { x = 24.2, y = 47.1, z = 9.6, r = 40, n = 4 }, { x = 23.9, y = 50.4, z = 9.6, r = 58, n = 4 }, { x = 22.7, y = 53.8, z = 10.9, r = 40, n = 2 }, { x = 20.6, y = 52.2, z = 10.1, r = 40, n = 2 }, { x = 20.7, y = 48.8, z = 10.6, r = 40, n = 1 }, { x = 22.8, y = 59.4, z = 25.8, r = 40, n = 2 } }, spread = true, lvl = 23 },
+						{ t = "kill", quest = 294, title = "Ormer's Revenge", target = "Mottled Screecher", npc = 1021, count = 10, oi = 2, map = 1437, x = 30.2, y = 44.06, z = 11.2, f = "e", spots = { { x = 29.8, y = 44.8, z = 10.8, r = 40, n = 4 }, { x = 26, y = 48.9, z = 10.1, r = 40, n = 3 }, { x = 23.8, y = 52.2, z = 10.5, r = 60, n = 4 }, { x = 23, y = 56, z = 12.8, r = 40, n = 4 }, { x = 23.51, y = 60.17, z = 26.6, r = 16, n = 1 } }, spread = true, lvl = 25 },
+					},
+				},
+				{
+					title = "The first raptor report before level 26",
+					note = "Leave the north side until level 26.",
+					when = { { k = "level", op = "<", n = 26 } },
+					goals = {
+						{ t = "turnin", quest = 294, title = "Ormer's Revenge", npc = 1078, npcName = "Ormer Ironbraid", map = 1437, x = 38.18, y = 50.89, z = 114.9, f = "e" },
+					},
+				},
+				{
+					title = "The quarry ramp",
+					when = { { k = "level", op = ">=", n = 26 } },
+					goals = {
+						{ t = "turnin", quest = 294, title = "Ormer's Revenge", npc = 1078, npcName = "Ormer Ironbraid", map = 1437, x = 38.18, y = 50.89, z = 114.9, f = "e" },
+						{ t = "accept", quest = 295, title = "Ormer's Revenge", npc = 1078, npcName = "Ormer Ironbraid", minLevel = 22, qlvl = 27, pre = { 294 }, preTitles = { [294] = "Ormer's Revenge" }, map = 1437, x = 38.18, y = 50.89, z = 114.9, f = "e" },
+					},
+				},
+				{
+					title = "Relics along the raptor trail",
+					when = { { k = "level", op = ">=", n = 26 }, { k = "onquest", q = { 299 } } },
+					along = "ormerlate",
+					goals = {
+						{ t = "collect", item = 2658, itemName = "Ados Fragment", count = 1 },
+						{ t = "collect", item = 2659, itemName = "Modr Fragment", count = 1 },
+						{ t = "collect", item = 2660, itemName = "Golm Fragment", count = 1 },
+						{ t = "collect", item = 2661, itemName = "Neru Fragment", count = 1 },
+					},
+				},
+				{
+					title = "Raptors on the north edge of the excavation",
+					note = "Open containers as you go. Stay off Sarltooth's ledge and away from Goaz Warders. Leave missing fragments behind.",
+					when = { { k = "level", op = ">=", n = 26 }, { k = "onquest", q = { 295 } } },
+					goals = {
+						{ t = "kill", quest = 295, title = "Ormer's Revenge", target = "Mottled Scytheclaw", npc = 1022, count = 10, oi = 1, map = 1437, x = 34.43, y = 43.67, z = 24.7, f = "e", spots = { { x = 34.43, y = 43.67, z = 24.7, r = 76, n = 4 }, { x = 35.7, y = 49.1, z = 23.5, r = 25, n = 3 }, { x = 34.5, y = 51.2, z = 25.3, r = 70, n = 4 }, { x = 31.2, y = 48, z = 54.1, r = 41, n = 3, alt = true } }, lvl = 26 },
+						{ t = "kill", quest = 295, title = "Ormer's Revenge", target = "Mottled Razormaw", npc = 1023, count = 10, oi = 2, map = 1437, x = 33.31, y = 46.95, z = 23.9, f = "e", spots = { { x = 34.3, y = 47.92, z = 17.3, r = 64, n = 8 } }, lvl = 27 },
+					},
+				},
+				{
+					title = "Return to {npc:1078}",
+					label = "ormerlate",
+					when = { { k = "complete", q = 295 } },
+					goals = {
+						{ t = "turnin", quest = 295, title = "Ormer's Revenge", npc = 1078, npcName = "Ormer Ironbraid", map = 1437, x = 38.18, y = 50.89, z = 114.9, f = "e" },
+					},
+				},
+				{
+					title = "Whelgar if you have all four fragments",
+					when = { { k = "complete", q = 299 } },
+					goals = {
+						{ t = "turnin", quest = 299, title = "Uncovering the Past", npc = 1077, npcName = "Prospector Whelgar", map = 1437, x = 38.81, y = 52.39, z = 117, f = "e" },
+					},
+				},
+				{
+					title = "Back to Menethil with {npc:1076}'s report",
+					when = { { k = "onquest", q = { 306 } } },
+					goals = {
+						{ t = "turnin", quest = 306, title = "In Search of The Excavation Team", npc = 2096, npcName = "Tarrel Rockweaver", map = 1437, x = 11.5, y = 52.17, z = 12.9, f = "e" },
+					},
+				},
+				{
+					title = "{zone:1453} before {area:94}",
+					label = "ravens",
+					when = { { k = "level", op = "<", n = 26, frac = 0.96 } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "Menethil flight master", map = 1437, x = 9.52, y = 59.66, f = "e" },
+						{ t = "fly", location = "Stormwind", node = 2 },
+					},
+				},
+				{
+					title = "Kristoff and the Royal Library",
+					skipto = { { to = "darkflight", when = { k = "level", op = ">=", n = 26, frac = 0.96 } }, { to = "darkflight", when = { k = "turnedin", q = 346 } } },
+					goals = {
+						{ t = "accept", quest = 343, title = "Speaking of Fortitude", npc = 1444, npcName = "Brother Kristoff", minLevel = 20, qlvl = 24, map = 1453, x = 55.04, y = 54.16, z = 97.4 },
+						{ t = "turnin", quest = 343, title = "Speaking of Fortitude", npc = 1440, npcName = "Milton Sheaf", map = 1453, x = 77.07, y = 30.21, z = 122.4 },
+						{ t = "accept", quest = 344, title = "Brother Paxton", npc = 1440, npcName = "Milton Sheaf", minLevel = 20, qlvl = 24, pre = { 343 }, preTitles = { [343] = "Speaking of Fortitude" }, map = 1453, x = 77.07, y = 30.21, z = 122.4 },
+					},
+				},
+				{
+					title = "{npc:4078} if you're in town for the library",
+					when = { { k = "onquest", q = { 1075 } } },
+					goals = {
+						{ t = "turnin", quest = 1075, title = "A Scroll from Mauren", npc = 4078, npcName = "Collin Mauren", map = 1453, x = 53.02, y = 86.64, z = 105.5 },
+					},
+				},
+				{
+					title = "Bolvar beside the library",
+					when = { { k = "onquest", q = { 98190 } } },
+					goals = {
+						{ t = "turnin", quest = 98190, title = "A Friend of the Family", npc = 1748, npcName = "Highlord Bolvar Fordragon", map = 1453, x = 80.21, y = 38.35, z = 122.6 },
+						{ t = "accept", quest = 98191, title = "A Friend of the Family", npc = 1748, npcName = "Highlord Bolvar Fordragon", minLevel = 20, qlvl = 25, pre = { 98190 }, preTitles = { [98190] = "A Friend of the Family" }, map = 1453, x = 80.21, y = 38.35, z = 122.6 },
+					},
+				},
+				{
+					title = "Grayson on the way to the gate",
+					when = { { k = "onquest", q = { 98191 } } },
+					goals = {
+						{ t = "turnin", quest = 98191, title = "A Friend of the Family", npc = 928, npcName = "Lord Grayson Shadowbreaker", map = 1453, x = 48.43, y = 50.22, z = 106.6 },
+						{ t = "accept", quest = 98219, title = "The Shamed Lieutenant", npc = 928, npcName = "Lord Grayson Shadowbreaker", minLevel = 20, qlvl = 30, pre = { 98191 }, closedBy = { 536 }, endNpcs = { 2228 }, xp = 245, preTitles = { [536] = "Down the Coast", [98191] = "A Friend of the Family" }, map = 1453, x = 48.43, y = 50.22, z = 106.6, carriedTo = "lions-road/alliance/human-solo/thandol" },
+					},
+				},
+				{
+					title = "Paxton at {area:24}",
+					when = { { k = "onquest", q = { 344 } } },
+					goals = {
+						{ t = "goto", text = "{zone:1453} gates", map = 1429, x = 32.33, y = 49.86, f = "e" },
+						{ t = "turnin", quest = 344, title = "Brother Paxton", npc = 951, npcName = "Brother Paxton", map = 1429, x = 49.61, y = 40.41, z = 82.1, f = "e" },
+						{ t = "accept", quest = 345, title = "Ink Supplies", npc = 951, npcName = "Brother Paxton", minLevel = 20, qlvl = 24, pre = { 344 }, preTitles = { [344] = "Brother Paxton" }, map = 1429, x = 49.61, y = 40.41, z = 82.1, f = "e" },
+					},
+				},
+				{
+					title = "{npc:341} on the bridge",
+					when = { { k = "onquest", q = { 345 } } },
+					goals = {
+						{ t = "goto", text = "{area:69} road", map = 1433, x = 8.95, y = 71.9, f = "e" },
+						{ t = "turnin", quest = 345, title = "Ink Supplies", npc = 341, npcName = "Foreman Oslow", map = 1433, x = 27.05, y = 48.64, z = 67.6 },
+						{ t = "accept", quest = 347, title = "Rethban Ore", npc = 341, npcName = "Foreman Oslow", minLevel = 20, qlvl = 24, pre = { 345 }, preTitles = { [345] = "Ink Supplies" }, map = 1433, x = 27.05, y = 48.64, z = 67.6 },
+					},
+				},
+				{
+					title = "Drudgers on the northwest trail",
+					note = "Take the drudgers outside the caverns on the way west. You only need five pieces of ore.",
+					when = { { k = "onquest", q = { 347 } } },
+					goals = {
+						{ t = "collect", quest = 347, title = "Rethban Ore", npc = 580, npcName = "Redridge Drudger", item = 2798, itemName = "Rethban Ore", count = 5, oi = 1, map = 1433, x = 14.64, y = 19.51, f = "e", spots = { { x = 19.73, y = 19.51, r = 90 } } },
+					},
+				},
+				{
+					title = "The return to Northshire",
+					when = { { k = "complete", q = 347 } },
+					goals = {
+						{ t = "goto", text = "Road back to Elwynn", map = 1429, x = 93.21, y = 72.27, f = "e" },
+						{ t = "turnin", quest = 347, title = "Rethban Ore", npc = 951, npcName = "Brother Paxton", map = 1429, x = 49.61, y = 40.41, z = 82.1, f = "e" },
+						{ t = "accept", quest = 346, title = "Return to Kristoff", npc = 951, npcName = "Brother Paxton", minLevel = 20, qlvl = 24, pre = { 347 }, preTitles = { [347] = "Rethban Ore" }, map = 1429, x = 49.61, y = 40.41, z = 82.1, f = "e" },
+					},
+				},
+				{
+					title = "{npc:1444} before the flight",
+					when = { { k = "onquest", q = { 346 } } },
+					goals = {
+						{ t = "goto", text = "{area:1617}", area = 1617, map = 1453, x = 73.34, y = 90.73, f = "e" },
+						{ t = "turnin", quest = 346, title = "Return to Kristoff", npc = 1444, npcName = "Brother Kristoff", map = 1453, x = 55.04, y = 54.16, z = 97.4 },
+					},
+				},
+				{
+					title = "{npc:5519} beside the Keep",
+					only = { classes = { "WARRIOR", "PALADIN", "HUNTER", "PRIEST", "SHAMAN", "MAGE", "WARLOCK", "DRUID" } },
+					when = { { k = "turnedin", neg = true, q = 174 }, { k = "has", neg = true, n = 1, item = 4371 } },
+					goals = {
+						{ t = "buy", npc = 5519, npcName = "Billibub Cogspinner", item = 4371, itemName = "Bronze Tube", map = 1453, x = 62.43, y = 29.9, z = 95.4, optional = true, note = "One {item:4371} starts {npc:276}'s errands. Skip it if the shop is sold out." },
+					},
+				},
+				{
+					title = "{area:42} from the city",
+					label = "darkflight",
+					when = { { k = "zone", name = "Stormwind City", area = 1519 } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "{zone:1453} flight master", map = 1453, x = 66.3, y = 62.67, f = "e" },
+						{ t = "fly", location = "Darkshire", node = 12, area = 42 },
+					},
+				},
+				{
 					title = "Return to {area:42}",
 					when = { { k = "bound", name = "Darkshire", area = 42 }, { k = "has", n = 1, item = 6948 }, { k = "cooldown", neg = true, item = 6948 } },
 					goals = {
@@ -15801,13 +22340,6 @@ do
 					},
 				},
 				{
-					title = "Any remaining Rot Blossoms for Smitts",
-					when = { { k = "onquest", q = { 156 } } },
-					goals = {
-						{ t = "turnin", quest = 156, title = "Gather Rot Blossoms", npc = 273, npcName = "Tavernkeep Smitts", map = 1431, x = 73.78, y = 44.49, z = 28.1, f = "e" },
-					},
-				},
-				{
 					title = "Restore your {area:42} hearth",
 					when = { { k = "bound", name = "Deepwater Tavern", area = 2104 } },
 					goals = {
@@ -15815,15 +22347,61 @@ do
 					},
 				},
 				{
+					title = "{area:42} after the {area:148} circuit",
+					when = { { k = "bound", name = "Auberdine", area = 442 } },
+					goals = {
+						{ t = "sethome", npc = 6790, npcName = "Innkeeper Trelayne", location = "Darkshire", area = 42, map = 1431, x = 73.87, y = 44.41, z = 28.1, f = "e" },
+					},
+				},
+				{
 					title = "The Scarlet Raven Tavern",
+					when = { { k = "onquest", q = { 156 } } },
+					goals = {
+						{ t = "turnin", quest = 156, title = "Gather Rot Blossoms", npc = 273, npcName = "Tavernkeep Smitts", map = 1431, x = 73.78, y = 44.49, z = 28.1, f = "e" },
+						{ t = "accept", quest = 159, title = "Juice Delivery", npc = 273, npcName = "Tavernkeep Smitts", minLevel = 20, qlvl = 24, pre = { 156 }, preTitles = { [156] = "Gather Rot Blossoms" }, map = 1431, x = 73.78, y = 44.49, z = 28.1, f = "e" },
+					},
+				},
+				{
+					title = "Smitts if you already delivered the blossoms",
 					goals = {
 						{ t = "accept", quest = 159, title = "Juice Delivery", npc = 273, npcName = "Tavernkeep Smitts", minLevel = 20, qlvl = 24, pre = { 156 }, preTitles = { [156] = "Gather Rot Blossoms" }, map = 1431, x = 73.78, y = 44.49, z = 28.1, f = "e" },
 					},
 				},
 				{
+					title = "Althea if you left the last page with Daltry",
+					note = "Keep the ring request for the return from Stranglethorn. Stay away from the manor for now.",
+					when = { { k = "turnedin", q = 97 }, { k = "onquest", neg = true, q = { 98 } }, { k = "turnedin", neg = true, q = 98 } },
+					goals = {
+						{ t = "accept", quest = 98, title = "The Legend of Stalvan", npc = 264, npcName = "Commander Althea Ebonlocke", minLevel = 22, qlvl = 35, pre = { 97 }, preTitles = { [97] = "The Legend of Stalvan" }, map = 1431, x = 73.54, y = 46.82, z = 28.1, f = "e", carriedTo = "lions-road/alliance/human-solo/raceway" },
+					},
+				},
+				{
+					title = "{npc:265} if you missed the schoolhouse trail",
+					when = { { k = "turnedin", neg = true, q = 66 }, { k = "turnedin", neg = true, q = 97 }, { k = "turnedin", neg = true, q = 98 }, { k = "onquest", neg = true, q = { 98 } }, { k = "level", op = "<", n = 29 } },
+					goals = {
+						{ t = "accept", quest = 66, title = "The Legend of Stalvan", npc = 265, npcName = "Madame Eva", minLevel = 22, qlvl = 28, map = 1431, x = 75.79, y = 45.32, z = 28.1, f = "e" },
+					},
+				},
+				{
+					title = "Daltry's records",
+					when = { { k = "onquest", q = { 66 } } },
+					goals = {
+						{ t = "turnin", quest = 66, title = "The Legend of Stalvan", npc = 267, npcName = "Clerk Daltry", map = 1431, x = 72.54, y = 46.87, z = 30.1, f = "e" },
+						{ t = "accept", quest = 67, title = "The Legend of Stalvan", npc = 267, npcName = "Clerk Daltry", minLevel = 22, qlvl = 28, pre = { 66 }, preTitles = { [66] = "The Legend of Stalvan" }, map = 1431, x = 72.54, y = 46.87, z = 30.1, f = "e" },
+					},
+				},
+				{
+					title = "{npc:3133} near {npc:276}",
+					only = { classes = { "WARRIOR", "PALADIN", "HUNTER", "PRIEST", "SHAMAN", "MAGE", "WARLOCK", "DRUID" } },
+					when = { { k = "has", neg = true, n = 1, item = 4371 }, { k = "turnedin", neg = true, q = 174 }, { k = "level", op = "<", n = 27, frac = 0.5 } },
+					goals = {
+						{ t = "buy", npc = 3133, npcName = "Herble Baubbletump", item = 4371, itemName = "Bronze Tube", map = 1431, x = 77.99, y = 48.33, z = 37.1, f = "e", optional = true, note = "Last chance for a {item:4371}. Skip the errand if he has none." },
+					},
+				},
+				{
 					title = "A {item:4371} for {npc:276}",
 					only = { classes = { "WARRIOR", "PALADIN", "HUNTER", "PRIEST", "SHAMAN", "MAGE", "WARLOCK", "DRUID" } },
-					when = { { k = "has", n = 1, item = 4371 }, { k = "level", op = ">=", n = 25 }, { k = "level", op = "<", n = 27 }, { k = "turnedin", neg = true, q = 174 } },
+					when = { { k = "has", n = 1, item = 4371 }, { k = "level", op = ">=", n = 25 }, { k = "level", op = "<", n = 29 }, { k = "turnedin", neg = true, q = 174 } },
 					goals = {
 						{ t = "accept", quest = 174, title = "Look To The Stars", npc = 276, npcName = "Viktori Prism'Antras", minLevel = 20, qlvl = 25, map = 1431, x = 79.8, y = 48.02, z = 50.4, f = "e" },
 						{ t = "collect", item = 4371, itemName = "Bronze Tube", count = 1, optional = true },
@@ -15854,6 +22432,21 @@ do
 					},
 				},
 				{
+					title = "The {npc:272291} in Tranquil Gardens",
+					note = "Look for the ghost as you leave the cemetery. If he's gone or the shield doesn't drop, skip it.",
+					when = { { k = "onquest", q = { 177 } }, { k = "onquest", neg = true, q = { 79362 } }, { k = "turnedin", neg = true, q = 79362 }, { k = "has", neg = true, n = 1, item = 281147 } },
+					goals = {
+						{ t = "collect", npc = 272291, npcName = "Lost Knight", item = 281147, itemName = "Grant's Shield", count = 1, map = 1431, x = 79.26, y = 56.94, f = "e", spots = { { x = 79.26, y = 56.94, r = 110, n = 11 }, { x = 80.5, y = 66.8, r = 45, n = 5, alt = true }, { x = 78.7, y = 70.1, r = 40, n = 9, alt = true }, { x = 77.4, y = 33.7, r = 52, n = 8, alt = true }, { x = 79.7, y = 32.5, r = 40, n = 3, alt = true }, { x = 24.4, y = 34.3, r = 60, n = 10, alt = true }, { x = 23.1, y = 41.8, r = 54, n = 10, alt = true }, { x = 20.3, y = 38, r = 40, n = 5, alt = true }, { x = 20.4, y = 33.9, r = 51, n = 10, alt = true }, { x = 16.6, y = 37.2, r = 56, n = 10, alt = true }, { x = 15.2, y = 45.3, r = 53, n = 11, alt = true } }, lvl = 25 },
+					},
+				},
+				{
+					title = "Grant's shield",
+					when = { { k = "has", n = 1, item = 281147 }, { k = "onquest", neg = true, q = { 79362 } }, { k = "turnedin", neg = true, q = 79362 } },
+					goals = {
+						{ t = "accept", quest = 79362, title = "Grant's Shield", item = 281147, itemName = "Grant's Shield", minLevel = 18, qlvl = 25 },
+					},
+				},
+				{
 					title = "Mary's looking glass for {npc:276}",
 					when = { { k = "complete", q = 177 } },
 					goals = {
@@ -15862,10 +22455,10 @@ do
 				},
 				{
 					title = "Before the shadow weavers and {area:94}",
-					note = "If you're short, hunt Black Widow Hatchlings on the roads out of {area:42}. Leave the higher-level worgen for later.",
+					note = "Check the town hall and the inn for finished reports. Leave the worgen until 26.",
 					when = { { k = "level", op = "<", n = 26 } },
 					goals = {
-						{ t = "level", npcName = "Black Widow Hatchling", level = 26, grind = 930, map = 1431, x = 79.29, y = 51.43, z = 44.9, f = "e", spots = { { x = 80.9, y = 52.8, z = 54.7, r = 50, n = 4 }, { x = 83.8, y = 57.6, z = 66.2, r = 40, n = 1 }, { x = 86.3, y = 51.9, z = 90.8, r = 40, n = 5 }, { x = 80.7, y = 62.8, z = 49.5, r = 40, n = 1 }, { x = 77.8, y = 58.4, z = 35.1, r = 40, n = 1 }, { x = 36.1, y = 58.6, z = 36.5, r = 41, n = 4 }, { x = 31, y = 55.3, z = 33.2, r = 53, n = 6 }, { x = 26.6, y = 51.5, z = 39.6, r = 40, n = 3 }, { x = 27.7, y = 40.8, z = 39.5, r = 40, n = 1 }, { x = 32.3, y = 40.4, z = 46.1, r = 42, n = 3 }, { x = 34.2, y = 45.9, z = 52.5, r = 40, n = 2 }, { x = 35, y = 32.4, z = 40.9, r = 40, n = 1 } }, spread = true, lvl = 25 },
+						{ t = "level", level = 26 },
 					},
 				},
 				{
@@ -15944,6 +22537,51 @@ do
 					},
 				},
 				{
+					title = "{npc:663} before the long walk west",
+					note = "Save the dark runners for the way back at level 27.",
+					when = { { k = "level", op = ">=", n = 26 }, { k = "turnedin", neg = true, q = 159 }, { k = "level", op = "<", n = 26, frac = 0.7 }, { k = "complete", q = 173 } },
+					goals = {
+						{ t = "turnin", quest = 173, title = "Worgen in the Woods", npc = 663, npcName = "Calor", map = 1431, x = 75.75, y = 47.57, z = 26.2, f = "e" },
+						{ t = "accept", quest = 221, title = "Worgen in the Woods", npc = 663, npcName = "Calor", minLevel = 23, qlvl = 29, pre = { 173 }, preTitles = { [173] = "Worgen in the Woods" }, map = 1431, x = 75.75, y = 47.57, z = 26.2, f = "e" },
+					},
+				},
+				{
+					title = "The {npc:272260} on the west road",
+					note = "Look for the {npc:272260} as you pass the ravagers. If she isn't here, skip the dagger and keep moving.",
+					when = { { k = "level", op = "<", n = 27, frac = 0.5 }, { k = "turnedin", neg = true, q = 96137 }, { k = "onquest", neg = true, q = { 96137 } } },
+					goals = {
+						{ t = "collect", npc = 272260, npcName = "Lost Stalker", item = 281143, itemName = "Ira's Dagger", count = 1, map = 1431, x = 59.13, y = 59.18, f = "e", spots = { { x = 59.13, y = 59.18, r = 53, n = 2 }, { x = 56.7, y = 58.8, r = 40, n = 6, alt = true }, { x = 55.5, y = 62.5, r = 40, n = 3, alt = true }, { x = 53.4, y = 60.7, r = 44, n = 5, alt = true }, { x = 53.4, y = 65, r = 59, n = 5, alt = true }, { x = 48.2, y = 64.7, r = 65, n = 9, alt = true }, { x = 47.3, y = 61.9, r = 40, n = 2, alt = true }, { x = 68, y = 30, r = 47, n = 9, alt = true }, { x = 61.1, y = 25, r = 40, n = 3, alt = true }, { x = 60.8, y = 21.6, r = 64, n = 9, alt = true }, { x = 31, y = 51.7, r = 58, n = 9, alt = true }, { x = 32.2, y = 44.5, r = 61, n = 9, alt = true }, { x = 50.9, y = 16.8, r = 54, n = 11, alt = true }, { x = 41.3, y = 20.9, r = 54, n = 8, alt = true }, { x = 30.6, y = 32.2, r = 54, n = 9, alt = true }, { x = 11.2, y = 54.9, r = 40, n = 3, alt = true }, { x = 11.2, y = 51.9, r = 48, n = 7, alt = true }, { x = 10.5, y = 38.9, r = 60, n = 10, alt = true } }, lvl = 24 },
+						{ t = "accept", quest = 96137, title = "Ira's Dagger", item = 281143, itemName = "Ira's Dagger", minLevel = 18, qlvl = 25 },
+					},
+				},
+				{
+					title = "Ravagers near the road",
+					note = "Work west along the road. Stay clear of the buildings at the top of the hill.",
+					when = { { k = "onquest", q = { 96137 } } },
+					goals = {
+						{ t = "kill", quest = 96137, title = "Ira's Dagger", target = "Black Ravager", npc = 628, count = 7, oi = 2, map = 1431, x = 59.33, y = 58.84, z = 43.1, f = "e", spots = { { x = 58.9, y = 57.73, z = 42.5, r = 40, n = 2 }, { x = 52.7, y = 63.2, z = 36.5, r = 40, n = 1, alt = true }, { x = 48.6, y = 61.6, z = 42, r = 40, n = 1, alt = true }, { x = 68.6, y = 33.5, z = 44.8, r = 51, n = 3, alt = true }, { x = 64.7, y = 27.4, z = 38, r = 45, n = 3, alt = true } }, lvl = 25 },
+						{ t = "kill", quest = 96137, title = "Ira's Dagger", target = "Young Black Ravager", npc = 923, count = 10, oi = 1, map = 1431, x = 55.95, y = 64.34, z = 49.4, f = "e", spots = { { x = 55.95, y = 64.34, z = 49.4, r = 81, n = 5 }, { x = 60.4, y = 60, z = 44.5, r = 60, n = 2 }, { x = 49, y = 66.4, z = 49.6, r = 81, n = 5, alt = true }, { x = 51.9, y = 74, z = 28.7, r = 111, n = 5, alt = true }, { x = 43.2, y = 74.1, z = 48.3, r = 60, n = 2, alt = true }, { x = 38.9, y = 65.2, z = 43.7, r = 60, n = 2, alt = true }, { x = 30, y = 63.3, z = 40.6, r = 69, n = 4, alt = true }, { x = 68, y = 28.2, z = 36, r = 92, n = 4, alt = true }, { x = 25.9, y = 75.7, z = 30.3, r = 60, n = 3, alt = true }, { x = 25, y = 67.8, z = 39.5, r = 81, n = 4, alt = true }, { x = 20.1, y = 76, z = 32.8, r = 89, n = 3, alt = true }, { x = 17.8, y = 65.1, z = 42.9, r = 60, n = 1, alt = true } }, lvl = 24 },
+					},
+				},
+				{
+					title = "{area:536} if you missed {npc:3691}'s camp",
+					note = "Approach the farm from the east. Check for the {npc:272284}, then turn north for {area:94} if she's gone.",
+					when = { { k = "level", op = ">=", n = 26 }, { k = "level", op = "<", n = 26, frac = 0.7 }, { k = "turnedin", neg = true, q = 1025 }, { k = "onquest", neg = true, q = { 79363 } }, { k = "turnedin", neg = true, q = 79363 } },
+					goals = {
+						{ t = "collect", npc = 272284, npcName = "Lost Defender", item = 281145, itemName = "Silvia's Sword", count = 1, map = 1431, x = 21.37, y = 67.91, f = "e", spots = { { x = 21.37, y = 67.91, r = 124, n = 26 }, { x = 24.7, y = 67.2, r = 40, n = 4, alt = true }, { x = 49.2, y = 75.2, r = 53, n = 9, alt = true }, { x = 52.1, y = 73, r = 50, n = 7, alt = true }, { x = 52, y = 76, r = 40, n = 3, alt = true }, { x = 61.3, y = 71.4, r = 66, n = 11, alt = true }, { x = 64.3, y = 69.1, r = 42, n = 5, alt = true }, { x = 65.3, y = 71.7, r = 40, n = 4, alt = true }, { x = 72.9, y = 54.3, r = 51, n = 8, alt = true }, { x = 75.1, y = 52, r = 52, n = 7, alt = true }, { x = 76.5, y = 56.2, r = 52, n = 7, alt = true } }, lvl = 24 },
+						{ t = "accept", quest = 79363, title = "Silvia's Sword", item = 281145, itemName = "Silvia's Sword", minLevel = 18, qlvl = 27 },
+					},
+				},
+				{
+					title = "Defias on the road to {area:94}",
+					note = "Pull from outside the farm. Use a wall to bring the enchanters closer. Leave any packed groups for the return to {area:536}.",
+					when = { { k = "level", op = ">=", n = 26 }, { k = "onquest", q = { 79363 } } },
+					goals = {
+						{ t = "kill", quest = 79363, title = "Silvia's Sword", target = "Defias Night Blade", npc = 909, count = 7, oi = 1, map = 1431, x = 19.93, y = 70.78, z = 28.2, f = "e", spots = { { x = 19.93, y = 70.78, z = 28.2, r = 136, n = 10 }, { x = 49, y = 76.8, z = 33, r = 42, n = 5, alt = true } }, lvl = 26 },
+						{ t = "kill", quest = 79363, title = "Silvia's Sword", target = "Defias Enchanter", npc = 910, count = 7, oi = 2, map = 1431, x = 21.27, y = 71.96, z = 27, f = "e", spots = { { x = 21.27, y = 71.96, z = 27, r = 70, n = 4 }, { x = 49.6, y = 77.4, z = 33, r = 23, n = 2, alt = true } }, lvl = 27 },
+					},
+				},
+				{
 					title = "Fangs for {npc:265}",
 					when = { { k = "onquest", q = { 101 } } },
 					along = "fangs",
@@ -15977,6 +22615,7 @@ do
 				},
 				{
 					title = "Fangs and ribs from the same Flesh Eaters",
+					note = "Make one sweep toward the hermit. Skip any missing drops at his path.",
 					label = "fangs",
 					when = { { k = "onquest", q = { 101 } } },
 					goals = {
@@ -15986,13 +22625,15 @@ do
 				},
 				{
 					title = "Last ribs on the way back to the hermit",
-					when = { { k = "onquest", neg = true, q = { 101 } } },
+					note = "Check the Flesh Eaters on the way back. Skip the ribs at the hermit's path if you're short.",
+					when = { { k = "onquest", neg = true, q = { 101 } }, { k = "onquest", q = { 133 } } },
 					goals = {
 						{ t = "collect", quest = 133, title = "Ghoulish Effigy", npc = 3, npcName = "Flesh Eater", item = 884, itemName = "Ghoul Rib", count = 7, oi = 1, map = 1431, x = 25.37, y = 39.03, f = "e", spots = { { x = 25.37, y = 39.03, r = 104, n = 6, lvl = 25 }, { x = 25.5, y = 35.2, r = 16, n = 2, lvl = 25 }, { x = 22, y = 32.6, r = 15, n = 1, lvl = 25 }, { x = 17.28, y = 33.7, r = 41, alt = true } } },
 					},
 				},
 				{
 					title = "Ribs for the hermit",
+					when = { { k = "complete", q = 133 } },
 					goals = {
 						{ t = "turnin", quest = 133, title = "Ghoulish Effigy", npc = 289, npcName = "Abercrombie", map = 1431, x = 28.11, y = 31.46, z = 38.9, f = "e" },
 						{ t = "accept", quest = 134, title = "Ogre Thieves", npc = 289, npcName = "Abercrombie", minLevel = 20, qlvl = 30, pre = { 133 }, preTitles = { [133] = "Ghoulish Effigy" }, map = 1431, x = 28.11, y = 31.46, z = 38.9, f = "e" },
@@ -16016,7 +22657,7 @@ do
 				},
 				{
 					title = "The western burial plots",
-					note = "Stay on the west edge by {npc:311}'s road. Avoid {npc:522} and {npc:771}. Use {quest:79362} if it drops.",
+					note = "Stay on the west edge by {npc:311}'s road. Avoid {npc:522} and {npc:771}. Check the healers for {item:281146}.",
 					when = { { k = "onquest", q = { 323 } } },
 					goals = {
 						{ t = "kill", quest = 323, title = "Proving Your Worth", target = "Skeletal Raider", npc = 1110, count = 15, oi = 1, map = 1431, x = 14.37, y = 36.21, z = 24.8, f = "e", spots = { { x = 16.3, y = 36.78, z = 47, r = 75, n = 12 } }, lvl = 28 },
@@ -16025,10 +22666,10 @@ do
 				},
 				{
 					title = "Before the Skeletal Warders",
-					note = "Stay by {npc:311}'s road and pick off single healers and raiders. Leave the level 28-29 warders until 27.",
+					note = "Take any finished ribs to the hermit and bring his note to the mayor. Leave the level 28-29 warders until 27.",
 					when = { { k = "level", op = "<", n = 27 }, { k = "onquest", q = { 323 } }, { k = "complete", neg = true, q = 323 } },
 					goals = {
-						{ t = "level", npcName = "Skeletal Healer", level = 27, grind = 787, map = 1431, x = 13.96, y = 36.42, z = 25, f = "e", spots = { { x = 14.1, y = 35.6, z = 25, r = 34, n = 3 }, { x = 16.4, y = 39.4, z = 44.5, r = 44, n = 6 }, { x = 16.6, y = 30.6, z = 15.7, r = 30, n = 2 } }, lvl = 27 },
+						{ t = "level", level = 27 },
 					},
 				},
 				{
@@ -16044,6 +22685,16 @@ do
 					goals = {
 						{ t = "turnin", quest = 323, title = "Proving Your Worth", npc = 311, npcName = "Sven Yorgen", map = 1431, x = 7.78, y = 34.07, z = 26.9, f = "e" },
 						{ t = "accept", quest = 269, title = "Seeking Wisdom", npc = 311, npcName = "Sven Yorgen", minLevel = 20, qlvl = 29, pre = { 323 }, preTitles = { [323] = "Proving Your Worth" }, map = 1431, x = 7.78, y = 34.07, z = 26.9, f = "e" },
+					},
+				},
+				{
+					title = "The schoolhouse across the river from {npc:311}",
+					note = "Look in the footlocker. Hearth to {area:42} after the schoolhouse unless you have business at {quest:2359}.",
+					when = { { k = "onquest", q = { 67 } } },
+					goals = {
+						{ t = "goto", text = "Cross the river west of {npc:311}", map = 1436, x = 68.9, y = 63, f = "e" },
+						{ t = "turnin", quest = 67, title = "The Legend of Stalvan", object = 3643, objName = "Old Footlocker", map = 1436, x = 41.51, y = 66.73, z = 45.6, f = "e" },
+						{ t = "accept", quest = 68, title = "The Legend of Stalvan", object = 3643, objName = "Old Footlocker", minLevel = 22, qlvl = 28, pre = { 67 }, preTitles = { [67] = "The Legend of Stalvan" }, map = 1436, x = 41.51, y = 66.73, z = 45.6, f = "e" },
 					},
 				},
 				{
@@ -16086,9 +22737,8 @@ do
 					},
 				},
 				{
-					title = "{area:108} flight from the tower",
+					title = "{area:108} flight if you are still in {area:40}",
 					label = "towerflight",
-					only = { classes = { "ROGUE" } },
 					when = { { k = "zone", name = "Westfall", area = 40 }, { k = "taxi", name = "Sentinel Hill", node = 4 }, { k = "taxi", name = "Darkshire", node = 12 }, { k = "money", op = ">=", n = 330 } },
 					via = true,
 					goals = {
@@ -16098,11 +22748,18 @@ do
 				},
 				{
 					title = "The road back from {area:40}",
-					only = { classes = { "ROGUE" } },
 					when = { { k = "zone", name = "Westfall", area = 40 }, { k = "done", neg = true, label = "towerflight" } },
 					via = true,
 					goals = {
 						{ t = "goto", text = "Cross the bridge to {area:94}", map = 1431, x = 10.6, y = 63.8, f = "e" },
+					},
+				},
+				{
+					title = "The schoolhouse report",
+					when = { { k = "onquest", q = { 68 } } },
+					goals = {
+						{ t = "turnin", quest = 68, title = "The Legend of Stalvan", npc = 267, npcName = "Clerk Daltry", map = 1431, x = 72.54, y = 46.87, z = 30.1, f = "e" },
+						{ t = "accept", quest = 69, title = "The Legend of Stalvan", npc = 267, npcName = "Clerk Daltry", minLevel = 22, qlvl = 28, pre = { 68 }, preTitles = { [68] = "The Legend of Stalvan" }, map = 1431, x = 72.54, y = 46.87, z = 30.1, f = "e" },
 					},
 				},
 				{
@@ -16116,6 +22773,20 @@ do
 						{ t = "turnin", quest = 401, title = "Wait for Sirra to Finish", npc = 268, npcName = "Sirra Von'Indi", map = 1431, x = 72.62, y = 47.62, z = 29.2, f = "e" },
 						{ t = "accept", quest = 252, title = "Translation to Ello", npc = 268, npcName = "Sirra Von'Indi", minLevel = 20, qlvl = 30, pre = { 401 }, preTitles = { [401] = "Wait for Sirra to Finish" }, map = 1431, x = 72.62, y = 47.62, z = 29.2, f = "e" },
 						{ t = "turnin", quest = 252, title = "Translation to Ello", npc = 263, npcName = "Lord Ello Ebonlocke", map = 1431, x = 71.93, y = 46.42, z = 31.5, f = "e" },
+					},
+				},
+				{
+					title = "Silvia's sword at the town hall",
+					when = { { k = "complete", q = 79363 } },
+					goals = {
+						{ t = "turnin", quest = 79363, title = "Silvia's Sword", npc = 268, npcName = "Sirra Von'Indi", map = 1431, x = 72.62, y = 47.62, z = 29.2, f = "e" },
+					},
+				},
+				{
+					title = "Ira's dagger for {npc:268}",
+					when = { { k = "complete", q = 96137 } },
+					goals = {
+						{ t = "turnin", quest = 96137, title = "Ira's Dagger", npc = 268, npcName = "Sirra Von'Indi", map = 1431, x = 72.62, y = 47.62, z = 29.2, f = "e" },
 					},
 				},
 				{
@@ -16135,7 +22806,7 @@ do
 				},
 				{
 					title = "{npc:265}'s totem",
-					when = { { k = "onquest", q = { 101 } } },
+					when = { { k = "complete", q = 101 } },
 					goals = {
 						{ t = "turnin", quest = 101, title = "The Totem of Infliction", npc = 265, npcName = "Madame Eva", map = 1431, x = 75.79, y = 45.32, z = 28.1, f = "e" },
 					},
@@ -16193,10 +22864,47 @@ do
 					},
 				},
 				{
+					title = "{quest:337} from {area:10}",
+					when = { { k = "has", n = 1, item = 2794 }, { k = "turnedin", neg = true, q = 337 }, { k = "onquest", neg = true, q = { 337 } } },
+					goals = {
+						{ t = "accept", quest = 337, title = "An Old History Book", item = 2794, itemName = "An Old History Book", minLevel = 20, qlvl = 25 },
+					},
+				},
+				{
+					title = "Follow the letter through {area:87}",
+					when = { { k = "onquest", q = { 69 } } },
+					goals = {
+						{ t = "goto", text = "Cross the river north of {area:42} and follow the road west", map = 1429, x = 73.3, y = 89.2, f = "e" },
+						{ t = "turnin", quest = 69, title = "The Legend of Stalvan", npc = 295, npcName = "Innkeeper Farley", map = 1429, x = 43.77, y = 65.8, z = 57, f = "e" },
+						{ t = "accept", quest = 70, title = "The Legend of Stalvan", npc = 295, npcName = "Innkeeper Farley", minLevel = 22, qlvl = 28, pre = { 69 }, preTitles = { [69] = "The Legend of Stalvan" }, map = 1429, x = 43.77, y = 65.8, z = 57, f = "e" },
+						{ t = "collect", quest = 70, title = "The Legend of Stalvan", item = 910, itemName = "An Undelivered Letter", count = 1, oi = 1, map = 1429, x = 44.3, y = 65.82, z = 63.8, f = "e", from = "Storage Chest", fromKind = "object", fromId = 1560 },
+					},
+				},
+				{
+					title = "Folsom and the crate",
+					note = "Keep the next letter. You'll pass Eastvale on the way back to {area:42}.",
+					when = { { k = "onquest", q = { 70 } } },
+					goals = {
+						{ t = "goto", text = "{area:1617}", area = 1617, map = 1453, x = 73.34, y = 90.73, f = "e" },
+						{ t = "turnin", quest = 70, title = "The Legend of Stalvan", npc = 297, npcName = "Caretaker Folsom", map = 1453, x = 42.53, y = 72.36, z = 98.6 },
+						{ t = "accept", quest = 72, title = "The Legend of Stalvan", npc = 297, npcName = "Caretaker Folsom", minLevel = 22, qlvl = 28, pre = { 70 }, preTitles = { [70] = "The Legend of Stalvan" }, map = 1453, x = 42.53, y = 72.36, z = 98.6 },
+						{ t = "turnin", quest = 72, title = "The Legend of Stalvan", object = 1561, objName = "Sealed Crate", map = 1453, x = 42.47, y = 72.05, z = 98.8 },
+						{ t = "accept", quest = 74, title = "The Legend of Stalvan", object = 1561, objName = "Sealed Crate", minLevel = 22, qlvl = 28, pre = { 72 }, preTitles = { [72] = "The Legend of Stalvan" }, map = 1453, x = 42.47, y = 72.05, z = 98.8, carriedTo = "lions-road/alliance/human-solo/thandol" },
+					},
+				},
+				{
 					title = "{zone:1453} from {area:42}",
+					when = { { k = "zone", name = "Duskwood", area = 10 } },
 					via = true,
 					goals = {
 						{ t = "fly", location = "Stormwind", node = 2 },
+					},
+				},
+				{
+					title = "{npc:4078} in the {object:2101}",
+					when = { { k = "onquest", q = { 1075 } } },
+					goals = {
+						{ t = "turnin", quest = 1075, title = "A Scroll from Mauren", npc = 4078, npcName = "Collin Mauren", map = 1453, x = 53.02, y = 86.64, z = 105.5 },
 					},
 				},
 				{
@@ -16205,6 +22913,14 @@ do
 					goals = {
 						{ t = "turnin", quest = 98190, title = "A Friend of the Family", npc = 1748, npcName = "Highlord Bolvar Fordragon", map = 1453, x = 80.21, y = 38.35, z = 122.6 },
 						{ t = "accept", quest = 98191, title = "A Friend of the Family", npc = 1748, npcName = "Highlord Bolvar Fordragon", minLevel = 20, qlvl = 25, pre = { 98190 }, preTitles = { [98190] = "A Friend of the Family" }, map = 1453, x = 80.21, y = 38.35, z = 122.6 },
+					},
+				},
+				{
+					title = "Milton in the library",
+					when = { { k = "onquest", q = { 337 } } },
+					goals = {
+						{ t = "turnin", quest = 337, title = "An Old History Book", npc = 1440, npcName = "Milton Sheaf", map = 1453, x = 77.07, y = 30.21, z = 122.4 },
+						{ t = "accept", quest = 538, title = "Southshore", npc = 1440, npcName = "Milton Sheaf", minLevel = 20, qlvl = 38, pre = { 337 }, preTitles = { [337] = "An Old History Book" }, map = 1453, x = 77.07, y = 30.21, z = 122.4, carriedTo = "lions-road/alliance/human-solo/thandol" },
 					},
 				},
 				{
@@ -16232,7 +22948,7 @@ do
 				},
 				{
 					title = "{npc:4982} in {object:2098}",
-					note = "Keep the message for the visit to {object:2117} after {area:271}.",
+					note = "Keep the message for the visit to {object:2117} after {quest:538}.",
 					when = { { k = "onquest", q = { 270 } }, { k = "level", op = ">=", n = 28 }, { k = "turnedin", neg = true, q = 1274 }, { k = "onquest", neg = true, q = { 1274 } } },
 					goals = {
 						{ t = "level", level = 28 },
@@ -16314,10 +23030,10 @@ do
 				},
 				{
 					title = "Before the Flying Osprey",
-					note = "Hunt the giant crocolisks just east of the harbor. Bluegill Raiders at the wreck are level 28-29.",
+					note = "Finish any open harbor deliveries before the wreck. The Bluegill Raiders are level 28-29.",
 					when = { { k = "level", op = "<", n = 27 } },
 					goals = {
-						{ t = "level", npcName = "Giant Wetlands Crocolisk", level = 27, grind = 2089, map = 1437, x = 16.6, y = 61.58, f = "e", spots = { { x = 17.6, y = 59.9, r = 63, n = 6 }, { x = 16.9, y = 27.7, z = 8.2, r = 81, n = 5 }, { x = 19.1, y = 23.9, z = 6.5, r = 68, n = 4 }, { x = 22.1, y = 20.4, z = 7, r = 51, n = 2 }, { x = 26.6, y = 21, z = 7, r = 51, n = 2 } }, spread = true, lvl = 26 },
+						{ t = "level", level = 27 },
 					},
 				},
 				{

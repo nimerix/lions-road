@@ -1,61 +1,11 @@
 guide lions-road/alliance/human-solo/rebel-camp
-title Raven Hill to Nesingwary's expedition
+title The northern river and Booty Bay
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 6
+version 7
 faction Alliance
 levels 34-35
 zone Stranglethorn Vale
 next lions-road/alliance/human-solo/arathi-cove
-
-step Ears from both Bloodscalp camps
-  along until ears
-  collect 1519 x15 quest 189.1
-
-step The scavenged supplies
-  accept 97328
-  tip Loot Bloodscalp scavengers for ears as you approach.
-
-step The first tablet at the southern ruins
-  collect 2005 quest 207.1
-  tip The axe throwers and shamans here also drop Bloodscalp ears.
-
-step Crystal Spine Basilisks
-  when onquest 605
-  collect 3918 x10 quest 605.1 npc 689 @24.19,17.72 era
-
-step The second tablet on the shore
-  collect 2006 quest 207.2
-
-step The haunted island
-  complete 578 @20.79,23.15 era
-
-step The third tablet on the way to Zimmix
-  collect 2007 quest 207.3
-  accept 97329
-
-step The northern Bloodscalp ruins
-  zone Stranglethorn Vale
-  collect 277953 x8 quest 97328.1
-  collect 277957 quest 97329.1
-  tip Loot the trolls for the key and ears as you collect the shipments.
-
-step The last tablet and ears north of Zimmix
-  label ears
-  collect 2008 quest 207.4
-  collect 1519 x15 quest 189.1 npc 588 @23.43,12.37 era
-
-step Zimmix
-  turnin 97329
-  accept 97331
-
-step Out of the ruins
-  complete 97331 @26.80,11.40 era -- Escort Zimmix along the path you cleared.
-
-step Unfinished island and tablet work after the northern ruins
-  when onquest 207,578
-  complete 578 @20.79,23.15 era
-  collect 2006 quest 207.2
-  collect 2005 quest 207.1
 
 step Raptors on the west bank if you're returning
   when onquest 194
@@ -75,74 +25,110 @@ step The panthers west of camp if you're returning
   kill 736 x10 quest 191.1 @29.99,9.78 era
   turnin 191
 
-step Nesingwary's expedition
+step Hemet's next hunt
   zone Stranglethorn Vale
+  when turnedin 194
   accept 195
-  accept 192
+  tip The Lashtails are south of camp. Leave the panthers and Sin'Dall for a later hunt.
 
-step Wendel in the compound
-  accept 97047
-
-step Kurzen's cave
+step Brother Nimetz if you already have all four tablets
+  when complete 207
   zone Stranglethorn Vale
-  collect 216616 quest 97047.1 npc 978
-  collect 216617 quest 97047.2
-  tip Subchiefs carry the cage key. Look for the uniform in a supply crate.
-
-step Wendel
-  turnin 97047
-  accept 97048
-
-step The Rebel Camp
-  zone Stranglethorn Vale
+  collect 2005 x1 anywhere optional
+  collect 2006 x1 anywhere optional
+  collect 2007 x1 anywhere optional
+  collect 2008 x1 anywhere optional
   turnin 207
-  accept 205
 
-step Geologists on the way to Cozzle
-  collect 4106 x8 quest 213.1 npc 1096 @44.44,16.42 era
+step Lashtail raptors on the way to the river
+  when onquest 195
+  zone Stranglethorn Vale
+  along until lashtail
+  kill 686 x10 quest 195.1 @38.24,20.49 era
 
-step Level 35 before the lumber camp
-  when level<35
-  level 35 grind 1096
-  tip Foreman Cozzle is level 38. Stay with the geologists until 35.
+step Snapjaws on the crossing
+  when onquest 577
+  zone Stranglethorn Vale
+  along until snapjaw
+  collect 4104 x5 quest 577.1 npc 1152 @40.15,22.88 era
 
-step The Venture Company lumber camp
-  collect 5851 x1 -- Foreman Cozzle carries the key to his footlocker.
-  collect 5852 quest 1182.1
+step Geologists east of the river
+  when onquest 213
+  zone Stranglethorn Vale
+  loop
+  goto 42.35,22.22 era
+  goto 44.67,22.17 era
+  collect 4106 x8 quest 213.1 npc 1096
+  tip Cross the river south of the mill. Loot geologists on the lower slopes. Skip any missing crystals after one pass. Stay away from Foreman Cozzle.
 
-step Shadowmaw panthers south of the lumber camp
-  kill 684 x10 quest 192.1 @46.45,22.54 era
+step Snapjaws on the way back
+  label snapjaw
+  when onquest 577
+  zone Stranglethorn Vale
+  collect 4104 x5 quest 577.1 npc 1152 @41.32,21.52 era
+  tip Check both banks as you head west. Skip the skins if you're short at the far bank.
 
-step Lashtail raptors and elder tigers on the way back to camp
-  kill 686 x10 quest 195.1 @38.28,19.16 era
-  tip Hunt west through the raptors. Take any elder tigers as you go.
+step Last Lashtails on the way back to Hemet
+  label lashtail
+  when onquest 195
+  zone Stranglethorn Vale
+  loop
+  goto 39.07,22.09 era
+  goto 38.24,20.49 era
+  goto 38.28,19.16 era
+  kill 686 x10 quest 195.1
+  tip Follow the west bank north. Stay east of Sin'Dall and the murlocs.
 
-step Nesingwary's expedition
+step Hemet at the expedition
+  when complete 195
+  zone Stranglethorn Vale
   turnin 195
+
+step The jungle stalker contract
+  when turnedin 195
+  zone Stranglethorn Vale
   accept 196
-  turnin 192
-  accept 188
+  tip Save the jungle stalkers for the return from Riverglades.
 
-step Sin'Dall
-  collect 3879 quest 188.1
-
-step Cat mastery
-  turnin 188
+step Discover the island from the north
+  when onquest 578
+  when level>=35
+  zone Stranglethorn Vale
+  complete 578 @21.60,21.80 era
+  tip Approach from the north and turn back as soon as the island registers. Stay away from the elite murlocs by the southern tablet.
 
 step Darkshire return
-  zone Stranglethorn Vale
+  when bound "Darkshire"
+  when has 6948
   when !cooldown item 6948
+  zone Stranglethorn Vale
   hearth "Darkshire"
+
+step The road north if you can't hearth
+  when zone "Stranglethorn Vale"
+  zone Stranglethorn Vale
+  goto 40.81,4.19 "Road to Duskwood" era
+  enter "Duskwood"
 
 step Booty Bay flight from Darkshire
   zone Duskwood
-  when zone "Duskwood"
   goto 77.59,44.38 "Darkshire flight master" era
   fly "Booty Bay"
 
-step Southern road to Booty Bay
+step Lozgil at the docks
+  when complete 97328
   zone Stranglethorn Vale
-  enter "Booty Bay"
+  turnin 97328
+
+step Zimmix's escape if you still have the report
+  when complete 97331
+  zone Stranglethorn Vale
+  turnin 97331
+
+step Drizzlik's snapjaw skins
+  when complete 577
+  zone Stranglethorn Vale
+  turnin 577
 
 step The skins if you still have them
   when complete 575
@@ -164,19 +150,193 @@ step The shards if you still have them
   zone Stranglethorn Vale
   turnin 605
 
-step Booty Bay hand-ins
+step An old Bloodscalp collection
+  when complete 189
   zone Stranglethorn Vale
-  turnin 97328
-  turnin 97331
-  turnin 97048
-  accept 577
+  collect 1519 x15 anywhere optional
   turnin 189
+
+step Kebok's crystals
+  when complete 213
+  zone Stranglethorn Vale
   turnin 213
-  turnin 1182
+
+step The island report if you already have it
+  when level>=35
+  when complete 578
+  zone Stranglethorn Vale
   turnin 578
+
+step The baron's bracer order
+  when level>=35
+  when turnedin 578
+  zone Stranglethorn Vale
   accept 601
-  accept 600
+
+step Krazek if you already have four pieces of ore
+  when turnedin 210
+  when has 4278 x4
+  zone Stranglethorn Vale
+  accept 627
+  collect 4278 x4 anywhere
+  turnin 627
+  accept 622
+  tip Keep the return letter for the next trip to the Rebel Camp.
 
 step The Salty Sailor Tavern
   zone Stranglethorn Vale
   sethome "Booty Bay"
+
+step The Ratchet ship for the northern ruins
+  when level<35.5
+  when turnedin 1465
+  when turnedin 1455
+  when !turnedin 1439
+  when !turnedin 1456
+  zone Stranglethorn Vale
+  goto 25.67,73.08 "Ratchet boat" era
+  enter "The Barrens"
+  goto 63.80,38.75 "Ratchet landing" map 1413 era
+
+step Flight to the northern ruins
+  when level<35.5
+  when turnedin 1465
+  when turnedin 1455
+  when !turnedin 1439
+  when !turnedin 1456
+  zone The Barrens
+  goto 63.12,37.11 "Ratchet flight master" era
+  fly "Nijel's Point"
+
+step The satchel and the missing caravan
+  when level<35.5
+  when turnedin 1465
+  when turnedin 1455
+  when !turnedin 1439
+  when !turnedin 1456
+  zone Desolace
+  accept 1456
+  accept 1438
+
+step Dalinda if you missed the main building
+  when onquest 1438
+  zone Desolace
+  turnin 1438
+  tip Approach from the north. Skip the room if a Demon Spirit is up.
+
+step The search for Tyranis
+  when level>=35
+  when turnedin 1438
+  when zone "Desolace"
+  zone Desolace
+  accept 1439
+
+step Tyranis in the next building
+  when level>=35
+  when onquest 1439
+  zone Desolace
+  collect 6767 quest 1439.1 npc 5643 @53.01,29.08 era
+  tip Clear the doorway first. Skip Tyranis if the room won't split.
+
+step The pendant for Dalinda
+  when complete 1439
+  zone Desolace
+  turnin 1439
+
+step Dalinda after Tyranis
+  when level>=35
+  when turnedin 1439
+  when zone "Desolace"
+  zone Desolace
+  tip Skip the escort unless the way back to the gate is still clear.
+  accept 1440
+
+step Out of the fortress with Dalinda
+  when level>=35
+  when onquest 1440
+  zone Desolace
+  complete 1440 @54.86,26.13 era -- Follow Dalinda out. If she dies, leave for the coast.
+
+step The tower if you still have Azore's request
+  when zone "Desolace"
+  when onquest 5741
+  when !complete 5741
+  zone Desolace
+  collect 15750 quest 5741.1 npc 13019 @55.17,30.15 era
+  tip Check the tower on your way west. If the seer is gone, keep going to the wreck.
+
+step The sceptre on the way to the coast
+  when zone "Desolace"
+  when complete 5741
+  zone Desolace
+  turnin 5741
+
+step Rackmore's log on the path to the naga
+  when onquest 1456
+  zone Desolace
+  accept 6161
+
+step Crabs at the wreck
+  when onquest 6161
+  zone Desolace
+  collect 15878 quest 6161.1 npc 11562 @31.40,27.86 era
+  tip Loot crawlers and pincers as you cross the beach. Leave the key if you reach the naga without it.
+
+step The naga near the beach
+  when onquest 6161
+  when has 15878
+  zone Desolace
+  loop
+  goto 35.16,27.79 era
+  goto 36.25,23.14 era
+  goto 36.48,20.40 era
+  collect 15881 quest 6161.2 npc 4711
+  tip Stick to the shore. Skip the second key if it hasn't dropped by the last group.
+
+step Sea witches on the northern coast
+  when onquest 1456
+  zone Desolace
+  loop
+  goto 34.97,16.77 era
+  goto 34.53,9.92 era
+  goto 30.70,10.98 era
+  collect 6245 quest 1456.1 npc 4719
+  tip Pull Sea Witches onto the beach. Avoid the Tidehunters. Skip the satchel at the end of the beach if it hasn't dropped.
+
+step Rackmore's treasure if the island is clear
+  when complete 6161
+  zone Desolace
+  turnin 6161
+  tip Approach the chest from the east. Wait for the Tidehunter to move away. Skip if the guards won't split.
+
+step The satchel for Kreldig
+  when complete 1456
+  zone Desolace
+  turnin 1456
+  accept 1457
+
+step The rescue report at Nijel's Point
+  when complete 1440
+  zone Desolace
+  turnin 1440
+
+step Back to the Salty Sailor Tavern
+  when zone "Desolace"
+  when bound "Booty Bay"
+  when has 6948
+  when !cooldown item 6948
+  zone Desolace
+  hearth "Booty Bay"
+
+step Flight to Ratchet if your hearthstone is cooling
+  when zone "Desolace"
+  zone Desolace
+  goto 64.67,10.44 "Nijel's Point flight master" era
+  fly "Ratchet"
+
+step The ship to the Salty Sailor Tavern
+  when zone "The Barrens"
+  zone The Barrens
+  goto 63.80,38.75 "Booty Bay boat" era
+  enter "Stranglethorn Vale"
+  goto 25.67,73.08 "Booty Bay landing" map 1434 era

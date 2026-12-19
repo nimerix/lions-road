@@ -1,22 +1,39 @@
 guide lions-road/alliance/human-solo/gurubashi
 title The Gurubashi ruins and Booty Bay
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 5
+version 6
 faction Alliance
 levels 39-40
 zone Stranglethorn Vale
 next lions-road/alliance/human-solo/booty-bay
 
-step Booty Bay docks
+step The cove report for Fleet Master Seahorn
+  when onquest 669
+  zone Stranglethorn Vale
   turnin 669
+
+step Booty Bay docks
+  accept 606
+  accept 595
+
+step Kebok after the Bloodscalps
+  when turnedin 189
+  zone Stranglethorn Vale
   accept 209
+
+step The mage's report
+  when onquest 603
+  zone Stranglethorn Vale
   turnin 603
   accept 610
-  accept 595
 
 step Duncan at the cove
   turnin 595
   accept 597
+
+step The blade in the cove
+  when onquest 610
+  zone Stranglethorn Vale
   collect 4027 quest 610.1
 
 step The Mistvale gorillas
@@ -37,6 +54,7 @@ step Fleet Master Seahorn and Deeg
   tip Save the pirate hunt for the trip to the Bloodsail charts after your mount decision.
 
 step Catelyn the Blade
+  when complete 610
   turnin 610
   accept 611
 
@@ -61,26 +79,92 @@ step Dizzy One-Eye on the way out of town
   accept 576
   tip Save the eye hunt for the Bloodsail charts.
 
+step Crank's mining contract
+  when turnedin 605
+  zone Stranglethorn Vale
+  accept 600
+
+step Krazek's regulator if you missed the first trip
+  when turnedin 1181
+  zone Stranglethorn Vale
+  accept 1182
+
 step The jungle stalkers
+  when onquest 196
   kill 687 x10 quest 196.1 @27.60,50.28 era
 
 step The mining camp
+  when onquest 600
   collect 3917 x10 quest 600.1
   tip Keep up to 20 Mageweave Cloth for Brother Lowley at Farholde Keep. The Skullsplitters and Bloodsail pirates also drop it.
 
-step Skullsplitter camps
-  tip The mystics and witch doctors can drop both fetishes and tusks.
+step Fetishes if you have the tablets report
+  when onquest 205
+  zone Stranglethorn Vale
   collect 2466 x4 quest 205.1
+  tip Loot the same mystics for both fetishes and tusks.
+
+step Skullsplitter camps
+  when onquest 209
+  zone Stranglethorn Vale
   collect 1524 x18 quest 209.1
+  tip Skip the remaining tusks if you finish the other camp objectives first.
 
 step Gazban at the Altar of the Tides
+  when onquest 611
   use 4027 quest 611.1 @24.96,23.58 era -- Use the blade at the underwater altar.
   collect 4034 quest 611.1
 
 step Nesingwary's expedition
+  when complete 196
   turnin 196
 
+step The last tiger contract
+  zone Stranglethorn Vale
+  when turnedin 187
+  accept 188
+
+step The next panther hunt
+  zone Stranglethorn Vale
+  when turnedin 191
+  accept 192
+
+step Sin'Dall west of the camp
+  when onquest 188
+  zone Stranglethorn Vale
+  collect 3879 quest 188.1 npc 729 @31.47,15.50 era
+  tip Check the hill once. If Sin'Dall is dead, keep going.
+
+step Cozzle at the lumber camp
+  when onquest 1182
+  zone Stranglethorn Vale
+  collect 5851 x1 -- Loot the key from Foreman Cozzle.
+  collect 5852 quest 1182.1
+  tip Pull the workers away from the building first. Open the footlocker with Cozzle's key.
+
+step Shadowmaws east of the lumber camp
+  when onquest 192
+  zone Stranglethorn Vale
+  kill 684 x10 quest 192.1 @48.69,22.22 era
+  tip Watch for stealthed panthers. Pull them away from the tigers.
+
+step The panther report
+  when complete 192
+  zone Stranglethorn Vale
+  turnin 192
+
+step Sin'Dall's paw
+  when complete 188
+  zone Stranglethorn Vale
+  turnin 188
+
+step The letter for Corporal Kaleb
+  when onquest 622
+  zone Stranglethorn Vale
+  turnin 622
+
 step The Rebel Camp
+  when complete 205
   turnin 205
   accept 95786
 
@@ -88,16 +172,31 @@ step Return to Booty Bay
   when !cooldown item 6948
   hearth "Booty Bay"
 
-step Baron Revilgaz and Kebok
+step The blade for the baron
+  when complete 611
+  zone Stranglethorn Vale
   turnin 611
+
+step Kebok at the inn
+  when complete 209
+  zone Stranglethorn Vale
   turnin 209
 
 step Krazek before going downstairs
   when level>=40
   accept 2864
 
+step The regulator for the baron
+  when complete 1182
+  zone Stranglethorn Vale
+  turnin 1182
+
 step Crank Fizzlebub
+  when complete 600
   turnin 600
+
+step The next contract
+  zone Stranglethorn Vale
   accept 621
 
 step Mistvale giblets if you still have Shaky's request

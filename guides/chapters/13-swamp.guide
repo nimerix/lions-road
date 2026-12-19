@@ -1,9 +1,9 @@
 guide lions-road/alliance/human-solo/swamp
-title Fallow Sanctuary and Nethergarde
+title The Harborage and Fallow Sanctuary
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 5
+version 6
 faction Alliance
-levels 37-38
+levels 34-40
 zone Duskwood
 next lions-road/alliance/human-solo/farholde
 
@@ -17,97 +17,213 @@ step The northern road
   enter "Swamp of Sorrows"
 
 step Watcher Biggs
+  when level>=34.9
   zone Swamp of Sorrows
   accept 1396
 
-step The western swamp
+step Crocolisks by the western road
+  when level>=34.9
+  when onquest 1396
   zone Swamp of Sorrows
-  kill 1084 x8 quest 1396.1
-  kill 858 x10 quest 1396.2
-  kill 767 x10 quest 1396.3
+  kill 1084 x8 quest 1396.1 @24.10,50.33 era
+  tip Work the pools near the road. At 34, take only young crocolisks. Stay clear of Molt Thorn.
+
+step The western swamp
+  when onquest 1396
+  when level>=35
+  zone Swamp of Sorrows
+  kill 767 x10 quest 1396.3 @23.06,42.36 era
+  kill 858 x10 quest 1396.2 @19.79,52.86 era
+  tip Work south through the trees to the road. Stay out of the water near Misty Valley. Avoid Molt Thorn.
 
 step Return to Biggs
+  when level>=35
+  when complete 1396
   zone Swamp of Sorrows
   turnin 1396
+
+step Biggs's lost caravan
+  when turnedin 1396
+  when level>=36
+  zone Swamp of Sorrows
   accept 1421
 
 step Father Tuttle
   zone Swamp of Sorrows
   accept 93585
+  tip Skip the escort if Tuttle is away. Keep to the road and avoid Molt Thorn.
 
 step The Harborage trail
+  when onquest 93585
+  zone Swamp of Sorrows
   complete 93585 @26.00,31.70 era -- Escort Father Tuttle north to the Harborage.
+  tip Keep to the road, avoid Molt Thorn and leave the Draenei Exiles alone at the Harborage.
+
+step Tuttle at the Harborage
+  when complete 93585
+  zone Swamp of Sorrows
+  turnin 93585
 
 step The Harborage
   zone Swamp of Sorrows
-  turnin 93585
+  accept 93430
+
+step Magtoor and Karana
+  when level>=35
+  zone Swamp of Sorrows
   accept 1389
   accept 93429
-  accept 93430
 
 step The lure among the Lost Ones
   along until lure
   collect 258530 quest 93430.1 npc 757 @48.66,30.44 era
 
 step Crystals and Lost Ones on the way to Noboru
+  when onquest 93429
+  when level>=35
   along until huts
   collect 6071 x6 quest 1389.1 @55.09,30.08 era
   kill 759 x10 quest 93429.1 @55.13,30.32 era
 
 step Noboru near Fallow Sanctuary
+  when level>=38
   zone Swamp of Sorrows
   collect 6196 x1
   accept 1392 item 6196
+  tip Take Noboru if he is on the path and the guards are clear. Skip the cudgel if he isn't there.
 
 step Clear a path to Galen
   label huts
+  when onquest 93429
+  when level>=35
   zone Swamp of Sorrows
-  kill 759 x10 quest 93429.1 @64.75,23.02 era
-  tip Work northeast through the huts. Hunters, muckdwellers, seers and riftseekers all count. Check the fishermen for Pelluk's lure.
+  kill 759 x10 quest 93429.1 @55.78,29.12 era
+  tip Stay along the first huts. Pull hunters and muckdwellers to the road. Leave the seers and riftseekers alone.
 
-step Last crystals and the caravan supplies
+step Crystals among the huts
+  when level>=35
+  when onquest 1389
   zone Swamp of Sorrows
-  collect 6071 x6 quest 1389.1 @65.37,20.35 era
-  collect 6170 quest 1421.1
+  collect 6071 x6 quest 1389.1 @55.73,28.94 era
+
+step The missing caravan supplies
+  when level>=36
+  when onquest 1421
+  zone Swamp of Sorrows
+  collect 6170 quest 1421.1 @64.46,18.30 era
+  tip Approach from the south. Skip the supplies and escort if the Lost One Chieftain is near the cage.
 
 step Galen Goodward
+  when level>=36
+  when complete 1421
   zone Swamp of Sorrows
   accept 1393
 
 step Galen's escape
+  when onquest 1393
+  when level>=36
   zone Swamp of Sorrows
   complete 1393 @53.08,29.55 era
+  tip Clear the first stretch before Galen sets off. If the escort fails, take the reagents back to Biggs.
+
+step Galen's strongbox
+  when complete 1393
+  zone Swamp of Sorrows
   turnin 1393
 
 step Lost One fishermen on the way back to the Harborage
   label lure
   zone Swamp of Sorrows
-  collect 258530 quest 93430.1 npc 757 @43.36,38.54 era
+  when onquest 93430
+  collect 258530 quest 93430.1 npc 757 @48.66,30.44 era
+  tip Take fishermen near the first pool. Leave the lure behind at the west bank. Avoid Molt Thorn.
+
+step Pelluk's lure
+  when complete 93430
+  zone Swamp of Sorrows
   turnin 93430
+
+step The crystals for Magtoor
+  when complete 1389
+  zone Swamp of Sorrows
   turnin 1389
+
+step Noboru's cudgel for Magtoor
+  when onquest 1392
+  zone Swamp of Sorrows
   turnin 1392
+
+step Karana at the Harborage
+  when complete 93429
+  zone Swamp of Sorrows
   turnin 93429
 
-step Watcher Biggs
+step Biggs if you reached 35 on the Harborage trail
+  when level>=35
+  when !turnedin 1396
+  when !onquest 1396
+  zone Swamp of Sorrows
+  accept 1396
+
+step Wildlife on the western road back to Biggs
+  when onquest 1396
+  when level>=35
+  when !complete 1396
+  zone Swamp of Sorrows
+  kill 767 x10 quest 1396.3 @23.06,42.36 era
+  kill 858 x10 quest 1396.2 @19.79,52.86 era
+  kill 1084 x8 quest 1396.1 @24.10,50.33 era
+  tip Take lone beasts from the road. Stay clear of Molt Thorn. Skip any unfinished hunt when you reach Biggs.
+
+step The wildlife report on the way south
+  when level>=35
+  when complete 1396
+  zone Swamp of Sorrows
+  turnin 1396
+
+step Biggs at the western camp
+  when complete 1421
   zone Swamp of Sorrows
   turnin 1421
+
+step Driftwood if you have outleveled the sanctuary
+  when level>=40
+  when turnedin 1421
+  zone Swamp of Sorrows
   accept 1398
 
-step The eastern shore
+step The northeastern shore
+  when level>=40
+  when onquest 1398
   zone Swamp of Sorrows
+  loop
+  goto 91.12,27.65 era
+  goto 91.94,31.94 era
   collect 6146 x8 quest 1398.1
+  tip Work along the waterline and avoid Gilmorian. Skip missing pieces if the banks are crowded.
 
-step Return to Biggs
+step Biggs with the driftwood
+  when complete 1398
   zone Swamp of Sorrows
   turnin 1398
   accept 1425
   accept 94929
 
+step The south road
+  zone Swamp of Sorrows
+  goto 33.83,66.07 "Road to the Blasted Lands" era
+  enter "Blasted Lands"
+
 step Nethergarde Keep
   zone Blasted Lands
-  goto 52.03,5.60 "Follow the south road into the Blasted Lands" era
-  turnin 1425
+  goto 52.03,5.60 "South road to Nethergarde" era
   getfp "Nethergarde Keep"
+  tip Stay on the road. Avoid the beasts on both sides.
+
+step The shipment for Lungertz
+  when onquest 1425
+  zone Blasted Lands
+  turnin 1425
 
 step The Lakeshire flight
   goto 65.49,24.43 "Nethergarde Keep flight master" era
