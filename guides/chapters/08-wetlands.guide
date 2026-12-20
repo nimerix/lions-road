@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/wetlands
 title Menethil, Astranaar and Raven Hill
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 11
+version 12
 faction Alliance
 levels 24-28
 zone Wetlands
@@ -1036,6 +1036,22 @@ step Last eggs on the approach to the peak
   collect 5570 x15 quest 1069.1 @48.11,44.44 era
   tip Break the sacs along the climb. Leave any missing eggs when the path turns north.
 
+step Any remaining bundles as the path turns north
+  when onquest 86574
+  when !complete 86574
+  when level<25.36
+  zone Stonetalon Mountains
+  collect 277917 x6 quest 86574.1 npc 4014 @42.88,38.49 era
+  tip Check the consorts on the way to the peak. Leave any missing supplies at the bend. Stay clear of Sorrow Wing.
+
+step Venom for Shindrell on the same ridge
+  when onquest 1134
+  when !complete 1134
+  when level<25.36
+  zone Stonetalon Mountains
+  collect 5808 x12 quest 1134.1 npc 4014 @42.88,38.49 era
+  tip The same Pridewings drop venom. Take what you find before the road turns north and leave any missing sacs behind.
+
 step Stonetalon Peak
   label peak
   when turnedin 1070
@@ -1902,7 +1918,7 @@ step Calor before the long walk west
   tip Save the dark runners for the way back at level 27.
 
 step Sirra’s request for the Raven Hill tome
-  when level<26.79
+  when level<26.72
   when !turnedin 96139
   when !onquest 96139
   zone Duskwood
@@ -1916,7 +1932,7 @@ step Jitters on the west road
   accept 163
 
 step Elaine’s delivery beside the town hall
-  when level<26.79
+  when level<26.72
   when !turnedin 164
   when !onquest 164
   zone Duskwood
@@ -1974,6 +1990,15 @@ step Jitters on the way through Raven Hill
   zone Duskwood
   turnin 163
   accept 5
+
+step Grant's mace on the river road
+  when onquest 79362
+  when !has 281146
+  when level<26.77
+  zone Duskwood
+  kill 202 x4 @14.53,47.91 era either
+  collect 281146 x1 anywhere either
+  tip Check the skeletons on the way to Sven. The healers in the cemetery can also drop the mace.
 
 step Sven on the river road
   when onquest 164
