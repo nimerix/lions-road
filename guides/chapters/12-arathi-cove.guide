@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/arathi-cove
 title The Southshore road and Witherbark Village
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 12
+version 13
 faction Alliance
 levels 34-36
 zone Stranglethorn Vale
@@ -368,6 +368,16 @@ step Menethil from Southshore
   goto 49.44,52.10 "Southshore flight master" era
   fly "Menethil Harbor"
 
+step Slim at the Menethil inn
+  when level<34.56
+  when level>=34
+  when turnedin 1248
+  when !turnedin 1249
+  zone Wetlands
+  accept 1249
+  kill 4962 quest 1249.1
+  tip Stop Slim before he reaches the road. Focus on him until he yields. If his friends overwhelm you, take the ship and try again on your next visit.
+
 step Slim if you're returning at 35
   when level>=35
   when turnedin 1248
@@ -685,6 +695,22 @@ step Sentry Point
   accept 1266
   tip Enter the tower. Take the next quest from Archmage Tervosh when he appears. If he leaves, speak to him in Theramore.
 
+step The path west of Sentry Point
+  when level>=34
+  when level<34.81
+  when onquest 1266
+  zone Dustwallow Marsh
+  kill 4346 x2 @57.29,37.75 era
+  tip Leave the tower by the road. Keep to the dry ground.
+
+step The marsh beside the bend
+  when level>=34
+  when level<34.81
+  when onquest 1266
+  zone Dustwallow Marsh
+  kill 4346 x2 @54.13,35.15 era
+  tip Stay on the road for Shady Rest if you missed the inn. Otherwise turn northwest toward Hendel.
+
 step The inn if you missed the western road
   when !turnedin 1284
   when !onquest 1284
@@ -714,9 +740,17 @@ step Mudcrush south of the village
   accept 1177 @35.15,38.26 era
   tip Approach from the road south of Brackenwall. Stay well south of the Horde guards. Take the road east before turning toward the manor.
 
+step The path up to the tower
+  when level>=34
+  when level<34.81
+  when onquest 1266
+  zone Dustwallow Marsh
+  kill 4346 @46.96,27.25 era
+  tip Leave a clear line back down the road. Look for the sentries before speaking to Hendel.
+
 step Hendel on the road to the manor
   when onquest 1266
-  when level>=35
+  when level>=34
   zone Dustwallow Marsh
   turnin 1266
 
@@ -724,17 +758,17 @@ step The sentries at the tower
   when turnedin 1266
   when !turnedin 1324
   when !onquest 1324
-  when level>=35
+  when level>=34
   zone Dustwallow Marsh
   accept 1324
-  tip Skip the challenge if the sentries are too close. There is a second visit later.
+  tip Keep a clear retreat along the road toward Sentry Point. Save the challenge for your next visit if the sentries are too close.
 
 step Subdue Hendel on the road to the manor
   when onquest 1324
-  when level>=35
+  when level>=34
   zone Dustwallow Marsh
   kill 4966 quest 1324.1 @45.24,24.65 era
-  tip Stop attacking when he yields. Speak to Tervosh here if he appears.
+  tip Focus on Hendel until he yields. Speak to Tervosh here if he appears. Skip this if you cannot handle the sentries.
 
 step The manor if you missed the loose dirt
   when !turnedin 1219
@@ -1179,6 +1213,14 @@ step The last rise above Witherbark Village
   kill 2565 x4 @56.93,61.97 era
   tip Keep south of the farm. Look for a clear way up to the witch doctors and avoid Nimar the Slayer.
 
+step The lower slope above the huts
+  when level>=34
+  when level<34.82
+  when onquest 691
+  zone Arathi Highlands
+  kill 2565 x3 @59.91,68.46 era
+  tip Take the spiders by the trail before pulling the witch doctors. Skip any that are down by the huts.
+
 step Witch doctors north of the huts
   when onquest 691
   zone Arathi Highlands
@@ -1200,6 +1242,15 @@ step Tusks on the way out
   zone Arathi Highlands
   collect 4503 x10 quest 691.1 npc 2554 @65.09,73.03 era
   tip Loot axe throwers on the way out. Stay clear of Nimar the Slayer and Zalas Witherbark. Skip the rest at the road.
+
+step The grass west of the village
+  when level>=34
+  when level<34.87
+  when complete 691
+  when !onquest 658
+  zone Arathi Highlands
+  kill 2565 x3 @56.87,67.51 era
+  tip Stay west of the huts on the return to the road. Skip any that are out of the way.
 
 step The path back to Refuge Pointe
   when level<34.99

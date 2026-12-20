@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/shendralas
 title Desolace and the pylons of Shen'dralas
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 9
+version 10
 faction Alliance
 levels 40-43
 zone Tanaris
@@ -166,15 +166,24 @@ step Hunters across the ridge
   when level<41
   when onquest 1466
   zone Desolace
-  collect 6250 x10 quest 1466.1 upto 5 npc 4681 @55.87,72.78 era
+  collect 6250 x10 quest 1466.1 upto 6 npc 4681 @55.87,72.78 era
   tip Head southeast across the ridge. Take hunters in the open and keep the portals to your right.
 
 step Sisters on the way down to the captains
   when level<41
   when onquest 1466
   zone Desolace
-  collect 6251 x10 quest 1466.2 upto 8 npc 4682 @54.15,78.22 era
+  collect 6251 x10 quest 1466.2 upto 9 npc 4682 @54.15,78.22 era
   tip Take sisters outside the ring. Pass the infernals on the east.
+
+step The way between the portals
+  when level<40.97
+  when level>=40
+  when onquest 1466
+  when !complete 1466
+  zone Desolace
+  kill 4668 x2 @53.49,78.35 era
+  tip Take the summoners along the pass. Keep clear of the portal itself.
 
 step Blood from the first captains
   when level<41
@@ -182,6 +191,15 @@ step Blood from the first captains
   zone Desolace
   collect 6252 x10 quest 1466.3 upto 4 npc 4680 @51.44,81.84 era
   tip Pull from the north. Skip the cluster near Des’Altek. Keep moving east even if you are short.
+
+step The bend east toward the tower
+  when level<40.97
+  when level>=40
+  when onquest 93465
+  when !complete 93465
+  zone Desolace
+  kill 4676 x2 @54.22,80.89 era
+  tip Take the open side below the portal. Turn east toward Gimashi.
 
 step The first captains on the way south
   when onquest 1466
@@ -216,8 +234,21 @@ step Ley hunters below the tower
   when onquest 93465
   when onquest 1466
   zone Desolace
-  collect 6250 x10 quest 1466.1 upto 8 npc 4685 @79.16,81.51 era
+  collect 6250 x10 quest 1466.1 npc 4685 @79.16,81.51 era
   tip Check the rim below the tower. Return west along the top of the valley.
+
+step Scorpashi venom above the valley
+  when level<41
+  when onquest 1459
+  when !has 6248 x3
+  zone Desolace
+  loop
+  goto 63.93,71.54 era
+  goto 62.12,75.61 era
+  goto 61.14,79.28 era
+  kill 4699 x3 either
+  collect 6248 x3 anywhere either
+  tip Work southwest along the rim. Leave at the last bend even if you’re short. Stay above the skeletons and away from the Magram Necrokhan.
 
 step The north path above the valley
   when level<41.26

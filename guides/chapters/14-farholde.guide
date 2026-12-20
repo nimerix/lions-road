@@ -4,13 +4,13 @@ levels 36-39
 zone Redridge Mountains
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 11
+version 12
 next lions-road/alliance/human-solo/gurubashi
 
 step Before the pass to Farholde
   zone Redridge Mountains
   level 36
-  tip The first stops are the farm and Southern Watch. Save the belfry and the den until 37. Start with the farm and Southern Watch.
+  tip The first stops are the farm and Southern Watch. Save the belfry and the den until 37.
 
 step The northern Redridge pass
   goto 46.74,14.82 "Pass to the Riverglades"
@@ -361,6 +361,14 @@ step Benjy on the way to the marsh
   zone Riverglades
   turnin 94617
 
+step The trail north from Benjy’s farm
+  when level>=37
+  when level<37.21
+  when turnedin 94617
+  zone Riverglades
+  kill 258331 x3 @56.96,73.62 live
+  tip Cut north through the fields. Pass the sentries on the open side.
+
 step Back to Terral's Watch
   when level>=37
   zone Riverglades
@@ -392,11 +400,35 @@ step Sleebo on the way north
   turnin 96063
   accept 96067
 
+step The flats above Terral’s Watch
+  when level>=37
+  when level<37.35
+  when onquest 96067
+  zone Riverglades
+  kill 263307 x3 @65.28,54.37 live
+  tip Use the east side of the flats. Pull the vipers clear of the hunting grounds.
+
+step The rise south of the machine
+  when level>=37
+  when level<37.36
+  when onquest 96067
+  zone Riverglades
+  kill 263343 x4 @67.03,51.16 live
+  tip Take the buzzards on the path. Skirt the camp and stay east of the poachers.
+
 step Sleebo's machine
   when onquest 96067
   zone Riverglades
   kill 263369 quest 96067.1 @68.25,48.68 live
   turnin 96067
+
+step The fork north of Sleebo’s machine
+  when level>=37
+  when level<37.39
+  when onquest 95064
+  zone Riverglades
+  kill 263348 x4 @67.10,45.73 live
+  tip Leave the machine to the north. Follow the tallstriders along the open edge of the camp.
 
 step The east road around Rog'mar
   when onquest 95064
@@ -464,6 +496,22 @@ step Drywhisker Gorge
   zone Arathi Highlands
   collect 4435 x12 quest 642.1 npc 2572 @78.48,34.46 era
   tip Stay south of Hammerfall and approach from the east side. Loot kobolds up the gorge and avoid Geomancer Flintdagger. Skip the shards if the cave is crowded.
+
+step The tunnel beyond the shards
+  when level>=37
+  when level<37.56
+  when complete 642
+  zone Arathi Highlands
+  kill 2574 x4 @84.58,31.43 era
+  tip Pull diggers back down the tunnel. Avoid Geomancer Flintdagger and keep a clear path out.
+
+step The last bend before the crystal
+  when level>=37
+  when level<37.56
+  when complete 642
+  zone Arathi Highlands
+  kill 2573 x2 @84.35,30.75 era
+  tip Draw the surveyors away from the crystal. Stay clear of Geomancer Flintdagger. Go straight to the crystal if the way is clear.
 
 step The shards at the back of the cave
   when level>=37

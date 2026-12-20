@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/swamp
 title The Harborage, Hammertoe and the Valley of Bones
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 10
+version 11
 faction Alliance
 levels 34-40
 zone Duskwood
@@ -119,6 +119,15 @@ step Clear a path to Galen
   zone Swamp of Sorrows
   kill 759 x10 quest 93429.1 @55.78,29.12 era
   tip Stay along the first huts. Pull hunters and muckdwellers to the road. Leave the seers and riftseekers alone.
+
+step The huts by the crystals
+  when level>=35
+  when level<35.26
+  when onquest 1389
+  when !complete 1389
+  zone Swamp of Sorrows
+  kill 760 x3 @57.70,29.92 era
+  tip Pull muckdwellers away from the crystals. Skip a hut if the seers are close.
 
 step Crystals among the huts
   when level>=35
@@ -476,6 +485,26 @@ step The west side of the Syndicate camp
   zone Alterac Mountains
   kill 2240 x4 @56.48,66.05 era
   tip Pull the footpads onto open ground. Avoid Jimmy the Bleeder and leave the papers if the camp will not split.
+
+step The approach to the table
+  when level>=35
+  when level<35.6
+  when onquest 603
+  when !turnedin 510
+  when !onquest 510
+  zone Alterac Mountains
+  kill 2241 x4 @58.35,67.71 era
+  tip Work in from the west. Pull one thief at a time and leave the camp if the patrol returns.
+
+step The wizard by the papers
+  when level>=35
+  when level<35.6
+  when onquest 603
+  when !turnedin 510
+  when !onquest 510
+  zone Alterac Mountains
+  kill 2319 @58.15,67.29 era
+  tip Break line of sight at a tent. Leave the papers if you cannot get the wizard alone.
 
 step The Syndicate Documents
   when onquest 603
@@ -1166,7 +1195,90 @@ step The ferry to the Eastern Kingdoms
   enter "Wetlands"
   goto 4.74,63.76 "Menethil landing" map 1437 era
 
+step A last hunt before Lakeshire
+  skipto directly when level>=36.4
+  skipto directly when level<36
+  skipto directly when !turnedin 187
+  skipto directly when !turnedin 191
+  skipto directly when turnedin 188
+  note "Finish the two contracts on the north bank if you still need them for Farholde."
+
+step The key on the way to the flight master
+  when zone "Stranglethorn Vale"
+  when onquest 603
+  zone Stranglethorn Vale
+  turnin 603
+
+step Darkshire from the Booty Bay docks
+  when zone "Stranglethorn Vale"
+  zone Stranglethorn Vale
+  goto 27.53,77.67 "Booty Bay flight master" era
+  fly "Darkshire"
+
+step Darkshire after the ferry
+  when zone "Wetlands"
+  zone Wetlands
+  goto 9.52,59.66 "Menethil flight master" era
+  fly "Darkshire"
+
+step The river from the Darkshire road
+  zone Duskwood
+  goto 44.50,87.51 "Road to Stranglethorn Vale" era
+  enter "Stranglethorn Vale"
+
+step The last tiger contract at the river
+  when level>=36
+  when level<38
+  zone Stranglethorn Vale
+  when turnedin 187
+  when !turnedin 188
+  accept 188
+
+step Shadowmaws on the far bank
+  when level>=36
+  when level<38
+  zone Stranglethorn Vale
+  when turnedin 191
+  when !turnedin 192
+  accept 192
+
+step The hill west of the expedition
+  when level>=36
+  when level<38
+  when onquest 188
+  zone Stranglethorn Vale
+  collect 3879 quest 188.1 npc 729 @31.47,15.50 era
+  tip Check the hill once. If Sin'Dall is dead, keep going.
+
+step The eastern edge of the lumber camp
+  when level>=36
+  when level<38
+  when onquest 192
+  zone Stranglethorn Vale
+  kill 684 x10 quest 192.1 @48.69,22.22 era
+  tip Watch for stealthed panthers. Pull them away from the tigers.
+
+step Back to Sir Erlgadin
+  when level>=36
+  when level<38
+  when complete 192
+  zone Stranglethorn Vale
+  turnin 192
+
+step Back to Ajeck
+  when level>=36
+  when level<38
+  when complete 188
+  zone Stranglethorn Vale
+  turnin 188
+
+step Back to the road for Lakeshire
+  zone Stranglethorn Vale
+  goto 40.81,4.19 "Road to Duskwood" era
+  enter "Duskwood"
+
 step Lakeshire from Menethil
+  label directly
   when zone "Wetlands"
   zone Wetlands
   goto 9.52,59.66 "Menethil flight master" era
@@ -1194,8 +1306,8 @@ step Lakeshire from Booty Bay
   goto 27.53,77.67 "Booty Bay flight master" era
   fly "Lakeshire"
 
-step Lakeshire from Darkshire if you're ahead
-  when level>=38
+step Lakeshire from Darkshire
+  when zone "Duskwood"
   when level<40
   zone Duskwood
   goto 77.59,44.38 "Darkshire flight master" era

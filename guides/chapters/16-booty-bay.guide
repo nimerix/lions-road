@@ -4,7 +4,7 @@ levels 40-42
 zone Stranglethorn Vale
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 10
+version 11
 next lions-road/alliance/human-solo/steamwheedle
 
 step Booty Bay before the riding trip
@@ -810,6 +810,16 @@ step The satchel in Wildhammer Keep
   collect 279171 quest 86615.1 @13.53,42.59 map 1425 era
   turnin 86615
 
+step Talonaxe’s search at the aviary
+  when level>=40
+  when level<40.22
+  when onquest 2880
+  when !turnedin 2988
+  when !onquest 2988
+  zone The Hinterlands
+  accept 2988
+  tip Check the two cages beside the necklace hunt. Leave the eastern village for the next visit.
+
 step Gryphon eggs below the peak
   when onquest 86620
   zone The Hinterlands
@@ -821,6 +831,33 @@ step Witherbark scalpers at the first village
   zone The Hinterlands
   collect 9259 x5 quest 2880.1 npc 2649 @23.02,57.88 era
   tip Pull scalpers and zealots to the north as you cross the edge of the camp. Leave missing necklaces for the trip to the cages.
+
+step The slope below the first cages
+  when level>=40
+  when level<40.27
+  when onquest 2988
+  when complete 2880
+  zone The Hinterlands
+  kill 2650 x3 @21.79,56.70 era
+  tip Approach from the west. Draw the zealots out of the village.
+
+step The steps at the Witherbark huts
+  when level>=40
+  when level<40.27
+  when onquest 2988
+  when complete 2880
+  zone The Hinterlands
+  kill 2649 x3 @23.02,57.88 era
+  kill 2650 x2 @22.82,58.34 era
+  tip Clear the steps one troll at a time. Go straight to the cages if the steps are clear.
+
+step Both cages in the first village
+  when level>=40
+  when onquest 2988
+  zone The Hinterlands
+  interact 144066 quest 2988.1 @23.28,58.81 era
+  interact 144067 quest 2988.2 @23.13,58.82 era
+  tip Check both cages together. Head back to Aerie Peak. Save the third cage for the return trip.
 
 step The necklaces for Fraggar
   when !turnedin 2880

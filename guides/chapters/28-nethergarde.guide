@@ -4,7 +4,7 @@ levels 48-50
 zone Felwood
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 8
+version 9
 next lions-road/alliance/human-solo/fledglings
 
 step Back to the Eastern Kingdoms
@@ -73,6 +73,17 @@ step Aerie Peak to Stormwind
   zone The Hinterlands
   goto 11.11,46.09 "Aerie Peak flight master" era
   fly "Stormwind"
+
+step Shaw's assignment before the return to Theramore
+  when !zone "Stormwind City"
+  when level>=48
+  when !onquest 95194,95196,95198
+  when !turnedin 95194
+  when !turnedin 95196
+  when !turnedin 95198
+  skipto city when level>=48
+  zone Stranglethorn Vale
+  note "Stop in Stormwind for Shaw's assignment. You will pass through Theramore on the next crossing."
 
 step The flight out of Booty Bay
   when !zone "Stormwind City"

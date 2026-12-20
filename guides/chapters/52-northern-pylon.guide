@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/northern-pylon
 title The northern pylon and the tar pits
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 2
+version 3
 faction Alliance
 levels 50-52
 zone The Barrens
@@ -103,21 +103,6 @@ step The fork in the river
   kill 6506 x4 @60.88,73.44 era
   tip Follow the water to the first adult herd. Pull the runners back to the river.
 
-step The bank east of the first herd
-  when level>=50
-  when level<51.64
-  when onquest 87492,4289
-  zone Un'Goro Crater
-  kill 6505 x4 @59.16,74.72 era
-  tip Stay on the open bank. Let devilsaurs pass before moving on.
-
-step The pools by the plant line
-  when level<51.48
-  when onquest 4289
-  zone Un'Goro Crater
-  kill 6506 x4 @64.06,72.12 era
-  tip Skirt the shallow water and head west. Watch the river for devilsaurs.
-
 step The first herd in the southern water
   when onquest 3882
   when !complete 3882
@@ -136,66 +121,37 @@ step Scales from the second herd
   collect 11830 x8 anywhere either
   tip Take the scales while looking for bones. Leave the oozes alone.
 
-step The hunters at the southern fork
-  when level<51.52
-  when onquest 4289
+step The first scales below Fire Plume Ridge
+  when onquest 4503
+  when !has 11830 x3
   zone Un'Goro Crater
-  kill 9163 x4 @56.27,72.51 era
-  tip Follow the river west toward the crossing and leave the oozes to the south.
+  kill 9163 x4 @54.29,63.88 era either
+  collect 11830 x3 anywhere either
+  tip Follow the bank northwest. Take bones and scales together. Stay clear of the ridge.
 
-step The bank below the volcano
-  when level<51.52
-  when onquest 4289
+step Diemetradons on the inside bend
+  when onquest 3882
+  when !has 11114 x8
   zone Un'Goro Crater
-  kill 6510 x6 @52.76,64.45 era
-  tip Stay on the north side of the water. Leave the fire elementals up the hill.
+  kill 9163 x2 @58.58,56.94 era either
+  collect 11114 x8 anywhere either
+  tip Follow the river north for bones. Watch for devilsaurs.
 
-step The flayers near the crossing
-  when level>=50
-  when level<51.64
-  when onquest 87492,4289
+step The bend below the eastern trail
+  when onquest 4503
+  when !has 11830 x6
   zone Un'Goro Crater
-  kill 6510 x5 @54.83,72.41 era
-  tip Work back toward the east fork. Do not ride up onto Fire Plume Ridge.
+  kill 9163 x3 @60.25,48.94 era either
+  collect 11830 x6 anywhere either
+  tip Turn north along the channel. Stop at the next fork even if the scales did not drop.
 
-step The crossing north of the raft
-  when level>=50
-  when level<51.64
-  when onquest 87492,4289
+step The stream north of the fork
+  when onquest 4503
+  when !has 11830 x8
   zone Un'Goro Crater
-  kill 6505 x5 @60.68,69.72 era
-  tip Head back to the eastern river. Pass north of the raft and follow the water.
-
-step The path to the bend
-  when level>=50
-  when level<51.64
-  when onquest 87492,4289
-  zone Un'Goro Crater
-  kill 6506 x5 @64.47,63.96 era
-  tip Keep to the inside of the river bend to avoid the venomhides.
-
-step Hunters by the old carcass
-  when level>=50
-  when level<51.64
-  when onquest 87492,4289
-  zone Un'Goro Crater
-  kill 6507 x5 @64.29,58.65 era
-  tip Keep the carcass to the east and stay below the cliff. Leave any busy camp behind.
-
-step Hunters on the inside bank
-  when level<51.6
-  when onquest 4289
-  zone Un'Goro Crater
-  kill 6507 x4 @67.52,50.53 era
-  tip Take the inside of the river bend. Stay west of the walking stone figures.
-
-step The northward channel
-  when level>=50
-  when level<51.64
-  when onquest 87492,4289
-  zone Un'Goro Crater
-  kill 6507 x5 @66.56,48.08 era
-  tip Keep following the river until you see the abandoned tents. Stay west of the guardians.
+  kill 9163 x2 @58.32,46.28 era either
+  collect 11830 x8 anywhere either
+  tip Look for the last adults in the water. Continue toward the tar pits.
 
 step The shallow pools above the tents
   when level>=50

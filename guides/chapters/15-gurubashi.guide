@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/gurubashi
 title From the cape to Sunnyglade and the raceway
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 10
+version 11
 faction Alliance
 levels 37-40
 zone Stranglethorn Vale
@@ -295,6 +295,14 @@ step Oil drums by the lumber mill
   along until oil
   collect 277986 x4 quest 97420.1 @42.33,18.46 era
 
+step The guards at the workshop
+  when level>=37
+  when level<37.74
+  when onquest 1182
+  zone Stranglethorn Vale
+  kill 1096 x4 @42.66,18.34 era
+  tip Pull the geologists out first. Wait until Cozzle is alone before going for the key.
+
 step Foreman Cozzle's key
   when onquest 1182
   zone Stranglethorn Vale
@@ -448,6 +456,14 @@ step Rigglefuzz beside Martek
   zone Badlands
   accept 703
 
+step The ravine east of Rigglefuzz
+  when level>=37
+  when level<37.86
+  when onquest 703
+  zone Badlands
+  kill 2732 x3 @44.47,47.64 era
+  tip Watch for prowling cats. Follow the north wall toward the dust bowl and stay clear of the Siege Golem.
+
 step Starving buzzards east of Martek
   label wings
   when onquest 703
@@ -472,6 +488,22 @@ step Rock fragments on the western hills
   zone Badlands
   along until slabs
   collect 7848 x5 quest 2500.3 npc 2735 @21.20,45.88 era
+
+step The northern rim on the way to Lotwil
+  when level>=37
+  when level<37.92
+  when !turnedin 710
+  zone Badlands
+  kill 2731 x4 @42.86,40.23 era
+  tip Stay north of the basin and out of the path of the Siege Golem. Pull from open ground.
+
+step The ridge between the camps
+  when level>=37
+  when level<37.96
+  when !turnedin 710
+  zone Badlands
+  kill 2731 x3 @33.59,40.94 era
+  tip Follow the road toward Lotwil. Watch for prowling cats. Pass wide of the Siege Golem.
 
 step Lotwil on the west road
   label west
@@ -1086,10 +1118,9 @@ step Booty Bay from Refuge Pointe
 
 step The Ratchet ship for the raceway
   skipto foothillroute when !onquest 1111,1112,1117,1137,1183,1186,1190,1194
-  skipto foothillroute when !taxi "Gadgetzan"
   skipto foothillroute when level>=39.53
   zone Stranglethorn Vale
-  note "Cross to Ratchet. Take the flight to Gadgetzan and head straight north through the pass."
+  note "Cross to Ratchet. If you know Gadgetzan, fly there and head north through the pass. Otherwise take the Great Lift and pick up the flight path after the raceway."
   goto 25.67,73.08 "Ratchet boat" era r 25
   enter "The Barrens"
   goto 63.80,38.75 "Ratchet landing" map 1413 era
@@ -1106,12 +1137,26 @@ step Dizzywig on the docks
   turnin 1111
   accept 1112
 
+step The Ratchet flight path before heading south
+  when !taxi "Ratchet"
+  zone The Barrens
+  getfp "Ratchet"
+
+step The Great Lift if you missed Gadgetzan
+  when !taxi "Gadgetzan"
+  zone The Barrens
+  note "Take the road south. Stay east of the Crossroads and Camp Taurajo. Ride the Great Lift without attacking the guards. At the bottom, follow the canyon east to the raceway."
+  goto 44.15,91.23 "Great Lift" era
+  enter "Thousand Needles"
+
 step Gadgetzan from the Ratchet docks
+  when taxi "Gadgetzan"
   zone The Barrens
   goto 63.12,37.11 "Ratchet flight master" era
   fly "Gadgetzan"
 
 step Through the pass to Mirage Raceway
+  when taxi "Gadgetzan"
   zone Tanaris
   goto 50.68,24.29 "Thousand Needles pass" era
   enter "Thousand Needles"
@@ -1176,6 +1221,11 @@ step The southern pass back to Gadgetzan
   zone Thousand Needles
   goto 74.24,93.62 "Tanaris pass" era
   enter "Tanaris"
+
+step The Gadgetzan flight path after the race
+  when !taxi "Gadgetzan"
+  zone Tanaris
+  getfp "Gadgetzan"
 
 step From the flats to the marsh
   zone Tanaris
@@ -1984,6 +2034,24 @@ step Paletusks above the west bank
   zone Riverglades
   collect 268632 x15 quest 95261.1 npc 255851 @71.71,50.96 live
   tip Follow the beasts toward the keep. Keep the entrails for your next trip to Argo. Skip any missing ones at the crossing.
+
+step The rise west of the paletusks
+  when level>=39
+  when level<39.96
+  when onquest 95261
+  when complete 600
+  zone Riverglades
+  kill 263343 x3 @71.14,50.08 live
+  tip Stay on the high side of the bank. Work west along the trail to Farholde.
+
+step The trail toward Terral’s Watch
+  when level>=39
+  when level<39.96
+  when onquest 95261
+  when complete 600
+  zone Riverglades
+  kill 263348 x3 @68.69,49.88 live
+  tip Cross the flats toward the watch and continue to the keep. Leave the animals if the path is clear.
 
 step The water for Sister Rowland
   when complete 96084

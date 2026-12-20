@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/eldarath
 title The Shattered Strand and Eldarath
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 2
+version 3
 faction Alliance
 levels 49-51
 zone Un'Goro Crater
@@ -74,7 +74,7 @@ step The missing scout
   when !onquest 88821
   zone Azshara
   accept 88821
-  tip Look for Saria on the far side of the ruins. The Ravencrest order comes on a later visit.
+  tip Follow the stream east. Stay below the southern wall of Eldarath and take the shore north to Saria. Save the ruins for the return trip.
 
 step Relics on the way to Saria
   when onquest 88809
@@ -82,65 +82,6 @@ step Relics on the way to Saria
   zone Azshara
   along until stones
   collect 280608 x12 quest 88809.1 npc 6194 @39.76,58.60 era
-
-step The first rise east of Talrendis
-  when level>=49
-  when level<50.55
-  when onquest 88809,88821
-  zone Azshara
-  kill 6375 x5 @17.98,61.85 era
-  tip Head east from the bridge. Pull from the road and stay south of the satyrs.
-
-step Hippogryphs at the bend
-  when level<50.5
-  when onquest 88809,88821
-  zone Azshara
-  kill 6375 x5 @19.91,58.10 era
-  tip Turn east before the climb to the satyr camp. Stay on this side of the ridge.
-
-step The lower trail through the warriors
-  when level<50.52
-  when onquest 88809,88821
-  zone Azshara
-  kill 6190 x5 @25.60,54.93 era
-  tip Stay on the edge of the stream. Take the warriors on dry ground, away from the screamers.
-
-step The stream below Talrendis
-  when level<50.55
-  when onquest 88809,88821
-  zone Azshara
-  kill 6190 x6 @25.85,61.60 era
-  tip Pass east of the satyrs and follow the stream toward Eldarath. Stay south of the furbolgs.
-
-step The south bank on the way to Eldarath
-  when level<50.55
-  when onquest 88809,88821
-  zone Azshara
-  kill 6193 x6 @27.68,59.79 era
-  tip Head east to the south side of the ruins. Watch for runners.
-
-step Warriors before the broken wall
-  when level>=49
-  when level<50.55
-  when onquest 88809,88821
-  zone Azshara
-  kill 6190 x4 @31.92,59.18 era
-  tip Follow the south side of the stream. Leave the ruins to the north.
-
-step Screamers along the stream
-  when level>=49
-  when level<50.55
-  when onquest 88809,88821
-  zone Azshara
-  kill 6193 x4 @31.55,55.99 era
-  tip Take the last bend before the wall. Pull runners back across the water.
-
-step The crossing near the first ruins
-  when level<50.54
-  when onquest 88809,88821
-  zone Azshara
-  kill 6193 x4 @29.76,52.96 era
-  tip Cross toward the wall where the ground opens up. Keep the ruins to the east.
 
 step Serpent guards below the ruins
   when level<50.55
@@ -170,7 +111,7 @@ step Myrmidons above the southern shore
   tip Take the slope east to the beach. Pull the myrmidons uphill away from the water.
 
 step The south end of the beach
-  when level<50.55
+  when level<50
   when onquest 88809
   when !has 280608 x12
   zone Azshara
@@ -180,28 +121,14 @@ step The south end of the beach
 
 step The first rocks along the beach
   when level>=49
-  when level<50.55
+  when level<50
   when onquest 88809,88821
   zone Azshara
   kill 247470 x5 @48.04,59.99 era
   tip Work around the rocks toward the narrow stretch of beach. Avoid the sirens on the terraces.
 
-step Burrowers on the rocky bank
-  when level<50.55
-  when onquest 88809,88821
-  zone Azshara
-  kill 247470 x6 @43.84,53.15 era
-  tip Stay below the ruins. Work north along the edge of the slope.
-
-step The shallow inlet below the terraces
-  when level<50.55
-  when onquest 88809,88821
-  zone Azshara
-  kill 6196 x5 @45.47,54.03 era
-  tip Take the myrmidons on the sheltered side. Loot the relics and follow the beach north.
-
 step Myrmidons by the waterline
-  when level<50.55
+  when level<50
   when onquest 88809
   when !has 280608 x12
   zone Azshara
@@ -209,36 +136,14 @@ step Myrmidons by the waterline
   collect 280608 x12 anywhere either
   tip Follow the beach toward the camp. Take a single myrmidon at a time.
 
-step The rocks below the upper path
-  when level<50.55
-  when onquest 88809,88821
-  zone Azshara
-  kill 247470 x7 @44.85,47.32 era
-  tip Keep north past the rocks. Give any sirens on the slope room.
-
-step The curve above the beach
-  when level<50.55
-  when onquest 88809,88821
-  zone Azshara
-  kill 6196 x5 @46.69,44.09 era
-  tip Pull south from the water. Cross east when you see the camp.
-
 step The north end of the beach
-  when level<50.55
+  when level<50
   when onquest 88809
   when !has 280608 x12
   zone Azshara
   kill 6196 x5 @49.36,43.68 era either
   collect 280608 x12 anywhere either
   tip Keep to the beach. Approach the camp from the water.
-
-step The turn above the strand
-  when level>=49
-  when level<50.55
-  when onquest 88809,88821
-  zone Azshara
-  kill 247470 x5 @46.32,44.88 era
-  tip Follow the rocks out toward the camp. Pull up the slope, away from the water.
 
 step Saria above the Shattered Strand
   when onquest 88821
@@ -326,7 +231,7 @@ step Lady Sesspira’s key
   when !has 238345
   zone Azshara
   collect 238345 npc 239942 @37.50,51.02 era
-  tip Check the north side of the ruins. Pull her away from the sirens. If another player got her, keep going and check back by the hoard.
+  tip Sesspira is 52. Check the north side and pull her away from the sirens. If she is down or you can’t pull her alone, leave the hoard for now.
 
 step The Beth’Amara rubbing
   when level>=50
@@ -375,7 +280,7 @@ step Lord Sarthiss in the southern ruins
   when onquest 88809
   zone Azshara
   collect 280610 quest 88809.2 npc 239939 @36.57,57.11 era
-  tip Check the chambers on the southwest side. Clear space for a single pull. Skip this pass if he is gone.
+  tip Sarthiss is 52. Pull him out of the southwest chambers. Skip him if the guards are too close or he is down.
 
 step Relics on the way out of the ruins
   when level>=50

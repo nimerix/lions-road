@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/dunemaul-return
 title Dunemaul and the road to Southshore
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 2
+version 3
 faction Alliance
 levels 47-48
 zone Feralas
@@ -32,7 +32,7 @@ step Marin and the dew collectors
   when !onquest 2605
   zone Tanaris
   accept 2605
-  tip Save this for the rootshapers on the survey trip. Return to Gadgetzan from the compound.
+  tip Check the outside of the valley after the compound. Save the rootshapers for the survey trip.
 
 step Angelas’s report for Marvon
   when onquest 3445
@@ -111,7 +111,17 @@ step A clear cave at 47
   kill 12046 quest 5863.3 @41.39,57.72 era
   tip Wait for the patrol to leave the entrance. Pull Gor’marok out of the cave. If he has company, leave him until the survey trip.
 
+step The western edge of Thistleshrub Valley
+  when level>=47
+  when onquest 2605
+  when !complete 2605
+  zone Tanaris
+  kill 5481 x8 @28.97,67.51 era either
+  collect 8428 quest 2605.1 npc 5481 @28.97,67.51 era either
+  tip Go west from the compound. Pull lone dew collectors from the edge and leave the rootshapers alone. Stop at the first gland or the end of the pass. If you miss it, carry on to Gadgetzan.
+
 step The north exit from the compound
+  when !onquest 2605
   when level<48
   when complete 5863
   zone Tanaris

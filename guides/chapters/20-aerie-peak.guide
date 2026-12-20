@@ -4,7 +4,7 @@ levels 41-44
 zone Loch Modan
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 11
+version 12
 next lions-road/alliance/human-solo/feralas
 
 step The report from Agmond’s End
@@ -201,21 +201,12 @@ step Witherbark scalpers at the first village
   collect 9259 x5 quest 2880.1 npc 2649 @23.02,57.88 era
   tip Pull scalpers and zealots to the north as you cross the edge of the camp. Leave missing necklaces for the trip to the cages.
 
-step The path to the first cages
-  when level<42.84
-  when onquest 2988
-  when turnedin 2880
-  zone The Hinterlands
-  kill 2649 x6 @23.02,57.88 era
-  kill 2650 x4 @23.28,58.81 era
-  tip Clear the steps up to the cages. Keep the zealots out of the huts and stop when you can check both.
-
 step The cages by the first huts
   when onquest 2988
   zone The Hinterlands
   interact 144066 quest 2988.1 @23.28,58.81 era
   interact 144067 quest 2988.2 @23.13,58.82 era
-  tip The cages stand side by side. Check both before turning east.
+  tip If you checked both cages on the necklace trip, go straight to the third. Otherwise pull scalpers and zealots away from the steps and check both cages together.
 
 step The western approach to the third cage
   when level<42.84

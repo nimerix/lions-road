@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/rebel-camp
 title The northern river and Booty Bay
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 11
+version 12
 faction Alliance
 levels 34-35
 zone Stranglethorn Vale
@@ -299,6 +299,30 @@ step Brother Nimetz if you already have all four tablets
   collect 2007 x1 anywhere optional
   collect 2008 x1 anywhere optional
   turnin 207
+
+step The river below the tents
+  when level>=34
+  when level<34.20
+  when onquest 195
+  zone Stranglethorn Vale
+  kill 1150 x2 @34.58,10.46 era
+  tip Cross on the south side of the camp. Stay on this bank if the river is clear.
+
+step The path up from the ford
+  when level>=34
+  when level<34.20
+  when onquest 195
+  zone Stranglethorn Vale
+  kill 681 x4 @35.07,12.11 era
+  tip Head south toward the raptors. Take the young tigers along the path and leave the ridge alone.
+
+step The panthers at the bend
+  when level>=34
+  when level<34.20
+  when onquest 195
+  zone Stranglethorn Vale
+  kill 683 x2 @35.03,14.16 era
+  tip Check the brush on the way to the gorillas. Keep moving if the path is clear.
 
 step The south bank below camp
   when level<34.39
