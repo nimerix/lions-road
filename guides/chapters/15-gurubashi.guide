@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/gurubashi
 title From the cape to Sunnyglade and the raceway
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 9
+version 10
 faction Alliance
 levels 37-40
 zone Stranglethorn Vale
@@ -689,8 +689,19 @@ step Farholde from the highlands
   skipto homestretch when level<38
   skipto homestretch when turnedin 94886
   skipto homestretch when level>=40
+  when zone "Arathi Highlands"
+  zone Arathi Highlands
+  goto 45.79,46.13 "Refuge Pointe flight master" era
   fly "Farholde Keep"
-  note "Use the flight master at Refuge Pointe or Thelsamar."
+
+step Farholde if you stayed at Thelsamar
+  skipto homestretch when level<38
+  skipto homestretch when turnedin 94886
+  skipto homestretch when level>=40
+  when zone "Loch Modan"
+  zone Loch Modan
+  goto 33.94,50.79 "Thelsamar flight master" era
+  fly "Farholde Keep"
 
 step Before the Sunnyglade ruins
   when level<38
@@ -1373,7 +1384,7 @@ step Angus Stern in the Mage Quarter
   accept 212
 
 step Back to the bay with the cooking order
-  when turnedin 537
+  when zone "Stormwind City"
   zone Stormwind City
   goto 66.30,62.67 "Stormwind flight master" era
   fly "Booty Bay"

@@ -4,7 +4,7 @@ levels 43-45
 zone Tanaris
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 8
+version 9
 next lions-road/alliance/human-solo/woodpaw
 
 step The northern wells if this is your first visit
@@ -618,8 +618,17 @@ step The flight south for the cargo
   zone Riverglades
   vendor nearest
 
-step The flight to Booty Bay
+step Booty Bay from Stormwind after Abigail
   label bay
+  when zone "Stormwind City"
+  zone Stormwind City
+  goto 66.30,62.67 "Stormwind flight master" era
+  fly "Booty Bay"
+
+step The cargo flight from Farholde Keep
+  when zone "Riverglades"
+  zone Riverglades
+  goto 60.59,81.57 "Farholde Keep flight master" live
   fly "Booty Bay"
 
 step MacKinley's cargo

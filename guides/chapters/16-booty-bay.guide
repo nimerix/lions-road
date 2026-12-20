@@ -4,7 +4,7 @@ levels 40-42
 zone Stranglethorn Vale
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 9
+version 10
 next lions-road/alliance/human-solo/steamwheedle
 
 step Booty Bay before the riding trip
@@ -644,11 +644,16 @@ step The skeleton on the north edge of Agmond's End
   accept 739
   tip Stay north of the tents while you take the order for Murdaloc.
 
-step Flakes and artifacts through Agmond's End
-  when onquest 97617,1108
+step Indurium while clearing the tents
+  when onquest 1108
   zone Badlands
   along until mattock
   collect 5797 x10 quest 1108.1 npc 2893 @50.93,67.70 era
+
+step Artifacts on the way to the mattock
+  when onquest 97617
+  zone Badlands
+  along until mattock
   collect 278402 x8 quest 97617.1 npc 2893 @50.93,67.70 era
 
 step Shamans guarding Murdaloc
@@ -905,11 +910,20 @@ step Wood bundles at the logging camp
   collect 271877 x10 quest 96009.1 @37.46,61.26 live
   tip Head north from the camp toward the ruins. Leave any missing bundles for the next visit.
 
-step Twilight cultists on the way into Sunnyglade
+step Pages on the way into Sunnyglade
+  when onquest 94879
   along until ruins
   collect 266424 x5 quest 94879.1 @48.12,47.25 live
+
+step Twilight cultists on the way into Sunnyglade
+  when onquest 94877
+  along until ruins
   kill 254560 x8 quest 94877.2 @48.30,44.69 live
   kill 256798 x8 quest 94877.3 @47.58,45.77 live
+
+step Charms from the same cultists
+  when onquest 94881
+  along until ruins
   collect 266425 x25 quest 94881.1 npc 256798 @43.90,49.02 live
 
 step Fuzzle on the edge of Sunnyglade

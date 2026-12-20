@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/thandol
 title The Thandol Span and Southshore
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 12
+version 13
 faction Alliance
 levels 27-30
 zone Wetlands
@@ -10,6 +10,7 @@ next lions-road/alliance/human-solo/raceway
 # Characters already on the north road when the route changed may have missed
 # both forest hubs. End the visit once and never reopen it on the way back.
 step The Auberdine ship if you missed Ashenvale
+  label forestship
   when level<28.55
   when !turnedin 95737
   when !turnedin 1010
@@ -23,7 +24,7 @@ step The Auberdine ship if you missed Ashenvale
   goto 32.34,44.13 "Auberdine landing" map 1439 era
 
 step Auberdine for the forest road
-  when level<28.55
+  when done forestship
   when !turnedin 95737
   when !turnedin 1010
   when !turnedin 1034
@@ -33,7 +34,7 @@ step Auberdine for the forest road
   getfp "Auberdine"
 
 step The road to Maestra's Post
-  when level<28.55
+  when done forestship
   when !turnedin 95737
   when !turnedin 1010
   when !turnedin 1034
@@ -45,7 +46,7 @@ step The road to Maestra's Post
 
 step Orendil if you missed Ashenvale
   label missedforest
-  when level<28.55
+  when done forestship
   when !turnedin 95737
   when !turnedin 1010
   when !turnedin 1034

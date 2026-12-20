@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/redridge
 title The lighthouse and the road to Astranaar
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 8
+version 9
 faction Alliance
 levels 17-22
 zone Redridge Mountains
@@ -1072,12 +1072,14 @@ step The eastbound flight from Stormwind
   when onquest 1076
   when turnedin 1075
   zone Stormwind City
+  goto 66.30,62.67 "Stormwind flight master" era
   fly "Lakeshire"
 
 step Flight from Booty Bay if your hearthstone is cooling
   when zone "Stranglethorn Vale"
   when cooldown item 6948
   zone Stranglethorn Vale
+  goto 27.53,77.67 "Booty Bay flight master" era
   fly "Lakeshire"
 
 step Hearth to Lakeshire
@@ -1136,6 +1138,7 @@ step Whelp scales around the lake
   collect 1221 x6 quest 122.1
 
 step Axes on the road to Alther's Mill
+  when onquest 20
   along until axes
   collect 3014 x10 quest 20.1 npc 440 @35.08,40.68 live
 
@@ -1147,6 +1150,7 @@ step Outrunners by the road to the mill
   tip Take the outrunners mixed in with the grunts. Loot their axes and head to the mill as soon as the road is clear.
 
 step The mill clearing
+  when onquest 98386
   kill 505 x12 quest 98386.1
   interact 673101 quest 98386.2
 
@@ -1157,9 +1161,11 @@ step The lockbox at Alther's Mill
   task "Train Lockpicking on the practice chests around the mill." optional
 
 step East of Stonewatch
+  when onquest 91
   collect 1075 x10 quest 91.1 npc 434 -- Work the lower camps and leave Stonewatch Keep to the elites.
 
 step The Blackrock camp southeast of Stonewatch
+  when onquest 98387
   collect 280841 x8 quest 98387.1
   collect 280839 x10 quest 98387.2
   tip Work south through the tents. Loot axes as you clear the sacks and weapon racks.

@@ -4,7 +4,7 @@ levels 36-39
 zone Redridge Mountains
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 10
+version 11
 next lions-road/alliance/human-solo/gurubashi
 
 step Before the pass to Farholde
@@ -277,7 +277,7 @@ step The strider for Cornelius
   turnin 95984
 
 step Sleebo if you still need the marsh report
-  when level<36.90
+  when level<36.91
   when complete 96063
   zone Riverglades
   turnin 96063
