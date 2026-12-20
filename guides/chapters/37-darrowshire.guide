@@ -4,7 +4,7 @@ levels 58-60
 zone Eastern Plaguelands
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 7
+version 8
 
 step The river path south of Tirion
   when level<60
@@ -13,12 +13,47 @@ step The river path south of Tirion
   kill 8600 x4 @12.67,53.54 live
   tip Follow the river south and keep away from the farm.
 
+step The bend toward the cemetery
+  when level<60
+  when onquest 6024
+  zone Eastern Plaguelands
+  kill 8596 x2 @14.32,53.90 live
+  tip Take the south road away from the farm. Stay west of the buildings at Marris Stead.
+
+step The low trail under the western fence
+  when level<59.79
+  when onquest 6024
+  zone Eastern Plaguelands
+  kill 8600 x3 @14.73,62.93 live
+  tip Stay west of Marris Stead. Take single bats on the way south.
+
+step The turn toward the Undercroft
+  when level<59.79
+  when onquest 6024
+  zone Eastern Plaguelands
+  kill 8596 x4 @15.36,67.47 live
+  tip Turn east below Marris Stead. Avoid the dogs by the buildings and use the cemetery entrance.
+
 step The western cemetery track
   when level<60
   when onquest 6024
   zone Eastern Plaguelands
   kill 228620 x4 @22.93,68.48 live
   tip Clear the approach to the graveyard.
+
+step The lane to the shallow grave
+  when level<60
+  when onquest 6024
+  zone Eastern Plaguelands
+  kill 11291 x4 @23.07,71.16 live
+  tip Leave the crypt alone. Head down the outside path to the mound near the fence.
+
+step The last row of gravestones
+  when level<59.79
+  when onquest 6024
+  zone Eastern Plaguelands
+  kill 11290 x4 @22.37,71.25 live
+  tip Follow the graves toward the mound. Stay above ground and keep the exit clear.
 
 step Hameya’s key at the Undercroft
   when complete 6024
@@ -46,10 +81,111 @@ step Tirion's cottage
   turnin 5781
   accept 5845
 
-step The bridge to Chillwind Camp
+step The cemetery wall on the way out
+  when level<59.79
+  when onquest 5903
+  when turnedin 6024
+  when !turnedin 5781
+  zone Eastern Plaguelands
+  kill 228620 x4 @24.45,71.95 live
+  tip Leave along the edge of the cemetery. Head northwest outside the farm to reach the river crossing.
+
+step The bridge back to the western farms
   when onquest 5903
   zone Western Plaguelands
   goto 69.67,50.24 "Western bridgehead" era
+
+step The first stretch west of the river
+  when level<60
+  when onquest 5903
+  zone Western Plaguelands
+  kill 1816 x4 @65.30,50.29 era
+  tip Follow the bank southwest and keep to the outer edge of the fields.
+
+step The lane south of Gahrron’s Withering
+  when level<60
+  when onquest 5903
+  zone Western Plaguelands
+  kill 4472 x4 @62.76,61.23 era
+  tip Pass south of the farm. Keep any invader stones for Pureheart at Chillwind.
+
+step The lower edge of the fields
+  when level<60
+  when onquest 5903
+  zone Western Plaguelands
+  kill 1824 x4 @55.93,60.97 era
+  tip Leave the northern path. Go west below the orchard toward the Writhing Haunt.
+
+step The path around the farmhouse
+  when level<60
+  when onquest 5903
+  zone Western Plaguelands
+  kill 1793 x4 @54.28,64.80 era
+  tip Use the southern fence to get past the farm. Take the road southwest toward the lake.
+
+step The downhill side of the barn
+  when level<60
+  when onquest 5903
+  zone Western Plaguelands
+  kill 1796 x3 @52.15,63.99 era
+  tip Leave the farm on the west side. Ride south by the water and skirt Andorhal.
+
+step The south side of the ruined town
+  when level<60
+  when onquest 5903
+  zone Western Plaguelands
+  kill 1789 x4 @45.79,73.39 era
+  tip Take the lower path south for Chillwind. Stay out of the central square.
+
+step The final minion stones for Pureheart
+  when turnedin 5401
+  when has 12840 x20
+  when !turnedin 5402
+  when !onquest 5402
+  zone Western Plaguelands
+  accept 5402
+  tip Hand in one full stack from the road. Keep the commission equipped for the next stop.
+
+step Hand in the final minion stones for Pureheart
+  when onquest 5402
+  when has 12840 x20
+  zone Western Plaguelands
+  collect 12840 x20 anywhere
+  turnin 5402
+
+step The final invader stones for Pureheart
+  when turnedin 5401
+  when has 12841 x10
+  when !turnedin 5403
+  when !onquest 5403
+  zone Western Plaguelands
+  accept 5403
+  tip Hand in one full stack from the road. Keep the commission equipped for the next stop.
+
+step Hand in the final invader stones for Pureheart
+  when onquest 5403
+  when has 12841 x10
+  zone Western Plaguelands
+  collect 12841 x10 anywhere
+  turnin 5403
+
+step The insignias from the cemetery road
+  when complete 6185
+  zone Western Plaguelands
+  turnin 6185
+  accept 6186
+  tip Save Bolvar’s message for the last flight. Do not accept the group assignment.
+
+step The eastern gate of Andorhal
+  when level<59.84
+  when onquest 5903
+  zone Western Plaguelands
+  kill 1789 x4 @49.54,65.78 era
+  tip Take the outer road south to the camp. Do not pass through the square.
+
+step The jar for Nathaniel
+  when onquest 5903
+  zone Western Plaguelands
   turnin 5903
   accept 5904
   tip Ride south of Andorhal. Avoid the center of town.
@@ -61,6 +197,20 @@ step The path to Northridge
   kill 1816 x4 @52.68,51.68 era
   tip Take the eastern road toward the lumber camp.
 
+step The Scarlet road on the way north
+  when level<60
+  when onquest 5904
+  zone Western Plaguelands
+  kill 1833 x4 @50.23,42.22 era
+  tip Draw the riders away from the patrol on the road to the mill.
+
+step The north edge of Dalson’s fields
+  when level<59.91
+  when onquest 5904
+  zone Western Plaguelands
+  kill 1817 x4 @47.25,48.33 era
+  tip Take the outside of the field and turn northwest to reach the mill.
+
 step The approach to the mill
   when level<60
   when onquest 5904
@@ -68,12 +218,71 @@ step The approach to the mill
   kill 1833 x4 @48.77,34.46 era
   tip Stay south of Hearthglen and watch the patrols.
 
+step The lumberjacks beside the mill
+  when level<60
+  when onquest 5904
+  zone Western Plaguelands
+  kill 1884 x5 @47.66,32.57 era
+  tip Look for the barrel by the mill. Do not take the road into Hearthglen.
+
 step The termite barrel at the mill
   when onquest 5904
   zone Western Plaguelands
   turnin 5904 object 177491 @48.34,31.99 era
   accept 6389 object 177491 @48.34,31.99 era
   tip Check the barrel again for Nathaniel’s report.
+
+step The southern lane out of Northridge
+  when level<60
+  when onquest 6389
+  zone Western Plaguelands
+  kill 1817 x4 @46.60,40.22 era
+  tip Keep heading south and avoid the Scarlet riders.
+
+step The downslope to the western fields
+  when level<60
+  when onquest 6389
+  zone Western Plaguelands
+  kill 1821 x4 @45.74,41.42 era
+  tip Turn southwest above the fields and take the road west of Andorhal.
+
+step The track across the north fields
+  when level<59.94
+  when onquest 6389
+  zone Western Plaguelands
+  kill 1817 x3 @43.14,46.77 era
+  tip Continue southwest. Stay out of the Scarlet camp west of the fields.
+
+step The path below the last farms
+  when level<59.95
+  when onquest 6389
+  zone Western Plaguelands
+  kill 10801 x4 @37.20,55.40 era
+  tip Head south, west of Andorhal. Keep the road on your left.
+
+step The ghouls outside the west gate
+  when level<59.94
+  when onquest 6389
+  when !turnedin 6185
+  zone Western Plaguelands
+  kill 1794 x2 @37.92,70.55 era
+  tip Stay on the west road. Take the ghouls outside the wall and avoid the square.
+
+step The road beside the western wall
+  when level<59.94
+  when onquest 6389
+  when !turnedin 6185
+  zone Western Plaguelands
+  kill 1787 x3 @39.38,72.27 era
+  tip Stay along the road as it turns southeast. Pull the skeletons back toward the wall.
+
+step The southern exit to Chillwind
+  when level<59.94
+  when onquest 6389
+  when !turnedin 6185
+  zone Western Plaguelands
+  kill 1789 x3 @41.11,74.90 era
+  tip Pull the acolytes out to the road. Continue south to Nathaniel.
 
 step Nathaniel at Chillwind Camp
   when onquest 6389
@@ -90,6 +299,38 @@ step Zaeldarr’s head for Alen
   when complete 6021
   zone Eastern Plaguelands
   turnin 6021
+
+step The last minion stones for the Duke
+  when turnedin 5401
+  when has 12840 x20
+  when !turnedin 5510
+  when !onquest 5510
+  zone Eastern Plaguelands
+  accept 5510
+  tip Hand in one full stack from the road. Keep the commission equipped for the next stop.
+
+step Hand in the last minion stones for the Duke
+  when onquest 5510
+  when has 12840 x20
+  zone Eastern Plaguelands
+  collect 12840 x20 anywhere
+  turnin 5510
+
+step The last invader stones for the Duke
+  when turnedin 5401
+  when has 12841 x10
+  when !turnedin 5509
+  when !onquest 5509
+  zone Eastern Plaguelands
+  accept 5509
+  tip Hand in one full stack from the road. Keep the commission equipped for the next stop.
+
+step Hand in the last invader stones for the Duke
+  when onquest 5509
+  when has 12841 x10
+  zone Eastern Plaguelands
+  collect 12841 x10 anywhere
+  turnin 5509
 
 step The lake at Northdale
   when onquest 5845
@@ -123,6 +364,28 @@ step Light’s Hope to Stormwind
   zone Eastern Plaguelands
   goto 81.52,59.23 "Light's Hope Chapel flight master" era
   fly "Stormwind"
+
+step The eastern flight for Bolvar alone
+  when onquest 6186
+  when !onquest 97987
+  when zone "Eastern Plaguelands"
+  zone Eastern Plaguelands
+  goto 81.52,59.23 "Light's Hope Chapel flight master" era
+  fly "Stormwind"
+
+step The western flight for Bolvar alone
+  when onquest 6186
+  when !onquest 97987
+  when zone "Western Plaguelands"
+  zone Western Plaguelands
+  goto 42.95,84.95 "Chillwind Camp flight master" era
+  fly "Stormwind"
+
+step The report from Flint for Bolvar
+  when onquest 6186
+  zone Stormwind City
+  turnin 6186
+  tip Stop after handing in the report. Leave Nathanos alone.
 
 step The report for Saera Wirraway
   when onquest 97987

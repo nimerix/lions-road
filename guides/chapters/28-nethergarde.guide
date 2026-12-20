@@ -4,7 +4,7 @@ levels 48-50
 zone Felwood
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 7
+version 8
 next lions-road/alliance/human-solo/fledglings
 
 step Back to the Eastern Kingdoms
@@ -54,8 +54,28 @@ step The ship back to Booty Bay
   enter "Stranglethorn Vale"
   goto 25.67,73.08 "Booty Bay landing" map 1434 era
 
-step The flight out of Booty Bay
+step The order finished in Feralas
   label bay
+  when complete 1452
+  zone Stranglethorn Vale
+  goto 27.53,77.67 "Booty Bay flight master" era
+  fly "Aerie Peak"
+
+step The last livers for Rhapsody
+  when complete 1452
+  zone The Hinterlands
+  turnin 1452
+  accept 1469
+
+step Aerie Peak to Stormwind
+  when onquest 1469
+  when zone "The Hinterlands"
+  zone The Hinterlands
+  goto 11.11,46.09 "Aerie Peak flight master" era
+  fly "Stormwind"
+
+step The flight out of Booty Bay
+  when !zone "Stormwind City"
   skipto city when onquest 1469
   skipto bog when onquest 93678
   skipto bog when turnedin 93678
@@ -66,6 +86,7 @@ step The flight out of Booty Bay
 
 step Booty Bay to Stormwind
   label city
+  when !zone "Stormwind City"
   zone Stranglethorn Vale
   goto 27.53,77.67 "Booty Bay flight master" era
   fly "Stormwind"

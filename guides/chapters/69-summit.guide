@@ -1,16 +1,39 @@
 guide lions-road/alliance/human-solo/summit
 title The Shrine of Aviana
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 2
+version 3
 faction Alliance
 levels 57-58
 zone Winterspring
 next lions-road/alliance/human-solo/wormwing
 
+step A fresh crate before the flight
+  when turnedin 92008
+  when !turnedin 92011
+  when !onquest 92011
+  when level<58.6
+  when !turnedin 92009
+  when !onquest 92009
+  zone Winterspring
+  accept 92009
+  tip Only replace an expired crate. Take it as you leave Everlook and fly straight to the foothills. If Nami has no replacement, skip the crate.
+
 step Everlook to the foothills
   zone Winterspring
   goto 62.33,36.64 "Everlook flight master" era
   fly "Tainted Foothills"
+
+step Kaylaena on the way to the shrine
+  when onquest 92009
+  zone Mount Hyjal
+  complete 92009 @60.40,62.04 live -- Deliver the crate before the timer runs out.
+  turnin 92009
+  tip Go north from the flight master. Stay on the road and ride past the wildlife.
+
+step Leave the crate if it expires
+  when onquest 92009
+  when !complete 92009
+  abandon 92009 -- No more trips for this delivery. Continue west toward Lisbael.
 
 step Kaylaena’s order for salvaged parts
   when turnedin 92009
@@ -25,13 +48,37 @@ step Lisbael on the west side of the plateau
   when !onquest 96145
   zone Mount Hyjal
   accept 96145
-  tip Follow the road northwest. Save the harpies for Phoebe’s orders.
+  tip Follow the road northwest. Check the trees for growths as you approach the shrine. Leave the nests for Phoebe.
+
+step The gap above Lisbael
+  when level<58.67
+  when onquest 96145
+  when !turnedin 96296
+  zone Mount Hyjal
+  kill 249222 x2 @43.23,52.75 live
+  tip Check the first opening east of Lisbael. Watch the trees for ambushers.
+
+step The trees below the upper path
+  when level<58.67
+  when onquest 96145
+  when !turnedin 96296
+  zone Mount Hyjal
+  kill 249221 x4 @44.89,56.99 live
+  tip Pull the casters to the edge of the trees. Keep their amulets for Thobon if you have the order.
 
 step A smoking growth on the way east
   when !turnedin 96296
   when !onquest 96296
   zone Mount Hyjal
   accept 96296 object 651409
+
+step The low path along the trunks
+  when level<58.67
+  when onquest 96296
+  when !complete 96296
+  zone Mount Hyjal
+  kill 249222 x4 @45.13,59.34 live
+  tip Follow the line of trees east and search for more growths. Leave Zarrat until you have the spear order.
 
 step The six growths on the road to the shrine
   when onquest 96296
@@ -79,6 +126,15 @@ step Omnuron at the shrine
   turnin 92171
   accept 92500
 
+step Windwitches east of the shrine
+  when onquest 93827
+  when !complete 93827
+  when !has 263028 x16
+  zone Mount Hyjal
+  kill 249221 x4 @55.92,60.03 live either
+  collect 263028 x16 anywhere either
+  tip Both feathers and amulets come from adult harpies. Pull single casters out of the nests. Fledglings only count for feathers.
+
 step Fledglings on the eastern slope
   when onquest 92147
   when !complete 92147
@@ -105,6 +161,15 @@ step The ledge above the nests
   collect 268997 x18 anywhere either
   tip Move west as you clear the ledge.
 
+step The northern lip of the nests
+  when onquest 93827
+  when !complete 93827
+  when !has 263028 x16
+  zone Mount Hyjal
+  kill 249222 x3 @53.00,55.65 live either
+  collect 263028 x16 anywhere either
+  tip Cross the ledge west. Keep the windwitches behind cover when you pull an ambusher.
+
 step The next group of nests
   when level<58.75
   when onquest 92147
@@ -113,12 +178,21 @@ step The next group of nests
   kill 249222 x3 @51.61,56.77 live
   tip Leave the windwitches in the middle of the pack alone.
 
+step The path down to the jewel
+  when onquest 93827
+  when !complete 93827
+  when !has 263028 x16
+  zone Mount Hyjal
+  kill 249221 x4 @49.92,57.21 live either
+  collect 263028 x16 anywhere either
+  tip Loot the windwitches before stepping down to the jewel. Leave Zarrat until she is clear.
+
 step Zarrat in the middle of the nests
   when onquest 91883
   when !complete 91883
   zone Mount Hyjal
-  collect 268998 quest 91883.1 npc 260826 @48.52,57.03 map 2482 live optional
-  tip Take her alone if she shows up. Keep moving if she is down.
+  collect 268998 quest 91883.1 npc 260826 @48.52,57.03 map 2482 live
+  tip Look for her as you reach the jewel. Skip this step if she is absent or you cannot pull her alone.
 
 step The jewel for Ketharas
   when onquest 92500
@@ -129,8 +203,17 @@ step Bangles around the jewel
   when onquest 96252
   when !complete 96252
   zone Mount Hyjal
-  collect 273164 x8 quest 96252.1 @47.93,58.75 map 2482 live optional
-  tip Check the nests once. Leave the bangles if the nests are empty.
+  collect 273164 x8 quest 96252.1 @47.93,58.75 map 2482 live
+  tip Check the nests as you pass. If you still need bangles at the jewel, skip this step. Do not wait for respawns.
+
+step The ledge west of the jewel
+  when onquest 93827
+  when !complete 93827
+  when !has 263028 x16
+  zone Mount Hyjal
+  kill 249222 x4 @47.60,59.82 live either
+  collect 263028 x16 anywhere either
+  tip Once the nests are checked, follow the lower shelf back toward Phoebe.
 
 step Fledglings along the lower edge
   when onquest 92147
@@ -148,6 +231,15 @@ step The gap below the ledge
   zone Mount Hyjal
   kill 249222 x3 @51.64,60.82 live
   tip Use the cleared ledge to separate the ambushers.
+
+step The last amulets before Phoebe
+  when onquest 93827
+  when !complete 93827
+  when !has 263028 x16
+  zone Mount Hyjal
+  kill 249221 x4 @52.77,61.64 live either
+  collect 263028 x16 anywhere either
+  tip Take the last singles as you approach the shrine. Do not double back for amulets.
 
 step The last nests before the shrine
   when onquest 92147
@@ -188,14 +280,217 @@ step Leave the spear behind
   when !complete 91883
   abandon 91883 -- Do not camp her spawn.
 
-step An older order from Thobon
+step Any missing amulets
   when onquest 93827
   when !complete 93827
-  abandon 93827 -- Skip the extra trip to the burrow.
+  abandon 93827 -- Leave this order if the nests did not supply all sixteen.
 
-step The last drop for Marrosis
+step The trail southwest of the shrine
+  when level<59.18
+  when complete 93827
+  zone Mount Hyjal
+  kill 249474 x3 @35.17,81.75 live
+  tip Take the path toward Barkskin Burrow. The den and the caves are north of this trail.
+
+step The rise east of the burrow
+  when level<59.18
+  when complete 93827
+  zone Mount Hyjal
+  kill 249474 x4 @29.88,78.52 live
+  tip Stay south of the Deadwood until you see the outer huts.
+
+step The last bend on the way to Thobon
+  when level<59.18
+  when complete 93827
+  zone Mount Hyjal
+  kill 249474 x3 @26.27,77.88 live
+  tip Use the path by the trees. Leave the owl order and head for Thobon.
+
+step The finished amulets for Thobon
+  when complete 93827
+  zone Mount Hyjal
+  turnin 93827
+
+step The west road to the survivors
+  when level<58.59
+  when level>=58
+  when !turnedin 93827
+  when turnedin 92449
+  when !turnedin 92591
+  when !onquest 92591
+  zone Mount Hyjal
+  kill 249490 x4 @40.17,52.97 live
+  tip Skip Barkskin if the amulets ran short. Follow the road west past Lisbael to pick up Sefira’s torch. Stay south of the bridge.
+
+step The slope into the clearing
+  when level<58.59
+  when level>=58
+  when !turnedin 93827
+  when turnedin 92449
+  when !turnedin 92591
+  when !onquest 92591
+  zone Mount Hyjal
+  kill 249474 x4 @35.39,54.98 live
+  tip Keep to the edge of the clearing below the road. Take the lower path toward the ruins.
+
+step The wardens below the clearing
+  when level<58.59
+  when level>=58
+  when !turnedin 93827
+  when turnedin 92449
+  when !turnedin 92591
+  when !onquest 92591
+  zone Mount Hyjal
+  kill 259874 x4 @30.96,56.28 live
+  tip Stay along the north edge of the huts. Pull the wardens away from the mystics.
+
+step The western edge of the huts
+  when level<58.59
+  when level>=58
+  when !turnedin 93827
+  when turnedin 92449
+  when !turnedin 92591
+  when !onquest 92591
+  zone Mount Hyjal
+  kill 259876 x3 @30.42,56.41 live
+  tip Pull the casters back behind the huts. Watch the sky for Spectral Frostwyrms. Take the low path west.
+
+step The low path below the ruins
+  when level<58.59
+  when level>=58
+  when !turnedin 93827
+  when turnedin 92449
+  when !turnedin 92591
+  when !onquest 92591
+  zone Mount Hyjal
+  kill 249490 x4 @26.54,64.26 live
+  tip Head west along the trees. Keep the ruined buildings to the north and stay clear of the den.
+
+step The path north from Barkskin
+  when level<58.64
+  when level>=58
+  when turnedin 93827
+  when !turnedin 92591
+  when turnedin 92449
+  zone Mount Hyjal
+  kill 252063 x4 @23.30,65.00 live
+  tip Follow the low path toward the survivors. Give Head Scratcher room at the hillside.
+
+step The southern edge of the ruined village
+  when level<58.66
+  when level>=58
+  when !turnedin 92591
+  when turnedin 92449
+  zone Mount Hyjal
+  kill 249228 x4 @21.77,61.39 live
+  tip Keep south of the walls and head west for Sefira. Watch for Death Wailer and the Spectral Frostwyrm. Loot the raveners for Marrosis if you still need the drop.
+
+step Sefira’s torch for the bone pile
+  when level>=58
+  when level<58.71
+  when turnedin 92449
+  when !turnedin 92591
+  when !onquest 92591
+  zone Mount Hyjal
+  accept 92591
+  tip Take the torch east toward the southern end of the ruins. Stay on the south side of the road, clear of the Spectral Frostwyrms.
+
+step The trees below the bone pile
+  when level<58.58
+  when onquest 92591
+  zone Mount Hyjal
+  kill 249490 x3 @21.59,61.46 live
+  tip Follow the tree line east. Avoid Death Wailer and the frostwyrms over the broken walls.
+
+step The last raveners along the south wall
   when onquest 92317
   when !complete 92317
+  when onquest 92591
+  when !has 272973 x1
   zone Mount Hyjal
-  collect 272973 quest 92317.1 npc 249228 @21.56,55.52 map 2482 live
-  tip Only go west if you still need the drop from your first visit. Follow the outskirts and avoid the frostwyrms.
+  kill 249228 x4 @21.77,61.39 live either
+  collect 272973 x1 anywhere either
+  tip Keep clear of the frostwyrms. If the drop is missing, continue to the pile without it.
+
+step The Reanimator at the southern pile
+  when level>=58
+  when !complete 92591
+  when onquest 92591
+  zone Mount Hyjal
+  use 274411 quest 92591.1 @27.76,57.74 map 2482 live
+  tip Wait for the Spectral Frostwyrm to pass. Clear room to pull south. Use the torch once. Kill the summoned Reanimator and loot its amulet. Skip this step if the patrol stays close.
+
+step The wardens above the southern path
+  when level<58.58
+  when complete 92591
+  zone Mount Hyjal
+  kill 259874 x3 @27.89,58.94 live
+  tip Pull away from the pile to the south. Work west below the walls and avoid the frostwyrms.
+
+step The amulet for Sefira
+  when complete 92591
+  zone Mount Hyjal
+  turnin 92591
+
+step Sefira’s message for the summit
+  when turnedin 92591
+  when turnedin 92449
+  when !turnedin 95248
+  when !onquest 95248
+  when !turnedin 91688
+  when !onquest 91688
+  zone Mount Hyjal
+  accept 91688
+  tip Take the southern path east out of the village. Leave the undead in the northern ruins alone.
+
+step Leave an unsafe summon
+  when onquest 92591
+  when !complete 92591
+  abandon 92591 -- Leave the ruins if the pile is occupied. No other orders depend on the summon.
+
+step The southern track back to the bridge
+  when level<58.59
+  when level>=58
+  when turnedin 92449
+  when !turnedin 93827
+  zone Mount Hyjal
+  kill 252063 x4 @23.30,65.00 live
+  tip Keep south of the ruins and out of the den. Watch for Head Scratcher on the slope.
+
+step The path east of the den
+  when level<58.59
+  when level>=58
+  when turnedin 92449
+  when !turnedin 93827
+  zone Mount Hyjal
+  kill 259876 x3 @28.68,58.73 live
+  tip Keep the pile to your left. Cross east outside the huts once the patrol has passed.
+
+step The path above the last hut
+  when level<58.59
+  when level>=58
+  when turnedin 92449
+  zone Mount Hyjal
+  kill 249474 x4 @31.66,55.37 live
+  tip Head northeast past the huts and follow the trail toward the bridge.
+
+step The hill on the way to the bridge
+  when level<58.54
+  when level>=58
+  when turnedin 92449
+  zone Mount Hyjal
+  kill 249490 x4 @35.59,53.43 live
+  tip Head northeast from the huts. Stay on the open ground below the hill.
+
+step The clearing on the way to Jereman
+  when level<58.59
+  when level>=58
+  when turnedin 92449
+  zone Mount Hyjal
+  kill 249474 x4 @33.83,49.24 live
+  tip Turn east just below the road. Leave the turtles alone.
+
+step Leave any missing drop for Marrosis
+  when onquest 92317
+  when !complete 92317
+  abandon 92317 -- Go straight to the bridge. Do not cross the zone for a single drop.

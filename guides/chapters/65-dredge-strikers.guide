@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/dredge-strikers
 title The northern road to Cenarion Hold
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 2
+version 3
 faction Alliance
 levels 54-55
 zone Silithus
@@ -27,7 +27,7 @@ step Beetix below the flight master
   when !onquest 8277
   zone Silithus
   accept 8277
-  tip Loot stingers and fangs as you hunt the strikers. This is a single circuit. Leave with the patrol complete even if venom is missing.
+  tip Loot stingers and fangs as you hunt the strikers. This is a single circuit. Keep the order for Southwind only if you have five of each. Do not wait for respawns.
 
 step Strikers below the northern slope
   when !complete 8280
@@ -151,7 +151,15 @@ step Any complete venom order for Beetix
 step Leave the missing venom
   when onquest 8277
   when !complete 8277
-  abandon 8277 -- Do not circle again for stingers or fangs.
+  when !has 20373 x5
+  abandon 8277 -- Leave this order unless you already have five stingers and five fangs.
+
+step Check the skitterer fangs before leaving
+  when onquest 8277
+  when !complete 8277
+  when !has 20376 x5
+  zone Silithus
+  abandon 8277 -- Keep a nearly complete pair of stacks for the next trip.
 
 step The flight from Cenarion Hold to Theramore
   zone Silithus

@@ -4,7 +4,7 @@ levels 57-59
 zone Mount Hyjal
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 9
+version 10
 next lions-road/alliance/human-solo/twilight-keepers
 
 step The flight south for Sprinkle
@@ -48,12 +48,44 @@ step Layo at the edge of the pass
   accept 1125 npc 13220 @81.87,18.93 era
   tip Follow the road southwest toward the ruined village.
 
+step Scorpids below the pass
+  when onquest 8277
+  when !complete 8277
+  when !has 20373 x8
+  zone Silithus
+  kill 11735 x3 @75.98,31.18 era either
+  collect 20373 x8 anywhere either
+  tip Finish any stingers you still need on the road toward the village.
+
 step The dunes on the way to Southwind
   when level<59.33
   when onquest 1125
   zone Silithus
   kill 11738 x4 @71.38,35.52 era
   tip Keep to the open sand below the mountains.
+
+step Fangs along the dunes
+  when onquest 8277
+  when !complete 8277
+  when !has 20376 x8
+  zone Silithus
+  kill 11738 x3 @71.38,35.52 era either
+  collect 20376 x8 anywhere either
+  tip Leave the pass behind. Look for the ruined buildings south of the road.
+
+step The bend above the village
+  when level<59.29
+  when onquest 1125
+  zone Silithus
+  kill 11738 x2 @66.81,40.06 era
+  tip Turn southwest from the road. Keep the huts ahead.
+
+step The ridge at the village entrance
+  when level<59.29
+  when onquest 1125
+  zone Silithus
+  kill 11735 x3 @62.09,43.87 era
+  tip Work down to the northernmost houses. Pull the spirits out one at a time.
 
 step The outskirts of Southwind
   when onquest 1125
@@ -76,6 +108,13 @@ step The low ridge back toward the pass
   kill 11735 x4 @60.43,38.59 era
   tip Use the open ground north of the village.
 
+step The last dunes on the way to Layo
+  when level<59.29
+  when complete 1125
+  zone Silithus
+  kill 11738 x3 @68.33,31.97 era
+  tip Turn northeast above the village. Stay on the northern road back to the pass.
+
 step Layo’s report on the spirits
   when complete 1125
   zone Silithus
@@ -90,11 +129,39 @@ step The road below the pass
   kill 11738 x4 @60.95,31.85 era
   tip Head southwest toward the tower. Avoid the twilight camp north of the road.
 
+step The north road into Southwind
+  when level<59.29
+  when onquest 1126
+  zone Silithus
+  kill 12178 x3 @60.86,49.82 era
+  tip Take the western lane to the tower. Deal with any insects before pulling the next spirit.
+
+step The stones at the foot of the tower
+  when level<59.29
+  when onquest 1126
+  zone Silithus
+  kill 12179 x2 @60.18,52.53 era
+  tip Leave a clear exit and recover before going upstairs.
+
 step The remains at the top of the tower
   when onquest 1126
   zone Silithus
   collect 17346 quest 1126.1 @60.28,52.97 live
   tip Clear a way down before opening the remains upstairs. Ambushers appear when you open them. Loot the encrusted object and leave once you have it.
+
+step The open ground above the eastern huts
+  when level<59.29
+  when complete 1126
+  zone Silithus
+  kill 11735 @65.71,37.60 era
+  tip Leave the tower to the northeast and stay out of the ruins.
+
+step The last climb to Layo
+  when level<59.29
+  when complete 1126
+  zone Silithus
+  kill 11738 x2 @76.32,29.30 era
+  tip Follow the edge of the pass north. Keep the encrusted object for Layo.
 
 step The encrusted object for Layo
   when complete 1126
@@ -103,11 +170,24 @@ step The encrusted object for Layo
   accept 6844 npc 13220 @81.87,18.93 era
   tip Save the report for Moonglade. Follow the road to Cenarion Hold.
 
+step The west road away from the pass
+  when level<59.29
+  when turnedin 1126
+  when !turnedin 8284
+  zone Silithus
+  kill 11735 x4 @59.76,27.94 era
+  tip Stay south of the hive and turn toward the hold. This is the last trip from the pass.
+
+step Any remaining venom for Beetix
+  when complete 8277
+  zone Silithus
+  turnin 8277
+
 step Two orders at Cenarion Hold
   zone Silithus
   accept 8284
   accept 8281
-  tip Leave the venom orders behind. Take the northern road around Hive’Ashi and stay out of the tunnels.
+  tip Take the northern road around Hive’Ashi and stay out of the tunnels.
 
 step The sand north of the hold
   when level<59.33
@@ -116,12 +196,30 @@ step The sand north of the hold
   kill 11740 x4 @54.12,28.07 era
   tip Follow the road toward the Vale of Crystal.
 
+step The final stingers on the way to the tablets
+  when onquest 8277
+  when !complete 8277
+  when !has 20373 x8
+  zone Silithus
+  kill 11735 x2 @37.68,20.92 era either
+  collect 20373 x8 anywhere either
+  tip Stay well outside the hive. This is the last stop for stingers.
+
 step The western edge of Hive’Ashi
   when level<59.33
   when onquest 8284
   zone Silithus
   kill 11738 x4 @34.39,20.16 era
   tip Stay outside the hive and keep moving northwest.
+
+step The last skitterers before the Vale
+  when onquest 8277
+  when !complete 8277
+  when !has 20376 x8
+  zone Silithus
+  kill 11738 x2 @38.69,18.69 era either
+  collect 20376 x8 anywhere either
+  tip Move northwest toward the tablets. Do not go into the tunnels.
 
 step Tablet fragments in the Vale of Crystal
   when onquest 8284
@@ -153,11 +251,39 @@ step The fragments for Larksbane
   turnin 8284
   accept 8285
 
+step The finished venom on the way south
+  when complete 8277
+  zone Silithus
+  turnin 8277
+
+step Leave incomplete venom at the hold
+  when onquest 8277
+  when !complete 8277
+  abandon 8277 -- No more northern trips. Continue with Proudhorn’s order.
+
+step Beetix’s order for the southern desert
+  when turnedin 8277
+  when level<59.55
+  when !turnedin 8278
+  when !onquest 8278
+  zone Silithus
+  accept 8278
+  tip Loot pincers on the crusher route and check flayers and rock stalkers on the trip to the keepers. Leave with the chapters even if the venom is short.
+
 step Crushers south of the hold
   when onquest 8281
   when !complete 8281
   zone Silithus
   kill 11741 x20 quest 8281.1 @48.53,58.54 era upto 14
+
+step Pincers between the crushers
+  when onquest 8278
+  when !complete 8278
+  when !has 20374 x3
+  zone Silithus
+  kill 11736 x2 @50.40,55.56 era either
+  collect 20374 x3 anywhere either
+  tip Take singles in the open on your way east.
 
 step The middle of the southern flats
   when onquest 8281
@@ -170,6 +296,24 @@ step The last crushers before the hermit
   when !complete 8281
   zone Silithus
   kill 11741 x20 quest 8281.1 @57.78,58.99 era
+
+step The low ridge above the crusher trail
+  when onquest 8278
+  when !complete 8278
+  when !has 20374 x3
+  zone Silithus
+  kill 11736 x3 @56.12,58.94 era either
+  collect 20374 x3 anywhere either
+  tip Check the stingers by the last crushers.
+
+step Pincers before the cave
+  when onquest 8278
+  when !complete 8278
+  when !has 20374 x3
+  zone Silithus
+  kill 11736 x4 @62.41,63.97 era either
+  collect 20374 x3 anywhere either
+  tip Stay on the open ground east of the hive.
 
 step Hermit Ortell in the eastern cave
   when onquest 8285
@@ -184,6 +328,15 @@ step Flayers on the road back north
   zone Silithus
   kill 11737 x3 @64.17,66.63 era
   tip Turn northwest along the open flats.
+
+step Flayers along the path to the hold
+  when onquest 8278
+  when !complete 8278
+  when !has 20375 x3
+  zone Silithus
+  kill 11737 x2 @61.53,67.10 era either
+  collect 20375 x3 anywhere either
+  tip Check these before heading back north. Keep any venom for the keepers circuit.
 
 step The twenty crushers for Proudhorn
   when complete 8281

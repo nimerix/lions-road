@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/twilight-keepers
 title The Twilight keepers
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 1
+version 2
 faction Alliance
 levels 57-59
 zone Silithus
@@ -34,6 +34,16 @@ step The tent line near Havunth
   kill 11881 x4 @39.55,42.86 era
   tip Make room for a single pull on the keeper.
 
+step The south edge of the first camp
+  when onquest 8279
+  when !complete 8279
+  when level<59.58
+  when !has 20404 x20
+  zone Silithus
+  kill 11882 x4 @39.32,44.10 era either
+  collect 20404 x20 anywhere either
+  tip Pull stonecallers back to the tents you cleared. Stay away from the wind stones.
+
 step Chapter three at Twilight Base Camp
   when onquest 8279
   zone Silithus
@@ -46,6 +56,16 @@ step The near tents at Twilight Post
   zone Silithus
   kill 11881 x4 @27.48,35.60 era
   tip Approach from the east and keep the cleared road behind you.
+
+step The north side of the post
+  when onquest 8279
+  when !complete 8279
+  when level<59.58
+  when !has 20404 x20
+  zone Silithus
+  kill 11882 x4 @26.22,32.40 era either
+  collect 20404 x20 anywhere either
+  tip Pull casters from the edge of the post. Leave the wandering lord alone.
 
 step The slope next to Twilight Post
   when level<59.75
@@ -81,6 +101,16 @@ step The eastern approach to Twilight Outpost
   kill 11881 x4 @20.71,88.42 era
   tip Work west along the south side of the tents.
 
+step The last stonecallers at the outpost
+  when onquest 8279
+  when !complete 8279
+  when level<59.58
+  when !has 20404 x20
+  zone Silithus
+  kill 11882 x4 @18.24,84.33 era either
+  collect 20404 x20 anywhere either
+  tip Stay on the approach to Exeter. Check for the last encrypted texts without waiting for respawns.
+
 step The outside tents at Twilight Outpost
   when level<59.75
   when onquest 8279
@@ -94,12 +124,39 @@ step Chapter two at Twilight Outpost
   collect 20395 quest 8279.2 npc 11803 @16.09,86.37 era
   tip Take Exeter alone. Follow the southern edge east to the explorers.
 
+step The first flayers past the tents
+  when onquest 8278
+  when !complete 8278
+  when !has 20375 x3
+  zone Silithus
+  kill 11737 x3 @26.45,81.54 era either
+  collect 20375 x3 anywhere either
+  tip Follow the southern road east below the cliffs.
+
+step The low dunes east of the outpost
+  when onquest 8278
+  when !complete 8278
+  when !has 20375 x3
+  zone Silithus
+  kill 11737 x2 @30.35,83.38 era either
+  collect 20375 x3 anywhere either
+  tip Finish what you can here. Keep clear of the hive wall.
+
 step Spiders on the road to Bronzebeard’s camp
   when level<59.75
   when onquest 8279
   zone Silithus
   kill 11739 x4 @27.94,84.36 era
   tip Do not climb up toward Deathclasp.
+
+step Fangs near the explorers
+  when onquest 8278
+  when !complete 8278
+  when !has 20377 x3
+  zone Silithus
+  kill 11739 x4 @36.42,83.02 era either
+  collect 20377 x3 anywhere either
+  tip Stay below the ridge. Avoid Deathclasp on the rise.
 
 step The two explorers
   when onquest 8304
@@ -130,8 +187,16 @@ step All three chapters for Ortell
 
 step The hermit's encrypted texts
   when has 20404 x10
+  when turnedin 8279
+  when !turnedin 8323
+  when !onquest 8323
   zone Silithus
   accept 8323
+
+step Ten texts for Ortell
+  when onquest 8323
+  when has 20404 x10
+  zone Silithus
   collect 20404 x10 quest 8323.1
   turnin 8323
 
@@ -144,6 +209,33 @@ step The explorers’ report
   when complete 8304
   zone Silithus
   turnin 8304
+
+step The three venom samples for Beetix
+  when complete 8278
+  zone Silithus
+  turnin 8278
+  tip Leave the satchel near Deathclasp. Take the flight north.
+
+step Leave an unfinished order at the hold
+  when onquest 8278
+  when !complete 8278
+  abandon 8278 -- Do not circle the desert for missing drops.
+
+step Spare texts for Bor Wildmane
+  when has 20404 x10
+  when !turnedin 8318
+  when !onquest 8318
+  when level>=57
+  zone Silithus
+  accept 8318
+
+step Bor’s spare stack
+  when onquest 8318
+  when has 20404 x10
+  zone Silithus
+  collect 20404 x10 anywhere
+  turnin 8318
+  tip Only turn in a second stack you already have. Leave the repeatable orders alone.
 
 step The flight north for Umber
   when onquest 6844

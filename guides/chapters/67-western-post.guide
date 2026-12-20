@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/western-post
 title The Ashen Reign and the western post
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 2
+version 3
 faction Alliance
 levels 55-57
 zone Mount Hyjal
@@ -301,8 +301,8 @@ step Check the last bodies for the drop
   when !complete 92317
   when onquest 92317
   zone Mount Hyjal
-  collect 272973 quest 92317.1 npc 249228 @21.56,55.52 map 2482 live optional
-  tip Only take this if you found it while clearing the ruins. There is another chance on the road east.
+  collect 272973 quest 92317.1 npc 249228 @21.77,61.39 map 2482 live
+  tip Check the last raveners by the south wall for Ketharas. This drop unlocks the staff for the cultists. Skip here if the wall is clear and the drop is still missing.
 
 step The last bones in the ruins
   label sunbleached
@@ -454,6 +454,17 @@ step Leave any missing fel-tenders
   when onquest 93826
   when !complete 93826
   abandon 93826 -- No more visits to this den.
+
+step Thobon’s order for the harpy nests
+  when turnedin 91697
+  when !turnedin 92147
+  when !turnedin 92500
+  when level<57.40
+  when !turnedin 93827
+  when !onquest 93827
+  zone Mount Hyjal
+  accept 93827
+  tip Save the amulets for the trip to the Shrine of Aviana. Keep moving if Thobon has no order.
 
 step The three kittens for Shalla’kal
   when complete 93615

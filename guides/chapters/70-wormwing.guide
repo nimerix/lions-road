@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/wormwing
 title From the bridge to the summit
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 1
+version 2
 faction Alliance
 levels 57-58
 zone Mount Hyjal
@@ -14,6 +14,14 @@ step Jereman at the bridge
   zone Mount Hyjal
   accept 96964
   tip Turn north to pick up the tower and both demon orders before going east.
+
+step The rise across the bridge
+  when level<58.52
+  when onquest 96964
+  when level>=58
+  zone Mount Hyjal
+  kill 249490 x3 @42.09,49.01 live
+  tip Use the opening east of the trees to reach the camp. Stop before the patrol road.
 
 step Johun’s tower report
   when turnedin 96992
@@ -38,6 +46,7 @@ step The first bonfire south of Yashiro
   when onquest 96959
   zone Mount Hyjal
   interact 656668 quest 96959.1 @49.09,36.03 map 2482 live
+  tip Watch the road for Xarkul and the Legion Hulks before approaching the fire. Wait off the road until they pass.
 
 step Sentinels on the south road
   when onquest 95793
@@ -68,6 +77,18 @@ step Salvage on the way to the summit
   zone Mount Hyjal
   collect 269244 x5 quest 92011.2 @60.15,46.60 map 2482 live
   tip Pick up the other parts as you pass through the ruins.
+
+step The path below the salvage
+  when level<58.67
+  when onquest 96991
+  zone Mount Hyjal
+  kill 249490 x4 @59.27,47.92 live
+  tip Keep south of the ruins on the way up to Marn. Use the slope to separate flying targets.
+
+step The survivors’ message for Thisalee
+  when onquest 91688
+  zone Mount Hyjal
+  turnin 91688
 
 step Marn at the summit
   when onquest 96991

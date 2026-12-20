@@ -1,13 +1,131 @@
 guide lions-road/alliance/human-solo/winterfall
 title Winterfall Village and Salfa’s report
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 2
+version 3
 faction Alliance
 levels 56-57
 zone Mount Hyjal
 next lions-road/alliance/human-solo/burning-steppes
 
+step The trail east of Galvinquam
+  when level<57.12
+  when level>=56
+  when onquest 96991
+  when !turnedin 84138
+  when !onquest 84138
+  when !onquest 84146
+  zone Mount Hyjal
+  kill 249474 x4 @35.39,54.98 live
+  tip Follow the path southeast from the water errand. Stay below the flying chimaeroks.
+
+step The turn above the den
+  when level<57.12
+  when level>=56
+  when onquest 96991
+  when !turnedin 84138
+  when !onquest 84138
+  when !onquest 84146
+  zone Mount Hyjal
+  kill 249974 x3 @38.88,66.68 live
+  tip Keep to the eastern edge of the den. Check for Head Scratcher before approaching the birds and leave if he comes near.
+
+step The southern bend toward Bluebell
+  when level<57.12
+  when level>=56
+  when onquest 96991
+  when !turnedin 84138
+  when !onquest 84138
+  when !onquest 84146
+  zone Mount Hyjal
+  kill 260822 x4 @48.42,79.86 live
+  tip Go south of the warlock camp. Turn east below the ruins.
+
+step The grove before the flight master
+  when level<57.12
+  when level>=56
+  when onquest 96991
+  when !turnedin 84138
+  when !onquest 84138
+  when !onquest 84146
+  zone Mount Hyjal
+  kill 260822 x4 @49.83,80.43 live
+  tip Follow the trees to the foothills. Stop at the flight master even if another player has cleared the road.
+
+step The southbound flight for the Red Bag
+  when level>=55
+  when level<57.4
+  when !onquest 84138
+  when !turnedin 84138
+  when !onquest 84146
+  when !turnedin 84146
+  when !onquest 84211
+  when !turnedin 84211
+  zone Mount Hyjal
+  goto 55.10,82.55 "Tainted Foothills flight master" live
+  fly "Gadgetzan"
+
+step The mech at the south end of Tanaris
+  when level>=55
+  when level<57.4
+  when !turnedin 84138
+  when !onquest 84146
+  when !turnedin 84146
+  when !onquest 84211
+  when !turnedin 84211
+  when !turnedin 84137
+  when !onquest 84137
+  when !onquest 84138
+  when !turnedin 84135
+  when !onquest 84135
+  zone Tanaris
+  accept 84135 object 456682 @59.25,91.49 era
+  tip Keep your hearth for the oil rig. Cross the desert south, then follow the coast to the mech. Avoid the elite turtles.
+
+step The access hatch
+  when onquest 84135
+  zone Tanaris
+  turnin 84135 object 456685 @59.26,91.56 era
+  tip Open the hatch on the same machine.
+
+step The accelerant at the mech
+  when turnedin 84135
+  when !turnedin 84138
+  when !onquest 84138
+  when !turnedin 84137
+  when !onquest 84137
+  zone Tanaris
+  accept 84137 object 456682 @59.25,91.49 era
+
+step The swim to the offshore light
+  when has 226856
+  when onquest 84137
+  zone Tanaris
+  use 226856 @59.25,91.49 era
+  tip Face south toward the light first. Use the accelerant at the water’s edge, then swim straight toward the island. Turn back if the fatigue bar gets low.
+
+step Sebastian on the oil rig
+  when onquest 84137
+  zone Tanaris
+  turnin 84137 npc 228956 @59.20,99.60 era
+  accept 84138
+  tip Swim toward the light and continue past the island to the rig. Take the ramp up. Use the hearth after accepting the message.
+
+step From the rig directly to Everlook
+  when zone "Tanaris"
+  when bound "Everlook"
+  when has 6948
+  when !cooldown item 6948
+  zone Tanaris
+  hearth "Everlook"
+
+step Gadgetzan to Everlook if the hearth is down
+  when zone "Tanaris"
+  zone Tanaris
+  goto 50.95,29.33 "Gadgetzan flight master" era
+  fly "Everlook"
+
 step Hearth to Everlook and keep it bound here
+  when zone "Mount Hyjal"
   when bound "Everlook"
   when has 6948
   when !cooldown item 6948
@@ -20,11 +138,12 @@ step Bluebell to Everlook if the hearth is cooling
   goto 55.10,82.55 "Tainted Foothills flight master" live
   fly "Everlook"
 
-step The yeti from the earlier visit
-  label umi_before
-  when onquest 5163
+step Nami in Everlook
+  when onquest 84138
   zone Winterspring
-  note "Keep Umi’s yeti for Gadgetzan and Marshal’s Refuge."
+  turnin 84138
+  accept 84146
+  tip Keep this for the return from the Plaguelands at 58. Do not take the mountain road on the first visit.
 
 step The near side of Winterfall Village
   when level>=56
@@ -104,7 +223,6 @@ step The pristine horns for Umi
 step Legacki by the Everlook inn
   when onquest 5163
   when !complete 5163
-  when !done umi_before
   zone Winterspring
   use 12928 quest 5163.1 @61.51,38.57 live
   tip Target Legacki and scare her with Umi’s mechanical yeti.

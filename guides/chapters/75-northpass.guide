@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/northpass
 title Northpass and the Plaguewood
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 2
+version 3
 faction Alliance
 levels 58-60
 zone Stranglethorn Vale
@@ -18,6 +18,18 @@ step The jar from Nathaniel Dumah
   zone Western Plaguelands
   accept 5903
   tip Equip your Argent Dawn Commission before the undead camps. Save the empty jar for Plaguewood.
+
+step Flint’s report on the way to the cemetery
+  when turnedin 6184
+  when !turnedin 6186
+  when !onquest 6186
+  when onquest 6021
+  when level<59.62
+  when !turnedin 6185
+  when !onquest 6185
+  zone Western Plaguelands
+  accept 6185
+  tip You will pass the farm on the way to the cemetery. This is a second chance only if the patrol has moved.
 
 step The chapel if you missed Alen’s orders
   when !onquest 6021
@@ -53,6 +65,27 @@ step The approach from the river
   kill 8600 x4 @15.23,59.75 live
   tip Give the fence at Marris Stead a wide berth. Head southeast to the cemetery.
 
+step The farm above the cemetery
+  when onquest 6185
+  zone Eastern Plaguelands
+  label farmclear
+  task "Recover the insignias if the farm is clear" -- Skip to pass the farm.
+  tip Look for a clear route outside the fence. Skip if Nathanos, the dogs or a patrol are close. Do not fight them.
+
+step The three insignias beside the cemetery road
+  when done farmclear
+  when onquest 6185
+  collect 16001 quest 6185.2 @22.79,63.72 live
+  collect 16002 quest 6185.3 @24.28,63.65 live
+  collect 16003 quest 6185.1 @24.28,68.11 live
+  complete 6185 @22.49,63.58 live -- Approach the farm from outside the buildings to identify the Blightcaller.
+  tip Recover the three insignias while keeping clear of Nathanos and his dogs.
+
+step Continue south past the farm
+  when onquest 6185
+  when !complete 6185
+  abandon 6185 -- Leave the farm if it is still occupied. Follow the fence south to the cemetery.
+
 step The slope below the farm
   when level<60
   when onquest 6021
@@ -60,12 +93,13 @@ step The slope below the farm
   kill 8600 x4 @20.62,72.97 live
   tip Keep the cemetery wall to the east and follow the low path to the entrance.
 
-step Ghouls at the cemetery gate
-  when level<60
+step The slope at the cemetery gate
+  when level<59.93
   when onquest 6021
+  when !complete 6021
   zone Eastern Plaguelands
-  kill 228620 x4 @26.88,63.91 live
-  tip Open a path back to the road before going downstairs.
+  kill 11290 x4 @22.37,71.25 live
+  tip Stay outside the crypt and take the guards on the path to the scroll.
 
 step The lower steps of the Undercroft
   when level<60
@@ -87,12 +121,26 @@ step Zaeldarr in the crypt
   collect 15785 quest 6021.1 npc 12250 @23.07,72.63 live
   tip Take the head upstairs. Leave the two dirt mounds until you return.
 
+step The path east out of the graveyard
+  when level<59.93
+  when onquest 5903
+  zone Eastern Plaguelands
+  kill 228620 x4 @26.13,70.65 live
+  tip Exit along the high ground. Follow the ridge northeast.
+
 step The upper road out of the cemetery
   when level<60
   when onquest 6024
   zone Eastern Plaguelands
   kill 228620 x4 @30.55,68.18 live
-  tip Return northeast along the road.
+  tip Work north outside the graves. Stay east of the farm.
+
+step The north end of the cemetery
+  when level<59.67
+  when onquest 6024
+  zone Eastern Plaguelands
+  kill 228620 x4 @26.88,63.91 live
+  tip Follow the ridge north beside the cemetery. Turn east outside the last row of graves.
 
 step The crossing west of Corin’s Crossing
   when level<60
@@ -194,6 +242,20 @@ step Termite mounds along the northern road
   along until termites
   use 15042 quest 5903.1 @39.62,19.30 live -- Use the empty jar at large mounds.
 
+step The first mounds west of the road
+  when level<59.93
+  when onquest 5903
+  zone Eastern Plaguelands
+  kill 8530 x2 @36.17,18.67 live
+  tip Look for termite mounds on the near side of each tree as you move into Plaguewood.
+
+step The line of trees above the road
+  when level<59.93
+  when onquest 5903
+  zone Eastern Plaguelands
+  kill 8540 x2 @35.91,16.76 live
+  tip Keep using the jar when you see a mound. Leave the northern road to Stratholme alone.
+
 step The first ruins along the northern road
   when level<60
   when onquest 5903
@@ -201,12 +263,26 @@ step The first ruins along the northern road
   kill 8543 x4 @36.88,17.67 live
   tip Stay south of the gates of Stratholme. Keep using the jar.
 
+step The casters on the way to the mill
+  when level<59.93
+  when onquest 5903
+  zone Eastern Plaguelands
+  kill 8524 x2 @34.01,17.72 live
+  tip Use the trees to split the casters. Check the nearest mounds before continuing west.
+
 step Shriekers beside the ruined buildings
   when level<60
   when onquest 5903
   zone Eastern Plaguelands
   kill 8541 x4 @30.18,17.71 live
   tip Work west along the broken walls and check both sides for mounds.
+
+step The path below the necromancers
+  when level<59.93
+  when onquest 5903
+  zone Eastern Plaguelands
+  kill 8553 x2 @25.97,15.11 live
+  tip Move west along the lower path. Pull the casters back from the other undead.
 
 step The road south of Stratholme
   when level<60
@@ -222,6 +298,13 @@ step The west end of the Plaguewood
   kill 8541 x4 @21.44,21.01 live
   tip Clear the approach to the last mounds.
 
+step The slope below the last trees
+  when level<59.93
+  when onquest 5903
+  zone Eastern Plaguelands
+  kill 8540 x3 @21.07,18.75 live
+  tip Stay below the road and check the ground by the tree roots.
+
 step Termites in Plaguewood
   label termites
   use 15042 quest 5903.1 @18.49,17.67 live -- Fill the jar at the remaining mounds.
@@ -230,6 +313,13 @@ step The last termites in Plaguewood
   when onquest 5903
   when !complete 5903
   collect 15043 x100 quest 5903.1 @18.49,17.67 live -- Use the empty jar on the termite mounds.
+
+step The ridge on the approach to Terrordale
+  when level<59.93
+  when onquest 5281
+  zone Eastern Plaguelands
+  kill 8598 x4 @16.87,19.52 live
+  tip Go west toward Egan. Keep out of the plaguewood camps to the north.
 
 step The turn toward Terrordale
   when level<60

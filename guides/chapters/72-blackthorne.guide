@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/blackthorne
 title The Blackthorne Pact
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 1
+version 2
 faction Alliance
 levels 58-59
 zone Winterspring
@@ -207,6 +207,20 @@ step The book on the shelf
   zone Mount Hyjal
   accept 93521 object 710894 @76.93,35.45 map 2482 live optional
   tip Take the notes if the shelf is clear. Skip the step if the elite is guarding the room.
+
+step The open shore beyond the wisps
+  when level<59.72
+  when onquest 93127
+  zone Mount Hyjal
+  kill 249490 x4 @79.23,42.91 live
+  tip Use the outer edge of the water. Head northeast toward the first sentinel and stay clear of the Pact patrols.
+
+step The rise above the shore
+  when level<59.53
+  when onquest 93127
+  zone Mount Hyjal
+  kill 249490 x4 @78.93,38.30 live
+  tip Use the hill east of the camp to separate the flying targets. Let the elite Blackthorne Courier go past before climbing.
 
 step The eastern slope above the water
   when level<59.80

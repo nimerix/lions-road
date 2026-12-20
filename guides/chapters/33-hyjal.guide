@@ -4,7 +4,7 @@ levels 54-56
 zone Winterspring
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 8
+version 9
 next lions-road/alliance/human-solo/barkskin
 
 step Evie’s shroud requires 55. Finish the patrol and the western den watchers before you leave.
@@ -102,6 +102,7 @@ step The first fright in Everlook
 
 step The last chillwind horns for Felnok
   when complete 4809
+  when !turnedin 92859
   zone Winterspring
   turnin 4809
   accept 4810

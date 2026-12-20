@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/lights-hope
 title The road to Light’s Hope
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 2
+version 3
 faction Alliance
 levels 57-58
 zone Western Plaguelands
@@ -67,6 +67,20 @@ step The open ground east of the crossing
   kill 8601 x4 @44.44,50.43 live
   tip Pass south of the lake. Stay outside the camps and take the east road to the chapel.
 
+step The road beyond the crossing
+  when level<58.47
+  when onquest 5210
+  zone Eastern Plaguelands
+  kill 8601 x3 @58.20,53.45 live
+  tip Keep heading east for the chapel. Avoid the center of Corin’s Crossing until you have Carlin’s orders.
+
+step The last bend before the chapel
+  when level<58.47
+  when onquest 5210
+  zone Eastern Plaguelands
+  kill 8601 x3 @61.12,53.61 live
+  tip Continue east on the open ground. Ignore the slimes by the ditch.
+
 step The chapel flight master
   zone Eastern Plaguelands
   getfp "Light's Hope Chapel"
@@ -83,6 +97,38 @@ step Gregor’s second message for the Duke
   zone Eastern Plaguelands
   turnin 6030
 
+step The first minion stones for the Duke
+  when turnedin 5401
+  when has 12840 x20
+  when !turnedin 5510
+  when !onquest 5510
+  zone Eastern Plaguelands
+  accept 5510
+  tip Hand in one full stack from the road. Keep the commission equipped for the next stop.
+
+step Hand in the first minion stones for the Duke
+  when onquest 5510
+  when has 12840 x20
+  zone Eastern Plaguelands
+  collect 12840 x20 anywhere
+  turnin 5510
+
+step The first invader stones for the Duke
+  when turnedin 5401
+  when has 12841 x10
+  when !turnedin 5509
+  when !onquest 5509
+  zone Eastern Plaguelands
+  accept 5509
+  tip Hand in one full stack from the road. Keep the commission equipped for the next stop.
+
+step Hand in the first invader stones for the Duke
+  when onquest 5509
+  when has 12841 x10
+  zone Eastern Plaguelands
+  collect 12841 x10 anywhere
+  turnin 5509
+
 step Pamela’s message for Uncle Carlin
   when onquest 5241
   zone Eastern Plaguelands
@@ -95,12 +141,35 @@ step Chromie’s letter for Carlin
   turnin 5210
   accept 5181
 
+step The flayers west of the chapel
+  when level<58.47
+  when onquest 5211
+  zone Eastern Plaguelands
+  kill 8532 x4 @69.61,46.65 live
+  tip Leave the chapel to the west. Speak to any Darrowshire Spirits left after the fight. Carry on southwest.
+
 step The eastern edge of Corin’s Crossing
   when level<58.52
   when onquest 5211
   zone Eastern Plaguelands
   kill 8525 x4 @53.32,61.84 live
   tip Return west from the chapel to the outer buildings. Pull the warders away from the ghouls.
+
+step The south road outside the crossing
+  when level<58.16
+  when onquest 5181
+  when !complete 6185
+  zone Eastern Plaguelands
+  kill 8597 x2 @66.58,60.72 live
+  tip Turn southwest below the chapel and follow the road to the ghouls. Leave the blighted ground to your north.
+
+step Grubs beside the southern road
+  when level<58.16
+  when onquest 5181
+  when !complete 6185
+  zone Eastern Plaguelands
+  kill 8603 @63.99,60.85 live
+  tip Keep heading west and watch for the patrol coming out of Corin’s Crossing.
 
 step The first ghouls south of the crossing
   when level<58.52
@@ -109,12 +178,27 @@ step The first ghouls south of the crossing
   kill 8531 x5 @52.46,62.48 live
   tip Talk to each spirit as soon as it appears. A kill alone does not free it.
 
+step The ruins north of the first houses
+  when level<58.47
+  when onquest 5211
+  when !complete 5211
+  zone Eastern Plaguelands
+  kill 8548 x3 @53.25,55.57 live
+  tip Follow the outer houses north. Break line of sight on the corners. Keep freeing spirits from ghouls along the lane.
+
 step The spirits on the lower road
   when !complete 5211
   when onquest 5211
   zone Eastern Plaguelands
   talk 11064 quest 5211.1
-  tip Take gibbering ghouls outside the houses and talk to each spirit before it fades. Move north to the next group if the road is empty.
+  tip Kill one gibbering ghoul, then speak to the spirit before the next pull. Check the count after each conversation. Work north along the ruins instead of waiting at one house.
+
+step The path out of Corin’s Crossing
+  when level<58.47
+  when onquest 5181
+  zone Eastern Plaguelands
+  kill 8548 x3 @50.38,57.95 live
+  tip Use the west end of the ruins to reach the scar. Avoid the main crossroads.
 
 step The approach to the shattered sword
   when level<58.52
@@ -129,6 +213,14 @@ step The sword on the edge of the scar
   zone Eastern Plaguelands
   collect 12957 quest 5181.2 @46.83,55.46 live
   tip Approach from the east. Avoid the center of the scar and turn north for the lake.
+
+step The bend above the scar
+  when level<58.16
+  when onquest 5181
+  when !complete 6185
+  zone Eastern Plaguelands
+  kill 8601 x3 @49.08,45.81 live
+  tip Follow the dry ground up the east side of the scar. Circle the southern shore to reach the skull.
 
 step The south shore of Blackwood Lake
   when level<58.52
@@ -157,12 +249,36 @@ step The frenzied hounds north of the lake
   kill 8598 x5 quest 5542.3 @45.40,35.04 live
   tip Stay on the south side of the northern road. Finish the last five for Tirion. Leave the northern ruins and the trolls for later.
 
+step The rise behind the field camp
+  when level<58.47
+  when onquest 98109
+  when !complete 5542
+  zone Eastern Plaguelands
+  kill 8598 x3 @46.76,31.91 live
+  tip Round the hill toward the chapel. Check the plaguehound count before leaving the lake.
+
 step The road from the lake toward the chapel
   when level<58.52
   when complete 5542
   zone Eastern Plaguelands
   kill 8605 x4 @50.98,39.87 live
   tip Move south of the tower and follow the open ground back east. Keep off the road if a patrol is passing.
+
+step The path back to the eastern road
+  when level<58.16
+  when onquest 98109
+  when !complete 6185
+  zone Eastern Plaguelands
+  kill 8598 x2 @56.31,35.89 live
+  tip Turn southeast for the chapel. Keep the frenzied hounds apart.
+
+step The rise before the chapel road
+  when level<58.16
+  when onquest 98109
+  when !complete 6185
+  zone Eastern Plaguelands
+  kill 8605 x3 @61.24,40.31 live
+  tip Cross the hill going east. Stay north of Corin’s Crossing.
 
 step The sword and skull for Carlin
   when complete 5181
@@ -203,6 +319,38 @@ step Ashlam’s reward for the four farms
   accept 5237
   turnin 5237
 
+step The remaining minion stones for Pureheart
+  when turnedin 5401
+  when has 12840 x20
+  when !turnedin 5402
+  when !onquest 5402
+  zone Western Plaguelands
+  accept 5402
+  tip Hand in one full stack from the road. Keep the commission equipped for the next stop.
+
+step Hand in the remaining minion stones for Pureheart
+  when onquest 5402
+  when has 12840 x20
+  zone Western Plaguelands
+  collect 12840 x20 anywhere
+  turnin 5402
+
+step The remaining invader stones for Pureheart
+  when turnedin 5401
+  when has 12841 x10
+  when !turnedin 5403
+  when !onquest 5403
+  zone Western Plaguelands
+  accept 5403
+  tip Hand in one full stack from the road. Keep the commission equipped for the next stop.
+
+step Hand in the remaining invader stones for Pureheart
+  when onquest 5403
+  when has 12841 x10
+  zone Western Plaguelands
+  collect 12841 x10 anywhere
+  turnin 5403
+
 step Flint’s report if the farm was clear
   when complete 6185
   zone Western Plaguelands
@@ -220,6 +368,78 @@ step Bolvar at Stormwind Keep
   zone Stormwind City
   turnin 6186
   tip Leave the group assignment at the keep.
+
+step The short flight from Stormwind to the Steppes
+  when onquest 84146
+  when level>=58
+  when zone "Stormwind City"
+  zone Stormwind City
+  goto 66.30,62.67 "Stormwind flight master" era
+  fly "Morgan's Vigil"
+
+step Chillwind to the Steppes without Bolvar
+  when onquest 84146
+  when level>=58
+  when zone "Western Plaguelands"
+  zone Western Plaguelands
+  goto 42.95,84.95 "Chillwind Camp flight master" era
+  fly "Morgan's Vigil"
+
+step The fallen tree below the camp
+  when level>=58
+  when onquest 84146
+  zone Burning Steppes
+  goto 56.96,26.93 "Approach the fallen tree from the east. Avoid the elite Firesworn below the slope." era
+
+step The path above the tree
+  when level>=58
+  when onquest 84146
+  zone Burning Steppes
+  kill 228609 x3 @56.86,25.07 era
+  tip Take the path beside the fallen tree. Stay above the elite Firesworn. Pull the smugglers down the path one by one.
+
+step The tents above the ledge
+  when level>=58
+  when onquest 84146
+  zone Burning Steppes
+  kill 228610 x3 @54.66,23.56 era
+  tip Work west along the upper path. The bag is on a table.
+
+step The Red Bag on the table
+  when level>=58
+  when onquest 84146
+  zone Burning Steppes
+  turnin 84146 npc 218236 @53.00,24.40 era
+  accept 84211 object 457056 @53.00,24.22 era
+  tip Leave a free bag slot for the reward. Check the table again for the next order.
+
+step Both parts for Nami
+  when level>=58
+  when !complete 84211
+  when onquest 84211
+  zone Burning Steppes
+  collect 226698 quest 84211.1 @52.83,25.94 era
+  collect 226699 quest 84211.2 @53.12,26.85 era
+  tip Stay at the south edge. Draw a single guard out before opening a container. Smugglers and bootleggers can also drop both parts. Skip the camp if the pack stays together.
+
+step Leave an occupied camp
+  when onquest 84211
+  when !complete 84211
+  abandon 84211 -- Take the bag and leave if the group blocks the supplies.
+
+step Everlook from the poachers’ camp
+  when zone "Burning Steppes"
+  when bound "Everlook"
+  when has 6948
+  when !cooldown item 6948
+  zone Burning Steppes
+  hearth "Everlook"
+
+step The flight to the Ratchet ship from the Steppes
+  when zone "Burning Steppes"
+  zone Burning Steppes
+  goto 84.38,68.30 "Morgan's Vigil flight master" era
+  fly "Booty Bay"
 
 step Everlook from Stormwind
   when zone "Stormwind City"
@@ -263,3 +483,9 @@ step Ratchet to Everlook if the hearth is cooling
   zone The Barrens
   goto 63.12,37.11 "Ratchet flight master" era
   fly "Everlook"
+
+step The recovered parts for Nami
+  when complete 84211
+  zone Winterspring
+  turnin 84211
+  tip Leave the book delivery. The next flight goes straight to the foothills.

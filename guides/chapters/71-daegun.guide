@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/daegun
 title The ruins of Dae’gun
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 1
+version 2
 faction Alliance
 levels 57-58
 zone Mount Hyjal
@@ -16,32 +16,24 @@ step Maerion at the north end of the ruins
   accept 97009
   tip Wait for Doomguard Xarkul to pass before crossing.
 
-step The first hounds below Maerion
+step Hounds below Maerion
   when onquest 92960
   when !complete 92960
   when !has 271220 x6
   zone Mount Hyjal
-  kill 249230 x5 @64.36,35.43 live either
+  kill 249230 x9 @64.36,35.43 live either
   collect 271220 x6 anywhere either
-  tip Both orders use the same hounds. Wait for Xarkul to pass, then take singles along the eastern wall.
+  tip Follow the east wall south once. Loot both essence and spikes. Stay clear of Xarkul. Skip ahead as soon as the wall is clear, even with missing drops.
 
-step Hounds by the outer wall
-  when onquest 92960
-  when !complete 92960
-  when !has 271220 x6
-  zone Mount Hyjal
-  kill 249230 x5 @64.36,35.43 live either
-  collect 271220 x6 anywhere either
-  tip Follow the wall south. Do not step into the center of the ruins.
-
-step Hounds on the way back to Maerion
+step The last spikes on the way back
   when onquest 97009
   when !complete 97009
+  when has 276100 x8
   when !has 276100 x12
   zone Mount Hyjal
-  kill 249230 x5 @64.36,35.43 live either
+  kill 249230 x4 @64.36,35.43 live either
   collect 276100 x12 anywhere either
-  tip One pass only. If the spikes are scarce, skip Maerion’s signal.
+  tip Only take hounds you pass on the way back. Skip this step if the path is clear. Do not wait for more spawns.
 
 step Maerion’s signal for the tower
   when complete 97009
@@ -74,6 +66,7 @@ step Wire at the tower
   when onquest 92011
   zone Mount Hyjal
   collect 250775 x5 quest 92011.1 @53.15,33.60 map 2482 live
+  tip Watch for Xarkul from the tower before going down for the wire. Stay away from the center of the ruins.
 
 step Supplies on the southern path
   when onquest 96971
@@ -84,6 +77,7 @@ step Azgalor’s ashes
   when onquest 92335
   zone Mount Hyjal
   collect 253239 quest 92335.1 @49.51,34.58 map 2482 live
+  tip Approach from the south after the patrol passes. Retreat to the supply trail if a Doomguard turns back.
 
 step Scrap at the western buildings
   when onquest 92011
@@ -141,6 +135,48 @@ step The workshop demonstration
   accept 92328
   task "Turn the two gears and connect the battery terminals on both sides."
   turnin 92328
+
+step The road below Kaylaena
+  when level<58.73
+  when complete 92335
+  zone Mount Hyjal
+  kill 248395 x4 @60.66,66.73 live
+  tip Follow the path south. Keep to the outer edge of the thicket.
+
+step The eastern edge of the thicket
+  when level<58.73
+  when complete 92335
+  zone Mount Hyjal
+  kill 248395 x4 @62.97,66.59 live
+  tip Work southeast across the trail. Leave the center of the grove alone.
+
+step The bear trail above the old battlefield
+  when level<58.73
+  when complete 92335
+  zone Mount Hyjal
+  kill 244530 x4 @67.86,74.72 live
+  tip Take the southeast trail toward the battlefield. Stay east of Sunderbark.
+
+step Stags on the lower path
+  when level<58.73
+  when complete 92335
+  zone Mount Hyjal
+  kill 248042 x4 @69.40,78.58 live
+  tip Follow the path toward Ketharas. Keep south of the battlefield.
+
+step The owls on the way to Ketharas
+  when level<58.73
+  when complete 92335
+  zone Mount Hyjal
+  kill 261914 x4 @71.65,80.00 live
+  tip Use the trees as cover. Pull the owls back to the path.
+
+step The turn into camp
+  when level<58.73
+  when complete 92335
+  zone Mount Hyjal
+  kill 244530 x4 @72.21,80.94 live
+  tip Head east into camp. Hand in the ashes, the jewel and the drop together.
 
 step Ketharas and the stolen life
   when complete 92317

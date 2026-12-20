@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/dalsons-tears
 title Dalson’s Tears and the Writhing Haunt
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 2
+version 3
 faction Alliance
 levels 54-55
 zone Western Plaguelands
@@ -69,6 +69,17 @@ step Mrs. Dalson’s diary
   accept 5058
   turnin 5058
   tip Read the diary in the barn. If the Wandering Skeleton is outside, loot its key. Leave if someone has already taken it.
+
+step The Wandering Skeleton by the barn
+  when turnedin 5058
+  when !has 12738
+  when !has 12739
+  when !turnedin 5059
+  when !turnedin 5060
+  when level>=54
+  zone Western Plaguelands
+  kill 10816 @47.71,49.87 era
+  tip Check the yard by the outhouse for the key. Skip this step if the skeleton is gone. Do not wait for it.
 
 step The locked outhouse
   label unlocked
