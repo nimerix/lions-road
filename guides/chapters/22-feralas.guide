@@ -4,11 +4,11 @@ levels 42-44
 zone Tanaris
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 8
+version 9
 next lions-road/alliance/human-solo/lost-rigger
 
 step Jhordy at the east gate
-  when level<43
+  when level<43.40
   when !turnedin 97536
   when !onquest 97536
   zone Tanaris
@@ -42,6 +42,17 @@ step Sand between the east gate and the wells
   kill 5422 x5 @55.80,26.99 era
   kill 5425 x7 @57.16,25.56 era
   tip Use the crate as you ride past the scorpids. Check rocs for gizzards if you have Rhapsody’s order. Stop at the first well.
+
+step The rocs along the refuse route
+  when level>=42
+  when onquest 1452
+  when onquest 97536
+  when !has 6257 x3
+  when level<43.22
+  zone Tanaris
+  kill 5428 x7 @56.09,25.38 era either
+  collect 6257 x3 quest 1452.1 npc 5428 @56.09,25.38 era either
+  tip Pick up gizzards as you spread out the loads. Ride back to town when the crate is empty.
 
 step The last load before returning to town
   when onquest 97536
@@ -236,11 +247,30 @@ step The downhill path to the ferry
   level 43.27 grind 5260
   tip Follow the road west through the apes. Check for livers if you have the order. Stay out of the hills. Leave when you reach Feral Scar Vale.
 
+step The northern pass toward the ferry
+  when level>=42
+  when onquest 2972
+  when onquest 1452
+  when !has 6258 x3
+  when level<43.4
+  zone Feralas
+  kill 5272 x7 @59.80,51.19 era either
+  collect 6258 x3 quest 1452.2 either
+  tip Use the slope above the ogres. Loot bears for Rhapsody until you reach the turn toward Feral Scar Vale.
+
 step Apes between the ogre trail and the ferry
   when level<43.25
   zone Feralas
   kill 5260 x12 @57.86,55.52 era
   tip Follow the road west through the apes. Check for livers if you have the order. Stay out of the hills. Leave when you reach Feral Scar Vale.
+
+step The slope before the dock
+  when level>=42
+  when onquest 2972
+  when level<43.47
+  zone Feralas
+  kill 5287 x6 @51.53,47.27 era
+  tip Take the howlers blocking the way down toward the dock. Swing inland before the coast to avoid the elementals.
 
 step The crossing to Feathermoon
   label ferry
@@ -363,6 +393,17 @@ step Shamans south of the ruins
   zone Feralas
   kill 5236 x8 quest 2982.2 @60.03,66.38 era
   tip Pull single shamans away from the ruins. Leave the ogres on the southern ridge alone.
+
+step The path north from the ogres
+  when level>=43
+  when complete 2982
+  when onquest 1452
+  when !has 6259 x3
+  when level<43.66
+  zone Feralas
+  kill 5260 x8 @57.53,54.33 era either
+  collect 6259 x3 quest 1452.3 npc 5260 @57.53,54.33 era either
+  tip Ride straight west at the last hut. Check apes for livers once on the way back to the ferry.
 
 step Return ferry from the Forgotten Coast
   note "The next stop is Feathermoon Stronghold."

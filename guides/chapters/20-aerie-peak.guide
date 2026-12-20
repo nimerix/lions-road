@@ -4,7 +4,7 @@ levels 41-44
 zone Loch Modan
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 8
+version 9
 next lions-road/alliance/human-solo/feralas
 
 step The report from Agmond’s End
@@ -242,6 +242,14 @@ step The last huts before Rhapsody
   level 41.95 grind 2651
   tip Check the huts on the way to the last cage. Stop at the cage and go to Rhapsody even if the village is empty.
 
+step Above the last cage
+  when onquest 2988
+  when !complete 2988
+  when level<42.87
+  zone The Hinterlands
+  kill 2652 x5 @31.99,58.42 era
+  tip Clear around the last cage. Stop when you can open it and stay well away from Zul’arek.
+
 step The cage by the second village
   when onquest 2988
   zone The Hinterlands
@@ -453,6 +461,15 @@ step The mine behind the camp
   kill 260996 x5 quest 96015.2 @26.94,34.42 live
   tip Take the path north around the camp. Check the mine once and skip the remaining miners if it is empty.
 
+step The exit past the rescue tents
+  when complete 94888
+  when level>=42
+  when level<42.9
+  zone Riverglades
+  kill 256795 x6 @31.31,42.30 live
+  kill 256799 x4 @32.21,42.16 live
+  tip Use the east path after the last rescue. Stop where the tents end. Leave Kilgar and the enforcers alone.
+
 step Riftan with the scouts
   when complete 94888
   zone Riverglades
@@ -607,6 +624,19 @@ step Ruzzgot’s report for Friz
   zone Riverglades
   turnin 95327
 
+step Friz and the pirates
+  when turnedin 94928
+  when !turnedin 95288
+  when !onquest 95288
+  zone Riverglades
+  accept 95288
+
+step Goods from the Eastsea crew
+  when onquest 95288
+  zone Riverglades
+  along until eastcargo
+  collect 268796 x8 quest 95288.1 npc 257901 @81.40,44.25 live
+
 step The package for Bentcoin
   when level>=43
   when turnedin 95288
@@ -631,6 +661,13 @@ step Kegs for the wharfmaster
   zone Riverglades
   accept 95123
 
+step The parcel from the pirates
+  label eastcargo
+  when onquest 95288
+  zone Riverglades
+  collect 268796 x8 quest 95288.1 npc 257901 @81.46,45.44 live
+  tip Take goods from the buccaneers and musketeers as you ride north to the kegs. Stop at the gun crews, even if short.
+
 step The Eastsea gun crews
   when level>=43
   when onquest 95122,95123
@@ -651,6 +688,19 @@ step The kegs for Whizzbuzz
   when complete 95123
   zone Riverglades
   turnin 95123
+
+step The recovered goods for Friz
+  when complete 95288
+  zone Riverglades
+  turnin 95288
+
+step Bentcoin’s package after the kegs
+  when level>=43
+  when turnedin 95288
+  when !turnedin 95293
+  when !onquest 95293
+  zone Riverglades
+  accept 95293
 
 step The charges from Whizzbuzz
   when level>=43
@@ -739,7 +789,7 @@ step Flowers for Tessa
 
 step Sentinel Hill before the beach
   when level>=42
-  when level<43.25
+  when level<43.7
   when !turnedin 48
   when !onquest 48
   when taxi "Sentinel Hill"
@@ -749,7 +799,7 @@ step Sentinel Hill before the beach
 
 step Grimbooze south of Sentinel Hill
   when level>=42
-  when level<43.25
+  when level<43.7
   when taxi "Sentinel Hill"
   when !turnedin 48
   when !onquest 48
@@ -770,6 +820,7 @@ step Farholde Keep to Booty Bay
   fly "Booty Bay"
 
 step Dizzy One-Eye if you missed him on the docks
+  when turnedin 597
   when !turnedin 604
   when level>=41
   zone Stranglethorn Vale
@@ -778,7 +829,7 @@ step Dizzy One-Eye if you missed him on the docks
   accept 576 only Alliance
 
 step Fleet Master Seahorn if you missed his orders
-  when !turnedin 604
+  when turnedin 599
   when level>=41
   zone Stranglethorn Vale
   when !turnedin 604
@@ -786,6 +837,7 @@ step Fleet Master Seahorn if you missed his orders
   accept 604 only Alliance
 
 step Deeg if you missed his request
+  when turnedin 597
   when !turnedin 604
   when level>=41
   when !turnedin 587
@@ -860,11 +912,11 @@ step The missing trunk
   zone Stranglethorn Vale
   accept 95322
 
-step The trunk in the Bloodsail camp
+step The stolen trunk outside the bay
   when onquest 95322
   zone Stranglethorn Vale
   interact 639870 quest 95322.1 @29.85,71.00 era
-  tip Look among the tents as you leave town. Skip the trunk if the pirates are packed together.
+  tip Look among the tents as you leave town. Skip the trunk if the mercenaries are packed together.
 
 step The trunk for Ruzzgot
   when complete 95322

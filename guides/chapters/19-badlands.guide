@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/badlands
 title The temple and the Badlands
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 7
+version 8
 faction Alliance
 levels 41-43
 zone Riverglades
@@ -53,6 +53,7 @@ step The trail to the Venture Co. ledger
   accept 95325
 
 step Dizzy One-Eye if you missed him on the docks
+  when turnedin 597
   when level>=41
   zone Stranglethorn Vale
   when !onquest 576
@@ -60,6 +61,7 @@ step Dizzy One-Eye if you missed him on the docks
   accept 576 only Alliance
 
 step Fleet Master Seahorn if you missed his orders
+  when turnedin 599
   when level>=41
   zone Stranglethorn Vale
   when !turnedin 604
@@ -67,6 +69,7 @@ step Fleet Master Seahorn if you missed his orders
   accept 604 only Alliance
 
 step Deeg if you missed his request
+  when turnedin 597
   when level>=41
   when !turnedin 587
   when !onquest 587
@@ -108,9 +111,11 @@ step The last bend before Booty Bay
 step The path back through the Bloodsail camps
   when level<42.15
   when complete 604
-  when onquest 576,587
+  when onquest 587
+  when !complete 587
   zone Stranglethorn Vale
-  kill 1563 x10 @26.53,83.51 era
+  kill 1563 x7 @26.53,83.51 era either
+  collect 3910 x15 quest 587.1 npc 1563 @26.53,83.51 era either
   tip Loot on the way back for Dizzy and Deeg. Leave the beach when you reach the path, even if the drops are missing.
 
 step The charts and orders for Seahorn
@@ -232,6 +237,17 @@ step Maury and Jon-Jon in the western ruins
   collect 3925 quest 609.2
   tip Pull the named pirates away from the zombies. Loot both for mixture.
 
+step The east path out of the western ruins
+  when level>=42
+  when onquest 621
+  when !complete 621
+  when onquest 609
+  when level<42.55
+  zone Stranglethorn Vale
+  kill 1491 x5 @34.97,50.57 era either
+  collect 4016 x12 quest 621.1 npc 1491 @34.97,50.57 era either
+  tip Fight toward the road while you collect the mixture. Stop at the end of the wall.
+
 step Chucky in the eastern ruins
   when level>=42
   collect 3926 quest 609.3
@@ -307,7 +323,36 @@ step The temple map from Brohann
   zone Stormwind City
   accept 1448
 
+step The Westfall road if you missed Sentinel Hill
+  when level>=40
+  when level<43.3
+  when !turnedin 48
+  when !onquest 48
+  when !taxi "Sentinel Hill"
+  zone Westfall
+  getfp "Sentinel Hill"
+  tip Leave Stormwind through the main gate. Follow the road past Goldshire to Westfall, then take the first turn south to Sentinel Hill.
+
+step Grimbooze before the eastbound flight
+  when level>=40
+  when level<43.3
+  when !turnedin 48
+  when !onquest 48
+  when zone "Westfall"
+  when !turnedin 48
+  when !onquest 48
+  zone Westfall
+  accept 48
+  tip Ride south from the tower and take the spring order. Keep it for the naga beach.
+
+step Sentinel Hill to Darkshire
+  when zone "Westfall"
+  zone Westfall
+  goto 56.57,52.67 "Sentinel Hill flight master" era
+  fly "Darkshire"
+
 step Stormwind to Darkshire
+  when !zone "Duskwood"
   zone Stormwind City
   goto 66.30,62.67 "Stormwind flight master" era
   fly "Darkshire"
@@ -696,11 +741,46 @@ step Sigrun before going east
   zone Badlands
   accept 733
 
+step Sigrun's whelps
+  when level>=41
+  when level<42.38
+  when !turnedin 706
+  when !onquest 706
+  zone Badlands
+  accept 706
+  tip Treat the heart as a bonus. You will pass the west end of the ravine on your way to Garek.
+
 step Scrap at the camp by the supply crate
   when onquest 733
   zone Badlands
   collect 4630 x7 quest 733.1 npc 2906 @65.52,22.05 era
   tip Loot warriors and mystics around the crate. Leave any missing scrap for the south camp.
+
+step The rise beyond the troggs
+  when onquest 706
+  when !complete 706
+  when level<42.41
+  zone Badlands
+  kill 2730 x5 @72.68,33.39 era
+  tip Stay above the ravine. Stop at the first whelps.
+
+step The whelps on the northern shelf
+  when onquest 706
+  when !complete 706
+  zone Badlands
+  kill 2725 x8 @83.71,30.51 era either
+  collect 4612 quest 706.1 npc 2725 @83.71,30.51 era either
+  tip Sweep the north edge once. Stay out of the ravine and away from the elite drakes. Head back to Sigrun even if the heart never drops.
+
+step Leave the whelps behind
+  when onquest 706
+  when !complete 706
+  abandon 706 -- No second pass. Leave the northern shelf and return to the camp.
+
+step The heart for Sigrun
+  when complete 706
+  zone Badlands
+  turnin 706
 
 step The scrap for Sigrun
   when complete 733
@@ -867,6 +947,15 @@ step Lotwil’s greater elementals
   when !onquest 712
   zone Badlands
   accept 712
+
+step The southern path into the ravine
+  when level>=42
+  when onquest 712
+  when !complete 712
+  when level<42.71
+  zone Badlands
+  kill 2718 x4 @9.53,77.84 era
+  tip Use the path on the western edge of the ogres for the last test. Pull shamans out of camp before turning southeast.
 
 step Bracers south of the ogres
   when level>=42

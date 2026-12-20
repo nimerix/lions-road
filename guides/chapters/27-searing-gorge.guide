@@ -1,182 +1,565 @@
 guide lions-road/alliance/human-solo/searing-gorge
-title Thorium Point, the Slag Pit and Suntara
+title The Badlands and Thorium Point
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 5
+version 6
 faction Alliance
-levels 47-48
-zone Azshara
-next lions-road/alliance/human-solo/nethergarde
+levels 44-46
+zone The Hinterlands
+next lions-road/alliance/human-solo/talrendis
 
-step Talrendis Point flight master
-  skipto thorium-point when zone Searing Gorge
-  skipto gadgetzan-flight when zone Tanaris
-  zone Azshara
-  goto 11.90,77.48 "Talrendis flight master"
-  fly "Theramore"
+step The high road before Thorium Point
+  skipto gorge when level<45
+  skipto gorge when level>=45.4
+  skipto gorge when turnedin 86616
+  skipto gorge when zone "Searing Gorge"
+  skipto gorge when !taxi "Aerie Peak"
+  zone The Hinterlands
+  vendor nearest
 
-step Flight from Gadgetzan
-  label gadgetzan-flight
-  when zone Tanaris
-  zone Tanaris
-  goto 50.95,29.33 "Gadgetzan flight master"
-  fly "Theramore"
+step Stormwind to Aerie Peak
+  when zone "Stormwind City"
+  zone Stormwind City
+  goto 66.30,62.67 "Stormwind flight master" era
+  fly "Aerie Peak"
 
-step Theramore docks
-  zone Dustwallow Marsh
-  note "Take the ferry across to the Wetlands."
-  goto 71.73,56.66 "Menethil ferry" era
+step Sentinel Hill to Aerie Peak
+  when zone "Westfall"
+  zone Westfall
+  goto 56.57,52.67 "Sentinel Hill flight master" era
+  fly "Aerie Peak"
 
-step Menethil Harbor
-  zone Wetlands
-  goto 9.52,59.66 "Menethil Harbor flight master" era
+step Farholde Keep to Aerie Peak
+  when zone "Riverglades"
+  zone Riverglades
+  goto 60.59,81.57 "Farholde Keep flight master" live
+  fly "Aerie Peak"
+
+step Thelsamar to Aerie Peak
+  when zone "Loch Modan"
+  zone Loch Modan
+  goto 33.94,50.79 "Thelsamar flight master" era
+  fly "Aerie Peak"
+
+step Maret at the edge of Aerie Peak
+  when level>=45
+  when !turnedin 86616
+  when !onquest 86616
+  zone The Hinterlands
+  accept 86616
+  tip Only take the low camps at the foot of the altar. Keep any spare necklaces for Fraggar.
+
+step Feathers along the north road
+  when onquest 3661
+  when !complete 3661
+  zone The Hinterlands
+  along until maret
+  collect 10819 x15 quest 3661.1 @25.90,53.72 era
+
+step The north trail to the lower camps
+  when onquest 86616
+  when !complete 86616
+  when !onquest 3661
+  when level<45.09
+  zone The Hinterlands
+  kill 2928 x6 @39.09,52.64 era
+  kill 2925 x5 @40.95,55.09 era
+  tip Approach from the north through the wood. Follow the road around the wolves and turn south toward the first tents.
+
+step The road beyond the bunker
+  when onquest 86616
+  when onquest 3661
+  when level<45.14
+  zone The Hinterlands
+  kill 2928 x7 @39.09,52.64 era
+  kill 2925 x4 @40.95,55.09 era
+  tip Look for feathers east of the lodge. Head south as the road turns up the slope.
+
+step Totems around the lower huts
+  when onquest 86616
+  zone The Hinterlands
+  along until last
+  collect 279225 x12 quest 86616.1 @46.74,66.30 era
+
+step Wolf pups on the northern approach
+  when onquest 86616
+  when !complete 86616
+  when level<45.15
+  zone The Hinterlands
+  kill 2680 x4 @44.65,65.40 era either
+  collect 279225 x12 quest 86616.1 either
+  tip Take the wolves on the way to the huts. Stay off the southern steps.
+
+step The west approach to the Vilebranch
+  when onquest 86616
+  when !complete 86616
+  when level<45.23
+  zone The Hinterlands
+  kill 2639 x4 @43.35,65.38 era
+  kill 4466 x4 @45.29,62.74 era
+  tip Start on the ground west of the steps. Loot the wooden totems as you work east around the outside.
+
+step At the foot of the altar
+  when onquest 86616
+  when !complete 86616
+  when level<45.25
+  zone The Hinterlands
+  kill 4467 x7 @45.34,66.67 era either
+  collect 279225 x12 quest 86616.1 either
+  tip Pull the soothsayers from the north side. Loot them and check the huts. Do not climb the stairs.
+
+step The last totems by the lower huts
+  label last
+  when !complete 86616
+  when onquest 86616
+  zone The Hinterlands
+  collect 279225 x12 quest 86616.1 @47.59,65.41 era
+  tip Avoid the altar and the path south to Jintha’Alor. End at the eastern huts. Keep missing totems for the next visit.
+
+step The track north of the altar
+  when onquest 86616
+  when !has 9259 x5
+  when level<45.28
+  zone The Hinterlands
+  kill 4466 x5 @49.45,65.46 era either
+  collect 9259 x5 anywhere either
+  tip Take the scalpers on the way out. Use any five spare necklaces at the lodge.
+
+step Feathers in the eastern woods
+  when onquest 3661
+  when !complete 3661
+  when level<45.28
+  zone The Hinterlands
+  kill 2929 x7 @51.40,58.40 era either
+  collect 10819 x15 quest 3661.1 either
+  tip Sweep the grass between the owlbeasts once. Follow the road west and leave the next ridge alone.
+
+step Maret after the lower camps
+  label maret
+  when complete 86616
+  zone The Hinterlands
+  turnin 86616
+
+step Spare necklaces in the lodge
+  when turnedin 2880
+  when has 9259 x5
+  when !turnedin 2881
+  when !onquest 2881
+  zone The Hinterlands
+  accept 2881
+
+step Spare necklaces in the lodge from your bags
+  when has 9259 x5
+  when onquest 2881
+  zone The Hinterlands
+  collect 9259 x5 anywhere
+  turnin 2881
+
+step The route past the excavation
+  label gorge
+  skipto rim when zone "Searing Gorge"
+  skipto south when !taxi "Thorium Point"
+  skipto rim when turnedin 712
+  skipto rim when !turnedin 711
+  skipto rim when level>=45
+  skipto road when zone "Loch Modan"
+  zone The Hinterlands
+  vendor nearest
+
+step Aerie Peak to Thelsamar
+  label south
+  when zone "The Hinterlands"
+  zone The Hinterlands
+  goto 11.11,46.09 "Aerie Peak flight master" era
+  fly "Thelsamar"
+
+step Sentinel Hill to Thelsamar
+  when zone "Westfall"
+  zone Westfall
+  goto 56.57,52.67 "Sentinel Hill flight master" era
+  fly "Thelsamar"
+
+step Farholde Keep to Thelsamar
+  when zone "Riverglades"
+  zone Riverglades
+  goto 60.59,81.57 "Farholde Keep flight master" live
+  fly "Thelsamar"
+
+step Stormwind to Thelsamar
+  when zone "Stormwind City"
+  zone Stormwind City
+  goto 66.30,62.67 "Stormwind flight master" era
+  fly "Thelsamar"
+
+step The southern pass above Hammertoe's dig
+  label road
+  zone Loch Modan
+  goto 47.19,80.82 "Badlands pass" era
+  enter "Badlands"
+
+step Lotwil’s greater elementals
+  when level>=42
+  when turnedin 711
+  when !turnedin 712
+  when !onquest 712
+  zone Badlands
+  accept 712
+
+step Bracers south of the ogres
+  when level>=42
+  when onquest 712
+  zone Badlands
+  collect 4628 x5 quest 712.1 npc 2736 @16.16,85.47 era
+  tip Sweep the southern edge once for the bracers. If you reach the west pass short, skip the rest and keep moving.
+
+step Lotwil on the way out
+  when complete 712
+  zone Badlands
+  turnin 712
+
+step Bracers at the west pass
+  when onquest 712
+  when !complete 712
+  abandon 712 -- Skip to keep the bracers. Move on even if the last few did not drop.
+
+step Frost Oil at the camp
+  when has 3829
+  when !turnedin 713
+  when !onquest 713
+  zone Badlands
+  accept 713 optional
+
+step Frost Oil at the camp from your bags
+  when has 3829 x1
+  when onquest 713
+  zone Badlands
+  collect 3829 x1 anywhere
+  turnin 713
+
+step The Gyrochronatom
+  when turnedin 713
+  when has 4389
+  when !turnedin 714
+  when !onquest 714
+  zone Badlands
+  accept 714
+
+step The Gyrochronatom from your bags
+  when has 4389 x1
+  when onquest 714
+  zone Badlands
+  collect 4389 x1 anywhere
+  turnin 714
+
+step Bronze bracers for Lucien
+  when turnedin 712
+  when has 2868
+  when !turnedin 716
+  when !onquest 716
+  zone Badlands
+  accept 716
+
+step Bronze bracers for Lucien from your bags
+  when has 2868 x1
+  when onquest 716
+  zone Badlands
+  collect 2868 x1 anywhere
+  turnin 716
+
+step Lotwil's binding
+  when turnedin 712
+  when turnedin 714
+  when !turnedin 734
+  when !onquest 734
+  zone Badlands
+  accept 734
+
+step Lucien by the wagon
+  when onquest 734
+  zone Badlands
+  turnin 734
+  accept 777
+
+step Lotwil's experiment
+  when onquest 777
+  zone Badlands
+  turnin 777
+  accept 778
+  tip Finish your preparations before you accept. The elemental appears at the camp.
+
+step The elemental at the camp
+  when onquest 778
+  zone Badlands
+  collect 4847 quest 778.1 npc 2919 @26.01,45.78 era
+  tip Kill the summoned guardian and loot the shackles.
+
+step The shackles for Lotwil
+  when complete 778
+  zone Badlands
+  turnin 778
+
+step The western pass to Searing Gorge
+  goto 1.09,62.92 "Searing Gorge pass"
+  enter "Searing Gorge"
+
+step Aerie Peak to Thorium Point
+  label rim
+  when zone "The Hinterlands"
+  zone The Hinterlands
+  goto 11.11,46.09 "Aerie Peak flight master" era
   fly "Thorium Point"
 
-step Thorium Point
-  label thorium-point
+step Sentinel Hill to Thorium Point
+  when zone "Westfall"
+  zone Westfall
+  goto 56.57,52.67 "Sentinel Hill flight master" era
+  fly "Thorium Point"
+
+step Stormwind to Thorium Point
+  when zone "Stormwind City"
+  zone Stormwind City
+  goto 66.30,62.67 "Stormwind flight master" era
+  fly "Thorium Point"
+
+step Farholde Keep to Thorium Point
+  when zone "Riverglades"
+  zone Riverglades
+  goto 60.59,81.57 "Farholde Keep flight master" live
+  fly "Thorium Point"
+
+step Thelsamar to Thorium Point
+  when zone "Loch Modan"
+  zone Loch Modan
+  goto 33.94,50.79 "Thelsamar flight master" era
+  fly "Thorium Point"
+
+step Thorium Point above the gorge
   zone Searing Gorge
   getfp "Thorium Point"
-  accept 7723
-  accept 7724
-  accept 7727
+  tip Follow the north rim. Keep 15 silk cloth for the dig.
 
-step The job board
-  accept 7728
-  accept 7729
-
-step Golems and lava spiders on the rim
-  along until spiders
-  kill 5854 x20 quest 7723.1
-  kill 5858 x20 quest 7724.1
-
-step Dark Iron patrols on the descent
-  along until pit
-  kill 5846 x15 quest 7729.1
-  kill 5844 x15 quest 7729.2
+step Windblade on the rim
+  when level>=43
+  when !turnedin 3441
+  when !onquest 3441
+  zone Searing Gorge
+  accept 3441
 
 step Windblade's story
-  accept 3441
+  when !complete 3441
+  when onquest 3441
+  zone Searing Gorge
   talk 8479 quest 3441.1
+  tip Keep talking until he finishes his story.
+
+step The end of the story
+  when complete 3441
+  zone Searing Gorge
   turnin 3441
+
+step Hearts and oil for Windblade
+  when turnedin 3441
+  when !turnedin 3442
+  when !onquest 3442
+  zone Searing Gorge
   accept 3442
 
-step Oil and hearts around Windblade's camp
+step Before the high ridge
+  when level<45
+  level 45
+  tip Return the grain in Westfall and the cage report at Aerie Peak before fighting on the ridge.
+
+step The trail east from Windblade
+  when onquest 3442
+  when !complete 3442
+  zone Searing Gorge
+  along until flame
   collect 10509 x4 quest 3442.1
   collect 10511 x4 quest 3442.2
-  tip Magma elementals drop both. Heavy war golems also drop oil and count toward Hansel's hunt.
 
-step Windblade's flame
-  turnin 3442
-  accept 3443
+step The first three elementals
+  when onquest 3442
+  when !has 10509 x4
+  when level>=45
+  when level<45.92
+  zone Searing Gorge
+  kill 5850 x3 @45.49,47.81 era either
+  collect 10509 x4 quest 3442.1 either
+  tip Take the blazing elementals between Windblade and the eastern road. Stay on the rim and avoid the heavy golems.
 
-step Daggers from the Dark Iron camps
-  along until pit
-  collect 10551 x8 quest 3443.1
+step The ridge before the dig
+  when onquest 3442
+  when !has 10509 x4
+  when level>=45
+  when level<45.92
+  zone Searing Gorge
+  kill 5850 x3 @57.56,45.02 era either
+  collect 10509 x4 quest 3442.1 either
+  tip Check the three spawns on the eastern slope for hearts. Ride south to the dig even if you are short.
 
-step Lookouts on the way to the towers
-  along until lookout
-  collect 18960 quest 7728.2
+step Tempered golems around the dig
+  when onquest 3442
+  when !has 10511 x4
+  when level>=45
+  when level<45.92
+  zone Searing Gorge
+  kill 5853 x5 @63.99,58.22 era either
+  collect 10511 x4 quest 3442.2 either
+  tip Take only tempered golems along the north and west edges. Save any missing oil for the north camp.
 
-step Searing lava spiders on the west slopes
-  label spiders
-  kill 5858 x20 quest 7724.1
-  tip Follow the spiders west, then south toward the towers. The golems patrol just east of them.
-
-step From the lookouts through the golems to the steamsmiths
-  label lookout
-  collect 18960 quest 7728.2
-  kill 5854 x20 quest 7723.1
-  collect 18959 quest 7728.1
-  tip Steamsmiths can drop both the tuyere and plated daggers.
-
-step Slavers and taskmasters in the Cauldron
-  label pit
-  kill 5846 x15 quest 7729.1
-  kill 5844 x15 quest 7729.2
-  collect 10551 x8 quest 3443.1
-  tip Both carry daggers. Follow the ledges down and keep fights away from the sentries.
-
-step The incendosaur caverns
-  kill 9318 x20 quest 7727.1
-  tip Before climbing out, take the lower opening on the east wall's metal walkway. Turn right inside for the lava pools.
-
-step Any missing daggers on the way out of the pit
-  when onquest 3443
-  collect 10551 x8 quest 3443.1
-
-step A key among the Dark Iron spoils
+step A key from the Dark Iron camps
+  when level>=45
   when has 11818
-  accept 4451
+  when !turnedin 4451
+  when !onquest 4451
+  zone Searing Gorge
+  accept 4451 item 11818
 
 step Grimesilt at the outhouse
   when onquest 4451
+  zone Searing Gorge
   turnin 4451
 
-step The geologists at Grimesilt's dig
+step The outhouse and the silk
+  when level>=45
   when has 4306 x15
+  when !turnedin 4449
+  when !onquest 4449
+  zone Searing Gorge
   accept 4449
+  tip Use silk already in your bags. If the dig is crowded, do the remaining kills in the smaller camp by the pass.
 
-step Eight geologists for Grimesilt
+step Geologists at the dig
   when onquest 4449
-  kill 5839 x8 quest 4449.1
+  when !complete 4449
+  zone Searing Gorge
+  along until geology
+  kill 5839 x8 quest 4449.1 @63.90,60.39 era
   collect 4306 x15 quest 4449.2
 
-step Grimesilt's supplies
+step The path through the excavation
+  when onquest 4449
+  when !complete 4449
+  zone Searing Gorge
+  goto 63.90,60.39 "Dark Iron dig" era
+  goto 68.87,33.24 "Northern camp" era
+  note "Start with the five geologists by the outhouse. If you need more, head north on the east side of the gorge. Stay out of the pit."
+
+step Oil from the northern camp
+  when level>=45
+  when onquest 3442
+  when !has 10511 x4
+  when level<45.94
+  zone Searing Gorge
+  kill 5853 x2 @68.10,33.47 era either
+  collect 10511 x4 quest 3442.2 either
+  tip The two tempered golems are near the pass. Leave after those two even if the last oil has not dropped.
+
+step Geologists by the pass
+  label geology
+  when !complete 4449
+  when onquest 4449
+  zone Searing Gorge
+  kill 5839 x8 quest 4449.1 @69.20,34.20 era
+  collect 4306 x15 quest 4449.2
+  tip If the camp is empty, finish at the dig on the way back. Skip any missing kills.
+
+step The silk and the dig for Grimesilt
   when complete 4449
+  zone Searing Gorge
   turnin 4449
 
-step Returning from the original Searing Gorge route
-  when onquest 3449
-  when !turnedin 88807
-  task "If you came here from Aerie Peak in 2.0, hand in finished quests at Thorium Point first. Hearth to Ratchet, fly to Gadgetzan and select Lost Rigger Cove. Resume here after Talrendis Point."
+step The ledger next to Grimesilt
+  when turnedin 4449
+  when !turnedin 4450
+  when !onquest 4450
+  zone Searing Gorge
+  accept 4450
+  tip Take the ledger from beside the outhouse before you leave. The other pieces are in the gorge, the marsh and the swamp.
 
-step Dorius Stonetender
-  accept 3367
+step Goodsteel’s ledger
+  when !has 11727
+  when onquest 4450
+  zone Searing Gorge
+  collect 11727 quest 4450.1 @65.50,62.19 era
 
-step Walk Dorius north
-  complete 3367 @74.47,19.44 -- Stay beside Dorius and clear the Dark Iron ambushes on the way.
-  turnin 3367
-  accept 3368
+step The spider trail north of the outhouse
+  when onquest 4450
+  when !has 11725 x20
+  when level<46.79
+  zone Searing Gorge
+  kill 5856 x5 @63.53,50.79 era either
+  collect 11725 x20 quest 4450.2 npc 5856 @63.53,50.79 era either
+  tip Collect shafts from glassweb spiders on the westward trail. Save the rest for the next trip.
 
-step Windblade and the finished shaft
-  turnin 3443
+step The flame for Windblade
+  label flame
+  when complete 3442
+  zone Searing Gorge
+  turnin 3442
 
-step Hansel and Taskmaster Scrange
-  turnin 7723
-  turnin 7724
-  turnin 7727
-  turnin 7728
-  turnin 7729
-  vendor nearest
+step Daggers on the next descent
+  when turnedin 3442
+  when !turnedin 3443
+  when !onquest 3443
+  zone Searing Gorge
+  accept 3443
+  tip Keep the request for the later trip through the Cauldron.
 
-step Thorium Point flight master
+step Thorium Point to Ironforge
+  zone Searing Gorge
+  goto 37.89,30.43 "Thorium Point flight master" era
   fly "Ironforge"
 
-step Curator Thorius in the Hall of Explorers
+step Karnik in the Hall of Explorers
+  when level>=45
+  when !turnedin 3449
+  when !onquest 3449
+  when !turnedin 3448
+  when !onquest 3448
   zone Ironforge
-  turnin 3368
-  accept 3371
-  train class optional
-
-step Tymor's expedition
   accept 3448
+
+step Tymor in the Mystic Ward
+  when onquest 3448
+  zone Ironforge
   turnin 3448
+
+step The Azshara rubbings for Tymor
+  when turnedin 3448
+  when !turnedin 3449
+  when !onquest 3449
+  zone Ironforge
   accept 3449
+
+step The flare gun request
+  when turnedin 3448
+  when !turnedin 3451
+  when !onquest 3451
+  when !turnedin 3450
+  when !onquest 3450
+  zone Ironforge
   accept 3450
 
-step Xiggs Fuselighter
+step Xiggs in the Military Ward
+  when onquest 3450
+  zone Ironforge
   turnin 3450
   accept 3451
+
+step The signal for Xiggs
+  when onquest 3451
+  zone Ironforge
   turnin 3451
-  collect 10444 x1 npc 8517 -- Request the flare gun for the Azshara pickup.
 
-step Ironforge flight master
-  goto 55.89,47.87 "Ironforge flight master"
-  fly "Thorium Point"
+step The flare gun before leaving Ironforge
+  when turnedin 3451
+  when onquest 3449
+  when !has 10444
+  zone Ironforge
+  collect 10444 x1 npc 8517 -- Ask Xiggs for the flare gun.
+  tip Save the gun and rubbings for the eastern cliffs in Azshara.
 
-step The dying archaeologist
-  zone Searing Gorge
-  turnin 3371
-
-step Thorium Point flight master
-  goto 37.89,30.43 "Thorium Point flight master"
-  fly "Southshore"
+step Before the trip to Kalimdor
+  zone Ironforge
+  vendor nearest
+  train class optional

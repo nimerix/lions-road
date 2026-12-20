@@ -1,163 +1,403 @@
 guide lions-road/alliance/human-solo/dunemaul
-title The Dunemaul and Thistleshrub circuit
-levels 46-47
+title Southmoon and the Dunemaul camps
+levels 45-47
 zone Tanaris
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 5
-next lions-road/alliance/human-solo/talrendis
+version 6
+next lions-road/alliance/human-solo/bloodsail-fleet
 
-step Gadgetzan commissions
-  accept 992
-  accept 2605
+step The letter for Curgle
+  when onquest 2941
+  zone Tanaris
+  turnin 2941
+
+step The camera for the Hinterlands
+  when turnedin 2941
+  when !turnedin 2944
+  when !onquest 2944
+  zone Tanaris
+  accept 2944
+  tip Keep the camera. You will use it on the next trip to the coast of the Hinterlands.
+
+step The egg at Gadgetzan
+  when has 8564
+  when !turnedin 2741
+  when !onquest 2741
+  zone Tanaris
+  accept 2741
+
+step The egg at Gadgetzan from your bags
+  when has 8564 x1
+  when onquest 2741
+  zone Tanaris
+  collect 8564 x1 anywhere
+  turnin 2741
+
+step Spare pouches for the operator
+  when turnedin 1707
+  when has 8483 x5
+  when !turnedin 1878
+  zone Tanaris
+  accept 1878
+  turnin 1878
+
+step The compound for Andi Lynn
+  when level>=45
+  when !turnedin 5863
+  when !onquest 5863
+  zone Tanaris
   accept 5863
-  accept 97536
+  tip Begin with enforcers near the outer tents. Save the cave until 47.
 
-step Discard the experimental refuse
-  along until survey
-  use 278194 quest 97536.1 @39,29 -- Drop a load in open sand as you ride. Move clear of the pile before the next use.
+step The detector on the way to the compound
+  when !turnedin 3161
+  when !onquest 3161
+  zone Tanaris
+  accept 3161
+  tip Equip the detector. The richest patch of ornaments is in the southern ruins.
 
-step Sandsorrow Watch
-  use 8584 quest 992.1 @39,29 -- Sample the pool and move away from the water.
+step Angelas’s report for Marvon
+  when onquest 3445
+  zone Tanaris
+  turnin 3445
 
-step Finish the refuse as you return to town
-  label survey
-  use 278194 quest 97536.1 @39,29 -- Empty all five loads away from town and other trash.
+step Marvon’s circle in Ratchet
+  when turnedin 3445
+  when !turnedin 3444
+  when !onquest 3444
+  zone Tanaris
+  accept 3444
 
-step Survey results
-  turnin 97536
+step The detector in the southern ruins
+  when onquest 3161
+  zone Tanaris
+  along until mounds
+  collect 8443 x30 quest 3161.1 @41.40,72.70 era
+
+step A bangle from the Dunemaul
+  when onquest 97530
+  zone Tanaris
+  along until bangle
+  collect 278186 quest 97530.1 npc 5472 @39.86,50.92 era optional
+
+step Rocs on the western approach
+  when onquest 1452
+  when !has 6257 x3
+  when level<45.84
+  zone Tanaris
+  kill 5429 x8 @49.34,43.12 era either
+  collect 6257 x3 quest 1452.1 either
+  tip Look for gizzards between the pillar and the northern tents. Stay north of the ogres.
+
+step Mounds in the low dunes
+  when onquest 3161
+  when !complete 3161
+  when level<45.82
+  zone Tanaris
+  kill 5420 x6 @50.67,44.01 era
+  kill 5426 x5 @47.05,46.51 era
+  tip Watch the detector on the west road. Clear the hollows between the rocks before turning toward the compound.
+
+step The dunes below the pillar
+  when onquest 3161
+  when !complete 3161
+  when level<45.8
+  zone Tanaris
+  kill 5420 x6 @48.34,50.42 era
+  kill 5426 x5 @45.15,51.51 era
+  tip Check the sand on the road west. Give the compound a wide berth until you reach the northern tents.
+
+step The compound from the north
+  when !complete 97530
+  when onquest 97530
+  when level<45.87
+  zone Tanaris
+  kill 5473 x2 @39.56,53.78 era either
+  collect 278186 quest 97530.1 either
+  tip Start at the first tents and check the ogre mages for a bangle as you head west.
+
+step Enforcers by the west road
+  when level>=45
+  when !complete 5863
+  when onquest 5863
+  zone Tanaris
+  kill 5472 x10 quest 5863.2 @38.72,58.13 era
+  tip Watch the detector for mounds. Start at the northern tents and go south along the west side. At 45 leave brutes and warlocks alone. Skip any remaining enforcers when you reach the ruins.
+
+step Through the gap west of the compound
+  when onquest 3161
+  when !complete 3161
+  when level<45.87
+  zone Tanaris
+  kill 5420 x6 @36.50,52.77 era
+  tip Look along the west side for ornaments. Stay on the flat ground as you turn south toward the ruins.
+
+step The sand before Southmoon
+  when onquest 3161
+  when !complete 3161
+  when level<45.87
+  zone Tanaris
+  kill 5424 x7 @39.66,67.59 era
+  tip Look for mounds as you go. Stay above the thistleshrubs and turn east into the ruins.
+
+step Bangles on the north side of Southmoon
+  when onquest 97530
+  when !complete 97530
+  when level<45.95
+  zone Tanaris
+  kill 5471 x6 @41.50,70.48 era either
+  collect 278186 quest 97530.1 either
+  tip Take the smaller ogres at the edge of the ruins and look for the bangle.
+
+step Ornaments among the broken walls
+  label mounds
+  when onquest 3161
+  when !complete 3161
+  zone Tanaris
+  collect 8443 x30 quest 3161.1 @41.40,72.70 era
+  tip Follow the mounds along the north and west walls of Southmoon. Avoid warlocks and brutes at 45. Stop at the far wall, even if you still need a few ornaments.
+
+step The last bangle check on the way north
+  label bangle
+  when onquest 97530
+  when !complete 97530
+  when level<45.94
+  zone Tanaris
+  kill 5473 x1 @41.03,71.23 era either
+  collect 278186 quest 97530.1 either
+  tip Check the last casters, then return north. Leave a missing bangle for the brutes.
+
+step The eastern trail back to Marvon
+  when onquest 3161
+  when level>=45
+  when level<45.98
+  zone Tanaris
+  kill 5424 x6 @42.31,64.89 era
+  tip Ride north on the east side of the compound. Stay outside the camps.
+
+step The path east of the tents
+  when onquest 3161
+  when level<45.97
+  zone Tanaris
+  kill 5424 x6 @45.38,59.01 era
+  kill 5420 x6 @48.02,54.45 era
+  tip Follow the open sand northeast from the ruins. Stay outside the eastern ogre camp.
+
+step The slope before the pillar on the way out
+  when onquest 3161
+  when level>=45.95
+  when level<45.97
+  zone Tanaris
+  level 45.97 grind 5424
+  tip Check the sand around the last dunestalkers as you ride north. Leave as soon as you reach the pillar.
+
+step The slope before the pillar
+  when onquest 3161
+  when level<45.95
+  zone Tanaris
+  kill 5424 x6 @45.20,54.88 era
+  tip Check the sand around the last dunestalkers as you ride north. Leave as soon as you reach the pillar.
+
+step The ornaments for Marvon
+  when complete 3161
+  zone Tanaris
+  turnin 3161
+
+step The sand north of the pillar on the way out
+  when level>=45
+  when level>=45.93
+  when level<45.95
+  zone Tanaris
+  level 45.95 grind 5420
+  tip Work north along the shallow dunes. Stop at the first fork for Gadgetzan.
+
+step The sand north of the pillar
+  when level>=45
+  when level<45.93
+  zone Tanaris
+  kill 5420 x7 @52.18,41.90 era
+  tip Work north along the shallow dunes. Stop at the first fork for Gadgetzan.
+
+step The west road through the rocs on the way out
+  when level>=45
+  when level>=45.95
+  when level<45.98
+  zone Tanaris
+  level 45.98 grind 5429
+  tip Sweep the nesting ground toward Gadgetzan. If you have Rhapsody’s list, check the rocs for gizzards.
+
+step The west road through the rocs
+  when level>=45
+  when level<45.95
+  zone Tanaris
+  kill 5429 x10 @44.46,40.71 era
+  tip Sweep the nesting ground toward Gadgetzan. If you have Rhapsody’s list, check the rocs for gizzards.
+
+step The turn for Gadgetzan on the way out
+  when level>=45
+  when level>=45.98
+  when level<46
+  zone Tanaris
+  level 46 grind 5426
+  tip The hyenas and rocs share this stretch. Finish on the north side, then follow the open sand back to town.
+
+step The turn for Gadgetzan
+  when level>=45
+  when level<45.98
+  zone Tanaris
+  kill 5426 x9 @45.47,39.31 era
+  tip The hyenas and rocs share this stretch. Finish on the north side, then follow the open sand back to town.
+
+step Before the water survey
+  when level<46
+  level 46
+  tip Before you sample the pool, check Marvon’s detector and Pratt’s hides. Leave the pool alone until you reach 46.
+
+step The water survey in Gadgetzan
+  when level>=46
+  when !onquest 82
+  when !turnedin 82
+  when !turnedin 992
+  when !onquest 992
+  zone Tanaris
+  accept 992
+  tip Clear a retreat path before you take the sample. Two insects can appear together.
+
+step Marin and the dew collectors
+  when level>=46
+  when !turnedin 2605
+  when !onquest 2605
+  zone Tanaris
+  accept 2605
+  tip Pick this up now. Leave the rootshapers in the south for a later visit.
+
+step The pool at Sandsorrow Watch
+  when level>=46
+  when !complete 992
+  when onquest 992
+  zone Tanaris
+  use 8584 quest 992.1 @39.00,29.00 era -- Take the sample from the edge and immediately head back the way you came.
+  tip Two level 47 or 48 insects can appear. Face your escape route before using the sampler. You do not need to kill either one. Skip it if the way back is blocked.
+
+step The water sample for Fizzledowser
+  when complete 992
+  zone Tanaris
   turnin 992
+
+step The Noxious Lair for Pestlezugg
+  when level>=46
+  when turnedin 992
+  when !turnedin 82
+  when !onquest 82
+  zone Tanaris
   accept 82
 
-step The Noxious Lair
-  collect 8587 x5 quest 82.1
-
-step Pestlezugg and Fizzledowser
-  turnin 82
-  accept 10
-
-step A late report for Fizbuz
-  when onquest 95312
-  turnin 95312
-
-step Tazzik's dues if you still need the assignment
-  when turnedin 95312
-  when !onquest 95321
-  accept 95321 only Alliance
-
-step Tran'rek before leaving Gadgetzan
+step Wasps and tunnelers at the north edge
   when level>=46
-  accept 3362
+  when onquest 82
+  zone Tanaris
+  collect 8587 x5 quest 82.1 npc 5459 @34.75,42.34 era
+  tip Pull tunnelers and wasps out of the hive from the north. At 46, avoid swarmers, stingers and sandreavers. Stop at five parts or the first tunnel.
 
-step The Broken Pillar
-  turnin 3445
-  accept 3161
-  tip Wear the Gahz'ridian Detector while searching for ornaments.
+step The bangle from the last camp
+  when onquest 97530
+  when !complete 97530
+  zone Tanaris
+  along until compound
+  collect 278186 quest 97530.1 npc 5474 @39.21,51.91 era
 
-step Gahz'ridian ornaments
-  along until ruins
-  collect 8443 x30 quest 3161.1
+step Brutes between the tents
+  when level>=46
+  when !complete 5863
+  when onquest 5863
+  zone Tanaris
+  kill 5474 x10 quest 5863.1 @39.21,51.91 era
+  kill 5472 x10 quest 5863.2 @38.72,58.13 era
+  tip Pull north to the sand. Work south outside the wall for the last enforcers. Leave the cave alone until 47.
 
-step The Gaping Chasm
-  collect 8593 quest 10.1 -- The surveying gear is inside the southern hive.
+step The north edge of the compound
+  label compound
+  when level>=46
+  when !complete 97530
+  when onquest 97530
+  zone Tanaris
+  collect 278186 quest 97530.1 npc 5474 @39.21,51.91 era
+  tip Check the last brutes before you ride out. If the bangle did not drop, skip this step. Do not wait for respawns.
 
-step Dunemaul Compound
-  collect 278186 quest 97530.1 npc 5474 optional
-  kill 5474 x10 quest 5863.1
-  kill 5472 x10 quest 5863.2
-  tip Check the brutes and enforcers for the bangle as you go.
+step A clear cave at 47
+  when level>=47
+  when !complete 5863
+  when onquest 5863
+  zone Tanaris
+  kill 12046 quest 5863.3 @41.39,57.72 era
+  tip Wait for the patrol to leave the entrance. Pull Gor’marok out of the cave. If he has company, leave him for the next trip.
 
-step Gor'marok in the cave and the last ornaments in the ruins
-  label ruins
-  kill 12046 quest 5863.3
-  collect 8443 x30 quest 3161.1
+step Rabid blisterpaws on the way to the valley
+  when onquest 2605
+  when !complete 2605
+  when level>=46
+  when level<46.3
+  zone Tanaris
+  kill 5427 x5 @35.79,60.55 era
+  tip Cross west toward the open end of Thistleshrub Valley. Avoid the taller plants.
 
-step Thistleshrubs among the dew collectors
-  when onquest 3362
-  along until thistles
-  kill 5490 x8 quest 3362.1
-  kill 5485 x8 quest 3362.2
+step The gland on the western slope
+  when onquest 2605
+  zone Tanaris
+  along until dew
+  collect 8428 quest 2605.1 npc 5481 @28.37,68.67 era
 
-step Thistleshrub Valley
-  collect 8428 quest 2605.1
-  tip Loot the dew collectors for the gland. At level 46, favor level 49 rootshapers over level 50s.
+step The lower dew collectors
+  when onquest 2605
+  when !complete 2605
+  when level>=46
+  when level<46.64
+  zone Tanaris
+  kill 5481 x8 @28.37,68.67 era either
+  collect 8428 quest 2605.1 npc 5481 @28.37,68.67 era either
+  tip Keep to the outside, west of the rootshapers. Only take isolated dew collectors. Skip the gland at the end of this pass.
 
-step The last thistleshrubs
-  label thistles
-  when onquest 3362
-  kill 5490 x8 quest 3362.1
-  kill 5485 x8 quest 3362.2
-  tip If the pulls are too hard, skip this step and keep the quest. Finish on the return from Nethergarde.
+step The parts for Pestlezugg
+  label dew
+  when complete 82
+  zone Tanaris
+  turnin 82
 
-step Tooga on the way to the port
-  when complete 3362
-  accept 1560
+step The missing surveyor
+  when turnedin 82
+  when !turnedin 110
+  when !onquest 110
+  when !turnedin 10
+  when !onquest 10
+  zone Tanaris
+  accept 10
+  tip Save the gear search for a later trip to the southern hive.
 
-step Escort Tooga past the Broken Pillar
-  when onquest 1560
-  turnin 3161 optional -- Give Marvon the ornaments as you pass. If the way is blocked, finish the escort first.
-  complete 1560 @66.58,25.67 -- Stay close to Tooga until he reaches Torta.
-  turnin 1560
-  tip Go north of the ogres, then east to Marvon at the Broken Pillar. Swing north of the Wastewander camps before heading east to Torta.
-
-step Tazzik on the way off the beach
-  when turnedin 1560
-  when onquest 95321
-  talk 260857 quest 95321.1
-  turnin 95321
-
-step The bangle at the port
-  when turnedin 1560
-  when complete 97530
-  collect 278186 x1 anywhere
-  turnin 97530
-
-step Steamwheedle with Tooga
-  when turnedin 1560
-  turnin 3520
-
-step Marvon's camp before the return to Gadgetzan
-  turnin 3161
-  collect 8593 quest 10.1 -- If you missed the surveying gear, check the southern hive before going back to town.
-
-step Gadgetzan
+step The compound report if the cave is done
+  when complete 5863
+  zone Tanaris
   turnin 5863
+
+step The gland for Marin
+  when complete 2605
+  zone Tanaris
   turnin 2605
+
+step Marin’s sample for Sprinkle
+  when turnedin 2605
+  when !turnedin 2606
+  when !onquest 2606
+  zone Tanaris
   accept 2606
+
+step Sprinkle by the bank
+  when onquest 2606
+  zone Tanaris
   turnin 2606
   accept 2641
-  vendor nearest
 
-step Tran'rek in Gadgetzan
-  when complete 3362
-  turnin 3362
-
-step Gadgetzan analysis
-  turnin 10
-  accept 110
-  turnin 110
-  accept 113
-  turnin 113
-
-step Speak to Tazzik
-  when !turnedin 1560
-  when onquest 95321
-  talk 260857 quest 95321.1
-
-step Tazzik's dues
-  when !turnedin 1560
-  when onquest 95321
-  turnin 95321
-
-step The ogres' bangle
-  when !turnedin 1560
+step The bangle at Steamwheedle Port
   when complete 97530
+  zone Tanaris
   turnin 97530
-
-step Steamwheedle without the escort
-  when !turnedin 1560
-  turnin 3520
-
-step Leave the unfinished bounty
-  when onquest 97530
-  abandon 97530

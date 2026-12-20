@@ -1,0 +1,638 @@
+guide lions-road/alliance/human-solo/forgotten-coast
+title The Forgotten Coast and the missing courier
+folder Lion's Road 3.0 - Alliance solo 1-60
+version 1
+faction Alliance
+levels 46-48
+zone The Barrens
+next lions-road/alliance/human-solo/dunemaul-return
+
+step The return to Talrendis Point
+  when taxi "Talrendis Point"
+  when zone "The Barrens"
+  zone The Barrens
+  goto 63.12,37.11 "Ratchet flight master" era
+  fly "Talrendis Point"
+
+step The flight inland if you missed Talrendis Point
+  when !taxi "Talrendis Point"
+  when zone "The Barrens"
+  zone The Barrens
+  goto 63.12,37.11 "Ratchet flight master" era
+  fly "Astranaar"
+
+step The bridge into Azshara
+  label east
+  when !taxi "Talrendis Point"
+  zone Ashenvale
+  goto 94.56,47.60 "Bridge into Azshara" era
+  note "Stay clear of the guards at Splintertree Post. Cross the river by the eastern bridge."
+  enter "Azshara"
+
+step Talrendis Point
+  label border
+  zone Azshara
+  getfp "Talrendis Point"
+
+step Commander Truesong on the western shore
+  when level>=45
+  when !turnedin 88807
+  when !onquest 88807
+  zone Azshara
+  accept 88807
+  tip Start with the warriors. The screamers can wait for the next visit if you are still 45.
+
+step The short way past Shadowsong
+  when onquest 88807
+  when level<46.87
+  zone Azshara
+  kill 6116 x5 @17.89,68.85 era
+  kill 6117 x4 @17.11,66.61 era
+  tip Use the walls to draw casters out of the ruins. Take the north road to the water.
+
+step The approach around the satyr camp
+  when onquest 88807
+  when level<46.82
+  zone Azshara
+  kill 6125 x5 @21.30,60.44 era
+  kill 6126 x4 @20.27,62.23 era
+  tip Go round the outside of Haldarr. Pull the satyrs back to the south slope.
+
+step The north edge of Haldarr
+  when onquest 88807
+  when level<46.85
+  zone Azshara
+  kill 6127 x6 @20.16,60.57 era
+  kill 6125 x3 @20.40,63.69 era
+  tip Pull the casters around the trees and leave by the eastern slope.
+
+step Mosshoof runners west of the camp
+  when onquest 88807
+  when level<46.9
+  zone Azshara
+  kill 8759 x6 @22.10,64.14 era
+  tip Work across the lower slope, keeping clear of the satyrs.
+
+step Spitelash warriors on the west side
+  when level>=45
+  when onquest 88807
+  zone Azshara
+  kill 6190 x8 quest 88807.1 @25.60,54.93 era
+  tip Pull the warriors up the shore one at a time. Stay on the western bank.
+
+step Screamers on the lower bank
+  when level>=46
+  when onquest 88807
+  zone Azshara
+  kill 6193 x8 quest 88807.2 @26.07,57.19 era
+  tip Start at the bank and draw each caster uphill before closing in. Leave the central ruins alone.
+
+step The bank below Eldarath
+  when onquest 88807
+  when level<46.92
+  zone Azshara
+  kill 6190 x5 @28.54,52.84 era
+  kill 6193 x3 @29.76,52.96 era
+  tip Follow the bank north. Turn back before the central ruins. Pull the warriors away from the casters.
+
+step Timberwebs on the way out
+  when onquest 88807
+  when level<46.92
+  zone Azshara
+  kill 8762 x5 @24.38,49.83 era
+  tip Take the western path above the shore. Watch for the next spider before you pull.
+
+step The southern end of the bank
+  when onquest 88807
+  when level<46.95
+  zone Azshara
+  kill 6190 x4 @25.85,61.60 era
+  kill 6193 x3 @23.76,60.01 era
+  tip Follow the water south and cut west to Talrendis. Leave the high ruins for the next visit.
+
+step The Spitelash report if both camps are done
+  when complete 88807
+  zone Azshara
+  turnin 88807
+
+step The flight from Talrendis Point
+  skipto village when complete 2944
+  skipto village when complete 3661
+  skipto village when onquest 3022,92345,2972
+  skipto village when !taxi "Feathermoon"
+  skipto stronghold when taxi "Feathermoon"
+  zone Azshara
+  vendor nearest
+
+step The flight to Rut’theran
+  label village
+  when taxi "Rut'theran Village"
+  zone Azshara
+  goto 11.90,77.48 "Talrendis Point flight master" era
+  fly "Rut'theran Village"
+
+step Auberdine if you need the ship
+  when !taxi "Rut'theran Village"
+  zone Azshara
+  goto 11.90,77.48 "Talrendis Point flight master" era
+  fly "Auberdine"
+
+step The north pier at Auberdine
+  when !taxi "Rut'theran Village"
+  zone Darkshore
+  goto 33.31,39.82 "Rut’theran Village ship" era
+  note "This ship crosses to Teldrassil."
+  enter "Teldrassil"
+
+step The flight path at the landing
+  zone Teldrassil
+  getfp "Rut'theran Village"
+
+step Curgle's crate for Erelas
+  when onquest 3022
+  zone Teldrassil
+  turnin 3022
+
+step Feathers for Erelas on the landing
+  when complete 3661
+  zone Teldrassil
+  turnin 3661
+
+step Daryn’s snapshot at the landing
+  when complete 2944
+  zone Teldrassil
+  turnin 2944
+  accept 2943
+
+step The portal beside the dock
+  when onquest 92345,2972
+  zone Teldrassil
+  goto 55.87,89.34 "Portal above the landing" era
+  enter "Darnassus"
+
+step Mathrengyl in the Cenarion Enclave
+  when onquest 92345
+  zone Darnassus
+  turnin 92345
+
+step The report for Tyrande
+  when onquest 2972
+  zone Darnassus
+  turnin 2972
+
+step The village portal behind the bank
+  when zone "Darnassus"
+  zone Darnassus
+  goto 29.13,41.21 "Portal behind the bank to Rut’theran Village" era
+  enter "Teldrassil"
+
+step Direct flight to Feathermoon
+  label stronghold
+  when zone "Azshara"
+  when taxi "Feathermoon"
+  zone Azshara
+  goto 11.90,77.48 "Talrendis Point flight master" era
+  fly "Feathermoon"
+
+step Rut’theran Village to Feathermoon
+  when zone "Teldrassil"
+  when taxi "Feathermoon"
+  zone Teldrassil
+  goto 58.40,93.93 "Rut'theran Village flight master" era
+  fly "Feathermoon"
+
+step Talrendis to the eastern border
+  when !taxi "Feathermoon"
+  when taxi "Thalanaar"
+  when zone "Azshara"
+  zone Azshara
+  goto 11.90,77.48 "Talrendis Point flight master" era
+  fly "Thalanaar"
+
+step Through Gadgetzan if the border flight is new
+  when !taxi "Feathermoon"
+  when !taxi "Thalanaar"
+  when zone "Azshara"
+  zone Azshara
+  goto 11.90,77.48 "Talrendis Point flight master" era
+  fly "Gadgetzan"
+
+step Gadgetzan if you missed both Feralas flights
+  when !taxi "Feathermoon"
+  when !taxi "Thalanaar"
+  when zone "Teldrassil"
+  zone Teldrassil
+  goto 58.40,93.93 "Rut'theran Village flight master" era
+  fly "Gadgetzan"
+
+step Scouts at the border
+  when !taxi "Feathermoon"
+  when !taxi "Thalanaar"
+  zone Feralas
+  goto 89.10,41.14 "Western road from Thousand Needles"
+  getfp "Thalanaar"
+  tip From Gadgetzan, cross the Shimmering Flats and follow the canyon west to Feralas.
+
+step The long road if the island is new
+  when taxi "Thalanaar"
+  when zone "Teldrassil"
+  when !taxi "Feathermoon"
+  zone Teldrassil
+  goto 58.40,93.93 "Rut'theran Village flight master" era
+  fly "Thalanaar"
+
+step North of Camp Mojache
+  when !taxi "Feathermoon"
+  zone Feralas
+  goto 76.88,40.85 "Leave the road before the Horde camp" era
+  goto 74.38,40.12 "Stay north of the guards" era
+  goto 72.31,40.00 "Cross west above the camp" era
+  note "Turn north before the Horde camp and follow the slope west. Stay uphill until you are past the last guard. Do not take the road through the camp."
+
+step The crossing to Feathermoon
+  when !taxi "Feathermoon"
+  label ferry
+  zone Feralas
+  goto 43.13,42.76 "Feathermoon ferry" era
+  note "Follow the west road past Feral Scar Vale. Stay inland to avoid the sea elementals. Board the ferry at the dock. Save any livers along the way, then move on."
+
+step Feathermoon Stronghold
+  zone Feralas
+  getfp "Feathermoon"
+
+step Troyas in the stronghold
+  when onquest 2943
+  zone Feralas
+  turnin 2943
+
+step Angelas before the ferry
+  when level>=46
+  when !turnedin 3444
+  when !onquest 3444
+  when !turnedin 3445
+  when !onquest 3445
+  zone Feralas
+  accept 3445
+  tip Keep the message for Marvon at the Broken Pillar.
+
+step Latronicus if you missed the report
+  when !onquest 4125
+  when !turnedin 4125
+  when !turnedin 4127
+  when !onquest 4127
+  when !turnedin 4124
+  when !onquest 4124
+  zone Feralas
+  accept 4124
+
+step The report for Ginro
+  when onquest 4124
+  zone Feralas
+  turnin 4124
+
+step Ginro and the lost rowboat
+  when turnedin 4124
+  when !onquest 4127
+  when !turnedin 4127
+  when !turnedin 4125
+  when !onquest 4125
+  zone Feralas
+  accept 4125
+  tip The wreck is on the far southern beach. Take the ferry across and look for Zorbin by the dock.
+
+step The ferry to the mainland
+  zone Feralas
+  note "Cross to the Forgotten Coast. Do not swim toward the giants."
+  goto 31.01,39.51 "Mainland ferry" era r 25
+
+step The cores for Zorbin
+  when level>=45
+  when !turnedin 7721
+  when !onquest 7721
+  zone Feralas
+  accept 7721
+  tip Go south from the dock after reaching 47. Both kinds of water elemental drop cores.
+
+step The shrinker for the striders
+  when level>=45
+  when !turnedin 7003
+  when !onquest 7003
+  zone Feralas
+  accept 7003
+  tip Keep Zorbin’s device handy. Use it before pulling and wait for the giant to shrink. Walk away from any giant that stays full size.
+
+step The turn above the beach
+  skipto coast when level>=47
+  zone Feralas
+  vendor nearest
+
+step The ridge above Zorbin on the way out
+  when level>=46.98
+  when level<47
+  zone Feralas
+  level 47 grind 5308
+  tip Stay inland. Follow the screechers south of the ferry. Stop at 47.
+
+step The ridge above Zorbin
+  when level<46.98
+  zone Feralas
+  kill 5308 x7 @46.55,47.61 era
+  tip Stay inland. Follow the screechers south of the ferry. Stop at 47.
+
+step The trail toward the vale
+  when level<46.98
+  zone Feralas
+  kill 5272 x6 @51.53,46.64 era
+  kill 5287 x5 @51.53,46.64 era
+  tip Work east on the road. Loot bears for any livers you still need. Turn south at the vale.
+
+step The northern end of Feral Scar Vale on the way out
+  when level>=46.98
+  when level<47
+  zone Feralas
+  level 47 grind 5295
+  tip Use the open ground and pull the yetis up to the path. Turn back at 47.
+
+step The northern end of Feral Scar Vale
+  when level<46.98
+  zone Feralas
+  kill 5295 x8 @53.13,56.13 era
+  tip Use the open ground and pull the yetis up to the path. Turn back at 47.
+
+step The bend west of the vale on the way out
+  when level>=46.98
+  when level<47
+  zone Feralas
+  level 47 grind 5293
+  tip Keep to the outside of the bend. Return to the coast once you reach 47.
+
+step The bend west of the vale
+  when level<46.98
+  zone Feralas
+  kill 5293 x8 @51.83,57.22 era
+  tip Keep to the outside of the bend. Return to the coast once you reach 47.
+
+step The trees east of the vale
+  when level<46.98
+  when onquest 1452
+  when !has 6259 x3
+  zone Feralas
+  kill 5260 x9 @56.30,54.93 era either
+  collect 6259 x3 quest 1452.3 either
+  tip Check the trees for the last livers on the way to the highlands. Do not stop to farm them.
+
+step The highland trail on the way out
+  when level>=46.98
+  when level<47
+  zone Feralas
+  level 47 grind 5304
+  tip Climb only as far as the first nests. Turn around as soon as you reach 47.
+
+step The highland trail
+  when level<46.98
+  zone Feralas
+  kill 5304 x8 @55.00,64.35 era
+  kill 5305 x6 @53.84,64.37 era
+  tip Climb only as far as the first nests. Turn around as soon as you reach 47.
+
+step The east path to the first ogre huts on the way out
+  when level>=46.98
+  when level<47
+  zone Feralas
+  level 47 grind 5241
+  tip Take the outer path toward the high camps. Pull single ogres and turn back at 47.
+
+step The east path to the first ogre huts
+  when level<46.98
+  zone Feralas
+  kill 5241 x7 @59.96,65.38 era
+  kill 5238 x5 @59.66,67.14 era
+  tip Take the outer path toward the high camps. Pull single ogres and turn back at 47.
+
+step The south approach to the huts on the way out
+  when level>=46.98
+  when level<47
+  zone Feralas
+  level 47 grind 5239
+  tip Keep to the rim, pulling the casters around the rocks. At 47 retrace the trail through the vale.
+
+step The south approach to the huts
+  when level<46.98
+  zone Feralas
+  kill 5239 x7 @60.27,67.24 era
+  kill 5238 x5 @59.66,67.14 era
+  tip Keep to the rim, pulling the casters around the rocks. At 47 retrace the trail through the vale.
+
+step Before the southern beach
+  label coast
+  when level<47
+  level 47
+  tip The sea elementals reach 49. Finish the inland path first.
+
+step Water cores along the surf
+  when onquest 7721
+  zone Feralas
+  along until cores
+  collect 18958 x10 quest 7721.1 npc 5462 @44.97,46.29 era
+
+step Residue on the way to the wreck
+  when onquest 7003
+  zone Feralas
+  along until cores
+  collect 18956 x15 quest 7003.1 npc 14638 @44.34,46.61 era
+
+step The first striders below the dock
+  when onquest 7003
+  when !complete 7003
+  when level>=47
+  zone Feralas
+  goto 44.34,46.61 "Wave Strider" era
+  note "Use Zorbin’s device on each giant before pulling."
+  tip Shrink each strider first. Check the name starts with Zapped before you attack. Work south along the water, looting elementals between striders.
+
+step The rowboat at the south end
+  when level>=47
+  when onquest 4125
+  zone Feralas
+  turnin 4125 @45.44,64.96 era
+  accept 4127
+  tip Follow the beach south. Pull the water elementals clear, then click the wreck for the knife. Do not swim out to sea.
+
+step Cores on the northbound pass
+  label cores
+  when !complete 7721
+  when onquest 7721
+  zone Feralas
+  collect 18958 x10 quest 7721.1 npc 5462 @46.54,54.54 live
+  tip Follow the surf north. Loot both Sea Sprays and Sea Elementals. Skip the remaining cores if the beach is empty.
+
+step The last striders toward Zorbin
+  when !complete 7003
+  when onquest 7003
+  zone Feralas
+  use 18904 @46.78,57.88 era optional
+  collect 18956 x15 quest 7003.1 npc 14638 @44.75,50.71 live
+  tip Move north through the striders to Zorbin. Zap first, then pull one at a time. Leave the shore if the next stretch is empty.
+
+step The cores at the dock
+  when complete 7721
+  zone Feralas
+  turnin 7721
+
+step The residue for Zorbin
+  when complete 7003
+  zone Feralas
+  turnin 7003
+
+step The ferry back with the knife
+  zone Feralas
+  goto 43.13,42.76 "Feathermoon ferry" era r 25
+  note "Take the ferry back to Feathermoon."
+
+step Ginro’s discarded knife
+  when onquest 4127
+  zone Feralas
+  turnin 4127
+  accept 4129
+
+step Quintis next door
+  when onquest 4129
+  zone Feralas
+  turnin 4129
+  accept 4130
+
+step The reading for Ginro
+  when onquest 4130
+  zone Feralas
+  turnin 4130
+  accept 4131
+
+step The trail to the Woodpaw camp
+  skipto podflight when onquest 4131,4135,4265,4281
+  skipto report when !onquest 4131,4135,4265,4281
+  zone Feralas
+  vendor nearest
+
+step From the island back to Thalanaar
+  label podflight
+  when taxi "Thalanaar"
+  zone Feralas
+  goto 30.26,43.32 "Feathermoon flight master" era
+  fly "Thalanaar"
+
+step From Thalanaar to the gnoll camp
+  when taxi "Thalanaar"
+  zone Feralas
+  goto 76.88,40.85 "Leave the road before the Horde camp" era
+  goto 74.38,40.12 "Stay north of the guards" era
+  goto 72.31,40.00 "Cross west above the camp" era
+  note "Turn north before the Horde camp and follow the slope west. Stay uphill until you are past the last guard. Do not take the road through the camp."
+
+step The ferry if you missed Thalanaar
+  when !taxi "Thalanaar"
+  zone Feralas
+  goto 31.01,39.51 "Forgotten Coast ferry" era r 25
+  note "Take the ferry to the mainland. Follow the road east."
+
+step The forest road from the ferry
+  when !taxi "Thalanaar"
+  zone Feralas
+  goto 57.86,55.52 "Road through the trees" era
+  goto 65.16,51.95 "Western gnoll camps" era
+  note "Stay south of Camp Mojache and approach the backpacks from the west."
+
+step The eastern Woodpaw tents
+  when onquest 4131
+  when level<47.78
+  zone Feralas
+  kill 5254 x5 @72.74,56.49 era
+  kill 5255 x3 @73.06,56.42 era
+  tip Stay west of Camp Mojache. Turn south at the gnoll huts and pull the mystics away from the backpacks.
+
+step Large backpacks by the tents
+  when onquest 4131
+  zone Feralas
+  turnin 4131 @73.32,56.31 era
+  accept 4135
+  tip Check the backpacks for the parcel as well. Keep it for Thalanaar.
+
+step The parcel from the backpacks
+  when turnedin 4131
+  when has 11463
+  when !turnedin 4281
+  when !onquest 4281
+  zone Feralas
+  accept 4281 item 11463
+
+step The path through the hive
+  when level<47.86
+  when onquest 4135
+  zone Feralas
+  kill 5245 x4 @72.82,62.90 era
+  kill 5247 x5 @71.88,63.45 era
+  tip Approach from the gnoll camp. Take the wasps before you enter and watch the tunnelers near the mouth.
+
+step The chamber by the pod
+  when level<47.9
+  when onquest 4135
+  zone Feralas
+  kill 5244 x4 @73.26,63.67 era
+  kill 5247 x4 @71.88,63.45 era
+  tip Clear the chamber before opening the pod. Keep your path back to the entrance open.
+
+step The pod in the chamber
+  when onquest 4135
+  zone Feralas
+  turnin 4135 @72.07,63.72 era
+  accept 4265
+  tip Wait for Raschal after opening the pod.
+
+step Wait for Raschal to finish speaking
+  when !complete 4265
+  when onquest 4265
+  zone Feralas
+  complete 4265 @72.13,63.84 era
+  tip Stay beside the pod until you get credit. Leave by the same tunnel.
+
+step The slope east of the pen
+  when !subzone "Thalanaar"
+  zone Feralas
+  goto 72.31,40.00 "West side of Camp Mojache" era
+  goto 74.38,40.12 "Uphill from the guards" era
+  goto 76.88,40.85 "Rejoin the east road" era
+  note "Stay above the Horde camp until you are east of the guards."
+
+step The flight master at the east border
+  when !taxi "Thalanaar"
+  zone Feralas
+  getfp "Thalanaar"
+
+step Falfindel at Thalanaar
+  when onquest 4281
+  zone Feralas
+  turnin 4281
+  tip Hand over the parcel before you fly.
+
+step Thalanaar to Feathermoon
+  zone Feralas
+  goto 89.46,45.87 "Thalanaar flight master" era
+  fly "Feathermoon"
+
+step The rescue for Ginro
+  label report
+  when complete 4265
+  zone Feralas
+  turnin 4265
+
+step Ginro’s final report
+  when turnedin 4265
+  when !turnedin 4266
+  when !onquest 4266
+  zone Feralas
+  accept 4266
+
+step Shandris in the stronghold
+  when onquest 4266
+  zone Feralas
+  turnin 4266
+  accept 4267

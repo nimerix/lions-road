@@ -1,0 +1,351 @@
+guide lions-road/alliance/human-solo/greater-lava-spiders
+title The Slag Pit and the western ridge
+folder Lion's Road 3.0 - Alliance solo 1-60
+version 1
+faction Alliance
+levels 47-48
+zone Hillsbrad Foothills
+next lions-road/alliance/human-solo/equinex
+
+step The orphan matron in Dalaran
+  when !turnedin 96797
+  when !onquest 96797
+  when !onquest 96798
+  when !turnedin 96798
+  zone Alterac Mountains
+  goto 23.50,86.00 "Lake shore path from Southshore up to Dalaran" era r 30
+  accept 96797
+  tip Take Aria’s message for the keep. Save the actual rescue until level 51.
+
+step The road from Dalaran to Southshore
+  when zone "Alterac Mountains"
+  zone Alterac Mountains
+  goto 23.50,86.00 "Lake shore road to Southshore" era r 30
+  enter "Hillsbrad Foothills"
+
+step The stop at Aerie Peak
+  skipto peak when onquest 626
+  skipto peak when onquest 2641
+  skipto peak when complete 1452
+  skipto peak when complete 2877
+  skipto peak when complete 86616
+  skipto south when !onquest 626,2641
+  zone Hillsbrad Foothills
+  vendor nearest
+
+step Southshore to Aerie Peak
+  label peak
+  zone Hillsbrad Foothills
+  goto 49.44,52.10 "Southshore flight master" era
+  fly "Aerie Peak"
+
+step Sprinkle’s violet tragan
+  when !complete 2641
+  when onquest 2641
+  zone The Hinterlands
+  collect 8526 quest 2641.1 @40.54,59.76 live
+  tip Check the water at the edge of the pool. Pick the mushroom before turning northeast.
+
+step Cortello’s treasure at the waterfall
+  when onquest 626
+  zone The Hinterlands
+  turnin 626 @80.79,46.82 era
+  tip Take the east road past Skulk Rock and descend to the sea. Follow the beach north. Check the water below the falls. Stay clear of Ironback and leave if it is guarding the pool.
+
+step Rhapsody on the west road
+  when complete 1452
+  zone The Hinterlands
+  turnin 1452
+
+step The story if you stopped at the bunker
+  when turnedin 1452
+  when !turnedin 1469
+  when !onquest 1469
+  zone The Hinterlands
+  accept 1469
+
+step Both counts for Fraggar
+  when complete 2877
+  zone The Hinterlands
+  turnin 2877
+
+step Any remaining totems for Maret
+  when complete 86616
+  zone The Hinterlands
+  turnin 86616
+
+step The flight to the Cauldron
+  label south
+  skipto rim when zone "Searing Gorge"
+  skipto flight when taxi "Thorium Point"
+  zone The Hinterlands
+  vendor nearest
+
+step Aerie Peak to Thelsamar
+  when zone "The Hinterlands"
+  zone The Hinterlands
+  goto 11.11,46.09 "Aerie Peak flight master" era
+  fly "Thelsamar"
+
+step Southshore to Thelsamar
+  when zone "Hillsbrad Foothills"
+  zone Hillsbrad Foothills
+  goto 49.44,52.10 "Southshore flight master" era
+  fly "Thelsamar"
+
+step The southern pass above Hammertoe's dig
+  zone Loch Modan
+  goto 47.19,80.82 "Badlands pass" era
+  enter "Badlands"
+
+step The western pass to Searing Gorge
+  goto 1.09,62.92 "Searing Gorge pass"
+  enter "Searing Gorge"
+
+step Southshore to Thorium Point
+  label flight
+  when zone "Hillsbrad Foothills"
+  zone Hillsbrad Foothills
+  goto 49.44,52.10 "Southshore flight master" era
+  fly "Thorium Point"
+
+step Aerie Peak to Thorium Point
+  when zone "The Hinterlands"
+  zone The Hinterlands
+  goto 11.11,46.09 "Aerie Peak flight master" era
+  fly "Thorium Point"
+
+step Thorium Point above the gorge
+  label rim
+  zone Searing Gorge
+  getfp "Thorium Point"
+  tip Follow the north rim.
+
+step Heavy golems for Hansel
+  when level>=47
+  when !turnedin 7723
+  when !onquest 7723
+  zone Searing Gorge
+  accept 7723
+
+step The greater spiders west of the rim
+  when level>=47
+  when !turnedin 7724
+  when !onquest 7724
+  zone Searing Gorge
+  accept 7724
+
+step The hunt inside the Slag Pit
+  when level>=47
+  when !turnedin 7727
+  when !onquest 7727
+  zone Searing Gorge
+  accept 7727
+  tip Split the two trips to the cave around the outside circuit. Do not wait inside for respawns.
+
+step The two missing tools
+  when level>=46
+  when !turnedin 7728
+  when !onquest 7728
+  zone Searing Gorge
+  accept 7728
+  tip Only look for these on the route. There is no need to wait for either drop.
+
+step The job board near Scrange
+  when level>=46
+  when !turnedin 7729
+  when !onquest 7729
+  zone Searing Gorge
+  accept 7729
+  tip Finish the patrols on the way to the cave.
+
+step Metal giants on the western lip
+  when onquest 7723
+  zone Searing Gorge
+  along until iron
+  kill 5854 x20 quest 7723.1 @38.27,47.97 era
+
+step Spiders between the towers
+  when onquest 7724
+  zone Searing Gorge
+  along until web
+  kill 5858 x20 quest 7724.1 @28.70,53.31 live
+
+step The tools on the outer slopes
+  when onquest 7728
+  zone Searing Gorge
+  along until iron
+  collect 18959 quest 7728.1 npc 5840 @40.01,48.33 era
+  collect 18960 quest 7728.2 npc 8566 @32.49,54.86 era
+
+step Slavers and taskmasters on the ledges
+  when !complete 7729
+  when onquest 7729
+  zone Searing Gorge
+  kill 5846 x15 quest 7729.1 @43.13,40.18 live
+  kill 5844 x15 quest 7729.2 @43.21,40.69 live
+  tip Follow the open ramps on the west and north sides. Pull pairs back onto cleared ground. Check the next ledge before dropping. Stay out of the tunnels.
+
+step The ramp from the north
+  when onquest 7727
+  when !complete 7727
+  when level<47.78
+  when turnedin 7729
+  zone Searing Gorge
+  kill 5846 x4 @43.13,40.18 live
+  kill 5844 x4 @43.21,40.69 live
+  tip Take the north ramp down. Pull patrols off the bridge. If high-level elementals are active above the gorge, stay on the lower ledges.
+
+step The passage toward the east wall
+  when level<47.75
+  when onquest 7727
+  when !complete 7727
+  zone Searing Gorge
+  kill 5843 x5 @36.56,44.78 era
+  kill 5846 x3 @41.01,43.82 era
+  tip Take the outside ledge and cross toward the metal walkway. Pull the foremen away from the workers.
+
+step The last turn before the tunnel
+  when onquest 7727
+  when !complete 7727
+  when level<47.67
+  zone Searing Gorge
+  kill 5843 x5 @40.06,39.30 era
+  kill 5844 x3 @42.81,40.54 era
+  tip Take the bend toward the metal walkway. Pull the slavers back to the cleared section.
+
+step The first lava pool
+  when level>=47
+  when !complete 7727
+  when onquest 7727
+  zone Searing Gorge
+  kill 9318 x20 quest 7727.1 upto 10 @49.88,39.01 era
+  tip Take the lower entrance on the east wall of the pit, by the metal walkway. Bear right inside and follow the lava north. Turn back at ten or when you run out of targets.
+
+step The ramp up to the forge
+  when level<47.79
+  when onquest 7727
+  when !complete 7727
+  zone Searing Gorge
+  kill 5843 x5 @38.30,53.21 era
+  kill 5844 x4 @38.77,50.52 era
+  tip Go back through the same doorway. Follow the ramps west toward the steamsmiths. Stay out of the other tunnels.
+
+step The forge above the lower ledge
+  when onquest 7728
+  when !has 18959
+  zone Searing Gorge
+  kill 5840 x4 @40.01,48.33 era either
+  collect 18959 quest 7728.1 either
+  tip Start on the western lip. Loot steamsmiths for the tuyere and daggers. Leave after one pass.
+
+step The golems northwest of the forge
+  when level>=47
+  when !complete 7723
+  when onquest 7723
+  zone Searing Gorge
+  kill 5854 x20 quest 7723.1 upto 7 @37.23,45.15 era
+  tip Take the heavy golems around the forge. Work west across the ridge. Tempered golems do not count.
+
+step The western spider trail
+  when level>=47
+  when !complete 7724
+  when onquest 7724
+  zone Searing Gorge
+  kill 5858 x20 quest 7724.1 upto 10 @27.72,43.45 era
+  tip Start northwest of the pit. Follow the spiders south on the open slope. Stay east of the Twilight camp and away from the elite guards.
+
+step The first lookout tower
+  when onquest 7728
+  when !has 18960
+  when !complete 7728
+  zone Searing Gorge
+  kill 8566 x3 @32.49,54.86 era either
+  collect 18960 quest 7728.2 either
+  tip Pull lookouts from the west. Do not climb the tower or engage an elite sentry. Leave if the pulls overlap.
+
+step The spiders below the ridge
+  label web
+  when !complete 7724
+  when onquest 7724
+  zone Searing Gorge
+  kill 5858 x20 quest 7724.1 @28.70,53.31 live
+  tip Follow the ridge south toward the road. Watch the quest counter. The smaller spiders east of the Cauldron do not count.
+
+step The south road between the watchtowers
+  when level<47.82
+  when onquest 7723
+  when !complete 7723
+  zone Searing Gorge
+  kill 5857 x5 @49.17,65.63 era
+  kill 5855 x4 @46.21,61.75 era
+  tip Keep south of the guards. These smaller spiders do not count for Hansel. Clear just the road back to the heavy golems.
+
+step The southern lookouts
+  when onquest 7728
+  when !has 18960
+  when !complete 7728
+  zone Searing Gorge
+  kill 8566 x4 @52.91,58.79 era either
+  collect 18960 quest 7728.2 either
+  tip Follow the road east below the towers. Take only isolated lookouts. Leave after one pass.
+
+step The heavy golems around the south rim
+  label iron
+  when !complete 7723
+  when onquest 7723
+  zone Searing Gorge
+  kill 5854 x20 quest 7723.1 @44.85,63.76 era
+  tip Work east on the rim, then northwest to the forge. Stay outside the towers. Finish on the path near the pit. Skip any missing kills instead of waiting.
+
+step The last steamsmiths on the way in
+  when onquest 7728
+  when !has 18959
+  when !complete 7728
+  zone Searing Gorge
+  kill 5840 x4 @40.01,48.33 era either
+  collect 18959 quest 7728.1 either
+  tip Check the forge on your way past and keep moving. Do not wait on a missing tool.
+
+step The edge of the lava on the way back
+  when level<47.82
+  when onquest 7727
+  when !complete 7727
+  zone Searing Gorge
+  kill 5855 x5 @52.24,50.37 era
+  kill 5850 x3 @48.03,49.44 era
+  tip Cross the lava edge to the eastern ramp. Watch for Scald, and turn away if you see him.
+
+step The upper walkway
+  when level<47.94
+  when onquest 7727
+  when !complete 7727
+  zone Searing Gorge
+  kill 5844 x4 @41.01,43.82 era
+  kill 5846 x4 @42.74,36.37 era
+  tip Descend the north ramps and clear the passage back to the cave. Stay outside the tunnels on the west.
+
+step The north end of the lava pools
+  when level>=47
+  when !complete 7727
+  when onquest 7727
+  zone Searing Gorge
+  kill 9318 x20 quest 7727.1 @48.95,26.11 live
+  tip Use the same east entrance and turn right. Follow the lava past the first bend. Finish the count and retrace your steps. If the cave is empty, move on.
+
+step The way out of the Slag Pit
+  when level<47.82
+  when onquest 7727
+  when complete 7727
+  zone Searing Gorge
+  kill 5846 x6 @42.74,36.37 era
+  kill 5844 x6 @42.55,33.62 era
+  tip Return by the same walkway. Clear the patrols on the open ramps leading back up toward Thorium Point.
+
+step The climb to Thorium Point
+  when complete 7727
+  when level<47.82
+  zone Searing Gorge
+  kill 5843 x5 @41.58,33.72 era
+  kill 5846 x6 @43.29,28.24 era
+  tip Use the northern exit. Split the workers from the patrols and ride straight to Hansel.

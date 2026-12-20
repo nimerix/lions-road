@@ -4,8 +4,8 @@ levels 43-46
 zone Tanaris
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 5
-next lions-road/alliance/human-solo/dunemaul
+version 6
+next lions-road/alliance/human-solo/searing-gorge
 
 step Back to Thalanaar
   skipto forest when onquest 2982,2969,2970
@@ -186,6 +186,13 @@ step Pratt on arrival at the island
   getfp "Feathermoon"
   accept 2821
 
+step Troyas and the history of Feralas
+  when level>=42
+  when !turnedin 2939
+  when !onquest 2939
+  zone Feralas
+  accept 2939
+
 step Shandris if you missed Solarsal
   when !onquest 2867
   when !turnedin 2867
@@ -310,6 +317,24 @@ step Screechers above the Forgotten Coast
   talk 8612 quest 3520.1 @46.55,47.61 era -- Speak to the spirit. Repeat on two more screechers.
   tip Stay east of the coast. Finish each spirit before fighting the next screecher.
 
+step Bears above the dock
+  when onquest 1452
+  when !has 6258 x3
+  when level>=44
+  when level<44.82
+  zone Feralas
+  kill 5272 x7 @51.53,46.64 era either
+  collect 6258 x3 quest 1452.2 either
+  tip Hunt along the north side of the pass for the last livers. Stay below the ridge and leave the flying screamers alone.
+
+step Through the pass to Feral Scar Vale
+  when complete 3520
+  when level>=44
+  when level<44.79
+  zone Feralas
+  kill 5287 x6 @51.53,47.27 era
+  tip Stay inland after the screechers. Separate the howlers on the path and stop at the fork.
+
 step The beacon on the way to the vale
   when has 8705
   when !turnedin 2766
@@ -357,20 +382,30 @@ step Livers on the east road
 step Livers before the pen
   when onquest 1452
   when !complete 1452
-  when level>=44.68
-  when level<44.7
+  when level>=44.84
+  when level<44.86
   zone Feralas
-  level 44.7 grind 5268
+  level 44.86 grind 5268
   tip Take apes along the north edge of the vale, then bears on the path to Kindal. Stop at the hill even if you are missing livers.
 
 step The path east of the cave
   when onquest 1452
   when !complete 1452
-  when level<44.68
+  when level<44.84
   zone Feralas
   kill 5260 x8 @56.87,54.49 era
   kill 5268 x8 @58.01,55.80 era
   tip Take apes along the north edge of the vale, then bears on the path to Kindal. Stop at the hill even if you are missing livers.
+
+step The grassy path above the ruins
+  when level>=44
+  when onquest 1452
+  when !has 6258 x3
+  when level<44.88
+  zone Feralas
+  kill 5272 x6 @60.44,51.05 era either
+  collect 6258 x3 quest 1452.2 either
+  tip Loot bears only until the turn for Kindal. Skip the rest if you reach the ogres.
 
 step The ferry for outstanding reports
   skipto ogres when complete 2982
@@ -469,6 +504,16 @@ step Elixirs from your bags
   turnin 3842
   tip Leave the timed delivery until you can go straight to Aerie Peak.
 
+step The hatchling for Aerie Peak
+  when turnedin 3842
+  when taxi "Aerie Peak"
+  when taxi "Farholde Keep"
+  when !turnedin 3843
+  when !onquest 3843
+  zone Thousand Needles
+  accept 3843
+  tip The egg lasts an hour. Only take it if you are boarding the next boat at Steamwheedle. Fly straight from Farholde to Aerie Peak.
+
 step The booster from the marsh
   when complete 1187
   zone Thousand Needles
@@ -564,6 +609,7 @@ step The shirt for Friz
   turnin 95472
 
 step Cloth from the two pirate camps
+  when !onquest 3843
   zone Riverglades
   when turnedin 94877
   when has 4338 x20
@@ -604,6 +650,7 @@ step The sample for Sister Rowland
   turnin 96084
 
 step From Farholde to the next report
+  skipto lodge when onquest 3843
   skipto lodge when onquest 49,3661,1451,1449,1450,2988,2880,86615,86620
   skipto lodge when complete 1452
   skipto lodge when !turnedin 2988
@@ -617,6 +664,12 @@ step The flight inland to Aerie Peak
   zone Riverglades
   goto 60.59,81.57 "Farholde Keep flight master" live
   fly "Aerie Peak"
+
+step The timed delivery to Agnar
+  when onquest 3843
+  zone The Hinterlands
+  turnin 3843 @14.16,43.62 era
+  tip Take the egg to Agnar before you stop at the aviary. If it expired, skip the delivery.
 
 step Talonaxe and the Witherbark cages
   when level>=41
@@ -668,7 +721,7 @@ step The grass below Aerie Peak
   goto 18.35,49.68 "Feathers near Aerie Peak" era
   goto 23.85,52.18 "Grass below the lodge" era
   goto 26.13,53.23 "Feathers south of the bunker" era
-  note "Pick up loose feathers as you ride between the trees. Stay outside the troll camps and avoid the owlbeasts."
+  note "Pick up loose feathers as you ride between the trees. Stay outside the troll camps. Keep clear of the stronger owlbeasts east of the woods."
 
 step Witherbark scalpers at the first village
   when onquest 2880
@@ -683,12 +736,22 @@ step The cages by the first huts
   interact 144067 quest 2988.2 @23.13,58.82 era
   tip The cages stand side by side. Check both before turning east.
 
+step Feathers to the west of the bunker
+  when onquest 3661
+  when !complete 3661
+  when level>=44
+  when level<44.88
+  zone The Hinterlands
+  kill 2927 x6 @26.56,53.16 era either
+  collect 10819 x15 quest 3661.1 either
+  tip Sweep the grass east from the last feather patch, pulling one owlbeast at a time. Leave the rest for the return trip.
+
 step The wolves below the bunker
   when level<44.85
   when !complete 3661
   when onquest 3661
   zone The Hinterlands
-  kill 2924 x5 @26.64,55.26 era
+  kill 2924 x7 @26.64,55.26 era
   tip Look for loose feathers between the trees. Take the wolves that block the path to the owlbeasts.
 
 step The cage by the second village
@@ -711,8 +774,8 @@ step The trees between the villages
   when onquest 3661
   when !complete 3661
   zone The Hinterlands
-  kill 2927 x4 @26.50,61.32 era
-  kill 2928 x6 @36.99,57.66 era
+  kill 2927 x6 @26.50,61.32 era
+  kill 2928 x8 @36.99,57.66 era
   tip Take the feathers along the outer edge of the woods. Avoid the troll huts. Keep riding east if the trail is clear.
 
 step Trolls between the rye and the wood
@@ -732,6 +795,84 @@ step The Witherbark food stores
   collect 740 quest 49.3 @39.98,66.26 era
   tip Follow the west side of the village. Separate the troll from its felhunter before going in for the rye. Do not climb the Altar of Zul.
 
+step The outer tents below the altar
+  when onquest 49
+  when has 740
+  when level>=44
+  when level<44.94
+  zone The Hinterlands
+  kill 2653 x4 @36.68,66.13 era either
+  collect 9259 x5 anywhere either
+  tip Ride out to the west of the altar. Check the outer tents for necklaces, then cut north.
+
+step The edge of the wolf trail
+  when level>=44
+  when onquest 3661
+  when !complete 3661
+  when level<44.96
+  zone The Hinterlands
+  kill 2925 x6 @40.95,55.09 era either
+  collect 10819 x15 quest 3661.1 either
+  tip Pick up feathers along the edge of the woods. Turn west before the higher ground.
+
+step The path to the north of the wood
+  when onquest 3661
+  when !complete 3661
+  when level>=44
+  when level<44.97
+  zone The Hinterlands
+  kill 2925 x5 @39.86,50.59 era either
+  collect 10819 x15 quest 3661.1 either
+  tip Check the grass around the turn below the road. Stop at the first owlbeasts.
+
+step Below the bunker on the way home
+  when level>=44
+  when onquest 3661
+  when !complete 3661
+  when level<45
+  zone The Hinterlands
+  kill 2928 x8 @40.11,46.28 era
+  kill 2924 x8 @36.78,51.66 era
+  tip Clear the northern edge once for loose feathers. Head west to Rhapsody at the end of the wood.
+
+step The clearing just below the lodge on the way out
+  when onquest 3661
+  when !complete 3661
+  when onquest 49
+  when level>=44.93
+  when level<44.96
+  zone The Hinterlands
+  level 44.96 grind 2927
+  tip Collect the last feathers below the lodge. Stop at the road to Rhapsody.
+
+step The clearing just below the lodge
+  when onquest 3661
+  when !complete 3661
+  when onquest 49
+  when level<44.93
+  zone The Hinterlands
+  kill 2927 x7 @26.28,54.29 era
+  tip Collect the last feathers below the lodge. Stop at the road to Rhapsody.
+
+step The bend toward Aerie Peak on the way out
+  when onquest 49
+  when onquest 3661
+  when !complete 3661
+  when level>=44.94
+  when level<44.96
+  zone The Hinterlands
+  level 44.96 grind 2924
+  tip Take the wolves between the lodge and the road. Head straight to Rhapsody when you reach the path.
+
+step The bend toward Aerie Peak
+  when onquest 49
+  when onquest 3661
+  when !complete 3661
+  when level<44.94
+  zone The Hinterlands
+  kill 2924 x6 @24.70,51.08 era
+  tip Take the wolves between the lodge and the road. Head straight to Rhapsody when you reach the path.
+
 step The last feathers on the way west
   label featherpath
   when onquest 3661
@@ -744,6 +885,14 @@ step Rhapsody on the northern trail
   when onquest 1451
   zone The Hinterlands
   turnin 1451
+
+step Gizzards and livers for Rhapsody
+  when turnedin 1451
+  when !turnedin 1452
+  when !onquest 1452
+  zone The Hinterlands
+  accept 1452
+  tip Save the drops from rocs, bears and apes along the Kalimdor route. This is a bonus. Do not wait for drops.
 
 step Rhapsody on the west road
   when complete 1452
@@ -768,10 +917,34 @@ step The eggs for Talonaxe
   zone The Hinterlands
   turnin 86620
 
+step Five spare necklaces for Fraggar
+  when turnedin 2880
+  when has 9259 x5
+  when !turnedin 2881
+  when !onquest 2881
+  zone The Hinterlands
+  accept 2881
+
+step Five spare necklaces for Fraggar from your bags
+  when has 9259 x5
+  when onquest 2881
+  zone The Hinterlands
+  collect 9259 x5 anywhere
+  turnin 2881
+
 step The cages for Talonaxe
   when complete 2988
   zone The Hinterlands
   turnin 2988 @9.75,44.47 era
+
+step The hillside before the flight on the way out
+  when !onquest 49
+  when !onquest 1469
+  when level>=44.98
+  when level<45
+  zone The Hinterlands
+  level 45 grind 2927
+  tip If you are still short, check the slope below the lodge for feathers before flying on.
 
 step Brohann on the way to Westfall
   label westbound

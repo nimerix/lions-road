@@ -4,7 +4,7 @@ levels 41-43
 zone Tanaris
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 8
+version 9
 next lions-road/alliance/human-solo/badlands
 
 step Stoley at Steamwheedle Port
@@ -660,6 +660,15 @@ step North through the patrols
   zone Riverglades
   kill 256795 x5 @30.65,41.66 live
   tip Head north between the tents toward the mine. Skip these if the path is open. Keep away from the enforcers.
+
+step Scouts between the mine and the tents
+  when onquest 96015
+  when onquest 94889
+  when !complete 96015
+  when level<42.02
+  zone Riverglades
+  kill 256797 x6 @31.74,45.22 live
+  tip Pull the casters away from the miners. Stay east of the central camp and its patrols.
 
 step The mine behind the camp
   when level>=41

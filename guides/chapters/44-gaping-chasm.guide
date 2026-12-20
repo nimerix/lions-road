@@ -1,0 +1,252 @@
+guide lions-road/alliance/human-solo/gaping-chasm
+title The Gaping Chasm and Thistleshrub Valley
+folder Lion's Road 3.0 - Alliance solo 1-60
+version 1
+faction Alliance
+levels 48-49
+zone Tanaris
+next lions-road/alliance/human-solo/nethergarde
+
+step The ledger and supplies for Goodsteel
+  when complete 4450
+  zone Tanaris
+  turnin 4450
+
+step The tragan from the Hinterlands
+  when complete 2641
+  zone Tanaris
+  turnin 2641
+  accept 2661
+
+step The delivery to Marin
+  when onquest 2661
+  zone Tanaris
+  turnin 2661
+  accept 2662
+
+step Marin’s finished elixir
+  when onquest 2662
+  zone Tanaris
+  turnin 2662
+  tip Let Marin finish mixing the potion before talking to him again.
+
+step The parts for Pestlezugg
+  when complete 82
+  zone Tanaris
+  turnin 82
+
+step The missing surveyor
+  when turnedin 82
+  when !turnedin 110
+  when !onquest 110
+  when !turnedin 10
+  when !onquest 10
+  zone Tanaris
+  accept 10
+  tip Take the survey job before riding south.
+
+step The rootshapers for Tran’rek
+  when level>=48
+  when !turnedin 3362
+  when !onquest 3362
+  zone Tanaris
+  accept 3362
+  tip Take both jobs from Tran’rek. Look for the dew gland on the same circuit.
+
+step Tar for Tran’rek
+  when level>=48
+  when !turnedin 4504
+  when !onquest 4504
+  zone Tanaris
+  accept 4504
+  tip Save this for the tar pits in the crater.
+
+step The gland for Marin
+  when level>=48
+  when !turnedin 2605
+  when !onquest 2605
+  zone Tanaris
+  accept 2605
+  tip Check dew collectors between the rootshapers. Leave if the gland does not drop.
+
+step The stone circle for Marvon
+  when complete 3444
+  zone Tanaris
+  turnin 3444
+  tip Ride south to the pillar. Turn in the stone circle from Ratchet. Leave the temple job.
+
+step The desert distress beacon
+  when has 8623
+  when !turnedin 351
+  when !onquest 351
+  zone Tanaris
+  accept 351 item 8623
+
+step The homing robot east of the chasm
+  when onquest 351
+  zone Tanaris
+  turnin 351
+  tip Hand over the beacon if you found one. Leave the escort.
+
+step The lip of the Gaping Chasm
+  when !complete 10
+  when level>=48
+  when level<48.58
+  when onquest 10
+  zone Tanaris
+  kill 5441 x4 @55.04,64.63 era
+  kill 5450 x3 @55.03,65.91 era
+  tip Approach from the north. Pull stragglers onto the sand before starting down the spiral.
+
+step The curved path into the hive
+  when !complete 10
+  when level>=48
+  when level<48.58
+  when onquest 10
+  zone Tanaris
+  kill 5451 x3 @54.07,66.11 era
+  kill 5452 x4 @54.83,67.75 era
+  tip Follow the path down. Pull the swarmers away from the workers and let the patrol pass.
+
+step The northeast tunnel
+  when !complete 10
+  when level>=48
+  when level<48.58
+  when onquest 10
+  zone Tanaris
+  kill 5454 x3 @54.78,69.31 era
+  kill 5453 x4 @56.74,68.58 era
+  tip At the two openings take the one leading northeast, then turn right at the fork.
+
+step The opening into the large chamber
+  when !complete 10
+  when level>=48
+  when level<48.58
+  when onquest 10
+  zone Tanaris
+  kill 5452 x4 @54.35,71.06 era
+  kill 5451 x3 @55.36,70.30 era
+  tip Clear a way to the left wall. Keep the tunnel behind you clear for the return.
+
+step The gear against the left wall
+  when level>=48
+  when !complete 10
+  when onquest 10
+  zone Tanaris
+  collect 8593 quest 10.1 @55.98,71.21 live
+  tip Take the northeast tunnel at the bottom, then turn right. Look along the left wall of the large room. Loot the gear and retrace your steps.
+
+step The way out of the hive
+  when complete 10
+  when level<48.52
+  zone Tanaris
+  kill 5453 x3 @56.02,71.30 era
+  kill 5454 x3 @54.78,69.31 era
+  tip Follow the tunnel back to the fork. Turn left to leave the hive and ride west along the south side of the compound.
+
+step A clear cave at 47
+  when level>=48
+  when level>=47
+  when !complete 5863
+  when onquest 5863
+  zone Tanaris
+  kill 12046 quest 5863.3 @41.39,57.72 era
+  tip Wait for the patrol to leave the entrance. Pull Gor’marok out of the cave. If he has company, leave him until the survey trip.
+
+step The dew collectors among the roots
+  when onquest 2605
+  when !complete 2605
+  zone Tanaris
+  along until roots
+  collect 8428 quest 2605.1 npc 5481 @28.97,67.51 era
+
+step Thistleshrubs at the south end
+  when level>=48
+  when !complete 3362
+  when onquest 3362
+  zone Tanaris
+  kill 5490 x8 quest 3362.1 @29.17,65.73 live
+  kill 5485 x8 quest 3362.2 @29.24,65.74 live
+  tip Sweep north along both sides of the valley. There are fewer gnarled shrubs than rootshapers. Take them first. Watch for roots and collect the gland if it drops.
+
+step The last dew collectors near Tooga
+  label roots
+  when onquest 2605
+  when !complete 2605
+  when level>=48
+  zone Tanaris
+  kill 5481 x8 @28.97,67.51 era either
+  collect 8428 quest 2605.1 npc 5481 @28.97,67.51 era either
+  tip Leave after this pass, even without a gland. Do not wait for respawns.
+
+step If the gland did not drop
+  when onquest 2605
+  when !complete 2605
+  abandon 2605 -- Leave this hunt here. Keep the quest only if you plan to return.
+
+step Tooga if you see him
+  when level>=48
+  when complete 3362
+  when !turnedin 1560
+  when !onquest 1560
+  zone Tanaris
+  accept 1560
+  tip Only start if Tooga is here. You can skip the escort and go straight to Gadgetzan.
+
+step Torta on the coast
+  when !complete 1560
+  when onquest 1560
+  zone Tanaris
+  complete 1560 @66.58,25.67 era
+  tip Stay close to Tooga. Go north around the ogres, then east past Gadgetzan to the coast. If he offers Oasis when he stops for water, take it and turn it in on the spot.
+
+step Tooga and Torta at Steamwheedle Port
+  when complete 1560
+  zone Tanaris
+  turnin 1560
+
+step If you lost Tooga
+  when onquest 1560
+  when !complete 1560
+  abandon 1560 -- Do not go back for another attempt.
+
+step The valley report for Tran’rek
+  when complete 3362
+  zone Tanaris
+  turnin 3362
+
+step The compound report if the cave is done
+  when complete 5863
+  zone Tanaris
+  turnin 5863
+
+step The gland from the valley
+  when complete 2605
+  zone Tanaris
+  turnin 2605
+  accept 2606
+
+step The sample for Sprinkle
+  when onquest 2606
+  zone Tanaris
+  turnin 2606
+  tip Leave the underwater errand until you have another reason to cross the Hinterlands.
+
+step Scrimshank’s gear for Fizzledowser
+  when complete 10
+  zone Tanaris
+  turnin 10
+  accept 110
+
+step The sample for Pestlezugg
+  when onquest 110
+  zone Tanaris
+  turnin 110
+  accept 113
+
+step Pestlezugg’s analysis for Fizzledowser
+  when onquest 113
+  zone Tanaris
+  turnin 113
+  accept 162
+  tip Hold the insect report for the next visit to Darnassus.

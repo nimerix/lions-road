@@ -1,55 +1,83 @@
 guide lions-road/alliance/human-solo/nethergarde
-title Aerie Peak, Nethergarde and the return to Tanaris
-levels 47-49
-zone Hillsbrad Foothills
+title The road to Nethergarde Keep
+levels 48-50
+zone Tanaris
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 4
+version 5
 next lions-road/alliance/human-solo/ungoro
 
-step The orphan matron in Dalaran
-  zone Alterac Mountains
-  goto 23.50,86.00 "Lake shore path from Southshore up to Dalaran" era r 30
-  accept 96797
+step Hearth to the Ratchet inn
+  when bound "Ratchet"
+  when has 6948
+  when !cooldown item 6948
+  zone Tanaris
+  hearth "Ratchet"
 
-step Southshore flight master
-  zone Hillsbrad Foothills
-  goto 49.44,52.10 "Southshore flight master" era
-  fly "Aerie Peak"
+step Gadgetzan to Ratchet if the hearth is down
+  when zone "Tanaris"
+  zone Tanaris
+  goto 50.95,29.33 "Gadgetzan flight master" era
+  fly "Ratchet"
 
-step Aerie Peak
-  zone The Hinterlands
-  accept 2989
-  accept 86616
-  accept 2877
+step The ship back to Booty Bay
+  zone The Barrens
+  goto 63.80,38.75 "Booty Bay boat" era
+  note "Take the boat from Ratchet to Booty Bay."
+  enter "Stranglethorn Vale"
+  goto 25.67,73.08 "Booty Bay landing" map 1434 era
 
-step The Witherbark pool
-  when onquest 2641
-  collect 8526 quest 2641.1
-
-step The Altar of Zul
-  complete 2989 @48.98,68.66 -- Follow the path to the top of the altar.
-
-step Shadra'Alor
-  collect 279225 x12 quest 86616.1
-  tip Take the standing totems around the altar and loot the Vilebranch Soothsayers for the rest.
-
-step Skulk Rock
-  kill 2655 x10 quest 2877.1
-  kill 2656 x10 quest 2877.2
-
-step Back at Aerie Peak
-  turnin 2877
-  turnin 86616
-  turnin 2989
-  accept 2990
+step Booty Bay to Nethergarde Keep
+  when taxi "Nethergarde Keep"
+  when zone "Stranglethorn Vale"
+  zone Stranglethorn Vale
+  goto 27.53,77.67 "Booty Bay flight master" era
   fly "Nethergarde Keep"
 
+step The flight to Darkshire if you missed the keep
+  when !taxi "Nethergarde Keep"
+  when zone "Stranglethorn Vale"
+  zone Stranglethorn Vale
+  goto 27.53,77.67 "Booty Bay flight master" era
+  fly "Darkshire"
+
+step Deadwind Pass
+  when !taxi "Nethergarde Keep"
+  zone Duskwood
+  goto 89.88,41.25 "Take the eastern road into Deadwind Pass" era
+
+step The northern road
+  when !taxi "Nethergarde Keep"
+  zone Deadwind Pass
+  goto 58.29,41.44 "Stay on the northern road to the Swamp of Sorrows" era
+  enter "Swamp of Sorrows"
+
 step Nethergarde Keep
+  when !taxi "Nethergarde Keep"
+  when level>=40
   zone Blasted Lands
-  turnin 2990
+  goto 52.03,5.60 "South road to Nethergarde" era
+  getfp "Nethergarde Keep"
+  tip Stay on the road. Avoid the beasts on both sides.
+
+step The message for Lieutenant Connar
+  when onquest 96797
+  zone Blasted Lands
   turnin 96797
+  tip Hold off on the caves until you can handle enemies up to level 53.
+
+step Lieutenant Connar’s orders
+  when turnedin 96797
+  when !turnedin 96798
+  when !onquest 96798
+  zone Blasted Lands
   accept 96798
+
+step Scales for Bernie
+  when level>=46
+  when !turnedin 87295
+  when !onquest 87295
+  zone Blasted Lands
   accept 87295
 
 step The bloodmages' camp
@@ -108,6 +136,7 @@ step The bloodmages
   turnin 2603
 
 step The quartermaster at Nethergarde Keep
+  when complete 87295
   turnin 87295
 
 step The approach to Serpent's Coil
@@ -117,6 +146,7 @@ step The approach to Serpent's Coil
 
 step Sergeant Danneth in the Serpent's Coil caves
   zone Blasted Lands
+  when onquest 96798
   turnin 96798
   accept 96811
 
@@ -150,41 +180,3 @@ step Ratchet flight master
   zone The Barrens
   goto 63.12,37.11 "Ratchet flight master"
   fly "Gadgetzan"
-
-step Sprinkle and Marin Noggenfogger
-  zone Tanaris
-  when onquest 2641
-  turnin 2641
-  accept 2661
-  turnin 2661
-  accept 2662
-  turnin 2662
-
-step Tran'rek in Gadgetzan
-  zone Tanaris
-  when !turnedin 3362
-  when !onquest 3362
-  accept 3362
-
-step Thistleshrub Valley
-  when onquest 3362
-  kill 5490 x8 quest 3362.1
-  kill 5485 x8 quest 3362.2
-
-step Tooga near Thistleshrub Valley
-  when onquest 3362
-  when !turnedin 1560
-  accept 1560
-  tip Clear the nearby thistleshrubs before starting the escort.
-
-step Escort Tooga to Steamwheedle
-  when onquest 1560
-  complete 1560 @66.58,25.67 -- Stay with Tooga. Skirt the ogres and Wastewander camps to the north, then turn east to Torta.
-  turnin 1560
-
-step Back at Gadgetzan
-  when onquest 3362
-  turnin 3362
-
-step The last Gadgetzan commission
-  accept 4504

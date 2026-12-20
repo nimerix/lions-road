@@ -1,0 +1,384 @@
+guide lions-road/alliance/human-solo/equinex
+title Rockbiter and the Equinex Monolith
+folder Lion's Road 3.0 - Alliance solo 1-60
+version 1
+faction Alliance
+levels 47-49
+zone Searing Gorge
+next lions-road/alliance/human-solo/gaping-chasm
+
+step The golems for Hansel
+  when complete 7723
+  zone Searing Gorge
+  turnin 7723
+
+step The spiders for Hansel
+  when complete 7724
+  zone Searing Gorge
+  turnin 7724
+
+step The cave for Hansel
+  when complete 7727
+  zone Searing Gorge
+  turnin 7727
+
+step The last patrols for Scrange
+  when complete 7729
+  zone Searing Gorge
+  turnin 7729
+
+step The two tools for Scrange
+  when complete 7728
+  zone Searing Gorge
+  turnin 7728
+
+step If you are still missing a tool
+  when onquest 7728
+  when !complete 7728
+  abandon 7728 -- Skip this if you want to keep the hunt. There is no need to farm the towers or forge.
+
+step The return to Feralas
+  skipto island when zone "Feralas"
+  skipto kalimdor when zone "The Barrens"
+  skipto kalimdor when zone "Dustwallow Marsh"
+  skipto iron when !bound "Ratchet"
+  skipto iron when cooldown item 6948
+  skipto iron when !has 6948
+  zone Searing Gorge
+  vendor nearest
+
+step The hearth to the Ratchet inn
+  when has 6948
+  when bound "Ratchet"
+  when !cooldown item 6948
+  zone Searing Gorge
+  hearth "Ratchet"
+
+step The flight to Menethil if the hearth is down
+  label iron
+  when zone "Searing Gorge"
+  zone Searing Gorge
+  goto 37.89,30.43 "Thorium Point flight master" era
+  fly "Menethil Harbor"
+
+step The southern dock at Menethil
+  when zone "Wetlands"
+  note "Take the southern ferry to Theramore."
+  zone Wetlands
+  goto 4.74,63.76 "Theramore ferry" era r 25
+  enter "Dustwallow Marsh"
+  goto 71.73,56.66 "Theramore landing" map 1445 era
+
+step Theramore to Feathermoon
+  label kalimdor
+  when zone "Dustwallow Marsh"
+  zone Dustwallow Marsh
+  goto 67.46,51.20 "Theramore flight master" era
+  fly "Feathermoon"
+
+step Ratchet to Feathermoon
+  when zone "The Barrens"
+  zone The Barrens
+  goto 63.12,37.11 "Ratchet flight master" era
+  fly "Feathermoon"
+
+step Troyas and the four flames
+  label island
+  when turnedin 2943
+  when !turnedin 2942
+  when !onquest 2942
+  when !turnedin 2879
+  when !onquest 2879
+  zone Feralas
+  accept 2879
+  tip The flames are in the northern ruins. Energize the stave at the monolith before escorting Shay.
+
+step Pratt and the northern yetis
+  when turnedin 2821
+  when !turnedin 7733
+  when !onquest 7733
+  zone Feralas
+  accept 7733
+  tip Take the hide request before leaving the island.
+
+step The ferry north of the inn
+  zone Feralas
+  goto 31.01,39.51 "Mainland ferry" era r 25
+  note "Take the ferry to the Forgotten Coast. Turn north at the dock."
+
+step The screechers above the ferry on the way out
+  when level>=47.98
+  when level<48
+  zone Feralas
+  level 48 grind 5308
+  tip Follow the road northeast of the dock. Keep away from the giants on the beach. Turn north at 48.
+
+step The screechers above the ferry
+  when level<47.98
+  zone Feralas
+  kill 5308 x7 @43.97,36.36 era
+  tip Follow the road northeast of the dock. Keep away from the giants on the beach. Turn north at 48.
+
+step The road toward the vale on the way out
+  when level>=47.98
+  when level<48
+  zone Feralas
+  level 48 grind 5274
+  tip Keep to the east side of the hill below the yetis. Avoid the higher level thunderers until 48.
+
+step The road toward the vale
+  when level<47.98
+  zone Feralas
+  kill 5274 x4 @49.77,33.95 era
+  kill 5288 x3 @49.08,32.25 era
+  tip Keep to the east side of the hill below the yetis. Avoid the higher level thunderers until 48.
+
+step Another pass at Rage Scar Vale
+  when !complete 7733
+  when onquest 7733
+  zone Feralas
+  collect 18947 x10 quest 7733.1 npc 5296 @54.39,33.10 era
+  tip Head east on the road through the trees. Work from the southern slope up toward the cave. Keep a pristine hide if you get one.
+
+step The lower slopes of Rage Scar Vale on the way out
+  when !onquest 7733
+  when level>=47.98
+  when level<48
+  zone Feralas
+  level 48 grind 5296
+  tip Check the southern slope for a pristine hide on the way up. Turn back once you reach 48.
+
+step The lower slopes of Rage Scar Vale
+  when !onquest 7733
+  when level<47.98
+  zone Feralas
+  kill 5296 x8 @54.39,33.10 era
+  tip Check the southern slope for a pristine hide on the way up. Turn back once you reach 48.
+
+step The elder yetis by the rocks on the way out
+  when level>=47.98
+  when level<48
+  zone Feralas
+  level 48 grind 5297
+  tip Take the path up from the lower slope and leave when you reach 48. Stay out of the cave.
+
+step The elder yetis by the rocks
+  when level<47.98
+  zone Feralas
+  kill 5297 x5 @54.05,32.51 era
+  kill 5299 x5 @53.00,32.00 era
+  tip Take the path up from the lower slope and leave when you reach 48. Stay out of the cave.
+
+step A pristine hide during the hunt
+  when turnedin 2821
+  when has 18969
+  when !turnedin 7735
+  when !onquest 7735
+  zone Feralas
+  accept 7735 item 18969
+  tip A bonus hide starts this quest. Do not wait for one to drop.
+
+step The far end of the vale on the way out
+  when level>=47.98
+  when level<48
+  zone Feralas
+  level 48 grind 5299
+  tip Follow the path west through the yetis. Check for the pristine hide but leave at 48.
+
+step The far end of the vale
+  when level<47.98
+  zone Feralas
+  kill 5299 x8 @53.00,32.00 era
+  tip Follow the path west through the yetis. Check for the pristine hide but leave at 48.
+
+step The return to the ridge on the way out
+  when level>=47.98
+  when level<48
+  zone Feralas
+  level 48 grind 5274
+  tip Head back to the bear trail. Stop at 48. Stay clear of the thunderers until then.
+
+step The return to the ridge
+  when level<47.98
+  zone Feralas
+  kill 5274 x3 @50.57,31.28 era
+  kill 5288 x2 @49.08,32.25 era
+  tip Head back to the bear trail. Stop at 48. Stay clear of the thunderers until then.
+
+step Before the northern ruins
+  when level<48
+  level 48
+  tip The thunderers and harpies reach 50. Finish the path through the vale before heading north.
+
+step The east trail past the giants
+  when level<48.17
+  when level>=48
+  zone Feralas
+  kill 5274 x4 @50.57,31.28 era
+  kill 5262 x6 @50.22,29.90 era
+  tip Keep east of the cliff giants on the climb. Save livers if Rhapsody still needs them. Turn west above the ridge.
+
+step The trail to Rockbiter
+  when level<48.2
+  when level>=48
+  zone Feralas
+  kill 5274 x5 @43.08,23.87 era
+  kill 5262 x5 @41.78,21.58 era
+  tip Approach Rockbiter from the east. Leave the wandering giants on the western slope alone.
+
+step Rockbiter outside Ravenwind
+  when level>=48
+  when !turnedin 2844
+  when !onquest 2844
+  zone Feralas
+  accept 2844
+  tip Find Shay in the northern ruins. Save the escort until after you have the stone.
+
+step The south edge of Ravenwind
+  when level>=48
+  when level<48.27
+  when onquest 2879,2844
+  zone Feralas
+  kill 5362 x4 @40.02,14.34 era
+  kill 5363 x3 @38.57,16.13 era
+  tip Pull the harpies downhill. Follow the broken wall west toward the first flame.
+
+step Byltan at the southern ruins
+  when !complete 2879
+  when !has 9306
+  when onquest 2879
+  zone Feralas
+  collect 9258 x1 @38.50,15.79 era
+  tip Click the Flame of Byltan. Keep the essence for the monolith.
+
+step The path between the columns
+  when level<48.3
+  when onquest 2879,2844
+  zone Feralas
+  kill 5364 x3 @37.92,15.92 era
+  kill 5366 x4 @39.89,14.49 era
+  tip Use the columns to draw the windcallers out of the courtyard. Keep the way back south clear.
+
+step Lahassa on the west side
+  when !complete 2879
+  when !has 9306
+  when onquest 2879
+  zone Feralas
+  collect 9255 x1 @37.75,12.18 era
+
+step The north end of the court
+  when level<48.32
+  when onquest 2879,2844
+  zone Feralas
+  kill 5364 x3 @38.71,11.23 era
+  kill 5366 x4 @39.89,14.49 era
+  tip Clear the path to the north flame. Pass Shay for now if you still need to charge the stave.
+
+step Imbel north of the monolith
+  when !complete 2879
+  when !has 9306
+  when onquest 2879
+  zone Feralas
+  collect 9256 x1 @39.92,9.44 era
+
+step Samha above the eastern ruins
+  when !complete 2879
+  when !has 9306
+  when onquest 2879
+  zone Feralas
+  collect 9257 x1 @40.54,12.66 era
+  tip Climb the broken stonework to the flame above the courtyard.
+
+step The stave at the Equinex Monolith
+  when !complete 2879
+  when onquest 2879
+  zone Feralas
+  use 9263 quest 2879.1 @38.83,13.17 era
+  tip Stand beside the monolith and use Troyas’ Stave with the four essences.
+
+step The stone inside the monolith
+  when complete 2879
+  zone Feralas
+  turnin 2879
+  accept 2942
+
+step Shay near the northern wall
+  when onquest 2844
+  zone Feralas
+  turnin 2844
+  tip Speak to Shay after clearing the trail south. Take her escort only if the way back is clear.
+
+step The return to Rockbiter
+  when level>=48
+  when turnedin 2844
+  when !turnedin 2845
+  when !onquest 2845
+  zone Feralas
+  accept 2845
+  tip The bell is in the chest beside Shay. Take it as soon as she starts walking.
+
+step Shay’s bell next to the wall
+  when !complete 2845
+  when onquest 2845
+  zone Feralas
+  collect 9189 quest 2845.1 @38.25,10.29 era
+
+step South along the cleared path
+  when !complete 2845
+  when onquest 2845
+  zone Feralas
+  complete 2845 @42.33,21.85 era
+  tip Use the bell whenever Shay wanders. Let her catch up before moving. Keep to the east side on the return to Rockbiter.
+
+step Shay back with Rockbiter
+  when complete 2845
+  zone Feralas
+  turnin 2845
+
+step If you lost Shay
+  when onquest 2845
+  when !complete 2845
+  abandon 2845 -- Leave the escort if she is gone. Do not wait at the ruins.
+
+step The slope back toward the road
+  when onquest 1452
+  when !has 6259 x3
+  when level<48.37
+  zone Feralas
+  kill 5262 x8 @41.78,21.58 era either
+  collect 6259 x3 quest 1452.3 either
+  tip Check thunderers for any missing livers on the way back. Leave them as soon as you have three.
+
+step Patriarchs on the way down
+  when onquest 1452
+  when !has 6258 x3
+  when level<48.39
+  zone Feralas
+  kill 5274 x8 @50.08,27.92 era either
+  collect 6258 x3 quest 1452.2 either
+  tip Follow the eastern ridge down past the bears and head straight back to the dock.
+
+step The ferry back from Ravenwind
+  zone Feralas
+  goto 43.13,42.76 "Feathermoon ferry" era r 25
+  note "Take the ferry back to the stronghold."
+
+step The hides for Pratt
+  when complete 7733
+  zone Feralas
+  turnin 7733
+
+step The pristine hide for Pratt
+  when onquest 7735
+  zone Feralas
+  turnin 7735
+
+step The Morrow Stone for Troyas
+  when onquest 2942
+  zone Feralas
+  turnin 2942
+
+step Feathermoon to Gadgetzan
+  zone Feralas
+  goto 30.26,43.32 "Feathermoon flight master" era
+  fly "Gadgetzan"

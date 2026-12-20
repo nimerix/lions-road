@@ -1,0 +1,625 @@
+guide lions-road/alliance/human-solo/bloodsail-fleet
+title The Bloodsail fleet and Skulk Rock
+folder Lion's Road 3.0 - Alliance solo 1-60
+version 1
+faction Alliance
+levels 46-47
+zone Tanaris
+next lions-road/alliance/human-solo/thorium-point
+
+step The way back to Ratchet
+  skipto ships when zone "Stranglethorn Vale"
+  skipto wharf when zone "The Barrens"
+  skipto marsh when onquest 625,4450
+  skipto marsh when onquest 1187
+  zone Tanaris
+  vendor nearest
+
+step Hearth to the Ratchet inn
+  when bound "Ratchet"
+  when has 6948
+  when !cooldown item 6948
+  zone Tanaris
+  hearth "Ratchet"
+
+step Gadgetzan to Ratchet if the hearth is down
+  when zone "Tanaris"
+  zone Tanaris
+  goto 50.95,29.33 "Gadgetzan flight master" era
+  fly "Ratchet"
+
+step The road through Dustwallow
+  label marsh
+  skipto wharf when zone "The Barrens"
+  skipto wreck when zone "Dustwallow Marsh"
+  zone The Barrens
+  vendor nearest
+
+step Theramore for the southern wreck
+  zone Tanaris
+  goto 50.95,29.33 "Gadgetzan flight master" era
+  fly "Theramore"
+
+step The wreck near the southern road
+  label wreck
+  when level>=39
+  when !complete 1187
+  when onquest 1187
+  zone Dustwallow Marsh
+  collect 5862 quest 1187.1 @54.07,56.49 era
+  tip Look for the booster in the wreck. Pass it by if The Rot or the bubbling oozes are at the wreck. Do not stop to hunt oozes.
+
+step The damaged crate beside the booster
+  when !has 11724
+  when onquest 4450
+  zone Dustwallow Marsh
+  collect 11724 quest 4450.3 @54.08,55.90 era
+  tip Check the wreck south of Theramore. Take the package from the crate and go. There is no slime hunt.
+
+step Cortello’s scroll in the cave
+  when onquest 625
+  zone Dustwallow Marsh
+  turnin 625 @31.11,66.14 era
+  accept 626
+  tip Ride southwest to the cave. The scroll is on the ground inside. Turn back after reading it.
+
+step Theramore to Ratchet
+  when zone "Dustwallow Marsh"
+  zone Dustwallow Marsh
+  goto 67.46,51.20 "Theramore flight master" era
+  fly "Ratchet"
+
+step The chest at Ratchet
+  label wharf
+  when !complete 3444
+  when onquest 3444
+  zone The Barrens
+  collect 10556 quest 3444.1 @62.50,38.54 era
+  tip Check Marvon’s chest near the dock. Keep the circle for the next visit to the pillar.
+
+step The ship back to Booty Bay
+  zone The Barrens
+  goto 63.80,38.75 "Booty Bay boat" era
+  note "Take the boat from Ratchet to Booty Bay."
+  enter "Stranglethorn Vale"
+  goto 25.67,73.08 "Booty Bay landing" map 1434 era
+
+step Bottles from the eastern beach
+  label ships
+  when !turnedin 580
+  when !onquest 580
+  zone Stranglethorn Vale
+  accept 580
+  tip Keep this for the Hinterlands. Do not look for the bottles around Booty Bay.
+
+step First Mate Crazz if you missed the letter
+  when !turnedin 597
+  when !onquest 597
+  when !turnedin 599
+  when !onquest 599
+  when !turnedin 604
+  when !onquest 604
+  when !turnedin 608
+  when !onquest 608
+  when !turnedin 595
+  when !onquest 595
+  zone Stranglethorn Vale
+  accept 595
+
+step The letter north of the tunnel
+  when onquest 595
+  zone Stranglethorn Vale
+  turnin 595
+  accept 597
+  tip Look for the correspondence by Duncan at the camp just outside the bay.
+
+step Crazz back on the docks
+  when onquest 597
+  zone Stranglethorn Vale
+  turnin 597
+  accept 599
+
+step The introduction for Seahorn
+  when onquest 599
+  zone Stranglethorn Vale
+  turnin 599
+
+step The charts before the captains
+  when turnedin 599
+  when !turnedin 608
+  when !onquest 608
+  when !turnedin 604
+  when !onquest 604
+  zone Stranglethorn Vale
+  accept 604
+
+step Snuff if you are still after the charts
+  when onquest 604
+  when turnedin 597
+  when !turnedin 587
+  when !onquest 587
+  zone Stranglethorn Vale
+  accept 587
+
+step Dizzy on the chart trip
+  when onquest 604
+  when turnedin 597
+  when !turnedin 576
+  when !onquest 576
+  zone Stranglethorn Vale
+  accept 576
+
+step Swashbucklers guarding the charts
+  when onquest 604
+  when level>=41
+  along until swashbucklers
+  kill 1563 x10 quest 604.1 @26.53,83.51 era
+  collect 3910 x15 quest 587.1 npc 1563 @26.53,83.51 era
+  collect 3897 quest 576.1 npc 1563 @26.53,83.51 era
+
+step The Bloodsail beach camps
+  when onquest 604
+  when level>=41
+  collect 3920 quest 604.2
+  collect 3921 quest 604.3
+  tip Loot the pirates for snuff and Dizzy's eye as you search for the charts and orders.
+
+step The last pirates on the south coast
+  when level>=41
+  when onquest 604,576,587
+  label swashbucklers
+  kill 1563 x10 quest 604.1 @26.53,83.51 era
+  collect 3910 x15 quest 587.1 npc 1563 @26.53,83.51 era optional
+  collect 3897 quest 576.1 npc 1563 @26.53,83.51 era optional
+  tip Take the swashbucklers between the charts and orders. Hand in any completed requests when you reach the docks.
+
+step The charts and orders for Seahorn
+  when level>=41
+  when complete 604
+  zone Stranglethorn Vale
+  turnin 604
+
+step Seahorn’s remaining captains
+  when level>=46
+  when turnedin 604
+  when !turnedin 608
+  when !onquest 608
+  zone Stranglethorn Vale
+  accept 608
+  tip Board only the ships whose captains still appear in your log. Clear one deck at a time. Leave if a crew respawns behind you.
+
+step Snuff from the crew
+  when onquest 608
+  when turnedin 597
+  when !turnedin 587
+  when !onquest 587
+  zone Stranglethorn Vale
+  accept 587
+
+step The eye for Dizzy One-Eye
+  when onquest 608
+  when turnedin 597
+  when !turnedin 576
+  when !onquest 576
+  zone Stranglethorn Vale
+  accept 576
+
+step Snuff below deck
+  when onquest 587
+  when onquest 608
+  zone Stranglethorn Vale
+  along until gangway
+  collect 3910 x15 quest 587.1 optional
+
+step The eye among the pirates
+  when onquest 576
+  when onquest 608
+  zone Stranglethorn Vale
+  along until gangway
+  collect 3897 quest 576.1 optional
+
+step Stillwater if the first ship was crowded
+  when level>=46
+  when !complete 608
+  when onquest 608
+  zone Stranglethorn Vale
+  kill 2550 quest 608.1 @32.87,88.20 era
+  tip Stillwater is on the lone eastern ship. Clear the deck first and pull Brutus into the passage before you take the captain.
+
+step The western ship from the north
+  when level>=46
+  when !complete 608
+  when onquest 608
+  zone Stranglethorn Vale
+  kill 4506 @29.43,89.42 era
+  kill 4505 x2 @29.35,89.31 era
+  tip Approach Keelhaul from the water. Pull the crew toward the ramp. If Keelhaul is already dead, skip straight to Firallon.
+
+step Down the stairs to Keelhaul
+  when level>=46
+  when !complete 608
+  when onquest 608
+  zone Stranglethorn Vale
+  kill 1653 x2 @29.27,89.03 era
+  kill 2549 @29.20,88.79 era
+  tip Use the bend in the stairs to pull each mage. Isolate Garr Salthoof before taking the captain.
+
+step Keelhaul below deck
+  when level>=46
+  when !complete 608
+  when onquest 608
+  zone Stranglethorn Vale
+  kill 2548 quest 608.2 @29.32,88.29 era
+  tip Check the floor for the scroll and return to the ramp.
+
+step The western ship’s cabin
+  when onquest 608
+  when !has 4056
+  when !turnedin 624
+  when !onquest 624
+  zone Stranglethorn Vale
+  collect 4056 x1 @29.19,88.60 era optional
+  tip Leave the cabin if the scroll is elsewhere.
+
+step The southern ship and its deck
+  when level>=46
+  when !complete 608
+  when onquest 608
+  zone Stranglethorn Vale
+  kill 4506 @30.52,89.50 era
+  kill 1565 x3 @30.65,89.57 era
+  tip Clear the way to the stairs on Firallon’s ship. Leave the deck if the first pull brings the cabin too.
+
+step Ironpatch at the last doorway
+  when level>=46
+  when !complete 608
+  when onquest 608
+  zone Stranglethorn Vale
+  kill 4505 x2 @30.50,90.08 era
+  kill 2547 @30.57,90.44 era
+  tip Duck behind the doorway to pull the crew, then take Ironpatch alone.
+
+step Firallon in the last cabin
+  when level>=46
+  when !complete 608
+  when onquest 608
+  zone Stranglethorn Vale
+  kill 2546 quest 608.3 @30.58,90.63 era
+  tip Check the floor for Cortello’s scroll on your way out. If you missed it, leave it.
+
+step The scroll from the cabin
+  label gangway
+  when has 4056
+  when !turnedin 624
+  when !onquest 624
+  zone Stranglethorn Vale
+  accept 624 item 4056
+
+step Seahorn after the three ships
+  when complete 608
+  zone Stranglethorn Vale
+  turnin 608
+
+step Deeg on the way back
+  when complete 587
+  zone Stranglethorn Vale
+  turnin 587
+
+step Dizzy by the road
+  when complete 576
+  zone Stranglethorn Vale
+  turnin 576
+
+step The end of the snuff hunt
+  when onquest 587
+  when !complete 587
+  abandon 587 -- Skip to keep the snuff. Do not wait for more pirates.
+
+step The end of the eye hunt
+  when onquest 576
+  when !complete 576
+  abandon 576 -- Skip to keep the quest. Head to the flight master.
+
+step The northern flight
+  skipto westfall when complete 51
+  skipto swamp when onquest 624,4450,93678
+  skipto peak when !onquest 624,4450,93678
+  zone Stranglethorn Vale
+  vendor nearest
+
+step The branch for Grimbooze
+  label westfall
+  zone Stranglethorn Vale
+  goto 27.53,77.67 "Booty Bay flight master" era
+  fly "Sentinel Hill"
+
+step The branch at the farm
+  when complete 51
+  zone Westfall
+  turnin 51
+
+step The charred oak for Grimbooze
+  when turnedin 51
+  when !turnedin 53
+  when !onquest 53
+  zone Westfall
+  accept 53
+  tip The oak is in Searing Gorge, near the magma elementals.
+
+step Back to Sentinel Hill
+  skipto swamp when onquest 624,4450,93678
+  skipto peak when !onquest 624,4450,93678
+  zone Westfall
+  vendor nearest
+
+step Booty Bay to Darkshire
+  label swamp
+  when zone "Stranglethorn Vale"
+  zone Stranglethorn Vale
+  goto 27.53,77.67 "Booty Bay flight master" era
+  fly "Darkshire"
+
+step Sentinel Hill to Darkshire
+  when zone "Westfall"
+  zone Westfall
+  goto 56.57,52.67 "Sentinel Hill flight master" era
+  fly "Darkshire"
+
+step Deadwind Pass
+  zone Duskwood
+  goto 89.88,41.25 "Take the eastern road into Deadwind Pass" era
+
+step The northern road
+  zone Deadwind Pass
+  goto 58.29,41.44 "Stay on the northern road to the Swamp of Sorrows" era
+  enter "Swamp of Sorrows"
+
+step The scroll under the bridge
+  when onquest 624
+  zone Swamp of Sorrows
+  turnin 624
+  accept 625
+  tip Look beneath the bridge as you enter the swamp from Deadwind Pass. Keep the second riddle for Dustwallow.
+
+step Azore's notes for Magtoor
+  when onquest 93678
+  zone Swamp of Sorrows
+  turnin 93678
+
+step Jarquia at the southern pools
+  when !has 11723
+  when level>=46
+  when onquest 4450
+  zone Swamp of Sorrows
+  collect 11723 quest 4450.4 npc 9916 @91.20,65.40 era
+  tip Follow the north bank past Stonard. Turn south on the beach and look for Jarquia among the pools. Do not wait if he is gone.
+
+step The south road
+  when level>=40
+  zone Swamp of Sorrows
+  goto 33.83,66.07 "Road to the Blasted Lands" era
+  enter "Blasted Lands"
+
+step Nethergarde Keep
+  when level>=40
+  zone Blasted Lands
+  goto 52.03,5.60 "South road to Nethergarde" era
+  getfp "Nethergarde Keep"
+  tip Stay on the road. Avoid the beasts on both sides.
+
+step Nethergarde Keep to Aerie Peak
+  label peak
+  when zone "Blasted Lands"
+  zone Blasted Lands
+  goto 65.49,24.43 "Nethergarde Keep flight master" era
+  fly "Aerie Peak"
+
+step Sentinel Hill to Aerie Peak
+  when zone "Westfall"
+  zone Westfall
+  goto 56.57,52.67 "Sentinel Hill flight master" era
+  fly "Aerie Peak"
+
+step Booty Bay to Aerie Peak
+  when zone "Stranglethorn Vale"
+  zone Stranglethorn Vale
+  goto 27.53,77.67 "Booty Bay flight master" era
+  fly "Aerie Peak"
+
+step Agnar’s stalker hunt
+  when turnedin 3843
+  when level>=46
+  when !turnedin 4297
+  when !onquest 4297
+  zone The Hinterlands
+  accept 4297
+
+step Fraggar before Skulk Rock
+  when level>=46
+  when !turnedin 2877
+  when !onquest 2877
+  zone The Hinterlands
+  accept 2877
+  tip Both counts are fixed. Work east along the pools and stop as soon as you have ten of each. There is no drop to wait for.
+
+step The Hinterlands distress beacon
+  when level>=46
+  when has 8704
+  when !turnedin 485
+  when !onquest 485
+  zone The Hinterlands
+  accept 485 item 8704
+
+step Wildkin feathers in the grass
+  when onquest 3661
+  zone The Hinterlands
+  along until home
+  collect 10819 x15 quest 3661.1 @25.90,53.72 era
+
+step The low trail to the lake
+  when level<46.32
+  when onquest 2877,2641
+  zone The Hinterlands
+  kill 2928 x6 @39.09,52.64 era
+  kill 2925 x4 @40.95,55.09 era
+  tip Stay north of the troll villages. Ride through the clearings to the lake and check the grass for feathers.
+
+step Sprinkle’s violet tragan
+  when !complete 2641
+  when onquest 2641
+  zone The Hinterlands
+  collect 8526 quest 2641.1 @40.54,59.76 live
+  tip Check the water at the edge of the pool. Pick the mushroom before turning northeast.
+
+step The last pool before the turn
+  when level<46.34
+  when onquest 2877
+  when !complete 2877
+  zone The Hinterlands
+  kill 2928 x5 @40.33,56.43 era
+  kill 2925 x4 @40.95,55.09 era
+  tip Turn northeast past the lake, keeping to the edges of the clearings.
+
+step The pools west of Skulk Rock
+  when level>=46
+  when onquest 2877
+  zone The Hinterlands
+  kill 2655 x10 quest 2877.1 @48.79,51.43 live
+  kill 2656 x10 quest 2877.2 @49.39,51.45 live
+  tip Look along the outer pools first. Stay outside the cave. If the pools are empty, leave the remaining kills for the return trip.
+
+step The homing robot north of the pools
+  when onquest 485
+  zone The Hinterlands
+  turnin 485
+  tip Head north only if the beacon dropped. Leave the escort.
+
+step The next two pools on the eastern road
+  when !complete 2877
+  when onquest 2877
+  zone The Hinterlands
+  kill 2655 x10 quest 2877.1 @55.70,44.61 era
+  kill 2656 x10 quest 2877.2 @56.63,44.73 era
+  tip Only finish what you still need. Cross east past the robot and work the next two pools. Skip the cave.
+
+step The road above the cliffs
+  skipto east when onquest 580,2944,626,4297
+  skipto home when !onquest 580,2944,626,4297
+  zone The Hinterlands
+  vendor nearest
+
+step The east road past Skulk Rock
+  label east
+  when level>=46
+  when level<46.46
+  zone The Hinterlands
+  kill 2929 x7 @57.00,52.80 era
+  tip Follow the north road past the rock. Clear the owlbeasts in the way and watch for hidden wolves.
+
+step The trees above the east pools
+  when level<46.4
+  when !onquest 4297
+  zone The Hinterlands
+  kill 2929 x5 @55.60,51.40 era
+  kill 2926 x3 @56.40,46.20 era
+  tip Use the trees to draw single owlbeasts back to the road. Stalkers hide here.
+
+step Flanks east of Skulk Rock
+  when !complete 4297
+  when onquest 4297
+  zone The Hinterlands
+  collect 11472 x5 quest 4297.1 npc 2926 @58.72,48.67 live
+  tip Watch for stalkers on the road. Keep moving east as you look for the flanks.
+
+step Stalkers on the way to the overlook
+  when !onquest 4297
+  when level>=46
+  when level<46.47
+  zone The Hinterlands
+  kill 2926 x4 @67.39,51.48 era
+  tip Keep to the trail. Take the stalkers that come out of hiding on the way to the cliffs.
+
+step Bottles along the south end of the beach
+  when onquest 580
+  when !has 3900 x12
+  zone The Hinterlands
+  collect 3900 x12 @78.35,68.91 era
+  tip Take the path down the cliffs to the sea. Start north of Revantusk. Follow the tide line north, checking the sand and shallow water. Stop at twelve bottles.
+
+step Whiskey Slim’s twelve bottles
+  when has 3900 x12
+  when !complete 580
+  when onquest 580
+  zone The Hinterlands
+  collect 3900 quest 580.1 @80.01,59.76 era
+  tip Keep the full stack for Booty Bay.
+
+step A picture of Gammerita
+  when !complete 2944
+  when level>=46
+  when onquest 2944
+  zone The Hinterlands
+  use 9328 quest 2944.1 @80.42,57.31 live
+  tip Gammerita is elite and attacks after the photo. Keep an open stretch of beach behind you, snap from maximum range and run. Skip if the beach is crowded.
+
+step Cortello’s treasure at the waterfall
+  when onquest 626
+  zone The Hinterlands
+  turnin 626 @80.79,46.82 era
+  tip Check the water below the falls. Stay clear of Ironback and leave if it is guarding the pool.
+
+step The westbound trail above the cliffs
+  when level<46.43
+  when onquest 580,4297,2944,2877
+  zone The Hinterlands
+  kill 2929 x6 @62.80,52.40 era
+  kill 2926 x4 @59.64,50.77 era
+  tip Climb the same trail. Work west through the owlbeasts and watch for stalkers as you pass the eastern pools.
+
+step The west pools on the return trip
+  when !complete 2877
+  when onquest 2877
+  zone The Hinterlands
+  kill 2655 x10 quest 2877.1 @48.79,51.43 live
+  kill 2656 x10 quest 2877.2 @49.39,51.45 live
+  tip Check your counts on the way back. If the pools are still empty, move on.
+
+step Rhapsody on the west road
+  label home
+  when complete 1452
+  zone The Hinterlands
+  turnin 1452
+
+step The story if you stopped at the bunker
+  when turnedin 1452
+  when !turnedin 1469
+  when !onquest 1469
+  zone The Hinterlands
+  accept 1469
+
+step Both counts for Fraggar
+  when complete 2877
+  zone The Hinterlands
+  turnin 2877
+
+step Any remaining totems for Maret
+  when complete 86616
+  zone The Hinterlands
+  turnin 86616
+
+step The flanks for Agnar
+  when complete 4297
+  zone The Hinterlands
+  turnin 4297
+
+step Agnar and the hatchling
+  when turnedin 4297
+  when !turnedin 4298
+  when !onquest 4298
+  zone The Hinterlands
+  accept 4298
+
+step The hatchling at the lodge
+  when onquest 4298
+  zone The Hinterlands
+  turnin 4298
