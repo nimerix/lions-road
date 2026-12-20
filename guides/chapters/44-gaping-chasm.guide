@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/gaping-chasm
 title The Gaping Chasm and Thistleshrub Valley
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 3
+version 4
 faction Alliance
 levels 48-49
 zone Tanaris
@@ -96,7 +96,7 @@ step The homing robot east of the chasm
 step The open sand south of the pillar
   when onquest 10
   when !complete 10
-  when level<49.11
+  when level<48.52
   zone Tanaris
   kill 5420 x3 @50.22,50.14 era
   tip Head southeast from the pillar. Leave the ogres to the west.
@@ -104,7 +104,7 @@ step The open sand south of the pillar
 step The approach to the chasm
   when onquest 10
   when !complete 10
-  when level<49.11
+  when level<48.52
   zone Tanaris
   kill 5424 x4 @51.20,55.97 era
   tip Cut east through the scorpids to approach the hive from the north.
@@ -112,7 +112,7 @@ step The approach to the chasm
 step The bank above the entrance
   when onquest 10
   when !complete 10
-  when level<49.11
+  when level<48.52
   zone Tanaris
   kill 5426 x3 @53.23,57.36 era
   tip Follow the bank down to the hive. Look for the entrance below the ridge.

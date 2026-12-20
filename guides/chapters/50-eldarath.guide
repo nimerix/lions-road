@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/eldarath
 title The Shattered Strand and Eldarath
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 3
+version 4
 faction Alliance
 levels 49-51
 zone Un'Goro Crater
@@ -83,6 +83,50 @@ step Relics on the way to Saria
   along until stones
   collect 280608 x12 quest 88809.1 npc 6194 @39.76,58.60 era
 
+step The first rise east of Talrendis
+  when level>=49
+  when level<49.9
+  when onquest 88809,88821
+  zone Azshara
+  kill 6375 x5 @17.98,61.85 era
+  tip Head east from the bridge. Pull from the road and stay south of the satyrs.
+
+step Hippogryphs at the bend
+  when level<49.9
+  when onquest 88809,88821
+  zone Azshara
+  kill 6375 x5 @19.91,58.10 era
+  tip Turn east before the climb to the satyr camp. Stay on this side of the ridge.
+
+step The lower trail through the warriors
+  when level<49.9
+  when onquest 88809,88821
+  zone Azshara
+  kill 6190 x5 @25.60,54.93 era
+  tip Stay on the edge of the stream. Take the warriors on dry ground, away from the screamers.
+
+step The stream below Talrendis
+  when level<49.888
+  when onquest 88809,88821
+  zone Azshara
+  kill 6190 x6 @25.85,61.60 era
+  tip Pass east of the satyrs and follow the stream toward Eldarath. Stay south of the furbolgs.
+
+step The south bank on the way to Eldarath
+  when level<49.888
+  when onquest 88809,88821
+  zone Azshara
+  kill 6193 x6 @27.68,59.79 era
+  tip Head east to the south side of the ruins. Watch for runners.
+
+step Warriors before the broken wall
+  when level>=49
+  when level<49.888
+  when onquest 88809,88821
+  zone Azshara
+  kill 6190 x4 @31.92,59.18 era
+  tip Follow the south side of the stream. Leave the ruins to the north.
+
 step Serpent guards below the ruins
   when level<50.55
   when onquest 88809
@@ -110,6 +154,14 @@ step Myrmidons above the southern shore
   collect 280608 x12 anywhere either
   tip Take the slope east to the beach. Pull the myrmidons uphill away from the water.
 
+step Down to the strand with the relics
+  when level<49.969
+  when onquest 88821
+  when has 280608 x12
+  zone Azshara
+  kill 6196 x6 @48.73,57.02 era
+  tip Follow the shore north to Saria. Stay off the upper terraces until 50.
+
 step The south end of the beach
   when level<50
   when onquest 88809
@@ -127,6 +179,14 @@ step The first rocks along the beach
   kill 247470 x5 @48.04,59.99 era
   tip Work around the rocks toward the narrow stretch of beach. Avoid the sirens on the terraces.
 
+step The waterline on the way to Saria
+  when level<49.969
+  when onquest 88821
+  when has 280608 x12
+  zone Azshara
+  kill 6196 x6 @48.76,50.97 era
+  tip Take the beach toward the scout. Keep the cliffs on your left.
+
 step Myrmidons by the waterline
   when level<50
   when onquest 88809
@@ -135,6 +195,14 @@ step Myrmidons by the waterline
   kill 6196 x6 @48.76,50.97 era either
   collect 280608 x12 anywhere either
   tip Follow the beach toward the camp. Take a single myrmidon at a time.
+
+step The path up to the scout
+  when level<49.969
+  when onquest 88821
+  when has 280608 x12
+  zone Azshara
+  kill 6196 x5 @49.36,43.68 era
+  tip Follow the north end of the beach up to Saria.
 
 step The north end of the beach
   when level<50
@@ -152,6 +220,14 @@ step Saria above the Shattered Strand
   accept 88917
   tip Take the job for the staff. You need Lady Sesspira’s key before you can open her hoard.
 
+step The west ridge with the staff order
+  when level<49.98
+  when onquest 88917
+  when has 280608 x12
+  zone Azshara
+  kill 6196 x5 @45.43,43.92 era
+  tip Head west from Saria. Keep the myrmidons away from the stairs.
+
 step The ridge west of Saria
   when level<50.55
   when onquest 88809
@@ -160,6 +236,14 @@ step The ridge west of Saria
   kill 6196 x5 @45.43,43.92 era either
   collect 280608 x12 anywhere either
   tip Look for the last relics above the shore. Stop at the edge of the ruins.
+
+step The north approach with the staff order
+  when level<49.98
+  when onquest 88917
+  when has 280608 x12
+  zone Azshara
+  kill 6194 x6 @40.80,49.16 era
+  tip Keep to the outer wall until 50. Leave Lady Sesspira alone for now.
 
 step Serpent guards at the north entrance
   when level<50.55

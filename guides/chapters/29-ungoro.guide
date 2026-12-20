@@ -4,7 +4,7 @@ levels 48-50
 zone Tanaris
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 9
+version 10
 next lions-road/alliance/human-solo/outer-crater
 
 step The western Tanaris ramp
@@ -148,6 +148,14 @@ step The scent at the nests
   accept 4291 npc 9619 @71.64,75.96 era
   tip Approach one nest at a time. Each set of eggs can call a mate.
 
+step The trail out of Torwa’s camp
+  when level<48.83
+  when onquest 4291
+  when !complete 4291
+  zone Un'Goro Crater
+  kill 6505 x5 @65.12,71.09 era
+  tip Take the low trail into the nesting grounds. Keep away from the eggs until you have space for the mate.
+
 step The nests west of the camp
   when level>=48
   when level<50.08
@@ -172,6 +180,14 @@ step Two glands from the nests
   zone Un'Goro Crater
   collect 11509 x2 quest 4291.1 npc 9683 @66.61,70.52 live
   tip Step onto the eggs to draw out a mate. Move to the next nest after looting a gland. Turn back after two.
+
+step The southeast bank back to Torwa
+  when level<48.88
+  when complete 4291
+  zone Un'Goro Crater
+  kill 6506 x4 @66.77,71.13 era
+  kill 6505 x5 @67.65,72.14 era
+  tip Leave the eggs behind. Clear the near bank to reach Torwa, then take the eastern trail north.
 
 step The glands at Torwa’s camp
   when complete 4291
@@ -274,6 +290,22 @@ step The bloodpetals for Muigin
   accept 4141
   tip The lashers and threshers in the east both count. Leave the higher level plants in the west.
 
+step Dinosaur bones for Spark
+  when level>=49
+  when !turnedin 3882
+  when !onquest 3882
+  zone Un'Goro Crater
+  accept 3882
+  tip Loot both bones and scales from young diemetradons. Save partial stacks. More herds lie on the next circuit.
+
+step Scales for Shizzle
+  when level>=49
+  when !turnedin 4503
+  when !onquest 4503
+  zone Un'Goro Crater
+  accept 4503
+  tip Pick up both sorts of scales as you travel. The bigger pterrordax count too, once you are ready for the northern cliffs.
+
 step Power crystals on the way
   when onquest 4284
   when !complete 4284
@@ -287,6 +319,14 @@ step Bloodpetals on the way out
   zone Un'Goro Crater
   along until plants
   collect 11316 x15 quest 4141.1 npc 6509 @65.79,31.66 era
+
+step Bones and scales beside the crystals
+  when onquest 3882,4503
+  zone Un'Goro Crater
+  along until colors
+  collect 11114 x8 quest 3882.1 npc 9162 @64.79,35.40 era
+  collect 11830 x8 quest 4503.1 npc 9162 @64.79,35.40 era
+  tip Check every young diemetradon. Keep partial stacks for the next trip.
 
 step The stream below the northern cliff
   when level>=48
@@ -376,6 +416,12 @@ step The plants for Muigin
   when complete 4141
   zone Un'Goro Crater
   turnin 4141
+
+step The bones if you have eight
+  label back
+  when complete 3882
+  zone Un'Goro Crater
+  turnin 3882
 
 step The crystals for J.D. Collie
   when complete 4284

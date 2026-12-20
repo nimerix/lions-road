@@ -4,7 +4,7 @@ levels 50-51
 zone Azshara
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 9
+version 10
 next lions-road/alliance/human-solo/northern-pylon
 
 step The road west from Talrendis Point
@@ -74,6 +74,14 @@ step The turn toward the ruins
   kill 8956 x5 @48.54,76.81 era
   tip Work around the eastern side of the bend before heading toward the ruins.
 
+step The river on the way to Constellas
+  when level<50.30
+  when onquest 5155
+  when turnedin 86577
+  zone Felwood
+  kill 8960 x6 @45.04,70.88 era
+  tip Follow the west bank and look south for the outer satyr camp.
+
 step Scavengers on the north road
   when onquest 86577
   when !has 277959 x10
@@ -81,6 +89,14 @@ step Scavengers on the north road
   kill 8960 x6 @45.04,70.88 era either
   collect 277959 x10 anywhere either
   tip Check the banks near the river as you travel north.
+
+step The west turn to the satyrs
+  when level<50.30
+  when onquest 5155
+  when turnedin 86577
+  zone Felwood
+  kill 8958 x6 @43.66,65.84 era
+  tip Take the path around the maulers. Stay below the entrance to Jaedenar.
 
 step Bears on the turn toward the ruins
   when onquest 86577
@@ -159,6 +175,14 @@ step Kelek on the first return
   zone Felwood
   turnin 86577
 
+step The western bank with the canteen
+  when level<50.44
+  when onquest 5157
+  when turnedin 86577
+  zone Felwood
+  kill 8960 x7 @44.44,69.44 era
+  tip Cross to the western bank below the road to Jaedenar.
+
 step The second crossing by the scavengers
   when onquest 86577
   when onquest 5157
@@ -167,6 +191,14 @@ step The second crossing by the scavengers
   kill 8960 x7 @44.44,69.44 era either
   collect 277959 x10 anywhere either
   tip Take the western bank on the return trip. Stop as soon as you have ten wolf organs.
+
+step The approach from the south with the canteen
+  when level<50.44
+  when onquest 5157
+  when turnedin 86577
+  zone Felwood
+  kill 8958 x7 @42.30,62.53 era
+  tip Stay against the rocks as you approach the first tents.
 
 step Maulers by the path to the moonwell
   when onquest 86577

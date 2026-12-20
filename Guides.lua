@@ -13005,9 +13005,9 @@ do
 			zoneName = "Un'Goro Crater",
 			next = "lions-road/alliance/human-solo/felwood",
 			author = "Michael Pearce",
-			version = 3,
+			version = 4,
 			names = { ["area:1228"] = "The Shattered Strand", ["area:16"] = "Azshara", ["area:3137"] = "Talrendis Point", ["area:415"] = "Astranaar", ["area:431"] = "Splintertree Post", ["area:541"] = "Marshal's Refuge", ["npc:239831"] = "Saria Fairmoon", ["npc:239939"] = "Lord Sarthiss", ["npc:239942"] = "Lady Sesspira" },
-			written = { ["Check the first shrine south of {npc:239831}."] = "Check the first shrine south of Saria.", ["Follow the stream east. Stay below the southern wall of Eldarath and take the shore north to {npc:239831}. Save the ruins for the return trip."] = "Follow the stream east. Stay below the southern wall of Eldarath and take the shore north to Saria. Save the ruins for the return trip.", ["Relics on the way to {npc:239831}"] = "Relics on the way to Saria", ["The ridge west of {npc:239831}"] = "The ridge west of Saria", ["The slope back to {npc:239831}"] = "The slope back to Saria", ["The staff for {npc:239831}"] = "The staff for Saria", ["The three tablets for {npc:239831}"] = "The three tablets for Saria", ["Work back north below the wall. Pass above the sand to {npc:239831}’s tent."] = "Work back north below the wall. Pass above the sand to Saria’s tent.", ["{npc:239831} above the {area:1228}"] = "Saria above the Shattered Strand" },
+			written = { ["Check the first shrine south of {npc:239831}."] = "Check the first shrine south of Saria.", ["Follow the north end of the beach up to {npc:239831}."] = "Follow the north end of the beach up to Saria.", ["Follow the shore north to {npc:239831}. Stay off the upper terraces until 50."] = "Follow the shore north to Saria. Stay off the upper terraces until 50.", ["Follow the stream east. Stay below the southern wall of Eldarath and take the shore north to {npc:239831}. Save the ruins for the return trip."] = "Follow the stream east. Stay below the southern wall of Eldarath and take the shore north to Saria. Save the ruins for the return trip.", ["Head west from {npc:239831}. Keep the myrmidons away from the stairs."] = "Head west from Saria. Keep the myrmidons away from the stairs.", ["Relics on the way to {npc:239831}"] = "Relics on the way to Saria", ["The ridge west of {npc:239831}"] = "The ridge west of Saria", ["The slope back to {npc:239831}"] = "The slope back to Saria", ["The staff for {npc:239831}"] = "The staff for Saria", ["The three tablets for {npc:239831}"] = "The three tablets for Saria", ["The waterline on the way to {npc:239831}"] = "The waterline on the way to Saria", ["Work back north below the wall. Pass above the sand to {npc:239831}’s tent."] = "Work back north below the wall. Pass above the sand to Saria’s tent.", ["{npc:239831} above the {area:1228}"] = "Saria above the Shattered Strand" },
 			steps = {
 				{
 					title = "Marshal’s Refuge to {area:3137}",
@@ -13100,6 +13100,54 @@ do
 					},
 				},
 				{
+					title = "The first rise east of Talrendis",
+					note = "Head east from the bridge. Pull from the road and stay south of the satyrs.",
+					when = { { k = "level", op = ">=", n = 49 }, { k = "level", op = "<", n = 49, frac = 0.9 }, { k = "onquest", q = { 88809, 88821 } } },
+					goals = {
+						{ t = "kill", target = "Thunderhead Hippogryph", npc = 6375, count = 5, map = 1447, x = 17.98, y = 61.85, z = 104, f = "e", spots = { { x = 17.98, y = 61.85, z = 104, r = 49, n = 2 }, { x = 19.3, y = 65.6, z = 102.3, r = 15, n = 1, alt = true }, { x = 18, y = 56.3, z = 100.5, r = 89, n = 6, alt = true }, { x = 20.5, y = 57.6, z = 99.3, r = 37, n = 2, alt = true }, { x = 21.1, y = 54.2, z = 126.1, r = 15, n = 1, alt = true }, { x = 18.6, y = 52.8, z = 100.3, r = 41, n = 3, alt = true }, { x = 16.4, y = 51.8, z = 105.1, r = 70, n = 4, alt = true }, { x = 19.1, y = 49.3, z = 121, r = 15, n = 1, alt = true }, { x = 16, y = 49.2, z = 107.8, r = 15, n = 1, alt = true } }, lvl = 48 },
+					},
+				},
+				{
+					title = "Hippogryphs at the bend",
+					note = "Turn east before the climb to the satyr camp. Stay on this side of the ridge.",
+					when = { { k = "level", op = "<", n = 49, frac = 0.9 }, { k = "onquest", q = { 88809, 88821 } } },
+					goals = {
+						{ t = "kill", target = "Thunderhead Hippogryph", npc = 6375, count = 5, map = 1447, x = 19.91, y = 58.1, z = 99.3, f = "e", spots = { { x = 19.91, y = 58.1, z = 99.3, r = 72, n = 2 }, { x = 18, y = 56.3, z = 100.5, r = 89, n = 6, alt = true }, { x = 21.1, y = 54.2, z = 126.1, r = 15, n = 1, alt = true }, { x = 18.1, y = 62.5, z = 104, r = 26, n = 2, alt = true }, { x = 18.6, y = 52.8, z = 100.3, r = 41, n = 3, alt = true }, { x = 19.3, y = 65.6, z = 102.3, r = 15, n = 1, alt = true }, { x = 16.4, y = 51.8, z = 105.1, r = 70, n = 4, alt = true }, { x = 19.1, y = 49.3, z = 121, r = 15, n = 1, alt = true }, { x = 16, y = 49.2, z = 107.8, r = 15, n = 1, alt = true } }, lvl = 48 },
+					},
+				},
+				{
+					title = "The lower trail through the warriors",
+					note = "Stay on the edge of the stream. Take the warriors on dry ground, away from the screamers.",
+					when = { { k = "level", op = "<", n = 49, frac = 0.9 }, { k = "onquest", q = { 88809, 88821 } } },
+					goals = {
+						{ t = "kill", target = "Spitelash Warrior", npc = 6190, count = 5, map = 1447, x = 25.6, y = 54.93, z = 112, f = "e", spots = { { x = 25.6, y = 54.93, z = 112, r = 101, n = 3 }, { x = 28.2, y = 57.1, z = 103.9, r = 56, n = 2, alt = true }, { x = 26.4, y = 50, z = 109.7, r = 56, n = 1, alt = true }, { x = 25.2, y = 60.3, z = 98.3, r = 56, n = 2, alt = true }, { x = 29.3, y = 52.2, z = 109.4, r = 84, n = 4, alt = true }, { x = 28.9, y = 59.8, z = 99.4, r = 56, n = 1, alt = true }, { x = 30.6, y = 54.7, z = 123.2, r = 56, n = 2, alt = true }, { x = 33, y = 58.8, z = 138.6, r = 76, n = 5, alt = true }, { x = 33.3, y = 50.4, z = 130.6, r = 62, n = 3, alt = true }, { x = 35.1, y = 62.1, z = 130.6, r = 56, n = 3, alt = true }, { x = 37.9, y = 44.3, z = 104.1, r = 56, n = 2, alt = true } }, lvl = 47 },
+					},
+				},
+				{
+					title = "The stream below Talrendis",
+					note = "Pass east of the satyrs and follow the stream toward Eldarath. Stay south of the furbolgs.",
+					when = { { k = "level", op = "<", n = 49, frac = 0.89 }, { k = "onquest", q = { 88809, 88821 } } },
+					goals = {
+						{ t = "kill", target = "Spitelash Warrior", npc = 6190, count = 6, map = 1447, x = 25.85, y = 61.6, z = 101, f = "e", spots = { { x = 25.85, y = 61.6, z = 101, r = 111, n = 2 }, { x = 28.9, y = 59.8, z = 99.4, r = 56, n = 1, alt = true }, { x = 28.2, y = 57.1, z = 103.9, r = 56, n = 2, alt = true }, { x = 25.7, y = 53.8, z = 101.6, r = 62, n = 3, alt = true }, { x = 30.6, y = 54.7, z = 123.2, r = 56, n = 2, alt = true }, { x = 29.3, y = 52.2, z = 109.4, r = 84, n = 4, alt = true }, { x = 33, y = 58.8, z = 138.6, r = 76, n = 5, alt = true }, { x = 26.4, y = 50, z = 109.7, r = 56, n = 1, alt = true }, { x = 35.1, y = 62.1, z = 130.6, r = 56, n = 3, alt = true }, { x = 33.3, y = 50.4, z = 130.6, r = 62, n = 3, alt = true }, { x = 37.9, y = 44.3, z = 104.1, r = 56, n = 2, alt = true } }, lvl = 47 },
+					},
+				},
+				{
+					title = "The south bank on the way to Eldarath",
+					note = "Head east to the south side of the ruins. Watch for runners.",
+					when = { { k = "level", op = "<", n = 49, frac = 0.89 }, { k = "onquest", q = { 88809, 88821 } } },
+					goals = {
+						{ t = "kill", target = "Spitelash Screamer", npc = 6193, count = 6, map = 1447, x = 27.68, y = 59.79, z = 100.4, f = "e", spots = { { x = 27.68, y = 59.79, z = 100.4, r = 60, n = 1 }, { x = 26.5, y = 56, z = 103.7, r = 58, n = 3, alt = true }, { x = 30.6, y = 60.8, z = 112.5, r = 58, n = 2, alt = true }, { x = 23.8, y = 60, z = 100.5, r = 58, n = 1, alt = true }, { x = 33.4, y = 60.5, z = 129.2, r = 58, n = 2, alt = true }, { x = 31, y = 52.7, z = 121.7, r = 81, n = 6, alt = true }, { x = 33.1, y = 56.6, z = 139.2, r = 82, n = 3, alt = true }, { x = 25.7, y = 50.9, z = 107.7, r = 58, n = 1, alt = true }, { x = 34.4, y = 49.4, z = 108.9, r = 58, n = 2, alt = true }, { x = 36.6, y = 46.2, z = 135.5, r = 58, n = 1, alt = true }, { x = 38.9, y = 44.7, z = 99.5, r = 58, n = 1, alt = true } }, lvl = 48 },
+					},
+				},
+				{
+					title = "Warriors before the broken wall",
+					note = "Follow the south side of the stream. Leave the ruins to the north.",
+					when = { { k = "level", op = ">=", n = 49 }, { k = "level", op = "<", n = 49, frac = 0.89 }, { k = "onquest", q = { 88809, 88821 } } },
+					goals = {
+						{ t = "kill", target = "Spitelash Warrior", npc = 6190, count = 4, map = 1447, x = 31.92, y = 59.18, z = 108.7, f = "e", spots = { { x = 31.92, y = 59.18, z = 108.7, r = 133, n = 5 }, { x = 28.9, y = 59.8, z = 99.4, r = 56, n = 1, alt = true }, { x = 30.6, y = 54.7, z = 123.2, r = 56, n = 2, alt = true }, { x = 35.1, y = 62.1, z = 130.6, r = 56, n = 3, alt = true }, { x = 28.2, y = 57.1, z = 103.9, r = 56, n = 2, alt = true }, { x = 29.3, y = 52.2, z = 109.4, r = 84, n = 4, alt = true }, { x = 33.3, y = 50.4, z = 130.6, r = 62, n = 3, alt = true }, { x = 25.2, y = 60.3, z = 98.3, r = 56, n = 2, alt = true }, { x = 25.7, y = 53.8, z = 101.6, r = 62, n = 3, alt = true }, { x = 26.4, y = 50, z = 109.7, r = 56, n = 1, alt = true }, { x = 37.9, y = 44.3, z = 104.1, r = 56, n = 2, alt = true } }, lvl = 47 },
+					},
+				},
+				{
 					title = "Serpent guards below the ruins",
 					note = "Work along the low side of the wall. Pull guards away from the sirens and watch for Sarthiss.",
 					when = { { k = "level", op = "<", n = 50, frac = 0.55 }, { k = "onquest", q = { 88809 } }, { k = "has", neg = true, n = 12, item = 280608 } },
@@ -13127,6 +13175,14 @@ do
 					},
 				},
 				{
+					title = "Down to the strand with the relics",
+					note = "Follow the shore north to {npc:239831}. Stay off the upper terraces until 50.",
+					when = { { k = "level", op = "<", n = 49, frac = 0.97 }, { k = "onquest", q = { 88821 } }, { k = "has", n = 12, item = 280608 } },
+					goals = {
+						{ t = "kill", target = "Spitelash Myrmidon", npc = 6196, count = 6, map = 1447, x = 48.73, y = 57.02, z = 2, f = "e", spots = { { x = 48.73, y = 57.02, z = 2, r = 115, n = 5 }, { x = 46.7, y = 54.5, z = 6.7, r = 78, n = 7, alt = true }, { x = 47.9, y = 60.9, z = 0.9, r = 47, n = 3, alt = true }, { x = 50.2, y = 62.6, z = -4.7, r = 47, n = 1, alt = true }, { x = 48.5, y = 51, z = -1.2, r = 64, n = 5, alt = true }, { x = 44.4, y = 57.8, z = 18, r = 60, n = 4, alt = true }, { x = 47.4, y = 64.2, z = 26.4, r = 69, n = 3, alt = true }, { x = 44.3, y = 60.9, z = 42.2, r = 69, n = 5, alt = true }, { x = 44.8, y = 50.4, z = 14.6, r = 60, n = 4, alt = true }, { x = 47, y = 47.9, z = 7.9, r = 67, n = 6, alt = true }, { x = 49.7, y = 66.8, z = 10.5, r = 47, n = 3, alt = true }, { x = 46, y = 67.1, z = 61.8, r = 47, n = 1, alt = true }, { x = 41, y = 52.6, z = 129.1, r = 47, n = 3, alt = true }, { x = 42.7, y = 48.2, z = 43.2, r = 64, n = 3, alt = true }, { x = 48.8, y = 43.4, z = 11.8, r = 59, n = 6, alt = true }, { x = 46.1, y = 43.1, z = 19.1, r = 84, n = 5, alt = true } }, lvl = 51 },
+					},
+				},
+				{
 					title = "The south end of the beach",
 					note = "Turn north along the shore. Keep a path clear up the slope.",
 					when = { { k = "level", op = "<", n = 50 }, { k = "onquest", q = { 88809 } }, { k = "has", neg = true, n = 12, item = 280608 } },
@@ -13144,12 +13200,28 @@ do
 					},
 				},
 				{
+					title = "The waterline on the way to {npc:239831}",
+					note = "Take the beach toward the scout. Keep the cliffs on your left.",
+					when = { { k = "level", op = "<", n = 49, frac = 0.97 }, { k = "onquest", q = { 88821 } }, { k = "has", n = 12, item = 280608 } },
+					goals = {
+						{ t = "kill", target = "Spitelash Myrmidon", npc = 6196, count = 6, map = 1447, x = 48.76, y = 50.97, z = -1.2, f = "e", spots = { { x = 48.76, y = 50.97, z = -1.2, r = 78, n = 5 }, { x = 47, y = 47.9, z = 7.9, r = 67, n = 6, alt = true }, { x = 46.7, y = 54.5, z = 6.7, r = 78, n = 7, alt = true }, { x = 44.8, y = 50.4, z = 14.6, r = 60, n = 4, alt = true }, { x = 48, y = 57.7, z = 6.5, r = 71, n = 5, alt = true }, { x = 48.8, y = 43.4, z = 11.8, r = 59, n = 6, alt = true }, { x = 46.1, y = 43.1, z = 19.1, r = 84, n = 5, alt = true }, { x = 44.4, y = 57.8, z = 18, r = 60, n = 4, alt = true }, { x = 42.7, y = 48.2, z = 43.2, r = 64, n = 3, alt = true }, { x = 47.9, y = 60.9, z = 0.9, r = 47, n = 3, alt = true }, { x = 41, y = 52.6, z = 129.1, r = 47, n = 3, alt = true }, { x = 50.2, y = 62.6, z = -4.7, r = 47, n = 1, alt = true }, { x = 44.3, y = 60.9, z = 42.2, r = 69, n = 5, alt = true }, { x = 47.4, y = 64.2, z = 26.4, r = 69, n = 3, alt = true }, { x = 49.7, y = 66.8, z = 10.5, r = 47, n = 3, alt = true }, { x = 46, y = 67.1, z = 61.8, r = 47, n = 1, alt = true } }, lvl = 51 },
+					},
+				},
+				{
 					title = "Myrmidons by the waterline",
 					note = "Follow the beach toward the camp. Take a single myrmidon at a time.",
 					when = { { k = "level", op = "<", n = 50 }, { k = "onquest", q = { 88809 } }, { k = "has", neg = true, n = 12, item = 280608 } },
 					goals = {
 						{ t = "kill", target = "Spitelash Myrmidon", npc = 6196, count = 6, map = 1447, x = 48.76, y = 50.97, z = -1.2, f = "e", spots = { { x = 48.76, y = 50.97, z = -1.2, r = 78, n = 5 }, { x = 47, y = 47.9, z = 7.9, r = 67, n = 6, alt = true }, { x = 46.7, y = 54.5, z = 6.7, r = 78, n = 7, alt = true }, { x = 44.8, y = 50.4, z = 14.6, r = 60, n = 4, alt = true }, { x = 48, y = 57.7, z = 6.5, r = 71, n = 5, alt = true }, { x = 48.8, y = 43.4, z = 11.8, r = 59, n = 6, alt = true }, { x = 46.1, y = 43.1, z = 19.1, r = 84, n = 5, alt = true }, { x = 44.4, y = 57.8, z = 18, r = 60, n = 4, alt = true }, { x = 42.7, y = 48.2, z = 43.2, r = 64, n = 3, alt = true }, { x = 47.9, y = 60.9, z = 0.9, r = 47, n = 3, alt = true }, { x = 41, y = 52.6, z = 129.1, r = 47, n = 3, alt = true }, { x = 50.2, y = 62.6, z = -4.7, r = 47, n = 1, alt = true }, { x = 44.3, y = 60.9, z = 42.2, r = 69, n = 5, alt = true }, { x = 47.4, y = 64.2, z = 26.4, r = 69, n = 3, alt = true }, { x = 49.7, y = 66.8, z = 10.5, r = 47, n = 3, alt = true }, { x = 46, y = 67.1, z = 61.8, r = 47, n = 1, alt = true } }, lvl = 51, either = true },
 						{ t = "collect", item = 280608, itemName = "Eldarath Relic", count = 12, either = true },
+					},
+				},
+				{
+					title = "The path up to the scout",
+					note = "Follow the north end of the beach up to {npc:239831}.",
+					when = { { k = "level", op = "<", n = 49, frac = 0.97 }, { k = "onquest", q = { 88821 } }, { k = "has", n = 12, item = 280608 } },
+					goals = {
+						{ t = "kill", target = "Spitelash Myrmidon", npc = 6196, count = 5, map = 1447, x = 49.36, y = 43.68, z = 2.5, f = "e", spots = { { x = 49.36, y = 43.68, z = 2.5, r = 89, n = 6 }, { x = 46.1, y = 43.1, z = 19.1, r = 84, n = 5, alt = true }, { x = 47, y = 47.9, z = 7.9, r = 67, n = 6, alt = true }, { x = 48.5, y = 51, z = -1.2, r = 64, n = 5, alt = true }, { x = 44.8, y = 50.4, z = 14.6, r = 60, n = 4, alt = true }, { x = 42.7, y = 48.2, z = 43.2, r = 64, n = 3, alt = true }, { x = 46.7, y = 54.5, z = 6.7, r = 78, n = 7, alt = true }, { x = 48, y = 57.7, z = 6.5, r = 71, n = 5, alt = true }, { x = 41, y = 52.6, z = 129.1, r = 47, n = 3, alt = true }, { x = 44.4, y = 57.8, z = 18, r = 60, n = 4, alt = true }, { x = 47.9, y = 60.9, z = 0.9, r = 47, n = 3, alt = true }, { x = 44.3, y = 60.9, z = 42.2, r = 69, n = 5, alt = true }, { x = 50.2, y = 62.6, z = -4.7, r = 47, n = 1, alt = true }, { x = 47.4, y = 64.2, z = 26.4, r = 69, n = 3, alt = true }, { x = 49.7, y = 66.8, z = 10.5, r = 47, n = 3, alt = true }, { x = 46, y = 67.1, z = 61.8, r = 47, n = 1, alt = true } }, lvl = 51 },
 					},
 				},
 				{
@@ -13171,12 +13243,28 @@ do
 					},
 				},
 				{
+					title = "The west ridge with the staff order",
+					note = "Head west from {npc:239831}. Keep the myrmidons away from the stairs.",
+					when = { { k = "level", op = "<", n = 49, frac = 0.98 }, { k = "onquest", q = { 88917 } }, { k = "has", n = 12, item = 280608 } },
+					goals = {
+						{ t = "kill", target = "Spitelash Myrmidon", npc = 6196, count = 5, map = 1447, x = 45.43, y = 43.92, z = 19.1, f = "e", spots = { { x = 45.43, y = 43.92, z = 19.1, r = 128, n = 5 }, { x = 47, y = 47.9, z = 7.9, r = 67, n = 6, alt = true }, { x = 48.8, y = 43.4, z = 11.8, r = 59, n = 6, alt = true }, { x = 42.7, y = 48.2, z = 43.2, r = 64, n = 3, alt = true }, { x = 44.8, y = 50.4, z = 14.6, r = 60, n = 4, alt = true }, { x = 48.5, y = 51, z = -1.2, r = 64, n = 5, alt = true }, { x = 46.7, y = 54.5, z = 6.7, r = 78, n = 7, alt = true }, { x = 41, y = 52.6, z = 129.1, r = 47, n = 3, alt = true }, { x = 44.4, y = 57.8, z = 18, r = 60, n = 4, alt = true }, { x = 48, y = 57.7, z = 6.5, r = 71, n = 5, alt = true }, { x = 44.3, y = 60.9, z = 42.2, r = 69, n = 5, alt = true }, { x = 47.9, y = 60.9, z = 0.9, r = 47, n = 3, alt = true }, { x = 50.2, y = 62.6, z = -4.7, r = 47, n = 1, alt = true }, { x = 47.4, y = 64.2, z = 26.4, r = 69, n = 3, alt = true }, { x = 46, y = 67.1, z = 61.8, r = 47, n = 1, alt = true }, { x = 49.7, y = 66.8, z = 10.5, r = 47, n = 3, alt = true } }, lvl = 51 },
+					},
+				},
+				{
 					title = "The ridge west of {npc:239831}",
 					note = "Look for the last relics above the shore. Stop at the edge of the ruins.",
 					when = { { k = "level", op = "<", n = 50, frac = 0.55 }, { k = "onquest", q = { 88809 } }, { k = "has", neg = true, n = 12, item = 280608 } },
 					goals = {
 						{ t = "kill", target = "Spitelash Myrmidon", npc = 6196, count = 5, map = 1447, x = 45.43, y = 43.92, z = 19.1, f = "e", spots = { { x = 45.43, y = 43.92, z = 19.1, r = 128, n = 5 }, { x = 47, y = 47.9, z = 7.9, r = 67, n = 6, alt = true }, { x = 48.8, y = 43.4, z = 11.8, r = 59, n = 6, alt = true }, { x = 42.7, y = 48.2, z = 43.2, r = 64, n = 3, alt = true }, { x = 44.8, y = 50.4, z = 14.6, r = 60, n = 4, alt = true }, { x = 48.5, y = 51, z = -1.2, r = 64, n = 5, alt = true }, { x = 46.7, y = 54.5, z = 6.7, r = 78, n = 7, alt = true }, { x = 41, y = 52.6, z = 129.1, r = 47, n = 3, alt = true }, { x = 44.4, y = 57.8, z = 18, r = 60, n = 4, alt = true }, { x = 48, y = 57.7, z = 6.5, r = 71, n = 5, alt = true }, { x = 44.3, y = 60.9, z = 42.2, r = 69, n = 5, alt = true }, { x = 47.9, y = 60.9, z = 0.9, r = 47, n = 3, alt = true }, { x = 50.2, y = 62.6, z = -4.7, r = 47, n = 1, alt = true }, { x = 47.4, y = 64.2, z = 26.4, r = 69, n = 3, alt = true }, { x = 46, y = 67.1, z = 61.8, r = 47, n = 1, alt = true }, { x = 49.7, y = 66.8, z = 10.5, r = 47, n = 3, alt = true } }, lvl = 51, either = true },
 						{ t = "collect", item = 280608, itemName = "Eldarath Relic", count = 12, either = true },
+					},
+				},
+				{
+					title = "The north approach with the staff order",
+					note = "Keep to the outer wall until 50. Leave {npc:239942} alone for now.",
+					when = { { k = "level", op = "<", n = 49, frac = 0.98 }, { k = "onquest", q = { 88917 } }, { k = "has", n = 12, item = 280608 } },
+					goals = {
+						{ t = "kill", target = "Spitelash Serpent Guard", npc = 6194, count = 6, map = 1447, x = 40.8, y = 49.16, z = 109.2, f = "e", spots = { { x = 40.8, y = 49.16, z = 109.2, r = 104, n = 8 }, { x = 41, y = 46.3, z = 87.5, r = 42, n = 2, alt = true }, { x = 37.9, y = 49.7, z = 83.4, r = 45, n = 3, alt = true }, { x = 40.9, y = 53.9, z = 107.5, r = 79, n = 7, alt = true }, { x = 37.7, y = 54.4, z = 86, r = 42, n = 1, alt = true }, { x = 36.3, y = 52.2, z = 85.2, r = 69, n = 5, alt = true }, { x = 39.4, y = 58.2, z = 96.7, r = 42, n = 2, alt = true }, { x = 36.1, y = 56.7, z = 82.1, r = 62, n = 4, alt = true }, { x = 39.3, y = 61.4, z = 85.3, r = 42, n = 2, alt = true }, { x = 41.8, y = 61.6, z = 98, r = 42, n = 1, alt = true }, { x = 37, y = 60.5, z = 91, r = 53, n = 4, alt = true }, { x = 40.2, y = 64, z = 87.1, r = 42, n = 1, alt = true }, { x = 44, y = 63.7, z = 103.7, r = 42, n = 1, alt = true } }, lvl = 49 },
 					},
 				},
 				{
@@ -14075,9 +14163,9 @@ do
 			zoneName = "Searing Gorge",
 			next = "lions-road/alliance/human-solo/gaping-chasm",
 			author = "Michael Pearce",
-			version = 2,
+			version = 3,
 			names = { ["area:1108"] = "Forgotten Coast", ["area:1446"] = "Thorium Point", ["area:392"] = "Ratchet", ["area:976"] = "Gadgetzan", ["npc:14627"] = "Hansel Heavyhands", ["npc:7764"] = "Troyas Moonbreeze", ["npc:7765"] = "Rockbiter", ["npc:7774"] = "Shay Leafrunner", ["npc:7852"] = "Pratt McGrubben", ["object:142185"] = "Flame of Byltan", ["object:144063"] = "Equinex Monolith", ["quest:2942"] = "The Morrow Stone", ["zone:1444"] = "Feralas" },
-			written = { ["Clear the path to the north flame. Pass {npc:7774} for now if you still need to charge the stave."] = "Clear the path to the north flame. Pass Shay for now if you still need to charge the stave.", ["Find {npc:7774} in the northern ruins. Save the escort until after you have the stone."] = "Find Shay in the northern ruins. Save the escort until after you have the stone.", ["If you lost {npc:7774}"] = "If you lost Shay", ["Speak to {npc:7774} after clearing the trail south. Take her escort only if the way back is clear."] = "Speak to Shay after clearing the trail south. Take her escort only if the way back is clear.", ["Stand beside the monolith and use {npc:7764}’ Stave with the four essences."] = "Stand beside the monolith and use Troyas’ Stave with the four essences.", ["The bell is in the chest beside {npc:7774}. Take it as soon as she starts walking."] = "The bell is in the chest beside Shay. Take it as soon as she starts walking.", ["The cave for {npc:14627}"] = "The cave for Hansel", ["The flames are in the northern ruins. Energize the stave at the monolith before escorting {npc:7774}."] = "The flames are in the northern ruins. Energize the stave at the monolith before escorting Shay.", ["The golems for {npc:14627}"] = "The golems for Hansel", ["The hides for {npc:7852}"] = "The hides for Pratt", ["The pristine hide for {npc:7852}"] = "The pristine hide for Pratt", ["The spiders for {npc:14627}"] = "The spiders for Hansel", ["Use the bell whenever {npc:7774} wanders. Let her catch up before moving. Keep to the east side on the return to {npc:7765}."] = "Use the bell whenever Shay wanders. Let her catch up before moving. Keep to the east side on the return to Rockbiter.", ["{npc:7764} and the four flames"] = "Troyas and the four flames", ["{npc:7774} back with {npc:7765}"] = "Shay back with Rockbiter", ["{npc:7774} near the northern wall"] = "Shay near the northern wall", ["{npc:7774}’s bell next to the wall"] = "Shay’s bell next to the wall", ["{npc:7852} and the northern yetis"] = "Pratt and the northern yetis", ["{quest:2942} for {npc:7764}"] = "The Morrow Stone for Troyas" },
+			written = { ["Clear the path to the north flame. Pass {npc:7774} for now if you still need to charge the stave."] = "Clear the path to the north flame. Pass Shay for now if you still need to charge the stave.", ["Find {npc:7774} in the northern ruins. Save the escort until after you have the stone."] = "Find Shay in the northern ruins. Save the escort until after you have the stone.", ["From the ferry, head northeast along the road. Stay east of the cliff giants. If {npc:7852} has his hides, bypass the vale and turn north here. Save any livers for Rhapsody."] = "From the ferry, head northeast along the road. Stay east of the cliff giants. If Pratt has his hides, bypass the vale and turn north here. Save any livers for Rhapsody.", ["If you lost {npc:7774}"] = "If you lost Shay", ["Speak to {npc:7774} after clearing the trail south. Take her escort only if the way back is clear."] = "Speak to Shay after clearing the trail south. Take her escort only if the way back is clear.", ["Stand beside the monolith and use {npc:7764}’ Stave with the four essences."] = "Stand beside the monolith and use Troyas’ Stave with the four essences.", ["The bell is in the chest beside {npc:7774}. Take it as soon as she starts walking."] = "The bell is in the chest beside Shay. Take it as soon as she starts walking.", ["The cave for {npc:14627}"] = "The cave for Hansel", ["The flames are in the northern ruins. Energize the stave at the monolith before escorting {npc:7774}."] = "The flames are in the northern ruins. Energize the stave at the monolith before escorting Shay.", ["The golems for {npc:14627}"] = "The golems for Hansel", ["The hides for {npc:7852}"] = "The hides for Pratt", ["The pristine hide for {npc:7852}"] = "The pristine hide for Pratt", ["The spiders for {npc:14627}"] = "The spiders for Hansel", ["The thunderers and harpies reach 50. Check the three reports for {npc:14627} and the hides for {npc:7852} before going north."] = "The thunderers and harpies reach 50. Check the three reports for Hansel and the hides for Pratt before going north.", ["Use the bell whenever {npc:7774} wanders. Let her catch up before moving. Keep to the east side on the return to {npc:7765}."] = "Use the bell whenever Shay wanders. Let her catch up before moving. Keep to the east side on the return to Rockbiter.", ["{npc:7764} and the four flames"] = "Troyas and the four flames", ["{npc:7774} back with {npc:7765}"] = "Shay back with Rockbiter", ["{npc:7774} near the northern wall"] = "Shay near the northern wall", ["{npc:7774}’s bell next to the wall"] = "Shay’s bell next to the wall", ["{npc:7852} and the northern yetis"] = "Pratt and the northern yetis", ["{quest:2942} for {npc:7764}"] = "The Morrow Stone for Troyas" },
 			fresh = { from = "lions-road/alliance/human-solo/greater-lava-spiders", share = 69, xp = 46400, needs = { 2943, 7723, 7724, 7727, 7728, 7729 } },
 			steps = {
 				{
@@ -14204,18 +14292,17 @@ do
 				{
 					title = "The screechers above the ferry",
 					note = "Follow the road northeast of the dock. Keep away from the giants on the beach.",
-					when = { { k = "level", op = "<", n = 48, frac = 0.7 } },
+					when = { { k = "level", op = "<", n = 48, frac = 0.18 } },
 					goals = {
 						{ t = "kill", target = "Rogue Vale Screecher", npc = 5308, count = 7, map = 1444, x = 43.97, y = 36.36, z = 8.5, f = "e", spots = { { x = 43.97, y = 36.36, z = 8.5, r = 137, n = 4 }, { x = 46.3, y = 39.2, z = 6.4, r = 84, n = 3, alt = true }, { x = 46.3, y = 48.8, z = 5.1, r = 84, n = 4, alt = true }, { x = 49.4, y = 49.9, z = 8.6, r = 84, n = 1, alt = true }, { x = 52.7, y = 48, z = 94.3, r = 84, n = 2, alt = true }, { x = 56.3, y = 47.5, z = 99.6, r = 84, n = 2, alt = true }, { x = 47.9, y = 57.5, z = 24.4, r = 84, n = 2, alt = true }, { x = 59.9, y = 50.4, z = 94.9, r = 84, n = 2, alt = true } }, lvl = 46 },
 					},
 				},
 				{
 					title = "The road toward the vale",
-					note = "Keep to the east side of the hill below the yetis. Avoid the higher level thunderers until 48.",
-					when = { { k = "level", op = "<", n = 48, frac = 0.7 } },
+					note = "Stay on the eastern slope. Save the livers for Rhapsody. Turn north if you have already finished with the yetis.",
+					when = { { k = "level", op = "<", n = 48, frac = 0.18 } },
 					goals = {
 						{ t = "kill", target = "Ironfur Patriarch", npc = 5274, count = 4, map = 1444, x = 49.77, y = 33.95, z = 83.5, f = "e", spots = { { x = 49.77, y = 33.95, z = 83.5, r = 142, n = 4 }, { x = 48.9, y = 37.5, z = 89, r = 54, n = 1, alt = true }, { x = 49.8, y = 28.5, z = 72.8, r = 54, n = 4, alt = true }, { x = 46.5, y = 25, z = 40, r = 68, n = 5, alt = true }, { x = 42.6, y = 24, z = 53.6, r = 54, n = 2, alt = true }, { x = 43.9, y = 21.3, z = 43.9, r = 85, n = 3, alt = true }, { x = 39.6, y = 25, z = 92, r = 54, n = 1, alt = true }, { x = 39.9, y = 21.8, z = 68.1, r = 54, n = 1, alt = true }, { x = 38.5, y = 23.1, z = 79.7, r = 54, n = 1, alt = true }, { x = 41.1, y = 18.1, z = 37.3, r = 54, n = 3, alt = true }, { x = 43.7, y = 11, z = 31.1, r = 77, n = 3, alt = true } }, lvl = 49 },
-						{ t = "kill", target = "Rabid Longtooth", npc = 5288, count = 3, map = 1444, x = 49.08, y = 32.25, z = 70.4, f = "e", spots = { { x = 49.08, y = 32.25, z = 70.4, r = 135, n = 3 }, { x = 46.6, y = 29.5, z = 70.5, r = 80, n = 1, alt = true }, { x = 48.8, y = 37.1, z = 88.9, r = 80, n = 1, alt = true }, { x = 49, y = 26.6, z = 62.5, r = 80, n = 1, alt = true }, { x = 45.9, y = 22, z = 21.9, r = 80, n = 1, alt = true }, { x = 43.5, y = 24.1, z = 39.7, r = 103, n = 4, alt = true }, { x = 43.4, y = 20.7, z = 29, r = 80, n = 2, alt = true }, { x = 39.3, y = 21.8, z = 71, r = 108, n = 4, alt = true }, { x = 41.2, y = 18.5, z = 37.5, r = 149, n = 5, alt = true }, { x = 44.1, y = 11.8, z = 37, r = 128, n = 5, alt = true } }, lvl = 48 },
 					},
 				},
 				{
@@ -14228,19 +14315,18 @@ do
 				},
 				{
 					title = "The lower slopes of Rage Scar Vale",
-					note = "Check the southern slope for a pristine hide on the way up.",
-					when = { { k = "onquest", neg = true, q = { 7733 } }, { k = "level", op = "<", n = 48, frac = 0.7 } },
+					note = "Check the southern slope as you pass. Keep any pristine hide. Never wait for one.",
+					when = { { k = "onquest", neg = true, q = { 7733 } }, { k = "level", op = "<", n = 48, frac = 0.16 } },
 					goals = {
 						{ t = "kill", target = "Rage Scar Yeti", npc = 5296, count = 8, map = 1444, x = 54.39, y = 33.1, z = 117.5, f = "e", spots = { { x = 54.39, y = 33.1, z = 117.5, r = 52, n = 3 }, { x = 52.6, y = 30.9, z = 146.6, r = 65, n = 5, alt = true } }, lvl = 47 },
 					},
 				},
 				{
 					title = "The elder yetis by the rocks",
-					note = "Take the path up from the lower slope. Stay out of the cave.",
-					when = { { k = "level", op = "<", n = 48, frac = 0.7 } },
+					note = "Take the upper path back toward the ridge. Stay outside and skip this stretch if the slope is empty.",
+					when = { { k = "level", op = "<", n = 48, frac = 0.16 } },
 					goals = {
 						{ t = "kill", target = "Elder Rage Scar", npc = 5297, count = 5, map = 1444, x = 54.05, y = 32.51, z = 140.8, f = "e", spots = { { x = 54.05, y = 32.51, z = 140.8, r = 148, n = 4 }, { x = 54.9, y = 33.5, z = 129.3, r = 15, n = 1, alt = true } }, lvl = 49 },
-						{ t = "kill", target = "Ferocious Rage Scar", npc = 5299, count = 5, map = 1444, x = 53, y = 32, f = "e" },
 					},
 				},
 				{
@@ -14252,25 +14338,8 @@ do
 					},
 				},
 				{
-					title = "The far end of the vale",
-					note = "Follow the path west through the yetis. Check for the pristine hide. Leave the cave alone.",
-					when = { { k = "level", op = "<", n = 48, frac = 0.7 } },
-					goals = {
-						{ t = "kill", target = "Ferocious Rage Scar", npc = 5299, count = 8, map = 1444, x = 53, y = 32, f = "e" },
-					},
-				},
-				{
-					title = "The return to the ridge",
-					note = "Head back to the bear trail. Avoid thunderers below 48.",
-					when = { { k = "level", op = "<", n = 48, frac = 0.7 } },
-					goals = {
-						{ t = "kill", target = "Ironfur Patriarch", npc = 5274, count = 3, map = 1444, x = 50.57, y = 31.28, z = 70.2, f = "e", spots = { { x = 50.57, y = 31.28, z = 70.2, r = 148, n = 4 }, { x = 49.8, y = 28.5, z = 72.8, r = 54, n = 4, alt = true }, { x = 48.9, y = 37.5, z = 89, r = 54, n = 1, alt = true }, { x = 46.5, y = 25, z = 40, r = 68, n = 5, alt = true }, { x = 42.6, y = 24, z = 53.6, r = 54, n = 2, alt = true }, { x = 43.9, y = 21.3, z = 43.9, r = 85, n = 3, alt = true }, { x = 39.6, y = 25, z = 92, r = 54, n = 1, alt = true }, { x = 39.9, y = 21.8, z = 68.1, r = 54, n = 1, alt = true }, { x = 41.1, y = 18.1, z = 37.3, r = 54, n = 3, alt = true }, { x = 38.5, y = 23.1, z = 79.7, r = 54, n = 1, alt = true }, { x = 43.7, y = 11, z = 31.1, r = 77, n = 3, alt = true } }, lvl = 49 },
-						{ t = "kill", target = "Rabid Longtooth", npc = 5288, count = 2, map = 1444, x = 49.08, y = 32.25, z = 70.4, f = "e", spots = { { x = 49.08, y = 32.25, z = 70.4, r = 135, n = 3 }, { x = 46.6, y = 29.5, z = 70.5, r = 80, n = 1, alt = true }, { x = 48.8, y = 37.1, z = 88.9, r = 80, n = 1, alt = true }, { x = 49, y = 26.6, z = 62.5, r = 80, n = 1, alt = true }, { x = 45.9, y = 22, z = 21.9, r = 80, n = 1, alt = true }, { x = 43.5, y = 24.1, z = 39.7, r = 103, n = 4, alt = true }, { x = 43.4, y = 20.7, z = 29, r = 80, n = 2, alt = true }, { x = 39.3, y = 21.8, z = 71, r = 108, n = 4, alt = true }, { x = 41.2, y = 18.5, z = 37.5, r = 149, n = 5, alt = true }, { x = 44.1, y = 11.8, z = 37, r = 128, n = 5, alt = true } }, lvl = 48 },
-					},
-				},
-				{
 					title = "Before the northern ruins",
-					note = "The thunderers and harpies reach 50. Finish the path through the vale before heading north.",
+					note = "The thunderers and harpies reach 50. Check the three reports for {npc:14627} and the hides for {npc:7852} before going north.",
 					when = { { k = "level", op = "<", n = 48 } },
 					goals = {
 						{ t = "level", level = 48 },
@@ -14278,7 +14347,7 @@ do
 				},
 				{
 					title = "The east trail past the giants",
-					note = "Keep east of the cliff giants on the climb. Save livers if Rhapsody still needs them. Turn west above the ridge.",
+					note = "From the ferry, head northeast along the road. Stay east of the cliff giants. If {npc:7852} has his hides, bypass the vale and turn north here. Save any livers for Rhapsody.",
 					when = { { k = "level", op = "<", n = 48, frac = 0.89 }, { k = "level", op = ">=", n = 48 } },
 					goals = {
 						{ t = "kill", target = "Ironfur Patriarch", npc = 5274, count = 4, map = 1444, x = 50.57, y = 31.28, z = 70.2, f = "e", spots = { { x = 50.57, y = 31.28, z = 70.2, r = 148, n = 4 }, { x = 49.8, y = 28.5, z = 72.8, r = 54, n = 4, alt = true }, { x = 48.9, y = 37.5, z = 89, r = 54, n = 1, alt = true }, { x = 46.5, y = 25, z = 40, r = 68, n = 5, alt = true }, { x = 42.6, y = 24, z = 53.6, r = 54, n = 2, alt = true }, { x = 43.9, y = 21.3, z = 43.9, r = 85, n = 3, alt = true }, { x = 39.6, y = 25, z = 92, r = 54, n = 1, alt = true }, { x = 39.9, y = 21.8, z = 68.1, r = 54, n = 1, alt = true }, { x = 41.1, y = 18.1, z = 37.3, r = 54, n = 3, alt = true }, { x = 38.5, y = 23.1, z = 79.7, r = 54, n = 1, alt = true }, { x = 43.7, y = 11, z = 31.1, r = 77, n = 3, alt = true } }, lvl = 49 },
@@ -15333,7 +15402,7 @@ do
 			zoneName = "Azshara",
 			next = "lions-road/alliance/human-solo/northern-pylon",
 			author = "Michael Pearce",
-			version = 9,
+			version = 10,
 			names = { ["area:1763"] = "Jaedenar", ["area:1770"] = "Shadow Hold", ["area:2479"] = "Emerald Sanctuary", ["area:2481"] = "Ruins of Constellas", ["area:3137"] = "Talrendis Point", ["area:331"] = "Ashenvale", ["area:392"] = "Ratchet", ["area:415"] = "Astranaar", ["npc:10920"] = "Kelek Skykeeper", ["npc:14340"] = "Alshirr Banebreath", ["npc:5901"] = "Islen Waterseer", ["npc:9116"] = "Eridan Bluewind", ["npc:9454"] = "Xavathras", ["zone:1448"] = "Felwood" },
 			written = { ["Follow the coast south from {area:392}. Stay near {npc:5901} for the cleansing, then take the water back on the next visit to {zone:1448}."] = "Follow the coast south from Ratchet. Stay near Islen for the cleansing, then take the water back on the next visit to Felwood.", ["Keep left at the fork. Save any organs you find for {npc:10920}."] = "Keep left at the fork. Save any organs you find for Kelek.", ["Take the wolves on the bend before the road turns north. Keep any missing organs for {npc:10920}."] = "Take the wolves on the bend before the road turns north. Keep any missing organs for Kelek.", ["{npc:10920} if you missed the last visit"] = "Kelek if you missed the last visit", ["{npc:10920} on the first return"] = "Kelek on the first return", ["{npc:10920} on the second return"] = "Kelek on the second return", ["{npc:9116}’s order for the satyrs"] = "Eridan’s order for the satyrs" },
 			steps = {
@@ -15417,12 +15486,28 @@ do
 					},
 				},
 				{
+					title = "The river on the way to Constellas",
+					note = "Follow the west bank and look south for the outer satyr camp.",
+					when = { { k = "level", op = "<", n = 50, frac = 0.3 }, { k = "onquest", q = { 5155 } }, { k = "turnedin", q = 86577 } },
+					goals = {
+						{ t = "kill", target = "Felpaw Scavenger", npc = 8960, count = 6, map = 1448, x = 45.04, y = 70.88, z = 315.4, f = "e", spots = { { x = 45.04, y = 70.88, z = 315.4, r = 109, n = 10 }, { x = 42.4, y = 57.7, z = 301.3, r = 42, n = 1, alt = true }, { x = 38, y = 53.6, z = 335.7, r = 42, n = 2, alt = true }, { x = 38.7, y = 50.8, z = 324.3, r = 42, n = 2, alt = true }, { x = 38.8, y = 46.8, z = 352, r = 42, n = 3, alt = true }, { x = 39.3, y = 38.8, z = 364.8, r = 42, n = 1, alt = true }, { x = 37.6, y = 39.3, z = 374.2, r = 43, n = 3, alt = true }, { x = 49.5, y = 35.5, z = 404.3, r = 42, n = 1, alt = true }, { x = 40.9, y = 33.7, z = 385.6, r = 44, n = 5, alt = true }, { x = 50, y = 32.7, z = 404.2, r = 55, n = 4, alt = true }, { x = 51.8, y = 30.9, z = 421.9, r = 42, n = 7, alt = true }, { x = 40.4, y = 25.3, z = 408.1, r = 42, n = 1, alt = true }, { x = 45, y = 24, z = 407.5, r = 42, n = 1, alt = true }, { x = 43.5, y = 22.9, z = 418, r = 59, n = 3, alt = true }, { x = 45.5, y = 18.5, z = 423.1, r = 42, n = 1, alt = true }, { x = 47.7, y = 16, z = 435.5, r = 42, n = 1, alt = true }, { x = 50.3, y = 15.4, z = 440.1, r = 42, n = 1, alt = true } }, lvl = 50 },
+					},
+				},
+				{
 					title = "Scavengers on the north road",
 					note = "Check the banks near the river as you travel north.",
 					when = { { k = "onquest", q = { 86577 } }, { k = "has", neg = true, n = 10, item = 277959 } },
 					goals = {
 						{ t = "kill", target = "Felpaw Scavenger", npc = 8960, count = 6, map = 1448, x = 45.04, y = 70.88, z = 315.4, f = "e", spots = { { x = 45.04, y = 70.88, z = 315.4, r = 109, n = 10 }, { x = 42.4, y = 57.7, z = 301.3, r = 42, n = 1, alt = true }, { x = 38, y = 53.6, z = 335.7, r = 42, n = 2, alt = true }, { x = 38.7, y = 50.8, z = 324.3, r = 42, n = 2, alt = true }, { x = 38.8, y = 46.8, z = 352, r = 42, n = 3, alt = true }, { x = 39.3, y = 38.8, z = 364.8, r = 42, n = 1, alt = true }, { x = 37.6, y = 39.3, z = 374.2, r = 43, n = 3, alt = true }, { x = 49.5, y = 35.5, z = 404.3, r = 42, n = 1, alt = true }, { x = 40.9, y = 33.7, z = 385.6, r = 44, n = 5, alt = true }, { x = 50, y = 32.7, z = 404.2, r = 55, n = 4, alt = true }, { x = 51.8, y = 30.9, z = 421.9, r = 42, n = 7, alt = true }, { x = 40.4, y = 25.3, z = 408.1, r = 42, n = 1, alt = true }, { x = 45, y = 24, z = 407.5, r = 42, n = 1, alt = true }, { x = 43.5, y = 22.9, z = 418, r = 59, n = 3, alt = true }, { x = 45.5, y = 18.5, z = 423.1, r = 42, n = 1, alt = true }, { x = 47.7, y = 16, z = 435.5, r = 42, n = 1, alt = true }, { x = 50.3, y = 15.4, z = 440.1, r = 42, n = 1, alt = true } }, lvl = 50, either = true },
 						{ t = "collect", item = 277959, itemName = "Putrescent Wolf Organs", count = 10, either = true },
+					},
+				},
+				{
+					title = "The west turn to the satyrs",
+					note = "Take the path around the maulers. Stay below the entrance to {area:1763}.",
+					when = { { k = "level", op = "<", n = 50, frac = 0.3 }, { k = "onquest", q = { 5155 } }, { k = "turnedin", q = 86577 } },
+					goals = {
+						{ t = "kill", target = "Angerclaw Mauler", npc = 8958, count = 6, map = 1448, x = 43.66, y = 65.84, z = 313.1, f = "e", spots = { { x = 43.66, y = 65.84, z = 313.1, r = 69, n = 7 }, { x = 44.4, y = 67.4, z = 322.9, r = 40, n = 2, alt = true }, { x = 44.4, y = 63.3, z = 338.3, r = 40, n = 2, alt = true }, { x = 42.9, y = 63.1, z = 313.1, r = 41, n = 5, alt = true }, { x = 42, y = 58.6, z = 297, r = 40, n = 1, alt = true }, { x = 38.1, y = 56, z = 337.5, r = 40, n = 1, alt = true }, { x = 39.6, y = 51.6, z = 318.2, r = 40, n = 1, alt = true }, { x = 39.1, y = 45.2, z = 353.7, r = 40, n = 2, alt = true }, { x = 37.9, y = 45, z = 364, r = 40, n = 2, alt = true }, { x = 38.2, y = 43.9, z = 363, r = 40, n = 4, alt = true }, { x = 37.9, y = 42.4, z = 367.6, r = 40, n = 2, alt = true }, { x = 48, y = 38.5, z = 382, r = 40, n = 1, alt = true }, { x = 49.1, y = 36, z = 403.2, r = 40, n = 1, alt = true }, { x = 40, y = 32.9, z = 377.8, r = 40, n = 1, alt = true }, { x = 39.5, y = 30.9, z = 395.2, r = 40, n = 2, alt = true }, { x = 41.4, y = 24, z = 411.4, r = 40, n = 2, alt = true }, { x = 46.8, y = 19.6, z = 425.8, r = 40, n = 1, alt = true }, { x = 44.5, y = 18, z = 423.4, r = 40, n = 1, alt = true }, { x = 49.7, y = 16.3, z = 423.9, r = 40, n = 1, alt = true }, { x = 46.3, y = 15.6, z = 440.3, r = 40, n = 1, alt = true } }, lvl = 50 },
 					},
 				},
 				{
@@ -15511,12 +15596,28 @@ do
 					},
 				},
 				{
+					title = "The western bank with the canteen",
+					note = "Cross to the western bank below the road to {area:1763}.",
+					when = { { k = "level", op = "<", n = 50, frac = 0.44 }, { k = "onquest", q = { 5157 } }, { k = "turnedin", q = 86577 } },
+					goals = {
+						{ t = "kill", target = "Felpaw Scavenger", npc = 8960, count = 7, map = 1448, x = 44.44, y = 69.44, z = 309.8, f = "e", spots = { { x = 44.44, y = 69.44, z = 309.8, r = 103, n = 10 }, { x = 42.4, y = 57.7, z = 301.3, r = 42, n = 1, alt = true }, { x = 38, y = 53.6, z = 335.7, r = 42, n = 2, alt = true }, { x = 38.7, y = 50.8, z = 324.3, r = 42, n = 2, alt = true }, { x = 38.8, y = 46.8, z = 352, r = 42, n = 3, alt = true }, { x = 39.3, y = 38.8, z = 364.8, r = 42, n = 1, alt = true }, { x = 37.6, y = 39.3, z = 374.2, r = 43, n = 3, alt = true }, { x = 49.5, y = 35.5, z = 404.3, r = 42, n = 1, alt = true }, { x = 40.9, y = 33.7, z = 385.6, r = 44, n = 5, alt = true }, { x = 50, y = 32.7, z = 404.2, r = 55, n = 4, alt = true }, { x = 51.8, y = 30.9, z = 421.9, r = 42, n = 7, alt = true }, { x = 40.4, y = 25.3, z = 408.1, r = 42, n = 1, alt = true }, { x = 45, y = 24, z = 407.5, r = 42, n = 1, alt = true }, { x = 43.5, y = 22.9, z = 418, r = 59, n = 3, alt = true }, { x = 45.5, y = 18.5, z = 423.1, r = 42, n = 1, alt = true }, { x = 47.7, y = 16, z = 435.5, r = 42, n = 1, alt = true }, { x = 50.3, y = 15.4, z = 440.1, r = 42, n = 1, alt = true } }, lvl = 50 },
+					},
+				},
+				{
 					title = "The second crossing by the scavengers",
 					note = "Take the western bank on the return trip. Stop as soon as you have ten wolf organs.",
 					when = { { k = "onquest", q = { 86577 } }, { k = "onquest", q = { 5157 } }, { k = "has", neg = true, n = 10, item = 277959 } },
 					goals = {
 						{ t = "kill", target = "Felpaw Scavenger", npc = 8960, count = 7, map = 1448, x = 44.44, y = 69.44, z = 309.8, f = "e", spots = { { x = 44.44, y = 69.44, z = 309.8, r = 103, n = 10 }, { x = 42.4, y = 57.7, z = 301.3, r = 42, n = 1, alt = true }, { x = 38, y = 53.6, z = 335.7, r = 42, n = 2, alt = true }, { x = 38.7, y = 50.8, z = 324.3, r = 42, n = 2, alt = true }, { x = 38.8, y = 46.8, z = 352, r = 42, n = 3, alt = true }, { x = 39.3, y = 38.8, z = 364.8, r = 42, n = 1, alt = true }, { x = 37.6, y = 39.3, z = 374.2, r = 43, n = 3, alt = true }, { x = 49.5, y = 35.5, z = 404.3, r = 42, n = 1, alt = true }, { x = 40.9, y = 33.7, z = 385.6, r = 44, n = 5, alt = true }, { x = 50, y = 32.7, z = 404.2, r = 55, n = 4, alt = true }, { x = 51.8, y = 30.9, z = 421.9, r = 42, n = 7, alt = true }, { x = 40.4, y = 25.3, z = 408.1, r = 42, n = 1, alt = true }, { x = 45, y = 24, z = 407.5, r = 42, n = 1, alt = true }, { x = 43.5, y = 22.9, z = 418, r = 59, n = 3, alt = true }, { x = 45.5, y = 18.5, z = 423.1, r = 42, n = 1, alt = true }, { x = 47.7, y = 16, z = 435.5, r = 42, n = 1, alt = true }, { x = 50.3, y = 15.4, z = 440.1, r = 42, n = 1, alt = true } }, lvl = 50, either = true },
 						{ t = "collect", item = 277959, itemName = "Putrescent Wolf Organs", count = 10, either = true },
+					},
+				},
+				{
+					title = "The approach from the south with the canteen",
+					note = "Stay against the rocks as you approach the first tents.",
+					when = { { k = "level", op = "<", n = 50, frac = 0.44 }, { k = "onquest", q = { 5157 } }, { k = "turnedin", q = 86577 } },
+					goals = {
+						{ t = "kill", target = "Angerclaw Mauler", npc = 8958, count = 7, map = 1448, x = 42.3, y = 62.53, z = 305.3, f = "e", spots = { { x = 42.3, y = 62.53, z = 305.3, r = 82, n = 5 }, { x = 44.4, y = 63.3, z = 338.3, r = 40, n = 2, alt = true }, { x = 44, y = 65.3, z = 326.1, r = 40, n = 7, alt = true }, { x = 42, y = 58.6, z = 297, r = 40, n = 1, alt = true }, { x = 44.4, y = 67.4, z = 322.9, r = 40, n = 2, alt = true }, { x = 38.1, y = 56, z = 337.5, r = 40, n = 1, alt = true }, { x = 39.6, y = 51.6, z = 318.2, r = 40, n = 1, alt = true }, { x = 39.1, y = 45.2, z = 353.7, r = 40, n = 2, alt = true }, { x = 37.9, y = 45, z = 364, r = 40, n = 2, alt = true }, { x = 38.2, y = 43.9, z = 363, r = 40, n = 4, alt = true }, { x = 37.9, y = 42.4, z = 367.6, r = 40, n = 2, alt = true }, { x = 48, y = 38.5, z = 382, r = 40, n = 1, alt = true }, { x = 49.1, y = 36, z = 403.2, r = 40, n = 1, alt = true }, { x = 40, y = 32.9, z = 377.8, r = 40, n = 1, alt = true }, { x = 39.5, y = 30.9, z = 395.2, r = 40, n = 2, alt = true }, { x = 41.4, y = 24, z = 411.4, r = 40, n = 2, alt = true }, { x = 46.8, y = 19.6, z = 425.8, r = 40, n = 1, alt = true }, { x = 44.5, y = 18, z = 423.4, r = 40, n = 1, alt = true }, { x = 46.3, y = 15.6, z = 440.3, r = 40, n = 1, alt = true }, { x = 49.7, y = 16.3, z = 423.9, r = 40, n = 1, alt = true } }, lvl = 50 },
 					},
 				},
 				{
@@ -19295,7 +19396,7 @@ do
 			zoneName = "Tanaris",
 			next = "lions-road/alliance/human-solo/ungoro",
 			author = "Michael Pearce",
-			version = 3,
+			version = 4,
 			names = { ["area:392"] = "Ratchet", ["area:976"] = "Gadgetzan", ["area:977"] = "Steamwheedle Port", ["area:981"] = "The Gaping Chasm", ["npc:5955"] = "Tooga", ["npc:6015"] = "Torta", ["npc:7564"] = "Marin Noggenfogger", ["npc:7583"] = "Sprinkle", ["npc:7771"] = "Marvon Rivetseeker", ["quest:3362"] = "Thistleshrub Valley", ["zone:1425"] = "Hinterlands", ["zone:1457"] = "Darnassus" },
 			written = { ["Let {npc:7564} finish mixing the potion before talking to him again."] = "Let Marin finish mixing the potion before talking to him again.", ["The delivery to {npc:7564}"] = "The delivery to Marin", ["The gland for {npc:7564}"] = "The gland for Marin", ["The lip of the {area:981}"] = "The lip of the Gaping Chasm", ["The stone circle for {npc:7771}"] = "The stone circle for Marvon", ["{npc:7564}’s finished elixir"] = "Marin’s finished elixir" },
 			fresh = { from = "lions-road/alliance/human-solo/dunemaul-return", share = 48, xp = 47940, needs = { 82, 2641, 3444, 5863 } },
@@ -19403,7 +19504,7 @@ do
 				{
 					title = "The open sand south of the pillar",
 					note = "Head southeast from the pillar. Leave the ogres to the west.",
-					when = { { k = "onquest", q = { 10 } }, { k = "complete", neg = true, q = 10 }, { k = "level", op = "<", n = 49, frac = 0.11 } },
+					when = { { k = "onquest", q = { 10 } }, { k = "complete", neg = true, q = 10 }, { k = "level", op = "<", n = 48, frac = 0.52 } },
 					goals = {
 						{ t = "kill", target = "Glasshide Gazer", npc = 5420, count = 3, map = 1446, x = 50.22, y = 50.14, z = 25.4, f = "e", spots = { { x = 50.22, y = 50.14, z = 25.4, r = 147, n = 4 }, { x = 50.4, y = 47.1, z = 56.9, r = 77, n = 3, alt = true }, { x = 47.2, y = 53.9, z = 11.5, r = 69, n = 3, alt = true }, { x = 54.1, y = 51.7, z = 9.6, r = 69, n = 3, alt = true }, { x = 48.8, y = 55.9, z = 17.4, r = 89, n = 3, alt = true }, { x = 45.8, y = 49.8, z = 32.3, r = 69, n = 2, alt = true }, { x = 50.4, y = 43.5, z = 44.8, r = 69, n = 2, alt = true }, { x = 51.9, y = 57.4, z = 18, r = 109, n = 5, alt = true }, { x = 52.2, y = 41.9, z = 35.2, r = 69, n = 1, alt = true }, { x = 56.4, y = 51.5, z = 9.4, r = 69, n = 1, alt = true }, { x = 55.2, y = 55.9, z = 19, r = 108, n = 7, alt = true }, { x = 44.3, y = 54.2, z = 19.4, r = 72, n = 3, alt = true }, { x = 56.6, y = 47.1, z = 9.9, r = 107, n = 5, alt = true }, { x = 56.4, y = 43.6, z = 11, r = 69, n = 2, alt = true }, { x = 50.3, y = 61.7, z = 27.1, r = 69, n = 1, alt = true }, { x = 42.9, y = 45.5, z = 54.5, r = 95, n = 3, alt = true }, { x = 45.9, y = 60.2, z = 11.4, r = 69, n = 2, alt = true }, { x = 41.4, y = 49.4, z = 34.6, r = 69, n = 2, alt = true }, { x = 57, y = 59.6, z = 16.2, r = 69, n = 2, alt = true }, { x = 59.6, y = 47, z = 10.2, r = 113, n = 5, alt = true }, { x = 59.9, y = 51.2, z = 11.5, r = 90, n = 3, alt = true }, { x = 43.2, y = 60.4, z = 21.2, r = 98, n = 4, alt = true }, { x = 59.2, y = 56.3, z = 9.7, r = 98, n = 4, alt = true }, { x = 41.6, y = 41.8, z = 63.3, r = 72, n = 4, alt = true }, { x = 39.5, y = 45.8, z = 48.5, r = 85, n = 3, alt = true }, { x = 59, y = 61.4, z = 16.7, r = 69, n = 1, alt = true }, { x = 60.9, y = 41.6, z = 10.1, r = 69, n = 1, alt = true }, { x = 61.9, y = 55.4, z = 9.2, r = 69, n = 3, alt = true }, { x = 40.6, y = 61.4, z = 21.8, r = 77, n = 3, alt = true }, { x = 61.3, y = 58.9, z = 9.6, r = 69, n = 2, alt = true }, { x = 39.1, y = 39.8, z = 31.4, r = 70, n = 5, alt = true }, { x = 44.5, y = 69, z = 44.4, r = 69, n = 1, alt = true }, { x = 63.5, y = 43.9, z = 11.7, r = 69, n = 2, alt = true }, { x = 39.7, y = 35.9, z = 9.6, r = 69, n = 1, alt = true }, { x = 41.1, y = 66.5, z = 48, r = 104, n = 4, alt = true }, { x = 37.4, y = 59.7, z = 17.1, r = 69, n = 2, alt = true }, { x = 35.6, y = 53.6, z = 30.6, r = 101, n = 6, alt = true }, { x = 37.7, y = 64.6, z = 36.1, r = 96, n = 4, alt = true }, { x = 35.1, y = 57.8, z = 31.8, r = 80, n = 4, alt = true }, { x = 38.7, y = 69.2, z = 46.9, r = 69, n = 1, alt = true }, { x = 35.2, y = 34.4, z = 10.3, r = 71, n = 3, alt = true }, { x = 32.6, y = 64.6, z = 12.6, r = 69, n = 1, alt = true } }, lvl = 46 },
 					},
@@ -19411,7 +19512,7 @@ do
 				{
 					title = "The approach to the chasm",
 					note = "Cut east through the scorpids to approach the hive from the north.",
-					when = { { k = "onquest", q = { 10 } }, { k = "complete", neg = true, q = 10 }, { k = "level", op = "<", n = 49, frac = 0.11 } },
+					when = { { k = "onquest", q = { 10 } }, { k = "complete", neg = true, q = 10 }, { k = "level", op = "<", n = 48, frac = 0.52 } },
 					goals = {
 						{ t = "kill", target = "Scorpid Dunestalker", npc = 5424, count = 4, map = 1446, x = 51.2, y = 55.97, z = 11.1, f = "e", spots = { { x = 51.2, y = 55.97, z = 11.1, r = 75, n = 1 }, { x = 48.3, y = 55.9, z = 12.4, r = 73, n = 1, alt = true }, { x = 51.8, y = 61.3, z = 35.9, r = 73, n = 3, alt = true }, { x = 49.8, y = 62.4, z = 24.5, r = 73, n = 2, alt = true }, { x = 55.2, y = 59.7, z = 26.9, r = 84, n = 3, alt = true }, { x = 49.9, y = 49.1, z = 38.2, r = 103, n = 4, alt = true }, { x = 46.7, y = 58.9, z = 9.8, r = 73, n = 1, alt = true }, { x = 46.5, y = 51, z = 32.4, r = 103, n = 3, alt = true }, { x = 45.2, y = 54.9, z = 9.9, r = 73, n = 1, alt = true }, { x = 51.2, y = 45.3, z = 48.9, r = 73, n = 2, alt = true }, { x = 44.3, y = 58.6, z = 11.7, r = 77, n = 4, alt = true }, { x = 59.2, y = 53.7, z = 9.4, r = 73, n = 3, alt = true }, { x = 59.7, y = 58.8, z = 13.2, r = 73, n = 1, alt = true }, { x = 45.3, y = 45.7, z = 72.8, r = 111, n = 6, alt = true }, { x = 41.6, y = 60.4, z = 14.4, r = 88, n = 3, alt = true }, { x = 44.1, y = 67.5, z = 33.1, r = 73, n = 1, alt = true }, { x = 41.9, y = 65.4, z = 41.5, r = 73, n = 2, alt = true }, { x = 47.4, y = 72, z = 13.2, r = 73, n = 1, alt = true }, { x = 41.7, y = 46.5, z = 50, r = 92, n = 5, alt = true }, { x = 49.3, y = 76.3, z = 9.4, r = 73, n = 1, alt = true }, { x = 37.7, y = 61.5, z = 19.8, r = 73, n = 3, alt = true }, { x = 39.2, y = 66.9, z = 53.2, r = 106, n = 4, alt = true }, { x = 44.6, y = 74.8, z = 11.4, r = 73, n = 1, alt = true }, { x = 37.6, y = 48.2, z = 32.2, r = 101, n = 3, alt = true }, { x = 38.9, y = 43.1, z = 38.5, r = 92, n = 5, alt = true }, { x = 35.8, y = 54.4, z = 24, r = 73, n = 1, alt = true }, { x = 34.7, y = 58, z = 35, r = 73, n = 1, alt = true }, { x = 34.7, y = 62.8, z = 17.8, r = 117, n = 8, alt = true }, { x = 37.6, y = 74.9, z = 11.4, r = 73, n = 1, alt = true }, { x = 32.6, y = 54.6, z = 44.1, r = 91, n = 6, alt = true }, { x = 38.2, y = 35.8, z = 9.3, r = 107, n = 4, alt = true }, { x = 34, y = 68.7, z = 17.4, r = 92, n = 4, alt = true }, { x = 30.9, y = 58.7, z = 23.8, r = 93, n = 3, alt = true }, { x = 30, y = 52.1, z = 9.6, r = 95, n = 4, alt = true }, { x = 32.8, y = 74.2, z = 13.2, r = 73, n = 2, alt = true }, { x = 28.1, y = 60.3, z = 11.2, r = 73, n = 1, alt = true }, { x = 29, y = 76, z = 13.3, r = 73, n = 1, alt = true } }, lvl = 47 },
 					},
@@ -19419,7 +19520,7 @@ do
 				{
 					title = "The bank above the entrance",
 					note = "Follow the bank down to the hive. Look for the entrance below the ridge.",
-					when = { { k = "onquest", q = { 10 } }, { k = "complete", neg = true, q = 10 }, { k = "level", op = "<", n = 49, frac = 0.11 } },
+					when = { { k = "onquest", q = { 10 } }, { k = "complete", neg = true, q = 10 }, { k = "level", op = "<", n = 48, frac = 0.52 } },
 					goals = {
 						{ t = "kill", target = "Blisterpaw Hyena", npc = 5426, count = 3, map = 1446, x = 53.23, y = 57.36, z = 24.8, f = "e", spots = { { x = 53.23, y = 57.36, z = 24.8, r = 120, n = 3 }, { x = 51.2, y = 56, z = 12.5, r = 92, n = 5, alt = true }, { x = 51.2, y = 60.3, z = 22.1, r = 62, n = 1, alt = true }, { x = 56.5, y = 56.9, z = 12.7, r = 98, n = 5, alt = true }, { x = 55.1, y = 52, z = 11.9, r = 62, n = 2, alt = true }, { x = 51.7, y = 63.3, z = 30.5, r = 62, n = 2, alt = true }, { x = 49.5, y = 52.7, z = 15, r = 117, n = 8, alt = true }, { x = 48.2, y = 58, z = 12.3, r = 75, n = 3, alt = true }, { x = 58.3, y = 56.3, z = 10.7, r = 62, n = 3, alt = true }, { x = 52.8, y = 49.7, z = 9.8, r = 97, n = 5, alt = true }, { x = 58.3, y = 59.5, z = 12.2, r = 62, n = 4, alt = true }, { x = 57.3, y = 52.2, z = 12.2, r = 62, n = 3, alt = true }, { x = 57.4, y = 49.4, z = 11.5, r = 92, n = 4, alt = true }, { x = 55.1, y = 46, z = 9, r = 63, n = 2, alt = true }, { x = 60.8, y = 60.4, z = 12.2, r = 65, n = 3, alt = true }, { x = 61.1, y = 57.1, z = 12.2, r = 62, n = 3, alt = true }, { x = 46.1, y = 52.2, z = 9.1, r = 74, n = 4, alt = true }, { x = 60.9, y = 53.8, z = 9.4, r = 62, n = 2, alt = true }, { x = 44.8, y = 61.1, z = 9.1, r = 62, n = 2, alt = true }, { x = 44.4, y = 57.4, z = 9.3, r = 62, n = 1, alt = true }, { x = 56, y = 44.3, z = 10.8, r = 62, n = 1, alt = true }, { x = 48.1, y = 45.9, z = 45.2, r = 78, n = 6, alt = true }, { x = 52.8, y = 42.6, z = 13.3, r = 62, n = 2, alt = true }, { x = 63.7, y = 56.8, z = 10.2, r = 62, n = 2, alt = true }, { x = 49.5, y = 42, z = 48.6, r = 62, n = 2, alt = true }, { x = 60.8, y = 45.4, z = 9, r = 62, n = 1, alt = true }, { x = 55.2, y = 40.8, z = 9, r = 62, n = 2, alt = true }, { x = 59.9, y = 42.6, z = 11.1, r = 70, n = 4, alt = true }, { x = 62.7, y = 45.8, z = 10.3, r = 62, n = 1, alt = true }, { x = 57, y = 39.9, z = 9.4, r = 62, n = 1, alt = true }, { x = 45.7, y = 42.4, z = 60.1, r = 62, n = 3, alt = true }, { x = 62.8, y = 42.8, z = 9.3, r = 62, n = 1, alt = true }, { x = 51.2, y = 36, z = 9.5, r = 62, n = 1, alt = true }, { x = 43.3, y = 41.6, z = 73.3, r = 75, n = 3, alt = true }, { x = 45.2, y = 39.2, z = 71.9, r = 72, n = 7, alt = true }, { x = 39.6, y = 47.5, z = 41.4, r = 62, n = 2, alt = true }, { x = 47.5, y = 35.7, z = 13.6, r = 62, n = 1, alt = true }, { x = 65.6, y = 42, z = 9, r = 62, n = 1, alt = true }, { x = 38, y = 49.4, z = 32.9, r = 62, n = 3, alt = true }, { x = 39.5, y = 44.4, z = 53.4, r = 62, n = 1, alt = true }, { x = 45.5, y = 34.6, z = 13.4, r = 62, n = 1, alt = true }, { x = 41.4, y = 38, z = 31.6, r = 62, n = 2, alt = true }, { x = 42.6, y = 36.4, z = 19.1, r = 62, n = 2, alt = true }, { x = 45.6, y = 31, z = 9.8, r = 62, n = 2, alt = true }, { x = 40.6, y = 35.3, z = 9.9, r = 99, n = 4, alt = true }, { x = 37.4, y = 37.5, z = 10.7, r = 62, n = 3, alt = true }, { x = 38.3, y = 34.7, z = 9.2, r = 62, n = 2, alt = true }, { x = 35.6, y = 34.9, z = 9, r = 62, n = 2, alt = true } }, lvl = 45 },
 					},
@@ -28464,6 +28565,9 @@ do
 			{ npc = 4175, npcName = "Vinasia", map = 1457, x = 60.67, y = 72.48, z = 1333.1, f = "e", faction = "A" },
 			{ npc = 4236, npcName = "Cyridan", map = 1457, x = 52.9, y = 80.5, z = 1337.4, f = "e", faction = "A" },
 		}
+		local candidateLists = {
+			{ candidateRecords[36], candidateRecords[34], candidateRecords[31], candidateRecords[29], candidateRecords[30], { npc = 15127, npcName = "Samuel Hawke", map = 1417, x = 45.97, y = 45.21, z = 21.9, f = "e", faction = "A" }, candidateRecords[22], candidateRecords[35], candidateRecords[33], { npc = 28990, npcName = "Anthony Durain", map = 1416, x = 20.15, y = 63.74, z = 93.4, f = "e", faction = "A" }, { npc = 275626, npcName = "Walther Whiteford", map = 1416, x = 14.76, y = 71.13, f = "e", faction = "AH" }, { npc = 275598, npcName = "Valerie Langrom", map = 1416, x = 12.62, y = 71.15, f = "e", faction = "A" }, candidateRecords[59], { npc = 3530, npcName = "Pyrewood Tailor", map = 1421, x = 46.55, y = 72.39, f = "e", faction = "A" }, candidateRecords[28], candidateRecords[32], { npc = 1454, npcName = "Jennabink Powerseam", map = 1437, x = 8.12, y = 55.84, z = 16.1, f = "e", faction = "A" }, { npc = 5170, npcName = "Hjoldir Stoneblade", map = 1455, x = 44.99, y = 6.79, z = 503.7, f = "e", faction = "A" }, candidateRecords[73], candidateRecords[49], candidateRecords[52], candidateRecords[68], { npc = 5123, npcName = "Bretta Goldfury", map = 1455, x = 72.21, y = 65.24, z = 505.4, f = "e", faction = "A" }, { npc = 5108, npcName = "Raena Flinthammer", map = 1455, x = 32.62, y = 57.39, z = 505.2, f = "e", faction = "A" }, candidateRecords[70], candidateRecords[72], { npc = 1469, npcName = "Vrok Blunderblast", map = 1432, x = 35.83, y = 43.46, z = 341.8, f = "e", faction = "A" }, candidateRecords[40], candidateRecords[38], { npc = 1690, npcName = "Thrawn Boltar", map = 1426, x = 45.3, y = 51.53, z = 397.4, f = "e", faction = "A" }, candidateRecords[39], candidateRecords[51], { npc = 1687, npcName = "Cliff Hadin", map = 1432, x = 83.02, y = 62.96, z = 407.8, f = "e", faction = "A" }, candidateRecords[37], candidateRecords[42], candidateRecords[25], candidateRecords[41], candidateRecords[26], candidateRecords[43], candidateRecords[66], candidateRecords[67], candidateRecords[80], candidateRecords[82], { npc = 1333, npcName = "Gerik Koen", map = 1453, x = 73, y = 57.45, z = 104.4, faction = "A" }, candidateRecords[62], candidateRecords[83], candidateRecords[65], { npc = 1213, npcName = "Godric Rothgar", map = 1429, x = 47.69, y = 41.42, z = 82, f = "e", faction = "A" }, candidateRecords[64], { npc = 1294, npcName = "Aldric Moore", map = 1453, x = 61.91, y = 67.18, z = 97.3, faction = "A" }, { npc = 1299, npcName = "Lisbeth Schneider", map = 1453, x = 58.3, y = 67.15, z = 99.6, faction = "A" }, candidateRecords[84], candidateRecords[61], candidateRecords[85], candidateRecords[47], candidateRecords[81], candidateRecords[46], candidateRecords[54], candidateRecords[86], candidateRecords[53], candidateRecords[45], candidateRecords[87], candidateRecords[27], candidateRecords[57], candidateRecords[58], candidateRecords[55], candidateRecords[56], candidateRecords[88], candidateRecords[15], candidateRecords[89], candidateRecords[16], candidateRecords[90], candidateRecords[91], candidateRecords[92], candidateRecords[5], candidateRecords[4], candidateRecords[9], candidateRecords[17], candidateRecords[20], candidateRecords[10], candidateRecords[11], candidateRecords[7], candidateRecords[12], candidateRecords[18], candidateRecords[93], candidateRecords[94], candidateRecords[6], candidateRecords[2], candidateRecords[19], candidateRecords[95], candidateRecords[21], candidateRecords[8], candidateRecords[14], candidateRecords[96], candidateRecords[97], candidateRecords[13], candidateRecords[98], candidateRecords[74], candidateRecords[3], candidateRecords[1], candidateRecords[75], candidateRecords[76], candidateRecords[77], candidateRecords[78], candidateRecords[79] },
+		}
 		Polestar.RegisterGuide({
 			id = "lions-road/alliance/human-solo/nethergarde",
 			pack = "lions-road",
@@ -28477,7 +28581,7 @@ do
 			zoneName = "Felwood",
 			next = "lions-road/alliance/human-solo/fledglings",
 			author = "Michael Pearce",
-			version = 9,
+			version = 10,
 			names = { ["area:1438"] = "Nethergarde Keep", ["area:348"] = "Aerie Peak", ["area:35"] = "Booty Bay", ["area:392"] = "Ratchet", ["area:4"] = "Blasted Lands", ["area:415"] = "Astranaar", ["area:42"] = "Darkshire", ["area:537"] = "Fire Plume Ridge", ["area:8"] = "Swamp of Sorrows", ["npc:1776"] = "Magtoor", ["npc:266524"] = "Lieutenant Connar", ["npc:5634"] = "Rhapsody Shindigger", ["npc:5992"] = "Ashmane Boar", ["npc:8301"] = "Clack the Reaver", ["npc:8496"] = "Liv Rizzlefix", ["zone:1430"] = "Deadwind Pass", ["zone:1444"] = "Feralas", ["zone:1448"] = "Felwood", ["zone:1453"] = "Stormwind" },
 			written = { ["The last livers for {npc:5634}"] = "The last livers for Rhapsody", ["Unfinished ingredients for {npc:5634}"] = "Unfinished ingredients for Rhapsody" },
 			fresh = { from = "lions-road/alliance/human-solo/greater-lava-spiders", share = 13, xp = 31710, needs = { 96797 } },
@@ -28563,23 +28667,25 @@ do
 					},
 				},
 				{
-					title = "Shaw's assignment before the return to Theramore",
-					when = { { k = "zone", neg = true, name = "Stormwind City", area = 1519 }, { k = "level", op = ">=", n = 48 }, { k = "onquest", neg = true, q = { 95194, 95196, 95198 } }, { k = "turnedin", neg = true, q = 95194 }, { k = "turnedin", neg = true, q = 95196 }, { k = "turnedin", neg = true, q = 95198 } },
-					skipto = { { to = "city", when = { k = "level", op = ">=", n = 48 } } },
+					title = "The flight out of {area:35}",
+					when = { { k = "zone", neg = true, name = "Stormwind City", area = 1519 } },
+					skipto = { { to = "city", when = { k = "onquest", q = { 1469 } } }, { to = "onward", when = { k = "onquest", q = { 95194, 95196, 95198 } } }, { to = "onward", when = { k = "turnedin", q = 95194 } }, { to = "onward", when = { k = "turnedin", q = 95196 } }, { to = "onward", when = { k = "turnedin", q = 95198 } }, { to = "city", when = { k = "level", op = ">=", n = 48 } } },
 					goals = {
-						{ t = "note", text = "Stop in {zone:1453} for Shaw's assignment. You will pass through Theramore on the next crossing." },
+						{ t = "vendor", candidates = candidateLists[1] },
 					},
 				},
 				{
-					title = "The flight out of {area:35}",
+					title = "Direct from {area:35} with the assignment",
+					label = "onward",
 					when = { { k = "zone", neg = true, name = "Stormwind City", area = 1519 } },
-					skipto = { { to = "city", when = { k = "onquest", q = { 1469 } } }, { to = "bog", when = { k = "onquest", q = { 93678 } } }, { to = "bog", when = { k = "turnedin", q = 93678 } }, { to = "bog", when = { k = "taxi", neg = true, name = "Nethergarde Keep", node = 45 } }, { to = "keep", when = { k = "taxi", name = "Nethergarde Keep", node = 45 } } },
+					skipto = { { to = "bog", when = { k = "onquest", q = { 93678 } } }, { to = "bog", when = { k = "turnedin", q = 93678 } }, { to = "bog", when = { k = "taxi", neg = true, name = "Nethergarde Keep", node = 45 } }, { to = "keep", when = { k = "taxi", name = "Nethergarde Keep", node = 45 } } },
 					goals = {
-						{ t = "vendor", candidates = { candidateRecords[36], candidateRecords[34], candidateRecords[31], candidateRecords[29], candidateRecords[30], { npc = 15127, npcName = "Samuel Hawke", map = 1417, x = 45.97, y = 45.21, z = 21.9, f = "e", faction = "A" }, candidateRecords[22], candidateRecords[35], candidateRecords[33], { npc = 28990, npcName = "Anthony Durain", map = 1416, x = 20.15, y = 63.74, z = 93.4, f = "e", faction = "A" }, { npc = 275626, npcName = "Walther Whiteford", map = 1416, x = 14.76, y = 71.13, f = "e", faction = "AH" }, { npc = 275598, npcName = "Valerie Langrom", map = 1416, x = 12.62, y = 71.15, f = "e", faction = "A" }, candidateRecords[59], { npc = 3530, npcName = "Pyrewood Tailor", map = 1421, x = 46.55, y = 72.39, f = "e", faction = "A" }, candidateRecords[28], candidateRecords[32], { npc = 1454, npcName = "Jennabink Powerseam", map = 1437, x = 8.12, y = 55.84, z = 16.1, f = "e", faction = "A" }, { npc = 5170, npcName = "Hjoldir Stoneblade", map = 1455, x = 44.99, y = 6.79, z = 503.7, f = "e", faction = "A" }, candidateRecords[73], candidateRecords[49], candidateRecords[52], candidateRecords[68], { npc = 5123, npcName = "Bretta Goldfury", map = 1455, x = 72.21, y = 65.24, z = 505.4, f = "e", faction = "A" }, { npc = 5108, npcName = "Raena Flinthammer", map = 1455, x = 32.62, y = 57.39, z = 505.2, f = "e", faction = "A" }, candidateRecords[70], candidateRecords[72], { npc = 1469, npcName = "Vrok Blunderblast", map = 1432, x = 35.83, y = 43.46, z = 341.8, f = "e", faction = "A" }, candidateRecords[40], candidateRecords[38], { npc = 1690, npcName = "Thrawn Boltar", map = 1426, x = 45.3, y = 51.53, z = 397.4, f = "e", faction = "A" }, candidateRecords[39], candidateRecords[51], { npc = 1687, npcName = "Cliff Hadin", map = 1432, x = 83.02, y = 62.96, z = 407.8, f = "e", faction = "A" }, candidateRecords[37], candidateRecords[42], candidateRecords[25], candidateRecords[41], candidateRecords[26], candidateRecords[43], candidateRecords[66], candidateRecords[67], candidateRecords[80], candidateRecords[82], { npc = 1333, npcName = "Gerik Koen", map = 1453, x = 73, y = 57.45, z = 104.4, faction = "A" }, candidateRecords[62], candidateRecords[83], candidateRecords[65], { npc = 1213, npcName = "Godric Rothgar", map = 1429, x = 47.69, y = 41.42, z = 82, f = "e", faction = "A" }, candidateRecords[64], { npc = 1294, npcName = "Aldric Moore", map = 1453, x = 61.91, y = 67.18, z = 97.3, faction = "A" }, { npc = 1299, npcName = "Lisbeth Schneider", map = 1453, x = 58.3, y = 67.15, z = 99.6, faction = "A" }, candidateRecords[84], candidateRecords[61], candidateRecords[85], candidateRecords[47], candidateRecords[81], candidateRecords[46], candidateRecords[54], candidateRecords[86], candidateRecords[53], candidateRecords[45], candidateRecords[87], candidateRecords[27], candidateRecords[57], candidateRecords[58], candidateRecords[55], candidateRecords[56], candidateRecords[88], candidateRecords[15], candidateRecords[89], candidateRecords[16], candidateRecords[90], candidateRecords[91], candidateRecords[92], candidateRecords[5], candidateRecords[4], candidateRecords[9], candidateRecords[17], candidateRecords[20], candidateRecords[10], candidateRecords[11], candidateRecords[7], candidateRecords[12], candidateRecords[18], candidateRecords[93], candidateRecords[94], candidateRecords[6], candidateRecords[2], candidateRecords[19], candidateRecords[95], candidateRecords[21], candidateRecords[8], candidateRecords[14], candidateRecords[96], candidateRecords[97], candidateRecords[13], candidateRecords[98], candidateRecords[74], candidateRecords[3], candidateRecords[1], candidateRecords[75], candidateRecords[76], candidateRecords[77], candidateRecords[78], candidateRecords[79] } },
+						{ t = "vendor", candidates = candidateLists[1] },
 					},
 				},
 				{
 					title = "{area:35} to {zone:1453}",
+					note = "Pick up Shaw’s assignment now. The return crossing takes you past his contact in Theramore.",
 					label = "city",
 					when = { { k = "zone", neg = true, name = "Stormwind City", area = 1519 } },
 					via = true,
@@ -28981,7 +29087,7 @@ do
 			zoneName = "The Barrens",
 			next = "lions-road/alliance/human-solo/sorrow-hill",
 			author = "Michael Pearce",
-			version = 3,
+			version = 4,
 			names = { ["area:392"] = "Ratchet", ["area:537"] = "Fire Plume Ridge", ["area:541"] = "Marshal's Refuge", ["area:542"] = "Fungal Rock", ["area:976"] = "Gadgetzan", ["area:980"] = "Thistleshrub Valley", ["npc:9117"] = "J.D. Collie", ["npc:9272"] = "Spark Nilminer", ["npc:9619"] = "Torwa Pathfinder", ["npc:9998"] = "Shizzle", ["zone:1446"] = "Tanaris" },
 			written = { ["Bones for {npc:9272}"] = "Bones for Spark", ["Bones if you missed {npc:9272}"] = "Bones if you missed Spark" },
 			fresh = { from = "lions-road/alliance/human-solo/gaping-chasm", share = 31, xp = 30500, needs = { 4504, 4284 } },
@@ -29096,6 +29202,14 @@ do
 					},
 				},
 				{
+					title = "The first crossing below Torwa",
+					note = "Follow the stream toward {area:537}. Watch the west bank for devilsaurs.",
+					when = { { k = "level", op = ">=", n = 50 }, { k = "level", op = "<", n = 50, frac = 0.62 }, { k = "onquest", q = { 4289 } }, { k = "onquest", neg = true, q = { 3882, 4503 } } },
+					goals = {
+						{ t = "kill", target = "Diemetradon", npc = 9163, count = 4, map = 1449, x = 58.26, y = 72.54, z = -272, f = "e", spots = { { x = 58.26, y = 72.54, z = -272, r = 99, n = 3 }, { x = 57.2, y = 80.4, z = -275, r = 56, n = 1, alt = true }, { x = 57.2, y = 63.7, z = -271.8, r = 61, n = 3, alt = true }, { x = 51.3, y = 68.3, z = -270.5, r = 86, n = 7, alt = true }, { x = 60.8, y = 61.6, z = -278.3, r = 56, n = 2, alt = true }, { x = 53.1, y = 61.6, z = -269.1, r = 76, n = 7, alt = true }, { x = 58.2, y = 55.5, z = -274.5, r = 56, n = 2, alt = true }, { x = 48.1, y = 62.7, z = -271.4, r = 94, n = 8, alt = true }, { x = 45.5, y = 69.8, z = -272.1, r = 91, n = 5, alt = true }, { x = 58.6, y = 49.1, z = -263.2, r = 73, n = 5, alt = true }, { x = 43.1, y = 63.3, z = -272.7, r = 56, n = 2, alt = true }, { x = 53.7, y = 30.1, z = -271.9, r = 56, n = 2, alt = true }, { x = 46.3, y = 26.4, z = -271, r = 56, n = 2, alt = true }, { x = 50.8, y = 19.9, z = -270.1, r = 56, n = 1, alt = true } }, lvl = 52 },
+					},
+				},
+				{
 					title = "The first herd in the southern water",
 					note = "Take bones and scales from the same herd. Do not chase anything toward the volcano.",
 					when = { { k = "onquest", q = { 3882 } }, { k = "complete", neg = true, q = 3882 }, { k = "has", neg = true, n = 8, item = 11114 } },
@@ -29111,6 +29225,14 @@ do
 					goals = {
 						{ t = "kill", target = "Diemetradon", npc = 9163, count = 4, map = 1449, x = 56.27, y = 72.51, z = -269.4, f = "e", spots = { { x = 56.27, y = 72.51, z = -269.4, r = 94, n = 3 }, { x = 57.2, y = 80.4, z = -275, r = 56, n = 1, alt = true }, { x = 51.3, y = 68.3, z = -270.5, r = 86, n = 7, alt = true }, { x = 57.2, y = 63.7, z = -271.8, r = 61, n = 3, alt = true }, { x = 53.1, y = 61.6, z = -269.1, r = 76, n = 7, alt = true }, { x = 60.8, y = 61.6, z = -278.3, r = 56, n = 2, alt = true }, { x = 48.1, y = 62.7, z = -271.4, r = 94, n = 8, alt = true }, { x = 45.5, y = 69.8, z = -272.1, r = 91, n = 5, alt = true }, { x = 58.2, y = 55.5, z = -274.5, r = 56, n = 2, alt = true }, { x = 43.1, y = 63.3, z = -272.7, r = 56, n = 2, alt = true }, { x = 58.6, y = 49.1, z = -263.2, r = 73, n = 5, alt = true }, { x = 53.7, y = 30.1, z = -271.9, r = 56, n = 2, alt = true }, { x = 46.3, y = 26.4, z = -271, r = 56, n = 2, alt = true }, { x = 50.8, y = 19.9, z = -270.1, r = 56, n = 1, alt = true } }, lvl = 52, either = true },
 						{ t = "collect", item = 11830, itemName = "Webbed Diemetradon Scale", count = 8, either = true },
+					},
+				},
+				{
+					title = "The channel below {area:537}",
+					note = "Keep the volcano on your left, then turn east with the current.",
+					when = { { k = "level", op = ">=", n = 50 }, { k = "level", op = "<", n = 50, frac = 0.62 }, { k = "onquest", q = { 4289 } }, { k = "onquest", neg = true, q = { 3882, 4503 } } },
+					goals = {
+						{ t = "kill", target = "Diemetradon", npc = 9163, count = 4, map = 1449, x = 54.29, y = 63.88, z = -271.3, f = "e", spots = { { x = 54.29, y = 63.88, z = -271.3, r = 148, n = 7 }, { x = 57.2, y = 63.7, z = -271.8, r = 61, n = 3, alt = true }, { x = 51.3, y = 68.3, z = -270.5, r = 86, n = 7, alt = true }, { x = 57.2, y = 71.9, z = -271.4, r = 56, n = 3, alt = true }, { x = 48.1, y = 62.7, z = -271.4, r = 94, n = 8, alt = true }, { x = 60.8, y = 61.6, z = -278.3, r = 56, n = 2, alt = true }, { x = 58.2, y = 55.5, z = -274.5, r = 56, n = 2, alt = true }, { x = 45.5, y = 69.8, z = -272.1, r = 91, n = 5, alt = true }, { x = 58.6, y = 49.1, z = -263.2, r = 73, n = 5, alt = true }, { x = 43.1, y = 63.3, z = -272.7, r = 56, n = 2, alt = true }, { x = 57.2, y = 80.4, z = -275, r = 56, n = 1, alt = true }, { x = 53.7, y = 30.1, z = -271.9, r = 56, n = 2, alt = true }, { x = 46.3, y = 26.4, z = -271, r = 56, n = 2, alt = true }, { x = 50.8, y = 19.9, z = -270.1, r = 56, n = 1, alt = true } }, lvl = 52 },
 					},
 				},
 				{
@@ -29138,6 +29260,14 @@ do
 					goals = {
 						{ t = "kill", target = "Diemetradon", npc = 9163, count = 3, map = 1449, x = 60.25, y = 48.94, z = -271.2, f = "e", spots = { { x = 60.25, y = 48.94, z = -271.2, r = 135, n = 5 }, { x = 58.2, y = 55.5, z = -274.5, r = 56, n = 2, alt = true }, { x = 60.8, y = 61.6, z = -278.3, r = 56, n = 2, alt = true }, { x = 57.2, y = 63.7, z = -271.8, r = 61, n = 3, alt = true }, { x = 53.1, y = 61.6, z = -269.1, r = 76, n = 7, alt = true }, { x = 53.7, y = 30.1, z = -271.9, r = 56, n = 2, alt = true }, { x = 48.1, y = 62.7, z = -271.4, r = 94, n = 8, alt = true }, { x = 57.2, y = 71.9, z = -271.4, r = 56, n = 3, alt = true }, { x = 51.3, y = 68.3, z = -270.5, r = 86, n = 7, alt = true }, { x = 43.1, y = 63.3, z = -272.7, r = 56, n = 2, alt = true }, { x = 45.5, y = 69.8, z = -272.1, r = 91, n = 5, alt = true }, { x = 46.3, y = 26.4, z = -271, r = 56, n = 2, alt = true }, { x = 57.2, y = 80.4, z = -275, r = 56, n = 1, alt = true }, { x = 50.8, y = 19.9, z = -270.1, r = 56, n = 1, alt = true } }, lvl = 52, either = true },
 						{ t = "collect", item = 11830, itemName = "Webbed Diemetradon Scale", count = 6, either = true },
+					},
+				},
+				{
+					title = "The eastern bend below the tents",
+					note = "Keep to the stream until it bends toward the tents.",
+					when = { { k = "level", op = ">=", n = 50 }, { k = "level", op = "<", n = 50, frac = 0.62 }, { k = "onquest", q = { 4289 } }, { k = "onquest", neg = true, q = { 3882, 4503 } } },
+					goals = {
+						{ t = "kill", target = "Diemetradon", npc = 9163, count = 2, map = 1449, x = 58.32, y = 46.28, z = -271.4, f = "e", spots = { { x = 58.32, y = 46.28, z = -271.4, r = 144, n = 5 }, { x = 58.2, y = 55.5, z = -274.5, r = 56, n = 2, alt = true }, { x = 60.8, y = 61.6, z = -278.3, r = 56, n = 2, alt = true }, { x = 53.1, y = 61.6, z = -269.1, r = 76, n = 7, alt = true }, { x = 57.2, y = 63.7, z = -271.8, r = 61, n = 3, alt = true }, { x = 53.7, y = 30.1, z = -271.9, r = 56, n = 2, alt = true }, { x = 48.1, y = 62.7, z = -271.4, r = 94, n = 8, alt = true }, { x = 51.3, y = 68.3, z = -270.5, r = 86, n = 7, alt = true }, { x = 57.2, y = 71.9, z = -271.4, r = 56, n = 3, alt = true }, { x = 46.3, y = 26.4, z = -271, r = 56, n = 2, alt = true }, { x = 43.1, y = 63.3, z = -272.7, r = 56, n = 2, alt = true }, { x = 50.8, y = 19.9, z = -270.1, r = 56, n = 1, alt = true }, { x = 45.5, y = 69.8, z = -272.1, r = 91, n = 5, alt = true }, { x = 57.2, y = 80.4, z = -275, r = 56, n = 1, alt = true } }, lvl = 52 },
 					},
 				},
 				{
@@ -29263,12 +29393,28 @@ do
 					},
 				},
 				{
+					title = "Below the ledge after the pylon",
+					note = "Come down from the ramp to the edge of the pits. Stay out of the tar.",
+					when = { { k = "level", op = ">=", n = 50 }, { k = "level", op = "<", n = 50, frac = 0.77 }, { k = "complete", q = 4285 }, { k = "onquest", neg = true, q = { 3882, 4503, 4504 } } },
+					goals = {
+						{ t = "kill", target = "Tar Beast", npc = 6517, count = 4, map = 1449, x = 59.98, y = 24.95, z = -271, f = "e", spots = { { x = 59.98, y = 24.95, z = -271, r = 78, n = 3 }, { x = 58.6, y = 30.7, z = -276.9, r = 47, n = 2, alt = true }, { x = 64.8, y = 24.1, z = -273.5, r = 47, n = 2, alt = true }, { x = 61.4, y = 32.5, z = -278.7, r = 47, n = 2, alt = true }, { x = 48.5, y = 30.9, z = -269.6, r = 47, n = 2, alt = true }, { x = 46.7, y = 34.6, z = -277, r = 47, n = 3, alt = true } }, lvl = 51 },
+					},
+				},
+				{
 					title = "The pool below the north bank",
 					note = "Pull out of the tar and loot on the bank. Stop as soon as the stack is full.",
 					when = { { k = "onquest", q = { 4504 } }, { k = "complete", neg = true, q = 4504 }, { k = "has", neg = true, n = 12, item = 11834 } },
 					goals = {
 						{ t = "kill", target = "Tar Beast", npc = 6517, count = 4, map = 1449, x = 59.98, y = 24.95, z = -271, f = "e", spots = { { x = 59.98, y = 24.95, z = -271, r = 78, n = 3 }, { x = 58.6, y = 30.7, z = -276.9, r = 47, n = 2, alt = true }, { x = 64.8, y = 24.1, z = -273.5, r = 47, n = 2, alt = true }, { x = 61.4, y = 32.5, z = -278.7, r = 47, n = 2, alt = true }, { x = 48.5, y = 30.9, z = -269.6, r = 47, n = 2, alt = true }, { x = 46.7, y = 34.6, z = -277, r = 47, n = 3, alt = true } }, lvl = 51, either = true },
 						{ t = "collect", item = 11834, itemName = "Super Sticky Tar", count = 12, either = true },
+					},
+				},
+				{
+					title = "The river crossing on the return",
+					note = "Follow the outer edge of the pools west to the next bend.",
+					when = { { k = "level", op = ">=", n = 50 }, { k = "level", op = "<", n = 50, frac = 0.77 }, { k = "complete", q = 4285 }, { k = "onquest", neg = true, q = { 3882, 4503, 4504 } } },
+					goals = {
+						{ t = "kill", target = "Bloodpetal Flayer", npc = 6510, count = 4, map = 1449, x = 56.27, y = 22.4, z = -271.4, f = "e", spots = { { x = 56.27, y = 22.4, z = -271.4, r = 108, n = 4 }, { x = 58.1, y = 17.8, z = -271.8, r = 86, n = 5, alt = true }, { x = 55.6, y = 30.2, z = -272.1, r = 71, n = 3, alt = true }, { x = 53.2, y = 14.3, z = -267.9, r = 60, n = 3, alt = true }, { x = 47.9, y = 27.6, z = -272.1, r = 60, n = 1, alt = true }, { x = 50.8, y = 34.5, z = -272.1, r = 60, n = 1, alt = true }, { x = 46.4, y = 22.2, z = -271.1, r = 60, n = 1, alt = true }, { x = 44.4, y = 28.2, z = -271.3, r = 70, n = 5, alt = true }, { x = 62.5, y = 42.4, z = -270.5, r = 60, n = 1, alt = true }, { x = 44.9, y = 36.9, z = -271.8, r = 60, n = 1, alt = true }, { x = 59.3, y = 44.9, z = -271.1, r = 86, n = 5, alt = true }, { x = 65.8, y = 43, z = -272.9, r = 60, n = 1, alt = true }, { x = 61.3, y = 48.9, z = -276.7, r = 60, n = 1, alt = true }, { x = 57.7, y = 52.3, z = -270.9, r = 68, n = 3, alt = true }, { x = 60.5, y = 56.2, z = -272.2, r = 60, n = 3, alt = true }, { x = 56.2, y = 61.7, z = -273.1, r = 60, n = 1, alt = true }, { x = 60.2, y = 62.5, z = -282.3, r = 60, n = 2, alt = true }, { x = 51.1, y = 62.6, z = -270.8, r = 111, n = 8, alt = true }, { x = 43.8, y = 60.2, z = -271.2, r = 60, n = 1, alt = true }, { x = 56.7, y = 67.4, z = -272.1, r = 61, n = 3, alt = true }, { x = 51.4, y = 70, z = -270.2, r = 76, n = 3, alt = true }, { x = 46.3, y = 68.6, z = -268.6, r = 85, n = 5, alt = true }, { x = 56.2, y = 73.1, z = -271.1, r = 60, n = 2, alt = true }, { x = 56.2, y = 80.2, z = -272.2, r = 60, n = 1, alt = true }, { x = 58.9, y = 83.7, z = -271.3, r = 60, n = 1, alt = true } }, lvl = 52 },
 					},
 				},
 				{
@@ -29297,6 +29443,14 @@ do
 					},
 				},
 				{
+					title = "The way past the volcano",
+					note = "Keep north of the volcano. Follow the river west toward the refuge.",
+					when = { { k = "level", op = ">=", n = 50 }, { k = "level", op = "<", n = 50, frac = 0.77 }, { k = "complete", q = 4285 }, { k = "onquest", neg = true, q = { 3882, 4503, 4504 } } },
+					goals = {
+						{ t = "kill", target = "Diemetradon", npc = 9163, count = 5, map = 1449, x = 54.54, y = 28.45, z = -271.9, f = "e", spots = { { x = 54.54, y = 28.45, z = -271.9, r = 108, n = 2 }, { x = 50.8, y = 19.9, z = -270.1, r = 56, n = 1, alt = true }, { x = 46.3, y = 26.4, z = -271, r = 56, n = 2, alt = true }, { x = 58.6, y = 49.1, z = -263.2, r = 73, n = 5, alt = true }, { x = 58.2, y = 55.5, z = -274.5, r = 56, n = 2, alt = true }, { x = 53.1, y = 61.6, z = -269.1, r = 76, n = 7, alt = true }, { x = 60.8, y = 61.6, z = -278.3, r = 56, n = 2, alt = true }, { x = 57.2, y = 63.7, z = -271.8, r = 61, n = 3, alt = true }, { x = 48.1, y = 62.7, z = -271.4, r = 94, n = 8, alt = true }, { x = 43.1, y = 63.3, z = -272.7, r = 56, n = 2, alt = true }, { x = 51.3, y = 68.3, z = -270.5, r = 86, n = 7, alt = true }, { x = 45.5, y = 69.8, z = -272.1, r = 91, n = 5, alt = true }, { x = 57.2, y = 71.9, z = -271.4, r = 56, n = 3, alt = true }, { x = 57.2, y = 80.4, z = -275, r = 56, n = 1, alt = true } }, lvl = 52 },
+					},
+				},
+				{
 					title = "Bones on the west bank",
 					note = "Loot both bones and scales. Avoid the elite dinosaurs crossing the water.",
 					when = { { k = "onquest", q = { 3882 } }, { k = "complete", neg = true, q = 3882 }, { k = "has", neg = true, n = 8, item = 11114 } },
@@ -29311,6 +29465,14 @@ do
 					when = { { k = "level", op = ">=", n = 50 }, { k = "level", op = "<", n = 51, frac = 0.95 }, { k = "onquest", q = { 4504, 4503, 3882 } } },
 					goals = {
 						{ t = "kill", target = "Bloodpetal Thresher", npc = 6511, count = 4, map = 1449, x = 56.63, y = 35.98, z = -267.9, f = "e", spots = { { x = 56.63, y = 35.98, z = -267.9, r = 81, n = 3 }, { x = 59.7, y = 34.7, z = -271.8, r = 56, n = 2, alt = true }, { x = 60.4, y = 40.1, z = -271.6, r = 56, n = 2, alt = true }, { x = 61.1, y = 27.6, z = -271.9, r = 56, n = 1, alt = true }, { x = 64.2, y = 31.3, z = -271.2, r = 56, n = 2, alt = true }, { x = 63.6, y = 43.7, z = -272.2, r = 56, n = 1, alt = true }, { x = 67.1, y = 35.8, z = -271.3, r = 76, n = 4, alt = true }, { x = 69.5, y = 31.3, z = -271.8, r = 56, n = 3, alt = true }, { x = 68.9, y = 26.3, z = -270.8, r = 75, n = 3, alt = true }, { x = 72.3, y = 39.2, z = -273.6, r = 56, n = 4, alt = true }, { x = 69.4, y = 21.8, z = -271.9, r = 56, n = 2, alt = true }, { x = 75.3, y = 44.4, z = -269.5, r = 56, n = 2, alt = true }, { x = 75.1, y = 48.6, z = -268, r = 63, n = 3, alt = true }, { x = 71.1, y = 64.9, z = -271.9, r = 56, n = 2, alt = true } }, lvl = 50 },
+					},
+				},
+				{
+					title = "The last crossing before the refuge",
+					note = "Pass the smaller tar beasts on the bank. Head north toward the refuge.",
+					when = { { k = "level", op = ">=", n = 50 }, { k = "level", op = "<", n = 50, frac = 0.77 }, { k = "complete", q = 4285 }, { k = "onquest", neg = true, q = { 3882, 4503, 4504 } } },
+					goals = {
+						{ t = "kill", target = "Tar Beast", npc = 6517, count = 4, map = 1449, x = 47.08, y = 34.57, z = -277, f = "e", spots = { { x = 47.08, y = 34.57, z = -277, r = 62, n = 3 }, { x = 48.5, y = 30.9, z = -269.6, r = 47, n = 2, alt = true }, { x = 58.6, y = 30.7, z = -276.9, r = 47, n = 2, alt = true }, { x = 61.4, y = 32.5, z = -278.7, r = 47, n = 2, alt = true }, { x = 60.3, y = 23.8, z = -274, r = 47, n = 3, alt = true }, { x = 64.8, y = 24.1, z = -273.5, r = 47, n = 2, alt = true } }, lvl = 51 },
 					},
 				},
 				{
@@ -41679,10 +41841,10 @@ do
 			zoneName = "Un'Goro Crater",
 			next = "lions-road/alliance/human-solo/firegut",
 			author = "Michael Pearce",
-			version = 2,
+			version = 3,
 			names = { ["area:11"] = "Wetlands", ["area:1437"] = "Dreadmaul Hold", ["area:1438"] = "Nethergarde Keep", ["area:150"] = "Menethil Harbor", ["area:1537"] = "Ironforge", ["area:197"] = "Sorrow Hill", ["area:271"] = "Southshore", ["area:3197"] = "Chillwind Camp", ["area:541"] = "Marshal's Refuge", ["area:69"] = "Lakeshire", ["area:976"] = "Gadgetzan", ["npc:10840"] = "Argent Officer Pureheart", ["npc:10877"] = "Courier Hammerfall", ["npc:10996"] = "Fallen Hero", ["npc:16143"] = "Shadow of Doom", ["npc:9616"] = "Laris Geardawdle", ["quest:5401"] = "Argent Dawn Commission", ["zone:1448"] = "Felwood", ["zone:1453"] = "Stormwind", ["zone:1455"] = "Ironforge", ["zone:1457"] = "Darnassus" },
 			written = { ["The sample kit from {npc:9616}"] = "The sample kit from Laris" },
-			fresh = { from = "lions-road/alliance/human-solo/nethergarde", share = 11, xp = 45940, needs = { 87295 } },
+			fresh = { from = "lions-road/alliance/human-solo/nethergarde", share = 11, xp = 47060, needs = { 87295 } },
 			steps = {
 				{
 					title = "From the refuge to Theramore",
@@ -41914,6 +42076,38 @@ do
 					when = { { k = "onquest", q = { 5215 } } },
 					goals = {
 						{ t = "turnin", quest = 5215, title = "The Scourge Cauldrons", npc = 11053, npcName = "High Priestess MacDonnell", map = 1422, x = 42.97, y = 84.5, z = 64, f = "e" },
+					},
+				},
+				{
+					title = "The first minion stones for Pureheart",
+					note = "Hand in one full stack from the road. Keep the commission equipped for the next stop.",
+					when = { { k = "turnedin", q = 5401 }, { k = "has", n = 20, item = 12840 }, { k = "turnedin", neg = true, q = 5402 }, { k = "onquest", neg = true, q = { 5402 } } },
+					goals = {
+						{ t = "accept", quest = 5402, title = "Minion's Scourgestones", npc = 10840, npcName = "Argent Officer Pureheart", minLevel = 50, qlvl = 55, pre = { 5401, 5503, 5405 }, preTitles = { [5401] = "Argent Dawn Commission", [5405] = "Argent Dawn Commission", [5503] = "Argent Dawn Commission" }, map = 1422, x = 42.97, y = 83.55, z = 65.2, f = "e" },
+					},
+				},
+				{
+					title = "Hand in the first minion stones for Pureheart",
+					when = { { k = "onquest", q = { 5402 } }, { k = "has", n = 20, item = 12840 } },
+					goals = {
+						{ t = "collect", item = 12840, itemName = "Minion's Scourgestone", count = 20 },
+						{ t = "turnin", quest = 5402, title = "Minion's Scourgestones", npc = 10840, npcName = "Argent Officer Pureheart", map = 1422, x = 42.97, y = 83.55, z = 65.2, f = "e", repeatable = true },
+					},
+				},
+				{
+					title = "The first invader stones for Pureheart",
+					note = "Hand in one full stack from the road. Keep the commission equipped for the next stop.",
+					when = { { k = "turnedin", q = 5401 }, { k = "has", n = 10, item = 12841 }, { k = "turnedin", neg = true, q = 5403 }, { k = "onquest", neg = true, q = { 5403 } } },
+					goals = {
+						{ t = "accept", quest = 5403, title = "Invader's Scourgestones", npc = 10840, npcName = "Argent Officer Pureheart", minLevel = 50, qlvl = 55, pre = { 5401, 5503, 5405 }, preTitles = { [5401] = "Argent Dawn Commission", [5405] = "Argent Dawn Commission", [5503] = "Argent Dawn Commission" }, map = 1422, x = 42.97, y = 83.55, z = 65.2, f = "e" },
+					},
+				},
+				{
+					title = "Hand in the first invader stones for Pureheart",
+					when = { { k = "onquest", q = { 5403 } }, { k = "has", n = 10, item = 12841 } },
+					goals = {
+						{ t = "collect", item = 12841, itemName = "Invader's Scourgestone", count = 10 },
+						{ t = "turnin", quest = 5403, title = "Invader's Scourgestones", npc = 10840, npcName = "Argent Officer Pureheart", map = 1422, x = 42.97, y = 83.55, z = 65.2, f = "e", repeatable = true },
 					},
 				},
 				{
@@ -50868,8 +51062,9 @@ do
 			zoneName = "Tanaris",
 			next = "lions-road/alliance/human-solo/outer-crater",
 			author = "Michael Pearce",
-			version = 9,
-			names = { ["area:980"] = "Thistleshrub Valley", ["item:11116"] = "A Mangled Journal", ["item:280459"] = "Crystal Infused Scale", ["npc:6508"] = "Venomhide Ravasaur", ["npc:8737"] = "Linken", ["npc:9117"] = "J.D. Collie", ["npc:9119"] = "Muigin", ["npc:9619"] = "Torwa Pathfinder", ["zone:1446"] = "Tanaris" },
+			version = 10,
+			names = { ["area:980"] = "Thistleshrub Valley", ["item:11116"] = "A Mangled Journal", ["item:280459"] = "Crystal Infused Scale", ["npc:6508"] = "Venomhide Ravasaur", ["npc:8737"] = "Linken", ["npc:9117"] = "J.D. Collie", ["npc:9119"] = "Muigin", ["npc:9272"] = "Spark Nilminer", ["npc:9619"] = "Torwa Pathfinder", ["npc:9998"] = "Shizzle", ["zone:1446"] = "Tanaris" },
+			written = { ["Dinosaur bones for {npc:9272}"] = "Dinosaur bones for Spark" },
 			steps = {
 				{
 					title = "The western {zone:1446} ramp",
@@ -51023,6 +51218,14 @@ do
 					},
 				},
 				{
+					title = "The trail out of Torwa’s camp",
+					note = "Take the low trail into the nesting grounds. Keep away from the eggs until you have space for the mate.",
+					when = { { k = "level", op = "<", n = 48, frac = 0.83 }, { k = "onquest", q = { 4291 } }, { k = "complete", neg = true, q = 4291 } },
+					goals = {
+						{ t = "kill", target = "Ravasaur", npc = 6505, count = 5, map = 1449, x = 65.12, y = 71.09, z = -272.1, f = "e", spots = { { x = 65.12, y = 71.09, z = -272.1, r = 107, n = 3 }, { x = 67.7, y = 73.6, z = -272.1, r = 45, n = 3, alt = true }, { x = 66.8, y = 66.2, z = -269.4, r = 65, n = 3, alt = true }, { x = 62.2, y = 66.7, z = -265, r = 57, n = 3, alt = true }, { x = 61.3, y = 75.3, z = -272.1, r = 81, n = 6, alt = true }, { x = 60.2, y = 70.4, z = -270.6, r = 45, n = 2, alt = true }, { x = 64.1, y = 78.9, z = -272, r = 45, n = 3, alt = true }, { x = 60.6, y = 78.1, z = -274.2, r = 45, n = 1, alt = true }, { x = 66.4, y = 61.3, z = -271.9, r = 94, n = 6, alt = true }, { x = 61, y = 82.1, z = -273.6, r = 46, n = 4, alt = true }, { x = 58, y = 77.9, z = -270.7, r = 54, n = 4, alt = true } }, lvl = 49 },
+					},
+				},
+				{
 					title = "The nests west of the camp",
 					note = "Pull the runners away from the eggs before you step close. Leave the large raptors by the cliff alone.",
 					when = { { k = "level", op = ">=", n = 48 }, { k = "level", op = "<", n = 50, frac = 0.08 }, { k = "onquest", q = { 4291 } }, { k = "complete", neg = true, q = 4291 } },
@@ -51045,6 +51248,15 @@ do
 					when = { { k = "complete", neg = true, q = 4291 }, { k = "onquest", q = { 4291 } } },
 					goals = {
 						{ t = "collect", quest = 4291, title = "The Scent of Lar'korwi", npc = 9683, npcName = "Lar'korwi Mate", item = 11509, itemName = "Ravasaur Pheromone Gland", count = 2, oi = 1, map = 1449, x = 66.61, y = 70.52, spots = { { x = 66.61, y = 70.52, r = 95 }, { x = 61.72, y = 71.35, r = 22 }, { x = 62.42, y = 65.91, r = 20 }, { x = 67.3, y = 60.61, r = 49 }, { x = 63.21, y = 77.42, r = 86 }, { x = 58.38, y = 77.8, r = 15 } }, spread = true },
+					},
+				},
+				{
+					title = "The southeast bank back to Torwa",
+					note = "Leave the eggs behind. Clear the near bank to reach Torwa, then take the eastern trail north.",
+					when = { { k = "level", op = "<", n = 48, frac = 0.88 }, { k = "complete", q = 4291 } },
+					goals = {
+						{ t = "kill", target = "Ravasaur Runner", npc = 6506, count = 4, map = 1449, x = 66.77, y = 71.13, z = -270.8, f = "e", spots = { { x = 66.77, y = 71.13, z = -270.8, r = 128, n = 4 }, { x = 66.3, y = 68.1, z = -270.3, r = 59, n = 1, alt = true }, { x = 67.1, y = 78.3, z = -270.6, r = 59, n = 2, alt = true }, { x = 63.6, y = 63.7, z = -272.4, r = 97, n = 4, alt = true }, { x = 60.8, y = 72.7, z = -271.1, r = 59, n = 3, alt = true }, { x = 61, y = 78.9, z = -270.9, r = 92, n = 6, alt = true } }, lvl = 50 },
+						{ t = "kill", target = "Ravasaur", npc = 6505, count = 5, map = 1449, x = 67.65, y = 72.14, z = -271.6, f = "e", spots = { { x = 67.65, y = 72.14, z = -271.6, r = 82, n = 3 }, { x = 64, y = 72.4, z = -272.1, r = 54, n = 3, alt = true }, { x = 66.8, y = 66.2, z = -269.4, r = 65, n = 3, alt = true }, { x = 64.1, y = 78.9, z = -272, r = 45, n = 3, alt = true }, { x = 62.2, y = 66.7, z = -265, r = 57, n = 3, alt = true }, { x = 61.3, y = 75.3, z = -272.1, r = 81, n = 6, alt = true }, { x = 66.4, y = 61.3, z = -271.9, r = 94, n = 6, alt = true }, { x = 60.2, y = 70.4, z = -270.6, r = 45, n = 2, alt = true }, { x = 60.6, y = 78.1, z = -274.2, r = 45, n = 1, alt = true }, { x = 61, y = 82.1, z = -273.6, r = 46, n = 4, alt = true }, { x = 58, y = 77.9, z = -270.7, r = 54, n = 4, alt = true } }, lvl = 49 },
 					},
 				},
 				{
@@ -51162,6 +51374,22 @@ do
 					},
 				},
 				{
+					title = "Dinosaur bones for {npc:9272}",
+					note = "Loot both bones and scales from young diemetradons. Save partial stacks. More herds lie on the next circuit.",
+					when = { { k = "level", op = ">=", n = 49 }, { k = "turnedin", neg = true, q = 3882 }, { k = "onquest", neg = true, q = { 3882 } } },
+					goals = {
+						{ t = "accept", quest = 3882, title = "Roll the Bones", npc = 9272, npcName = "Spark Nilminer", minLevel = 49, qlvl = 51, map = 1449, x = 43.5, y = 7.42, z = -198.9, f = "e" },
+					},
+				},
+				{
+					title = "Scales for {npc:9998}",
+					note = "Pick up both sorts of scales as you travel. The bigger pterrordax count too, once you are ready for the northern cliffs.",
+					when = { { k = "level", op = ">=", n = 49 }, { k = "turnedin", neg = true, q = 4503 }, { k = "onquest", neg = true, q = { 4503 } } },
+					goals = {
+						{ t = "accept", quest = 4503, title = "Shizzle's Flyer", npc = 9998, npcName = "Shizzle", minLevel = 49, qlvl = 51, map = 1449, x = 44.23, y = 11.59, z = -218.3, f = "e", carriedTo = "lions-road/alliance/human-solo/fledglings" },
+					},
+				},
+				{
 					title = "Power crystals on the way",
 					when = { { k = "onquest", q = { 4284 } }, { k = "complete", neg = true, q = 4284 } },
 					along = "colors",
@@ -51175,6 +51403,16 @@ do
 					along = "plants",
 					goals = {
 						{ t = "collect", quest = 4141, title = "Muigin and Larion", npc = 6509, npcName = "Bloodpetal Lasher", item = 11316, itemName = "Bloodpetal", count = 15, oi = 1, map = 1449, x = 65.79, y = 31.66, f = "e", spots = { { x = 65.79, y = 31.66, r = 147, n = 9, lvl = 49 }, { x = 69, y = 34.6, r = 66, n = 1, lvl = 49 }, { x = 70.5, y = 29.6, r = 66, n = 3, lvl = 49 }, { x = 61.1, y = 38.8, r = 70, n = 3, alt = true, lvl = 49 }, { x = 69.2, y = 22.5, r = 69, n = 4, alt = true, lvl = 49 }, { x = 66.13, y = 42.82, r = 19, alt = true }, { x = 56.7, y = 33.2, r = 66, n = 1, alt = true, lvl = 49 }, { x = 74.3, y = 37.5, r = 66, n = 2, alt = true, lvl = 49 }, { x = 74.5, y = 44.1, r = 81, n = 3, alt = true, lvl = 49 }, { x = 52.18, y = 20.79, r = 18, alt = true }, { x = 44.86, y = 29.7, r = 75, alt = true }, { x = 70.6, y = 64.72, r = 41, alt = true }, { x = 59.87, y = 64.75, r = 35, alt = true }, { x = 73.5, y = 69.8, r = 66, n = 1, alt = true, lvl = 49 } } },
+					},
+				},
+				{
+					title = "Bones and scales beside the crystals",
+					note = "Check every young diemetradon. Keep partial stacks for the next trip.",
+					when = { { k = "onquest", q = { 3882, 4503 } } },
+					along = "colors",
+					goals = {
+						{ t = "collect", quest = 3882, title = "Roll the Bones", npc = 9162, npcName = "Young Diemetradon", item = 11114, itemName = "Dinosaur Bone", count = 8, oi = 1, map = 1449, x = 64.79, y = 35.4, f = "e", spots = { { x = 64.7, y = 35.66, r = 75, n = 3, lvl = 50 }, { x = 60.23, y = 38.64, r = 35, n = 1, lvl = 50 }, { x = 70.52, y = 32.51, r = 76, n = 1, lvl = 50 }, { x = 57.7, y = 34.46, r = 45, n = 1, lvl = 50 }, { x = 68.57, y = 24.87, r = 72, n = 1, lvl = 50 }, { x = 60.33, y = 47.59, r = 38, alt = true }, { x = 57.26, y = 49.13, r = 61, alt = true }, { x = 52.5, y = 30.27, r = 51, alt = true }, { x = 59.44, y = 54.29, r = 50, alt = true }, { x = 56.57, y = 18.44, r = 45, alt = true }, { x = 74.1, y = 55.1, r = 29, alt = true }, { x = 50.67, y = 18.92, r = 31, alt = true }, { x = 45.14, y = 24.59, r = 36, alt = true }, { x = 46.11, y = 68.55, r = 66, alt = true }, { x = 58.46, y = 82.7, r = 41, alt = true }, { x = 31.12, y = 37.96, r = 75, alt = true }, { x = 29.93, y = 42, r = 59, alt = true }, { x = 27.02, y = 36.99, r = 43, alt = true }, { x = 35.32, y = 72.33, r = 69, alt = true } } },
+						{ t = "collect", quest = 4503, title = "Shizzle's Flyer", npc = 9162, npcName = "Young Diemetradon", item = 11830, itemName = "Webbed Diemetradon Scale", count = 8, oi = 1, map = 1449, x = 64.79, y = 35.4, f = "e", spots = { { x = 64.49, y = 34.95, r = 95, n = 3, lvl = 50 }, { x = 60.42, y = 38.86, r = 31, n = 1, lvl = 50 }, { x = 70.22, y = 31.27, r = 124, n = 2, lvl = 50 }, { x = 57.87, y = 34.82, r = 25, n = 1, lvl = 50 }, { x = 52.95, y = 31.09, r = 60, alt = true }, { x = 59.09, y = 52.61, r = 100, alt = true }, { x = 56.37, y = 18.39, r = 25, alt = true }, { x = 51.18, y = 19.25, r = 40, alt = true }, { x = 50.87, y = 62.59, r = 34, alt = true }, { x = 56.48, y = 71.7, r = 46, alt = true }, { x = 46.75, y = 63.81, r = 17, alt = true }, { x = 43.93, y = 61.75, r = 15, alt = true }, { x = 36.9, y = 38.24, r = 15, alt = true }, { x = 50.3, y = 71.27, r = 23, alt = true }, { x = 34.08, y = 31.01, r = 37, alt = true }, { x = 44.04, y = 72, r = 26, alt = true }, { x = 32.52, y = 38.13, r = 40, alt = true }, { x = 29.79, y = 38.76, r = 35, alt = true } }, carriedTo = "lions-road/alliance/human-solo/fledglings" },
 					},
 				},
 				{
@@ -51267,6 +51505,14 @@ do
 					when = { { k = "complete", q = 4141 } },
 					goals = {
 						{ t = "turnin", quest = 4141, title = "Muigin and Larion", npc = 9119, npcName = "Muigin", map = 1449, x = 42.94, y = 9.64, z = -197.7, f = "e" },
+					},
+				},
+				{
+					title = "The bones if you have eight",
+					label = "back",
+					when = { { k = "complete", q = 3882 } },
+					goals = {
+						{ t = "turnin", quest = 3882, title = "Roll the Bones", npc = 9272, npcName = "Spark Nilminer", map = 1449, x = 43.5, y = 7.42, z = -198.9, f = "e" },
 					},
 				},
 				{

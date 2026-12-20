@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/equinex
 title Rockbiter and the Equinex Monolith
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 2
+version 3
 faction Alliance
 levels 47-49
 zone Searing Gorge
@@ -107,17 +107,16 @@ step The ferry north of the inn
   note "Take the ferry to the Forgotten Coast. Turn north at the dock."
 
 step The screechers above the ferry
-  when level<48.7
+  when level<48.18
   zone Feralas
   kill 5308 x7 @43.97,36.36 era
   tip Follow the road northeast of the dock. Keep away from the giants on the beach.
 
 step The road toward the vale
-  when level<48.7
+  when level<48.18
   zone Feralas
   kill 5274 x4 @49.77,33.95 era
-  kill 5288 x3 @49.08,32.25 era
-  tip Keep to the east side of the hill below the yetis. Avoid the higher level thunderers until 48.
+  tip Stay on the eastern slope. Save the livers for Rhapsody. Turn north if you have already finished with the yetis.
 
 step Another pass at Rage Scar Vale
   when !complete 7733
@@ -128,17 +127,16 @@ step Another pass at Rage Scar Vale
 
 step The lower slopes of Rage Scar Vale
   when !onquest 7733
-  when level<48.7
+  when level<48.155
   zone Feralas
   kill 5296 x8 @54.39,33.10 era
-  tip Check the southern slope for a pristine hide on the way up.
+  tip Check the southern slope as you pass. Keep any pristine hide. Never wait for one.
 
 step The elder yetis by the rocks
-  when level<48.7
+  when level<48.155
   zone Feralas
   kill 5297 x5 @54.05,32.51 era
-  kill 5299 x5 @53.00,32.00 era
-  tip Take the path up from the lower slope. Stay out of the cave.
+  tip Take the upper path back toward the ridge. Stay outside and skip this stretch if the slope is empty.
 
 step A pristine hide during the hunt
   when turnedin 2821
@@ -149,23 +147,10 @@ step A pristine hide during the hunt
   accept 7735 item 18969
   tip A bonus hide starts this quest. Do not wait for one to drop.
 
-step The far end of the vale
-  when level<48.7
-  zone Feralas
-  kill 5299 x8 @53.00,32.00 era
-  tip Follow the path west through the yetis. Check for the pristine hide. Leave the cave alone.
-
-step The return to the ridge
-  when level<48.7
-  zone Feralas
-  kill 5274 x3 @50.57,31.28 era
-  kill 5288 x2 @49.08,32.25 era
-  tip Head back to the bear trail. Avoid thunderers below 48.
-
 step Before the northern ruins
   when level<48
   level 48
-  tip The thunderers and harpies reach 50. Finish the path through the vale before heading north.
+  tip The thunderers and harpies reach 50. Check the three reports for Hansel and the hides for Pratt before going north.
 
 step The east trail past the giants
   when level<48.89
@@ -173,7 +158,7 @@ step The east trail past the giants
   zone Feralas
   kill 5274 x4 @50.57,31.28 era
   kill 5262 x6 @50.22,29.90 era
-  tip Keep east of the cliff giants on the climb. Save livers if Rhapsody still needs them. Turn west above the ridge.
+  tip From the ferry, head northeast along the road. Stay east of the cliff giants. If Pratt has his hides, bypass the vale and turn north here. Save any livers for Rhapsody.
 
 step The trail to Rockbiter
   when level<48.92

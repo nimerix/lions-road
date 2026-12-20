@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/sorrow-hill
 title Chillwind Camp and Sorrow Hill
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 2
+version 3
 faction Alliance
 levels 50-52
 zone Un'Goro Crater
@@ -203,6 +203,38 @@ step MacDonnell’s first bottle
   zone Western Plaguelands
   turnin 5215
   tip The first cauldron is surrounded by level 54 ghouls. Leave the bottle for your return to camp.
+
+step The first minion stones for Pureheart
+  when turnedin 5401
+  when has 12840 x20
+  when !turnedin 5402
+  when !onquest 5402
+  zone Western Plaguelands
+  accept 5402
+  tip Hand in one full stack from the road. Keep the commission equipped for the next stop.
+
+step Hand in the first minion stones for Pureheart
+  when onquest 5402
+  when has 12840 x20
+  zone Western Plaguelands
+  collect 12840 x20 anywhere
+  turnin 5402
+
+step The first invader stones for Pureheart
+  when turnedin 5401
+  when has 12841 x10
+  when !turnedin 5403
+  when !onquest 5403
+  zone Western Plaguelands
+  accept 5403
+  tip Hand in one full stack from the road. Keep the commission equipped for the next stop.
+
+step Hand in the first invader stones for Pureheart
+  when onquest 5403
+  when has 12841 x10
+  zone Western Plaguelands
+  collect 12841 x10 anywhere
+  turnin 5403
 
 step Chillwind Camp to Nethergarde Keep
   zone Western Plaguelands

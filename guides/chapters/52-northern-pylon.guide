@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/northern-pylon
 title The northern pylon and the tar pits
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 3
+version 4
 faction Alliance
 levels 50-52
 zone The Barrens
@@ -103,6 +103,15 @@ step The fork in the river
   kill 6506 x4 @60.88,73.44 era
   tip Follow the water to the first adult herd. Pull the runners back to the river.
 
+step The first crossing below Torwa
+  when level>=50
+  when level<50.62
+  when onquest 4289
+  when !onquest 3882,4503
+  zone Un'Goro Crater
+  kill 9163 x4 @58.26,72.54 era
+  tip Follow the stream toward Fire Plume Ridge. Watch the west bank for devilsaurs.
+
 step The first herd in the southern water
   when onquest 3882
   when !complete 3882
@@ -120,6 +129,15 @@ step Scales from the second herd
   kill 9163 x4 @56.27,72.51 era either
   collect 11830 x8 anywhere either
   tip Take the scales while looking for bones. Leave the oozes alone.
+
+step The channel below Fire Plume Ridge
+  when level>=50
+  when level<50.62
+  when onquest 4289
+  when !onquest 3882,4503
+  zone Un'Goro Crater
+  kill 9163 x4 @54.29,63.88 era
+  tip Keep the volcano on your left, then turn east with the current.
 
 step The first scales below Fire Plume Ridge
   when onquest 4503
@@ -144,6 +162,15 @@ step The bend below the eastern trail
   kill 9163 x3 @60.25,48.94 era either
   collect 11830 x6 anywhere either
   tip Turn north along the channel. Stop at the next fork even if the scales did not drop.
+
+step The eastern bend below the tents
+  when level>=50
+  when level<50.62
+  when onquest 4289
+  when !onquest 3882,4503
+  zone Un'Goro Crater
+  kill 9163 x2 @58.32,46.28 era
+  tip Keep to the stream until it bends toward the tents.
 
 step The stream north of the fork
   when onquest 4503
@@ -264,6 +291,15 @@ step The first pools by the eastern stream
   collect 11834 x12 anywhere either
   tip Take creepers and the smaller tar beasts. Stay well away from lurkers and lords.
 
+step Below the ledge after the pylon
+  when level>=50
+  when level<50.77
+  when complete 4285
+  when !onquest 3882,4503,4504
+  zone Un'Goro Crater
+  kill 6517 x4 @59.98,24.95 era
+  tip Come down from the ramp to the edge of the pits. Stay out of the tar.
+
 step The pool below the north bank
   when onquest 4504
   when !complete 4504
@@ -272,6 +308,15 @@ step The pool below the north bank
   kill 6517 x4 @59.98,24.95 era either
   collect 11834 x12 anywhere either
   tip Pull out of the tar and loot on the bank. Stop as soon as the stack is full.
+
+step The river crossing on the return
+  when level>=50
+  when level<50.77
+  when complete 4285
+  when !onquest 3882,4503,4504
+  zone Un'Goro Crater
+  kill 6510 x4 @56.27,22.40 era
+  tip Follow the outer edge of the pools west to the next bend.
 
 step The north side of the tar pits
   when level>=50
@@ -298,6 +343,15 @@ step The bend between the pools
   kill 6510 x5 @56.08,30.47 era
   tip Take the flayers on the bank and look for the adult diemetradons in the water.
 
+step The way past the volcano
+  when level>=50
+  when level<50.77
+  when complete 4285
+  when !onquest 3882,4503,4504
+  zone Un'Goro Crater
+  kill 9163 x5 @54.54,28.45 era
+  tip Keep north of the volcano. Follow the river west toward the refuge.
+
 step Bones on the west bank
   when onquest 3882
   when !complete 3882
@@ -314,6 +368,15 @@ step The grass north of the ridge
   zone Un'Goro Crater
   kill 6511 x4 @56.63,35.98 era
   tip Keep north of the volcano. Leave the fire elementals on their side of the ridge.
+
+step The last crossing before the refuge
+  when level>=50
+  when level<50.77
+  when complete 4285
+  when !onquest 3882,4503,4504
+  zone Un'Goro Crater
+  kill 6517 x4 @47.08,34.57 era
+  tip Pass the smaller tar beasts on the bank. Head north toward the refuge.
 
 step The small pit to the west
   when onquest 4504
