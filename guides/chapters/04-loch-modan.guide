@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/loch-modan
 title Auberdine and Loch Modan
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 9
+version 10
 faction Alliance
 levels 11-17
 zone Stormwind City
@@ -574,14 +574,6 @@ step Skullthumpers and seers
   kill 1163 x10 quest 237.1
   kill 1166 x10 quest 237.2
 
-step The path out of Stonesplinter Valley
-  when level>=14.54
-  when level<14.61
-  when onquest 237
-  zone Loch Modan
-  level 14.61 grind 1163
-  tip Take the lone skullthumpers on the way out to Gravelgaw.
-
 step A pouch from the Stonesplinter seers
   only Dwarf,Shaman
   when onquest 94466
@@ -711,14 +703,6 @@ step The last crocolisks on the way back to Bingles
   collect 279591 quest 86758.1 npc 270693 @55.77,38.98 era
   tip Follow the water southeast to Bingles. Look for Daggerfang along the eastern shore.
 
-step The bank by the missing tools
-  when level>=15.43
-  when level<15.50
-  when onquest 2038
-  zone Loch Modan
-  level 15.50 grind 1693
-  tip Follow the bank toward Bingles. Take the crocolisks still in your way.
-
 step Bingles' lost tools
   turnin 2038
 
@@ -754,13 +738,6 @@ step Boars near the lodge
 
 step Daryl's five boars
   turnin 258
-
-step Downhill from the lodge
-  when level>=15.92
-  when level<15.99
-  zone Loch Modan
-  level 15.99 grind 1194
-  tip Pull the buzzards on the slope between the lodge and the excavation. The geomancers below can be level 18.
 
 step Crocolisks if you took Marek's quests after the islands
   when onquest 385,86758

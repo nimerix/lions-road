@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/redridge
 title The lighthouse and the road to Astranaar
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 7
+version 8
 faction Alliance
 levels 17-22
 zone Redridge Mountains
@@ -289,14 +289,6 @@ step Through the Blackwood camp to the fire
   kill 2168 x5 @50.98,35.00 era
   tip Count the warriors by the food samples and the fire. Skip if the path is already clear.
 
-step The Blackwood bonfire approach
-  when level>=18.75
-  when level<18.82
-  when onquest 4763
-  zone Darkshore
-  level 18.82 grind 2168
-  tip Pull the warriors back from the bonfire before placing the bowl.
-
 step The bonfire at the northern camp
   when onquest 4763
   when has 12347
@@ -433,14 +425,6 @@ step The southern strand
   accept 4731
   accept 4730
   tip Approach from the dig and work north, keeping the water on your left. Pull the oracles away from the turtles.
-
-step North along the beach
-  when level>=19.38
-  when level<19.42
-  when onquest 4733
-  zone Darkshore
-  level 19.42 grind 2207
-  tip Pull the oracles toward dry land while moving north between the turtles. Stop at the crawlers.
 
 step Crawlers on the way to the murlocs
   when onquest 1138
@@ -586,14 +570,6 @@ step Parchments outside the tower
   collect 5348 x4 quest 966.1 npc 2336 @56.07,27.37 era
   tip Stay outside. The tower itself is for higher levels.
 
-step The trail back to Balthule
-  when level>=19.90
-  when level<19.96
-  when onquest 966
-  zone Darkshore
-  level 19.96 grind 2336
-  tip Stay outside the tower. Clear the outer tents along your path back to Balthule.
-
 step Balthule's report for Maestra's Post
   when complete 966
   turnin 966
@@ -621,14 +597,6 @@ step Last relics on the way out
   label relics
   when onquest 951
   collect 5273 x6 quest 951.1 @58.53,24.25 era
-
-step The road out of the ruins
-  when level>=20.10
-  when level<20.17
-  when onquest 951
-  zone Darkshore
-  level 20.17 grind 2183
-  tip Take the warriors on the way to the road. Leave the elite alone.
 
 step The den between the ruins and Auberdine
   when onquest 2139
@@ -825,14 +793,6 @@ step Wrathtails on the way back to Talen
   collect 5490 x20 quest 1008.1 npc 3713 @15.29,26.50 era
   tip Any Wrathtail here counts.
 
-step Wrathtails on the return along the beach
-  when level>=20.64
-  when level<20.71
-  when onquest 1008
-  zone Ashenvale
-  level 20.71 grind 3713
-  tip Follow the shore back toward Talen, taking only the Wrathtails on your route.
-
 step Talen's ring
   when complete 1009
   turnin 1009
@@ -899,14 +859,6 @@ step The logging crews at Windshear Crag
   kill 3991 x10 quest 1071.2 @65.84,50.57 era
   tip Loot Venture Co. Operators for the blueprints as you go. Leave the mine if Piznik is busy.
   tip Loot any operators mixed in with the loggers. Don't stay for the blueprints once both crews are done.
-
-step The clearing between the crews
-  when level>=20.93
-  when level<21
-  when onquest 1071
-  zone Stonetalon Mountains
-  level 21 grind 3991
-  tip Take the deforesters on the way to Piznik. If the path is clear, skip the mine.
 
 step The operators by the logging crews
   when onquest 1093
@@ -1207,26 +1159,10 @@ step The lockbox at Alther's Mill
 step East of Stonewatch
   collect 1075 x10 quest 91.1 npc 434 -- Work the lower camps and leave Stonewatch Keep to the elites.
 
-step The approach to the supply tents
-  when level>=21.63
-  when level<21.70
-  when onquest 91
-  zone Redridge Mountains
-  level 21.70 grind 434
-  tip Pull the gnolls away from the tents. Head south once the way is clear.
-
 step The Blackrock camp southeast of Stonewatch
   collect 280841 x8 quest 98387.1
   collect 280839 x10 quest 98387.2
   tip Work south through the tents. Loot axes as you clear the sacks and weapon racks.
-
-step Axes on the way out of the camp
-  when level>=21.87
-  when level<21.94
-  when onquest 20
-  zone Redridge Mountains
-  level 21.94 grind 440
-  tip Head southwest through the grunts. Check them for any axes you're missing.
 
 step Axes and whelp scales on the southern road
   label axes

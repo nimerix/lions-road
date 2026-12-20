@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/duskwood
 title Darkshire and Raven Hill
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 10
+version 11
 faction Alliance
 levels 20-24
 zone Duskwood
@@ -53,14 +53,6 @@ step Tranquil Gardens Cemetery
   kill 48 x8 quest 56.1
   kill 203 x6 quest 56.2
   tip Loot both kinds of skeleton for fingers. From level 23, loot hatchlings on the way out and back. Keep six legs for Chef Grual.
-
-step Out through the cemetery gate
-  when level>=22.43
-  when level<22.50
-  when onquest 56
-  zone Duskwood
-  level 22.50 grind 48
-  tip Clear the path back to the road through the warriors. Leave the horrors at the farm alone.
 
 step The night watch commander
   turnin 56
@@ -554,14 +546,6 @@ step Trackers on the way down from the hills
   kill 615 x4 @22.15,9.96 live
   tip Take the trackers on the way out. Stay outside the caves and leave the rare patrol alone.
 
-step Out through the camp entrance
-  when level>=23.76
-  when level<23.83
-  when onquest 128
-  zone Redridge Mountains
-  level 23.83 grind 435
-  tip On the way back to the road, pull the champions that guard the exit. Don't go into the cave.
-
 step Martie's farm if you were already in the hills
   when !turnedin 34
   accept 34 only Alliance
@@ -679,27 +663,11 @@ step Ravagers near the road
   kill 923 x10 quest 96137.1 @55.95,64.34 era
   tip Work west along the road. Stay clear of the buildings at the top of the hill.
 
-step West along the ravager road
-  when level>=23.78
-  when level<23.85
-  when onquest 96137
-  zone Duskwood
-  level 23.85 grind 923
-  tip Stay south of the trees. Take the young ravagers on the road to Jitters.
-
 step Jitters' journal
   label jitters
   tip Save the shadow weavers until level 26. The next chapter brings you back to this road.
   turnin 453
   accept 268
-
-step The field north of Jitters
-  when level>=23.93
-  when level<24
-  when onquest 156
-  zone Duskwood
-  level 24 grind 930
-  tip Take lone hatchlings on the way north to the cemetery. Loot any venom or legs you still need.
 
 step Grant's mace with the Rot Blossoms
   when onquest 79362
@@ -715,14 +683,6 @@ step Raven Hill Cemetery
   tip Pull from the south edge for Rot Blossoms and fingers. Stay out of the crypts. Give the Dark Rider and any Disturbed Ghouls room.
   kill 531 x15 quest 57.1 @16.81,47.10 era
   kill 202 x15 quest 57.2 @16.35,48.33 era
-
-step The path out by the southern graves
-  when level>=24.22
-  when level<24.29
-  when onquest 156
-  zone Duskwood
-  level 24.29 grind 531
-  tip Follow the southern edge of the cemetery toward Sven, looting any last blossoms. Stay out of the crypts.
 
 step Last blossoms on the way to Sven
   label blossoms

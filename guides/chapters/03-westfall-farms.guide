@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/westfall-farms
 title Sentinel Hill and the northern farms
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 8
+version 9
 faction Alliance
 levels 10-13
 zone Westfall
@@ -124,11 +124,15 @@ step Oats on the way back to the Furlbrows
   collect 1528 x8 quest 151.1
   turnin 151
 
-step Rusty golems south of the Furlbrows
+step Ozwin’s springs on the return from the coast
+  when onquest 92909
+  when !complete 92909
   when level<11
+  when !has 255007 x10
   zone Westfall
-  level 11 grind 480
-  tip Finish the last sliver on rusty golems near the well. Save five Flasks of Oil for the lighthouse.
+  kill 480 x7 @57.47,18.15 era either
+  collect 255007 x10 anywhere either
+  tip Take rusty golems on the way past Jansen Stead. Leave at 11 or after one pass. Keep five Flasks of Oil for the lighthouse.
 
 step Young goretusks on the way back to the farm
   collect 723 x8 quest 22.1 npc 454 @62.91,23.58 era
