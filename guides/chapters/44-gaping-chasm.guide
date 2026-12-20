@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/gaping-chasm
 title The Gaping Chasm and Thistleshrub Valley
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 4
+version 5
 faction Alliance
 levels 48-49
 zone Tanaris
@@ -93,34 +93,18 @@ step The homing robot east of the chasm
   turnin 351
   tip Hand over the beacon if you found one. Leave the escort.
 
-step The open sand south of the pillar
-  when onquest 10
-  when !complete 10
-  when level<48.52
-  zone Tanaris
-  kill 5420 x3 @50.22,50.14 era
-  tip Head southeast from the pillar. Leave the ogres to the west.
-
-step The approach to the chasm
-  when onquest 10
-  when !complete 10
-  when level<48.52
-  zone Tanaris
-  kill 5424 x4 @51.20,55.97 era
-  tip Cut east through the scorpids to approach the hive from the north.
-
 step The bank above the entrance
   when onquest 10
   when !complete 10
-  when level<48.52
+  when level<48.44
   zone Tanaris
-  kill 5426 x3 @53.23,57.36 era
-  tip Follow the bank down to the hive. Look for the entrance below the ridge.
+  kill 5426 x2 @53.23,57.36 era
+  tip Ride south, keeping the ogres to your west. The hive entrance is below the ridge.
 
 step The lip of the Gaping Chasm
   when !complete 10
   when level>=48
-  when level<49.58
+  when level<48.61
   when onquest 10
   zone Tanaris
   kill 5441 x4 @55.04,64.63 era
@@ -130,7 +114,7 @@ step The lip of the Gaping Chasm
 step The curved path into the hive
   when !complete 10
   when level>=48
-  when level<49.58
+  when level<48.61
   when onquest 10
   zone Tanaris
   kill 5451 x3 @54.07,66.11 era
@@ -140,7 +124,7 @@ step The curved path into the hive
 step The northeast tunnel
   when !complete 10
   when level>=48
-  when level<49.58
+  when level<48.61
   when onquest 10
   zone Tanaris
   kill 5454 x3 @54.78,69.31 era
@@ -150,7 +134,7 @@ step The northeast tunnel
 step The opening into the large chamber
   when !complete 10
   when level>=48
-  when level<49.58
+  when level<48.61
   when onquest 10
   zone Tanaris
   kill 5452 x4 @54.35,71.06 era
@@ -173,6 +157,15 @@ step The way out of the hive
   kill 5454 x3 @54.78,69.31 era
   tip Follow the tunnel back to the fork. Turn left to leave the hive and ride west along the south side of the compound.
 
+step The north bank outside the hive
+  when level>=48
+  when level<48.54
+  when complete 10
+  when onquest 3362
+  zone Tanaris
+  kill 5424 x4 @51.27,61.87 era
+  tip Follow the bank west toward the ogre compound. Take the scorpids in your path. Leave the dunes to the north alone.
+
 step A clear cave at 47
   when level>=48
   when !complete 5863
@@ -180,6 +173,15 @@ step A clear cave at 47
   zone Tanaris
   kill 12046 quest 5863.3 @41.39,57.72 era
   tip Wait for the patrol to leave the entrance. Pull Gor’marok out of the cave. If he has company, skip the cave.
+
+step The south edge of the compound
+  when level>=48
+  when level<48.55
+  when complete 10
+  when onquest 3362
+  zone Tanaris
+  kill 5427 x4 @41.95,63.92 era
+  tip Skirt the south wall. Clear the hyenas under the rocs and keep heading west toward the valley.
 
 step The western edge of the chasm road
   when onquest 1452

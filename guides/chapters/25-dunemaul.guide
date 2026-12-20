@@ -4,7 +4,7 @@ levels 45-47
 zone Tanaris
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 8
+version 9
 next lions-road/alliance/human-solo/bloodsail-fleet
 
 step The letter for Curgle
@@ -198,21 +198,21 @@ step The ornaments for Marvon
 
 step The sand north of the pillar
   when level>=45
-  when level<46.37
+  when level<46.28
   zone Tanaris
   kill 5420 x7 @52.18,41.90 era
   tip Work north along the shallow dunes. Stop at the first fork for Gadgetzan.
 
 step The west road through the rocs
   when level>=45
-  when level<46.39
+  when level<46.28
   zone Tanaris
   kill 5429 x10 @44.46,40.71 era
   tip Sweep the nesting ground toward Gadgetzan. If you have Rhapsody’s list, check the rocs for gizzards.
 
 step The turn for Gadgetzan
   when level>=45
-  when level<46.42
+  when level<46.28
   zone Tanaris
   kill 5426 x9 @45.47,39.31 era
   tip The hyenas and rocs share this stretch. Finish on the north side, then follow the open sand back to town.

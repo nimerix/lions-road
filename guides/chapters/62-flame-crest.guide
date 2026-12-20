@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/flame-crest
 title Broodling essence and the eastern ruins
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 2
+version 3
 faction Alliance
 levels 54-55
 zone Dustwallow Marsh
@@ -38,63 +38,70 @@ step Direct from the harbor without the report
   fly "Morgan's Vigil"
 
 step The east shoulder of Dreadmaul Rock
-  when level<55.55
+  when level<54.78
   when onquest 3701
   zone Burning Steppes
   kill 7033 x4 @82.32,53.48 era
   tip Take the road north of the flight master. Stay outside the caves.
 
 step The rise on the east side of the rock
-  when level<55.55
+  when level<54.78
   when onquest 3701
   zone Burning Steppes
   kill 7035 x4 @83.10,47.63 era
   tip Pass the camp on the east. Pull the casters around the rocks.
 
 step The bend toward the ruins
-  when level<55.55
+  when level<54.78
   when onquest 3701
   zone Burning Steppes
   kill 7034 x4 @82.40,36.47 era
   tip Turn west before reaching the dragonkin. Stay south of the ridge.
 
 step The path west off the rock
-  when level<55.55
+  when level<54.78
   when onquest 3701
   zone Burning Steppes
   kill 7034 x3 @76.79,34.85 era
   tip Follow the slope down toward the ruins. Leave the orc stronghold for another trip.
 
 step The first relics on the east side
-  when level<55.55
+  when level<54.78
   when onquest 3701
   zone Burning Steppes
   kill 7039 x4 @65.87,36.55 era
   tip Start reading relics as you go. Pull the reavers away from the walls.
 
+step Start on the eastern edge of Thaurissan
+  when !complete 3701
+  when onquest 3701
+  zone Burning Steppes
+  interact 153556 quest 3701.1 upto 4 @66.24,38.24 live
+  tip Click the small relics by the pillars as you head west. If the area is picked over, continue through the next building.
+
 step The first row of buildings
-  when level<55.55
+  when level<54.78
   when onquest 3701
   zone Burning Steppes
   kill 7038 x4 @65.75,40.06 era
   tip Check the floors behind the walls for relics. Leave the wide central road clear for retreat.
 
 step The broken walls below the relics
-  when level<55.55
+  when level<54.78
   when onquest 3701
   zone Burning Steppes
   kill 7037 x3 @63.92,40.91 era
   tip Avoid Thauris Balgarr if he is here. Use the walls to bring firewalkers into the open.
 
 step The path through the eastern buildings
-  when level<55.55
+  when level<54.78
   when onquest 3701
   zone Burning Steppes
   kill 7038 x2 @62.93,39.46 era
   tip Watch for hidden agents near each relic. Stay on this side of the ruins.
 
 step The western side of the broken walls
-  when level<55.55
+  when level<54.78
   when onquest 3701
   zone Burning Steppes
   kill 7037 x4 @61.11,41.95 era
@@ -104,11 +111,11 @@ step The twelve relics of Thaurissan
   when !complete 3701
   when onquest 3701
   zone Burning Steppes
-  interact 153556 quest 3701.1 @66.24,38.24 live
-  tip Check the small relics beside the pillars and walls. Work around the east end until the log reads twelve. Leave the tablet and the western camp for later.
+  interact 153556 quest 3701.1 @61.50,41.21 era
+  tip Finish the twelve relics among the broken walls. Check the north side on your way out. Keep away from Thauris Balgarr.
 
 step The north exit from Thaurissan
-  when level<55.55
+  when level<54.85
   when complete 3701
   zone Burning Steppes
   kill 7038 x4 @64.66,34.26 era
@@ -123,7 +130,7 @@ step Tinkee at Flame Crest
   tip Climb up from the ruins. Stay well away from the Horde flight master and take only the broodling order.
 
 step East along the northern slope
-  when level<55.55
+  when level<54.85
   when onquest 4726
   zone Burning Steppes
   kill 7031 x3 @76.63,38.28 era
@@ -145,28 +152,28 @@ step The crystals for Tinkee
   tip Keep Felnok’s order for Everlook.
 
 step South from Flame Crest
-  when level<55.55
+  when level<54.85
   when onquest 4808
   zone Burning Steppes
   kill 7039 x4 @65.87,36.55 era
   tip Follow the edge of the ruins down to the road.
 
 step The southern lane through the ruins
-  when level<55.55
+  when level<54.85
   when onquest 4808
   zone Burning Steppes
   kill 7037 x4 @65.38,41.53 era
   tip Pass through the gap south of the ruins. Stay away from the dragonkin on the east.
 
 step The south side of the road
-  when level<55.55
+  when level<54.85
   when onquest 4808
   zone Burning Steppes
   kill 9694 x4 @63.05,54.34 era
   tip Turn east for Morgan’s Vigil. Avoid the orcs on the west side.
 
 step The road to the vigil
-  when level<55.55
+  when level<54.85
   when onquest 4808
   zone Burning Steppes
   kill 9695 x3 @64.96,60.91 era

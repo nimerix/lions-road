@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/jaedenar
 title Jadefire Run and the Timbermaw passage
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 2
+version 3
 faction Alliance
 levels 53-55
 zone Azshara
@@ -246,6 +246,7 @@ step The slope above Xavaric
   tip Use the slope to break line of sight. Wait until Xavaric stands apart.
 
 step Xavaric at the south end of the run
+  label xavaric
   only Alliance
   when level>=53
   when !complete 4906
@@ -254,6 +255,17 @@ step Xavaric at the south end of the run
   kill 10648 quest 4906.4 @39.14,22.11 live
   tip Xavaric is 55. Pull him from the cleared slope. Loot him and look for a flute. Leave if you cannot separate him.
 
+step Check Xavaric for his flute
+  when level>=53
+  when onquest 4906
+  when done xavaric
+  when !turnedin 939
+  when !onquest 939
+  when !has 11668
+  zone Felwood
+  collect 11668 npc 10648 @39.14,22.11 live
+  tip Loot the satyr you just killed. If the flute is missing, skip this step and finish Eridan’s order. Do not wait for a respawn.
+
 step The flute if Xavaric dropped it
   when has 11668
   when !turnedin 939
@@ -261,6 +273,13 @@ step The flute if Xavaric dropped it
   zone Felwood
   accept 939 item 11668
   tip Start the flute before you leave the run. Do not wait for another spawn if you missed it.
+
+step Jadefire felbind with Eridan’s orders
+  when onquest 939
+  when !complete 939
+  zone Felwood
+  along until eastwood
+  collect 11674 x5 quest 939.1 npc 7108 @42.14,18.67 era
 
 step The last of Eridan’s satyrs
   only Alliance
@@ -294,6 +313,7 @@ step The last group beside the entrance
   tip Take the satyrs by the entrance. There are more on the south road if you are short.
 
 step The trees east of the run
+  label eastwood
   when level>=53
   when level<54.9
   when onquest 4906

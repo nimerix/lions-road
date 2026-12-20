@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/northpass
 title Northpass and the Plaguewood
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 3
+version 4
 faction Alliance
 levels 58-60
 zone Stranglethorn Vale
@@ -59,7 +59,7 @@ step The eastern road from Chillwind
   enter "Eastern Plaguelands"
 
 step The approach from the river
-  when level<60
+  when level<59.76
   when onquest 6021
   zone Eastern Plaguelands
   kill 8600 x4 @15.23,59.75 live
@@ -87,14 +87,14 @@ step Continue south past the farm
   abandon 6185 -- Leave the farm if it is still occupied. Follow the fence south to the cemetery.
 
 step The slope below the farm
-  when level<60
+  when level<59.76
   when onquest 6021
   zone Eastern Plaguelands
   kill 8600 x4 @20.62,72.97 live
   tip Keep the cemetery wall to the east and follow the low path to the entrance.
 
 step The slope at the cemetery gate
-  when level<59.93
+  when level<59.76
   when onquest 6021
   when !complete 6021
   zone Eastern Plaguelands
@@ -102,7 +102,7 @@ step The slope at the cemetery gate
   tip Stay outside the crypt and take the guards on the path to the scroll.
 
 step The lower steps of the Undercroft
-  when level<60
+  when level<59.76
   when onquest 6021
   zone Eastern Plaguelands
   kill 11291 x4 @22.92,73.07 live
@@ -122,77 +122,63 @@ step Zaeldarr in the crypt
   tip Take the head upstairs. Leave the two dirt mounds until you return.
 
 step The path east out of the graveyard
-  when level<59.93
+  when level<59.76
   when onquest 5903
   zone Eastern Plaguelands
   kill 228620 x4 @26.13,70.65 live
   tip Exit along the high ground. Follow the ridge northeast.
 
-step The upper road out of the cemetery
-  when level<60
-  when onquest 6024
-  zone Eastern Plaguelands
-  kill 228620 x4 @30.55,68.18 live
-  tip Work north outside the graves. Stay east of the farm.
-
-step The north end of the cemetery
-  when level<59.67
-  when onquest 6024
-  zone Eastern Plaguelands
-  kill 228620 x4 @26.88,63.91 live
-  tip Follow the ridge north beside the cemetery. Turn east outside the last row of graves.
-
 step The crossing west of Corin’s Crossing
-  when level<60
+  when level<59.76
   when onquest 6024
   zone Eastern Plaguelands
-  kill 8597 x4 @40.07,52.69 live
+  kill 8597 x3 @40.07,52.69 live
   tip Take the road northeast along the lake.
 
 step The path toward Northdale
-  when level<60
+  when level<59.76
   when onquest 6024
   zone Eastern Plaguelands
-  kill 8598 x4 @57.28,36.36 live
+  kill 8598 x3 @57.28,36.36 live
   tip Watch the sky as the road turns north.
 
 step The east side of the ruins
-  when level<60
+  when level<59.76
   when onquest 6024
   zone Eastern Plaguelands
-  kill 8602 x4 @62.75,35.24 live
+  kill 8602 x3 @62.75,35.24 live
   tip Skirt the ruins to the east.
 
 step The hill above the lake
-  when level<60
+  when level<59.76
   when onquest 6024
   zone Eastern Plaguelands
-  kill 8605 x4 @60.45,28.57 live
+  kill 8605 x3 @60.45,28.57 live
   tip Head uphill toward Zul’Mashar.
 
 step Frenzied hounds along the north road
-  when level<60
+  when level<59.76
   when onquest 6024
   zone Eastern Plaguelands
   kill 8598 x4 @59.26,19.89 live
   tip Clear a place to retreat before taking the trolls.
 
 step The scouts below Zul’Mashar
-  when level<60
+  when level<59.76
   when onquest 6024
   zone Eastern Plaguelands
   kill 8560 x3 @56.40,16.01 live
   tip Pull down the path and check the ridge for casters.
 
 step Cannibals by the trail
-  when level<60
+  when level<59.76
   when onquest 6024
   zone Eastern Plaguelands
   kill 8562 x4 @58.03,15.38 live
   tip Pull one away from the graveyard at a time.
 
 step The shadowhunters on the rise
-  when level<60
+  when level<59.76
   when onquest 6024
   zone Eastern Plaguelands
   kill 8561 x3 @62.71,13.24 live
@@ -205,14 +191,14 @@ step Hameya in the graveyard
   tip Hameya is level 60. Pull him into the cleared area. Loot the key and leave the same way.
 
 step The lower trail out of Zul’Mashar
-  when level<60
+  when level<59.81
   when onquest 5903
   zone Eastern Plaguelands
   kill 8560 x3 @55.49,17.54 live
   tip Turn west at the foot of the hill.
 
 step The north ridge to Adon
-  when level<60
+  when level<59.81
   when onquest 5903
   zone Eastern Plaguelands
   kill 8602 x4 @50.30,15.04 live
@@ -231,7 +217,7 @@ step The four relics for Aurora
   tip Leave her next errand. The crystals and enchantment are outside this circuit.
 
 step The path west from the lodge
-  when level<60
+  when level<59.81
   when onquest 5903
   zone Eastern Plaguelands
   kill 8605 x4 @42.41,21.29 live
@@ -243,63 +229,70 @@ step Termite mounds along the northern road
   use 15042 quest 5903.1 @39.62,19.30 live -- Use the empty jar at large mounds.
 
 step The first mounds west of the road
-  when level<59.93
+  when level<59.81
   when onquest 5903
   zone Eastern Plaguelands
   kill 8530 x2 @36.17,18.67 live
   tip Look for termite mounds on the near side of each tree as you move into Plaguewood.
 
 step The line of trees above the road
-  when level<59.93
+  when level<59.81
   when onquest 5903
   zone Eastern Plaguelands
   kill 8540 x2 @35.91,16.76 live
   tip Keep using the jar when you see a mound. Leave the northern road to Stratholme alone.
 
 step The first ruins along the northern road
-  when level<60
+  when level<59.81
   when onquest 5903
   zone Eastern Plaguelands
   kill 8543 x4 @36.88,17.67 live
   tip Stay south of the gates of Stratholme. Keep using the jar.
 
 step The casters on the way to the mill
-  when level<59.93
+  when level<59.81
   when onquest 5903
   zone Eastern Plaguelands
   kill 8524 x2 @34.01,17.72 live
   tip Use the trees to split the casters. Check the nearest mounds before continuing west.
 
 step Shriekers beside the ruined buildings
-  when level<60
+  when level<59.81
   when onquest 5903
   zone Eastern Plaguelands
   kill 8541 x4 @30.18,17.71 live
   tip Work west along the broken walls and check both sides for mounds.
 
+step The first termite mounds among the trees
+  when !complete 5903
+  when onquest 5903
+  zone Eastern Plaguelands
+  use 15042 quest 5903.1 upto 25 @30.35,17.63 live
+  tip Use the empty jar beside the large mounds. Follow the tree line west and skip ahead if the nearest mounds are empty.
+
 step The path below the necromancers
-  when level<59.93
+  when level<59.81
   when onquest 5903
   zone Eastern Plaguelands
   kill 8553 x2 @25.97,15.11 live
   tip Move west along the lower path. Pull the casters back from the other undead.
 
 step The road south of Stratholme
-  when level<60
+  when level<59.81
   when onquest 5903
   zone Eastern Plaguelands
   kill 8543 x4 @23.53,17.90 live
   tip Stay off the entrance road and check the edges of the plague fields.
 
 step The west end of the Plaguewood
-  when level<60
+  when level<59.81
   when onquest 5903
   zone Eastern Plaguelands
   kill 8541 x4 @21.44,21.01 live
   tip Clear the approach to the last mounds.
 
 step The slope below the last trees
-  when level<59.93
+  when level<59.81
   when onquest 5903
   zone Eastern Plaguelands
   kill 8540 x3 @21.07,18.75 live
@@ -315,14 +308,14 @@ step The last termites in Plaguewood
   collect 15043 x100 quest 5903.1 @18.49,17.67 live -- Use the empty jar on the termite mounds.
 
 step The ridge on the approach to Terrordale
-  when level<59.93
+  when level<59.87
   when onquest 5281
   zone Eastern Plaguelands
   kill 8598 x4 @16.87,19.52 live
   tip Go west toward Egan. Keep out of the plaguewood camps to the north.
 
 step The turn toward Terrordale
-  when level<60
+  when level<59.87
   when onquest 5281
   zone Eastern Plaguelands
   kill 8602 x4 @15.64,28.97 live
@@ -352,14 +345,14 @@ step Augustus’s receipt book
   turnin 6164
 
 step The low path toward the river
-  when level<60
+  when level<59.87
   when onquest 5542
   zone Eastern Plaguelands
   kill 8556 x4 @9.55,26.33 live
   tip Stay on the near side of the valley and head for the river.
 
 step The riverbank north of Tirion
-  when level<60
+  when level<59.87
   when onquest 5542
   zone Eastern Plaguelands
   kill 8557 x4 @6.51,28.70 live

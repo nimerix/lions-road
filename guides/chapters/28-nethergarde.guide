@@ -4,7 +4,7 @@ levels 48-50
 zone Felwood
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 10
+version 11
 next lions-road/alliance/human-solo/fledglings
 
 step Back to the Eastern Kingdoms
@@ -101,7 +101,6 @@ step Booty Bay to Stormwind
   zone Stranglethorn Vale
   goto 27.53,77.67 "Booty Bay flight master" era
   fly "Stormwind"
-  tip Pick up Shaw’s assignment now. The return crossing takes you past his contact in Theramore.
 
 step The report in Stormwind
   when onquest 1469

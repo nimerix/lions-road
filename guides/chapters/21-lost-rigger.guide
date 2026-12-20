@@ -4,7 +4,7 @@ levels 43-45
 zone Tanaris
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 9
+version 10
 next lions-road/alliance/human-solo/woodpaw
 
 step The northern wells if this is your first visit
@@ -1434,7 +1434,7 @@ step Gizzards west of the pillar
   collect 6257 x3 quest 1452.1 npc 5429 @48.83,43.73 era
 
 step The sand west of the pillar
-  when level<44.88
+  when level<44.79
   when onquest 3161
   zone Tanaris
   kill 5429 x10 @48.83,43.73 era
@@ -1445,15 +1445,22 @@ step The patches of sand below the ridge
   when onquest 3161
   when !complete 3161
   when level>=44
-  when level<44.92
+  when level<44.79
   zone Tanaris
   kill 5420 x7 @50.19,42.95 era
   tip Check the sand along the rise. Follow the curve of the ridge west after the last gazer.
 
+step The first ornaments west of the pillar
+  when !complete 3161
+  when onquest 3161
+  zone Tanaris
+  collect 8443 x30 quest 3161.1 upto 3 @48.40,44.40 era
+  tip Wear Marvon’s detector. Pick up the mounds on the ridge, then turn west. Skip this stop if the mounds are gone. There are many more in the southern ruins.
+
 step West between the dunes
   when onquest 3161
   when !complete 3161
-  when level<44.94
+  when level<44.79
   zone Tanaris
   kill 5423 x6 @47.22,41.59 era
   kill 5426 x7 @45.47,39.31 era
@@ -1463,7 +1470,7 @@ step Rhapsody’s last nesting ground
   when onquest 3161
   when onquest 1452
   when !has 6257 x3
-  when level<45.0
+  when level<44.79
   zone Tanaris
   kill 5429 x10 @43.50,40.63 era either
   collect 6257 x3 quest 1452.1 npc 5429 @43.50,40.63 era either
@@ -1472,7 +1479,7 @@ step Rhapsody’s last nesting ground
 step Across the northern dunes
   when onquest 3161
   when !complete 3161
-  when level<45.02
+  when level<44.79
   zone Tanaris
   kill 5419 x5 @44.49,36.18 era
   kill 5428 x6 @48.66,28.48 era

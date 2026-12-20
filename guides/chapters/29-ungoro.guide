@@ -4,7 +4,7 @@ levels 48-50
 zone Tanaris
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 10
+version 11
 next lions-road/alliance/human-solo/outer-crater
 
 step The western Tanaris ramp
@@ -326,7 +326,6 @@ step Bones and scales beside the crystals
   along until colors
   collect 11114 x8 quest 3882.1 npc 9162 @64.79,35.40 era
   collect 11830 x8 quest 4503.1 npc 9162 @64.79,35.40 era
-  tip Check every young diemetradon. Keep partial stacks for the next trip.
 
 step The stream below the northern cliff
   when level>=48

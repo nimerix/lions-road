@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/greater-lava-spiders
 title The Slag Pit and the western ridge
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 2
+version 3
 faction Alliance
 levels 47-48
 zone Hillsbrad Foothills
@@ -245,7 +245,7 @@ step The forge above the lower ledge
   when onquest 7728
   when !has 18959
   zone Searing Gorge
-  kill 5840 x4 @40.01,48.33 era either
+  kill 5840 x5 @40.01,48.33 era either
   collect 18959 quest 7728.1 either
   tip Start on the western lip. Loot steamsmiths for the tuyere and daggers. Leave after one pass.
 
@@ -270,7 +270,7 @@ step The first lookout tower
   when !has 18960
   when !complete 7728
   zone Searing Gorge
-  kill 8566 x3 @32.49,54.86 era either
+  kill 8566 x4 @32.49,54.86 era either
   collect 18960 quest 7728.2 either
   tip Pull lookouts from the west. Do not climb the tower or engage an elite sentry. Leave if the pulls overlap.
 
@@ -296,7 +296,7 @@ step The southern lookouts
   when !has 18960
   when !complete 7728
   zone Searing Gorge
-  kill 8566 x4 @52.91,58.79 era either
+  kill 8566 x5 @52.91,58.79 era either
   collect 18960 quest 7728.2 either
   tip Follow the road east below the towers. Take only isolated lookouts. Leave after one pass.
 
@@ -313,7 +313,7 @@ step The last steamsmiths on the way in
   when !has 18959
   when !complete 7728
   zone Searing Gorge
-  kill 5840 x4 @40.01,48.33 era either
+  kill 5840 x5 @40.01,48.33 era either
   collect 18959 quest 7728.1 either
   tip Check the forge on your way past and keep moving. Do not wait on a missing tool.
 
@@ -350,7 +350,7 @@ step The way out of the Slag Pit
   zone Searing Gorge
   kill 5846 x6 @42.74,36.37 era
   kill 5844 x6 @42.55,33.62 era
-  tip Return by the same walkway. Clear the patrols on the open ramps leading back up toward Thorium Point.
+  tip Retrace your steps on the walkway. Watch for Lieutenant Skarresh, level 58 or higher. If the ramp is blocked, back up and skip these kills.
 
 step The climb to Thorium Point
   when complete 7727
@@ -358,4 +358,4 @@ step The climb to Thorium Point
   zone Searing Gorge
   kill 5843 x5 @41.58,33.72 era
   kill 5846 x6 @43.29,28.24 era
-  tip Use the northern exit. Split the workers from the patrols and ride straight to Hansel.
+  tip Use the northern exit. Take only lone workers away from Skarresh. If the exit is clear, ride straight to Hansel.

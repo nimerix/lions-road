@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/gurubashi
 title From the cape to Sunnyglade and the raceway
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 11
+version 12
 faction Alliance
 levels 37-40
 zone Stranglethorn Vale
@@ -491,7 +491,7 @@ step Rock fragments on the western hills
 
 step The northern rim on the way to Lotwil
   when level>=37
-  when level<37.92
+  when level<37.97
   when !turnedin 710
   zone Badlands
   kill 2731 x4 @42.86,40.23 era
@@ -2052,6 +2052,24 @@ step The trail toward Terral’s Watch
   zone Riverglades
   kill 263348 x3 @68.69,49.88 live
   tip Cross the flats toward the watch and continue to the keep. Leave the animals if the path is clear.
+
+step South from the watch
+  when level>=39
+  when level<39.962
+  when onquest 95261
+  when complete 600
+  zone Riverglades
+  kill 263343 x5 @64.34,56.06 live
+  tip Take buzzards beside the south road. Once you need 3,300 XP or less for level 40, head to the keep and fly to Booty Bay.
+
+step The last bend before the keep
+  when level>=39
+  when level<39.962
+  when onquest 95261
+  when complete 600
+  zone Riverglades
+  kill 263348 x5 @62.74,61.78 live
+  tip Stay on the south road. Stop at 3,300 XP to go. Fly from Farholde Keep to Booty Bay and turn in Venture Company Mining to Crank.
 
 step The water for Sister Rowland
   when complete 96084

@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/equinex
 title Rockbiter and the Equinex Monolith
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 3
+version 4
 faction Alliance
 levels 47-49
 zone Searing Gorge
@@ -152,17 +152,59 @@ step Before the northern ruins
   level 48
   tip The thunderers and harpies reach 50. Check the three reports for Hansel and the hides for Pratt before going north.
 
-step The east trail past the giants
-  when level<48.89
+step The bears along the east trail
   when level>=48
+  when level<48.32
+  when onquest 1452
+  when !has 6258 x3
+  zone Feralas
+  kill 5274 x4 @50.57,31.28 era either
+  collect 6258 x3 quest 1452.2 either
+  tip Take the eastern slope and look for ironfur livers. Stop as soon as you have three.
+
+step Thunderers on the north side of the ridge
+  when level>=48
+  when level<48.32
+  when onquest 1452
+  when !has 6259 x3
+  zone Feralas
+  kill 5262 x6 @50.22,29.90 era either
+  collect 6259 x3 quest 1452.3 either
+  tip Cross the thunderers on the way north. Stay east of the giants. Check for Groddoc livers and leave any missing ones for the return.
+
+step The east trail past the giants
+  when level<48.32
+  when level>=48
+  when !onquest 1452
   zone Feralas
   kill 5274 x4 @50.57,31.28 era
   kill 5262 x6 @50.22,29.90 era
   tip From the ferry, head northeast along the road. Stay east of the cliff giants. If Pratt has his hides, bypass the vale and turn north here. Save any livers for Rhapsody.
 
-step The trail to Rockbiter
-  when level<48.92
+step The path toward Rockbiter’s camp
   when level>=48
+  when level<48.32
+  when onquest 1452
+  when !has 6258 x3
+  zone Feralas
+  kill 5274 x5 @43.08,23.87 era either
+  collect 6258 x3 quest 1452.2 either
+  tip Take the eastern slope and look for ironfur livers. Stop as soon as you have three.
+
+step The last rise to Rockbiter
+  when level>=48
+  when level<48.32
+  when onquest 1452
+  when !has 6259 x3
+  zone Feralas
+  kill 5262 x5 @41.78,21.58 era either
+  collect 6259 x3 quest 1452.3 either
+  tip Cross the thunderers on the way north. Stay east of the giants. Check for Groddoc livers and leave any missing ones for the return.
+
+step The trail to Rockbiter
+  when level<48.32
+  when level>=48
+  when !onquest 1452
   zone Feralas
   kill 5274 x5 @43.08,23.87 era
   kill 5262 x5 @41.78,21.58 era
@@ -229,7 +271,7 @@ step Samha above the eastern ruins
   when onquest 2879
   zone Feralas
   collect 9257 x1 @40.54,12.66 era
-  tip Climb the broken stonework to the flame above the courtyard.
+  tip Use the broken stonework above the courtyard. Avoid the Enraged Mountain Giant. Let it pass before you climb.
 
 step The stave at the Equinex Monolith
   when !complete 2879

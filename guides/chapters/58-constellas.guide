@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/constellas
 title The ruins of Constellas and Jadefire Run
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 2
+version 3
 faction Alliance
 levels 52-54
 zone The Barrens
@@ -213,9 +213,8 @@ step The turn above the last basin
   when !complete 4906
   when onquest 4906
   zone Felwood
-  kill 7108 x8 quest 4906.2 @41.78,19.13 era
   kill 7111 x8 quest 4906.1 @39.39,21.00 era
-  tip Turn back before Xavaric. He is 55. If the last few satyrs are down, pick them up on your next visit.
+  tip Turn back before Xavaric. He is 55. Leave the last betrayers for the flute on your return.
 
 step The north side of Irontree
   when level>=52

@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/eldarath
 title The Shattered Strand and Eldarath
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 4
+version 5
 faction Alliance
 levels 49-51
 zone Un'Goro Crater
@@ -109,14 +109,14 @@ step The stream below Talrendis
   when level<49.888
   when onquest 88809,88821
   zone Azshara
-  kill 6190 x6 @25.85,61.60 era
+  kill 6190 x4 @25.85,61.60 era
   tip Pass east of the satyrs and follow the stream toward Eldarath. Stay south of the furbolgs.
 
 step The south bank on the way to Eldarath
   when level<49.888
   when onquest 88809,88821
   zone Azshara
-  kill 6193 x6 @27.68,59.79 era
+  kill 6193 x5 @27.68,59.79 era
   tip Head east to the south side of the ruins. Watch for runners.
 
 step Warriors before the broken wall

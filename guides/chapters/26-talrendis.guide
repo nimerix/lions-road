@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/talrendis
 title Talrendis Point and the Isle of Dread
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 7
+version 8
 faction Alliance
 levels 45-47
 zone Ironforge
@@ -415,7 +415,7 @@ step The path to the island cave
   when onquest 2870
   when !complete 2870
   when level>=45
-  when level<45.92
+  when level<45.78
   zone Feralas
   kill 5334 x4 @24.40,62.77 era
   kill 5336 x4 @24.87,63.44 era
@@ -425,9 +425,9 @@ step The shore of the Isle of Dread
   when level>=45
   when onquest 2870
   when !complete 2870
-  when level<45.99
+  when level<45.78
   zone Feralas
-  kill 5334 x4 @26.57,65.14 era
+  kill 5334 x3 @26.57,65.14 era
   kill 5333 x4 @25.72,66.40 era
   tip Take the casters from the shore. Pull back toward the water so runners cannot bring the next pack.
 
@@ -435,20 +435,20 @@ step The path through the naga
   when level>=45
   when onquest 2870
   when !complete 2870
-  when level<46.07
+  when level<45.78
   zone Feralas
-  kill 5333 x6 @27.93,69.90 era
-  kill 5336 x5 @28.12,69.48 era
+  kill 5333 x4 @27.93,69.90 era
+  kill 5336 x4 @28.12,69.48 era
   tip Work toward the cave. Clear the tunnel in short pulls. Leave before the entrance fills back in.
 
 step The last bend before Shalzaru
   when onquest 2870
   when !complete 2870
   when level>=45
-  when level<46.04
+  when level<45.78
   zone Feralas
   kill 5333 x4 @27.18,70.38 era
-  kill 5336 x4 @26.84,69.54 era
+  kill 5336 x3 @26.84,69.54 era
   tip Stop before the chamber. Pull the guards back into the bend and interrupt the casters. If the passage has filled up, leave by the same route.
 
 step The chamber at the end of the tunnel

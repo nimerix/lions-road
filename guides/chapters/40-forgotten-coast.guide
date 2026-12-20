@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/forgotten-coast
 title The Forgotten Coast and the missing courier
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 2
+version 3
 faction Alliance
 levels 46-48
 zone The Barrens
@@ -45,7 +45,7 @@ step Commander Truesong on the western shore
 
 step The short way past Shadowsong
   when onquest 88807
-  when level<47.46
+  when level<47.02
   zone Azshara
   kill 6116 x5 @17.89,68.85 era
   kill 6117 x4 @17.11,66.61 era
@@ -53,7 +53,7 @@ step The short way past Shadowsong
 
 step The approach around the satyr camp
   when onquest 88807
-  when level<47.41
+  when level<47.02
   zone Azshara
   kill 6125 x5 @21.30,60.44 era
   kill 6126 x4 @20.27,62.23 era
@@ -61,15 +61,15 @@ step The approach around the satyr camp
 
 step The north edge of Haldarr
   when onquest 88807
-  when level<47.44
+  when level<47.02
   zone Azshara
-  kill 6127 x6 @20.16,60.57 era
-  kill 6125 x3 @20.40,63.69 era
+  kill 6127 x4 @20.16,60.57 era
+  kill 6125 x2 @20.40,63.69 era
   tip Pull the casters around the trees and leave by the eastern slope.
 
 step Mosshoof runners west of the camp
   when onquest 88807
-  when level<47.49
+  when level<47.02
   zone Azshara
   kill 8759 x6 @22.10,64.14 era
   tip Work across the lower slope, keeping clear of the satyrs.
@@ -92,7 +92,7 @@ step Screamers on the lower bank
 
 step The bank below Eldarath
   when onquest 88807
-  when level<47.51
+  when level<47.19
   zone Azshara
   kill 6190 x5 @28.54,52.84 era
   kill 6193 x3 @29.76,52.96 era
@@ -100,14 +100,14 @@ step The bank below Eldarath
 
 step Timberwebs on the way out
   when onquest 88807
-  when level<47.51
+  when level<47.19
   zone Azshara
   kill 8762 x5 @24.38,49.83 era
   tip Take the western path above the shore. Watch for the next spider before you pull.
 
 step The southern end of the bank
   when onquest 88807
-  when level<47.54
+  when level<47.19
   zone Azshara
   kill 6190 x4 @25.85,61.60 era
   kill 6193 x3 @23.76,60.01 era

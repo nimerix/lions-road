@@ -4,7 +4,7 @@ levels 43-46
 zone Tanaris
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 8
+version 9
 next lions-road/alliance/human-solo/searing-gorge
 
 step Back to Thalanaar
@@ -304,7 +304,7 @@ step Bears above the dock
 step Through the pass to Feral Scar Vale
   when complete 3520
   when level>=44
-  when level<45.08
+  when level<45.12
   zone Feralas
   kill 5287 x6 @51.53,47.27 era
   tip Stay inland after the screechers. Separate the howlers on the path and stop at the fork.
@@ -785,7 +785,7 @@ step Below the bunker on the way home
   when level>=44
   when onquest 3661
   when !complete 3661
-  when level<45.29
+  when level<45.12
   zone The Hinterlands
   kill 2928 x8 @40.11,46.28 era
   kill 2924 x8 @36.78,51.66 era
@@ -795,16 +795,17 @@ step The clearing just below the lodge
   when onquest 3661
   when !complete 3661
   when onquest 49
-  when level<45.22
+  when level<45.12
   zone The Hinterlands
-  kill 2927 x7 @26.28,54.29 era
+  kill 2927 x7 @26.28,54.29 era either
+  collect 10819 x15 quest 3661.1 either
   tip Collect the last feathers below the lodge. Stop at the road to Rhapsody.
 
 step The bend toward Aerie Peak
   when onquest 49
   when onquest 3661
   when !complete 3661
-  when level<45.23
+  when level<45.12
   zone The Hinterlands
   kill 2924 x6 @24.70,51.08 era
   tip Take the wolves between the lodge and the road. Head straight to Rhapsody when you reach the path.
