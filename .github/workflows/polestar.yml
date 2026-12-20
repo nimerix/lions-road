@@ -41,6 +41,11 @@ jobs:
           git fetch --no-tags --depth=1 origin "+refs/tags/$GITHUB_REF_NAME:refs/tags/$GITHUB_REF_NAME"
           git for-each-ref --format='%(if:equals=tag)%(objecttype)%(then)%(contents:subject)%0a%0a%(contents:body)%(end)' "refs/tags/$GITHUB_REF_NAME" | head -c 5000 > "$RUNNER_TEMP/notes.txt"
 
+      # Studio lacks some Forever flight paths, quest objectives and race
+      # restrictions. Keep the full tracking in the CurseForge addon.
+      - name: Prepare the guides for Studio
+        run: git apply --whitespace=error .github/studio.patch
+
       - name: Zip the guide folder
         working-directory: ${{ env.GUIDE_DIR }}
         run: |
@@ -68,9 +73,17 @@ jobs:
           for i in $(seq 60); do
             build=$(curl --fail-with-body --silent --show-error --retry 6 --retry-delay 10 -H "Authorization: Bearer $POLESTAR_TOKEN" "$POLESTAR_URL/${GITHUB_REF_NAME#v}")
             case "$(jq -r .status <<<"$build")" in
-              ready) echo "Built. It is published once its malware scan is clean (and a moderator has reviewed a first version)."; exit 0 ;;
+              ready)
+                jq -e '(.diagnostics // []) | length == 0' <<<"$build" >/dev/null || {
+                  jq -r '.diagnostics[] | [.severity, .file, .line, .message] | @tsv' <<<"$build"
+                  exit 1
+                }
+                echo "Built with zero diagnostics. Publication requires a clean scan and first-release approval."
+                exit 0
+                ;;
               failed) jq . <<<"$build"; exit 1 ;;
             esac
             sleep 10
           done
-          echo "::notice::Still building after 10 minutes: see the guide's Versions tab in the studio."
+          echo "Build did not finish in ten minutes. Check the version in Studio."
+          exit 1

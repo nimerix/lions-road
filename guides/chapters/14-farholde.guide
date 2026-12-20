@@ -4,7 +4,7 @@ levels 36-39
 zone Redridge Mountains
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 12
+version 13
 next lions-road/alliance/human-solo/gurubashi
 
 step Before the pass to Farholde
@@ -419,7 +419,7 @@ step The rise south of the machine
 step Sleebo's machine
   when onquest 96067
   zone Riverglades
-  kill 263369 quest 96067.1 @68.25,48.68 live
+  kill 263369 quest 96067 @68.25,48.68 live
   turnin 96067
 
 step The fork north of Sleebo’s machine

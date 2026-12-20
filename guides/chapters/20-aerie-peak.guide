@@ -4,7 +4,7 @@ levels 41-44
 zone Loch Modan
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 14
+version 15
 next lions-road/alliance/human-solo/feralas
 
 step The report from Agmond’s End
@@ -854,7 +854,7 @@ step The missing trunk
 step The stolen trunk outside the bay
   when onquest 95322
   zone Stranglethorn Vale
-  interact 639870 quest 95322.1 @29.85,71.00 era
+  interact 639870 "Bloodsail Trunk" quest 95322.1 @29.85,71.00 era
   tip Look among the tents as you leave town. Skip the trunk if the mercenaries are packed together.
 
 step The trunk for Ruzzgot

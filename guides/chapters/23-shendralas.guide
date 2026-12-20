@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/shendralas
 title Desolace and the pylons of Shen'dralas
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 11
+version 12
 faction Alliance
 levels 40-43
 zone Tanaris
@@ -297,7 +297,7 @@ step The temple pylon
 step Liranne on the way to the overlook
   when onquest 92914
   when has 259461
-  accept 93568
+  accept 93568 item 259461
   turnin 93568
 
 step Evenshade's Overlook
@@ -325,7 +325,7 @@ step The recovered fragments
 
 step Mordent's lost journal
   when has 260347
-  accept 93644
+  accept 93644 item 260347
 
 step The journal at Evenshade's Overlook
   when onquest 93644
@@ -369,7 +369,7 @@ step Liranne on the way back to the temple
   when onquest 93394
   when !turnedin 93568
   when has 259461
-  accept 93568
+  accept 93568 item 259461
   turnin 93568
 
 step The magister in the temple
@@ -417,7 +417,7 @@ step The guardian's heart at the western pylon
 step A collar from the prowlers
   when !turnedin 93568
   when has 259461
-  accept 93568
+  accept 93568 item 259461
 
 step Liranne on the temple grounds
   when onquest 93568

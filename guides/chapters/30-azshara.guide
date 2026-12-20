@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/azshara
 title Ravencrest and the island landing pad
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 9
+version 10
 faction Alliance
 levels 53-55
 zone The Barrens
@@ -116,7 +116,7 @@ step Battlemasters before the bridge
   when level>=53
   when onquest 88812
   zone Azshara
-  kill 7885 x5 quest 88812 @65.74,76.95 era upto 2
+  kill 7885 x5 quest 88812.1 @65.74,76.95 era upto 2
   tip Clear the first stone from the approach. Enchantresses can be 55. Pull casters back behind the rocks.
 
 step The first power stone
@@ -133,8 +133,8 @@ step The far end of the bridge
   when level>=53
   when onquest 88812
   zone Azshara
-  kill 7885 x5 quest 88812 @69.18,83.46 era
-  kill 7886 x5 quest 88812 @69.82,84.39 era upto 3
+  kill 7885 x5 quest 88812.1 @69.18,83.46 era
+  kill 7886 x5 quest 88812.2 @69.82,84.39 era upto 3
   tip Use the near edge as a retreat. There are more naga up on the monument, so do not wait here for respawns.
 
 step The third stone on the upper terrace
@@ -142,8 +142,8 @@ step The third stone on the upper terrace
   when onquest 88812
   zone Azshara
   use 238449 quest 88812.5 @66.00,91.00
-  kill 7886 x5 quest 88812 @66.71,90.68 live
-  kill 7885 x5 quest 88812 @66.90,90.39 live
+  kill 7886 x5 quest 88812.2 @66.71,90.68 live
+  kill 7885 x5 quest 88812.1 @66.90,90.39 live
   tip Use the ward near the stone on top. Finish only the missing naga, then look east for the mark.
 
 step The mark in the eastern ruins

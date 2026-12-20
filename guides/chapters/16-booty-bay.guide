@@ -4,7 +4,7 @@ levels 40-42
 zone Stranglethorn Vale
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 13
+version 14
 next lions-road/alliance/human-solo/steamwheedle
 
 step Booty Bay before the riding trip
