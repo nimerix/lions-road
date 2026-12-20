@@ -13004,9 +13004,9 @@ do
 			zoneName = "Un'Goro Crater",
 			next = "lions-road/alliance/human-solo/felwood",
 			author = "Michael Pearce",
-			version = 5,
+			version = 6,
 			names = { ["area:1228"] = "The Shattered Strand", ["area:16"] = "Azshara", ["area:3137"] = "Talrendis Point", ["area:415"] = "Astranaar", ["area:431"] = "Splintertree Post", ["area:541"] = "Marshal's Refuge", ["npc:239831"] = "Saria Fairmoon", ["npc:239939"] = "Lord Sarthiss", ["npc:239942"] = "Lady Sesspira" },
-			written = { ["Check the first shrine south of {npc:239831}."] = "Check the first shrine south of Saria.", ["Follow the north end of the beach up to {npc:239831}."] = "Follow the north end of the beach up to Saria.", ["Follow the shore north to {npc:239831}. Stay off the upper terraces until 50."] = "Follow the shore north to Saria. Stay off the upper terraces until 50.", ["Follow the stream east. Stay below the southern wall of Eldarath and take the shore north to {npc:239831}. Save the ruins for the return trip."] = "Follow the stream east. Stay below the southern wall of Eldarath and take the shore north to Saria. Save the ruins for the return trip.", ["Head west from {npc:239831}. Keep the myrmidons away from the stairs."] = "Head west from Saria. Keep the myrmidons away from the stairs.", ["Relics on the way to {npc:239831}"] = "Relics on the way to Saria", ["The ridge west of {npc:239831}"] = "The ridge west of Saria", ["The slope back to {npc:239831}"] = "The slope back to Saria", ["The staff for {npc:239831}"] = "The staff for Saria", ["The three tablets for {npc:239831}"] = "The three tablets for Saria", ["The waterline on the way to {npc:239831}"] = "The waterline on the way to Saria", ["Work back north below the wall. Pass above the sand to {npc:239831}’s tent."] = "Work back north below the wall. Pass above the sand to Saria’s tent.", ["{npc:239831} above the {area:1228}"] = "Saria above the Shattered Strand" },
+			written = { ["Check the first shrine south of {npc:239831}."] = "Check the first shrine south of Saria.", ["Follow the north end of the beach up to {npc:239831}."] = "Follow the north end of the beach up to Saria.", ["Follow the shore north to {npc:239831}. Stay off the upper terraces until 50."] = "Follow the shore north to Saria. Stay off the upper terraces until 50.", ["Follow the stream east. Stay below the southern wall of Eldarath and take the shore north to {npc:239831}. Save the ruins for the return trip."] = "Follow the stream east. Stay below the southern wall of Eldarath and take the shore north to Saria. Save the ruins for the return trip.", ["Head west from {npc:239831}. Keep the myrmidons away from the stairs."] = "Head west from Saria. Keep the myrmidons away from the stairs.", ["Relics on the way to {npc:239831}"] = "Relics on the way to Saria", ["The beach below {npc:239831}"] = "The beach below Saria", ["The ridge west of {npc:239831}"] = "The ridge west of Saria", ["The slope back to {npc:239831}"] = "The slope back to Saria", ["The staff for {npc:239831}"] = "The staff for Saria", ["The three tablets for {npc:239831}"] = "The three tablets for Saria", ["The waterline on the way to {npc:239831}"] = "The waterline on the way to Saria", ["Work back north below the wall. Pass above the sand to {npc:239831}’s tent."] = "Work back north below the wall. Pass above the sand to Saria’s tent.", ["{npc:239831} above the {area:1228}"] = "Saria above the Shattered Strand" },
 			steps = {
 				{
 					title = "Marshal’s Refuge to {area:3137}",
@@ -13242,6 +13242,14 @@ do
 					},
 				},
 				{
+					title = "The beach below {npc:239831}",
+					note = "Follow the shore southwest. Pull burrowers toward the water and avoid the sirens on the rise.",
+					when = { { k = "level", op = ">=", n = 49 }, { k = "level", op = "<", n = 50 }, { k = "onquest", q = { 88917, 3449 } } },
+					goals = {
+						{ t = "kill", target = "Makrinni Burrower", npc = 247470, count = 5, map = 1447, x = 46.32, y = 44.88, f = "e", spots = { { x = 46.32, y = 44.88, r = 112, n = 8 }, { x = 46.9, y = 42.7, r = 40, n = 4, alt = true }, { x = 48.1, y = 46.3, r = 40, n = 3, alt = true }, { x = 45.3, y = 48.2, r = 58, n = 7, alt = true }, { x = 48.8, y = 44.5, r = 40, n = 4, alt = true }, { x = 47.5, y = 48.3, r = 56, n = 9, alt = true }, { x = 46.7, y = 51.3, r = 65, n = 13, alt = true }, { x = 48.3, y = 53.1, r = 47, n = 5, alt = true }, { x = 44.6, y = 53.3, r = 52, n = 4, alt = true }, { x = 46.6, y = 54.6, r = 43, n = 6, alt = true }, { x = 48, y = 55.1, r = 40, n = 3, alt = true }, { x = 47, y = 57, r = 46, n = 6, alt = true }, { x = 44.1, y = 56.6, r = 46, n = 3, alt = true }, { x = 46.2, y = 59.4, r = 40, n = 4, alt = true }, { x = 48, y = 59.9, r = 40, n = 6, alt = true }, { x = 47.6, y = 61.7, r = 40, n = 1, alt = true }, { x = 45.8, y = 62.6, r = 57, n = 6, alt = true }, { x = 48.2, y = 64.1, r = 61, n = 8, alt = true } }, lvl = 51 },
+					},
+				},
+				{
 					title = "The west ridge with the staff order",
 					note = "Head west from {npc:239831}. Keep the myrmidons away from the stairs.",
 					when = { { k = "level", op = "<", n = 49, frac = 0.98 }, { k = "onquest", q = { 88917 } }, { k = "has", n = 12, item = 280608 } },
@@ -13259,9 +13267,17 @@ do
 					},
 				},
 				{
+					title = "The rocks on the turn toward Eldarath",
+					note = "Take the burrowers around the rocks as you turn west. Stay below the terraces and leave the sirens until 50.",
+					when = { { k = "level", op = ">=", n = 49 }, { k = "level", op = "<", n = 50 }, { k = "onquest", q = { 88917, 3449 } } },
+					goals = {
+						{ t = "kill", target = "Makrinni Burrower", npc = 247470, count = 5, map = 1447, x = 45.27, y = 48.89, f = "e", spots = { { x = 45.27, y = 48.89, r = 82, n = 7 }, { x = 46.7, y = 51.3, r = 65, n = 13, alt = true }, { x = 47.5, y = 48.3, r = 56, n = 9, alt = true }, { x = 44.6, y = 53.3, r = 52, n = 4, alt = true }, { x = 47, y = 44.8, r = 77, n = 8, alt = true }, { x = 48.1, y = 46.3, r = 40, n = 3, alt = true }, { x = 46.6, y = 54.6, r = 43, n = 6, alt = true }, { x = 48.3, y = 53.1, r = 47, n = 5, alt = true }, { x = 46.9, y = 42.7, r = 40, n = 4, alt = true }, { x = 48.8, y = 44.5, r = 40, n = 4, alt = true }, { x = 48, y = 55.1, r = 40, n = 3, alt = true }, { x = 44.1, y = 56.6, r = 46, n = 3, alt = true }, { x = 47, y = 57, r = 46, n = 6, alt = true }, { x = 46.2, y = 59.4, r = 40, n = 4, alt = true }, { x = 48, y = 59.9, r = 40, n = 6, alt = true }, { x = 47.6, y = 61.7, r = 40, n = 1, alt = true }, { x = 45.8, y = 62.6, r = 57, n = 6, alt = true }, { x = 48.2, y = 64.1, r = 61, n = 8, alt = true } }, lvl = 51 },
+					},
+				},
+				{
 					title = "The north approach with the staff order",
 					note = "Keep to the outer wall until 50. Leave {npc:239942} alone for now.",
-					when = { { k = "level", op = "<", n = 49, frac = 0.98 }, { k = "onquest", q = { 88917 } }, { k = "has", n = 12, item = 280608 } },
+					when = { { k = "level", op = "<", n = 50 }, { k = "onquest", q = { 88917 } }, { k = "has", n = 12, item = 280608 } },
 					goals = {
 						{ t = "kill", target = "Spitelash Serpent Guard", npc = 6194, count = 6, map = 1447, x = 40.8, y = 49.16, z = 109.2, f = "e", spots = { { x = 40.8, y = 49.16, z = 109.2, r = 104, n = 8 }, { x = 41, y = 46.3, z = 87.5, r = 42, n = 2, alt = true }, { x = 37.9, y = 49.7, z = 83.4, r = 45, n = 3, alt = true }, { x = 40.9, y = 53.9, z = 107.5, r = 79, n = 7, alt = true }, { x = 37.7, y = 54.4, z = 86, r = 42, n = 1, alt = true }, { x = 36.3, y = 52.2, z = 85.2, r = 69, n = 5, alt = true }, { x = 39.4, y = 58.2, z = 96.7, r = 42, n = 2, alt = true }, { x = 36.1, y = 56.7, z = 82.1, r = 62, n = 4, alt = true }, { x = 39.3, y = 61.4, z = 85.3, r = 42, n = 2, alt = true }, { x = 41.8, y = 61.6, z = 98, r = 42, n = 1, alt = true }, { x = 37, y = 60.5, z = 91, r = 53, n = 4, alt = true }, { x = 40.2, y = 64, z = 87.1, r = 42, n = 1, alt = true }, { x = 44, y = 63.7, z = 103.7, r = 42, n = 1, alt = true } }, lvl = 49 },
 					},
@@ -13277,26 +13293,10 @@ do
 				},
 				{
 					title = "The path to the northern wall",
-					note = "Keep to the grass outside the ruins. Leave the steps to the south for the first rubbing.",
+					note = "Pull the guards onto the grass. Stay clear of {npc:239942} and the sirens. Once you reach 50, take the steps toward the first rubbing.",
 					when = { { k = "level", op = ">=", n = 49 }, { k = "level", op = "<", n = 50, frac = 0.55 }, { k = "onquest", q = { 88917, 3449 } } },
 					goals = {
 						{ t = "kill", target = "Spitelash Serpent Guard", npc = 6194, count = 4, map = 1447, x = 41.58, y = 46.42, z = 87.5, f = "e", spots = { { x = 41.58, y = 46.42, z = 87.5, r = 72, n = 2 }, { x = 41, y = 50, z = 111.5, r = 42, n = 5, alt = true }, { x = 39.8, y = 49.3, z = 88.8, r = 53, n = 3, alt = true }, { x = 37.9, y = 49.7, z = 83.4, r = 45, n = 3, alt = true }, { x = 40.9, y = 53.9, z = 107.5, r = 79, n = 7, alt = true }, { x = 36.3, y = 52.2, z = 85.2, r = 69, n = 5, alt = true }, { x = 37.7, y = 54.4, z = 86, r = 42, n = 1, alt = true }, { x = 39.4, y = 58.2, z = 96.7, r = 42, n = 2, alt = true }, { x = 36.1, y = 56.7, z = 82.1, r = 62, n = 4, alt = true }, { x = 41.8, y = 61.6, z = 98, r = 42, n = 1, alt = true }, { x = 39.3, y = 61.4, z = 85.3, r = 42, n = 2, alt = true }, { x = 37, y = 60.5, z = 91, r = 53, n = 4, alt = true }, { x = 44, y = 63.7, z = 103.7, r = 42, n = 1, alt = true }, { x = 40.2, y = 64, z = 87.1, r = 42, n = 1, alt = true } }, lvl = 49 },
-					},
-				},
-				{
-					title = "Screamers on the outer wall",
-					note = "Follow the outside of the wall west. Stay clear of the furbolgs on the north side.",
-					when = { { k = "level", op = ">=", n = 49 }, { k = "level", op = "<", n = 50, frac = 0.55 }, { k = "onquest", q = { 88917, 3449 } } },
-					goals = {
-						{ t = "kill", target = "Spitelash Screamer", npc = 6193, count = 5, map = 1447, x = 36.59, y = 46.16, z = 135.5, f = "e", spots = { { x = 36.59, y = 46.16, z = 135.5, r = 60, n = 1 }, { x = 38.9, y = 44.7, z = 99.5, r = 58, n = 1, alt = true }, { x = 34.4, y = 49.4, z = 108.9, r = 58, n = 2, alt = true }, { x = 31, y = 52.7, z = 121.7, r = 81, n = 6, alt = true }, { x = 33.1, y = 56.6, z = 139.2, r = 82, n = 3, alt = true }, { x = 33.4, y = 60.5, z = 129.2, r = 58, n = 2, alt = true }, { x = 25.7, y = 50.9, z = 107.7, r = 58, n = 1, alt = true }, { x = 30.6, y = 60.8, z = 112.5, r = 58, n = 2, alt = true }, { x = 26.5, y = 56, z = 103.7, r = 58, n = 3, alt = true }, { x = 27.7, y = 59.8, z = 100.4, r = 58, n = 1, alt = true }, { x = 23.8, y = 60, z = 100.5, r = 58, n = 1, alt = true } }, lvl = 48 },
-					},
-				},
-				{
-					title = "The bend in the outer wall",
-					note = "Pull the warriors to the grass before crossing toward the first rubbing.",
-					when = { { k = "level", op = ">=", n = 49 }, { k = "level", op = "<", n = 50, frac = 0.55 }, { k = "onquest", q = { 88917, 3449 } } },
-					goals = {
-						{ t = "kill", target = "Spitelash Warrior", npc = 6190, count = 5, map = 1447, x = 37.49, y = 45.8, z = 141, f = "e", spots = { { x = 37.49, y = 45.8, z = 141, r = 111, n = 2 }, { x = 33.3, y = 50.4, z = 130.6, r = 62, n = 3, alt = true }, { x = 30.6, y = 54.7, z = 123.2, r = 56, n = 2, alt = true }, { x = 29.3, y = 52.2, z = 109.4, r = 84, n = 4, alt = true }, { x = 33, y = 58.8, z = 138.6, r = 76, n = 5, alt = true }, { x = 35.1, y = 62.1, z = 130.6, r = 56, n = 3, alt = true }, { x = 26.4, y = 50, z = 109.7, r = 56, n = 1, alt = true }, { x = 28.2, y = 57.1, z = 103.9, r = 56, n = 2, alt = true }, { x = 28.9, y = 59.8, z = 99.4, r = 56, n = 1, alt = true }, { x = 25.7, y = 53.8, z = 101.6, r = 62, n = 3, alt = true }, { x = 25.2, y = 60.3, z = 98.3, r = 56, n = 2, alt = true } }, lvl = 47 },
 					},
 				},
 				{
@@ -14162,8 +14162,8 @@ do
 			zoneName = "Searing Gorge",
 			next = "lions-road/alliance/human-solo/gaping-chasm",
 			author = "Michael Pearce",
-			version = 4,
-			names = { ["area:1108"] = "Forgotten Coast", ["area:1446"] = "Thorium Point", ["area:392"] = "Ratchet", ["area:976"] = "Gadgetzan", ["npc:14627"] = "Hansel Heavyhands", ["npc:221373"] = "Enraged Mountain Giant", ["npc:7764"] = "Troyas Moonbreeze", ["npc:7765"] = "Rockbiter", ["npc:7774"] = "Shay Leafrunner", ["npc:7852"] = "Pratt McGrubben", ["object:142185"] = "Flame of Byltan", ["object:144063"] = "Equinex Monolith", ["quest:2942"] = "The Morrow Stone", ["zone:1444"] = "Feralas" },
+			version = 5,
+			names = { ["area:1108"] = "Forgotten Coast", ["area:1446"] = "Thorium Point", ["area:392"] = "Ratchet", ["area:976"] = "Gadgetzan", ["item:9306"] = "Stave of Equinex", ["item:9307"] = "A Sparkling Stone", ["npc:14627"] = "Hansel Heavyhands", ["npc:221373"] = "Enraged Mountain Giant", ["npc:7764"] = "Troyas Moonbreeze", ["npc:7765"] = "Rockbiter", ["npc:7774"] = "Shay Leafrunner", ["npc:7852"] = "Pratt McGrubben", ["object:142185"] = "Flame of Byltan", ["object:144063"] = "Equinex Monolith", ["quest:2942"] = "The Morrow Stone", ["zone:1444"] = "Feralas" },
 			written = { ["Clear the path to the north flame. Pass {npc:7774} for now if you still need to charge the stave."] = "Clear the path to the north flame. Pass Shay for now if you still need to charge the stave.", ["Find {npc:7774} in the northern ruins. Save the escort until after you have the stone."] = "Find Shay in the northern ruins. Save the escort until after you have the stone.", ["From the ferry, head northeast along the road. Stay east of the cliff giants. If {npc:7852} has his hides, bypass the vale and turn north here. Save any livers for Rhapsody."] = "From the ferry, head northeast along the road. Stay east of the cliff giants. If Pratt has his hides, bypass the vale and turn north here. Save any livers for Rhapsody.", ["If you lost {npc:7774}"] = "If you lost Shay", ["Speak to {npc:7774} after clearing the trail south. Take her escort only if the way back is clear."] = "Speak to Shay after clearing the trail south. Take her escort only if the way back is clear.", ["Stand beside the monolith and use {npc:7764}’ Stave with the four essences."] = "Stand beside the monolith and use Troyas’ Stave with the four essences.", ["The bell is in the chest beside {npc:7774}. Take it as soon as she starts walking."] = "The bell is in the chest beside Shay. Take it as soon as she starts walking.", ["The cave for {npc:14627}"] = "The cave for Hansel", ["The flames are in the northern ruins. Energize the stave at the monolith before escorting {npc:7774}."] = "The flames are in the northern ruins. Energize the stave at the monolith before escorting Shay.", ["The golems for {npc:14627}"] = "The golems for Hansel", ["The hides for {npc:7852}"] = "The hides for Pratt", ["The pristine hide for {npc:7852}"] = "The pristine hide for Pratt", ["The spiders for {npc:14627}"] = "The spiders for Hansel", ["The thunderers and harpies reach 50. Check the three reports for {npc:14627} and the hides for {npc:7852} before going north."] = "The thunderers and harpies reach 50. Check the three reports for Hansel and the hides for Pratt before going north.", ["Use the bell whenever {npc:7774} wanders. Let her catch up before moving. Keep to the east side on the return to {npc:7765}."] = "Use the bell whenever Shay wanders. Let her catch up before moving. Keep to the east side on the return to Rockbiter.", ["{npc:7764} and the four flames"] = "Troyas and the four flames", ["{npc:7774} back with {npc:7765}"] = "Shay back with Rockbiter", ["{npc:7774} near the northern wall"] = "Shay near the northern wall", ["{npc:7774}’s bell next to the wall"] = "Shay’s bell next to the wall", ["{npc:7852} and the northern yetis"] = "Pratt and the northern yetis", ["{quest:2942} for {npc:7764}"] = "The Morrow Stone for Troyas" },
 			fresh = { from = "lions-road/alliance/human-solo/greater-lava-spiders", share = 69, xp = 46400, needs = { 2943, 7723, 7724, 7727, 7728, 7729 } },
 			steps = {
@@ -14473,6 +14473,7 @@ do
 				},
 				{
 					title = "The stone inside the monolith",
+					note = "Open the monolith again for {quest:2942}. Check your bags for {item:9307} and the {item:9306} before you leave.",
 					when = { { k = "complete", q = 2879 } },
 					goals = {
 						{ t = "turnin", quest = 2879, title = "The Stave of Equinex", object = 144063, objName = "Equinex Monolith", map = 1444, x = 38.83, y = 13.17, z = 53, f = "e" },
@@ -24243,7 +24244,7 @@ do
 			zoneName = "Azshara",
 			next = "lions-road/alliance/human-solo/frostfire",
 			author = "Michael Pearce",
-			version = 3,
+			version = 4,
 			names = { ["area:1225"] = "Ursolan", ["area:1762"] = "Felpaw Village", ["area:1763"] = "Jaedenar", ["area:1766"] = "Shatter Scar Vale", ["area:1767"] = "Irontree Woods", ["area:1770"] = "Shadow Hold", ["area:1998"] = "Talonbranch Glade", ["area:2246"] = "Frostfire Hot Springs", ["area:2253"] = "Starfall Village", ["area:2255"] = "Everlook", ["area:2479"] = "Emerald Sanctuary", ["area:2480"] = "Jadefire Glen", ["area:2618"] = "Jadefire Run", ["area:3137"] = "Talrendis Point", ["area:331"] = "Ashenvale", ["area:415"] = "Astranaar", ["area:618"] = "Winterspring", ["area:702"] = "Rut'theran Village", ["item:221199"] = "Satyrweed Tincture", ["npc:10648"] = "Xavaric", ["npc:10920"] = "Kelek Skykeeper", ["npc:10924"] = "Ivy Leafrunner", ["npc:11555"] = "Gorn One Eye", ["npc:11556"] = "Salfa", ["npc:11557"] = "Meilosh", ["npc:11558"] = "Kernda", ["npc:15395"] = "Nafien", ["npc:235892"] = "Prince Halanox", ["npc:235903"] = "Ekkal", ["npc:235906"] = "Elder Bramblesnap", ["npc:235909"] = "Furze", ["npc:236573"] = "Gatekeeper Rageroar", ["npc:236770"] = "Korsa", ["npc:237007"] = "Graal", ["npc:7135"] = "Infernal Bodyguard", ["npc:7916"] = "Erelas Ambersky", ["npc:9116"] = "Eridan Bluewind", ["npc:9298"] = "Donova Snowden", ["npc:9462"] = "Chieftain Bloodmaw", ["npc:9528"] = "Arathandris Silversky", ["zone:1444"] = "Feralas", ["zone:1447"] = "Azshara", ["zone:1448"] = "Felwood" },
 			written = { ["A full stack for {npc:9528}"] = "A full stack for Arathandris", ["Check any remaining bear organs for {npc:10920} before the turn."] = "Check any remaining bear organs for Kelek before the turn.", ["Jadefire felbind with {npc:9116}’s orders"] = "Jadefire felbind with Eridan’s orders", ["Krakle’s report for {npc:9298}"] = "Krakle’s report for Donova", ["Loot any wolves for {npc:10920}. Turn toward the sanctuary."] = "Loot any wolves for Kelek. Turn toward the sanctuary.", ["Loot the satyr you just killed. If the flute is missing, skip this step and finish {npc:9116}’s order. Do not wait for a respawn."] = "Loot the satyr you just killed. If the flute is missing, skip this step and finish Eridan’s order. Do not wait for a respawn.", ["Speak to {npc:9116} again after she finishes. Keep the flute for Arei."] = "Speak to Eridan again after she finishes. Keep the flute for Arei.", ["Step into the shallow water inside the temple. Use {npc:9116}’s Vial and check for the filled vial."] = "Step into the shallow water inside the temple. Use Eridan’s Vial and check for the filled vial.", ["Take the west road toward {area:1767}. Loot the wolves for {npc:10920} and check for shards."] = "Take the west road toward Irontree Woods. Loot the wolves for Kelek and check for shards.", ["The blessed water for {npc:9116}"] = "The blessed water for Eridan", ["The flute and felbind for {npc:9116}"] = "The flute and felbind for Eridan", ["The last of {npc:9116}’s satyrs"] = "The last of Eridan’s satyrs", ["{npc:10648}’s defeat for {npc:9116}"] = "Xavaric’s defeat for Eridan", ["{npc:10920}’s last organs"] = "Kelek’s last organs", ["{npc:7916} at Rut’theran Village"] = "Erelas at Rut’theran Village", ["{npc:9116}’s purified flute"] = "Eridan’s purified flute" },
 			fresh = { from = "lions-road/alliance/human-solo/thalassian-camp", share = 34, xp = 110110, needs = { 86746, 5156, 4906, 3908, 4101, 980 } },
@@ -24682,6 +24683,13 @@ do
 					goals = {
 						{ t = "turnin", quest = 939, title = "Flute of Xavaric", npc = 9116, npcName = "Eridan Bluewind", map = 1448, x = 51.35, y = 81.51, z = 254.6, f = "e" },
 						{ t = "accept", quest = 4441, title = "Felbound Ancients", npc = 9116, npcName = "Eridan Bluewind", minLevel = 49, qlvl = 54, pre = { 939 }, preTitles = { [939] = "Flute of Xavaric" }, map = 1448, x = 51.35, y = 81.51, z = 254.6, f = "e" },
+					},
+				},
+				{
+					title = "If the last felbind did not drop",
+					when = { { k = "onquest", q = { 939 } }, { k = "complete", neg = true, q = 939 }, { k = "has", neg = true, n = 5, item = 11674 } },
+					goals = {
+						{ t = "abandon", quest = 939, title = "Flute of Xavaric", note = "Leave the remaining felbind. Do not go back for more satyrs." },
 					},
 				},
 				{

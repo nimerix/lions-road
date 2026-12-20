@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/eldarath
 title The Shattered Strand and Eldarath
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 5
+version 6
 faction Alliance
 levels 49-51
 zone Un'Goro Crater
@@ -220,6 +220,14 @@ step Saria above the Shattered Strand
   accept 88917
   tip Take the job for the staff. You need Lady Sesspira’s key before you can open her hoard.
 
+step The beach below Saria
+  when level>=49
+  when level<50
+  when onquest 88917,3449
+  zone Azshara
+  kill 247470 x5 @46.32,44.88 era
+  tip Follow the shore southwest. Pull burrowers toward the water and avoid the sirens on the rise.
+
 step The west ridge with the staff order
   when level<49.98
   when onquest 88917
@@ -237,8 +245,16 @@ step The ridge west of Saria
   collect 280608 x12 anywhere either
   tip Look for the last relics above the shore. Stop at the edge of the ruins.
 
+step The rocks on the turn toward Eldarath
+  when level>=49
+  when level<50
+  when onquest 88917,3449
+  zone Azshara
+  kill 247470 x5 @45.27,48.89 era
+  tip Take the burrowers around the rocks as you turn west. Stay below the terraces and leave the sirens until 50.
+
 step The north approach with the staff order
-  when level<49.98
+  when level<50
   when onquest 88917
   when has 280608 x12
   zone Azshara
@@ -260,23 +276,7 @@ step The path to the northern wall
   when onquest 88917,3449
   zone Azshara
   kill 6194 x4 @41.58,46.42 era
-  tip Keep to the grass outside the ruins. Leave the steps to the south for the first rubbing.
-
-step Screamers on the outer wall
-  when level>=49
-  when level<50.55
-  when onquest 88917,3449
-  zone Azshara
-  kill 6193 x5 @36.59,46.16 era
-  tip Follow the outside of the wall west. Stay clear of the furbolgs on the north side.
-
-step The bend in the outer wall
-  when level>=49
-  when level<50.55
-  when onquest 88917,3449
-  zone Azshara
-  kill 6190 x5 @37.49,45.80 era
-  tip Pull the warriors to the grass before crossing toward the first rubbing.
+  tip Pull the guards onto the grass. Stay clear of Lady Sesspira and the sirens. Once you reach 50, take the steps toward the first rubbing.
 
 step Before entering Eldarath
   label stones

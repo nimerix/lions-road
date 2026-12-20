@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/jaedenar
 title Jadefire Run and the Timbermaw passage
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 3
+version 4
 faction Alliance
 levels 53-55
 zone Azshara
@@ -414,6 +414,13 @@ step The flute and felbind for Eridan
   zone Felwood
   turnin 939
   accept 4441
+
+step If the last felbind did not drop
+  when onquest 939
+  when !complete 939
+  when !has 11674 x5
+  zone Felwood
+  abandon 939 -- Leave the remaining felbind. Do not go back for more satyrs.
 
 step Ivy Leafrunner at Emerald Sanctuary
   when level>=53

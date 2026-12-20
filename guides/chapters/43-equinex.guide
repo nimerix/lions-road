@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/equinex
 title Rockbiter and the Equinex Monolith
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 4
+version 5
 faction Alliance
 levels 47-49
 zone Searing Gorge
@@ -285,6 +285,7 @@ step The stone inside the monolith
   zone Feralas
   turnin 2879
   accept 2942
+  tip Open the monolith again for The Morrow Stone. Check your bags for A Sparkling Stone and the Stave of Equinex before you leave.
 
 step Shay near the northern wall
   when onquest 2844
