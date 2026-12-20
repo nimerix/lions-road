@@ -4,7 +4,7 @@ levels 43-46
 zone Tanaris
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 7
+version 8
 next lions-road/alliance/human-solo/searing-gorge
 
 step Back to Thalanaar
@@ -101,14 +101,6 @@ step The road west through the trees
   collect 6259 x3 quest 1452.3 npc 5260 @57.86,55.52 era
   collect 6258 x3 quest 1452.2 npc 5268 @58.01,55.80 era
 
-step The bear trail to the ruins
-  when !turnedin 2982
-  when level>=44.55
-  when level<44.57
-  zone Feralas
-  level 44.57 grind 5272
-  tip Keep below the path to Kindal. Loot the bears before turning south for the ruins, then leave even if you need more livers.
-
 step Bears south of the pass
   when !turnedin 2982
   when level<44.84
@@ -133,16 +125,6 @@ step The first two groups of ogres
   kill 5240 x8 quest 2982.1 @61.10,56.51 era
   tip Start on the northern edge. Pull the brutes out first and break line of sight to bring the warlocks away from the huts.
 
-step The western side of the vale
-  when !turnedin 2982
-  when level>=44.59
-  when level<44.61
-  when onquest 1452
-  when !has 6259 x3
-  zone Feralas
-  level 44.61 grind 5260
-  tip Finish the sweep for Groddoc livers as you turn west. Leave at the end of the vale.
-
 step Apes below Feral Scar Vale
   when !turnedin 2982
   when level<44.88
@@ -151,14 +133,6 @@ step Apes below Feral Scar Vale
   zone Feralas
   kill 5260 x10 @57.53,54.33 era
   tip Finish the sweep for Groddoc livers as you turn west. Leave at the end of the vale.
-
-step The fork at the foot of the vale
-  when level>=43.93
-  when level<43.97
-  when onquest 2982
-  zone Feralas
-  level 43.97 grind 5260
-  tip Clear the path to the ferry. Leave the livers behind if the trail is empty.
 
 step The crossing to Feathermoon
   when !turnedin 2982
@@ -378,15 +352,6 @@ step Livers on the east road
   along until hill
   collect 6259 x3 quest 1452.3 npc 5260 @56.87,54.49 era
   collect 6258 x3 quest 1452.2 npc 5268 @58.01,55.80 era
-
-step Livers before the pen
-  when onquest 1452
-  when !complete 1452
-  when level>=44.84
-  when level<44.86
-  zone Feralas
-  level 44.86 grind 5268
-  tip Take apes along the north edge of the vale, then bears on the path to Kindal. Stop at the hill even if you are missing livers.
 
 step The path east of the cave
   when onquest 1452
@@ -760,15 +725,6 @@ step The cage by the second village
   interact 144068 quest 2988.3 @31.99,57.31 era
   tip Work in from the west and pull the trolls away from the huts. Leave the cage if Zul'arek is there or the patrols overlap.
 
-step The grass above the trolls
-  when level>=44.97
-  when level<44.99
-  when onquest 3661
-  when !complete 3661
-  zone The Hinterlands
-  level 44.99 grind 2928
-  tip Take the feathers along the outer edge of the woods. Avoid the troll huts. Keep riding east if the trail is clear.
-
 step The trees between the villages
   when level<45.26
   when onquest 3661
@@ -835,16 +791,6 @@ step Below the bunker on the way home
   kill 2924 x8 @36.78,51.66 era
   tip Clear the northern edge once for loose feathers. Head west to Rhapsody at the end of the wood.
 
-step The clearing just below the lodge on the way out
-  when onquest 3661
-  when !complete 3661
-  when onquest 49
-  when level>=44.93
-  when level<44.96
-  zone The Hinterlands
-  level 44.96 grind 2927
-  tip Collect the last feathers below the lodge. Stop at the road to Rhapsody.
-
 step The clearing just below the lodge
   when onquest 3661
   when !complete 3661
@@ -853,16 +799,6 @@ step The clearing just below the lodge
   zone The Hinterlands
   kill 2927 x7 @26.28,54.29 era
   tip Collect the last feathers below the lodge. Stop at the road to Rhapsody.
-
-step The bend toward Aerie Peak on the way out
-  when onquest 49
-  when onquest 3661
-  when !complete 3661
-  when level>=44.94
-  when level<44.96
-  zone The Hinterlands
-  level 44.96 grind 2924
-  tip Take the wolves between the lodge and the road. Head straight to Rhapsody when you reach the path.
 
 step The bend toward Aerie Peak
   when onquest 49
@@ -936,15 +872,6 @@ step The cages for Talonaxe
   when complete 2988
   zone The Hinterlands
   turnin 2988 @9.75,44.47 era
-
-step The hillside before the flight on the way out
-  when !onquest 49
-  when !onquest 1469
-  when level>=44.98
-  when level<45
-  zone The Hinterlands
-  level 45 grind 2927
-  tip If you are still short, check the slope below the lodge for feathers before flying on.
 
 step Brohann on the way to Westfall
   label westbound

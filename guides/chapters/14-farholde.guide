@@ -4,13 +4,13 @@ levels 36-39
 zone Redridge Mountains
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 9
+version 10
 next lions-road/alliance/human-solo/gurubashi
 
 step Before the pass to Farholde
   zone Redridge Mountains
   level 36
-  tip The first stops are the farm and Southern Watch. Save the den and the belfry until 37.
+  tip The first stops are the farm and Southern Watch. Save the belfry and the den until 37. Start with the farm and Southern Watch.
 
 step The northern Redridge pass
   goto 46.74,14.82 "Pass to the Riverglades"
@@ -23,6 +23,13 @@ step Southern Watch
   turnin 95147
   accept 95148
 
+step The east road to Farholde
+  when level<37.0
+  when onquest 95148
+  zone Riverglades
+  kill 258331 x4 @42.85,76.63 live
+  tip Follow the road east to Farholde. Leave the river and the murlocs until you have Benjy’s orders.
+
 step Farholde Keep
   getfp "Farholde Keep" @60.62,81.51 map 2548 live
   accept 95943
@@ -30,14 +37,6 @@ step Farholde Keep
   turnin 95148
   accept 94613
   accept 95330
-
-step The pasture on the way to Wheeler
-  when level>=36.38
-  when level<36.42
-  when onquest 94613
-  zone Riverglades
-  level 36.42 grind 258331
-  tip Clear a path west to the grange through the young paletusks. Keep the river on your right.
 
 step Nials's report from Arathi
   when onquest 95315
@@ -49,6 +48,21 @@ step The shipment from the swamp
   zone Riverglades
   turnin 94929
 
+step The pasture below the keep
+  when level>=36
+  when level<37.16
+  when onquest 94613
+  zone Riverglades
+  kill 258331 x4 @57.89,78.22 live
+  tip Walk west across the field toward Wheeler. Stay north of the river.
+
+step The field behind Benjy’s farm
+  when level<37.0
+  when onquest 94613
+  zone Riverglades
+  kill 258331 x4 @56.93,74.73 live
+  tip Check the hay bales by the stables as you approach Benjy. Keep clear of the riverbank.
+
 step Wheeler's Grange
   turnin 94613
   accept 94614
@@ -56,8 +70,15 @@ step Wheeler's Grange
   collect 268536 x3 quest 95156.1 @54.80,75.35 live
   collect 267223 quest 94615.1 @54.53,78.08 live -- Inspect the track beside the stables.
   turnin 94615
-
   accept 94618
+
+step The field north of the stables
+  when level>=36
+  when level<37.16
+  when onquest 94618
+  zone Riverglades
+  kill 259263 x3 @56.30,72.76 live
+  tip Check the brush beside the farm for prowlers. Clear the path before leading the horse back.
 
 step The lost horse north of the grange
   when onquest 94618
@@ -69,14 +90,6 @@ step Escort back to the stables
   when onquest 94992
   complete 94992 @54.53,78.08 live -- Stay with the horse until it reaches the grange.
   turnin 94992
-
-step The river side of the stables
-  when level>=36.46
-  when level<36.50
-  when onquest 94614
-  zone Riverglades
-  level 36.50 grind 259267
-  tip Take lone coyotes along the pasture fence on your way north. Leave the den for later.
 
 step Mudfins along the river
   along until mudfin
@@ -109,6 +122,13 @@ step Through the pasture to Robbie
   along until pasture
   collect 266156 x4 quest 94842.2 @45.50,80.15 live
 
+step The trail down from the lumber camp
+  when level<37.0
+  when onquest 94614
+  zone Riverglades
+  kill 258922 x4 @45.99,72.84 live
+  tip Follow the trail south to the river. Pull the crocolisks up the slope, away from the murlocs.
+
 step Robbie and Eleanor Holmsby
   tip Check the river for Ghostmaw and Mad Marrius before crossing.
   accept 94923
@@ -119,15 +139,7 @@ step Mudfin riverbank
   collect 266884 quest 94923.1 @49.28,78.65 map 2548 live
   kill 258574 x8 quest 94614.1 @52.36,78.91 live
   kill 258573 x8 quest 94614.2 @48.34,75.71 live
-  tip Loot both kinds of Mudfin for the hat. Leave the water if Ghostmaw or Mad Marrius approaches.
-
-step The shore on the way back to Robbie
-  when level>=36.54
-  when level<36.58
-  when onquest 94923
-  zone Riverglades
-  level 36.58 grind 258573
-  tip Clear the oracles around Robbie's clam shell. Stay on the bank if Ghostmaw or Mad Marrius is in the water.
+  tip Open the Hollow Clam Shell for Robbie’s hat. The Mudfins count for Benjy. Leave the water if Ghostmaw or Mad Marrius approaches.
 
 step Mudfin heads at the crossing
   when onquest 94842
@@ -150,17 +162,26 @@ step Finish in the pasture on the way back to Robbie
 step Robbie's hat
   turnin 94923
 
+step Out of the Holmsby pasture
+  when level>=36
+  when level<37.16
+  when onquest 94999
+  zone Riverglades
+  kill 258331 x4 @41.59,79.29 live
+  tip Follow the fence west. Keep Robbie’s farm behind you as you head to Southern Watch.
+
 step Southern Watch
   turnin 94999
   accept 94678
 
-step Scouts on the rise
-  when level>=36.61
-  when level<36.65
+step Scouts at the edge of the sawmill
+  when level>=36
+  when level<37.16
+  when onquest 94931
   when onquest 94678
   zone Riverglades
-  level 36.65 grind 255774
-  tip Pull the scouts off the approach to the gnoll camps. Work toward the first saw blades.
+  kill 255774 x4 @21.52,68.54 live
+  tip Clear the scouts around the stolen tools. Look for saw blades while working through the gnolls. Keep away from Snargl.
 
 step Bristle Hills
   kill 255770 x8 quest 94678.1
@@ -168,16 +189,16 @@ step Bristle Hills
   kill 255769 x6 quest 94678.3
   collect 266897 x8 quest 94931.1 @21.59,65.08 live
 
-step South from the saw blades
-  when level>=36.71
-  when level<36.74
-  when onquest 94678
-  zone Riverglades
-  level 36.74 grind 255772
-  tip Follow the southern edge back from the saw blades. Take the trappers between you and Southern Watch.
-
 step Southern Watch
   turnin 94678
+
+step The way back to Turner
+  when level>=36
+  when level<37.16
+  when complete 94931
+  zone Riverglades
+  kill 270664 x4 @37.26,68.35 live
+  tip Take the path north past the spiders. Keep the woodworkers between you and the road.
 
 step The lumber camp
   turnin 94931
@@ -203,6 +224,14 @@ step Sleebo on the east side of the marsh
   accept 96063
   tip Stay below Terral's Watch. Approach Sleebo from the south along the open flats. Keep clear of the cat packs and Rog'mar.
 
+step The path from Sleebo to the carcass
+  when level<37.0
+  when onquest 96063
+  when !turnedin 95983
+  zone Riverglades
+  kill 263343 x4 @62.18,58.82 live
+  tip Follow the marsh southwest. Check the ground beside the buzzards for the picked carcass. Keep east of the cats.
+
 step The carcass by Terral's Watch
   zone Riverglades
   accept 95983
@@ -216,6 +245,22 @@ step Tallstriders on the east side of the watch
   zone Riverglades
   collect 271778 quest 95984.1 npc 263348 @65.22,64.24 live
   tip Keep to the east side. Avoid the poachers and hunting cats west of the watch.
+
+step The marsh below the watch
+  when level>=36
+  when level<37.16
+  when onquest 96063
+  zone Riverglades
+  kill 263343 x4 @65.78,64.69 live
+  tip Check the ground around the buzzards for gas vents. Stay east of the hunting cats.
+
+step The east edge of the vents
+  when level<37.0
+  when onquest 96063
+  when !complete 96063
+  zone Riverglades
+  kill 263307 x4 @63.10,61.01 live
+  tip Check for vipers just east of the vents. Take the open route toward the watch.
 
 step Vents between the watch and Sleebo
   when onquest 96063
@@ -231,7 +276,8 @@ step The strider for Cornelius
   when complete 95984
   turnin 95984
 
-step Sleebo on the way north
+step Sleebo if you still need the marsh report
+  when level<36.90
   when complete 96063
   zone Riverglades
   turnin 96063
@@ -242,17 +288,34 @@ step Benjy with the river report
   zone Riverglades
   turnin 94614
 
+step Benjy before heading inside the keep
+  when turnedin 94615
+  zone Riverglades
+  when !turnedin 94617
+  when !onquest 94617
+  accept 94617
+  tip Take the job now. Head to the keep first and approach the den from the chapel side at 37.
+
 step Back to Ember with the hay
   when complete 95156
   zone Riverglades
   turnin 95156
+
+step Sharpening stones already in your bags
+  when turnedin 95156
+  when !turnedin 95184
+  when has 7964 x8
+  zone Riverglades
+  accept 95184
+  turnin 95184
+  tip Hand in eight Solid Sharpening Stones only if you can spare them. Skip to keep the stones.
 
 step The foreman's report at Farholde
   when complete 95943
   zone Riverglades
   turnin 95943
 
-step Before the den
+step Before the cathedral and den
   when level<37
   zone Riverglades
   level 37
@@ -264,7 +327,7 @@ step Inside Farholde Cathedral
 
 step The belfry
   kill 262037 x5 quest 95603.1
-  tip Pull the bats one at a time from the stairs.
+  tip Pull the bats one at a time from the stairs. Buy five Holy Candles from Marla Bell for Sister Rowland’s next request.
   turnin 95603
   accept 95613
 
@@ -278,10 +341,14 @@ step Farholde cemetery
   use 269997 quest 95615.1 @61.91,83.74 live -- Light three graves in the chapel yard.
   turnin 95615
 
-step Benjy before the coyote den
-  when turnedin 94615
+step The mouth of Sootfur’s den
+  when level<37.36
+  when level>=37
+  when onquest 94617
+  when !complete 94617
   zone Riverglades
-  accept 94617
+  kill 259267 x5 @53.72,85.37 live
+  tip Pull the coyotes out first. Leave the den if the pack closes up again.
 
 step The coyote den
   when onquest 94617
@@ -318,6 +385,12 @@ step Cornelius and the trainees
   zone Riverglades
   accept 95064
   accept 95426
+
+step Sleebo on the way north
+  when complete 96063
+  zone Riverglades
+  turnin 96063
+  accept 96067
 
 step Sleebo's machine
   when onquest 96067

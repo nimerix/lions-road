@@ -4,7 +4,7 @@ levels 42-44
 zone Tanaris
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 10
+version 11
 next lions-road/alliance/human-solo/lost-rigger
 
 step Jhordy at the east gate
@@ -26,14 +26,6 @@ step Rocs below the northern wells
   zone Tanaris
   along until refuse
   collect 6257 x3 quest 1452.1 npc 5428 @56.09,25.38 era
-
-step From the wells back to town
-  when onquest 97536
-  when level>=42.89
-  when level<42.91
-  zone Tanaris
-  level 42.91 grind 5425
-  tip Use the crate as you ride past the scorpids. Check rocs for gizzards if you have Rhapsody’s order. Stop at the first well.
 
 step Sand between the east gate and the wells
   when onquest 97536
@@ -162,13 +154,6 @@ step Ironfur bears on the way to the pen
   along until kindal
   collect 6258 x3 quest 1452.2 npc 5268 @70.39,42.71 era
 
-step Livers on the path to Kindal
-  when level>=43.07
-  when level<43.09
-  zone Feralas
-  level 43.09 grind 5268
-  tip Loot bears as you ride west along the slope. Do not double back for livers. Leave any remaining bears when you reach the path to Kindal.
-
 step Bears along the slope above the Horde camp
   when level<43.24
   zone Feralas
@@ -239,13 +224,6 @@ step The road west through the trees
   along until ferry
   collect 6259 x3 quest 1452.3 npc 5260 @57.86,55.52 era
   collect 6258 x3 quest 1452.2 npc 5268 @58.01,55.80 era
-
-step The downhill path to the ferry
-  when level>=43.25
-  when level<43.27
-  zone Feralas
-  level 43.27 grind 5260
-  tip Follow the road west through the apes. Check for livers if you have the order. Stay out of the hills. Leave when you reach Feral Scar Vale.
 
 step The northern pass toward the ferry
   when level>=42
@@ -355,15 +333,6 @@ step Yetis outside the cave
   collect 8973 x10 quest 2821.1 npc 5292 @55.55,56.47 era
   tip Hunt the yetis in the open at the mouth of the vale. Avoid the enraged ones farther west. Leave if the cave starts to refill.
 
-step The road out of Feral Scar Vale
-  when level>=43.32
-  when level<43.35
-  when complete 2821
-  when onquest 2982
-  zone Feralas
-  level 43.35 grind 5292
-  tip Turn east for the ogres and clear the last stretch of the valley as you leave. Do not go inside the cave.
-
 step The route from the hides to the ogres
   when level<43.49
   when complete 2821
@@ -379,13 +348,6 @@ step The first two groups of ogres
   kill 5232 x8 quest 2982.3 @61.38,54.97 era
   kill 5240 x8 quest 2982.1 @61.10,56.51 era
   tip Start on the northern edge. Pull the brutes out first and break line of sight to bring the warlocks away from the huts. Leave the shamans until 43.
-
-step Through the apes toward the ferry
-  when level>=42.84
-  when level<42.89
-  zone Feralas
-  level 42.89 grind 5260
-  tip Use the lower path back toward the ferry. Leave when the path meets the road.
 
 step Shamans south of the ruins
   when level>=43

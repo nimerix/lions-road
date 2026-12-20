@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/swamp
 title The Harborage, Hammertoe and the Valley of Bones
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 9
+version 10
 faction Alliance
 levels 34-40
 zone Duskwood
@@ -57,6 +57,16 @@ step Biggs's lost caravan
   when level>=36
   zone Swamp of Sorrows
   accept 1421
+
+step The insect kit beside Biggs’s camp
+  when level>=35
+  when level<35.75
+  when turnedin 1396
+  when !turnedin 93176
+  when !onquest 93176
+  zone Swamp of Sorrows
+  accept 93176
+  tip Open the Entomology Starter Kit and keep the Bug Catching Net. The three specimens are on your route. Skip this if your bags are tight.
 
 step Father Tuttle
   zone Swamp of Sorrows
@@ -426,6 +436,15 @@ step Southshore for the water sample
   goto 27.53,77.67 "Booty Bay flight master" era
   fly "Southshore"
 
+step Jacques by the town hall
+  when onquest 602
+  when level<37.5
+  when !turnedin 92432
+  when !onquest 92432
+  zone Hillsbrad Foothills
+  accept 92432
+  tip Take his message with the water sample. Leave the dungeon quests alone.
+
 step Lordamere Lake with the sample
   when level<37.5
   when onquest 602
@@ -440,6 +459,23 @@ step The Dalaran analysis
   goto 16.40,91.10 "Follow the shore toward Dalaran" era
   turnin 602
   accept 603
+
+step Modera outside the sewer entrance
+  when onquest 603
+  when onquest 92432
+  zone Silverpine Forest
+  turnin 92432
+  tip Follow the lake a little farther to the image outside the sewers. Hand in the message here. Stay outside the dungeon.
+
+step The west side of the Syndicate camp
+  when level<36.4
+  when level>=35
+  when onquest 603
+  when !turnedin 510
+  when !onquest 510
+  zone Alterac Mountains
+  kill 2240 x4 @56.48,66.05 era
+  tip Pull the footpads onto open ground. Avoid Jimmy the Bleeder and leave the papers if the camp will not split.
 
 step The Syndicate Documents
   when onquest 603
@@ -482,11 +518,44 @@ step The northern spies
   collect 3505 x7 quest 512.1 npc 2242 @56.61,46.96 era
   tip Look for stealthed spies on the west side of Strahnbrad. Stay outside the buildings and away from the jailor. Leave any missing rings for later.
 
+step The caster at the edge of Strahnbrad
+  when level<36.4
+  when level>=35
+  when onquest 512
+  when !turnedin 95534
+  when !has 213421
+  zone Alterac Mountains
+  kill 2318 @57.43,46.21 era
+  tip Look for a Singed Note on the mage among the spies. Don’t wait if he is gone.
+
+step The note on the west side of Strahnbrad
+  when level>=35
+  when onquest 512
+  when has 213421
+  when !turnedin 95534
+  when !onquest 95534
+  zone Alterac Mountains
+  accept 95534 item 213421
+  tip Read the Singed Note here.
+
+step The bellows while the path is open
+  when level>=35
+  when onquest 512
+  when onquest 95534
+  zone Alterac Mountains
+  complete 95534 @60.03,45.65 live -- Inspect the bellows in the village.
+  tip Keep away from Jailor Borhuin. If the forge is busy you can try again on the return through Strahnbrad.
+
 step Maleb after the spies
   when complete 512
   zone Hillsbrad Foothills
   enter "Hillsbrad Foothills"
   turnin 512
+
+step Kundric by the inn after the spies
+  when complete 95534
+  zone Hillsbrad Foothills
+  turnin 95534
 
 step Ironforge from Southshore
   when onquest 514
@@ -607,12 +676,56 @@ step Artifacts between the helmet and the crate
   collect 278402 x8 quest 97617.1 npc 2739 @53.43,33.44 era
   tip Loot the tunnelers by the helmet as you go east. Keep any missing artifacts for the bonesnappers.
 
+step The ridge east of Hammertoe’s dig
+  when level<36.28
+  when level>=35
+  when onquest 718
+  when !complete 718
+  zone Badlands
+  kill 2731 x3 @60.61,30.48 era
+  tip Watch for prowling cats as you go northeast. Stay on the near side of the ogre camp.
+
+step The space to pull the mystics
+  when level<36.28
+  when level>=35
+  when onquest 718
+  when !complete 718
+  zone Badlands
+  kill 2906 x3 @65.52,22.05 era
+  tip Pull the warriors down the hill before approaching the crate. Do not fight the whole camp.
+
+step The mystics by the supply crate
+  when level<36.28
+  when level>=35
+  when onquest 718
+  when !complete 718
+  zone Badlands
+  kill 2907 x2 @66.33,22.05 era
+  tip Use the slope to break line of sight. Skip the crate if the mystics are still together.
+
 step The crate in the northeast camp
   when level>=35
   when onquest 718
   zone Badlands
   collect 4629 quest 718.1 @66.60,22.00 era
   tip Pull the mystics and warriors one at a time. If the crate is guarded by several at once, leave it for the next visit.
+
+step The way back from the crate
+  when level<36.28
+  when level>=35
+  when complete 718
+  zone Badlands
+  kill 2731 x2 @59.09,25.58 era
+  tip Return west along the north rim. Leave the excavation and head south to Sigrun.
+
+step The last slope back to Sigrun
+  when level<36.3
+  when level>=35
+  when complete 718
+  when !onquest 2500
+  zone Badlands
+  kill 2727 x4 @50.26,40.01 era
+  tip Skirt the south side of the dig and work back to the camp.
 
 step Sigrun at the camp
   when complete 718
@@ -656,6 +769,16 @@ step Coyotes between camp and the dig
   along until scrap
   collect 7846 x10 quest 2500.2 npc 2727 @50.26,40.01 era
   collect 7847 x5 quest 2500.1 npc 2829 @60.21,30.10 era
+
+step The western rim on the second pass
+  when level<36.28
+  when level>=35
+  when onquest 733
+  when !onquest 2500
+  when !onquest 703
+  zone Badlands
+  kill 2727 x4 @50.97,38.08 era
+  tip Follow the rim northeast. Keep clear of the cave on the north side of the dig.
 
 step Scrap on the eastern ridge
   when level>=35
@@ -816,6 +939,26 @@ step Brother Anton before the southern valley
   accept 261
   tip Save the valley until 36. Do the northern stops first.
 
+step The gate at Thunder Axe
+  when level<36.56
+  when level>=35
+  when onquest 261
+  when turnedin 1438
+  when !turnedin 1439
+  zone Desolace
+  kill 4663 x4 @55.28,22.40 era
+  tip Pull the augurs out through the gate. Keep this path open for the return.
+
+step The approach to Dalinda
+  when level<36.56
+  when level>=35
+  when onquest 261
+  when turnedin 1438
+  when !turnedin 1439
+  zone Desolace
+  kill 4666 x4 @55.11,25.55 era
+  tip Split the casters on the way inside. Leave Dalinda for later if the Demon Spirit is nearby.
+
 step Dalinda back at the fortress
   when level>=35
   when onquest 261
@@ -824,6 +967,22 @@ step Dalinda back at the fortress
   zone Desolace
   accept 1439
   tip Look in the main building. Skip this stop if the Demon Spirit is inside.
+
+step Between the two buildings
+  when level<36.56
+  when level>=35
+  when onquest 1439
+  zone Desolace
+  kill 4665 x4 @53.57,26.28 era
+  tip Pull casters around the corner. Keep a clear path back to Dalinda.
+
+step The courtyard south of Dalinda
+  when level<36.56
+  when level>=35
+  when onquest 1439
+  zone Desolace
+  kill 4664 x3 @55.14,28.62 era
+  tip Clear the reavers between the buildings. Keep Tyranis out of the fight until you have room.
 
 step Tyranis in the next building
   when level>=35
@@ -851,14 +1010,22 @@ step Out of the fortress with Dalinda
   zone Desolace
   complete 1440 @54.86,26.13 era -- Follow Dalinda out. If she dies, leave for the coast.
 
-step From Thunder Axe to the coast
-  when level>=36.07
-  when level<36.11
+step The road west to Azore
+  when level<36.56
   when onquest 93464
   when onquest 261
   zone Desolace
-  level 36.11 grind 4726
-  tip Work west past the lizards toward the tower. Leave them as soon as you reach Azore.
+  kill 4726 x2 @49.16,25.92 era
+  tip Work west across the flats. Leave the lizards at the road to the tower.
+
+step The last bend before Azore
+  when level<36.53
+  when level>=35
+  when onquest 93464
+  when onquest 261
+  zone Desolace
+  kill 4692 x2 @44.23,22.89 era
+  tip Stay to the north of the kodos and head west to the tower.
 
 step Magtoor's message for Azore
   when onquest 261
@@ -891,21 +1058,37 @@ step Bibbly by Kormek's Hut
   zone Desolace
   accept 5501
 
-step The road south from Kormek's Hut
-  when level>=36.12
-  when level<36.16
+step The road through the basilisks
+  when level<36.56
+  when level>=35
   when onquest 5501
   zone Desolace
-  level 36.16 grind 4729
-  tip Follow the road south past the basilisks. Keep to the open ground between the hut and the kodos.
+  kill 4729 x4 @55.88,45.70 era
+  tip Approach the graveyard from the north. Stay in the open to pull the basilisks apart.
 
-step The south side of the graveyard
-  when level>=36.16
-  when level<36.20
+step The first bone piles
+  when level<36.56
+  when level>=35
   when onquest 5501
   zone Desolace
-  level 36.20 grind 4695
-  tip Pull the horrors off the bone piles as you cross. Don't wait for respawns.
+  kill 4695 x5 @50.03,58.90 era
+  tip Pick up bones between the horrors. Keep your distance from the ancient kodos.
+
+step The ridge above the bones
+  when level<36.53
+  when level>=35
+  when onquest 5501
+  zone Desolace
+  kill 4729 x4 @57.32,48.94 era
+  tip Follow the road south. Turn west toward the bone piles before the road enters the centaur camps.
+
+step The Flesh Picker in the graveyard
+  when onquest 5501
+  when !has 213567
+  when onquest 93176
+  zone Desolace
+  use 213562 quest 93176.3 @50.99,58.18 era
+  tip Target a Flesh Picker beside the kodo bones and use the net. If none are up, move on with the bone search.
 
 step Kodo bones on the way through the graveyard
   when onquest 5501
@@ -917,6 +1100,15 @@ step Kodo bones on the way through the graveyard
   goto 53.26,61.24 era
   collect 13703 x10 quest 5501.1
   tip Check the piles between the kodos. Clear a space before taking a bone in case a spirit appears. Skip missing bones at the south end.
+
+step The eastern exit from the graveyard
+  when level<36.56
+  when level>=35
+  when complete 5501
+  when onquest 261
+  zone Desolace
+  kill 4695 x3 @53.31,58.78 era
+  tip Take the path to the southeast. Leave the last bone piles once the way out is clear.
 
 step Ravagers in the Valley of Bones
   when onquest 261

@@ -4,7 +4,7 @@ levels 43-45
 zone Tanaris
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 7
+version 8
 next lions-road/alliance/human-solo/woodpaw
 
 step The northern wells if this is your first visit
@@ -85,15 +85,6 @@ step The east edge of Waterspring Field
   kill 5623 x6 quest 1691.2 @60.09,37.41 era
   kill 5615 x8 quest 1691.1 @61.66,38.23 era
   tip Check rocs on the way. Start on the northeast edge with shadow mages. Keep 20 mageweave for Farholde. Watch for stealthed assassins and pull the rogues away from the tents. Let the caliph and both guards pass. Go north to the port when you're done.
-
-step The road out of Waterspring Field
-  when level>=43.61
-  when level<43.64
-  when complete 1691
-  when !has 4338 x20
-  zone Tanaris
-  level 43.64 grind 5615
-  tip Work north through the rogues for cloth. Keep east of the caliph and ride for the port when the road opens.
 
 step Mageweave by the northern tents
   when level<43.83
@@ -191,15 +182,6 @@ step The tunnel into Lost Rigger Cove
   kill 7856 x10 quest 8366.2 @71.49,46.60 era
   kill 7855 x10 quest 8366.1 @72.95,46.18 era
   tip Stay outside the buildings to start. Pull freebooters and pirates back toward the tunnel. Give Kregg Keelhaul room if he is up.
-
-step The courtyard below Stoley’s cargo
-  when level>=43.71
-  when level<43.74
-  when onquest 2873
-  when onquest 8366
-  zone Tanaris
-  level 43.74 grind 7855
-  tip Take the courtyard pirates below the stairs before going up. Check any footlockers for the ship schedule. Do not go after hats.
 
 step Below the landing
   when onquest 8365
@@ -380,16 +362,6 @@ step The Eastsea gun crews
   collect 268346 x5 quest 95123.1 @78.64,33.03 live
   tip Stay on the west side of the guns and take the kegs as you clear each camp. Return to the wharf for the charges before boarding.
 
-step The approach to the southern pier
-  when level>=43.94
-  when level<43.97
-  when onquest 95123
-  when complete 95122
-  when !has 4338 x20
-  zone Riverglades
-  level 43.97 grind 257916
-  tip Follow the tents toward the powder kegs. Take mageweave from the bombardiers on the way to the pier.
-
 step The powder tents along the shore
   when level<44.16
   when onquest 95123
@@ -439,15 +411,6 @@ step Lamora and the loot
   when !onquest 95124
   zone Riverglades
   accept 95124
-
-step The approach to the charges
-  when level>=43
-  when level>=44.13
-  when level<44.15
-  when onquest 95165
-  zone Riverglades
-  level 44.15 grind 257915
-  tip Pull the raiders from the gangplank before boarding. Stay off any deck with Gul’gash.
 
 step The gangplank of the southern ship
   when level>=43
@@ -871,15 +834,6 @@ step The missing trunk
   zone Stranglethorn Vale
   accept 95322
 
-step The clearing outside the tunnel on the way out
-  when onquest 95322
-  when !complete 95322
-  when level>=44.37
-  when level<44.38
-  zone Stranglethorn Vale
-  level 44.38 grind 260425
-  tip Take the mercenaries from the road. Leave as soon as you can open the chest.
-
 step The clearing outside the tunnel
   when onquest 95322
   when !complete 95322
@@ -1155,14 +1109,6 @@ step Crabs in the driftwood
   zone Swamp of Sorrows
   along until sand
   collect 6146 x8 quest 1398.1 @87.13,18.86 live
-
-step Crabs on the return stretch
-  when level>=44.47
-  when level<44.49
-  when onquest 1398
-  zone Swamp of Sorrows
-  level 44.49 grind 1088
-  tip Approach the beach from the west. Pick up driftwood around the silt crawlers, then head south through the bigger crabs. Turn back when you have eight pieces.
 
 step The tide line below the Lost Ones
   when level<44.69
@@ -1477,14 +1423,6 @@ step Gizzards west of the pillar
   zone Tanaris
   along until returntown
   collect 6257 x3 quest 1452.1 npc 5429 @48.83,43.73 era
-
-step Gizzards on the way around the hill
-  when level>=44.66
-  when level<44.68
-  when onquest 3161
-  zone Tanaris
-  level 44.68 grind 5429
-  tip Check the sand as you clear the rocs and hyenas. Turn north at the foot of the hill. Save the rest of the ornaments for the Dunemaul trip.
 
 step The sand west of the pillar
   when level<44.88

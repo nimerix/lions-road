@@ -4,7 +4,7 @@ levels 41-44
 zone Loch Modan
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 10
+version 11
 next lions-road/alliance/human-solo/feralas
 
 step The report from Agmond’s End
@@ -224,24 +224,6 @@ step The western approach to the third cage
   kill 2651 x5 @28.01,58.94 era
   tip Draw the front row out of the village. If Zul'arek is here, leave the cage.
 
-step Across the gap between the villages
-  when level>=41.92
-  when level<41.96
-  when !onquest 1451
-  when onquest 2988
-  zone The Hinterlands
-  level 41.96 grind 2651
-  tip Clear single hideskinners on the path between the villages. Stop at the last cage and leave if Zul'arek is nearby.
-
-step The last huts before Rhapsody
-  when level>=41.91
-  when level<41.95
-  when onquest 1451
-  when onquest 2988
-  zone The Hinterlands
-  level 41.95 grind 2651
-  tip Check the huts on the way to the last cage. Stop at the cage and go to Rhapsody even if the village is empty.
-
 step Above the last cage
   when onquest 2988
   when !complete 2988
@@ -256,29 +238,12 @@ step The cage by the second village
   interact 144068 quest 2988.3 @31.99,57.31 era
   tip Work in from the west and pull the trolls away from the huts. Leave the cage if Zul'arek is there or the patrols overlap.
 
-step The path out of the huts
-  when level>=42.31
-  when level<42.34
-  when onquest 2988
-  zone The Hinterlands
-  level 42.34 grind 2651
-  tip Leave by the west path. Avoid Zul’arek if he is up.
-
 step The west path through the huts
   when level<42.45
   when onquest 2988
   zone The Hinterlands
   kill 2651 x7 @28.01,58.94 era
   tip Leave by the west path. Avoid Zul’arek if he is up.
-
-step The north path from the village
-  when level>=41.96
-  when level<41.99
-  when onquest 1451
-  when onquest 2988
-  zone The Hinterlands
-  level 41.99 grind 2651
-  tip Leave the village if the cage is blocked. Take the north path to Rhapsody and clear only the stragglers on your way out.
 
 step Rhapsody on the northern trail
   when onquest 1451
@@ -429,14 +394,6 @@ step Farholde scouts on the camp paths
   complete 94888 @25.53,42.33 live -- Free five scouts as you clear the camp.
   tip Take the outer path. If the enforcers block the last scouts, skip the rescue.
 
-step Riftan’s escape route
-  when level>=42.45
-  when level<42.48
-  when onquest 94888
-  zone Riverglades
-  level 42.48 grind 256797
-  tip Bring the last corrupters back toward the rescue path. Leave the champions near the enforcers alone.
-
 step The trail out of Twilight’s Shroud
   when level<42.59
   when onquest 94888
@@ -529,15 +486,6 @@ step The key from Gronok
   zone Riverglades
   collect 272190 quest 96126.1 npc 263749 @67.53,19.35 live
   tip Pull Gronok away from the ogres. Clear a path back to Dunston before speaking to him.
-
-step The opening for Dunston
-  when level>=42.61
-  when level<42.64
-  when complete 96126
-  when !turnedin 94927
-  zone Riverglades
-  level 42.64 grind 255850
-  tip Check the path from the cage to the gate. Pull brutes into the open before starting the rescue.
 
 step The trail from Gronok to Dunston
   when level<42.75
@@ -953,15 +901,6 @@ step Akiris reeds on the way north
   when level>=42
   collect 4029 x10 quest 617.1 npc 1907 @25.67,61.32 era
   tip Follow the beach north and leave at the bend. Avoid Lord Sakrasis. Skip any missing reeds.
-
-step The end of the naga beach
-  when level>=42.83
-  when level<42.86
-  when onquest 617
-  when level>=42
-  zone Stranglethorn Vale
-  level 42.86 grind 1907
-  tip Stay below the spring while you clear the bend. Stop if Lord Sakrasis moves down onto the sand.
 
 step The path up from the reeds
   when level<42.97

@@ -1,9 +1,9 @@
 guide lions-road/alliance/human-solo/shendralas
 title Desolace and the pylons of Shen'dralas
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 8
+version 9
 faction Alliance
-levels 41-43
+levels 40-43
 zone Tanaris
 next lions-road/alliance/human-solo/riverglades
 
@@ -155,11 +155,48 @@ step The second set of reagents on the south road
   collect 6249 x3 quest 1459.2 npc 4700 @51.95,56.10 era
   tip Leave the ancient kodos alone. Only hunt aged kodos as you cross the graveyard.
 
+step The first wings below the kodo graveyard
+  when level<41
+  when onquest 1466
+  zone Desolace
+  collect 6251 x10 quest 1466.2 upto 5 npc 4679 @50.36,71.45 era
+  tip Follow the maidens south from the first portal. Leave gaps in the pack for the return through the valley.
+
+step Hunters across the ridge
+  when level<41
+  when onquest 1466
+  zone Desolace
+  collect 6250 x10 quest 1466.1 upto 5 npc 4681 @55.87,72.78 era
+  tip Head southeast across the ridge. Take hunters in the open and keep the portals to your right.
+
+step Sisters on the way down to the captains
+  when level<41
+  when onquest 1466
+  zone Desolace
+  collect 6251 x10 quest 1466.2 upto 8 npc 4682 @54.15,78.22 era
+  tip Take sisters outside the ring. Pass the infernals on the east.
+
+step Blood from the first captains
+  when level<41
+  when onquest 1466
+  zone Desolace
+  collect 6252 x10 quest 1466.3 upto 4 npc 4680 @51.44,81.84 era
+  tip Pull from the north. Skip the cluster near Des’Altek. Keep moving east even if you are short.
+
 step The first captains on the way south
   when onquest 1466
   zone Desolace
   goto 51.44,81.84 "Captains around the southern portal" era
   note "Take the captains you can separate, then head east for the valley. Loot hunters and sisters on the way. Avoid Des’Altek and Lord Azrethoc."
+
+step The stairs below Gimashi
+  when level<41
+  when onquest 93465
+  when !complete 93465
+  zone Desolace
+  kill 4668 x3 @80.68,76.34 era
+  kill 4705 x2 @81.02,76.67 era
+  tip Draw summoners and invokers down the stairs one at a time. Move on once you have a clear path.
 
 step Gimashi's tower above the ravine
   when onquest 93465
@@ -174,12 +211,25 @@ step The hounds east of the valley
   along until hounds
   collect 6250 x10 quest 1466.1 npc 4685 @79.16,81.51 era
 
+step Ley hunters below the tower
+  when level<41
+  when onquest 93465
+  when onquest 1466
+  zone Desolace
+  collect 6250 x10 quest 1466.1 upto 8 npc 4685 @79.16,81.51 era
+  tip Check the rim below the tower. Return west along the top of the valley.
+
 step The north path above the valley
   when level<41.26
   when turnedin 6027
   zone Desolace
   kill 11561 x6 @63.97,81.50 era
   tip Keep to the north road past the scattered ravagers. Stay well above the skeletons. Turn toward the pass when the path is clear.
+
+step Before entering Shen’dralas
+  when level<41
+  level 41
+  tip Check the book for Azore and the reagents on your way back from Gimashi. Leave the upper centaur camp alone.
 
 step The Valley of Bones
   zone Desolace
@@ -271,14 +321,6 @@ step Marauders between the pylons
   kill 254284 x7 @38.67,61.02 live
   tip Stay below the walls. Keep the marauders on the open ground away from the riders.
 
-step From the wall to the overlook
-  when level>=41.39
-  when level<41.41
-  when onquest 96018
-  zone Shen'dralas
-  level 41.41 grind 254283
-  tip Clear single scouts on the lower road toward the overlook. Skip any behind the wall. Stay south of the patrols at the western pylon.
-
 step The lower road back to the overlook
   when level<41.39
   when onquest 96018
@@ -330,14 +372,6 @@ step The last flowers near Woodwyrd
   kill 254566 x4 quest 93362.1 @65.01,75.27 live
   kill 254567 x4 quest 93362.2 @66.15,74.15 live
   kill 254572 x20 quest 93362.3 @66.55,68.17 live -- Walk over the marigolds.
-
-step The collar above the gardens
-  when level>=41.52
-  when level<41.54
-  when onquest 99257
-  zone Shen'dralas
-  level 41.54 grind 255207
-  tip Check the trail northwest from the gardens for prowlers. Keep the collar if one drops. Leave the cats when you reach the rifts.
 
 step Through the prowlers to the pylon
   when level<41.52
@@ -472,14 +506,6 @@ step Searing whelps west of camp
   zone Dustwallow Marsh
   kill 4324 x8 quest 98205.2 @41.40,73.80 era
   tip Fight at the edge of the nests. Leave the dragons at the den alone.
-
-step The path back to Drazzit
-  when level>=41.64
-  when level<41.67
-  when complete 98205
-  zone Dustwallow Marsh
-  level 41.67 grind 4324
-  tip Finish on the outer path by Drazzit. Stay out of the den.
 
 step The west edge of the nests
   when level<41.64

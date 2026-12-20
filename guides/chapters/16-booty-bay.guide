@@ -4,7 +4,7 @@ levels 40-42
 zone Stranglethorn Vale
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 8
+version 9
 next lions-road/alliance/human-solo/steamwheedle
 
 step Booty Bay before the riding trip
@@ -651,20 +651,20 @@ step Flakes and artifacts through Agmond's End
   collect 5797 x10 quest 1108.1 npc 2893 @50.93,67.70 era
   collect 278402 x8 quest 97617.1 npc 2893 @50.93,67.70 era
 
+step Shamans guarding Murdaloc
+  when level<40.21
+  when onquest 739
+  when !complete 739
+  zone Badlands
+  kill 2894 x3 @49.66,66.49 era
+  tip Pull shamans away from the tents before taking Murdaloc. Move on if the path is clear.
+
 step Bonesnappers east of the tents
   when onquest 739
   zone Badlands
   kill 2893 x12 quest 739.2 @50.93,67.70 era
   kill 2945 quest 739.1 @49.63,66.31 era
   tip Pull single troggs out to the east. Wait for Murdaloc to separate or leave him for the next visit.
-
-step The northern edge of the camp
-  when level>=40.08
-  when level<40.12
-  when onquest 739
-  zone Badlands
-  level 40.12 grind 2893
-  tip Leave any packs standing and take the loose bonesnappers on your way to the mattock. Stop at the pass.
 
 step The mattock on the way north
   label mattock
@@ -809,21 +809,13 @@ step Gryphon eggs below the peak
   when onquest 86620
   zone The Hinterlands
   collect 279229 x6 quest 86620.1 @12.17,51.32 map 1425 era
-  tip Search the grass below the keep on your way southeast. Avoid the wolf packs.
+  tip Search the grass below the keep on your way southeast. Avoid the wolf packs and give Old Cliff Jumper room.
 
 step Witherbark scalpers at the first village
   when onquest 2880
   zone The Hinterlands
   collect 9259 x5 quest 2880.1 npc 2649 @23.02,57.88 era
   tip Pull scalpers and zealots to the north as you cross the edge of the camp. Leave missing necklaces for the trip to the cages.
-
-step The way back to the aviary
-  when level>=40.21
-  when level<40.25
-  when onquest 2880
-  zone The Hinterlands
-  level 40.25 grind 2649
-  tip Keep to the first cages. Pull single scalpers as you head back toward the eggs. Stop at the edge of the huts.
 
 step The necklaces for Fraggar
   when !turnedin 2880
@@ -1382,14 +1374,6 @@ step Rotflesh mushrooms west of the gun crews
   kill 261497 x3 @74.69,26.35 live
   collect 268664 x8 quest 95261.2 @74.76,25.66 live
   tip Use the inland track. Pull the instigators and firecallers out of your way in singles. If the camp is too crowded, leave. Avoid Klunk.
-
-step Out through the instigators
-  when level>=40.53
-  when level<40.57
-  when onquest 95261
-  zone Riverglades
-  level 40.57 grind 260969
-  tip Pull stragglers along the west side as you leave the mushrooms. Stop at the road to Powderfuse.
 
 step Smuggled goods at the port
   when complete 95288

@@ -4,7 +4,7 @@ levels 45-47
 zone Tanaris
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 7
+version 8
 next lions-road/alliance/human-solo/bloodsail-fleet
 
 step The letter for Curgle
@@ -184,14 +184,6 @@ step The path east of the tents
   kill 5420 x6 @48.02,54.45 era
   tip Follow the open sand northeast from the ruins. Stay outside the eastern ogre camp.
 
-step The slope before the pillar on the way out
-  when onquest 3161
-  when level>=45.95
-  when level<45.97
-  zone Tanaris
-  level 45.97 grind 5424
-  tip Check the sand around the last dunestalkers as you ride north. Leave as soon as you reach the pillar.
-
 step The slope before the pillar
   when onquest 3161
   when level<46.39
@@ -204,14 +196,6 @@ step The ornaments for Marvon
   zone Tanaris
   turnin 3161
 
-step The sand north of the pillar on the way out
-  when level>=45
-  when level>=45.93
-  when level<45.95
-  zone Tanaris
-  level 45.95 grind 5420
-  tip Work north along the shallow dunes. Stop at the first fork for Gadgetzan.
-
 step The sand north of the pillar
   when level>=45
   when level<46.37
@@ -219,28 +203,12 @@ step The sand north of the pillar
   kill 5420 x7 @52.18,41.90 era
   tip Work north along the shallow dunes. Stop at the first fork for Gadgetzan.
 
-step The west road through the rocs on the way out
-  when level>=45
-  when level>=45.95
-  when level<45.98
-  zone Tanaris
-  level 45.98 grind 5429
-  tip Sweep the nesting ground toward Gadgetzan. If you have Rhapsody’s list, check the rocs for gizzards.
-
 step The west road through the rocs
   when level>=45
   when level<46.39
   zone Tanaris
   kill 5429 x10 @44.46,40.71 era
   tip Sweep the nesting ground toward Gadgetzan. If you have Rhapsody’s list, check the rocs for gizzards.
-
-step The turn for Gadgetzan on the way out
-  when level>=45
-  when level>=45.98
-  when level<46
-  zone Tanaris
-  level 46 grind 5426
-  tip The hyenas and rocs share this stretch. Finish on the north side, then follow the open sand back to town.
 
 step The turn for Gadgetzan
   when level>=45

@@ -4,7 +4,7 @@ levels 41-43
 zone Tanaris
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 9
+version 10
 next lions-road/alliance/human-solo/badlands
 
 step Stoley at Steamwheedle Port
@@ -139,16 +139,6 @@ step Goods from the Eastsea crew
   along until parcel
   collect 268796 x8 quest 95288.1 npc 257901 @81.40,44.25 live
 
-step The edge of the pack
-  when level>=41
-  when level>=41.81
-  when level<41.83
-  when onquest 95254
-  when !complete 95254
-  zone Riverglades
-  level 41.83 grind 272315
-  tip Thin the pack around Trapclaw. Pull away from the shore.
-
 step Snappers on the way out of Powderfuse
   when level>=41
   when level<41.81
@@ -181,15 +171,6 @@ step The Eastsea beachheads
   kill 257901 x10 quest 95119.1 @81.40,44.25 live
   kill 257910 x10 quest 95119.2 @83.44,42.11 live
   tip Take the buccaneers first, then draw musketeers away from their tents. Stay south of the guns.
-
-step The gap in the beach camp
-  when level>=41.83
-  when level<41.86
-  when complete 95119
-  when !has 4338 x20
-  zone Riverglades
-  level 41.86 grind 257910
-  tip Check the musketeers at the north end of camp for mageweave before riding back to the port.
 
 step Cloth along the north shore
   when level<41.83
@@ -677,16 +658,6 @@ step The mine behind the camp
   kill 260995 x5 quest 96015.1 @26.47,35.58 live
   kill 260996 x5 quest 96015.2 @26.94,34.42 live
   tip Take the path north around the camp. Check the mine once and skip the remaining miners if it is empty.
-
-step The tunnel back to daylight
-  when level>=41.98
-  when level<42.01
-  when complete 96015
-  when !turnedin 94885
-  when !has 266427
-  zone Riverglades
-  level 42.01 grind 260996
-  tip Head back out by the same tunnel. Check any subjugators in the way for the field marshal’s log.
 
 step The field marshal’s log in the mine
   when level<41.98

@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/gurubashi
 title From the cape to Sunnyglade and the raceway
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 8
+version 9
 faction Alliance
 levels 37-40
 zone Stranglethorn Vale
@@ -331,6 +331,14 @@ step The footlocker south of the camp
   zone Stranglethorn Vale
   collect 5852 quest 1182.1 @43.33,20.33 era
 
+step The tarantula between the hut and the panthers
+  when has 213567
+  when !has 213566
+  when onquest 93176
+  zone Stranglethorn Vale
+  use 213562 quest 93176.1 @45.15,19.54 era
+  tip Target an Arbor Tarantula on the east side of the mill. Use your net before climbing toward the panthers. Skip it if the ground is clear.
+
 step Shadowmaws on the ridge east of Cozzle
   when onquest 192
   zone Stranglethorn Vale
@@ -447,29 +455,12 @@ step Starving buzzards east of Martek
   collect 3404 x4 quest 703.1 npc 2829 @60.75,39.65 era
   tip Take starving buzzards only. Keep their gizzards for Ghak.
 
-step The flock on the way back to the dig
-  when level>=37.85
-  when level<37.88
-  when onquest 2500
-  zone Badlands
-  level 37.88 grind 2829
-  tip Take only starving buzzards between this hill and the coyotes at the dig. Leave the hill on the first pass.
-
 step The last reagents by the dig
   when onquest 2500
   zone Badlands
   collect 7846 x10 quest 2500.2 npc 2727 @50.26,40.01 era
   collect 7847 x5 quest 2500.1 npc 2829 @60.21,30.10 era
   tip Leave any missing fangs or gizzards for the next visit. Avoid the eastern ravine.
-
-step West along the coyote trail
-  when level>=37.84
-  when level<37.87
-  when !turnedin 1106
-  when onquest 2500
-  zone Badlands
-  level 37.87 grind 2727
-  tip Take the coyotes by the westward track. Leave when you reach Martek, even if you still need fangs.
 
 step Rigglefuzz on the return through the camp
   when complete 703
@@ -582,8 +573,25 @@ step The circles of binding
   when onquest 651
   zone Arathi Highlands
   collect 4484 quest 651.2
+  tip Take the key at the water circle. Pull one elemental at a time from the edge. Leave if Fozruk approaches.
+
+step The weevil on the way to the outer circle
+  when level>=38
+  when onquest 651
+  when has 213567
+  when has 213566
+  when !has 213568
+  when onquest 93176
+  zone Arathi Highlands
+  use 213562 quest 93176.2 @54.01,38.34 era
+  tip Use the net on a Hay Weevil at the farm. Stay west of the Dark Rider. Leave the other farms alone if none are up.
+
+step The thunder circle on the way back to Refuge Pointe
+  when level>=38
+  when onquest 651
+  zone Arathi Highlands
   collect 4485 quest 651.3
-  tip Start with the water circle, then turn southwest to the thunder circle. Pull one elemental at a time from the edge. Leave if Fozruk approaches.
+  tip Go south from the farm. Pull a single elemental away from the stone. Avoid Fozruk.
 
 step Skuerto back at Refuge Pointe
   when level>=38
@@ -962,14 +970,6 @@ step The drink for Gray
   zone Riverglades
   turnin 95957
   accept 95975
-
-step The last stretch of beach near the inn
-  when level>=38.97
-  when level<39
-  when onquest 95975
-  zone Riverglades
-  level 39 grind 255901
-  tip Use the sand crawlers by the southern end of town. Stay out of the shallows until 39. Skip ahead once the beach is clear.
 
 step Fimbo's order
   when level>=39
@@ -1529,22 +1529,6 @@ step Basilisks on the way to the mine
   collect 2476 quest 212.1 npc 690 @36.21,42.03 era
   tip Take one cold eye basilisk between the stalkers and the mine. Keep the haunch for the next trip to Stormwind.
 
-step East across the last ridge
-  when level>=39.83
-  when level<39.88
-  when onquest 600
-  zone Stranglethorn Vale
-  level 39.88 grind 690
-  tip Take the basilisks between the river and the miners, then head straight to the camp. Stop at the first tents.
-
-step The ridge to the mining camp
-  when level>=39.40
-  when level<39.44
-  when onquest 600
-  zone Stranglethorn Vale
-  level 39.44 grind 690
-  tip Follow the ridge east toward the mine. Take single pulls on the path and leave at the camp.
-
 step The mining camp
   when onquest 600
   collect 3917 x10 quest 600.1 npc 674 @41.18,41.92 era
@@ -1555,13 +1539,22 @@ step Nesingwary's expedition
   turnin 196
 
 step The eastern road beyond the expedition
-  skipto backbay when level>=39.92
+  skipto backbay when level>=40
   skipto backbay when level<39
   zone Stranglethorn Vale
   note "Follow the road through Rebel Camp to Darkshire. Finish any orders for Biggs and Morgan in one crossing."
   enter "Duskwood"
 
+step Make space before crossing the pass
+  skipto easternpass when !complete 212
+  skipto easternpass when !complete 600
+  skipto angus when level>=39.92
+  zone Duskwood
+  vendor nearest
+  tip Keep 20 Mageweave Cloth for the infirmary. Sell the rest of your spare loot before the crossing.
+
 step Deadwind Pass
+  label easternpass
   zone Duskwood
   goto 89.88,41.25 "Take the eastern road into Deadwind Pass" era
 
@@ -1576,15 +1569,6 @@ step Swampwalkers on the way to the Harborage
   zone Swamp of Sorrows
   along until fronds
   collect 6065 quest 1364.1 npc 764 @14.92,38.73 era
-
-step The first bend above the camp
-  when level>=39.49
-  when level<39.52
-  when onquest 1364
-  when !complete 1364
-  zone Swamp of Sorrows
-  level 39.52 grind 764
-  tip Work east through the trees along the road. Leave for the Harborage after one pass even if the essays have not dropped.
 
 step Whelps just inside the swamp
   when onquest 1116
@@ -1627,6 +1611,17 @@ step Biggs's lost caravan
   when level>=36
   zone Swamp of Sorrows
   accept 1421
+
+step The specimens for Amaryllis Webb
+  when complete 93176
+  zone Swamp of Sorrows
+  turnin 93176
+  tip Give Webb the three specimens on the way north. The route passes her again after the port if you still need the reward.
+
+step Any missing specimens
+  when onquest 93176
+  when !complete 93176
+  abandon 93176 -- Skip this step to keep the kit. Do not travel back to the other zones for a missing insect.
 
 step The Harborage
   label fronds
@@ -1765,6 +1760,7 @@ step The road back through Deadwind Pass
   note "Retrace the northern road to Darkshire. Stay out of the ravine."
 
 step Back to Stormwind for Angus
+  label angus
   when complete 212
   zone Duskwood
   goto 77.59,44.38 "Darkshire flight master" era
@@ -1775,16 +1771,24 @@ step Angus in the Mage Quarter
   zone Stormwind City
   turnin 212
 
-step Farholde from Stormwind
+step Supplies before leaving Stormwind
+  skipto backbay when level>=40
+  skipto farholde when !complete 600
+  skipto backbay when level>=39.97
   when zone "Stormwind City"
-  when level<39.95
+  zone Stormwind City
+  vendor nearest
+  tip Keep 20 Mageweave Cloth for Brother Lowley.
+
+step Farholde from Stormwind
+  label farholde
+  when zone "Stormwind City"
   zone Stormwind City
   goto 66.30,62.67 "Stormwind flight master" era
   fly "Farholde Keep"
 
 step Farholde from Darkshire
   when zone "Duskwood"
-  when level<39.95
   zone Duskwood
   goto 77.59,44.38 "Darkshire flight master" era
   fly "Farholde Keep"
@@ -1818,7 +1822,6 @@ step Freshwater sample
   use 281229 quest 96084.1 @61.97,56.24 live -- Fill the phial on the bank.
 
 step Return to Claire and Elbrim
-  skipto backbay when level>=39.95
   zone Riverglades
   note "Ride west by the river to Sunnyglade. Avoid Ghostmaw, Chogg'Zac and the thrall pens."
   goto 47.60,47.20 "Apprentice Claire" live
@@ -1845,14 +1848,6 @@ step The ritual cave below Sunnyglade
   kill 261711 x5 quest 95643.1 @48.99,50.18 live
   kill 262169 x5 quest 95643.2 @48.90,49.27 live
   tip Pull back toward the entrance. Stop before Chogg'Zac. Leave if you cannot clear a path out.
-
-step Up the ramp to Claire
-  when level>=39.82
-  when level<39.86
-  when onquest 95642
-  zone Riverglades
-  level 39.86 grind 261711
-  tip Take the brutes on your way out to Claire. Stop at the mouth of the cave. Leave Chogg'Zac alone.
 
 step The ritual report for Claire
   when complete 95642
@@ -1899,7 +1894,17 @@ step The murlocs below the port
   zone Riverglades
   accept 95118
 
-step Crawlers and murlocs along the coast
+step The first eyes for Fimbo
+  when level<39.83
+  when onquest 95118
+  when !has 268344 x4
+  when onquest 95121
+  zone Riverglades
+  kill 255899 x4 @74.12,62.62 live either
+  collect 268344 x12 quest 95121.1 upto 4 npc 255899 @74.12,62.62 live either
+  tip Take the tideskimmers on the outside of the camp first. Loot the oracles for the rest as you work back to the port.
+
+step The return to Fimbo’s fishing grounds
   when level>=39
   when onquest 95121
   zone Riverglades
@@ -1921,14 +1926,6 @@ step The shallows on the way back north
   kill 256801 x8 quest 95118.1 @72.33,62.70 live
   kill 255898 x8 quest 95118.2 @72.89,62.77 live
   tip Work back toward the wharf. Pull oracles well away from other murlocs before they flee.
-
-step The sand just south of the pier
-  when level>=39.84
-  when level<39.88
-  when onquest 95118
-  zone Riverglades
-  level 39.88 grind 255898
-  tip Stay on the sand and take isolated oracles as you head for the dock. Leave at the first pier.
 
 step The catch for Fimbo
   label catches
@@ -1953,6 +1950,29 @@ step The painted hide for Argo
   when onquest 95260
   zone Riverglades
   turnin 95260
+
+step Argo’s next order by the wharf
+  when level<39.97
+  when turnedin 95260
+  when !turnedin 95261
+  when !onquest 95261
+  zone Riverglades
+  accept 95261
+  tip Start with the shore outside the port. Leave the mushrooms until the pirate run.
+
+step Crawlers on the path out of port
+  when level<39.97
+  when onquest 95261
+  zone Riverglades
+  collect 268632 x15 quest 95261.1 upto 5 npc 256807 @77.55,49.52 live
+  tip Follow the water west. Loot the first few crawlers and keep moving toward the paletusks.
+
+step Paletusks above the west bank
+  when level<39.97
+  when onquest 95261
+  zone Riverglades
+  collect 268632 x15 quest 95261.1 npc 255851 @71.71,50.96 live
+  tip Follow the beasts toward the keep. Keep the entrails for your next trip to Argo. Skip any missing ones at the crossing.
 
 step The water for Sister Rowland
   when complete 96084
@@ -2004,10 +2024,6 @@ step Krazek and the dream dust
   turnin 1116
   accept 1117
 
-step Krazek before going downstairs
-  when level>=40
-  accept 2864
-
 step The regulator for the baron
   when complete 1182
   zone Stranglethorn Vale
@@ -2016,6 +2032,12 @@ step The regulator for the baron
 step Crank Fizzlebub
   when complete 600
   turnin 600
+
+step Krazek before going downstairs
+  when level>=40
+  when !turnedin 2864
+  when !onquest 2864
+  accept 2864
 
 step The next contract
   when level>=40

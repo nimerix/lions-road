@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/arathi-cove
 title The Southshore road and Witherbark Village
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 11
+version 12
 faction Alliance
 levels 34-36
 zone Stranglethorn Vale
@@ -451,29 +451,21 @@ step Vahlarriel at the point
   zone Desolace
   accept 1438
 
-step At the foot of the ramp
-  when level>=34.385
-  when level<34.43
+step Below the ramp at Nijel’s Point
+  when level<34.8
+  when level>=34
   when onquest 1456
   zone Desolace
-  level 34.43 grind 4696
-  tip Take the snappers at the foot of the ramp. Turn west toward Thunder Axe even if you are short.
+  kill 4696 x3 @62.64,16.88 era
+  tip Follow the road down. Save any venom if Kreldig still needs it.
 
-step The descent from the point
-  when level>=34.43
-  when level<34.47
+step North of Thunder Axe Fortress
+  when level<34.8
+  when level>=34
   when onquest 1456
   zone Desolace
-  level 34.47 grind 4692
-  tip Take the swoops along the descent. Leave the plateau when the trail goes west. Skip ahead if the path is clear.
-
-step West from the outer wall
-  when level>=34.47
-  when level<34.50
-  when onquest 1456
-  zone Desolace
-  level 34.50 grind 4665
-  tip Take the adepts outside the walls as you head for the wreck. Skip the interior, especially if the Demon Spirit is up.
+  kill 4692 x2 @55.72,18.45 era
+  tip Follow the ridge west above the fortress. Stay outside unless you have business with Dalinda.
 
 step Dalinda if you missed the main building
   when onquest 1438
@@ -527,24 +519,66 @@ step The sceptre on the way to the coast
   zone Desolace
   turnin 5741
 
+step The ridge above the west road
+  when level<34.86
+  when level>=34
+  when onquest 1456
+  zone Desolace
+  kill 4692 x2 @51.29,23.30 era
+  tip Pull the swoops away from the road. Cross west without entering the fortress.
+
+step The west road toward the wreck
+  when level<34.8
+  when level>=34
+  when onquest 1456
+  zone Desolace
+  kill 4726 x2 @49.16,25.92 era
+  tip Cross west toward the beach. Steer clear of the kodo herd.
+
+step The bend above the coast
+  when level<34.86
+  when level>=34
+  when onquest 1456
+  zone Desolace
+  kill 4726 x2 @44.85,23.48 era
+  tip Keep west along the high ground. Turn toward the shore at the bend.
+
+step Above the shoreline
+  when level<34.88
+  when level>=34
+  when onquest 1456
+  zone Desolace
+  kill 4726 x2 @41.40,24.59 era
+  tip The beach lies below the slope. Keep to the high path until you see the naga.
+
+step The slope above Rackmore’s log
+  when level<34.8
+  when level>=34
+  when onquest 1456
+  zone Desolace
+  kill 4711 x2 @38.46,23.68 era
+  tip Clear the naga on the descent. Read the log before hunting for a key.
+
 step Rackmore's log on the path to the naga
   when onquest 1456
   zone Desolace
   accept 6161
+
+step Pincers beside the wreck
+  when onquest 6161
+  when !complete 6161
+  when level>=34
+  when !has 15878 x1
+  zone Desolace
+  kill 11563 x2 @32.04,27.92 era either
+  collect 15878 x1 anywhere either
+  tip Both kinds of crab can drop the silver key. Loot the pincers on the way to the wreck.
 
 step Crabs at the wreck
   when onquest 6161
   zone Desolace
   collect 15878 quest 6161.1 npc 11562 @31.40,27.86 era
   tip Loot crawlers and pincers as you cross the beach. Leave the key if you reach the naga without it.
-
-step Pincers on the way north
-  when level>=34.50
-  when level<34.54
-  when onquest 6161
-  zone Desolace
-  level 34.54 grind 11563
-  tip Pincers can drop the silver key too. Work north from the wreck and leave at the first naga.
 
 step The naga near the beach
   when onquest 6161
@@ -557,13 +591,13 @@ step The naga near the beach
   collect 15881 quest 6161.2 npc 4711
   tip Stick to the shore. Skip the second key if it hasn't dropped by the last group.
 
-step The beach south of the witches
-  when level>=34.54
-  when level<34.57
-  when onquest 6161
+step The gap before the sea witches
+  when level<34.8
+  when level>=34
+  when onquest 1456
   zone Desolace
-  level 34.57 grind 4711
-  tip Keep to the beach as far as the first sea witches. Skip the rest of the key search there.
+  kill 4713 x3 @34.48,21.38 era
+  tip Follow the beach north. Pull the naga back onto the sand. Check each for the gold key if you still need it.
 
 step Sea witches on the northern coast
   when onquest 1456
@@ -574,14 +608,6 @@ step Sea witches on the northern coast
   goto 30.70,10.98 era
   collect 6245 quest 1456.1 npc 4719
   tip Pull Sea Witches onto the beach. Avoid the Tidehunters. Skip the satchel at the end of the beach if it hasn't dropped.
-
-step Myrmidons on the shore
-  when level>=34.57
-  when level<34.61
-  when onquest 1456
-  zone Desolace
-  level 34.61 grind 4714
-  tip Clear the near bank before crossing for the treasure. Stop when you reach the water. Stay away from Tidehunters.
 
 step Rackmore's treasure if the island is clear
   when complete 6161
@@ -1086,13 +1112,29 @@ step Refuge Pointe
   zone Arathi Highlands
   accept 691
 
-step The road from Refuge Pointe
-  when level>=34.74
-  when level<34.79
+step The path southeast out of the refuge
+  when level<34.98
+  when level>=34
   when onquest 691
   zone Arathi Highlands
-  level 34.79 grind 2560
-  tip Take lone thrashers beside the road to Go'Shek. Stay outside the farm.
+  kill 2559 x2 @46.75,50.51 era
+  tip Head southeast toward the village. Keep clear of the farm and its guards.
+
+step The slope above the farm
+  when level<34.98
+  when level>=34
+  when onquest 691
+  zone Arathi Highlands
+  kill 2565 x4 @53.41,56.45 era
+  tip Pull the spiders out of the grass. Stay on the open side of the path.
+
+step The high ground west of the farm
+  when level<34.99
+  when level>=34
+  when onquest 691
+  zone Arathi Highlands
+  kill 2565 x3 @53.19,58.88 era
+  tip Keep the farm on your left and the road behind you. Avoid the huts.
 
 step Quae near Go'Shek Farm
   when onquest 659
@@ -1113,13 +1155,29 @@ step Quae's assignment
   when done pick-courier
   accept 658
 
-step The last rise above the village
-  when level>=34.79
-  when level<34.82
+step The open ground below Go’Shek
+  when level<34.99
+  when level>=34
   when onquest 691
   zone Arathi Highlands
-  level 34.82 grind 2579
-  tip Take the buzzards in the open grass as you go south. Stop at the huts. Keep clear of Nimar the Slayer.
+  kill 2560 x2 @54.50,59.61 era
+  tip Stay well outside Go’Shek Farm. Pull the raptors into the open before heading south.
+
+step The field on the way to the huts
+  when level<34.99
+  when level>=34
+  when onquest 691
+  zone Arathi Highlands
+  kill 2565 x3 @56.01,59.08 era
+  tip Look for spiders in the grass. Keep well clear of both the orcs and the passing courier.
+
+step The last rise above Witherbark Village
+  when level<34.98
+  when level>=34
+  when onquest 691
+  zone Arathi Highlands
+  kill 2565 x4 @56.93,61.97 era
+  tip Keep south of the farm. Look for a clear way up to the witch doctors and avoid Nimar the Slayer.
 
 step Witch doctors north of the huts
   when onquest 691
@@ -1131,27 +1189,11 @@ step Witch doctors north of the huts
   collect 4522 x4 quest 691.2 npc 2555
   tip Stay north of the huts. Avoid Nimar the Slayer and Zalas Witherbark. Loot tusks as you go. Skip missing pouches at the last hut.
 
-step The northern edge of the village
-  when level>=34.81
-  when level<34.86
-  when onquest 691
-  zone Arathi Highlands
-  level 34.86 grind 2555
-  tip Take lone casters along the north bank. Leave at the path to the huts. Avoid Zalas Witherbark and Nimar the Slayer.
-
 step A knife at the edge of the village
   when onquest 691
   zone Arathi Highlands
   collect 5040 quest 691.3 npc 2557 @66.95,79.12 era
   tip Pull Shadow Hunters north onto cleared ground. Skip this if Zalas Witherbark is nearby or the hunters won't split. Stay out of the cave.
-
-step Headhunters along the climb
-  when level>=34.86
-  when level<34.90
-  when onquest 691
-  zone Arathi Highlands
-  level 34.90 grind 2556
-  tip Pull headhunters away from the tents on your way back up the slope. Stop at the ridge. Avoid Zalas Witherbark and Nimar the Slayer.
 
 step Tusks on the way out
   when onquest 691
@@ -1159,13 +1201,14 @@ step Tusks on the way out
   collect 4503 x10 quest 691.1 npc 2554 @65.09,73.03 era
   tip Loot axe throwers on the way out. Stay clear of Nimar the Slayer and Zalas Witherbark. Skip the rest at the road.
 
-step The path back to the road
-  when level>=34.90
-  when level<34.93
+step The path back to Refuge Pointe
+  when level<34.99
+  when level>=34
   when onquest 691
+  when !onquest 658
   zone Arathi Highlands
-  level 34.93 grind 2554
-  tip Work west along the road with the last axe throwers. Leave at the fork and stay away from Nimar the Slayer and Zalas Witherbark.
+  kill 2565 x3 @57.36,65.02 era
+  tip Leave by the west edge of the village. Clear the grass on the way back to the road.
 
 step The Forsaken courier
   when level>=36

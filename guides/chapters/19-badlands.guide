@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/badlands
 title The temple and the Badlands
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 9
+version 10
 faction Alliance
 levels 41-43
 zone Riverglades
@@ -99,15 +99,6 @@ step The last pirates on the south coast
   collect 3910 x15 quest 587.1 npc 1563 @26.53,83.51 era optional
   collect 3897 quest 576.1 npc 1563 @26.53,83.51 era optional
   tip Take the swashbucklers between the charts and orders. Hand in any completed requests when you reach the docks.
-
-step The last bend before Booty Bay
-  when level>=42.15
-  when level<42.17
-  when complete 604
-  when onquest 576,587
-  zone Stranglethorn Vale
-  level 42.17 grind 1563
-  tip Loot on the way back for Dizzy and Deeg. Leave the beach when you reach the path, even if the drops are missing.
 
 step The path back through the Bloodsail camps
   when level<42.25
@@ -398,6 +389,17 @@ step Biggs's lost caravan
   when level>=36
   zone Swamp of Sorrows
   accept 1421
+
+step The insect kit if you took the flight to Angus
+  when complete 93176
+  zone Swamp of Sorrows
+  turnin 93176
+  tip Give the specimens to Amaryllis Webb before heading north from Biggs.
+
+step The kit if a specimen was missing
+  when onquest 93176
+  when !complete 93176
+  abandon 93176 -- Skip this step to keep the kit. Leave the other zones for later.
 
 step Driftwood if Biggs has the caravan supplies
   when level>=42

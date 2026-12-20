@@ -4,7 +4,7 @@ levels 40-42
 zone Stranglethorn Vale
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 9
+version 10
 next lions-road/alliance/human-solo/shendralas
 
 step The Ratchet boat
@@ -358,14 +358,6 @@ step The last pouches by the road
   collect 8483 x5 quest 1707.1 npc 5616 @59.96,23.42 era
   tip Hand in what you have in town. No need to wait for more thieves.
 
-step The road to Gadgetzan
-  when level>=40.88
-  when level<40.93
-  when complete 1690
-  zone Tanaris
-  level 40.93 grind 5616
-  tip Work back toward town through the thieves at the northern wells. Skip the south camp and stop at the wall.
-
 step The water for Spigot
   when complete 1707
   zone Tanaris
@@ -375,8 +367,3 @@ step The first wells for Bilgewhizzle
   when complete 1690
   zone Tanaris
   turnin 1690
-
-step Before Desolace
-  when level<41
-  level 41
-  tip Check the two well reports and any raceway deliveries before taking the flight west.

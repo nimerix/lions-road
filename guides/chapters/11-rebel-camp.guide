@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/rebel-camp
 title The northern river and Booty Bay
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 10
+version 11
 faction Alliance
 levels 34-35
 zone Stranglethorn Vale
@@ -300,29 +300,30 @@ step Brother Nimetz if you already have all four tablets
   collect 2008 x1 anywhere optional
   turnin 207
 
-step The first bend south of the tents
+step The south bank below camp
+  when level<34.39
   when level>=34
-  when level<34.03
   when onquest 195
   zone Stranglethorn Vale
-  level 34.03 grind 682
-  tip Follow the river south through the tigers below the tents. Leave Sin'Dall alone.
+  kill 682 x2 @35.00,14.20 era
+  tip Stay on the river side of the trail. Leave Sin’Dall up on the ridge.
 
-step South from the expedition
-  when level>=34.03
-  when level<34.064
+step The grove above the crossing
+  when level<34.39
+  when level>=34
   when onquest 195
   zone Stranglethorn Vale
-  level 34.064 grind 1085
-  tip Take the elder tigers between the tents and the river. Keep well east of Sin'Dall.
+  kill 1108 x3 @36.58,16.75 era
+  tip Follow the bank southeast. Clear the gorillas at the river bend to make room for the raptors.
 
-step The trail toward the raptors
-  when level>=34.064
-  when level<34.097
+step The west bank before the raptors
+  when level<34.46
+  when level>=34
   when onquest 195
+  when turnedin 187
   zone Stranglethorn Vale
-  level 34.097 grind 1108
-  tip Clear a path through the gorillas to the upper riverbank. Skip to the raptors if the trail is clear.
+  kill 1085 x4 @35.52,18.47 era
+  tip Clear the tigers on the near bank. Cross toward the raptors just east of here.
 
 step Lashtail raptors on the way to the river
   when onquest 195
@@ -335,6 +336,14 @@ step Snapjaws on the crossing
   zone Stranglethorn Vale
   along until snapjaw
   collect 4104 x5 quest 577.1 npc 1152 @40.15,22.88 era
+
+step The ford below the mine
+  when level<34.39
+  when level>=34
+  when onquest 213
+  zone Stranglethorn Vale
+  kill 905 x2 @40.43,21.51 era
+  tip Cross at the clear stretch between the crocolisks and the mill. Stay below the tower.
 
 step Geologists east of the river
   when onquest 213
@@ -363,13 +372,13 @@ step Last Lashtails on the way back to Hemet
   kill 686 x10 quest 195.1
   tip Follow the west bank north. Stay east of Sin'Dall and the murlocs.
 
-step The east bank back to the tents
-  when level>=34.175
-  when level<34.214
+step The gap on the way back to Hemet
+  when level<34.39
+  when level>=34
   when complete 195
   zone Stranglethorn Vale
-  level 34.214 grind 1108
-  tip Follow the east bank back to Hemet, taking only the gorillas in the way. Stop at the tents.
+  kill 1108 x3 @38.04,17.59 era
+  tip Take the east side of the grove back to the expedition. Leave the river once the path is clear.
 
 step Hemet at the expedition
   when complete 195

@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/raceway
 title Theramore and the Shimmering Flats
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 12
+version 13
 faction Alliance
 levels 30-34
 zone Wetlands
@@ -2380,6 +2380,14 @@ step Maleb's patrols on the same road
   zone Hillsbrad Foothills
   accept 505
 
+step The hillside on the way to Darren’s lions
+  when level<33.14
+  when level>=32
+  when onquest 564
+  zone Hillsbrad Foothills
+  kill 2248 x4 @45.42,33.96 era
+  tip Stay outside the cave. Use the open slope to pull the yetis apart, then turn northwest for the lions.
+
 step Lions on the southern slopes of Alterac
   when onquest 564
   when level>=32
@@ -2625,6 +2633,31 @@ step Kreldig on the return from Sargeron
   turnin 1458
   accept 1459
 
+step Beyond the satyr road
+  when level<33.65
+  when level>=33
+  when onquest 1387
+  when has 6248 x7
+  zone Desolace
+  kill 4696 x4 @66.88,25.82 era
+  tip Work south from the point. Bear east for the road to the Kolkar camp.
+
+step The path south toward the Kolkar
+  when level<33.79
+  when level>=33
+  when onquest 1387
+  zone Desolace
+  kill 4728 x2 @69.36,26.81 era
+  tip Follow the eastern road south. Take the basilisks on the path, keeping clear of the satyr camp.
+
+step The turn toward the village
+  when level<33.79
+  when level>=33
+  when onquest 1387
+  zone Desolace
+  kill 4728 x3 @69.96,31.25 era
+  tip Finish the descent to the tents. Stay west of the ridge unless you still need venom.
+
 step Venom on the road to Smeed
   only Alliance
   when onquest 1459
@@ -2713,6 +2746,32 @@ step Warug after the Kolkar
   zone Desolace
   turnin 1386
 
+step The north edge of the Kolkar camp
+  when onquest 1387
+  when !complete 1387
+  when level>=33
+  when level<33.65
+  when !turnedin 1386
+  when !onquest 1386
+  when !has 6067 x15
+  zone Desolace
+  kill 4632 x3 @69.35,42.54 era either
+  collect 6067 x15 anywhere either
+  tip Loot ears as you follow the west side of the tents. Leave if the camp is empty.
+
+step The scouts on the track to the maulers
+  when onquest 1387
+  when !complete 1387
+  when level>=33
+  when level<33.65
+  when !turnedin 1386
+  when !onquest 1386
+  when !has 6067 x15
+  zone Desolace
+  kill 4633 x3 @69.39,44.42 era either
+  collect 6067 x15 anywhere either
+  tip Take the scouts on the way south. Stop at the maulers even if you still need ears.
+
 step The last ears on the way to the graveyard
   when onquest 1387
   when level>=33
@@ -2768,6 +2827,30 @@ step Bibbly's hut
   zone Desolace
   turnin 79229
   accept 79235
+
+step The track north of Kormek’s Hut
+  when level<33.79
+  when level>=33
+  when complete 1459
+  zone Desolace
+  kill 4728 x3 @62.20,36.71 era
+  tip Use the road north to turn in the hides. Stay away from the eastern tents.
+
+step The bend back to the point
+  when level<33.79
+  when level>=33
+  when complete 1459
+  zone Desolace
+  kill 4696 x2 @63.01,31.15 era
+  tip Clear the bend toward Nijel’s Point. Stay on the road under the ramp.
+
+step The last climb beneath the pass
+  when level<33.86
+  when level>=33
+  when complete 1459
+  zone Desolace
+  kill 4696 x3 @62.64,16.88 era
+  tip Keep north on the road. Look for the ramp up to the camp.
 
 step Reagents for Kreldig
   when complete 1459
@@ -2895,6 +2978,33 @@ step The camp's second patrol
   zone Stranglethorn Vale
   accept 574
 
+step The approach to the compound
+  when level<34.2
+  when level>=33
+  when onquest 574
+  when turnedin 190
+  zone Stranglethorn Vale
+  kill 683 x3 @42.47,9.56 era
+  tip Check the brush outside the compound for panthers before pulling the guards.
+
+step The medics outside the camp
+  when level<34.1
+  when level>=33
+  when onquest 574
+  when turnedin 204
+  zone Stranglethorn Vale
+  kill 940 x3 @43.70,9.53 era
+  tip Clear the healers on the approach first. Keep the path open to pull the commandos back.
+
+step The fighters on the camp road
+  when level<34.1
+  when level>=33
+  when onquest 574
+  when turnedin 203
+  zone Stranglethorn Vale
+  kill 937 x2 @43.92,9.71 era
+  tip Stay outside the huts. Pull the guards off the road before moving up to the cave.
+
 step Commandos outside Kurzen's cave
   when onquest 574
   when level>=33
@@ -2935,6 +3045,15 @@ step Ears on the road to the shipments
   along until ears
   collect 1519 x15 quest 189.1 npc 702 @31.16,12.42 era
 
+step The south path out of the expedition
+  when level<34.2
+  when level>=33
+  when onquest 187
+  when turnedin 185
+  zone Stranglethorn Vale
+  kill 681 x4 @35.07,12.11 era
+  tip Take the track south. The young tigers are on the near side, the elders are farther west.
+
 step The elder tigers west of the road
   zone Stranglethorn Vale
   when onquest 187
@@ -2954,9 +3073,18 @@ step The shipments on the path to Zimmix
   along until zimmix
   collect 277953 x8 quest 97328.1 @24.25,12.24 era
 
+step The ridge above the supplies
+  when level<34.22
+  when level>=33
+  when onquest 97328
+  when turnedin 191
+  zone Stranglethorn Vale
+  kill 736 x3 @30.40,12.80 era
+  tip Take the panthers along the ridge west of the first crate. Check for the next shipment below.
+
 step The path west to Zimmix
   when level>=33
-  when level<33.88
+  when level<34.22
   when turnedin 191
   when onquest 97328
   zone Stranglethorn Vale
@@ -3009,6 +3137,33 @@ step Crystal Spine Basilisks
   zone Stranglethorn Vale
   collect 3918 x10 quest 605.1 npc 689 @24.19,17.72 era
   tip Work west along the ridge. Skip any missing shards at the coast. Stay out of the water.
+
+step The ridge between the basilisk and troll camps
+  when level<34.22
+  when level>=33
+  when onquest 189
+  when turnedin 194
+  zone Stranglethorn Vale
+  kill 685 x3 @25.72,15.81 era
+  tip Cross east through the raptors. Keep clear of the murlocs below the ridge.
+
+step Out of the ravine
+  when level<34.25
+  when level>=33
+  when onquest 189
+  when turnedin 194
+  zone Stranglethorn Vale
+  kill 685 x2 @27.79,14.32 era
+  tip Head east along the ridge. Pull the raptors out of the brush, away from the trolls.
+
+step The trail back through the trees
+  when level<34.2
+  when level>=33
+  when onquest 189
+  when turnedin 191
+  zone Stranglethorn Vale
+  kill 736 x4 @29.20,15.00 era
+  tip Watch for panthers on the way east. Stay north of Sin’Dall and look for scavengers by the supplies.
 
 step The scavengers on the return to the expedition
   label ears
