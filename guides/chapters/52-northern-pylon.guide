@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/northern-pylon
 title The northern pylon and the tar pits
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 5
+version 6
 faction Alliance
 levels 50-52
 zone The Barrens
@@ -71,6 +71,14 @@ step The blue crystal at the water
   collect 280417 quest 87492.1 @66.28,75.16 live
   tip Look for the damaged crystal on the small rise. Stay clear of the nests.
 
+step The short bank back to Torwa
+  when level>=50
+  when level<51.64
+  when complete 87492
+  zone Un'Goro Crater
+  kill 6505 x2 @68.07,74.95 era
+  tip Check the raptors on the path back to camp for a Crystal Infused Scale. Hand it in with the crystal if it drops. Do not wait for one.
+
 step The crystal for Torwa
   when complete 87492
   zone Un'Goro Crater
@@ -93,7 +101,7 @@ step The open edge of the southern pools
   when level<51.64
   when onquest 3882,4503,4504,4289
   zone Un'Goro Crater
-  kill 6505 x5 @64.01,77.47 era
+  kill 6505 x3 @64.01,77.47 era
   tip Work west from the camp past the south shore. Keep the hive well to the south.
 
 step The fork in the river

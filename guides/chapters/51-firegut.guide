@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/firegut
 title The camps around Dreadmaul Rock
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 3
+version 4
 faction Alliance
 levels 50-52
 zone Burning Steppes
@@ -13,13 +13,13 @@ step Oralius at the watch post
   when !onquest 3823
   zone Burning Steppes
   accept 3823
-  tip Take the ogre order before climbing Dreadmaul Rock. Stay on the south side until level 51.
+  tip Take the ogre order before climbing Dreadmaul Rock. Stay below the brutes on the south and west paths until 51.
 
 step The ogres on the south road
   when level>=50
   when onquest 3823
   zone Burning Steppes
-  kill 7033 quest 3823.2 @76.33,55.91 era
+  kill 7033 x7 quest 3823.2 @76.33,55.91 era
   tip Go west from the camp toward the lower tents. Take the ordinary ogres on the way. Follow the count in your log, then head north.
 
 step The first mages on the west side
@@ -27,14 +27,14 @@ step The first mages on the west side
   when onquest 3823
   zone Burning Steppes
   kill 7034 x15 quest 3823.1 upto 5 @74.63,47.17 era
-  tip Use the rocks to bring the mages down to the trail. Stay below the brutes. Continue north when the way is clear.
+  tip Pull the mages down to the west trail. Leave the brutes uphill.
 
-step The southern slope below the mages
-  when level<51.7
+step The outer tents on the west trail
+  when level<51
   when onquest 3823
   zone Burning Steppes
-  kill 7033 x5 @82.32,53.48 era
-  tip Use the south side of the rock. Leave the brutes above you and pull ogres downhill.
+  kill 7033 x4 @74.50,48.81 era
+  tip Clear single ogres by the tents as you head north. Stop at 51.
 
 step Mages on the lower path
   when level>=50
@@ -42,7 +42,21 @@ step Mages on the lower path
   when onquest 3823
   zone Burning Steppes
   kill 7034 x15 quest 3823.1 upto 8 @74.60,43.30 era
-  tip Finish the last singles along the western path. Do not climb past the brutes.
+  tip Follow the west edge. Pull casters back around the rocks.
+
+step The western mages before the climb
+  when level<51
+  when onquest 3823
+  zone Burning Steppes
+  kill 7034 x15 quest 3823.1 @74.70,37.09 era
+  tip Work north along the lower tents until 51 or your mage count is full. Finish any remaining mages on top after 51.
+
+step The last ogres below the tents
+  when level<51
+  when onquest 3823
+  zone Burning Steppes
+  kill 7033 x3 @74.44,38.44 era
+  tip Stay on the west side and stop as soon as you reach 51.
 
 step Before climbing Dreadmaul Rock
   when level<51

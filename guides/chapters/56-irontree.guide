@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/irontree
 title The road to Irontree Woods
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 4
+version 5
 faction Alliance
 levels 51-53
 zone Tanaris
@@ -221,15 +221,6 @@ step The last grizzlies on the meadow
   collect 277958 x8 anywhere either
   tip Check for Kelek’s samples on the way to the amber grove. Move on when your stack is full.
 
-step The meadow outside the amber grove
-  when turnedin 86577
-  when onquest 4101
-  when level>=51
-  when level<52.04
-  zone Felwood
-  kill 8957 x5 @56.05,22.16 era
-  tip Work up the outside of the slope. Stay away from Dessecus near the center.
-
 step Wolves on the last turn
   when level>=51
   when level<52.15
@@ -241,21 +232,30 @@ step Wolves on the last turn
   collect 277959 x10 anywhere either
   tip Check for Kelek’s samples on the way to the amber grove. Move on when your stack is full.
 
-step The top of the slope
-  when turnedin 86577
-  when onquest 4101
-  when level>=51
-  when level<52.04
-  zone Felwood
-  kill 8961 x4 @56.53,21.22 era
-  tip Turn north before the middle of the grove. Wait for the patrol to move away.
-
 step Moss flayers on the lower trail
   when level>=51
   when onquest 4101
   zone Felwood
   collect 11503 x15 quest 4101.1 upto 4 npc 7100 @55.00,19.63 era
   tip Take the first flayers on the west edge. Stay clear of Dessecus. Keep moving north if others are here.
+
+step The meadow outside the amber grove
+  when turnedin 86577
+  when onquest 4101
+  when level>=51
+  when level<52.04
+  zone Felwood
+  kill 8957 x5 @55.65,21.08 era
+  tip Pull the bears back to the moss flayers’ trail. Leave Dessecus in the grove.
+
+step The top of the slope
+  when turnedin 86577
+  when onquest 4101
+  when level>=51
+  when level<52.04
+  zone Felwood
+  kill 8961 x4 @56.61,19.44 era
+  tip Take lone ravagers on the edge. Stay west of the shredders and turn northwest toward the remaining flayers.
 
 step The western edge of the grove
   when level>=51
@@ -352,6 +352,14 @@ step The southwest path to the pools
   kill 7098 x4 @55.55,23.34 era
   tip Stay above the pools as you head back toward the road.
 
+step Scavengers on the way to Shatter Scar
+  when onquest 5156
+  when level>=51
+  when level<52.32
+  zone Felwood
+  kill 8960 x6 @51.31,31.55 era
+  tip Stay on the south edge of the pools. Take the wolves here so you can ride straight to the sanctuary after the craters.
+
 step Stompers on the southern bank
   when onquest 5156
   when level>=51
@@ -397,15 +405,7 @@ step The south road toward the sanctuary
   when level<52.32
   zone Felwood
   kill 8958 x5 @42.94,62.91 era
-  tip Work down the side of the road. Check for Kelek’s last samples before returning to the sanctuary.
-
-step The lower slope toward the bend
-  when onquest 5156
-  when level>=51
-  when level<52.32
-  zone Felwood
-  kill 8960 x6 @44.40,70.21 era
-  tip Follow the wolves south past the bend to Emerald Sanctuary.
+  tip Keep to the roadside. Check for Kelek’s last samples, then head straight to Emerald Sanctuary.
 
 step The crater report for Taronn
   label samples

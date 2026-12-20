@@ -4,7 +4,7 @@ levels 58-60
 zone Eastern Plaguelands
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 8
+version 9
 
 step The river path south of Tirion
   when level<60
@@ -74,6 +74,8 @@ step Mercutio's hammer
 
 step The road out of the Undercroft
   when !done pick-hammer
+  when onquest 5781
+  when !complete 5781
   abandon 5781
 
 step Tirion's cottage

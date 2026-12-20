@@ -10197,7 +10197,7 @@ do
 			zone = 1423,
 			zoneName = "Eastern Plaguelands",
 			author = "Michael Pearce",
-			version = 8,
+			version = 9,
 			names = { ["area:190"] = "Hearthglen", ["area:202"] = "Writhing Haunt", ["area:2057"] = "Scholomance", ["area:2260"] = "Marris Stead", ["area:2261"] = "The Undercroft", ["area:2268"] = "Light's Hope Chapel", ["area:2272"] = "Northdale", ["area:2298"] = "Caer Darrow", ["area:3197"] = "Chillwind Camp", ["npc:11886"] = "Mercutio Filthgorger", ["npc:11936"] = "Artist Renfray", ["npc:1855"] = "Tirion Fordring", ["npc:270112"] = "Saera Wirraway", ["zone:1453"] = "Stormwind" },
 			written = { ["Hameya’s key at the {area:2261}"] = "Hameya’s key at the Undercroft", ["The river path south of {npc:1855}"] = "The river path south of Tirion", ["The road out of the {area:2261}"] = "The road out of the Undercroft", ["The turn toward the {area:2261}"] = "The turn toward the Undercroft", ["{npc:1855}'s cottage"] = "Tirion's cottage" },
 			fresh = { from = "lions-road/alliance/human-solo/northpass", share = 97, xp = 66440, needs = { 5781, 6185, 5903, 6024, 97987, 6021 } },
@@ -10285,7 +10285,7 @@ do
 				},
 				{
 					title = "The road out of the {area:2261}",
-					when = { { k = "done", neg = true, label = "pick-hammer" } },
+					when = { { k = "done", neg = true, label = "pick-hammer" }, { k = "onquest", q = { 5781 } }, { k = "complete", neg = true, q = 5781 } },
 					goals = {
 						{ t = "abandon", quest = 5781, title = "Of Forgotten Memories" },
 					},
@@ -16621,12 +16621,12 @@ do
 			zoneName = "Burning Steppes",
 			next = "lions-road/alliance/human-solo/thalassian-camp",
 			author = "Michael Pearce",
-			version = 3,
+			version = 4,
 			names = { ["area:249"] = "Dreadmaul Rock", ["npc:9177"] = "Oralius" },
 			steps = {
 				{
 					title = "{npc:9177} at the watch post",
-					note = "Take the ogre order before climbing {area:249}. Stay on the south side until level 51.",
+					note = "Take the ogre order before climbing {area:249}. Stay below the brutes on the south and west paths until 51.",
 					when = { { k = "level", op = ">=", n = 50 }, { k = "turnedin", neg = true, q = 3823 }, { k = "onquest", neg = true, q = { 3823 } } },
 					goals = {
 						{ t = "accept", quest = 3823, title = "Extinguish the Firegut", npc = 9177, npcName = "Oralius", minLevel = 48, qlvl = 52, map = 1428, x = 84.56, y = 68.68, z = 186.2, f = "e" },
@@ -16637,31 +16637,47 @@ do
 					note = "Go west from the camp toward the lower tents. Take the ordinary ogres on the way. Follow the count in your log, then head north.",
 					when = { { k = "level", op = ">=", n = 50 }, { k = "onquest", q = { 3823 } } },
 					goals = {
-						{ t = "kill", quest = 3823, title = "Extinguish the Firegut", target = "Firegut Ogre", npc = 7033, count = 15, oi = 2, map = 1428, x = 76.33, y = 55.91, z = 140, f = "e", spots = { { x = 78.48, y = 55.57, z = 133.4, r = 64, n = 3 }, { x = 76, y = 48.5, z = 135.3, r = 49, n = 5 }, { x = 83.1, y = 53.5, z = 142.8, r = 23, n = 2, alt = true }, { x = 77, y = 44.4, z = 128.1, r = 57, n = 4, alt = true }, { x = 80.2, y = 44.8, z = 176.4, r = 55, n = 4, alt = true }, { x = 79.2, y = 41.7, z = 126.2, r = 30, n = 2, alt = true }, { x = 74.5, y = 39.3, z = 141.7, r = 17, n = 2, alt = true }, { x = 87, y = 47, z = 138.3, r = 35, n = 3, alt = true }, { x = 77.9, y = 33.4, z = 142.6, r = 15, n = 1, alt = true } }, lvl = 51 },
+						{ t = "kill", quest = 3823, title = "Extinguish the Firegut", target = "Firegut Ogre", npc = 7033, count = 7, oi = 2, map = 1428, x = 76.33, y = 55.91, z = 140, f = "e", spots = { { x = 78.48, y = 55.57, z = 133.4, r = 64, n = 3 }, { x = 76, y = 48.5, z = 135.3, r = 49, n = 5 }, { x = 83.1, y = 53.5, z = 142.8, r = 23, n = 2, alt = true }, { x = 77, y = 44.4, z = 128.1, r = 57, n = 4, alt = true }, { x = 80.2, y = 44.8, z = 176.4, r = 55, n = 4, alt = true }, { x = 79.2, y = 41.7, z = 126.2, r = 30, n = 2, alt = true }, { x = 74.5, y = 39.3, z = 141.7, r = 17, n = 2, alt = true }, { x = 87, y = 47, z = 138.3, r = 35, n = 3, alt = true }, { x = 77.9, y = 33.4, z = 142.6, r = 15, n = 1, alt = true } }, lvl = 51 },
 					},
 				},
 				{
 					title = "The first mages on the west side",
-					note = "Use the rocks to bring the mages down to the trail. Stay below the brutes. Continue north when the way is clear.",
+					note = "Pull the mages down to the west trail. Leave the brutes uphill.",
 					when = { { k = "level", op = ">=", n = 50 }, { k = "onquest", q = { 3823 } } },
 					goals = {
 						{ t = "kill", quest = 3823, title = "Extinguish the Firegut", target = "Firegut Ogre Mage", npc = 7034, count = 15, oi = 1, upto = 5, map = 1428, x = 74.63, y = 47.17, z = 133.7, f = "e", spots = { { x = 74.63, y = 47.17, z = 133.7, r = 17, n = 1 }, { x = 74.6, y = 43.3, z = 135.1, r = 15, n = 1 }, { x = 77, y = 51.2, z = 137.6, r = 15, n = 1, alt = true }, { x = 80.1, y = 43, z = 174.2, r = 69, n = 8, alt = true }, { x = 74.7, y = 37.1, z = 146.5, r = 15, n = 1, alt = true }, { x = 78.1, y = 38.3, z = 170.9, r = 15, n = 1, alt = true }, { x = 82.2, y = 46.6, z = 159.1, r = 36, n = 5, alt = true }, { x = 78, y = 35.1, z = 159.8, r = 36, n = 2, alt = true }, { x = 83.5, y = 52.2, z = 152.4, r = 15, n = 1, alt = true }, { x = 82.7, y = 38.2, z = 173.1, r = 35, n = 3, alt = true }, { x = 82.6, y = 33.6, z = 142.8, r = 15, n = 1, alt = true } }, lvl = 52 },
 					},
 				},
 				{
-					title = "The southern slope below the mages",
-					note = "Use the south side of the rock. Leave the brutes above you and pull ogres downhill.",
-					when = { { k = "level", op = "<", n = 51, frac = 0.7 }, { k = "onquest", q = { 3823 } } },
+					title = "The outer tents on the west trail",
+					note = "Clear single ogres by the tents as you head north. Stop at 51.",
+					when = { { k = "level", op = "<", n = 51 }, { k = "onquest", q = { 3823 } } },
 					goals = {
-						{ t = "kill", target = "Firegut Ogre", npc = 7033, count = 5, map = 1428, x = 82.32, y = 53.48, z = 140.9, f = "e", spots = { { x = 82.32, y = 53.48, z = 140.9, r = 46, n = 2 }, { x = 77.2, y = 55.7, z = 133.8, r = 43, n = 4, alt = true }, { x = 80.2, y = 44.8, z = 176.4, r = 55, n = 4, alt = true }, { x = 87, y = 47, z = 138.3, r = 35, n = 3, alt = true }, { x = 76, y = 48.5, z = 135.3, r = 49, n = 5, alt = true }, { x = 77, y = 44.4, z = 128.1, r = 57, n = 4, alt = true }, { x = 79.2, y = 41.7, z = 126.2, r = 30, n = 2, alt = true }, { x = 74.5, y = 39.3, z = 141.7, r = 17, n = 2, alt = true }, { x = 77.9, y = 33.4, z = 142.6, r = 15, n = 1, alt = true } }, lvl = 51 },
+						{ t = "kill", target = "Firegut Ogre", npc = 7033, count = 4, map = 1428, x = 74.5, y = 48.81, z = 131.9, f = "e", spots = { { x = 74.5, y = 48.81, z = 131.9, r = 94, n = 5 }, { x = 77, y = 44.4, z = 128.1, r = 57, n = 4, alt = true }, { x = 77.2, y = 55.7, z = 133.8, r = 43, n = 4, alt = true }, { x = 80.2, y = 44.8, z = 176.4, r = 55, n = 4, alt = true }, { x = 74.5, y = 39.3, z = 141.7, r = 17, n = 2, alt = true }, { x = 79.2, y = 41.7, z = 126.2, r = 30, n = 2, alt = true }, { x = 83.1, y = 53.5, z = 142.8, r = 23, n = 2, alt = true }, { x = 77.9, y = 33.4, z = 142.6, r = 15, n = 1, alt = true }, { x = 87, y = 47, z = 138.3, r = 35, n = 3, alt = true } }, lvl = 51 },
 					},
 				},
 				{
 					title = "Mages on the lower path",
-					note = "Finish the last singles along the western path. Do not climb past the brutes.",
+					note = "Follow the west edge. Pull casters back around the rocks.",
 					when = { { k = "level", op = ">=", n = 50 }, { k = "level", op = "<", n = 51, frac = 0.7 }, { k = "onquest", q = { 3823 } } },
 					goals = {
 						{ t = "kill", quest = 3823, title = "Extinguish the Firegut", target = "Firegut Ogre Mage", npc = 7034, count = 15, oi = 1, upto = 8, map = 1428, x = 74.6, y = 43.3, z = 135.1, f = "e", spots = { { x = 74.6, y = 43.3, z = 135.1, r = 15, n = 1 }, { x = 74.6, y = 47.2, z = 133.7, r = 15, n = 1 }, { x = 74.7, y = 37.1, z = 146.5, r = 15, n = 1, alt = true }, { x = 78.1, y = 38.3, z = 170.9, r = 15, n = 1, alt = true }, { x = 80.1, y = 43, z = 174.2, r = 69, n = 8, alt = true }, { x = 77, y = 51.2, z = 137.6, r = 15, n = 1, alt = true }, { x = 78, y = 35.1, z = 159.8, r = 36, n = 2, alt = true }, { x = 82.2, y = 46.6, z = 159.1, r = 36, n = 5, alt = true }, { x = 82.7, y = 38.2, z = 173.1, r = 35, n = 3, alt = true }, { x = 82.6, y = 33.6, z = 142.8, r = 15, n = 1, alt = true }, { x = 83.5, y = 52.2, z = 152.4, r = 15, n = 1, alt = true } }, lvl = 52 },
+					},
+				},
+				{
+					title = "The western mages before the climb",
+					note = "Work north along the lower tents until 51 or your mage count is full. Finish any remaining mages on top after 51.",
+					when = { { k = "level", op = "<", n = 51 }, { k = "onquest", q = { 3823 } } },
+					goals = {
+						{ t = "kill", quest = 3823, title = "Extinguish the Firegut", target = "Firegut Ogre Mage", npc = 7034, count = 15, oi = 1, map = 1428, x = 74.7, y = 37.09, z = 146.5, f = "e", spots = { { x = 74.7, y = 37.09, z = 146.5, r = 16, n = 1 }, { x = 78.1, y = 38.3, z = 170.9, r = 15, n = 1, alt = true }, { x = 78, y = 35.1, z = 159.8, r = 36, n = 2, alt = true }, { x = 74.6, y = 43.3, z = 135.1, r = 15, n = 1, alt = true }, { x = 80.1, y = 43, z = 174.2, r = 69, n = 8, alt = true }, { x = 74.6, y = 47.2, z = 133.7, r = 15, n = 1, alt = true }, { x = 82.7, y = 38.2, z = 173.1, r = 35, n = 3, alt = true }, { x = 82.6, y = 33.6, z = 142.8, r = 15, n = 1, alt = true }, { x = 77, y = 51.2, z = 137.6, r = 15, n = 1, alt = true }, { x = 82.2, y = 46.6, z = 159.1, r = 36, n = 5, alt = true }, { x = 83.5, y = 52.2, z = 152.4, r = 15, n = 1, alt = true } }, lvl = 52 },
+					},
+				},
+				{
+					title = "The last ogres below the tents",
+					note = "Stay on the west side and stop as soon as you reach 51.",
+					when = { { k = "level", op = "<", n = 51 }, { k = "onquest", q = { 3823 } } },
+					goals = {
+						{ t = "kill", target = "Firegut Ogre", npc = 7033, count = 3, map = 1428, x = 74.44, y = 38.44, z = 143.6, f = "e", spots = { { x = 74.44, y = 38.44, z = 143.6, r = 34, n = 2 }, { x = 77, y = 44.4, z = 128.1, r = 57, n = 4, alt = true }, { x = 77.9, y = 33.4, z = 142.6, r = 15, n = 1, alt = true }, { x = 79.2, y = 41.7, z = 126.2, r = 30, n = 2, alt = true }, { x = 76, y = 48.5, z = 135.3, r = 49, n = 5, alt = true }, { x = 80.2, y = 44.8, z = 176.4, r = 55, n = 4, alt = true }, { x = 77.2, y = 55.7, z = 133.8, r = 43, n = 4, alt = true }, { x = 83.1, y = 53.5, z = 142.8, r = 23, n = 2, alt = true }, { x = 87, y = 47, z = 138.3, r = 35, n = 3, alt = true } }, lvl = 51 },
 					},
 				},
 				{
@@ -23833,9 +23849,9 @@ do
 			zoneName = "Tanaris",
 			next = "lions-road/alliance/human-solo/serpent-coil",
 			author = "Michael Pearce",
-			version = 4,
+			version = 5,
 			names = { ["area:1762"] = "Felpaw Village", ["area:1763"] = "Jaedenar", ["area:1766"] = "Shatter Scar Vale", ["area:1767"] = "Irontree Woods", ["area:1770"] = "Shadow Hold", ["area:1998"] = "Talonbranch Glade", ["area:2479"] = "Emerald Sanctuary", ["area:331"] = "Ashenvale", ["area:415"] = "Astranaar", ["area:976"] = "Gadgetzan", ["item:11914"] = "Empty Cursed Ooze Jar", ["item:11948"] = "Empty Tainted Ooze Jar", ["npc:10920"] = "Kelek Skykeeper", ["npc:10921"] = "Taronn Redfeather", ["npc:7086"] = "Cursed Ooze", ["npc:7092"] = "Tainted Ooze", ["npc:7100"] = "Warpwood Moss Flayer", ["npc:7135"] = "Infernal Bodyguard", ["npc:9454"] = "Xavathras", ["npc:9465"] = "Golhine the Hooded", ["npc:9528"] = "Arathandris Silversky", ["object:661778"] = "Statue of Malorne", ["zone:1448"] = "Felwood" },
-			written = { ["Check for {npc:10920}’s samples on the way to the amber grove. Move on when your stack is full."] = "Check for Kelek’s samples on the way to the amber grove. Move on when your stack is full.", ["Pass the last bears on the road south and turn east for {npc:9528}."] = "Pass the last bears on the road south and turn east for Arathandris.", ["The bauble for {npc:9465}"] = "The bauble for Golhine", ["The crater report for {npc:10921}"] = "The crater report for Taronn", ["The first grizzlies for {npc:10920}"] = "The first grizzlies for Kelek", ["The path to {npc:9528}"] = "The path to Arathandris", ["The remaining organs for {npc:10920}"] = "The remaining organs for Kelek", ["Turn south toward {npc:9528}. Take the wolves in your path and check the organs before leaving."] = "Turn south toward Arathandris. Take the wolves in your path and check the organs before leaving.", ["Work down the side of the road. Check for {npc:10920}’s last samples before returning to the sanctuary."] = "Work down the side of the road. Check for Kelek’s last samples before returning to the sanctuary.", ["{npc:10920}’s samples if both stacks are full"] = "Kelek’s samples if both stacks are full", ["{npc:10921} at {area:2479}"] = "Taronn at Emerald Sanctuary", ["{npc:9528} at the southern border"] = "Arathandris at the southern border" },
+			written = { ["Check for {npc:10920}’s samples on the way to the amber grove. Move on when your stack is full."] = "Check for Kelek’s samples on the way to the amber grove. Move on when your stack is full.", ["Keep to the roadside. Check for {npc:10920}’s last samples, then head straight to {area:2479}."] = "Keep to the roadside. Check for Kelek’s last samples, then head straight to Emerald Sanctuary.", ["Pass the last bears on the road south and turn east for {npc:9528}."] = "Pass the last bears on the road south and turn east for Arathandris.", ["The bauble for {npc:9465}"] = "The bauble for Golhine", ["The crater report for {npc:10921}"] = "The crater report for Taronn", ["The first grizzlies for {npc:10920}"] = "The first grizzlies for Kelek", ["The path to {npc:9528}"] = "The path to Arathandris", ["The remaining organs for {npc:10920}"] = "The remaining organs for Kelek", ["Turn south toward {npc:9528}. Take the wolves in your path and check the organs before leaving."] = "Turn south toward Arathandris. Take the wolves in your path and check the organs before leaving.", ["{npc:10920}’s samples if both stacks are full"] = "Kelek’s samples if both stacks are full", ["{npc:10921} at {area:2479}"] = "Taronn at Emerald Sanctuary", ["{npc:9528} at the southern border"] = "Arathandris at the southern border" },
 			fresh = { from = "lions-road/alliance/human-solo/felwood", share = 35, xp = 23600, needs = { 86577, 5159 } },
 			steps = {
 				{
@@ -24061,14 +24077,6 @@ do
 					},
 				},
 				{
-					title = "The meadow outside the amber grove",
-					note = "Work up the outside of the slope. Stay away from Dessecus near the center.",
-					when = { { k = "turnedin", q = 86577 }, { k = "onquest", q = { 4101 } }, { k = "level", op = ">=", n = 51 }, { k = "level", op = "<", n = 52, frac = 0.04 } },
-					goals = {
-						{ t = "kill", target = "Angerclaw Grizzly", npc = 8957, count = 5, map = 1448, x = 56.05, y = 22.16, z = 461.2, f = "e", spots = { { x = 56.05, y = 22.16, z = 461.2, r = 156, n = 8 }, { x = 56.4, y = 26.9, z = 481.3, r = 50, n = 2, alt = true }, { x = 57.6, y = 17.8, z = 499.3, r = 50, n = 1, alt = true }, { x = 53.7, y = 27.5, z = 422.3, r = 50, n = 3, alt = true }, { x = 53.6, y = 15.7, z = 440.2, r = 50, n = 2, alt = true }, { x = 51.7, y = 15.8, z = 439.6, r = 50, n = 2, alt = true }, { x = 61.3, y = 16.3, z = 543.5, r = 85, n = 4, alt = true }, { x = 55.8, y = 10.8, z = 474.9, r = 50, n = 3, alt = true }, { x = 63.8, y = 19.7, z = 572.3, r = 50, n = 2, alt = true }, { x = 50.6, y = 12.5, z = 456.4, r = 63, n = 6, alt = true }, { x = 62.8, y = 13.5, z = 551.8, r = 51, n = 2, alt = true }, { x = 56.3, y = 6.6, z = 499, r = 50, n = 1, alt = true } }, lvl = 52 },
-					},
-				},
-				{
 					title = "Wolves on the last turn",
 					note = "Check for {npc:10920}’s samples on the way to the amber grove. Move on when your stack is full.",
 					when = { { k = "level", op = ">=", n = 51 }, { k = "level", op = "<", n = 52, frac = 0.15 }, { k = "onquest", q = { 4101 } }, { k = "onquest", q = { 86577 } }, { k = "has", neg = true, n = 10, item = 277959 } },
@@ -24078,19 +24086,27 @@ do
 					},
 				},
 				{
-					title = "The top of the slope",
-					note = "Turn north before the middle of the grove. Wait for the patrol to move away.",
-					when = { { k = "turnedin", q = 86577 }, { k = "onquest", q = { 4101 } }, { k = "level", op = ">=", n = 51 }, { k = "level", op = "<", n = 52, frac = 0.04 } },
-					goals = {
-						{ t = "kill", target = "Felpaw Ravager", npc = 8961, count = 4, map = 1448, x = 56.53, y = 21.22, z = 462.4, f = "e", spots = { { x = 56.53, y = 21.22, z = 462.4, r = 120, n = 3 }, { x = 58.3, y = 16.9, z = 506.6, r = 63, n = 1, alt = true }, { x = 54.1, y = 27.2, z = 427.5, r = 84, n = 4, alt = true }, { x = 56.7, y = 12.9, z = 477.7, r = 63, n = 1, alt = true }, { x = 62.1, y = 19.7, z = 554.5, r = 63, n = 2, alt = true }, { x = 53.8, y = 13.5, z = 466.9, r = 63, n = 1, alt = true }, { x = 64.8, y = 20.4, z = 573.6, r = 63, n = 1, alt = true }, { x = 56.1, y = 8.3, z = 487.6, r = 63, n = 1, alt = true } }, lvl = 52 },
-					},
-				},
-				{
 					title = "Moss flayers on the lower trail",
 					note = "Take the first flayers on the west edge. Stay clear of Dessecus. Keep moving north if others are here.",
 					when = { { k = "level", op = ">=", n = 51 }, { k = "onquest", q = { 4101 } } },
 					goals = {
 						{ t = "collect", quest = 4101, title = "Cleansing Felwood", npc = 7100, npcName = "Warpwood Moss Flayer", item = 11503, itemName = "Blood Amber", count = 15, oi = 1, upto = 4, map = 1448, x = 55, y = 19.63, f = "e", spots = { { x = 55, y = 19.63, r = 17, n = 1 }, { x = 55.2, y = 17, r = 53, n = 6 }, { x = 57.4, y = 18.6, r = 57, n = 5 }, { x = 57.6, y = 21.4, r = 49, n = 4 }, { x = 59.2, y = 20.1, r = 15, n = 2 } }, lvl = 53 },
+					},
+				},
+				{
+					title = "The meadow outside the amber grove",
+					note = "Pull the bears back to the moss flayers’ trail. Leave Dessecus in the grove.",
+					when = { { k = "turnedin", q = 86577 }, { k = "onquest", q = { 4101 } }, { k = "level", op = ">=", n = 51 }, { k = "level", op = "<", n = 52, frac = 0.04 } },
+					goals = {
+						{ t = "kill", target = "Angerclaw Grizzly", npc = 8957, count = 5, map = 1448, x = 55.65, y = 21.08, z = 446.2, f = "e", spots = { { x = 55.65, y = 21.08, z = 446.2, r = 72, n = 3 }, { x = 55.7, y = 24.2, z = 444.4, r = 75, n = 5, alt = true }, { x = 57.6, y = 17.8, z = 499.3, r = 50, n = 1, alt = true }, { x = 56.4, y = 26.9, z = 481.3, r = 50, n = 2, alt = true }, { x = 53.6, y = 15.7, z = 440.2, r = 50, n = 2, alt = true }, { x = 53.7, y = 27.5, z = 422.3, r = 50, n = 3, alt = true }, { x = 51.7, y = 15.8, z = 439.6, r = 50, n = 2, alt = true }, { x = 61.3, y = 16.3, z = 543.5, r = 85, n = 4, alt = true }, { x = 55.8, y = 10.8, z = 474.9, r = 50, n = 3, alt = true }, { x = 50.6, y = 12.5, z = 456.4, r = 63, n = 6, alt = true }, { x = 63.8, y = 19.7, z = 572.3, r = 50, n = 2, alt = true }, { x = 62.8, y = 13.5, z = 551.8, r = 51, n = 2, alt = true }, { x = 56.3, y = 6.6, z = 499, r = 50, n = 1, alt = true } }, lvl = 52 },
+					},
+				},
+				{
+					title = "The top of the slope",
+					note = "Take lone ravagers on the edge. Stay west of the shredders and turn northwest toward the remaining flayers.",
+					when = { { k = "turnedin", q = 86577 }, { k = "onquest", q = { 4101 } }, { k = "level", op = ">=", n = 51 }, { k = "level", op = "<", n = 52, frac = 0.04 } },
+					goals = {
+						{ t = "kill", target = "Felpaw Ravager", npc = 8961, count = 4, map = 1448, x = 56.61, y = 19.44, z = 471, f = "e", spots = { { x = 56.61, y = 19.44, z = 471, r = 81, n = 3 }, { x = 58.3, y = 16.9, z = 506.6, r = 63, n = 1, alt = true }, { x = 56.7, y = 12.9, z = 477.7, r = 63, n = 1, alt = true }, { x = 53.8, y = 13.5, z = 466.9, r = 63, n = 1, alt = true }, { x = 62.1, y = 19.7, z = 554.5, r = 63, n = 2, alt = true }, { x = 54.1, y = 27.2, z = 427.5, r = 84, n = 4, alt = true }, { x = 56.1, y = 8.3, z = 487.6, r = 63, n = 1, alt = true }, { x = 64.8, y = 20.4, z = 573.6, r = 63, n = 1, alt = true } }, lvl = 52 },
 					},
 				},
 				{
@@ -24197,6 +24213,14 @@ do
 					},
 				},
 				{
+					title = "Scavengers on the way to Shatter Scar",
+					note = "Stay on the south edge of the pools. Take the wolves here so you can ride straight to the sanctuary after the craters.",
+					when = { { k = "onquest", q = { 5156 } }, { k = "level", op = ">=", n = 51 }, { k = "level", op = "<", n = 52, frac = 0.32 } },
+					goals = {
+						{ t = "kill", target = "Felpaw Scavenger", npc = 8960, count = 6, map = 1448, x = 51.31, y = 31.55, z = 412.2, f = "e", spots = { { x = 51.31, y = 31.55, z = 412.2, r = 80, n = 7 }, { x = 50, y = 32.7, z = 404.2, r = 55, n = 4, alt = true }, { x = 49.5, y = 35.5, z = 404.3, r = 42, n = 1, alt = true }, { x = 45, y = 24, z = 407.5, r = 42, n = 1, alt = true }, { x = 43.5, y = 22.9, z = 418, r = 59, n = 3, alt = true }, { x = 45.5, y = 18.5, z = 423.1, r = 42, n = 1, alt = true }, { x = 40.9, y = 33.7, z = 385.6, r = 44, n = 5, alt = true }, { x = 50.3, y = 15.4, z = 440.1, r = 42, n = 1, alt = true }, { x = 47.7, y = 16, z = 435.5, r = 42, n = 1, alt = true }, { x = 40.4, y = 25.3, z = 408.1, r = 42, n = 1, alt = true }, { x = 39.3, y = 38.8, z = 364.8, r = 42, n = 1, alt = true }, { x = 37.6, y = 39.3, z = 374.2, r = 43, n = 3, alt = true }, { x = 38.8, y = 46.8, z = 352, r = 42, n = 3, alt = true }, { x = 38.7, y = 50.8, z = 324.3, r = 42, n = 2, alt = true }, { x = 42.4, y = 57.7, z = 301.3, r = 42, n = 1, alt = true }, { x = 38, y = 53.6, z = 335.7, r = 42, n = 2, alt = true }, { x = 45.1, y = 69.7, z = 323.8, r = 63, n = 10, alt = true } }, lvl = 50 },
+					},
+				},
+				{
 					title = "Stompers on the southern bank",
 					note = "Follow the outside of the pool toward the road. Leave the deep water and its horrors alone.",
 					when = { { k = "onquest", q = { 5156 } }, { k = "level", op = ">=", n = 51 }, { k = "level", op = "<", n = 52, frac = 0.25 } },
@@ -24239,18 +24263,10 @@ do
 				},
 				{
 					title = "The south road toward the sanctuary",
-					note = "Work down the side of the road. Check for {npc:10920}’s last samples before returning to the sanctuary.",
+					note = "Keep to the roadside. Check for {npc:10920}’s last samples, then head straight to {area:2479}.",
 					when = { { k = "onquest", q = { 5156 } }, { k = "level", op = ">=", n = 51 }, { k = "level", op = "<", n = 52, frac = 0.32 } },
 					goals = {
 						{ t = "kill", target = "Angerclaw Mauler", npc = 8958, count = 5, map = 1448, x = 42.94, y = 62.91, z = 313.1, f = "e", spots = { { x = 42.94, y = 62.91, z = 313.1, r = 49, n = 5 }, { x = 44.4, y = 63.3, z = 338.3, r = 40, n = 2, alt = true }, { x = 44, y = 65.3, z = 326.1, r = 40, n = 7, alt = true }, { x = 42, y = 58.6, z = 297, r = 40, n = 1, alt = true }, { x = 44.4, y = 67.4, z = 322.9, r = 40, n = 2, alt = true }, { x = 38.1, y = 56, z = 337.5, r = 40, n = 1, alt = true }, { x = 39.6, y = 51.6, z = 318.2, r = 40, n = 1, alt = true }, { x = 39.1, y = 45.2, z = 353.7, r = 40, n = 2, alt = true }, { x = 37.9, y = 45, z = 364, r = 40, n = 2, alt = true }, { x = 38.2, y = 43.9, z = 363, r = 40, n = 4, alt = true }, { x = 37.9, y = 42.4, z = 367.6, r = 40, n = 2, alt = true }, { x = 48, y = 38.5, z = 382, r = 40, n = 1, alt = true }, { x = 49.1, y = 36, z = 403.2, r = 40, n = 1, alt = true }, { x = 40, y = 32.9, z = 377.8, r = 40, n = 1, alt = true }, { x = 39.5, y = 30.9, z = 395.2, r = 40, n = 2, alt = true }, { x = 41.4, y = 24, z = 411.4, r = 40, n = 2, alt = true }, { x = 46.8, y = 19.6, z = 425.8, r = 40, n = 1, alt = true }, { x = 44.5, y = 18, z = 423.4, r = 40, n = 1, alt = true }, { x = 46.3, y = 15.6, z = 440.3, r = 40, n = 1, alt = true }, { x = 49.7, y = 16.3, z = 423.9, r = 40, n = 1, alt = true } }, lvl = 50 },
-					},
-				},
-				{
-					title = "The lower slope toward the bend",
-					note = "Follow the wolves south past the bend to {area:2479}.",
-					when = { { k = "onquest", q = { 5156 } }, { k = "level", op = ">=", n = 51 }, { k = "level", op = "<", n = 52, frac = 0.32 } },
-					goals = {
-						{ t = "kill", target = "Felpaw Scavenger", npc = 8960, count = 6, map = 1448, x = 44.4, y = 70.21, z = 303.8, f = "e", spots = { { x = 44.4, y = 70.21, z = 303.8, r = 108, n = 10 }, { x = 42.4, y = 57.7, z = 301.3, r = 42, n = 1, alt = true }, { x = 38, y = 53.6, z = 335.7, r = 42, n = 2, alt = true }, { x = 38.7, y = 50.8, z = 324.3, r = 42, n = 2, alt = true }, { x = 38.8, y = 46.8, z = 352, r = 42, n = 3, alt = true }, { x = 39.3, y = 38.8, z = 364.8, r = 42, n = 1, alt = true }, { x = 37.6, y = 39.3, z = 374.2, r = 43, n = 3, alt = true }, { x = 49.5, y = 35.5, z = 404.3, r = 42, n = 1, alt = true }, { x = 40.9, y = 33.7, z = 385.6, r = 44, n = 5, alt = true }, { x = 50, y = 32.7, z = 404.2, r = 55, n = 4, alt = true }, { x = 51.8, y = 30.9, z = 421.9, r = 42, n = 7, alt = true }, { x = 40.4, y = 25.3, z = 408.1, r = 42, n = 1, alt = true }, { x = 45, y = 24, z = 407.5, r = 42, n = 1, alt = true }, { x = 43.5, y = 22.9, z = 418, r = 59, n = 3, alt = true }, { x = 45.5, y = 18.5, z = 423.1, r = 42, n = 1, alt = true }, { x = 47.7, y = 16, z = 435.5, r = 42, n = 1, alt = true }, { x = 50.3, y = 15.4, z = 440.1, r = 42, n = 1, alt = true } }, lvl = 50 },
 					},
 				},
 				{
@@ -29369,8 +29385,8 @@ do
 			zoneName = "The Barrens",
 			next = "lions-road/alliance/human-solo/sorrow-hill",
 			author = "Michael Pearce",
-			version = 5,
-			names = { ["area:392"] = "Ratchet", ["area:537"] = "Fire Plume Ridge", ["area:541"] = "Marshal's Refuge", ["area:542"] = "Fungal Rock", ["area:976"] = "Gadgetzan", ["area:980"] = "Thistleshrub Valley", ["npc:9117"] = "J.D. Collie", ["npc:9272"] = "Spark Nilminer", ["npc:9619"] = "Torwa Pathfinder", ["npc:9998"] = "Shizzle", ["zone:1446"] = "Tanaris" },
+			version = 6,
+			names = { ["area:392"] = "Ratchet", ["area:537"] = "Fire Plume Ridge", ["area:541"] = "Marshal's Refuge", ["area:542"] = "Fungal Rock", ["area:976"] = "Gadgetzan", ["area:980"] = "Thistleshrub Valley", ["item:280459"] = "Crystal Infused Scale", ["npc:9117"] = "J.D. Collie", ["npc:9272"] = "Spark Nilminer", ["npc:9619"] = "Torwa Pathfinder", ["npc:9998"] = "Shizzle", ["zone:1446"] = "Tanaris" },
 			written = { ["Bones for {npc:9272}"] = "Bones for Spark", ["Bones if you missed {npc:9272}"] = "Bones if you missed Spark" },
 			fresh = { from = "lions-road/alliance/human-solo/gaping-chasm", share = 31, xp = 30500, needs = { 4504, 4284 } },
 			steps = {
@@ -29447,6 +29463,14 @@ do
 					},
 				},
 				{
+					title = "The short bank back to Torwa",
+					note = "Check the raptors on the path back to camp for a {item:280459}. Hand it in with the crystal if it drops. Do not wait for one.",
+					when = { { k = "level", op = ">=", n = 50 }, { k = "level", op = "<", n = 51, frac = 0.64 }, { k = "complete", q = 87492 } },
+					goals = {
+						{ t = "kill", target = "Ravasaur", npc = 6505, count = 2, map = 1449, x = 68.07, y = 74.95, z = -271.6, f = "e", spots = { { x = 68.07, y = 74.95, z = -271.6, r = 82, n = 3 }, { x = 64, y = 72.4, z = -272.1, r = 54, n = 3, alt = true }, { x = 64.1, y = 78.9, z = -272, r = 45, n = 3, alt = true }, { x = 66.8, y = 66.2, z = -269.4, r = 65, n = 3, alt = true }, { x = 61.3, y = 75.3, z = -272.1, r = 81, n = 6, alt = true }, { x = 60.6, y = 78.1, z = -274.2, r = 45, n = 1, alt = true }, { x = 62.2, y = 66.7, z = -265, r = 57, n = 3, alt = true }, { x = 60.2, y = 70.4, z = -270.6, r = 45, n = 2, alt = true }, { x = 61, y = 82.1, z = -273.6, r = 46, n = 4, alt = true }, { x = 66.4, y = 61.3, z = -271.9, r = 94, n = 6, alt = true }, { x = 58, y = 77.9, z = -270.7, r = 54, n = 4, alt = true } }, lvl = 49 },
+					},
+				},
+				{
 					title = "The crystal for Torwa",
 					when = { { k = "complete", q = 87492 } },
 					goals = {
@@ -29472,7 +29496,7 @@ do
 					note = "Work west from the camp past the south shore. Keep the hive well to the south.",
 					when = { { k = "level", op = ">=", n = 50 }, { k = "level", op = "<", n = 51, frac = 0.64 }, { k = "onquest", q = { 3882, 4503, 4504, 4289 } } },
 					goals = {
-						{ t = "kill", target = "Ravasaur", npc = 6505, count = 5, map = 1449, x = 64.01, y = 77.47, z = -273.8, f = "e", spots = { { x = 64.01, y = 77.47, z = -273.8, r = 81, n = 3 }, { x = 61.3, y = 75.3, z = -272.1, r = 81, n = 6, alt = true }, { x = 64, y = 72.4, z = -272.1, r = 54, n = 3, alt = true }, { x = 60.6, y = 78.1, z = -274.2, r = 45, n = 1, alt = true }, { x = 61, y = 82.1, z = -273.6, r = 46, n = 4, alt = true }, { x = 67.7, y = 73.6, z = -272.1, r = 45, n = 3, alt = true }, { x = 58, y = 77.9, z = -270.7, r = 54, n = 4, alt = true }, { x = 60.2, y = 70.4, z = -270.6, r = 45, n = 2, alt = true }, { x = 62.2, y = 66.7, z = -265, r = 57, n = 3, alt = true }, { x = 66.8, y = 66.2, z = -269.4, r = 65, n = 3, alt = true }, { x = 66.4, y = 61.3, z = -271.9, r = 94, n = 6, alt = true } }, lvl = 49 },
+						{ t = "kill", target = "Ravasaur", npc = 6505, count = 3, map = 1449, x = 64.01, y = 77.47, z = -273.8, f = "e", spots = { { x = 64.01, y = 77.47, z = -273.8, r = 81, n = 3 }, { x = 61.3, y = 75.3, z = -272.1, r = 81, n = 6, alt = true }, { x = 64, y = 72.4, z = -272.1, r = 54, n = 3, alt = true }, { x = 60.6, y = 78.1, z = -274.2, r = 45, n = 1, alt = true }, { x = 61, y = 82.1, z = -273.6, r = 46, n = 4, alt = true }, { x = 67.7, y = 73.6, z = -272.1, r = 45, n = 3, alt = true }, { x = 58, y = 77.9, z = -270.7, r = 54, n = 4, alt = true }, { x = 60.2, y = 70.4, z = -270.6, r = 45, n = 2, alt = true }, { x = 62.2, y = 66.7, z = -265, r = 57, n = 3, alt = true }, { x = 66.8, y = 66.2, z = -269.4, r = 65, n = 3, alt = true }, { x = 66.4, y = 61.3, z = -271.9, r = 94, n = 6, alt = true } }, lvl = 49 },
 					},
 				},
 				{
