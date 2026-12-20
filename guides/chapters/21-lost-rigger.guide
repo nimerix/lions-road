@@ -4,7 +4,7 @@ levels 43-45
 zone Tanaris
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 10
+version 11
 next lions-road/alliance/human-solo/woodpaw
 
 step The northern wells if this is your first visit
@@ -296,6 +296,7 @@ step Orders for the eastern dock
 
 step Steamwheedle's eastern dock
   label wharf
+  keep boarding The Powderfuse ship crosses to the Eastern Kingdoms.
   note "The Powderfuse ship crosses to the Eastern Kingdoms."
   goto 68.58,22.99 "Boat to Powderfuse Port"
 
@@ -426,9 +427,8 @@ step The foot of the ramp
   when !has 4338 x20
   when level<44.46
   zone Riverglades
-  kill 257916 x5 @91.40,39.91 live either
-  collect 4338 x20 anywhere either
-  tip Take the bombardiers guarding the ramp. Use the cloth at Farholde and leave the deck if Gul’gash is passing.
+  kill 257916 x5 @91.40,39.91 live -- Clear only the ramp. Save any Mageweave Cloth for Farholde.
+  tip Leave the deck if Gul’gash is passing. Do not wait for cloth.
 
 step The southern Eastsea ship
   when level>=43
@@ -897,9 +897,8 @@ step Fangs along Mistvale Valley
   when !has 2799 x10
   when level<44.61
   zone Stranglethorn Vale
-  kill 1557 x8 @33.03,66.12 era either
-  collect 2799 x10 anywhere either
-  tip Loot gorillas on the road north. Ten fangs are enough for one attempt with help. Do not stop here for missing fangs.
+  kill 1557 x8 @33.03,66.12 era -- Stop at 10 gorilla fangs.
+  tip Loot gorillas on the road north. Leave with whatever drops. The cave event is for a group.
 
 step The path above the basilisk pools
   when onquest 95325
@@ -972,8 +971,7 @@ step The turn back through Mistvale
   when !has 2799 x10
   when level<44.7
   zone Stranglethorn Vale
-  kill 1558 x5 @35.48,63.33 era either
-  collect 2799 x10 anywhere either
+  kill 1558 x5 @35.48,63.33 era -- Stop at 10 gorilla fangs.
   tip Stay on the road back to Ruzzgot. Keep ten fangs if you want to help Fin.
 
 step Ruzzgot on the road into Booty Bay
@@ -988,7 +986,7 @@ step Fin and the fever
   when !onquest 348
   zone Stranglethorn Vale
   accept 348
-  tip Take this only with help for the waves. Use ten fangs from the apes in Feralas.
+  tip Take this only with help for the waves. Bring ten fangs from the gorillas.
 
 step Unbagwa at the cave
   when has 2799 x10
@@ -1343,6 +1341,7 @@ step The letter for Friz
 step The Powderfuse ship back to Tanaris
   zone Riverglades
   goto 80.60,54.61 "Steamwheedle boat" live
+  keep boarding Ride east from the keep to Powderfuse. Stop at Friz before you board if you have Ruzzgot's letter.
   note "Ride east from the keep to Powderfuse. Stop at Friz before you board if you have Ruzzgot's letter."
 
 step The western crossing

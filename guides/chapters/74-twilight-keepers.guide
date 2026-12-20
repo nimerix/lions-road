@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/twilight-keepers
 title The Twilight keepers
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 2
+version 3
 faction Alliance
 levels 57-59
 zone Silithus
@@ -126,7 +126,6 @@ step Chapter two at Twilight Outpost
 
 step The first flayers past the tents
   when onquest 8278
-  when !complete 8278
   when !has 20375 x3
   zone Silithus
   kill 11737 x3 @26.45,81.54 era either
@@ -135,7 +134,6 @@ step The first flayers past the tents
 
 step The low dunes east of the outpost
   when onquest 8278
-  when !complete 8278
   when !has 20375 x3
   zone Silithus
   kill 11737 x2 @30.35,83.38 era either
@@ -151,7 +149,6 @@ step Spiders on the road to Bronzebeard’s camp
 
 step Fangs near the explorers
   when onquest 8278
-  when !complete 8278
   when !has 20377 x3
   zone Silithus
   kill 11739 x4 @36.42,83.02 era either

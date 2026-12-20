@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/outer-crater
 title Darnassus and the Deadwood village
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 2
+version 3
 faction Alliance
 levels 48-50
 zone Un'Goro Crater
@@ -32,6 +32,7 @@ step The north pier at Auberdine
   when !taxi "Rut'theran Village"
   zone Darkshore
   goto 33.31,39.82 "Rut’theran Village ship" era
+  keep boarding This ship crosses to Teldrassil.
   note "This ship crosses to Teldrassil."
   enter "Teldrassil"
 
@@ -126,6 +127,7 @@ step From the refuge if you skipped Darnassus
 step The north road out of Ashenvale
   zone Ashenvale
   goto 55.85,31.70 "Road into Felwood" era
+  keep safety Leave the east road before the Horde outpost. Take the north road into Felwood.
   note "Leave the east road before the Horde outpost. Take the north road into Felwood."
 
 step Grazle by the south road
@@ -137,14 +139,12 @@ step Grazle by the south road
   tip The village has fewer pathfinders than Grazle needs. Take the first ones you see, then visit the sanctuary before finishing the count.
 
 step Pathfinders on the east side
-  when !complete 8460
   when onquest 8460
   zone Felwood
   kill 7155 x6 quest 8460.2 upto 3 @49.22,91.69 era
   tip Follow the huts south, then west. Do not wait at the first hut.
 
 step Warriors and gardeners at the huts
-  when !complete 8460
   when onquest 8460
   zone Felwood
   kill 7153 x6 quest 8460.1 @48.34,90.89 era
@@ -161,7 +161,6 @@ step Kelek in Emerald Sanctuary
 
 step Kelek’s samples on the road
   when onquest 86577
-  when !complete 86577
   zone Felwood
   along until furbolgs
   collect 277958 x8 quest 86577.1 npc 8956 @45.26,84.28 live
@@ -342,8 +341,7 @@ step Feathers at the village entrance
   when turnedin 8460
   when !has 21377 x5
   zone Felwood
-  kill 7153 x6 @48.85,90.49 era either
-  collect 21377 x5 anywhere either
+  kill 7153 x6 @48.85,90.49 era -- Stop at 5 headdress feathers.
   tip Take the warriors by the entrance as you cross west. Keep any headdress feathers. Five earn Timbermaw standing for the tunnel to Winterspring.
 
 step The north side of the huts
@@ -351,8 +349,7 @@ step The north side of the huts
   when turnedin 8460
   when !has 21377 x5
   zone Felwood
-  kill 7154 x4 @47.68,88.76 era either
-  collect 21377 x5 anywhere either
+  kill 7154 x4 @47.68,88.76 era -- Stop at 5 headdress feathers.
   tip Keep to the northern huts. Stay clear of Ragepaw and the den.
 
 step The crossing between the huts
@@ -376,8 +373,7 @@ step The pathfinders on the outside
   when turnedin 8460
   when !has 21377 x5
   zone Felwood
-  kill 7155 x3 @46.37,88.94 era either
-  collect 21377 x5 anywhere either
+  kill 7155 x3 @46.37,88.94 era -- Stop at 5 headdress feathers.
   tip Leave the village by the western path. Do not wait for more patrols.
 
 step Jadefire patrols at the edge of the glen
@@ -430,7 +426,6 @@ step The approach to Jadefire Glen
 
 step The eastern huts in the glen
   when level>=49
-  when !complete 4421
   when onquest 4421
   zone Felwood
   kill 7109 x11 quest 4421.1 upto 5 @42.03,85.05 era
@@ -447,7 +442,6 @@ step Across the clearing to the second group
 
 step The western huts in the glen
   when level>=49
-  when !complete 4421
   when onquest 4421
   zone Felwood
   kill 7109 x11 quest 4421.1 @40.69,83.79 era

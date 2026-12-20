@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/searing-gorge
 title The Badlands and Thorium Point
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 7
+version 8
 faction Alliance
 levels 44-46
 zone The Hinterlands
@@ -346,7 +346,6 @@ step Windblade on the rim
   accept 3441
 
 step Windblade's story
-  when !complete 3441
   when onquest 3441
   zone Searing Gorge
   talk 8479 quest 3441.1
@@ -443,6 +442,7 @@ step The path through the excavation
   zone Searing Gorge
   goto 63.90,60.39 "Dark Iron dig" era
   goto 68.87,33.24 "Northern camp" era
+  keep safety Start with the five geologists by the outhouse. If you need more, head north on the east side of the gorge. Stay out of the pit.
   note "Start with the five geologists by the outhouse. If you need more, head north on the east side of the gorge. Stay out of the pit."
 
 step Oil from the northern camp

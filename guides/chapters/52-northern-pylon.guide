@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/northern-pylon
 title The northern pylon and the tar pits
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 4
+version 5
 faction Alliance
 levels 50-52
 zone The Barrens
@@ -21,12 +21,14 @@ step Tar from the last circuit
 step The western Tanaris ramp
   zone Tanaris
   goto 27.08,57.20 "Path down to the crater" era
+  keep safety Take the descending path west of Thistleshrub Valley. Follow it north below the cliffs.
   note "Take the descending path west of Thistleshrub Valley. Follow it north below the cliffs."
 
 step The camp below the pass
   zone Un'Goro Crater
   enter "Un'Goro Crater"
   goto 71.64,75.96 "Torwa Pathfinder" era
+  keep safety Stay on the path all the way down. Watch for roaming devilsaurs and let them pass.
   note "Stay on the path all the way down. Watch for roaming devilsaurs and let them pass."
 
 step The three pelts for Torwa
@@ -64,7 +66,6 @@ step Runners by the crystal
   tip Pull the runners away from the eggs before crossing to the islet.
 
 step The blue crystal at the water
-  when !complete 87492
   when onquest 87492
   zone Un'Goro Crater
   collect 280417 quest 87492.1 @66.28,75.16 live
@@ -260,7 +261,6 @@ step Tar along the circuit
 
 step The first flock above the refuge
   when level>=50
-  when !complete 4501
   when onquest 4501
   zone Un'Goro Crater
   kill 9166 x10 quest 4501.1 upto 4 @50.60,10.00 era
@@ -268,7 +268,6 @@ step The first flock above the refuge
 
 step The crystal above the northern ledge
   when level>=50
-  when !complete 4285
   when onquest 4285
   zone Un'Goro Crater
   interact 164955 quest 4285.1 @56.52,12.54 era
@@ -276,7 +275,6 @@ step The crystal above the northern ledge
 
 step The flock behind the northern pylon
   when level>=50
-  when !complete 4501
   when onquest 4501
   zone Un'Goro Crater
   kill 9166 x10 quest 4501.1 @57.20,10.20 era

@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/shendralas
 title Desolace and the pylons of Shen'dralas
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 10
+version 11
 faction Alliance
 levels 40-43
 zone Tanaris
@@ -58,13 +58,11 @@ step Any satyr reagents for Kreldig
   turnin 1458
 
 step The venom and hides for Kreldig
-  skipto reagents when turnedin 1459
-  skipto orders when !complete 1459
+  when complete 1459
   zone Desolace
   turnin 1459
 
 step Kreldig's last set of reagents
-  label reagents
   when turnedin 1459
   when !turnedin 1466
   when !onquest 1466
@@ -72,7 +70,6 @@ step Kreldig's last set of reagents
   accept 1466
 
 step Vahlarriel's orders before Thunder Axe
-  label orders
   when turnedin 1465
   when !turnedin 5741
   when !turnedin 97284
@@ -150,7 +147,6 @@ step Captains below the western portal
 
 step The second set of reagents on the south road
   when onquest 1459
-  when !complete 1459
   zone Desolace
   collect 6249 x3 quest 1459.2 npc 4700 @51.95,56.10 era
   tip Leave the ancient kodos alone. Only hunt aged kodos as you cross the graveyard.
@@ -205,6 +201,7 @@ step The first captains on the way south
   when onquest 1466
   zone Desolace
   goto 51.44,81.84 "Captains around the southern portal" era
+  keep safety Take the captains you can separate, then head east for the valley. Loot hunters and sisters on the way. Avoid Des’Altek and Lord Azrethoc.
   note "Take the captains you can separate, then head east for the valley. Loot hunters and sisters on the way. Avoid Des’Altek and Lord Azrethoc."
 
 step The stairs below Gimashi
@@ -274,6 +271,7 @@ step The western pylon
 step The lower path to Bristleback Retreat
   when onquest 92914
   zone Shen'dralas
+  keep safety Stay south of the giant skeletons. Let the elite Magram Necrokhan and Corpsefeeder pass before crossing to the eastern pylon. Leave the upper camp alone.
   note "Stay south of the giant skeletons. Let the elite Magram Necrokhan and Corpsefeeder pass before crossing to the eastern pylon. Leave the upper camp alone."
   goto 72.63,26.04 "South of the eastern pylon" live
 
@@ -288,6 +286,7 @@ step The south approach to the eastern pylon
 step The eastern pylon at Bristleback Retreat
   when onquest 92914
   when !complete 92914
+  keep phasing Approaching the eastern pylon gives credit for Strange Pylons.
   note "Approaching the eastern pylon gives credit for Strange Pylons."
   goto 73.01,23.64 "Eastern pylon" live r 15
   tip Check that both the western and eastern pylons count before heading south to the temple.
@@ -471,7 +470,6 @@ step A copy for the Harborage
 
 step Scorpions on the return to the point
   when onquest 1459
-  when !complete 1459
   zone Desolace
   collect 6248 x7 quest 1459.1 npc 4696 @73.91,31.35 era
   tip Watch for snappers as you head north. Stop when the path turns toward the flight master.
@@ -514,6 +512,7 @@ step The fork to the dragon nests
   when level<42.18
   when !turnedin 98205
   zone Dustwallow Marsh
+  keep safety Take the south trail to Drazzit. Stick to the path. Pass the den to reach the camp.
   note "Take the south trail to Drazzit. Stick to the path. Pass the den to reach the camp."
   goto 41.01,75.73 "Drazzit Dripvalve" era
 

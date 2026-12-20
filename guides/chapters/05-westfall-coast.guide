@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/westfall-coast
 title Moonbrook and the Lakeshire road
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 7
+version 8
 faction Alliance
 levels 16-19
 zone Westfall
@@ -233,6 +233,7 @@ step Martie's boar hunt before leaving the farm
 
 step Breanna if the stew is ready
   when complete 92
+  when has 1080 x5
   turnin 92
 
 step Darcy at the inn

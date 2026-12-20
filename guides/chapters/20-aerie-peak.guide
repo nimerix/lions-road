@@ -4,7 +4,7 @@ levels 41-44
 zone Loch Modan
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 12
+version 13
 next lions-road/alliance/human-solo/feralas
 
 step The report from Agmond’s End
@@ -1039,6 +1039,7 @@ step Leave the eye behind
   abandon 576 -- Skip to keep the search. There is no need to clear the beach again.
 
 step The Ratchet boat
+  keep boarding The ship crosses to Kalimdor.
   note "The ship crosses to Kalimdor."
   goto 25.67,73.08 "Boat to Ratchet"
 

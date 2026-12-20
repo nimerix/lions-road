@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/forgotten-coast
 title The Forgotten Coast and the missing courier
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 3
+version 4
 faction Alliance
 levels 46-48
 zone The Barrens
@@ -26,6 +26,7 @@ step The bridge into Azshara
   when !taxi "Talrendis Point"
   zone Ashenvale
   goto 94.56,47.60 "Bridge into Azshara" era
+  keep safety Stay clear of the guards at Splintertree Post. Cross the river by the eastern bridge.
   note "Stay clear of the guards at Splintertree Post. Cross the river by the eastern bridge."
   enter "Azshara"
 
@@ -145,6 +146,7 @@ step The north pier at Auberdine
   when !taxi "Rut'theran Village"
   zone Darkshore
   goto 33.31,39.82 "Rut’theran Village ship" era
+  keep boarding This ship crosses to Teldrassil.
   note "This ship crosses to Teldrassil."
   enter "Teldrassil"
 
@@ -251,6 +253,7 @@ step North of Camp Mojache
   goto 76.88,40.85 "Leave the road before the Horde camp" era
   goto 74.38,40.12 "Stay north of the guards" era
   goto 72.31,40.00 "Cross west above the camp" era
+  keep safety Turn north before the Horde camp and follow the slope west. Stay uphill until you are past the last guard. Do not take the road through the camp.
   note "Turn north before the Horde camp and follow the slope west. Stay uphill until you are past the last guard. Do not take the road through the camp."
 
 step The crossing to Feathermoon
@@ -258,6 +261,7 @@ step The crossing to Feathermoon
   label ferry
   zone Feralas
   goto 43.13,42.76 "Feathermoon ferry" era
+  keep boarding Follow the west road past Feral Scar Vale. Stay inland to avoid the sea elementals. Board the ferry at the dock. Save any livers along the way, then move on.
   note "Follow the west road past Feral Scar Vale. Stay inland to avoid the sea elementals. Board the ferry at the dock. Save any livers along the way, then move on."
 
 step Feathermoon Stronghold
@@ -308,6 +312,7 @@ step Ginro and the lost rowboat
 
 step The ferry to the mainland
   zone Feralas
+  keep boarding Cross to the Forgotten Coast. Do not swim toward the giants.
   note "Cross to the Forgotten Coast. Do not swim toward the giants."
   goto 31.01,39.51 "Mainland ferry" era r 25
 
@@ -411,6 +416,7 @@ step The first striders below the dock
   when level>=47
   zone Feralas
   goto 44.34,46.61 "Wave Strider" era
+  keep safety Use Zorbin’s device on each giant before pulling.
   note "Use Zorbin’s device on each giant before pulling."
   tip Shrink each strider first. Check the name starts with Zapped before you attack. Work south along the water, looting elementals between striders.
 
@@ -451,6 +457,7 @@ step The residue for Zorbin
 step The ferry back with the knife
   zone Feralas
   goto 43.13,42.76 "Feathermoon ferry" era r 25
+  keep boarding Take the ferry back to Feathermoon.
   note "Take the ferry back to Feathermoon."
 
 step Ginro’s discarded knife
@@ -490,12 +497,14 @@ step From Thalanaar to the gnoll camp
   goto 76.88,40.85 "Leave the road before the Horde camp" era
   goto 74.38,40.12 "Stay north of the guards" era
   goto 72.31,40.00 "Cross west above the camp" era
+  keep safety Turn north before the Horde camp and follow the slope west. Stay uphill until you are past the last guard. Do not take the road through the camp.
   note "Turn north before the Horde camp and follow the slope west. Stay uphill until you are past the last guard. Do not take the road through the camp."
 
 step The ferry if you missed Thalanaar
   when !taxi "Thalanaar"
   zone Feralas
   goto 31.01,39.51 "Forgotten Coast ferry" era r 25
+  keep boarding Take the ferry to the mainland. Follow the road east.
   note "Take the ferry to the mainland. Follow the road east."
 
 step The forest road from the ferry
@@ -503,6 +512,7 @@ step The forest road from the ferry
   zone Feralas
   goto 57.86,55.52 "Road through the trees" era
   goto 65.16,51.95 "Western gnoll camps" era
+  keep safety Stay south of Camp Mojache and approach the backpacks from the west.
   note "Stay south of Camp Mojache and approach the backpacks from the west."
 
 step The eastern Woodpaw tents
@@ -552,7 +562,6 @@ step The pod in the chamber
   tip Wait for Raschal after opening the pod.
 
 step Wait for Raschal to finish speaking
-  when !complete 4265
   when onquest 4265
   zone Feralas
   complete 4265 @72.13,63.84 era
@@ -564,6 +573,7 @@ step The slope east of the pen
   goto 72.31,40.00 "West side of Camp Mojache" era
   goto 74.38,40.12 "Uphill from the guards" era
   goto 76.88,40.85 "Rejoin the east road" era
+  keep safety Stay above the Horde camp until you are east of the guards.
   note "Stay above the Horde camp until you are east of the guards."
 
 step The flight master at the east border

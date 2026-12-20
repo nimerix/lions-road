@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/daegun
 title The ruins of Dae’gun
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 2
+version 3
 faction Alliance
 levels 57-58
 zone Mount Hyjal
@@ -18,7 +18,6 @@ step Maerion at the north end of the ruins
 
 step Hounds below Maerion
   when onquest 92960
-  when !complete 92960
   when !has 271220 x6
   zone Mount Hyjal
   kill 249230 x9 @64.36,35.43 live either
@@ -27,7 +26,6 @@ step Hounds below Maerion
 
 step The last spikes on the way back
   when onquest 97009
-  when !complete 97009
   when has 276100 x8
   when !has 276100 x12
   zone Mount Hyjal

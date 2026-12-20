@@ -4,7 +4,7 @@ levels 54-56
 zone Western Plaguelands
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 9
+version 10
 next lions-road/alliance/human-solo/hyjal
 
 step Chillwind to the westbound ship
@@ -15,6 +15,7 @@ step Chillwind to the westbound ship
 step The ship at Menethil Harbor
   zone Wetlands
   goto 4.49,56.66 "Auberdine ship" era
+  keep boarding Stay aboard at Southshore. Get off at Auberdine.
   note "Stay aboard at Southshore. Get off at Auberdine."
   enter "Darkshore"
 
@@ -28,6 +29,7 @@ step The north pier at Auberdine
   when !taxi "Rut'theran Village"
   zone Darkshore
   goto 33.31,39.82 "Rut’theran Village ship" era
+  keep boarding This ship crosses to Teldrassil.
   note "This ship crosses to Teldrassil."
   enter "Teldrassil"
 
@@ -134,7 +136,6 @@ step The road below Starfall
 
 step The first chillwinds near the lake
   when onquest 4809
-  when !complete 4809
   when !has 12444 x8
   zone Winterspring
   kill 7447 x3 @53.20,37.74 era either
@@ -143,7 +144,6 @@ step The first chillwinds near the lake
 
 step The open ground west of the lake
   when onquest 4809
-  when !complete 4809
   when !has 12444 x8
   zone Winterspring
   kill 7447 x3 @48.98,40.81 era either
@@ -152,7 +152,6 @@ step The open ground west of the lake
 
 step Chillwinds above the southern camp
   when onquest 4809
-  when !complete 4809
   when !has 12444 x8
   zone Winterspring
   kill 7447 x3 @45.77,44.94 era either
@@ -176,7 +175,6 @@ step The hollow beside the southern den
 step Den watchers south of the road
   only Alliance
   when level>=54
-  when !complete 5082
   when onquest 5082
   zone Winterspring
   kill 7440 x8 quest 5082.2 @41.60,42.64 era upto 4
@@ -184,7 +182,6 @@ step Den watchers south of the road
 
 step The clearing above the hot springs
   when onquest 4809
-  when !complete 4809
   when !has 12444 x8
   zone Winterspring
   kill 7447 x3 @37.18,44.46 era either
@@ -193,7 +190,6 @@ step The clearing above the hot springs
 
 step The last chillwinds near the springs
   when onquest 4809
-  when !complete 4809
   when !has 12444 x8
   zone Winterspring
   kill 7447 x3 @33.80,44.64 era either
@@ -241,7 +237,6 @@ step Totemics along the huts
 step The western den watchers
   only Alliance
   when level>=54
-  when !complete 5082
   when onquest 5082
   zone Winterspring
   kill 7440 x8 quest 5082.2 @30.50,36.92 era
@@ -342,7 +337,6 @@ step The approach to Bloodmaw
 step Bloodmaw in Felpaw Village
   only Alliance
   when level>=54
-  when !complete 87346
   when onquest 87346
   zone Felwood
   collect 236631 quest 87346.1 npc 9462 @62.66,7.86 map 1448 live
@@ -369,7 +363,7 @@ step The north fork of Timbermaw Hold
   enter "Moonglade"
 
 step The Alliance flight path in Moonglade
-  when zone "Moonglade"
+  when onquest 6762
   zone Moonglade
   getfp "Moonglade"
   tip Speak to Sindrayl near the southern end of the lake.

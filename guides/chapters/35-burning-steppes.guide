@@ -4,7 +4,7 @@ levels 56-57
 zone Stranglethorn Vale
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 7
+version 8
 next lions-road/alliance/human-solo/chillwind
 
 step Booty Bay to Stormwind for Shaw
@@ -67,28 +67,24 @@ step The first bend below the pass
   tip Take the upper path west. Stay out of Dreadmaul Hold.
 
 step Two servants north of Dreadmaul Hold
-  when !complete 2681
   when onquest 2681
   zone Blasted Lands
   kill 7669 x3 quest 2681.2 @43.38,10.64 era upto 1
   tip One servant is here and the second is just to the west. Release each at its own stone. The third is far south. Do not wait here.
 
 step The next stone west of the road
-  when !complete 2681
   when onquest 2681
   zone Blasted Lands
   kill 7669 x3 quest 2681.2 @41.22,14.43 era upto 2
   tip Check for two before turning south. Use the stone beside this servant.
 
 step The three stones of Sevine
-  when !complete 2681
   when onquest 2681
   zone Blasted Lands
   kill 7671 x3 quest 2681.4 @38.24,33.88 era upto 1
   tip Stay away from Vek’zol and follow the foothills to the first stone. Two more are southeast, above the next bend.
 
 step The last two servants of Sevine
-  when !complete 2681
   when onquest 2681
   zone Blasted Lands
   kill 7671 x3 quest 2681.4 @40.99,40.09 era
@@ -102,7 +98,6 @@ step The path to Grol’s last stone
   tip Follow the lower ground east. Stay clear of the elite demon patrol.
 
 step Grol’s last servant at the southern stone
-  when !complete 2681
   when onquest 2681
   zone Blasted Lands
   kill 7669 x3 quest 2681.2 @48.33,42.93 era
@@ -116,28 +111,24 @@ step The trail above the southern stones
   tip Approach from the north. Watch for Teremus before entering the open ground.
 
 step Razelikh’s western stones
-  when !complete 2681
   when onquest 2681
   zone Blasted Lands
   kill 7668 x9 quest 2681.1 @55.05,48.55 era upto 2
   tip Take the four stones down the west side. Start here and follow them southwest. Each stone must be used separately.
 
 step The southwest corner of the stones
-  when !complete 2681
   when onquest 2681
   zone Blasted Lands
   kill 7668 x9 quest 2681.1 @51.72,57.12 era upto 4
   tip Take the southern pair before turning east. The first stones will refresh while you do the eastern ones.
 
 step Razelikh’s eastern stones
-  when !complete 2681
   when onquest 2681
   zone Blasted Lands
   kill 7668 x9 quest 2681.1 @62.84,56.81 era upto 6
   tip Move east to the pair by the bend, then north for the seventh. Do not wait for respawns.
 
 step The seventh servant below Serpent’s Coil
-  when !complete 2681
   when onquest 2681
   zone Blasted Lands
   kill 7668 x9 quest 2681.1 @61.79,51.17 era upto 7
@@ -151,7 +142,6 @@ step The southern edge of Serpent’s Coil
   tip Clear the path beside the stones. Leave the caves alone.
 
 step Two stones beside Serpent’s Coil
-  when !complete 2681
   when onquest 2681
   zone Blasted Lands
   kill 7670 x3 quest 2681.3 @64.28,46.82 era upto 2
@@ -165,14 +155,12 @@ step The bend between the last two stones
   tip Stay on the slope. Keep the stone close when you pull the servant.
 
 step Allistarj’s northern stone
-  when !complete 2681
   when onquest 2681
   zone Blasted Lands
   kill 7670 x3 quest 2681.3 @64.37,34.25 era
   tip Check all three releases before returning southwest.
 
 step Razelikh’s last two releases
-  when !complete 2681
   when onquest 2681
   zone Blasted Lands
   kill 7668 x9 quest 2681.1 @54.09,52.49 era
@@ -257,7 +245,6 @@ step The west end of the ruined walls
   tip Pull the reavers out from the rocks. Check for Thauris Balgarr and the roaming core hound.
 
 step The tablet at the western end of the ruins
-  when !complete 4296
   when onquest 4296
   zone Burning Steppes
   collect 11470 quest 4296.1 @54.03,40.66 live
@@ -292,7 +279,6 @@ step The worgs by the outer camp
   tip Clear the south side of the building without entering the stronghold.
 
 step Gor’tesh at the southern camp
-  when !complete 3824
   when onquest 3824
   zone Burning Steppes
   collect 11080 quest 3824.1 npc 9176 @39.97,55.48 live
@@ -359,7 +345,6 @@ step The trail to the rope bridge
   tip Use the northwestern path up Dreadmaul Rock. Cross the rope bridge to reach the summit.
 
 step The soft dirt on Dreadmaul Rock
-  when !complete 3825
   when onquest 3825
   zone Burning Steppes
   interact 160840 quest 3825.1 @81.06,46.70 live

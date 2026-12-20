@@ -4,7 +4,7 @@ levels 41-43
 zone Tanaris
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 10
+version 11
 next lions-road/alliance/human-solo/badlands
 
 step Stoley at Steamwheedle Port
@@ -13,6 +13,7 @@ step Stoley at Steamwheedle Port
   turnin 2872
 
 step Steamwheedle's eastern dock
+  keep boarding The Powderfuse ship crosses to the Eastern Kingdoms.
   note "The Powderfuse ship crosses to the Eastern Kingdoms."
   goto 68.58,22.99 "Boat to Powderfuse Port"
 
@@ -675,6 +676,7 @@ step Riftan with the scouts
 
 step The patrol report for Riftan
   when complete 94889
+  when level>=42
   zone Riverglades
   turnin 94889
 

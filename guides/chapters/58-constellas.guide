@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/constellas
 title The ruins of Constellas and Jadefire Run
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 3
+version 4
 faction Alliance
 levels 52-54
 zone The Barrens
@@ -15,6 +15,7 @@ step Ratchet to Astranaar
 step The north road out of Ashenvale
   zone Ashenvale
   goto 55.85,31.70 "Road into Felwood" era
+  keep safety Leave the east road before the Horde outpost. Take the north road into Felwood.
   note "Leave the east road before the Horde outpost. Take the north road into Felwood."
 
 step Arathandris before the ruins
@@ -27,6 +28,7 @@ step Arathandris before the ruins
 
 step Shards on the way to Constellas
   when turnedin 4101
+  when has 11511
   when !turnedin 5882
   when !has 11515 x6
   zone Felwood
@@ -83,7 +85,6 @@ step The terrace beside Xavathras
 
 step Xavathras on the west side
   when level>=52
-  when !complete 4421
   when onquest 4421
   zone Felwood
   kill 9454 quest 4421.4 @32.50,67.03 live
@@ -159,7 +160,6 @@ step The road above the pools
 
 step The two craters in Shatter Scar Vale
   when level>=52
-  when !complete 5156
   when onquest 5156
   zone Felwood
   kill 9878 x2 quest 5156.1 @40.93,41.30 live
@@ -168,7 +168,6 @@ step The two craters in Shatter Scar Vale
 
 step The water at the craters
   when level>=52
-  when !complete 5156
   when onquest 5156
   zone Felwood
   complete 5156 @41.53,42.97 live
@@ -192,7 +191,6 @@ step The western tree line
 
 step The entrance to Jadefire Run
   when level>=52
-  when !complete 4906
   when onquest 4906
   zone Felwood
   kill 7107 x8 quest 4906.3 @42.68,17.98 era upto 4
@@ -201,7 +199,6 @@ step The entrance to Jadefire Run
 
 step Hellcallers in the middle of the run
   when level>=52
-  when !complete 4906
   when onquest 4906
   zone Felwood
   kill 7111 x8 quest 4906.1 @41.05,18.86 era upto 4
@@ -210,7 +207,6 @@ step Hellcallers in the middle of the run
 
 step The turn above the last basin
   when level>=52
-  when !complete 4906
   when onquest 4906
   zone Felwood
   kill 7111 x8 quest 4906.1 @39.39,21.00 era
@@ -251,7 +247,6 @@ step Nafien if you missed Grazle
 
 step Shamans on the southern edge of Felpaw Village
   when level>=52
-  when !complete 8461
   when onquest 8461
   zone Felwood
   kill 7158 x6 quest 8461.3 @61.46,11.15 era
@@ -259,7 +254,6 @@ step Shamans on the southern edge of Felpaw Village
 
 step The den watchers near the road
   when level>=52
-  when !complete 8461
   when onquest 8461
   zone Felwood
   kill 7156 x6 quest 8461.1 @62.08,7.12 era

@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/western-pylon
 title The western pylon and the expedition camp
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 3
+version 4
 faction Alliance
 levels 52-54
 zone Un'Goro Crater
@@ -48,7 +48,6 @@ step The rocky bend west of the camp
 
 step The first western ledge
   when level>=52
-  when !complete 4501
   when onquest 4501
   zone Un'Goro Crater
   kill 9167 x15 quest 4501.2 upto 4 @33.20,32.00 era
@@ -56,7 +55,6 @@ step The first western ledge
 
 step The northwest shelf
   when level>=52
-  when !complete 4501
   when onquest 4501
   zone Un'Goro Crater
   kill 9167 x15 quest 4501.2 upto 8 @29.40,32.60 era
@@ -72,7 +70,6 @@ step The path below the shelf
 
 step The western pass toward the pylon
   when level>=52
-  when !complete 4501
   when onquest 4501
   zone Un'Goro Crater
   kill 9167 x15 quest 4501.2 upto 11 @25.40,39.80 era
@@ -82,21 +79,18 @@ step The shelf above the western pylon
   when level>=52
   when level<53.52
   when onquest 4501
-  when !complete 4501
   zone Un'Goro Crater
   kill 9167 x15 quest 4501.2 upto 14 @29.00,47.60 era
   tip Take the flock above the pass as you approach the ramp. Stay on the wall side away from the stone patrol.
 
 step The pylon ledge
   when level>=52
-  when !complete 4501
   when onquest 4501
   zone Un'Goro Crater
   kill 9167 x15 quest 4501.2 @22.40,59.40 era
   tip Clear the ramp and look for any missing scales. Go south to the next ledge if you still need pterrordax.
 
 step The pylon at the top of the ramp
-  when !complete 4288
   when onquest 4288
   zone Un'Goro Crater
   interact 164956 quest 4288.1 @23.86,59.19 era
@@ -112,7 +106,6 @@ step The southern valley below the pylon
 
 step The southern end of the cliffs
   when level>=52
-  when !complete 4501
   when onquest 4501
   zone Un'Goro Crater
   kill 9167 x15 quest 4501.2 @31.20,70.80 era
@@ -128,7 +121,6 @@ step The low track above the equipment
 
 step The ledge below the camp
   when level>=52
-  when !complete 4501
   when onquest 4501
   zone Un'Goro Crater
   kill 9167 x15 quest 4501.2 @36.40,70.60 era
@@ -136,7 +128,6 @@ step The ledge below the camp
 
 step The expedition’s missing equipment
   when level>=52
-  when !complete 3881
   when onquest 3881
   zone Un'Goro Crater
   collect 11112 quest 3881.2 @38.51,66.00 live

@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/barkskin
 title Barkskin Burrow and Elderwild
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 2
+version 3
 faction Alliance
 levels 55-56
 zone Mount Hyjal
@@ -17,7 +17,6 @@ step Suma’s order for moss
 
 step Moss on the way to Elderwild
   when onquest 93825
-  when !complete 93825
   zone Mount Hyjal
   along until bark
   collect 262802 x12 quest 93825.1 @20.04,69.84 map 2482 live
@@ -30,7 +29,6 @@ step The path north of the burrow
   tip Go up the western edge of the den. Pull the guards away from the casters. Leave Head Scratcher alone.
 
 step The outer Deadwood camp
-  when !complete 93826
   when onquest 93826
   zone Mount Hyjal
   kill 252096 x8 quest 93826.2 upto 4
@@ -84,7 +82,6 @@ step The scabbard west of Elderwild
   turnin 96550
 
 step The sheep along the path to the village
-  when !complete 96674
   when onquest 96674
   zone Mount Hyjal
   complete 96674 @15.90,52.65 live -- Lead six sheep back to Mirt.
@@ -110,7 +107,6 @@ step The road south to the den
   tip Approach the outer huts from the north. Take the lone guards and keep the retreat clear.
 
 step The second pass along the Deadwood huts
-  when !complete 93826
   when onquest 93826
   zone Mount Hyjal
   kill 252116 x8 quest 93826.1
@@ -210,7 +206,6 @@ step The flight to Everlook for the workshop
 step Lake Kel’Theril on the way back to the springs
   zone Winterspring
   when onquest 5245
-  when !complete 5245
   tip Clear the shore before each dig. Two spirits can attack at once. Pick up the fragment and move out of range. Recover before using the next spot. Avoid the large elemental patrol.
   use 12891 quest 5245.1 @55.14,42.98 -- Dig up the first relic fragment.
   use 12891 quest 5245.3 @53.31,43.44 -- Dig up the third fragment.
@@ -240,7 +235,7 @@ step Donova’s survey of the gorge
 step The runners only if they are already passing
   when onquest 5087
   when level>=55
-  when !complete 5087
+  when !has 12829
   zone Winterspring
   collect 12829 quest 5087.1 @28.11,35.41 live optional
   tip Look toward the tunnel. If the level 57 runners are together or out of sight, leave them. Never fight the full patrol.
@@ -358,7 +353,6 @@ step Orokai by the lake
   accept 95006
 
 step The vision at the lake
-  when !complete 95006
   when onquest 95006
   zone Moonglade
   talk 216289 quest 95006.1 @41.08,43.44 live

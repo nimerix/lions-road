@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/firegut
 title The camps around Dreadmaul Rock
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 2
+version 3
 faction Alliance
 levels 50-52
 zone Burning Steppes
@@ -16,7 +16,6 @@ step Oralius at the watch post
   tip Take the ogre order before climbing Dreadmaul Rock. Stay on the south side until level 51.
 
 step The ogres on the south road
-  when !complete 3823
   when level>=50
   when onquest 3823
   zone Burning Steppes
@@ -25,7 +24,6 @@ step The ogres on the south road
 
 step The first mages on the west side
   when level>=50
-  when !complete 3823
   when onquest 3823
   zone Burning Steppes
   kill 7034 x15 quest 3823.1 upto 5 @74.63,47.17 era
@@ -41,7 +39,6 @@ step The southern slope below the mages
 step Mages on the lower path
   when level>=50
   when level<51.7
-  when !complete 3823
   when onquest 3823
   zone Burning Steppes
   kill 7034 x15 quest 3823.1 upto 8 @74.60,43.30 era
@@ -54,7 +51,6 @@ step Before climbing Dreadmaul Rock
 
 step The northwestern tents
   when level>=51
-  when !complete 3823
   when onquest 3823
   zone Burning Steppes
   kill 7034 x15 quest 3823.1 upto 9 @76.79,34.85 era
@@ -62,7 +58,6 @@ step The northwestern tents
 
 step The upper circle of Dreadmaul Rock
   when level>=51
-  when !complete 3823
   when onquest 3823
   zone Burning Steppes
   kill 7035 x7 quest 3823.3 @85.00,45.34 era

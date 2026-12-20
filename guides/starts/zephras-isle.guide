@@ -1,7 +1,7 @@
 guide lions-road/alliance/solo-starts/zephras-isle
 title Lion's Road 3.0 - Zephras Isle
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 6
+version 7
 faction Alliance
 race Skyborne
 levels 1-10
@@ -402,7 +402,7 @@ step Druid: Urs'endris
   accept 94638
 
 step Hunter: a Windsong Crawler
-  when !complete 94978
+  when onquest 94978
   only Hunter
   use 267272 quest 94978.1 @53.33,60.55 live -- Tame the Windsong Crawler with the rod.
 

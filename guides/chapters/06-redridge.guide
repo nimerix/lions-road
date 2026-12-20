@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/redridge
 title The lighthouse and the road to Astranaar
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 9
+version 10
 faction Alliance
 levels 17-22
 zone Redridge Mountains
@@ -29,7 +29,6 @@ step Lucius by the lake
 step Any missing condor meat from the south bank
   when level>=17
   when onquest 92
-  when !complete 92
   collect 1080 x5 quest 92.2 npc 428 @30.37,70.23 live
   tip Take the condors on the south bank as you pass the bridge. Keep the meat for Breanna.
 
@@ -72,6 +71,7 @@ step Eight fins while passing the dock
 
 step Breanna above the lake
   when complete 92
+  when has 1080 x5
   turnin 92
 
 step The western gnoll camps
@@ -171,6 +171,7 @@ step Borgus in the Dwarven District
 
 step The direct boat back to Auberdine
   zone Stormwind City
+  keep boarding Keep your hearth in Lakeshire. Take the ship from the same berth as before.
   note "Keep your hearth in Lakeshire. Take the ship from the same berth as before."
   goto 21.78,56.86 "Ship to Auberdine" live
   enter "Darkshore"
@@ -293,8 +294,7 @@ step The bonfire at the northern camp
   when onquest 4763
   when has 12347
   zone Darkshore
-  goto 52.48,33.39 "Blackwood bonfire" era
-  use 12347 quest 4763.1 @52.48,33.39 era
+  use 12347 quest 4763.1 @52.48,33.39 era -- Use the bowl at the Blackwood bonfire.
   collect 12355 quest 4763.1 @52.48,33.39 era
   tip Clear the fire before using the filled bowl. Kill Xabraxxis and open his bag on the ground.
 
@@ -627,6 +627,7 @@ step The rod from the coast if unfinished
 
 step Arbal at the grove
   when complete 98013
+  when level>=19
   turnin 98013
 
 step Onu's relics
@@ -910,18 +911,21 @@ step The east end of the Stonetalon pass
   skipto homeward when level>=21.65
   skipto homeward when taxi "Ratchet"
   zone Stonetalon Mountains
+  keep safety Take the southeastern pass. Stay on the north side as the cliffs open up. The guards on the main road are level 40.
   note "Take the southeastern pass. Stay on the north side as the cliffs open up. The guards on the main road are level 40."
   goto 82.78,96.94 "Southeastern pass" era
   enter "The Barrens"
 
 step North of the Barrens guards
   zone The Barrens
+  keep safety Stay against the northern hillside. Cut northeast across the grass before the road bends south to the guards.
   note "Stay against the northern hillside. Cut northeast across the grass before the road bends south to the guards."
   goto 38.30,26.06 "Northern hillside" era
   goto 40.15,24.10 "Grass above the road" era
 
 step The plain north of the Crossroads
   zone The Barrens
+  keep safety Stay north of the Crossroads. Turn northeast toward the Venture Co. site.
   note "Stay north of the Crossroads. Turn northeast toward the Venture Co. site."
   goto 49.13,17.63 "Northern plain" era
 
@@ -948,6 +952,7 @@ step A way out for Wizzlecrank
 
 step East of the Crossroads
   zone The Barrens
+  keep safety Stay west of the river and east of the Horde town. Approach Ratchet from the west.
   note "Stay west of the river and east of the Horde town. Approach Ratchet from the west."
   goto 59.52,10.59 "East of the Sludge Fen" era
   goto 62.85,29.47 "Above Ratchet" era
@@ -1094,6 +1099,7 @@ step The road back to Astranaar if your hearth is down
   when zone "Stonetalon Mountains"
   zone Stonetalon Mountains
   enter "Ashenvale"
+  keep safety Return through Talondeep Path and head north to Astranaar.
   note "Return through Talondeep Path and head north to Astranaar."
 
 step From Astranaar to the Stormwind ship
@@ -1106,6 +1112,7 @@ step The Stormwind ship if your hearth is down
   when zone "Darkshore"
   zone Darkshore
   goto 30.53,40.88 "Stormwind ship" era
+  keep boarding Board the direct ship to Stormwind.
   note "Board the direct ship to Stormwind."
   enter "Stormwind City"
   goto 21.78,56.86 "Stormwind Harbor" map 1453 live
@@ -1170,9 +1177,13 @@ step The Blackrock camp southeast of Stonewatch
   collect 280839 x10 quest 98387.2
   tip Work south through the tents. Loot axes as you clear the sacks and weapon racks.
 
-step Axes and whelp scales on the southern road
-  label axes
+step Axes on the southern road
+  when onquest 20
   collect 3014 x10 quest 20.1 npc 440 @68.76,78.31 live
+
+step Whelp scales on the southern road
+  label axes
+  when onquest 122
   collect 1221 x6 quest 122.1
 
 step Spotted sunfish on the south shore

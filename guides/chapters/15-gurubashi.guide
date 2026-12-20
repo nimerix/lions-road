@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/gurubashi
 title From the cape to Sunnyglade and the raceway
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 12
+version 13
 faction Alliance
 levels 37-40
 zone Stranglethorn Vale
@@ -541,12 +541,12 @@ step The northwestern slope
 
 step Stone slabs for Lotwil
   when complete 711
+  when has 4627 x3
   zone Badlands
   turnin 711
 
 step The east side of Agmond's End
   when level>=38
-  when !complete 1108
   when onquest 1108
   zone Badlands
   collect 5797 x10 quest 1108.1 npc 2893 @52.48,69.61 era
@@ -562,6 +562,7 @@ step The skeleton on the north edge of Agmond's End
 
 step Indurium for Martek on the north road
   when complete 1108
+  when has 5797 x10
   zone Badlands
   turnin 1108
   accept 1137
@@ -1120,6 +1121,7 @@ step The Ratchet ship for the raceway
   skipto foothillroute when !onquest 1111,1112,1117,1137,1183,1186,1190,1194
   skipto foothillroute when level>=39.53
   zone Stranglethorn Vale
+  keep boarding Cross to Ratchet. If you know Gadgetzan, fly there and head north through the pass. Otherwise take the Great Lift and pick up the flight path after the raceway.
   note "Cross to Ratchet. If you know Gadgetzan, fly there and head north through the pass. Otherwise take the Great Lift and pick up the flight path after the raceway."
   goto 25.67,73.08 "Ratchet boat" era r 25
   enter "The Barrens"
@@ -1145,6 +1147,7 @@ step The Ratchet flight path before heading south
 step The Great Lift if you missed Gadgetzan
   when !taxi "Gadgetzan"
   zone The Barrens
+  keep safety Take the road south. Stay east of the Crossroads and Camp Taurajo. Ride the Great Lift without attacking the guards. At the bottom, follow the canyon east to the raceway.
   note "Take the road south. Stay east of the Crossroads and Camp Taurajo. Ride the Great Lift without attacking the guards. At the bottom, follow the canyon east to the raceway."
   goto 44.15,91.23 "Great Lift" era
   enter "Thousand Needles"
@@ -1203,6 +1206,7 @@ step The distraction at the stands
   when onquest 1190
   zone Thousand Needles
   goto 79.81,77.03 "Zamek by the racetrack" era
+  keep safety Ask Zamek for a distraction. Go to the hut while Rizzle is outside.
   note "Ask Zamek for a distraction. Go to the hut while Rizzle is outside."
 
 step Rizzle's unguarded plans
@@ -1249,7 +1253,6 @@ step Captain Vimes and the deserters
 
 step The wreck near the southern road
   when level>=39
-  when !complete 1187
   when onquest 1187
   zone Dustwallow Marsh
   collect 5862 quest 1187.1 @54.07,56.49 era
@@ -1274,6 +1277,7 @@ step The ferry for the eastern reports
   skipto steamer when !turnedin 525
   skipto steamer when turnedin 537
   zone Dustwallow Marsh
+  keep boarding Take the ship from Theramore to Menethil Harbor. Fly north for the Alterac reports.
   note "Take the ship from Theramore to Menethil Harbor. Fly north for the Alterac reports."
   goto 71.73,56.66 "Menethil ferry" era r 25
   enter "Wetlands"
@@ -1603,6 +1607,7 @@ step The eastern road beyond the expedition
   skipto backbay when level>=40
   skipto backbay when level<39
   zone Stranglethorn Vale
+  keep safety Follow the road through Rebel Camp to Darkshire. Finish any orders for Biggs and Morgan in one crossing.
   note "Follow the road through Rebel Camp to Darkshire. Finish any orders for Biggs and Morgan in one crossing."
   enter "Duskwood"
 
@@ -1818,6 +1823,7 @@ step The road back through Deadwind Pass
   zone Swamp of Sorrows
   goto 58.29,41.44 "Return along the north road" map 1430 era
   goto 89.88,41.25 "Cross into Duskwood" map 1431 era
+  keep safety Retrace the northern road to Darkshire. Stay out of the ravine.
   note "Retrace the northern road to Darkshire. Stay out of the ravine."
 
 step Back to Stormwind for Angus
@@ -1884,6 +1890,7 @@ step Freshwater sample
 
 step Return to Claire and Elbrim
   zone Riverglades
+  keep safety Ride west by the river to Sunnyglade. Avoid Ghostmaw, Chogg'Zac and the thrall pens.
   note "Ride west by the river to Sunnyglade. Avoid Ghostmaw, Chogg'Zac and the thrall pens."
   goto 47.60,47.20 "Apprentice Claire" live
 
@@ -2094,6 +2101,7 @@ step The north road if you cannot hearth
   when !subzone "Booty Bay"
   when zone "Stranglethorn Vale"
   zone Stranglethorn Vale
+  keep safety From the expedition head north through the Rebel Camp to Darkshire.
   note "From the expedition head north through the Rebel Camp to Darkshire."
   enter "Duskwood"
 

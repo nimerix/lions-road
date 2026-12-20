@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/talrendis
 title Talrendis Point and the Isle of Dread
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 8
+version 9
 faction Alliance
 levels 45-47
 zone Ironforge
@@ -37,6 +37,7 @@ step The boat to Auberdine
   label westship
   zone Wetlands
   goto 4.49,56.66 "Auberdine ship" era
+  keep boarding Stay aboard at Southshore. Get off in Darkshore.
   note "Stay aboard at Southshore. Get off in Darkshore."
   enter "Darkshore"
 
@@ -79,6 +80,7 @@ step The gap beside the rampart
   when zone "The Barrens"
   zone The Barrens
   goto 48.44,11.33 "Road toward Ashenvale" era
+  keep safety Turn off before the guards. Take the pass east of the Horde gate.
   note "Turn off before the guards. Take the pass east of the Horde gate."
   enter "Ashenvale"
 
@@ -87,6 +89,7 @@ step The bridge into Azshara
   when !taxi "Talrendis Point"
   zone Ashenvale
   goto 94.56,47.60 "Bridge into Azshara" era
+  keep safety Stay clear of the guards at Splintertree Post. Cross the river by the eastern bridge.
   note "Stay clear of the guards at Splintertree Post. Cross the river by the eastern bridge."
   enter "Azshara"
 
@@ -239,6 +242,7 @@ step Keldara’s rescue for Truesong
 
 step The Spitelash report if both camps are done
   when complete 88807
+  when level>=46
   zone Azshara
   turnin 88807
 
@@ -295,6 +299,7 @@ step The north pier at Auberdine
   when !taxi "Rut'theran Village"
   zone Darkshore
   goto 33.31,39.82 "Rut’theran Village ship" era
+  keep boarding This ship crosses to Teldrassil.
   note "This ship crosses to Teldrassil."
   enter "Teldrassil"
 
@@ -380,6 +385,7 @@ step North of Camp Mojache
   goto 76.88,40.85 "Leave the road before the Horde camp" era
   goto 74.38,40.12 "Stay north of the guards" era
   goto 72.31,40.00 "Cross west above the camp" era
+  keep safety Turn north before the Horde camp and follow the slope west. Stay uphill until you are past the last guard. Do not take the road through the camp.
   note "Turn north before the Horde camp and follow the slope west. Stay uphill until you are past the last guard. Do not take the road through the camp."
 
 step The crossing to Feathermoon
@@ -388,6 +394,7 @@ step The crossing to Feathermoon
   label ferry
   zone Feralas
   goto 43.13,42.76 "Feathermoon ferry" era
+  keep boarding Follow the west road past Feral Scar Vale. Stay inland to avoid the sea elementals. Board the ferry at the dock. Save any livers along the way, then move on.
   note "Follow the west road past Feral Scar Vale. Stay inland to avoid the sea elementals. Board the ferry at the dock. Save any livers along the way, then move on."
 
 step Feathermoon Stronghold
@@ -477,6 +484,7 @@ step Vestia at the stronghold
 
 step The ferry back to the mainland
   zone Feralas
+  keep boarding The ferry returns to the Forgotten Coast. Stay on the road inland and leave the giants and the courier’s boat for later.
   note "The ferry returns to the Forgotten Coast. Stay on the road inland and leave the giants and the courier’s boat for later."
   goto 31.01,39.51 "Mainland ferry" era
 
@@ -555,6 +563,7 @@ step The entrance to Frayfeather Highlands
   label nest
   zone Feralas
   goto 55.29,64.79 "Northern approach to the nests" era
+  keep safety Pass west of the ogre ruins. Avoid Antilus and stay on the west side of the nests. Look for a single egg. Do not wait for another spawn.
   note "Pass west of the ogre ruins. Avoid Antilus and stay on the west side of the nests. Look for a single egg. Do not wait for another spawn."
 
 step The path past the first nests
@@ -581,7 +590,7 @@ step The nest below the western ridge
   when level<46.23
   zone Feralas
   kill 5305 x7 @54.99,74.45 era either
-  collect 8564 x1 @53.66,74.37 era either
+  interact 141931 @53.66,74.37 era either -- Take one Hippogryph Egg.
   tip Look for the egg at the west end of the nests. Leave after one sweep.
 
 step One egg from the western nest
@@ -639,6 +648,7 @@ step Back toward the ferry
   label homeward
   zone Feralas
   goto 43.13,42.76 "Feathermoon ferry" era
+  keep boarding Retrace the pass by the cave. Stay off the beach until you reach the dock. Take the ferry to the stronghold.
   note "Retrace the pass by the cave. Stay off the beach until you reach the dock. Take the ferry to the stronghold."
 
 step The hides for Pratt

@@ -4,7 +4,7 @@ levels 42-44
 zone Tanaris
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 11
+version 12
 next lions-road/alliance/human-solo/lost-rigger
 
 step Jhordy at the east gate
@@ -69,6 +69,7 @@ step From Tanaris into Thousand Needles
 
 step Mirage Raceway
   zone Thousand Needles
+  when onquest 1137
   turnin 1137
 
 step Kravel at the raceway
@@ -146,6 +147,7 @@ step North of Camp Mojache
   goto 76.88,40.85 "Leave the road before the Horde camp" era
   goto 74.38,40.12 "Stay north of the guards" era
   goto 72.31,40.00 "Cross west above the camp" era
+  keep safety Turn north before the Horde camp and follow the slope west. Stay uphill until you are past the last guard. Do not take the road through the camp.
   note "Turn north before the Horde camp and follow the slope west. Stay uphill until you are past the last guard. Do not take the road through the camp."
 
 step Ironfur bears on the way to the pen
@@ -254,6 +256,7 @@ step The crossing to Feathermoon
   label ferry
   zone Feralas
   goto 43.13,42.76 "Feathermoon ferry" era
+  keep boarding Follow the west road past Feral Scar Vale. Stay inland to avoid the sea elementals. Board the ferry at the dock. Save any livers along the way, then move on.
   note "Follow the west road past Feral Scar Vale. Stay inland to avoid the sea elementals. Board the ferry at the dock. Save any livers along the way, then move on."
 
 step Feathermoon Stronghold
@@ -323,6 +326,7 @@ step The ogres of the High Wilderness
 
 step The ferry for Feral Scar Vale
   zone Feralas
+  keep boarding The ferry returns to the Forgotten Coast. Stay on the road inland and leave the giants and the courier’s boat for later.
   note "The ferry returns to the Forgotten Coast. Stay on the road inland and leave the giants and the courier’s boat for later."
   goto 31.01,39.51 "Mainland ferry" era
 
@@ -368,6 +372,7 @@ step The path north from the ogres
   tip Ride straight west at the last hut. Check apes for livers once on the way back to the ferry.
 
 step Return ferry from the Forgotten Coast
+  keep boarding The next stop is Feathermoon Stronghold.
   note "The next stop is Feathermoon Stronghold."
   goto 43.13,42.76 "Feathermoon ferry" era r 25
 
@@ -378,6 +383,7 @@ step The hides for Pratt
 
 step The ogre report at the stronghold
   when complete 2982
+  when level>=43
   zone Feralas
   turnin 2982
 
@@ -397,6 +403,7 @@ step The north pier at Auberdine
   when !taxi "Rut'theran Village"
   zone Darkshore
   goto 33.31,39.82 "Rut’theran Village ship" era
+  keep boarding This ship crosses to Teldrassil.
   note "This ship crosses to Teldrassil."
   enter "Teldrassil"
 

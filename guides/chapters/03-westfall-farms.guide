@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/westfall-farms
 title Sentinel Hill and the northern farms
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 9
+version 10
 faction Alliance
 levels 10-13
 zone Westfall
@@ -234,6 +234,7 @@ step Alba's water samples on foot
 step Flight for Stormwind
   when !zone "Stormwind City"
   when !turnedin 6281
+  keep boarding Fly from Sentinel Hill to Stormwind after both sets of reports.
   note "Fly from Sentinel Hill to Stormwind after both sets of reports."
   fly "Stormwind"
 

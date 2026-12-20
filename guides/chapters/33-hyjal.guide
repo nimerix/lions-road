@@ -4,7 +4,7 @@ levels 54-56
 zone Winterspring
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 9
+version 10
 next lions-road/alliance/human-solo/barkskin
 
 step Evie’s shroud requires 55. Finish the patrol and the western den watchers before you leave.
@@ -39,7 +39,6 @@ step The base of Ice Thistle Hills
 
 step The first matriarchs on the rise
   when onquest 977
-  when !complete 977
   when !has 12367 x2
   zone Winterspring
   kill 7459 x4 @66.67,41.84 era either
@@ -48,7 +47,6 @@ step The first matriarchs on the rise
 
 step The last matriarchs before the cave
   when onquest 977
-  when !complete 977
   when !has 12367 x2
   zone Winterspring
   kill 7459 x4 @68.32,41.07 era either
@@ -64,7 +62,6 @@ step The lower path on the way out
   tip Follow the foothills southwest. Come down above the owl trees.
 
 step Owls on the way down to the road
-  when !complete 92859
   when onquest 92859
   zone Winterspring
   collect 281242 x5 quest 92859.2 npc 7455 @63.18,43.95 era upto 2
@@ -72,7 +69,6 @@ step Owls on the way down to the road
   tip Hunt both on the same pass. The flying owls give feathers. Leave the owlbeasts and elder chimaeras alone. Keep any uncracked horns.
 
 step The second patch of trees west of the road
-  when !complete 92859
   when onquest 92859
   zone Winterspring
   collect 281242 x5 quest 92859.2 npc 7455 @59.10,46.23 era upto 4
@@ -80,7 +76,6 @@ step The second patch of trees west of the road
   tip Follow the woods west toward the lake. Keep north of the owlbeast camps.
 
 step The last feathers and fur below Everlook
-  when !complete 92859
   when onquest 92859
   zone Winterspring
   collect 281242 x5 quest 92859.2 npc 7455 @60.70,41.18 era
@@ -94,7 +89,6 @@ step Any pair of horns for Umi
   accept 5163
 
 step The first fright in Everlook
-  when !complete 5163
   when onquest 5163
   zone Winterspring
   use 12928 quest 5163.1 @61.51,38.57 live
@@ -145,7 +139,6 @@ step The wrecked wagon east of the crate
   accept 4864
 
 step Jaron’s supplies in the snow
-  when !complete 4864
   when onquest 4864
   zone Winterspring
   collect 12525 quest 4864.1 @61.44,60.78 live
@@ -158,7 +151,6 @@ step The message for Ranshalla
   tip Leave the long escort here. Turn back if the route into the valley is crowded.
 
 step The amulet east of the wagon
-  when !complete 4864
   when onquest 4864
   zone Winterspring
   collect 12524 quest 4864.2 npc 7452 @63.87,61.06 era
@@ -245,7 +237,6 @@ step The bears near the tubers
   tip Collect tubers on the way north. Stay outside the patrol route of Sunderbark.
 
 step Tubers in the clearing and venison for Ketharas
-  when !complete 93759
   when onquest 93759
   zone Mount Hyjal
   collect 267289 x6 quest 93759.2 @71.52,72.96 map 2482 live
@@ -386,7 +377,6 @@ step The first pinecones by the treeline
   tip Take pinecones from the ground under the trees. Ignore the elite ancient.
 
 step Pinecones under the healthy trees
-  when !complete 96262
   when onquest 96262
   zone Mount Hyjal
   collect 273304 x10 quest 96262.1 @48.23,87.95 map 2482 live

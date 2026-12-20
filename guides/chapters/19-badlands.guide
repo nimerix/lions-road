@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/badlands
 title The temple and the Badlands
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 11
+version 12
 faction Alliance
 levels 41-43
 zone Riverglades
@@ -769,7 +769,6 @@ step The rise beyond the troggs
 
 step The whelps on the northern shelf
   when onquest 706
-  when !complete 706
   zone Badlands
   kill 2725 x8 @83.71,30.51 era either
   collect 4612 quest 706.1 npc 2725 @83.71,30.51 era either
@@ -863,7 +862,6 @@ step The mattock on the way north
 
 step The east side of Agmond's End
   when level>=38
-  when !complete 1108
   when onquest 1108
   zone Badlands
   collect 5797 x10 quest 1108.1 npc 2893 @52.48,69.61 era

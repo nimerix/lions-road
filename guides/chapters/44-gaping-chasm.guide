@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/gaping-chasm
 title The Gaping Chasm and Thistleshrub Valley
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 5
+version 6
 faction Alliance
 levels 48-49
 zone Tanaris
@@ -143,7 +143,6 @@ step The opening into the large chamber
 
 step The gear against the left wall
   when level>=48
-  when !complete 10
   when onquest 10
   zone Tanaris
   collect 8593 quest 10.1 @55.98,71.21 live
@@ -168,7 +167,6 @@ step The north bank outside the hive
 
 step A clear cave at 47
   when level>=48
-  when !complete 5863
   when onquest 5863
   zone Tanaris
   kill 12046 quest 5863.3 @41.39,57.72 era
@@ -228,7 +226,6 @@ step The dew collectors among the roots
 
 step Thistleshrubs at the south end
   when level>=48
-  when !complete 3362
   when onquest 3362
   zone Tanaris
   kill 5490 x8 quest 3362.1 @29.17,65.73 live
@@ -260,7 +257,6 @@ step Tooga if you see him
   tip Only start if Tooga is here. You can skip the escort and go straight to Gadgetzan.
 
 step Torta on the coast
-  when !complete 1560
   when onquest 1560
   zone Tanaris
   complete 1560 @66.58,25.67 era

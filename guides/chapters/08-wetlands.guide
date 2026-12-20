@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/wetlands
 title Menethil, Astranaar and Raven Hill
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 12
+version 13
 faction Alliance
 levels 24-28
 zone Wetlands
@@ -402,6 +402,7 @@ step The ship for Darkshore
   when onquest 94500
   zone Wetlands
   goto 4.49,56.66 "Auberdine ship" era
+  keep boarding Stay aboard at Southshore. Get off at Auberdine.
   note "Stay aboard at Southshore. Get off at Auberdine."
   enter "Darkshore"
 
@@ -653,7 +654,7 @@ step The Astranaar flight path
 step A message for Menethil
   when !turnedin 95647
   when !onquest 95647
-  when level>=24
+  when available 95737
   accept 95737
 
 step Raene in Astranaar
@@ -984,6 +985,7 @@ step Gerenzo above the logging camp
 
 step Ziz before the climb
   when complete 1096
+  when has 5736
   zone Stonetalon Mountains
   turnin 1096
 
@@ -1221,6 +1223,7 @@ step Menethil for the water trial
   when onquest 94500
   zone Darkshore
   goto 32.34,44.13 "Menethil ship" era
+  keep boarding Leave the ship in Menethil Harbor.
   note "Leave the ship in Menethil Harbor."
   enter "Wetlands"
   goto 4.49,56.66 "Menethil ship landing" map 1437 era
@@ -1260,6 +1263,7 @@ step The pendant on the road east
 
 step The pass beside Mor'shan
   zone Ashenvale
+  keep safety Use the gap east of the guarded gate. Stay off the road through the Horde camp.
   note "Use the gap east of the guarded gate. Stay off the road through the Horde camp."
   goto 68.63,86.25 "Pass into the Barrens" era
   enter "The Barrens"
@@ -1275,6 +1279,7 @@ step Back over the pass with Sarilus's head
   skipto eastroad when !turnedin 1016
   zone The Barrens
   enter "Ashenvale"
+  keep safety Retrace the path east of the Horde gate and follow the shore west to Silverwind.
   note "Retrace the path east of the Horde gate and follow the shore west to Silverwind."
 
 step Velene on the way back from the pass
@@ -1302,6 +1307,7 @@ step The boat if your hearth is down
 step The ship to Menethil
   zone Darkshore
   goto 32.34,44.13 "Menethil ship" era
+  keep boarding Leave the ship in Menethil Harbor.
   note "Leave the ship in Menethil Harbor."
   enter "Wetlands"
   goto 4.49,56.66 "Menethil ship landing" map 1437 era
@@ -1578,7 +1584,6 @@ step Axes on the way to the mill
 
 step Tarantulas and eggs at the mill
   when onquest 347
-  when !complete 98386
   when onquest 98386
   zone Redridge Mountains
   kill 505 x12 quest 98386.1
@@ -1586,7 +1591,6 @@ step Tarantulas and eggs at the mill
 
 step The camps below Stonewatch
   when onquest 347
-  when !complete 91
   when onquest 91
   zone Redridge Mountains
   collect 1075 x10 quest 91.1 npc 434
@@ -1594,7 +1598,6 @@ step The camps below Stonewatch
 
 step Blackrock supplies south of the keep
   when onquest 347
-  when !complete 98387
   when onquest 98387
   zone Redridge Mountains
   collect 280841 x8 quest 98387.1
@@ -1979,7 +1982,6 @@ step Defias on the road to Raven Hill
   tip Pull from outside the farm. Use a wall to bring the enchanters closer. Leave any packed groups for the return to Addle's Stead.
 
 step The book in Raven Hill village
-  when !complete 96139
   when onquest 96139
   zone Duskwood
   collect 281046 quest 96139.1
@@ -2434,6 +2436,7 @@ step Snellig at the southern wreck
 
 step Fitzsimmons if you already cleared the wreck
   when complete 289
+  when has 3619
   turnin 289
 
 step The road north

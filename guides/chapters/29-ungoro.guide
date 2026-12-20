@@ -4,18 +4,20 @@ levels 48-50
 zone Tanaris
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 11
+version 12
 next lions-road/alliance/human-solo/outer-crater
 
 step The western Tanaris ramp
   zone Tanaris
   goto 27.08,57.20 "Path down to the crater" era
+  keep safety Take the descending path west of Thistleshrub Valley. Follow it north below the cliffs.
   note "Take the descending path west of Thistleshrub Valley. Follow it north below the cliffs."
 
 step The camp below the pass
   zone Un'Goro Crater
   enter "Un'Goro Crater"
   goto 71.64,75.96 "Torwa Pathfinder" era
+  keep safety Stay on the path all the way down. Watch for roaming devilsaurs and let them pass.
   note "Stay on the path all the way down. Watch for roaming devilsaurs and let them pass."
 
 step Torwa by the trail
@@ -68,7 +70,6 @@ step The submerged pack
   accept 3845
 
 step The belongings inside
-  when !complete 3845
   when onquest 3845
   zone Un'Goro Crater
   use 11107 quest 3845.1 @63.15,68.94 live
@@ -111,7 +112,6 @@ step East end of the shallows
   tip Approach the carcass from the riverbank. Leave the cliff to the venomhide patrols.
 
 step The threshadon carcass
-  when !complete 4290
   when onquest 4290
   zone Un'Goro Crater
   collect 11504 quest 4290.1 @68.64,57.21 live
@@ -175,7 +175,6 @@ step The southern approach to the nests
   tip Circle toward the eggs from the pond. Avoid touching the eggs until you have room for the mate.
 
 step Two glands from the nests
-  when !complete 4291
   when onquest 4291
   zone Un'Goro Crater
   collect 11509 x2 quest 4291.1 npc 9683 @66.61,70.52 live
@@ -210,6 +209,7 @@ step A scale for Torwa
 step The route to the refuge
   zone Un'Goro Crater
   goto 68.23,61.22 "Pools east of the river" era
+  keep safety Stay east of the volcano. Avoid the stone patrols, the tall devilsaurs and the pterrordax above the ridges.
   note "Stay east of the volcano. Avoid the stone patrols, the tall devilsaurs and the pterrordax above the ridges."
 
 step The hunters at the river bend
@@ -308,14 +308,12 @@ step Scales for Shizzle
 
 step Power crystals on the way
   when onquest 4284
-  when !complete 4284
   zone Un'Goro Crater
   along until colors
   complete 4284 @69.60,35.10 era
 
 step Bloodpetals on the way out
   when onquest 4141
-  when !complete 4141
   zone Un'Goro Crater
   along until plants
   collect 11316 x15 quest 4141.1 npc 6509 @65.79,31.66 era
@@ -331,7 +329,6 @@ step The stream below the northern cliff
   when level>=48
   when level<48.96
   when onquest 4141
-  when !complete 4141
   zone Un'Goro Crater
   collect 11316 x15 quest 4141.1 npc 6511 upto 5 @63.73,33.37 era
   tip Start with threshers between the pools. Loot every plant. Keep away from the mouths of the caves.
@@ -347,7 +344,6 @@ step The young diemetradons by the crystal field
 
 step The crate at the eastern camp
   when !has 11113
-  when !complete 3881
   when onquest 3881
   zone Un'Goro Crater
   collect 11113 quest 3881.1 @68.52,36.54 live

@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/winterfall
 title Winterfall Village and Salfa’s report
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 3
+version 4
 faction Alliance
 levels 56-57
 zone Mount Hyjal
@@ -147,7 +147,6 @@ step Nami in Everlook
 
 step The near side of Winterfall Village
   when level>=56
-  when !complete 8464
   when onquest 8464
   zone Winterspring
   kill 7438 x8 quest 8464.3 @65.24,37.81 era upto 4
@@ -156,7 +155,6 @@ step The near side of Winterfall Village
 
 step The huts north of the cave
   when level>=56
-  when !complete 8464
   when onquest 8464
   zone Winterspring
   kill 7440 x8 quest 8464.2 @66.23,34.30 era
@@ -166,7 +164,6 @@ step The huts north of the cave
 
 step The northern path to the yeti cave
   when onquest 977
-  when !complete 977
   when level>=56
   when !has 12367 x2
   zone Winterspring
@@ -176,7 +173,6 @@ step The northern path to the yeti cave
 
 step Patriarchs outside the cave
   when onquest 977
-  when !complete 977
   when level>=56
   when !has 12367 x2
   zone Winterspring
@@ -186,7 +182,6 @@ step Patriarchs outside the cave
 
 step The lower ledge outside the cave
   when onquest 977
-  when !complete 977
   when level>=56
   when !has 12367 x2
   zone Winterspring
@@ -196,7 +191,6 @@ step The lower ledge outside the cave
 
 step Chimaeras below the yeti slope
   when onquest 4809
-  when !complete 4809
   when level>=56
   when !has 12444 x8
   zone Winterspring
@@ -206,7 +200,6 @@ step Chimaeras below the yeti slope
 
 step Chimaeras on the road to Everlook
   when onquest 4809
-  when !complete 4809
   when level>=56
   when !has 12444 x8
   zone Winterspring
@@ -222,7 +215,6 @@ step The pristine horns for Umi
 
 step Legacki by the Everlook inn
   when onquest 5163
-  when !complete 5163
   zone Winterspring
   use 12928 quest 5163.1 @61.51,38.57 live
   tip Target Legacki and scare her with Umi’s mechanical yeti.
@@ -255,7 +247,6 @@ step The trees beside the Starfall road
 
 step Fledglings north of the lake
   when onquest 4809
-  when !complete 4809
   when level>=56
   when !has 12444 x8
   zone Winterspring
@@ -314,7 +305,6 @@ step The tunnel for a late flask
 
 step The last few droplets
   when level>=53
-  when !complete 5086
   when onquest 5086
   zone Felwood
   collect 12822 x3 quest 5086.1 npc 7132 @51.01,23.18 live
@@ -335,7 +325,6 @@ step The droplets from the late flask
 
 step The hills on the return from Salfa
   when onquest 4809
-  when !complete 4809
   when level>=56
   when !has 12444 x8
   zone Winterspring
@@ -345,7 +334,6 @@ step The hills on the return from Salfa
 
 step The northern ridge toward Everlook
   when onquest 4809
-  when !complete 4809
   when level>=56
   when !has 12444 x8
   zone Winterspring
@@ -378,5 +366,6 @@ step The flight to Ratchet from Everlook
 step The ship at Ratchet
   zone The Barrens
   goto 63.80,38.75 "Booty Bay boat" era
+  keep boarding Board the Booty Bay ship and stay aboard until it docks.
   note "Board the Booty Bay ship and stay aboard until it docks."
   enter "Stranglethorn Vale"

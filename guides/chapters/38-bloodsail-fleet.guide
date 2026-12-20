@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/bloodsail-fleet
 title The Bloodsail fleet and Skulk Rock
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 2
+version 3
 faction Alliance
 levels 46-47
 zone Tanaris
@@ -71,7 +71,6 @@ step Theramore to Ratchet
 
 step The chest at Ratchet
   label wharf
-  when !complete 3444
   when onquest 3444
   zone The Barrens
   collect 10556 quest 3444.1 @62.50,38.54 era
@@ -80,6 +79,7 @@ step The chest at Ratchet
 step The ship back to Booty Bay
   zone The Barrens
   goto 63.80,38.75 "Booty Bay boat" era
+  keep boarding Take the boat from Ratchet to Booty Bay.
   note "Take the boat from Ratchet to Booty Bay."
   enter "Stranglethorn Vale"
   goto 25.67,73.08 "Booty Bay landing" map 1434 era
@@ -220,7 +220,6 @@ step The eye among the pirates
 
 step Stillwater if the first ship was crowded
   when level>=46
-  when !complete 608
   when onquest 608
   zone Stranglethorn Vale
   kill 2550 quest 608.1 @32.87,88.20 era
@@ -246,7 +245,6 @@ step Down the stairs to Keelhaul
 
 step Keelhaul below deck
   when level>=46
-  when !complete 608
   when onquest 608
   zone Stranglethorn Vale
   kill 2548 quest 608.2 @29.32,88.29 era
@@ -281,7 +279,6 @@ step Ironpatch at the last doorway
 
 step Firallon in the last cabin
   when level>=46
-  when !complete 608
   when onquest 608
   zone Stranglethorn Vale
   kill 2546 quest 608.3 @30.58,90.63 era
@@ -465,7 +462,6 @@ step The low trail to the lake
   tip Stay north of the troll villages. Ride through the clearings to the lake and check the grass for feathers.
 
 step Sprinkle’s violet tragan
-  when !complete 2641
   when onquest 2641
   zone The Hinterlands
   collect 8526 quest 2641.1 @40.54,59.76 live
@@ -555,7 +551,6 @@ step Whiskey Slim’s twelve bottles
   tip Keep the full stack for Booty Bay.
 
 step A picture of Gammerita
-  when !complete 2944
   when level>=46
   when onquest 2944
   zone The Hinterlands

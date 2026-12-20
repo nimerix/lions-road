@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/dunemaul-return
 title Dunemaul and the road to Southshore
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 3
+version 4
 faction Alliance
 levels 47-48
 zone Feralas
@@ -47,12 +47,12 @@ step Marvon’s circle in Ratchet
   accept 3444
 
 step The circle if you already checked the chest
-  skipto ridge when !complete 3444
+  when complete 3444
+  when has 10556
   zone Tanaris
   turnin 3444
 
 step Rocs on the western approach
-  label ridge
   when onquest 1452
   when !has 6257 x3
   when level<48.16
@@ -87,7 +87,6 @@ step The ruins before the cave
 
 step Brutes between the tents
   when level>=46
-  when !complete 5863
   when onquest 5863
   zone Tanaris
   kill 5474 x10 quest 5863.1 @39.21,51.91 era
@@ -105,7 +104,6 @@ step The entrance to Gor’marok’s cave
 
 step A clear cave at 47
   when level>=47
-  when !complete 5863
   when onquest 5863
   zone Tanaris
   kill 12046 quest 5863.3 @41.39,57.72 era
@@ -181,7 +179,6 @@ step Theramore for the scroll
 step The wreck near the southern road
   when zone "Dustwallow Marsh"
   when level>=39
-  when !complete 1187
   when onquest 1187
   zone Dustwallow Marsh
   collect 5862 quest 1187.1 @54.07,56.49 era
@@ -215,7 +212,6 @@ step Gadgetzan to Ratchet
   fly "Ratchet"
 
 step The chest at Ratchet
-  when !complete 3444
   when onquest 3444
   zone The Barrens
   collect 10556 quest 3444.1 @62.50,38.54 era
@@ -260,7 +256,6 @@ step The west edge of Haldarr
   tip Work up the western slope and turn toward the trees. Stay clear of the satyrs in the middle.
 
 step Honey from the hanging nests
-  when !complete 89013
   when onquest 89013
   zone Azshara
   use 238501 @17.98,58.01 live optional
@@ -295,6 +290,7 @@ step The north pier at Auberdine
   when !taxi "Rut'theran Village"
   zone Darkshore
   goto 33.31,39.82 "Rut’theran Village ship" era
+  keep boarding This ship crosses to Teldrassil.
   note "This ship crosses to Teldrassil."
   enter "Teldrassil"
 
@@ -375,5 +371,10 @@ step The direct flight to Auberdine
 step The ship to Southshore
   zone Darkshore
   goto 32.34,44.13 "Menethil Harbor ship" era
+  keep boarding Take the Menethil ship. Stay aboard at Menethil Harbor. Get off at Southshore.
   note "Take the Menethil ship. Stay aboard at Menethil Harbor. Get off at Southshore."
   enter "Hillsbrad Foothills"
+
+step Step off at Southshore
+  zone Hillsbrad Foothills
+  goto 50.67,70.44 "Southshore dock" era

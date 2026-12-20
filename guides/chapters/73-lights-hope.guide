@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/lights-hope
 title The road to Light’s Hope
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 3
+version 4
 faction Alliance
 levels 57-58
 zone Western Plaguelands
@@ -187,7 +187,6 @@ step The ruins north of the first houses
   tip Follow the outer houses north. Break line of sight on the corners. Keep freeing spirits from ghouls along the lane.
 
 step The spirits on the lower road
-  when !complete 5211
   when onquest 5211
   zone Eastern Plaguelands
   talk 11064 quest 5211.1
@@ -208,7 +207,6 @@ step The approach to the shattered sword
   tip Take the southwest path around the town. Pull the casters behind cover.
 
 step The sword on the edge of the scar
-  when !complete 5181
   when onquest 5181
   zone Eastern Plaguelands
   collect 12957 quest 5181.2 @46.83,55.46 live
@@ -230,7 +228,6 @@ step The south shore of Blackwood Lake
   tip Work north along the west bank. Leave room to get back out of the water.
 
 step Horgus’s skull in Blackwood Lake
-  when !complete 5181
   when onquest 5181
   zone Eastern Plaguelands
   collect 12956 quest 5181.1 @44.31,41.16 live
@@ -474,6 +471,7 @@ step The east pier at Booty Bay
   when !zone "The Barrens"
   zone Stranglethorn Vale
   goto 25.67,73.08 "Boat to Ratchet" era
+  keep boarding Board the Ratchet boat. Stay aboard until it docks in Kalimdor.
   note "Board the Ratchet boat. Stay aboard until it docks in Kalimdor."
   enter "The Barrens"
   goto 63.80,38.75 "Ratchet wharf" map 1413 era

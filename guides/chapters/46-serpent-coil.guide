@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/serpent-coil
 title Felstone Field, Serpent’s Coil and Dalaran
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 2
+version 3
 faction Alliance
 levels 51-53
 zone Dustwallow Marsh
@@ -9,6 +9,7 @@ next lions-road/alliance/human-solo/constellas
 
 step Theramore docks
   zone Dustwallow Marsh
+  keep boarding Take the ferry across to the Wetlands.
   note "Take the ferry across to the Wetlands."
   goto 71.73,56.66 "Menethil ferry" era r 25
   enter "Wetlands"
@@ -401,7 +402,6 @@ step The path to the cauldron
 
 step Cauldron Lord Bilemaw
   when level>=52
-  when !complete 5216
   when onquest 5216
   zone Western Plaguelands
   collect 13194 quest 5216.1 npc 11075 @37.00,57.33 live
@@ -516,5 +516,6 @@ step The east pier at Booty Bay
   when !zone "The Barrens"
   zone Stranglethorn Vale
   goto 25.67,73.08 "Boat to Ratchet" era
+  keep boarding Board the Ratchet boat. Stay aboard until it docks in Kalimdor.
   note "Board the Ratchet boat. Stay aboard until it docks in Kalimdor."
   enter "The Barrens"

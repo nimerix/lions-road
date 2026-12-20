@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/dredge-strikers
 title The northern road to Cenarion Hold
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 3
+version 4
 faction Alliance
 levels 54-55
 zone Silithus
@@ -30,7 +30,6 @@ step Beetix below the flight master
   tip Loot stingers and fangs as you hunt the strikers. This is a single circuit. Keep the order for Southwind only if you have five of each. Do not wait for respawns.
 
 step Strikers below the northern slope
-  when !complete 8280
   when onquest 8280
   zone Silithus
   kill 11740 x15 quest 8280.1 @54.12,28.07 era upto 4
@@ -38,7 +37,6 @@ step Strikers below the northern slope
 
 step Scorpids below the hold
   when onquest 8277
-  when !complete 8277
   when level<55.25
   when !has 20373 x8
   zone Silithus
@@ -48,7 +46,6 @@ step Scorpids below the hold
 
 step Skitterers below the hold
   when onquest 8277
-  when !complete 8277
   when level<55.25
   when !has 20376 x8
   zone Silithus
@@ -57,7 +54,6 @@ step Skitterers below the hold
   tip Take any fangs on the way to the next strikers. Do not wait for respawns.
 
 step The turn above the road
-  when !complete 8280
   when onquest 8280
   zone Silithus
   kill 11740 x15 quest 8280.1 @56.66,22.26 era upto 8
@@ -65,7 +61,6 @@ step The turn above the road
 
 step Scorpids at the north bend
   when onquest 8277
-  when !complete 8277
   when level<55.25
   when !has 20373 x8
   zone Silithus
@@ -75,7 +70,6 @@ step Scorpids at the north bend
 
 step Skitterers at the north bend
   when onquest 8277
-  when !complete 8277
   when level<55.25
   when !has 20376 x8
   zone Silithus
@@ -84,7 +78,6 @@ step Skitterers at the north bend
   tip Take any fangs on the way to the next strikers. Do not wait for respawns.
 
 step Strikers east of the bend
-  when !complete 8280
   when onquest 8280
   zone Silithus
   kill 11740 x15 quest 8280.1 @62.46,27.95 era upto 12
@@ -92,7 +85,6 @@ step Strikers east of the bend
 
 step Scorpids on the east road
   when onquest 8277
-  when !complete 8277
   when level<55.25
   when !has 20373 x8
   zone Silithus
@@ -102,7 +94,6 @@ step Scorpids on the east road
 
 step Skitterers on the east road
   when onquest 8277
-  when !complete 8277
   when level<55.25
   when !has 20376 x8
   zone Silithus
@@ -111,7 +102,6 @@ step Skitterers on the east road
   tip Take any fangs on the way to the next strikers. Do not wait for respawns.
 
 step The last strikers on the road back
-  when !complete 8280
   when onquest 8280
   zone Silithus
   kill 11740 x15 quest 8280.1 @60.42,33.07 era
@@ -119,7 +109,6 @@ step The last strikers on the road back
 
 step Scorpids on the way back
   when onquest 8277
-  when !complete 8277
   when level<55.25
   when !has 20373 x8
   zone Silithus
@@ -129,7 +118,6 @@ step Scorpids on the way back
 
 step Skitterers on the way back
   when onquest 8277
-  when !complete 8277
   when level<55.25
   when !has 20376 x8
   zone Silithus

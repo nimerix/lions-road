@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/thalassian-camp
 title Kim’jael and the Tower of Eldara
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 2
+version 3
 faction Alliance
 levels 51-53
 zone Burning Steppes
@@ -26,6 +26,7 @@ step The east pier at Booty Bay
   when !zone "The Barrens"
   zone Stranglethorn Vale
   goto 25.67,73.08 "Boat to Ratchet" era
+  keep boarding Board the Ratchet boat. Stay aboard until it docks in Kalimdor.
   note "Board the Ratchet boat. Stay aboard until it docks in Kalimdor."
   enter "The Barrens"
   goto 63.80,38.75 "Ratchet wharf" map 1413 era
@@ -79,7 +80,6 @@ step Ekkal north of the ruins
 step The ridge east of Kim’jael
   when level>=51
   when onquest 86746
-  when !complete 86746
   zone Azshara
   along until ledge
   kill 6200 x5 quest 86746.1 @57.69,21.60 live
@@ -103,7 +103,6 @@ step The bottles for Arille
 
 step The four missing pieces
   when onquest 3601
-  when !complete 3601
   zone Azshara
   along until crates
   collect 10717 quest 3601.1 @56.30,28.80 era
@@ -235,7 +234,6 @@ step The strip of sand below the tower
 
 step Razorgill by the Tower of Eldara
   when level>=51
-  when !complete 89037
   when onquest 89037
   zone Azshara
   collect 238385 quest 89037.1 npc 239971 @89.23,30.95 era
@@ -274,7 +272,6 @@ step The memory crystal for Saria
 step The first naga below Saria
   when level>=51
   when onquest 5534
-  when !complete 5534
   when !has 13815 x1
   zone Azshara
   kill 6195 x5 @45.45,42.01 era either
@@ -284,7 +281,6 @@ step The first naga below Saria
 step Myrmidons by the inlet
   when level>=51
   when onquest 5534
-  when !complete 5534
   when !has 13815 x1
   zone Azshara
   kill 6196 x6 @46.25,45.03 era either
@@ -294,7 +290,6 @@ step Myrmidons by the inlet
 step The waterline below Eldarath
   when level>=51
   when onquest 5534
-  when !complete 5534
   when !has 13815 x1
   zone Azshara
   kill 6196 x6 @43.69,50.93 era either
@@ -304,7 +299,6 @@ step The waterline below Eldarath
 step The turn back toward Ekkal
   when level>=51
   when onquest 5534
-  when !complete 5534
   when !has 13815 x1
   zone Azshara
   kill 6195 x5 @44.82,53.00 era either

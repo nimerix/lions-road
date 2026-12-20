@@ -4,7 +4,7 @@ levels 50-51
 zone Azshara
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 10
+version 11
 next lions-road/alliance/human-solo/northern-pylon
 
 step The road west from Talrendis Point
@@ -40,14 +40,12 @@ step Eridan’s order for the satyrs
 
 step The eastern huts in the glen
   when level>=49
-  when !complete 4421
   when onquest 4421
   zone Felwood
   kill 7109 x11 quest 4421.1 upto 5 @42.03,85.05 era
   tip Use the trees to bring casters away from the huts. Work west through the camp.
 
 step The upper huts of the glen
-  when !complete 4421
   when onquest 4421
   zone Felwood
   kill 7109 x11 quest 4421.1 @42.94,83.89 era
@@ -115,7 +113,6 @@ step The crossing below the ruins
 
 step The outer terrace of the Ruins of Constellas
   when level>=50
-  when !complete 4421
   when onquest 4421
   zone Felwood
   kill 7106 x9 quest 4421.3 upto 4 @38.12,69.46 era
@@ -124,7 +121,6 @@ step The outer terrace of the Ruins of Constellas
 
 step The north path out of the ruins
   when level>=50
-  when !complete 4421
   when onquest 4421
   zone Felwood
   kill 7106 x9 quest 4421.3 upto 6 @36.90,66.85 era
@@ -133,7 +129,6 @@ step The north path out of the ruins
 
 step Hounds and guards at the entrance to Jaedenar
   when level>=50
-  when !complete 5155
   when onquest 5155
   zone Felwood
   kill 7125 x4 quest 5155.1 @38.83,60.38 era
@@ -142,7 +137,6 @@ step Hounds and guards at the entrance to Jaedenar
 
 step The two camps outside the moonwell
   when level>=50
-  when !complete 5155
   when onquest 5155
   zone Felwood
   kill 7115 x6 quest 5155.3 @37.98,60.65 era
@@ -229,7 +223,6 @@ step The last tents by the water
 
 step Fill the canteen at the open moonwell
   when level>=50
-  when !complete 5157
   when onquest 5157
   zone Felwood
   use 12922 quest 5157.1 @35.17,59.79 era
@@ -288,6 +281,7 @@ step The south road if the hearth is down
   zone Felwood
   enter "Ashenvale"
   goto 55.85,31.70 "West toward Astranaar" map 1440 era
+  keep safety Leave Felwood by the same road. Return to Astranaar for the flight to Ratchet.
   note "Leave Felwood by the same road. Return to Astranaar for the flight to Ratchet."
 
 step Astranaar to Ratchet

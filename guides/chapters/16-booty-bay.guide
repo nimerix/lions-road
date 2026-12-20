@@ -4,7 +4,7 @@ levels 40-42
 zone Stranglethorn Vale
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 11
+version 12
 next lions-road/alliance/human-solo/steamwheedle
 
 step Booty Bay before the riding trip
@@ -139,6 +139,7 @@ step The Auberdine ship
   when done pick-mount
   zone Stormwind City
   goto 21.78,56.86 "Auberdine ship" live
+  keep boarding This ship crosses to Darkshore.
   note "This ship crosses to Darkshore."
   enter "Darkshore"
 
@@ -147,6 +148,7 @@ step The north pier at Auberdine
   when done pick-mount
   zone Darkshore
   goto 33.31,39.82 "Rut’theran Village ship" era
+  keep boarding This ship crosses to Teldrassil.
   note "This ship crosses to Teldrassil."
   enter "Teldrassil"
 
@@ -211,6 +213,7 @@ step The Auberdine ship at Rut’theran
   when !subzone "Booty Bay"
   zone Teldrassil
   goto 54.79,97.17 "Ship to Auberdine" era
+  keep boarding The ship returns to the mainland.
   note "The ship returns to the mainland."
   enter "Darkshore"
 
@@ -221,6 +224,7 @@ step The Stormwind ship at Auberdine
   when !subzone "Booty Bay"
   zone Darkshore
   goto 30.53,40.88 "Stormwind ship" era
+  keep boarding This ship returns to Stormwind.
   note "This ship returns to Stormwind."
   enter "Stormwind City"
 
@@ -242,6 +246,7 @@ step The Valanaar skyship
   when done pick-mount
   zone Alterac Mountains
   goto 13.01,52.01 "Dalaran skyship dock" era
+  keep boarding This ship crosses to Valanaar.
   note "This ship crosses to Valanaar."
   enter "Zephras Isle"
 
@@ -282,6 +287,7 @@ step The Dalaran return ship
   when !subzone "Booty Bay"
   zone Zephras Isle
   goto 65.70,83.24 "Dalaran airship at Valanaar Skydocks" live
+  keep boarding The eastern dock serves Dalaran.
   note "The eastern dock serves Dalaran."
   enter "Alterac Mountains"
 
@@ -680,7 +686,6 @@ step The mattock on the way north
 
 step The east side of Agmond's End
   when level>=38
-  when !complete 1108
   when onquest 1108
   zone Badlands
   collect 5797 x10 quest 1108.1 npc 2893 @52.48,69.61 era
@@ -960,7 +965,7 @@ step Twilight cultists on the way into Sunnyglade
 
 step Charms from the same cultists
   when onquest 94881
-  along until ruins
+  along until westwall
   collect 266425 x25 quest 94881.1 npc 256798 @43.90,49.02 live
 
 step Fuzzle on the edge of Sunnyglade
@@ -980,12 +985,15 @@ step Sunnyglade ruins
   collect 266148 x5 npc 256952 @45.57,48.75 live -- The Twilight Raiders carry the farmers' mementos.
   kill 254560 x8 quest 94877.2 @48.30,44.69 live
   kill 256798 x8 quest 94877.3 @47.58,45.77 live
-  collect 266424 x5 quest 94879.1 @46.18,48.01 live
-  collect 266425 x25 quest 94881.1 npc 256798 @43.90,49.02 live optional
   collect 267073 x20 quest 94961.1 npc 256798 @43.90,49.02 live optional
   tip Loot charms and finger bones while clearing the ruins. Leave any missing drops behind when you head to Claire.
 
+step Pages in the ruins for Ashe
+  when onquest 94879
+  collect 266424 x5 quest 94879.1 @46.18,48.01 live
+
 step Charms along the western wall
+  label westwall
   when onquest 94881
   when !complete 94881
   zone Riverglades
@@ -1267,6 +1275,7 @@ step Freshwater sample
 step Return to Claire and Elbrim
   when !turnedin 95642
   zone Riverglades
+  keep safety Ride west by the river to Sunnyglade. Avoid Ghostmaw, Chogg'Zac and the thrall pens.
   note "Ride west by the river to Sunnyglade. Avoid Ghostmaw, Chogg'Zac and the thrall pens."
   goto 47.60,47.20 "Apprentice Claire" live
 

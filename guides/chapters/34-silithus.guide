@@ -4,7 +4,7 @@ levels 57-59
 zone Mount Hyjal
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 10
+version 11
 next lions-road/alliance/human-solo/twilight-keepers
 
 step The flight south for Sprinkle
@@ -50,7 +50,6 @@ step Layo at the edge of the pass
 
 step Scorpids below the pass
   when onquest 8277
-  when !complete 8277
   when !has 20373 x8
   zone Silithus
   kill 11735 x3 @75.98,31.18 era either
@@ -66,7 +65,6 @@ step The dunes on the way to Southwind
 
 step Fangs along the dunes
   when onquest 8277
-  when !complete 8277
   when !has 20376 x8
   zone Silithus
   kill 11738 x3 @71.38,35.52 era either
@@ -198,7 +196,6 @@ step The sand north of the hold
 
 step The final stingers on the way to the tablets
   when onquest 8277
-  when !complete 8277
   when !has 20373 x8
   zone Silithus
   kill 11735 x2 @37.68,20.92 era either
@@ -214,7 +211,6 @@ step The western edge of Hive’Ashi
 
 step The last skitterers before the Vale
   when onquest 8277
-  when !complete 8277
   when !has 20376 x8
   zone Silithus
   kill 11738 x2 @38.69,18.69 era either
@@ -229,19 +225,16 @@ step Tablet fragments in the Vale of Crystal
 
 step Crushers below the crystals
   when onquest 8281
-  when !complete 8281
   zone Silithus
   kill 11741 x20 quest 8281.1 @28.23,27.80 era upto 3
 
 step Crushers on the eastern bend
   when onquest 8281
-  when !complete 8281
   zone Silithus
   kill 11741 x20 quest 8281.1 @34.97,40.42 era upto 7
 
 step Crushers across the middle flats
   when onquest 8281
-  when !complete 8281
   zone Silithus
   kill 11741 x20 quest 8281.1 @44.21,48.19 era upto 10
 
@@ -272,13 +265,11 @@ step Beetix’s order for the southern desert
 
 step Crushers south of the hold
   when onquest 8281
-  when !complete 8281
   zone Silithus
   kill 11741 x20 quest 8281.1 @48.53,58.54 era upto 14
 
 step Pincers between the crushers
   when onquest 8278
-  when !complete 8278
   when !has 20374 x3
   zone Silithus
   kill 11736 x2 @50.40,55.56 era either
@@ -287,19 +278,16 @@ step Pincers between the crushers
 
 step The middle of the southern flats
   when onquest 8281
-  when !complete 8281
   zone Silithus
   kill 11741 x20 quest 8281.1 @53.67,60.63 era upto 17
 
 step The last crushers before the hermit
   when onquest 8281
-  when !complete 8281
   zone Silithus
   kill 11741 x20 quest 8281.1 @57.78,58.99 era
 
 step The low ridge above the crusher trail
   when onquest 8278
-  when !complete 8278
   when !has 20374 x3
   zone Silithus
   kill 11736 x3 @56.12,58.94 era either
@@ -308,7 +296,6 @@ step The low ridge above the crusher trail
 
 step Pincers before the cave
   when onquest 8278
-  when !complete 8278
   when !has 20374 x3
   zone Silithus
   kill 11736 x4 @62.41,63.97 era either
@@ -331,7 +318,6 @@ step Flayers on the road back north
 
 step Flayers along the path to the hold
   when onquest 8278
-  when !complete 8278
   when !has 20375 x3
   zone Silithus
   kill 11737 x2 @61.53,67.10 era either

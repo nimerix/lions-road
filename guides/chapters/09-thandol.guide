@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/thandol
 title The Thandol Span and Southshore
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 13
+version 14
 faction Alliance
 levels 27-30
 zone Wetlands
@@ -18,6 +18,7 @@ step The Auberdine ship if you missed Ashenvale
   when !turnedin 1057
   when !turnedin 472
   zone Wetlands
+  keep boarding Stay aboard at Southshore. Get off at Auberdine.
   note "Stay aboard at Southshore. Get off at Auberdine."
   goto 4.49,56.66 "Auberdine ship" era
   enter "Darkshore"
@@ -502,6 +503,7 @@ step The pass beside Mor'shan
   when done missedforest
   when !turnedin 95737
   zone Ashenvale
+  keep safety Use the gap east of the guarded gate. Stay off the road through the Horde camp.
   note "Use the gap east of the guarded gate. Stay off the road through the Horde camp."
   goto 68.63,86.25 "Pass into the Barrens" era
   enter "The Barrens"
@@ -705,6 +707,7 @@ step Back at the bridge
   accept 634
 
 step Cross the intact Thandol Span
+  keep safety Use the intact eastern bridge.
   note "Use the intact eastern bridge."
   zone Arathi Highlands
   goto 45.45,89.06 "Cross the intact Thandol Span into Arathi" era
@@ -1244,6 +1247,7 @@ step The delivery for Bart at the docks
 
 step The south dock for Theramore
   zone Wetlands
+  keep boarding Take the southern boat. Learn the Theramore flight path before you leave the island.
   note "Take the southern boat. Learn the Theramore flight path before you leave the island."
   goto 4.74,63.76 "Theramore ferry" era r 25
   enter "Dustwallow Marsh"
@@ -1265,6 +1269,7 @@ step Menethil connection if you missed the northern flight path
 step The ship to Auberdine if you missed the forest
   when !taxi "Auberdine"
   zone Wetlands
+  keep boarding Stay aboard at Southshore. Get off at Auberdine.
   note "Stay aboard at Southshore. Get off at Auberdine."
   goto 4.49,56.66 "Auberdine ship" era
   enter "Darkshore"
@@ -1615,6 +1620,7 @@ step Back to the Auberdine pier
 step The ship at the north pier
   when onquest 1037
   zone Darkshore
+  keep boarding The north pier serves Rut'theran Village.
   note "The north pier serves Rut'theran Village."
   goto 33.31,39.82 "Rut'theran ship" era
   enter "Teldrassil"
@@ -1670,6 +1676,7 @@ step Ratchet from Astranaar
 step The pass for first-time visitors
   when !taxi "Ratchet"
   zone Ashenvale
+  keep safety Take the gap east of the guarded road. Stay off the road through Mor'shan.
   note "Take the gap east of the guarded road. Stay off the road through Mor'shan."
   goto 68.63,86.25 "Pass into the Barrens" era
   enter "The Barrens"
@@ -1692,6 +1699,7 @@ step Wharfmaster Dizzywig at the pier
 
 step South to the Great Lift
   zone The Barrens
+  keep safety Stay east of the Crossroads and Camp Taurajo. Take the lift down without attacking the guards.
   note "Stay east of the Crossroads and Camp Taurajo. Take the lift down without attacking the guards."
   goto 44.15,91.23 "Great Lift" era
   enter "Thousand Needles"
@@ -1763,6 +1771,7 @@ step Back into the canyon
   when level>=28
   when level<29.8
   zone Feralas
+  keep safety Follow the road east through the canyon. Stay south of Freewind Post.
   note "Follow the road east through the canyon. Stay south of Freewind Post."
   goto 89.10,41.14 "Thousand Needles road" era
   enter "Thousand Needles"
@@ -1866,6 +1875,7 @@ step Rocket parts for Kravel
 step The pass to Gadgetzan
   when onquest 1175
   zone Thousand Needles
+  keep safety Follow the west edge south to the pass. Stay away from the Saltstone Gazers.
   note "Follow the west edge south to the pass. Stay away from the Saltstone Gazers."
   goto 74.24,93.62 "Tanaris pass" era
   enter "Tanaris"
@@ -1905,6 +1915,7 @@ step The boat for the caravan
   when onquest 1040
   zone The Barrens
   goto 63.80,38.75 "Booty Bay boat" era
+  keep boarding Leave the ship at Booty Bay.
   note "Leave the ship at Booty Bay."
   enter "Stranglethorn Vale"
   goto 25.67,73.08 "Booty Bay landing" map 1434 era

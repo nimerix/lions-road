@@ -4,10 +4,11 @@ levels 40-42
 zone Stranglethorn Vale
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 10
+version 11
 next lions-road/alliance/human-solo/shendralas
 
 step The Ratchet boat
+  keep boarding The ship crosses to Kalimdor.
   note "The ship crosses to Kalimdor."
   goto 25.67,73.08 "Boat to Ratchet"
 
@@ -36,6 +37,7 @@ step The legs for Morgan at the inn
 
 step Theramore's harbor and barracks
   zone Dustwallow Marsh
+  when onquest 623
   turnin 623
 
 step Captain Vimes and the deserters
@@ -128,7 +130,6 @@ step The sword on the west road
 
 step The wreck near the southern road
   when level>=39
-  when !complete 1187
   when onquest 1187
   zone Dustwallow Marsh
   collect 5862 quest 1187.1 @54.07,56.49 era
@@ -145,6 +146,7 @@ step Balos at the deserters' camp
 step The fork to the dragon nests
   label westpath
   zone Dustwallow Marsh
+  keep safety Take the south trail to Drazzit. Leave the oozes behind even if you have not found the sword.
   note "Take the south trail to Drazzit. Leave the oozes behind even if you have not found the sword."
   goto 41.01,75.73 "Drazzit Dripvalve" era
 
@@ -292,6 +294,7 @@ step The distraction at the stands
   when onquest 1190
   zone Thousand Needles
   goto 79.81,77.03 "Zamek by the racetrack" era
+  keep safety Ask Zamek for a distraction. Go to the hut while Rizzle is outside.
   note "Ask Zamek for a distraction. Go to the hut while Rizzle is outside."
 
 step Rizzle's unguarded plans

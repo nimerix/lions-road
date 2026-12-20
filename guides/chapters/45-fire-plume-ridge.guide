@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/fire-plume-ridge
 title Fire Plume Ridge and the return to Ratchet
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 2
+version 3
 faction Alliance
 levels 52-54
 zone Un'Goro Crater
@@ -34,7 +34,6 @@ step Before Fire Plume Ridge
 
 step The west slope of Fire Plume Ridge
   when level>=53
-  when !complete 4502
   when onquest 4502
   zone Un'Goro Crater
   collect 11829 x9 quest 4502.1 npc 6520 @46.83,45.43 era upto 4
@@ -42,7 +41,6 @@ step The west slope of Fire Plume Ridge
 
 step The hot spot at the summit
   when level>=53
-  when !complete 974
   when onquest 974
   zone Un'Goro Crater
   use 12472 quest 974.1 @49.64,45.76 live
@@ -50,7 +48,6 @@ step The hot spot at the summit
 
 step Ash below the summit
   when level>=53
-  when !complete 4502
   when onquest 4502
   zone Un'Goro Crater
   collect 11829 x9 quest 4502.1 npc 6520 @49.38,48.03 live

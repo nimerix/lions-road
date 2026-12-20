@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/duskwood
 title Darkshire and Raven Hill
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 11
+version 12
 faction Alliance
 levels 20-24
 zone Duskwood
@@ -83,7 +83,6 @@ step Black widow hatchlings on the road to Jitters
 
 step The book in Raven Hill village
   when onquest 96139
-  when !complete 96139
   collect 281046 quest 96139.1
   tip Use single-target attacks near the book. Avoid the invisible Unseen. Skip the book if you cannot reach it safely.
 

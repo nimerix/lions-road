@@ -1,7 +1,7 @@
 guide lions-road/alliance/solo-starts/dolanaar
 title Dolanaar and the Teldrassil glades
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 7
+version 8
 faction Alliance
 race NightElf
 levels 5-10
@@ -94,8 +94,20 @@ step The mystics north of Starbreeze Village
   kill 7235 x7 quest 2459.1 @68.85,52.35 era
   tip Pull the guards away from Ferocitas before taking the necklace.
 
-step Ferocitas and the missing jewel
-  collect 8050 quest 2459.2 @69.37,53.41 era -- Loot Ferocitas and open the Gnarlpine Necklace.
+step Ferocitas at the edge of the village
+  when onquest 2459
+  when !has 8050
+  when !has 8049
+  collect 8049 npc 7234 @69.37,53.41 era -- Loot the Gnarlpine Necklace from Ferocitas.
+
+step Open the Gnarlpine Necklace
+  when onquest 2459
+  when has 8049
+  use 8049 quest 2459.2 @69.37,53.41 era -- Open the Gnarlpine Necklace.
+
+step Take the jewel from the open necklace
+  when onquest 2459
+  collect 8050 quest 2459.2 @69.37,53.41 era
 
 step Lord Melenas in Fel Rock
   collect 5221 quest 932.1

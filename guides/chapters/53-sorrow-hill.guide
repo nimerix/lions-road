@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/sorrow-hill
 title Chillwind Camp and Sorrow Hill
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 3
+version 4
 faction Alliance
 levels 50-52
 zone Un'Goro Crater
@@ -21,6 +21,7 @@ step From Gadgetzan to Theramore
 
 step Theramore docks
   zone Dustwallow Marsh
+  keep boarding Take the ferry across to the Wetlands.
   note "Take the ferry across to the Wetlands."
   goto 71.73,56.66 "Menethil ferry" era r 25
   enter "Wetlands"
@@ -54,7 +55,6 @@ step The royal historian in Ironforge
   accept 3702
 
 step The story of Thaurissan
-  when !complete 3702
   when onquest 3702
   zone Ironforge
   talk 8879 quest 3702.1
@@ -257,8 +257,7 @@ step Boars along the road west of Nethergarde
   when level>=50
   when !has 8392 x6
   zone Blasted Lands
-  kill 5992 x3 @58.25,27.28 era either
-  collect 8392 x6 anywhere either
+  kill 5992 x3 @58.25,27.28 era -- Stop at 6 lungs.
   tip Loot the boars on the way to the ridge. Bring the spare lungs from your first crossing.
 
 step Scales and brains from the same basilisks
@@ -274,47 +273,45 @@ step Slayers above the road
   when level>=50
   when !has 8396 x14
   zone Blasted Lands
-  kill 5982 x5 @60.40,27.00 era either
-  collect 8396 x14 anywhere either
+  kill 5982 x5 @60.40,27.00 era -- Stop at 14 gizzards.
   tip Take single birds above the road. Skip missing birds and continue west.
 
 step The ridge toward the swamp
   when level>=50
   when !has 8391 x5
   zone Blasted Lands
-  kill 5984 x5 @48.30,17.84 era either
-  collect 8391 x5 anywhere either
+  kill 5984 x5 @48.30,17.84 era -- Stop at 5 jowls.
   tip Check the hyenas among the birds. Save your jowls until you reach the camp.
 
 step Stingers along the north side
   when level>=50
   when !has 8393 x6
   zone Blasted Lands
-  kill 5988 x7 @47.20,18.60 era either
-  collect 8393 x6 anywhere either
+  kill 5988 x7 @47.20,18.60 era -- Stop at 6 pincers.
   tip Keep the high ground. Stop at six pincers or at the edge of the ridge.
 
 step Black slayers on the west slope
   when level>=50
   when !has 8396 x14
   zone Blasted Lands
-  kill 5982 x6 @50.00,18.60 era either
-  collect 8396 x14 anywhere either
+  kill 5982 x6 @50.00,18.60 era -- Stop at 14 gizzards.
   tip Turn east toward the bloodmages. Stay well clear of the Shadow of Doom and Dreadmaul Hold to the west.
 
 step The eastern trail to the bloodmages
   when level>=50
+  when has 8393 x2
   when !has 8393 x6
   zone Blasted Lands
-  kill 5988 x6 @49.60,17.80 era either
+  kill 5988 x3 @49.60,17.80 era either
   collect 8393 x6 anywhere either
   tip Work east toward camp. Leave the stingers as soon as you have the pincers.
 
 step The last flock by camp
   when level>=50
+  when has 8396 x2
   when !has 8396 x14
   zone Blasted Lands
-  kill 5982 x4 @50.60,18.20 era either
+  kill 5982 x3 @50.60,18.20 era either
   collect 8396 x14 anywhere either
   tip Take any missing gizzards from these birds. Hand in complete sets only. Do not wait for more drops.
 

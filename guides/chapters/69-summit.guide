@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/summit
 title The Shrine of Aviana
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 3
+version 4
 faction Alliance
 levels 57-58
 zone Winterspring
@@ -137,7 +137,6 @@ step Windwitches east of the shrine
 
 step Fledglings on the eastern slope
   when onquest 92147
-  when !complete 92147
   when !has 268997 x18
   zone Mount Hyjal
   kill 249223 x6 @54.26,59.35 live either
@@ -154,7 +153,6 @@ step The path above the shrine
 
 step The ledge above the nests
   when onquest 92147
-  when !complete 92147
   when !has 268997 x18
   zone Mount Hyjal
   kill 249223 x6 @53.06,57.30 live either
@@ -189,7 +187,6 @@ step The path down to the jewel
 
 step Zarrat in the middle of the nests
   when onquest 91883
-  when !complete 91883
   zone Mount Hyjal
   collect 268998 quest 91883.1 npc 260826 @48.52,57.03 map 2482 live
   tip Look for her as you reach the jewel. Skip this step if she is absent or you cannot pull her alone.
@@ -201,7 +198,6 @@ step The jewel for Ketharas
 
 step Bangles around the jewel
   when onquest 96252
-  when !complete 96252
   zone Mount Hyjal
   collect 273164 x8 quest 96252.1 @47.93,58.75 map 2482 live
   tip Check the nests as you pass. If you still need bangles at the jewel, skip this step. Do not wait for respawns.
@@ -217,7 +213,6 @@ step The ledge west of the jewel
 
 step Fledglings along the lower edge
   when onquest 92147
-  when !complete 92147
   when !has 268997 x18
   zone Mount Hyjal
   kill 249223 x5 @49.54,58.22 live either
@@ -243,7 +238,6 @@ step The last amulets before Phoebe
 
 step The last nests before the shrine
   when onquest 92147
-  when !complete 92147
   when !has 268997 x18
   zone Mount Hyjal
   kill 249223 x5 @53.23,61.98 live either

@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/flame-crest
 title Broodling essence and the eastern ruins
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 3
+version 4
 faction Alliance
 levels 54-55
 zone Dustwallow Marsh
@@ -9,6 +9,7 @@ next lions-road/alliance/human-solo/dalsons-tears
 
 step Theramore docks
   zone Dustwallow Marsh
+  keep boarding Take the ferry across to the Wetlands.
   note "Take the ferry across to the Wetlands."
   goto 71.73,56.66 "Menethil ferry" era r 25
   enter "Wetlands"
@@ -73,7 +74,6 @@ step The first relics on the east side
   tip Start reading relics as you go. Pull the reavers away from the walls.
 
 step Start on the eastern edge of Thaurissan
-  when !complete 3701
   when onquest 3701
   zone Burning Steppes
   interact 153556 quest 3701.1 upto 4 @66.24,38.24 live
@@ -108,7 +108,6 @@ step The western side of the broken walls
   tip Finish the western buildings here. Work back along the north side toward Flame Crest.
 
 step The twelve relics of Thaurissan
-  when !complete 3701
   when onquest 3701
   zone Burning Steppes
   interact 153556 quest 3701.1 @61.50,41.21 era
@@ -137,7 +136,6 @@ step East along the northern slope
   tip Take the low path back east. Keep clear of Volchan and the elite dragonkin on the ridge.
 
 step The broodlings east of Flame Crest
-  when !complete 4726
   when onquest 4726
   zone Burning Steppes
   use 12284 quest 4726.1 @80.23,28.97 live -- Mark a live broodling before the kill.

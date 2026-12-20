@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/frostfire
 title Frostfire, Everlook and the Twin Colossals
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 3
+version 4
 faction Alliance
 levels 53-55
 zone Winterspring
@@ -24,7 +24,6 @@ step The path below Wennzut
   tip Take the edge of the snowfield. Look for loose feathers around the springs.
 
 step The feathers at Frostfire Hot Springs
-  when !complete 978
   when onquest 978
   zone Winterspring
   collect 12383 x10 quest 978.1 @32.81,44.14 live
@@ -168,7 +167,6 @@ step Gregan’s exchange at the Colossals
   turnin 4041 optional
 
 step The root for Gregan
-  when !complete 3909
   when onquest 3909
   zone Feralas
   collect 11243 quest 3909.1 npc 7775 @45.11,25.53 live
@@ -358,7 +356,6 @@ step Salfa’s hunt for the return to Winterspring
 
 step Pathfinders above the springs
   when level>=53
-  when !complete 5082
   when onquest 5082
   zone Winterspring
   kill 7442 x8 quest 5082.1 @31.43,36.30 era upto 4
@@ -367,7 +364,6 @@ step Pathfinders above the springs
 
 step The southern Winterfall camp
   when level>=53
-  when !complete 5082
   when onquest 5082
   zone Winterspring
   kill 7442 x8 quest 5082.1 @40.85,42.52 era

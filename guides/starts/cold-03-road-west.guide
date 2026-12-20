@@ -1,7 +1,7 @@
 guide lions-road/alliance/solo-starts/cold-road-west
 title Ironforge, the tram and the road to Westfall
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 5
+version 6
 faction Alliance
 race Dwarf, Gnome
 levels 10-11
@@ -64,6 +64,7 @@ step Senator Barin Redstone if you still have the report
   turnin 291
 
 step The Tinker Town tram station
+  keep boarding Board the tram in Tinker Town for Stormwind.
   note "Board the tram in Tinker Town for Stormwind."
   tip Leave the tram in the Dwarven District.
   enter "Deeprun Tram"

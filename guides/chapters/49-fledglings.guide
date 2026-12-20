@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/fledglings
 title The eastern pylon and the two flocks
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 2
+version 3
 faction Alliance
 levels 49-51
 zone Blasted Lands
@@ -36,6 +36,7 @@ step The east pier at Booty Bay
   when !zone "The Barrens"
   zone Stranglethorn Vale
   goto 25.67,73.08 "Boat to Ratchet" era
+  keep boarding Board the Ratchet boat. Stay aboard until it docks in Kalimdor.
   note "Board the Ratchet boat. Stay aboard until it docks in Kalimdor."
   enter "The Barrens"
   goto 63.80,38.75 "Ratchet wharf" map 1413 era
@@ -62,7 +63,6 @@ step Shaw’s assignment in Theramore
   fly "Theramore"
 
 step Sully near the barracks
-  when !complete 95194
   when onquest 95194
   zone Dustwallow Marsh
   talk 260146 quest 95194.1 @66.24,45.11 live
@@ -75,7 +75,6 @@ step Find out where to meet Sully
   accept 95196
 
 step Meet Sully away from the docks
-  when !complete 95196
   when onquest 95196
   zone Dustwallow Marsh
   talk 260271 quest 95196.1 @63.46,42.40 live
@@ -87,7 +86,6 @@ step Sully and the disguise
   accept 95198
 
 step The sentry inside the tower
-  when !complete 95198
   when onquest 95198
   zone Dustwallow Marsh
   use 269000 @66.39,49.41 live
@@ -240,7 +238,6 @@ step The northern flock on the east wall
   tip Approach from the river and check the ledges on the way south. Do not wait for more spawns.
 
 step The eastern pylon above the river
-  when !complete 4287
   when onquest 4287
   zone Un'Goro Crater
   interact 164957 quest 4287.1 @77.16,49.98 era
@@ -297,6 +294,24 @@ step Tar beside the northeast stream
   collect 11834 x12 anywhere either
   tip Check the shallow pools on your way back. Keep the rest of the order for the northern circuit.
 
+step Young diemetradons on the river bend
+  when level<49.79
+  when onquest 3882
+  when !has 11114 x8
+  zone Un'Goro Crater
+  kill 9162 x3 @65.42,35.31 era either
+  collect 11114 x8 anywhere either
+  tip Check the young herd on your way west. Loot bones and scales together. Keep moving if the bank is clear.
+
+step The pools on the river bend
+  when level<49.79
+  when onquest 4504
+  when !has 11834 x12
+  zone Un'Goro Crater
+  kill 6517 x3 @60.98,31.63 era either
+  collect 11834 x12 anywhere either
+  tip Take tar beasts on the open bank. Skip any that are too close to the lurkers.
+
 step The last ledge on the way west
   when onquest 4503
   when !complete 4503
@@ -314,6 +329,15 @@ step The shallow pool below the refuge
   kill 6517 x4 @47.08,34.57 era either
   collect 11834 x12 anywhere either
   tip Pull the smaller tar beasts east from the pool. Stay on the grass and walk around the lurkers.
+
+step Tar beasts on the northern bank
+  when level<49.80
+  when onquest 4504
+  when !has 11834 x12
+  zone Un'Goro Crater
+  kill 6517 x2 @47.90,30.09 era either
+  collect 11834 x12 anywhere either
+  tip Take the last two on your way north to the refuge. Leave any missing tar for the next visit.
 
 step The bones if you have eight
   label back

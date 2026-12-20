@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/irontree
 title The road to Irontree Woods
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 3
+version 4
 faction Alliance
 levels 51-53
 zone Tanaris
@@ -25,6 +25,7 @@ step Gadgetzan to Astranaar
 step The north road out of Ashenvale
   zone Ashenvale
   goto 55.85,31.70 "Road into Felwood" era
+  keep safety Leave the east road before the Horde outpost. Take the north road into Felwood.
   note "Leave the east road before the Horde outpost. Take the north road into Felwood."
 
 step Arathandris at the southern border
@@ -51,7 +52,6 @@ step Taronn at Emerald Sanctuary
 
 step The remaining organs for Kelek
   when onquest 86577
-  when !complete 86577
   zone Felwood
   along until samples
   collect 277958 x8 quest 86577.1 npc 8956 @45.26,84.28 live
@@ -84,7 +84,6 @@ step The wolf packs below Constellas
   tip Stay on the uphill side and leave the western camp for your return.
 
 step Six cursed samples on the way to the terrace
-  when !complete 4512
   when onquest 4512
   zone Felwood
   collect 11947 x6 quest 4512.1 npc 7086 @40.07,71.24 live
@@ -92,7 +91,6 @@ step Six cursed samples on the way to the terrace
 
 step Rogues outside the ruins
   when level>=51
-  when !complete 4421
   when onquest 4421
   zone Felwood
   kill 7106 x9 quest 4421.3 @37.66,68.58 era
@@ -117,7 +115,6 @@ step The road before the tainted pools
   tip Follow the bears along the road north. Check them for any missing organs.
 
 step Six tainted samples below Jaedenar
-  when !complete 4512
   when onquest 4512
   zone Felwood
   collect 11949 x6 quest 4512.2 npc 7092 @40.78,59.09 live
@@ -255,7 +252,6 @@ step The top of the slope
 
 step Moss flayers on the lower trail
   when level>=51
-  when !complete 4101
   when onquest 4101
   zone Felwood
   collect 11503 x15 quest 4101.1 upto 4 npc 7100 @55.00,19.63 era
@@ -272,7 +268,6 @@ step The western edge of the grove
 
 step Blood amber in the north grove
   when level>=51
-  when !complete 4101
   when onquest 4101
   zone Felwood
   collect 11503 x15 quest 4101.1 npc 7100 @55.44,17.74 era
@@ -375,7 +370,6 @@ step The western edge of the vale
 
 step The two craters in Shatter Scar Vale
   when level>=52
-  when !complete 5156
   when onquest 5156
   zone Felwood
   kill 9878 x2 quest 5156.1 @40.93,41.30 live
@@ -384,7 +378,6 @@ step The two craters in Shatter Scar Vale
 
 step The water at the craters
   when level>=52
-  when !complete 5156
   when onquest 5156
   zone Felwood
   complete 5156 @41.53,42.97 live
@@ -417,6 +410,7 @@ step The lower slope toward the bend
 step The crater report for Taronn
   label samples
   when complete 5156
+  when level>=52
   zone Felwood
   turnin 5156
 
@@ -449,6 +443,7 @@ step The south road to Astranaar
   zone Felwood
   enter "Ashenvale"
   goto 55.85,31.70 "West toward Astranaar" map 1440 era
+  keep safety Leave Felwood by the same road. Return to Astranaar for the flight to Theramore.
   note "Leave Felwood by the same road. Return to Astranaar for the flight to Theramore."
 
 step The flight to Theramore

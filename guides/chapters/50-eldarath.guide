@@ -1,13 +1,43 @@
 guide lions-road/alliance/human-solo/eldarath
 title The Shattered Strand and Eldarath
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 6
+version 7
 faction Alliance
 levels 49-51
 zone Un'Goro Crater
 next lions-road/alliance/human-solo/felwood
 
+step The tar shipment on the way north
+  label tarflight
+  when level<49.85
+  when onquest 4504
+  when has 11834 x12
+  when taxi "Gadgetzan"
+  when taxi "Talrendis Point"
+  zone Un'Goro Crater
+  keep boarding Stop at Gadgetzan for Tran’rek before flying to Talrendis Point.
+  note "Stop at Gadgetzan for Tran’rek before flying to Talrendis Point."
+  goto 45.30,5.97 "Marshal's Refuge flight master" era
+  fly "Gadgetzan"
+
+step Tran’rek near the flight master
+  when done tarflight
+  when onquest 4504
+  when has 11834 x12
+  zone Tanaris
+  turnin 4504
+
+step North from Gadgetzan
+  when done tarflight
+  when taxi "Talrendis Point"
+  zone Tanaris
+  keep boarding Fly north from Gadgetzan after delivering the tar.
+  note "Fly north from Gadgetzan after delivering the tar."
+  goto 50.95,29.33 "Gadgetzan flight master" era
+  fly "Talrendis Point"
+
 step Marshal’s Refuge to Talrendis Point
+  skipto border when done tarflight
   when taxi "Talrendis Point"
   zone Un'Goro Crater
   goto 45.30,5.97 "Marshal's Refuge flight master" era
@@ -24,6 +54,7 @@ step The bridge into Azshara
   when !taxi "Talrendis Point"
   zone Ashenvale
   goto 94.56,47.60 "Bridge into Azshara" era
+  keep safety Stay clear of the guards at Splintertree Post. Cross the river by the eastern bridge.
   note "Stay clear of the guards at Splintertree Post. Cross the river by the eastern bridge."
   enter "Azshara"
 
@@ -78,7 +109,6 @@ step The missing scout
 
 step Relics on the way to Saria
   when onquest 88809
-  when !complete 88809
   zone Azshara
   along until stones
   collect 280608 x12 quest 88809.1 npc 6194 @39.76,58.60 era
@@ -294,7 +324,6 @@ step The top of the stairs
 
 step Jin’yael at the north wall
   when level>=50
-  when !complete 3449
   when onquest 3449
   zone Azshara
   use 10445 quest 3449.2 @39.59,50.22 live
@@ -311,7 +340,7 @@ step The western chambers
 step Lady Sesspira’s key
   when level>=50
   when onquest 88917
-  when !complete 88917
+  when !has 238347
   when !has 238345
   zone Azshara
   collect 238345 npc 239942 @37.50,51.02 era
@@ -319,7 +348,6 @@ step Lady Sesspira’s key
 
 step The Beth’Amara rubbing
   when level>=50
-  when !complete 3449
   when onquest 3449
   zone Azshara
   use 10445 quest 3449.1 @36.94,53.12 live
@@ -335,7 +363,6 @@ step Guards below the first two rubbings
 
 step The hoard in the ruins
   when level>=50
-  when !complete 88917
   when has 238345
   when onquest 88917
   zone Azshara
@@ -352,7 +379,6 @@ step The path below the hoard
 
 step The Markri rubbing
   when level>=50
-  when !complete 3449
   when onquest 3449
   zone Azshara
   use 10445 quest 3449.3 @39.32,55.51 live
@@ -360,7 +386,6 @@ step The Markri rubbing
 
 step Lord Sarthiss in the southern ruins
   when level>=50
-  when !complete 88809
   when onquest 88809
   zone Azshara
   collect 280610 quest 88809.2 npc 239939 @36.57,57.11 era
@@ -368,7 +393,6 @@ step Lord Sarthiss in the southern ruins
 
 step Relics on the way out of the ruins
   when level>=50
-  when !complete 88809
   when !has 280608 x12
   when onquest 88809
   zone Azshara
@@ -398,7 +422,6 @@ step The first shrine on the beach
   tip Go south along the water. Pull the naga off the first shrine before you read it.
 
 step The tablet of creation
-  when !complete 88884
   when level>=50
   when onquest 88884
   zone Azshara
@@ -422,7 +445,6 @@ step The shore at the second tablet
   tip Work south along the edge of the water. Watch for patrols above the shrine.
 
 step The tablet of manipulation
-  when !complete 88884
   when level>=50
   when onquest 88884
   zone Azshara
@@ -445,7 +467,6 @@ step The last bend before the southern tablet
   tip Work around the south end of the wall. Move uphill as soon as the path to the tablet opens.
 
 step The tablet of power
-  when !complete 88884
   when level>=50
   when onquest 88884
   zone Azshara
@@ -463,7 +484,6 @@ step The terrace by the last rune
 
 step Sael’hai above the beach
   when level>=50
-  when !complete 3449
   when onquest 3449
   zone Azshara
   use 10445 quest 3449.4 @42.34,64.13 live

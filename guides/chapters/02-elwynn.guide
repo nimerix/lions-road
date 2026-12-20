@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/elwynn
 title Goldshire and eastern Elwynn
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 6
+version 7
 faction Alliance
 race Human
 levels 5-11
@@ -239,6 +239,7 @@ step The Maclure farm
 
 step Ma Stonefield on the west road
   when complete 88
+  when has 1006
   turnin 88
 
 step Deputy Rainer if you need level 10

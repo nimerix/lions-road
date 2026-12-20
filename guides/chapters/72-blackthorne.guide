@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/blackthorne
 title The Blackthorne Pact
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 2
+version 3
 faction Alliance
 levels 58-59
 zone Winterspring
@@ -66,19 +66,28 @@ step The incense for Marn
   when !onquest 96302
   zone Mount Hyjal
   accept 96302
+  tip Check your bags for Marn’s Warding Incense before leaving camp.
 
 step The open slope above Marn
   when level<59.80
   when onquest 96302
+  when !complete 96302
   zone Mount Hyjal
   kill 249490 x3 @70.33,39.75 live
   tip Clear the air over the path before approaching the remains.
 
 step The skeleton at the arch
   when onquest 96302
+  when has 273801
   zone Mount Hyjal
   use 273801 quest 96302.1 @70.68,40.45 map 2482 live
-  tip Stand in front of the large skeleton and let the smoke finish the ritual.
+  tip Stand in front of the skull of the large skeleton.
+
+step Wait for the warding ritual
+  when onquest 96302
+  zone Mount Hyjal
+  complete 96302 @70.68,40.45 live
+  tip Use Marn’s Warding Incense at the skull and stay until the ritual registers. If the smoke has started, wait for it to finish.
 
 step The first wards on the southern shore
   when onquest 92169
@@ -106,7 +115,6 @@ step The adepts above the roots
 
 step Confirm the staff and the kills
   when onquest 92169
-  when !complete 92169
   zone Mount Hyjal
   use 267079 quest 92169.2 @72.74,39.43 map 2482 live
   complete 92169 @73.44,41.03 live -- Each target must lose its ward before it dies.
@@ -114,7 +122,6 @@ step Confirm the staff and the kills
 
 step Thorn seeds on the bank
   when onquest 93407
-  when !complete 93407
   zone Mount Hyjal
   collect 263227 x18 quest 93407.1 @75.56,40.01 map 2482 live
   tip Check the edge of the water and the roots for tiny sparkling shrubs. Follow the shore toward camp.
@@ -290,5 +297,6 @@ step The flight from the summit to Ratchet
 step The ship at Ratchet
   zone The Barrens
   goto 63.80,38.75 "Booty Bay boat" era
+  keep boarding Board the Booty Bay ship and stay aboard until it docks.
   note "Board the Booty Bay ship and stay aboard until it docks."
   enter "Stranglethorn Vale"

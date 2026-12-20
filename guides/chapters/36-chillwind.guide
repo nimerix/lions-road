@@ -4,7 +4,7 @@ levels 56-58
 zone Western Plaguelands
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 8
+version 9
 next lions-road/alliance/human-solo/lights-hope
 
 step Gregor’s report for the Argent Dawn
@@ -67,7 +67,6 @@ step The western approach to Andorhal
   tip Keep to the outer buildings. Use the space west of the wall to pull one skeleton at a time.
 
 step The southwest tower
-  when !complete 5097
   when onquest 5097
   zone Western Plaguelands
   use 12815 quest 5097.1 @40.12,71.56 live
@@ -102,7 +101,6 @@ step The back of the inn
   tip Clear the small group behind the inn before moving east.
 
 step The tower east of the inn
-  when !complete 5097
   when onquest 5097
   zone Western Plaguelands
   use 12815 quest 5097.2 @42.30,66.19 live
@@ -116,14 +114,12 @@ step The outer path north of the houses
   tip Turn north before the square. Keep to the wall on the way to the tower.
 
 step The north tower beside the silos
-  when !complete 5097
   when onquest 5097
   zone Western Plaguelands
   use 12815 quest 5097.3 @44.30,63.27 live
   tip Mark this tower before using the displacer.
 
 step The ruined grain silos
-  when !complete 4971
   when onquest 4971
   zone Western Plaguelands
   use 12627 quest 4971.1 @46.82,62.57 live
@@ -138,7 +134,6 @@ step The north entrance to the town hall
   tip Approach behind the building. Give Araj and his guards a wide berth.
 
 step The real book in the town hall
-  when !complete 5154
   when onquest 5154
   zone Western Plaguelands
   collect 12900 quest 5154.1 @43.45,69.83 live
@@ -178,7 +173,6 @@ step The north end of the row
   tip Work along the northern houses. Kill the casters from behind a doorway, then search the rooms.
 
 step Lockboxes in the houses around the inn
-  when !complete 4972
   when onquest 4972
   zone Western Plaguelands
   collect 12638 x5 quest 4972.1 @40.36,67.61 live
@@ -211,7 +205,6 @@ step The east edge of Andorhal
   tip Keep the buildings to your right. Turn south outside the town.
 
 step The southeast tower on the road out
-  when !complete 5097
   when onquest 5097
   zone Western Plaguelands
   use 12815 quest 5097.4 @46.64,71.07 live
@@ -246,21 +239,18 @@ step The last bottle from MacDonnell
   tip Hunt just outside camp on the way east. Keep off the Andorhal road.
 
 step Flayers at the edge of Sorrow Hill
-  when !complete 5537
   when onquest 5537
   zone Western Plaguelands
   collect 14619 x15 quest 5537.1 npc 1783 @48.06,80.72 era upto 6
   tip Take skeletons as you move east across the graves. Ghouls do not drop the fragments.
 
 step The second row of graves
-  when !complete 5537
   when onquest 5537
   zone Western Plaguelands
   collect 14619 x15 quest 5537.1 npc 1783 @49.27,81.30 era upto 11
   tip Continue east along the outside of the hill. Look for skeletons in front of the tombs.
 
 step The last skeletons on the lake road
-  when !complete 5537
   when onquest 5537
   zone Western Plaguelands
   collect 14619 x15 quest 5537.1 npc 1783 @50.77,80.55 era
@@ -302,7 +292,6 @@ step The north corner of the farm
   tip Stay on the edge of the field until the cauldron lord is alone.
 
 step Soulwrath and the last key
-  when !complete 5225
   when level>=56
   when onquest 5225
   zone Western Plaguelands

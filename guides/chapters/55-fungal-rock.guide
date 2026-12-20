@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/fungal-rock
 title Fungal Rock and the southern hive
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 3
+version 4
 faction Alliance
 levels 51-53
 zone Azshara
@@ -34,6 +34,7 @@ step The north pier at Auberdine
   when !taxi "Rut'theran Village"
   zone Darkshore
   goto 33.31,39.82 "Rut’theran Village ship" era
+  keep boarding This ship crosses to Teldrassil.
   note "This ship crosses to Teldrassil."
   enter "Teldrassil"
 
@@ -225,7 +226,6 @@ step A-Me back at the trail
 
 step The last thunderer pelts
   when level>=51
-  when !complete 4289
   when !has 11480 x2
   when onquest 4289
   zone Un'Goro Crater
@@ -234,7 +234,6 @@ step The last thunderer pelts
 
 step The last stomper pelts
   when level>=51
-  when !complete 4289
   when !has 11479 x2
   when onquest 4289
   zone Un'Goro Crater
@@ -243,7 +242,6 @@ step The last stomper pelts
 
 step The ordinary pelts on the way out
   when level>=51
-  when !complete 4289
   when !has 11478 x2
   when onquest 4289
   zone Un'Goro Crater
@@ -453,7 +451,6 @@ step The wall above the pool
 
 step Hol’anyee’s hive wall sample
   when level>=51
-  when !complete 3883
   when onquest 3883
   zone Un'Goro Crater
   use 11132 quest 3883.1 @48.59,85.25 live

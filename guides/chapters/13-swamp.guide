@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/swamp
 title The Harborage, Hammertoe and the Valley of Bones
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 11
+version 12
 faction Alliance
 levels 34-40
 zone Duskwood
@@ -252,6 +252,7 @@ step The road back through Deadwind Pass
   zone Swamp of Sorrows
   goto 58.29,41.44 "Return along the north road" map 1430 era
   goto 89.88,41.25 "Cross into Duskwood" map 1431 era
+  keep safety Retrace the northern road to Darkshire. Stay out of the ravine.
   note "Retrace the northern road to Darkshire. Stay out of the ravine."
 
 step South to the river from Darkshire
@@ -758,6 +759,7 @@ step The last slope back to Sigrun
 
 step Sigrun at the camp
   when complete 718
+  when has 4629
   zone Badlands
   turnin 718
   accept 733
@@ -769,6 +771,7 @@ step The map for Ryedol
 
 step The pick for Ryedol
   when complete 719
+  when has 4616
   zone Badlands
   turnin 719
 
@@ -819,6 +822,7 @@ step Scrap on the eastern ridge
 
 step Back with Sigrun's scrap
   when complete 733
+  when has 4630 x7
   zone Badlands
   turnin 733
 
@@ -864,6 +868,7 @@ step Mikhail at the tavern
   accept 1264
 
 step The southern dock at Menethil
+  keep boarding Take the ferry for the sentry tower and the Desolace flight.
   note "Take the ferry for the sentry tower and the Desolace flight."
   zone Wetlands
   goto 4.74,63.76 "Theramore ferry" era r 25
@@ -933,6 +938,7 @@ step Mudrock tortoises on the coast
 
 step Morgan on the way through town
   when complete 1204
+  when has 5883 x8
   zone Dustwallow Marsh
   turnin 1204
 
@@ -1163,6 +1169,7 @@ step The escort report on the way to Anton
 
 step Back to Brother Anton
   when complete 261
+  when level>=36
   zone Desolace
   turnin 261
   tip Take the letter for Southshore. Leave the monastery for a group.

@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/thorium-point
 title The Cauldron and the Suntara Stones
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 2
+version 3
 faction Alliance
 levels 46-47
 zone The Hinterlands
@@ -64,7 +64,6 @@ step Windblade on the rim
   accept 3441
 
 step Windblade's story
-  when !complete 3441
   when onquest 3441
   zone Searing Gorge
   talk 8479 quest 3441.1
@@ -173,8 +172,7 @@ step The ground around the outhouse
   when !turnedin 4449
   when !has 4306 x15
   zone Searing Gorge
-  kill 5839 x5 @63.90,60.39 era either
-  collect 4306 x15 anywhere either
+  kill 5839 x5 @63.90,60.39 era -- Stop at 15 Silk Cloth.
   tip Keep any silk you get in the dig. Do not wait for more if you are short.
 
 step The opening beside Dorius
@@ -209,7 +207,6 @@ step Dorius at the edge of the dig
   tip He leaves immediately. Start at full health. If he is missing or the path is busy, skip the escort and the letter.
 
 step The north trail with Dorius
-  when !complete 3367
   when onquest 3367
   zone Searing Gorge
   complete 3367 @74.47,19.44 era
@@ -513,7 +510,13 @@ step The hearth to Ratchet
   hearth "Ratchet"
 
 step The Ratchet ship
+  label ratchetship
   when zone "Stranglethorn Vale"
   zone Stranglethorn Vale
   goto 25.67,73.08 "Ratchet boat" era
   enter "The Barrens"
+
+step Step off at Ratchet
+  when done ratchetship
+  zone The Barrens
+  goto 63.80,38.75 "Ratchet landing" era

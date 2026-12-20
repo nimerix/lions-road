@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/raceway
 title Theramore and the Shimmering Flats
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 13
+version 14
 faction Alliance
 levels 30-34
 zone Wetlands
@@ -86,6 +86,7 @@ step Red Jack at the docks
 step The Theramore ferry
   when !turnedin 616
   zone Wetlands
+  keep boarding The southern dock serves Theramore.
   note "The southern dock serves Theramore."
   goto 4.74,63.76 "Theramore ferry" era r 25
 
@@ -198,6 +199,7 @@ step The Gold Road from Shady Rest
 step South to the Great Lift
   when zone "The Barrens"
   zone The Barrens
+  keep safety Follow the Gold Road south. Take the lift down without attacking the guards.
   note "Follow the Gold Road south. Take the lift down without attacking the guards."
   goto 44.15,91.23 "Great Lift" era
   enter "Thousand Needles"
@@ -265,6 +267,7 @@ step East through Thousand Needles
   zone Feralas
   goto 89.10,41.14 "Thousand Needles road" era
   enter "Thousand Needles"
+  keep safety Stay south of Freewind Post on the way to the flats.
   note "Stay south of Freewind Post on the way to the flats."
 
 step Mirage Raceway
@@ -369,6 +372,7 @@ step Kravel's note for Dizzywig
 
 step The pass to Gadgetzan
   zone Thousand Needles
+  keep safety Stay on the western edge of the track, away from the gazers.
   note "Stay on the western edge of the track, away from the gazers."
   goto 74.24,93.62 "Tanaris pass" era
   enter "Tanaris"
@@ -533,6 +537,7 @@ step Back to Astranaar if you know the flight path
 step The northern road from Ratchet
   when zone "The Barrens"
   zone The Barrens
+  keep safety Stay east of the Crossroads. Use the gap east of the Horde guards at Mor'shan.
   note "Stay east of the Crossroads. Use the gap east of the Horde guards at Mor'shan."
   goto 48.44,11.33 "Pass to Ashenvale" era
   enter "Ashenvale"
@@ -826,6 +831,7 @@ step The road to Auberdine for Velinde
 step The ship at the north pier
   when onquest 1037
   zone Darkshore
+  keep boarding The north pier serves Rut'theran Village.
   note "The north pier serves Rut'theran Village."
   goto 33.31,39.82 "Rut'theran ship" era
   enter "Teldrassil"
@@ -1412,14 +1418,12 @@ step The Burning Blade report
   turnin 97284
 
 step Centaur bounty
-  when onquest 1387
-  skipto pentigast when !complete 1387
+  when complete 1387
+  when has 6067 x15
   zone Desolace
-  collect 6067 x15 anywhere optional
   turnin 1387 @66.74,10.87 era
 
 step The totems for Captain Pentigast
-  label pentigast
   when complete 93224
   zone Desolace
   turnin 93224
@@ -1483,6 +1487,7 @@ step Dizzywig before boarding for Booty Bay
 
 step The Booty Bay boat
   zone The Barrens
+  keep boarding This ship crosses to Stranglethorn Vale.
   note "This ship crosses to Stranglethorn Vale."
   goto 63.80,38.75 "Booty Bay boat" era r 25
 

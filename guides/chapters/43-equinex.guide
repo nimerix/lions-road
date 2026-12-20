@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/equinex
 title Rockbiter and the Equinex Monolith
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 5
+version 6
 faction Alliance
 levels 47-49
 zone Searing Gorge
@@ -63,6 +63,7 @@ step The flight to Menethil if the hearth is down
 
 step The southern dock at Menethil
   when zone "Wetlands"
+  keep boarding Take the southern ferry to Theramore.
   note "Take the southern ferry to Theramore."
   zone Wetlands
   goto 4.74,63.76 "Theramore ferry" era r 25
@@ -104,6 +105,7 @@ step Pratt and the northern yetis
 step The ferry north of the inn
   zone Feralas
   goto 31.01,39.51 "Mainland ferry" era r 25
+  keep boarding Take the ferry to the Forgotten Coast. Turn north at the dock.
   note "Take the ferry to the Forgotten Coast. Turn north at the dock."
 
 step The screechers above the ferry
@@ -274,7 +276,6 @@ step Samha above the eastern ruins
   tip Use the broken stonework above the courtyard. Avoid the Enraged Mountain Giant. Let it pass before you climb.
 
 step The stave at the Equinex Monolith
-  when !complete 2879
   when onquest 2879
   zone Feralas
   use 9263 quest 2879.1 @38.83,13.17 era
@@ -285,7 +286,8 @@ step The stone inside the monolith
   zone Feralas
   turnin 2879
   accept 2942
-  tip Open the monolith again for The Morrow Stone. Check your bags for A Sparkling Stone and the Stave of Equinex before you leave.
+  complete 2942 @38.83,13.17 era -- Check for A Sparkling Stone before leaving the monolith.
+  tip Open the monolith again for The Morrow Stone. Keep the Stave of Equinex for Troyas.
 
 step Shay near the northern wall
   when onquest 2844
@@ -303,13 +305,11 @@ step The return to Rockbiter
   tip The bell is in the chest beside Shay. Take it as soon as she starts walking.
 
 step Shay’s bell next to the wall
-  when !complete 2845
   when onquest 2845
   zone Feralas
   collect 9189 quest 2845.1 @38.25,10.29 era
 
 step South along the cleared path
-  when !complete 2845
   when onquest 2845
   zone Feralas
   complete 2845 @42.33,21.85 era
@@ -346,6 +346,7 @@ step Patriarchs on the way down
 step The ferry back from Ravenwind
   zone Feralas
   goto 43.13,42.76 "Feathermoon ferry" era r 25
+  keep boarding Take the ferry back to the stronghold.
   note "Take the ferry back to the stronghold."
 
 step The hides for Pratt
@@ -359,7 +360,7 @@ step The pristine hide for Pratt
   turnin 7735
 
 step The Morrow Stone for Troyas
-  when onquest 2942
+  when complete 2942
   zone Feralas
   turnin 2942
 

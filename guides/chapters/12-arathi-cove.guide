@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/arathi-cove
 title The Southshore road and Witherbark Village
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 13
+version 14
 faction Alliance
 levels 34-36
 zone Stranglethorn Vale
@@ -816,6 +816,7 @@ step First trip to the flats from Shady Rest
   when !turnedin 1176
   when turnedin 1177
   zone Dustwallow Marsh
+  keep safety Pass the burned inn and follow the Gold Road south. Save your stone for the return.
   note "Pass the burned inn and follow the Gold Road south. Save your stone for the return."
   goto 30.02,47.11 "Road into the Barrens" era
   enter "The Barrens"
@@ -823,6 +824,7 @@ step First trip to the flats from Shady Rest
 step The lift and the road east
   when done firsttrack
   zone The Barrens
+  keep safety Ride the Great Lift down. Follow the canyon east and stay south of Freewind Post.
   note "Ride the Great Lift down. Follow the canyon east and stay south of Freewind Post."
   goto 44.15,91.23 "Great Lift" era
   enter "Thousand Needles"
@@ -962,6 +964,7 @@ step Martek's introduction from Fizzle
 step The pass to Gadgetzan
   when done firsttrack
   zone Thousand Needles
+  keep safety Stay on the western edge of the track, away from the gazers.
   note "Stay on the western edge of the track, away from the gazers."
   goto 74.24,93.62 "Tanaris pass" era
   enter "Tanaris"
@@ -1021,6 +1024,7 @@ step Hearth to the Theramore inn
 
 step Morgan on the way through town
   when complete 1204
+  when has 5883 x8
   zone Dustwallow Marsh
   turnin 1204
 

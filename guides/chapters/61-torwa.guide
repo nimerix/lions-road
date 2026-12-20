@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/torwa
 title Aquementas and Torwa’s final hunts
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 2
+version 3
 faction Alliance
 levels 54-55
 zone Ashenvale
@@ -17,7 +17,6 @@ step The Gadgetzan flight for the silver totem
 step The circle at Lost Rigger Cove
   only Alliance
   when has 11169
-  when !complete 4005
   when level>=54
   when onquest 4005
   zone Tanaris
@@ -102,7 +101,6 @@ step The last room at Fungal Rock
 step U’cha in the back chamber
   only Alliance
   when level>=54
-  when !complete 4301
   when onquest 4301
   zone Un'Goro Crater
   collect 11476 quest 4301.1 npc 9622 @68.47,12.26 live
@@ -142,22 +140,37 @@ step The approach to the flat stone
 step Open Torwa’s Pouch at the flat stone
   when has 11568
   when level>=54
-  when !complete 4292
+  when !has 11510
   when onquest 4292
   zone Un'Goro Crater
   use 11568 @79.65,49.83 era
+  collect 11569 x1 anywhere
+  collect 11570 x1 anywhere
   tip Clear the stone above the eastern pylon. Make room for both items before opening the pouch.
 
 step The bait for Lar’korwi
   only Alliance
   when level>=54
-  when !complete 4292
   when onquest 4292
+  when has 11569
+  when has 11570
   zone Un'Goro Crater
   use 11569 @79.65,49.83 era -- Put the preserved meat on the flat stone.
-  use 11570 quest 4292.1 @79.65,49.83 era -- Use the pheromone mixture on the meat.
+
+step The pheromone mixture on the bait
+  when level>=54
+  when onquest 4292
+  when has 11570
+  zone Un'Goro Crater
+  use 11570 @79.65,49.83 era -- Pour the mixture on the meat.
+  tip Recover before using the mixture. Lar’korwi is 56.
+
+step Lar’korwi at the flat stone
+  when level>=54
+  when onquest 4292
+  zone Un'Goro Crater
   collect 11510 quest 4292.1 npc 9684 @79.53,49.86 live
-  tip Recover before using the mixture. Lar’korwi is 56. Wait for him to come to the stone and take his head.
+  tip Wait for Lar’korwi to come to the stone and take his head.
 
 step The lower eastern cliffs
   when level>=54

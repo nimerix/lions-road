@@ -4,7 +4,7 @@ levels 43-46
 zone Tanaris
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 9
+version 10
 next lions-road/alliance/human-solo/searing-gorge
 
 step Back to Thalanaar
@@ -34,6 +34,7 @@ step North of Camp Mojache
   goto 76.88,40.85 "Leave the road before the Horde camp" era
   goto 74.38,40.12 "Stay north of the guards" era
   goto 72.31,40.00 "Cross west above the camp" era
+  keep safety Turn north before the Horde camp and follow the slope west. Stay uphill until you are past the last guard. Do not take the road through the camp.
   note "Turn north before the Horde camp and follow the slope west. Stay uphill until you are past the last guard. Do not take the road through the camp."
 
 step Kindal above the Grimtotem camp
@@ -117,7 +118,6 @@ step Shamans south of the ruins
   tip Pull single shamans away from the ruins. Leave the ogres on the southern ridge alone.
 
 step The first two groups of ogres
-  when !complete 2982
   when level>=42
   when onquest 2982
   zone Feralas
@@ -139,6 +139,7 @@ step The crossing to Feathermoon
   label ferry
   zone Feralas
   goto 43.13,42.76 "Feathermoon ferry" era
+  keep boarding Follow the west road past Feral Scar Vale. Stay inland to avoid the sea elementals. Board the ferry at the dock. Save any livers along the way, then move on.
   note "Follow the west road past Feral Scar Vale. Stay inland to avoid the sea elementals. Board the ferry at the dock. Save any livers along the way, then move on."
 
 step The ogre report at the stronghold
@@ -278,13 +279,13 @@ step Angelas before you leave the island
 
 step The ferry for Feral Scar Vale
   zone Feralas
+  keep boarding The ferry returns to the Forgotten Coast. Stay on the road inland and leave the giants and the courier’s boat for later.
   note "The ferry returns to the Forgotten Coast. Stay on the road inland and leave the giants and the courier’s boat for later."
   goto 31.01,39.51 "Mainland ferry" era
 
 step Screechers above the Forgotten Coast
   when level>=44
   when onquest 3520
-  when !complete 3520
   zone Feralas
   kill 5308 @46.55,47.61 era
   use 10699 @46.55,47.61 map 1444 era -- Use Yeh'kinya's Bramble on the fresh corpse.
@@ -330,7 +331,6 @@ step Yetis outside the cave
   tip Hunt the yetis in the open at the mouth of the vale. Avoid the enraged ones farther west. Leave if the cave starts to refill.
 
 step The first camps if you missed Angelas
-  when !complete 2982
   when level>=42
   when onquest 2982
   zone Feralas
@@ -339,7 +339,6 @@ step The first camps if you missed Angelas
   tip Start on the northern edge. Pull the brutes out first and break line of sight to bring the warlocks away from the huts.
 
 step The shamans at the south end
-  when !complete 2982
   when level>=43
   when onquest 2982
   zone Feralas
@@ -381,6 +380,7 @@ step The ferry for outstanding reports
 
 step Return ferry from the Forgotten Coast
   label ogres
+  keep boarding The next stop is Feathermoon Stronghold.
   note "The next stop is Feathermoon Stronghold."
   goto 43.13,42.76 "Feathermoon ferry" era r 25
 
@@ -412,6 +412,7 @@ step From the island back to Thalanaar
 step The return to Kindal
   when turnedin 2972
   zone Feralas
+  keep boarding The ferry returns to the Forgotten Coast. Stay on the road inland and leave the giants and the courier’s boat for later.
   note "The ferry returns to the Forgotten Coast. Stay on the road inland and leave the giants and the courier’s boat for later."
   goto 31.01,39.51 "Mainland ferry" era
 
@@ -430,6 +431,7 @@ step The slope east of the pen
   goto 72.31,40.00 "West side of Camp Mojache" era
   goto 74.38,40.12 "Uphill from the guards" era
   goto 76.88,40.85 "Rejoin the east road" era
+  keep safety Stay above the Horde camp until you are east of the guards.
   note "Stay above the Horde camp until you are east of the guards."
 
 step Thalanaar to Gadgetzan
@@ -560,6 +562,7 @@ step The spirits for Yeh’kinya
   turnin 3520
 
 step Steamwheedle's eastern dock
+  keep boarding The Powderfuse ship crosses to the Eastern Kingdoms.
   note "The Powderfuse ship crosses to the Eastern Kingdoms."
   goto 68.58,22.99 "Boat to Powderfuse Port"
 
@@ -686,6 +689,7 @@ step The grass below Aerie Peak
   goto 18.35,49.68 "Feathers near Aerie Peak" era
   goto 23.85,52.18 "Grass below the lodge" era
   goto 26.13,53.23 "Feathers south of the bunker" era
+  keep safety Pick up loose feathers as you ride between the trees. Stay outside the troll camps. Keep clear of the stronger owlbeasts east of the woods.
   note "Pick up loose feathers as you ride between the trees. Stay outside the troll camps. Keep clear of the stronger owlbeasts east of the woods."
 
 step Witherbark scalpers at the first village

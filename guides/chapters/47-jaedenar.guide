@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/jaedenar
 title Jadefire Run and the Timbermaw passage
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 4
+version 5
 faction Alliance
 levels 53-55
 zone Azshara
@@ -59,14 +59,12 @@ step Korsa’s other order
 
 step The firewater recipe along the way
   when onquest 86925
-  when !complete 86925
   zone Azshara
   along until recipe
   collect 235645 quest 86925.1 @58.92,21.53 map 1447 live
 
 step The lower tents above Korsa
   when level>=53
-  when !complete 86792
   when onquest 86792
   zone Azshara
   kill 236874 x6 quest 86792.1 @63.42,18.20 map 1447 live
@@ -84,7 +82,6 @@ step Graal at the cage
   tip Take the escort only if you can handle two satyrs at once. Skip it if the gate has filled up again.
 
 step Graal’s escape
-  when !complete 86796
   when onquest 86796
   zone Azshara
   complete 86796
@@ -97,7 +94,6 @@ step Graal’s escape for Korsa
 
 step Feardred on the lower path
   when level>=53
-  when !complete 86777
   when onquest 86777
   zone Azshara
   collect 235334 quest 86777.1 npc 236496 @61.51,26.53 map 1447 live
@@ -140,7 +136,6 @@ step The recipe at the cauldron
 
 step The satyrweed and the mote
   when level>=53
-  when !complete 86926
   when onquest 86926
   zone Azshara
   collect 235470 x5 quest 86926.1 @58.35,23.85 map 1447 live
@@ -168,7 +163,6 @@ step Rageroar’s report for Gorn
 
 step Test the tincture below Ursolan
   when level>=53
-  when !complete 86812
   when onquest 86812
   zone Azshara
   complete 86812 @46.33,18.90 live
@@ -181,7 +175,6 @@ step The test results for Bramblesnap
   accept 86813 "Potential Panacea" npc 235906 @41.67,19.54 map 1447 era
 
 step Furze below Ursolan
-  when !complete 86813
   when onquest 86813
   zone Azshara
   complete 86813 @45.27,22.33 live
@@ -249,7 +242,6 @@ step Xavaric at the south end of the run
   label xavaric
   only Alliance
   when level>=53
-  when !complete 4906
   when onquest 4906
   zone Felwood
   kill 10648 quest 4906.4 @39.14,22.11 live
@@ -276,7 +268,6 @@ step The flute if Xavaric dropped it
 
 step Jadefire felbind with Eridan’s orders
   when onquest 939
-  when !complete 939
   zone Felwood
   along until eastwood
   collect 11674 x5 quest 939.1 npc 7108 @42.14,18.67 era
@@ -284,7 +275,6 @@ step Jadefire felbind with Eridan’s orders
 step The last of Eridan’s satyrs
   only Alliance
   when level>=53
-  when !complete 4906
   when onquest 4906
   zone Felwood
   kill 7111 x8 quest 4906.1 @41.05,18.86 era
@@ -332,7 +322,6 @@ step The lower edge of Irontree Woods
 step The two craters in Shatter Scar Vale
   only Alliance
   when level>=52
-  when !complete 5156
   when onquest 5156
   zone Felwood
   kill 9878 x2 quest 5156.1 @40.93,41.30 live
@@ -342,7 +331,6 @@ step The two craters in Shatter Scar Vale
 step The water at the craters
   only Alliance
   when level>=52
-  when !complete 5156
   when onquest 5156
   zone Felwood
   complete 5156 @41.53,42.97 live
@@ -461,6 +449,7 @@ step The south road to Astranaar
   zone Felwood
   enter "Ashenvale"
   goto 55.85,31.70 "West toward Astranaar" map 1440 era
+  keep safety Leave Felwood by the same road. Return to Astranaar for the flight to Rut’theran Village.
   note "Leave Felwood by the same road. Return to Astranaar for the flight to Rut’theran Village."
 
 step Astranaar to the village
@@ -506,6 +495,7 @@ step The north road out of Ashenvale
   when onquest 4441
   zone Ashenvale
   goto 55.85,31.70 "Road into Felwood" era
+  keep safety Leave the east road before the Horde outpost. Take the north road into Felwood.
   note "Leave the east road before the Horde outpost. Take the north road into Felwood."
 
 step The blessed water for Eridan
@@ -567,7 +557,6 @@ step Nafien outside the tunnel
 step The last of the northern Deadwood
   only Alliance
   when level>=53
-  when !complete 8461
   when onquest 8461
   zone Felwood
   kill 7158 x6 quest 8461.3 @61.46,11.15 era

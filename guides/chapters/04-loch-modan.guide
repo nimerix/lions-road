@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/loch-modan
 title Auberdine and Loch Modan
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 10
+version 11
 faction Alliance
 levels 11-17
 zone Stormwind City
@@ -12,6 +12,7 @@ step Stormwind Harbor to Auberdine
   skipto tram when turnedin 237
   skipto tram when onquest 418
   zone Stormwind City
+  keep boarding Take the direct ship to Auberdine. Keep your hearth in Sentinel Hill.
   note "Take the direct ship to Auberdine. Keep your hearth in Sentinel Hill."
   goto 21.78,56.86 "Ship to Auberdine" live
   enter "Darkshore"
@@ -22,6 +23,7 @@ step The north pier for the glade
   skipto tharnariun when turnedin 940
   skipto tharnariun when turnedin 2518
   zone Darkshore
+  keep boarding At the pier, take the north boat for Rut'theran Village.
   note "At the pier, take the north boat for Rut'theran Village."
   goto 33.31,39.82 "Rut'theran boat" era
   enter "Teldrassil"
@@ -106,6 +108,7 @@ step The message in the bark
 step The road back through the city gate
   zone Darnassus
   enter "Darnassus"
+  keep boarding Return south to the road. Follow it west through the gate.
   note "Return south to the road. Follow it west through the gate."
 
 step Fandral in the Cenarion Enclave
@@ -376,6 +379,7 @@ step Back to Glynda
 step The Stormwind ship
   label fangs
   zone Darkshore
+  keep boarding Board the direct ship from the same pier you arrived at.
   note "Board the direct ship from the same pier you arrived at."
   goto 30.53,40.88 "Stormwind ship" era
   enter "Stormwind City"
@@ -424,6 +428,7 @@ step The library books for Roy
 
 step The Dwarven District tram station
   label tram
+  keep boarding Board the tram on the Stormwind platform for Ironforge.
   note "Board the tram on the Stormwind platform for Ironforge."
   tip Ride the tram to Tinker Town. Gnoarn is by the exit.
   enter "Deeprun Tram"

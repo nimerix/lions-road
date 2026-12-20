@@ -4,7 +4,7 @@ levels 45-47
 zone Tanaris
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 9
+version 10
 next lions-road/alliance/human-solo/bloodsail-fleet
 
 step The letter for Curgle
@@ -119,7 +119,6 @@ step The compound from the north
 
 step Enforcers by the west road
   when level>=45
-  when !complete 5863
   when onquest 5863
   zone Tanaris
   kill 5472 x10 quest 5863.2 @38.72,58.13 era
@@ -242,7 +241,6 @@ step Marin and the dew collectors
 
 step The pool at Sandsorrow Watch
   when level>=46
-  when !complete 992
   when onquest 992
   zone Tanaris
   use 8584 quest 992.1 @39.00,29.00 era -- Take the sample from the edge and immediately head back the way you came.
@@ -277,7 +275,6 @@ step The bangle from the last camp
 
 step Brutes between the tents
   when level>=46
-  when !complete 5863
   when onquest 5863
   zone Tanaris
   kill 5474 x10 quest 5863.1 @39.21,51.91 era
@@ -295,7 +292,6 @@ step The north edge of the compound
 
 step A clear cave at 47
   when level>=47
-  when !complete 5863
   when onquest 5863
   zone Tanaris
   kill 12046 quest 5863.3 @41.39,57.72 era
@@ -344,6 +340,7 @@ step The missing surveyor
 
 step The compound report if the cave is done
   when complete 5863
+  when level>=47
   zone Tanaris
   turnin 5863
 

@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/greater-lava-spiders
 title The Slag Pit and the western ridge
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 3
+version 4
 faction Alliance
 levels 47-48
 zone Hillsbrad Foothills
@@ -50,7 +50,6 @@ step Southshore to Aerie Peak
   fly "Aerie Peak"
 
 step Sprinkle’s violet tragan
-  when !complete 2641
   when onquest 2641
   zone The Hinterlands
   collect 8526 quest 2641.1 @40.54,59.76 live
@@ -226,7 +225,6 @@ step The last turn before the tunnel
 
 step The first lava pool
   when level>=47
-  when !complete 7727
   when onquest 7727
   zone Searing Gorge
   kill 9318 x20 quest 7727.1 upto 10 @49.88,39.01 era
@@ -337,7 +335,6 @@ step The upper walkway
 
 step The north end of the lava pools
   when level>=47
-  when !complete 7727
   when onquest 7727
   zone Searing Gorge
   kill 9318 x20 quest 7727.1 @48.95,26.11 live

@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/azshara
 title Ravencrest and the island landing pad
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 8
+version 9
 faction Alliance
 levels 53-55
 zone The Barrens
@@ -114,7 +114,6 @@ step The approach to the first stone
 
 step Battlemasters before the bridge
   when level>=53
-  when !complete 88812
   when onquest 88812
   zone Azshara
   kill 7885 x5 quest 88812 @65.74,76.95 era upto 2
@@ -123,18 +122,15 @@ step Battlemasters before the bridge
 step The first power stone
   when level>=53
   when onquest 88812
-  when !complete 88812
   use 238449 quest 88812.3 @66.10,77.20 -- Turn left before the bridge and use the Nullifying Ward at the stone.
 
 step The bridge to Ravencrest
   when level>=53
   when onquest 88812
-  when !complete 88812
   use 238449 quest 88812.4 @70.60,81.40
 
 step The far end of the bridge
   when level>=53
-  when !complete 88812
   when onquest 88812
   zone Azshara
   kill 7885 x5 quest 88812 @69.18,83.46 era
@@ -143,7 +139,6 @@ step The far end of the bridge
 
 step The third stone on the upper terrace
   when level>=53
-  when !complete 88812
   when onquest 88812
   zone Azshara
   use 238449 quest 88812.5 @66.00,91.00
@@ -153,7 +148,6 @@ step The third stone on the upper terrace
 
 step The mark in the eastern ruins
   when level>=53
-  when !complete 89038
   when onquest 89038
   zone Azshara
   collect 238517 quest 89038.1 @71.19,89.62 live
@@ -219,7 +213,6 @@ step Return the mark to Saria
 
 step Saria beside the knapsack
   when level>=53
-  when !complete 89053
   when onquest 89053
   zone Azshara
   kill 239831 quest 89053 @49.57,42.16 live

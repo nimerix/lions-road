@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/western-post
 title The Ashen Reign and the western post
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 3
+version 4
 faction Alliance
 levels 55-57
 zone Mount Hyjal
@@ -53,7 +53,6 @@ step The last notes on the way to Brashann
   tip Check the four by the first table. Leave for the tents once you reach the table.
 
 step Brashann at the eastern table
-  when !complete 95379
   when onquest 95379
   zone Mount Hyjal
   use 274414 quest 95379.1 @49.49,69.60 map 2482 live -- Weaken him with the crystal.
@@ -61,7 +60,6 @@ step Brashann at the eastern table
   tip Use the crystal before fighting. If someone has the table, clear the other three tents and come back.
 
 step The three tents from east to west
-  when !complete 95378
   when onquest 95378
   zone Mount Hyjal
   collect 273291 quest 95378.1 npc 260444 @46.22,67.62 map 2482 live
@@ -87,7 +85,6 @@ step The finished notes on the way back to the crow
   accept 96262
 
 step Pinecones on the way back up the slope
-  when !complete 96262
   when onquest 96262
   zone Mount Hyjal
   collect 273304 x10 quest 96262.1 @48.23,87.95 map 2482 live
@@ -118,7 +115,6 @@ step The path west of Velician
   tip Take the trail toward the burrow. Leave the high road and the flying chimaeras alone.
 
 step The last pass through the outer huts
-  when !complete 93826
   when onquest 93826
   zone Mount Hyjal
   kill 252116 x8 quest 93826.1 @33.10,69.82 map 2482 live
@@ -240,7 +236,6 @@ step Kala’th above the ruined camp
   accept 93617
 
 step Predatory stags in the Cradle of Tranquility
-  when !complete 93617
   when onquest 93617
   zone Mount Hyjal
   kill 256809 x6 quest 93617.1
@@ -267,7 +262,6 @@ step A second order for the same Scourge
 
 step Sun-bleached bones among the graves
   when onquest 96957
-  when !complete 96957
   zone Mount Hyjal
   along until sunbleached
   collect 275927 x20 quest 96957.1 @24.71,56.17 map 2482 live
@@ -397,7 +391,6 @@ step The mystics and both cauldrons
   tip Stay inside the den. Look for the cauldrons as you pass the mystics.
 
 step The chieftain if he is alone
-  when !complete 95107
   when onquest 95107
   zone Mount Hyjal
   kill 259875 quest 95107.1

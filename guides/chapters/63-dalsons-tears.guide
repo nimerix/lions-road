@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/dalsons-tears
 title Dalson’s Tears and the Writhing Haunt
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 3
+version 4
 faction Alliance
 levels 54-55
 zone Western Plaguelands
@@ -51,7 +51,6 @@ step The side of the barn by the outhouse
   tip Check dropped keys now. Keep the way out to the field clear while you pull the cauldron lord.
 
 step Malvinious at Dalson’s Tears
-  when !complete 5219
   when onquest 5219
   zone Western Plaguelands
   collect 13195 quest 5219.1 npc 11077 @46.14,52.52 live
@@ -155,7 +154,6 @@ step The gap beside the cauldron
 
 step Razarch at the Writhing Haunt
   when level>=54
-  when !complete 5222
   when onquest 5222
   zone Western Plaguelands
   collect 13197 quest 5222.1 npc 11076 @52.71,66.04 live
