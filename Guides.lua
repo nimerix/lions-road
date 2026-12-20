@@ -58227,9 +58227,9 @@ do
 			zoneName = "Dun Morogh",
 			next = "lions-road/alliance/solo-starts/kharanos",
 			author = "Michael Pearce",
-			version = 5,
+			version = 6,
 			names = { ["area:132"] = "Coldridge Valley", ["area:77"] = "Anvilmar", ["item:6635"] = "Earth Sapta", ["npc:1965"] = "Mountaineer Thalos", ["npc:2756"] = "Grund Drokda", ["npc:460"] = "Alamar Grimm", ["npc:658"] = "Sten Stoutarm", ["npc:713"] = "Balir Frosthammer", ["npc:714"] = "Talin Keeneye", ["npc:786"] = "Grelin Whitebeard", ["npc:836"] = "Durnan Furcutter", ["npc:8416"] = "Felix Whindlebolt" },
-			written = { ["Nori and {npc:786} on the way north"] = "Nori and Grelin on the way north", ["The brew lasts five minutes. Stop at {npc:713}, then go straight to {npc:836} in {area:77}."] = "The brew lasts five minutes. Stop at Balir, then go straight to Durnan in Anvilmar.", ["Troggs and boars share the slopes around {npc:714}'s camp."] = "Troggs and boars share the slopes around Talin's camp.", ["Whelps near {npc:786} if you still need level 4"] = "Whelps near Grelin if you still need level 4", ["Work the outdoor camps. Save the cave for {npc:786}'s journal."] = "Work the outdoor camps. Save the cave for Grelin's journal.", ["{npc:2756} in {area:77}"] = "Grund in Anvilmar", ["{npc:460} if you already have the charms"] = "Alamar if you already have the charms", ["{npc:460}'s feather charms"] = "Alamar's feather charms", ["{npc:658} and {npc:713}"] = "Sten and Balir", ["{npc:713} on the way into {area:77}"] = "Balir on the way into Anvilmar", ["{npc:714}'s boar count"] = "Talin's boar count", ["{npc:786}'s journal"] = "Grelin's journal", ["{npc:836} inside {area:77}"] = "Durnan inside Anvilmar", ["{npc:8416} and Teo before the spirit stone"] = "Felix and Teo before the spirit stone", ["{npc:8416}'s belongings"] = "Felix's belongings", ["{npc:8416}'s box in the western camp"] = "Felix's box in the western camp", ["{npc:8416}'s chest in the next camp"] = "Felix's chest in the next camp" },
+			written = { ["The brew lasts five minutes. Stop at {npc:713}, then go straight to {npc:836} in {area:77}."] = "The brew lasts five minutes. Stop at Balir, then go straight to Durnan in Anvilmar.", ["Troggs and boars share the slopes around {npc:714}'s camp."] = "Troggs and boars share the slopes around Talin's camp.", ["Work the outdoor camps. Save the cave for {npc:786}'s journal."] = "Work the outdoor camps. Save the cave for Grelin's journal.", ["{npc:2756} in {area:77}"] = "Grund in Anvilmar", ["{npc:460} if you already have the charms"] = "Alamar if you already have the charms", ["{npc:460}'s feather charms"] = "Alamar's feather charms", ["{npc:658} and {npc:713}"] = "Sten and Balir", ["{npc:713} on the way into {area:77}"] = "Balir on the way into Anvilmar", ["{npc:714}'s boar count"] = "Talin's boar count", ["{npc:786} on the way north"] = "Grelin on the way north", ["{npc:786}'s journal"] = "Grelin's journal", ["{npc:836} inside {area:77}"] = "Durnan inside Anvilmar", ["{npc:8416} and Teo before the spirit stone"] = "Felix and Teo before the spirit stone", ["{npc:8416}'s belongings"] = "Felix's belongings", ["{npc:8416}'s box in the western camp"] = "Felix's box in the western camp", ["{npc:8416}'s chest in the next camp"] = "Felix's chest in the next camp" },
 			steps = {
 				{
 					title = "{npc:658}",
@@ -58326,15 +58326,9 @@ do
 					},
 				},
 				{
-					title = "Whelps near {npc:786} if you still need level 4",
-					when = { { k = "level", op = "<", n = 4 } },
-					goals = {
-						{ t = "level", npcName = "Frostmane Troll Whelp", level = 4, grind = 706, map = 1426, x = 25.86, y = 78.26, z = 385.7, f = "e", spots = { { x = 26.7, y = 79.4, z = 386, r = 57, n = 11 }, { x = 28.5, y = 80.4, z = 382, r = 60, n = 13 }, { x = 28.7, y = 82.4, z = 389, r = 40, n = 3 }, { x = 30.1, y = 80.4, z = 373.1, r = 55, n = 8 }, { x = 22.8, y = 79.5, z = 386.7, r = 55, n = 9 }, { x = 20.9, y = 76.5, z = 386.4, r = 54, n = 9 } }, spread = true, lvl = 4 },
-					},
-				},
-				{
 					title = "Nori's delivery",
 					note = "The brew lasts five minutes. Stop at {npc:713}, then go straight to {npc:836} in {area:77}.",
+					when = { { k = "level", op = ">=", n = 4 } },
 					goals = {
 						{ t = "accept", quest = 3364, title = "Scalding Mornbrew Delivery", npc = 12738, npcName = "Nori Pridedrift", minLevel = 4, qlvl = 5, map = 1426, x = 24.98, y = 75.96, z = 385.8, f = "e" },
 					},
@@ -58347,6 +58341,7 @@ do
 				},
 				{
 					title = "{npc:836} inside {area:77}",
+					when = { { k = "onquest", q = { 3364 } } },
 					goals = {
 						{ t = "turnin", quest = 3364, title = "Scalding Mornbrew Delivery", npc = 836, npcName = "Durnan Furcutter", map = 1426, x = 28.77, y = 66.37, z = 392.8, f = "e" },
 						{ t = "accept", quest = 3365, title = "Bring Back the Mug", npc = 836, npcName = "Durnan Furcutter", minLevel = 4, qlvl = 5, pre = { 3364 }, preTitles = { [3364] = "Scalding Mornbrew Delivery" }, map = 1426, x = 28.77, y = 66.37, z = 392.8, f = "e" },
@@ -58422,9 +58417,15 @@ do
 					},
 				},
 				{
-					title = "Nori and {npc:786} on the way north",
+					title = "The empty mug for Nori",
+					when = { { k = "onquest", q = { 3365 } } },
 					goals = {
 						{ t = "turnin", quest = 3365, title = "Bring Back the Mug", npc = 12738, npcName = "Nori Pridedrift", map = 1426, x = 24.98, y = 75.96, z = 385.8, f = "e" },
+					},
+				},
+				{
+					title = "{npc:786} on the way north",
+					goals = {
 						{ t = "turnin", quest = 218, title = "The Stolen Journal", npc = 786, npcName = "Grelin Whitebeard", map = 1426, x = 25.08, y = 75.71, z = 385.9, f = "e" },
 						{ t = "accept", quest = 282, title = "Senir's Observations", npc = 786, npcName = "Grelin Whitebeard", minLevel = 1, qlvl = 5, pre = { 218 }, closedBy = { 287 }, endNpcs = { 1965 }, xp = 335, preTitles = { [218] = "The Stolen Journal", [287] = "Frostmane Hold" }, map = 1426, x = 25.08, y = 75.71, z = 385.9, f = "e" },
 					},
@@ -59914,9 +59915,9 @@ do
 			zoneName = "Teldrassil",
 			next = "lions-road/alliance/solo-starts/dolanaar",
 			author = "Michael Pearce",
-			version = 5,
+			version = 6,
 			names = { ["area:188"] = "Shadowglen", ["area:256"] = "Aldrassil", ["area:257"] = "Shadowthread Cave", ["npc:1992"] = "Tarindrella", ["npc:2077"] = "Melithar Staghelm", ["npc:2079"] = "Conservator Ilthalaine", ["npc:2082"] = "Gilshalan Windwalker", ["npc:3514"] = "Tenaron Stormgrip", ["npc:3595"] = "Shanda", ["npc:6780"] = "Porthannius", ["npc:8583"] = "Dirania Silvershine", ["npc:8584"] = "Iverron", ["spell:1259799"] = "Elune's Light" },
-			written = { ["Ilthalaine and {npc:8583}"] = "Ilthalaine and Dirania", ["{npc:1992} if you still need level 3 for {npc:2082}"] = "Tarindrella if you still need level 3 for Gilshalan", ["{npc:2082} and {npc:8583}"] = "Gilshalan and Dirania", ["{npc:2082} on the way back through {area:256}"] = "Gilshalan on the way back through Aldrassil", ["{npc:2082} takes the fang"] = "Gilshalan takes the fang", ["{npc:2082}'s egg"] = "Gilshalan's egg", ["{npc:3514} atop {area:256}"] = "Tenaron atop Aldrassil", ["{npc:3514}'s phial"] = "Tenaron's phial", ["{npc:8583}'s antidote"] = "Dirania's antidote" },
+			written = { ["Finish the boars in the glade before heading up to {npc:2082}."] = "Finish the boars in the glade before heading up to Gilshalan.", ["Ilthalaine and {npc:8583}"] = "Ilthalaine and Dirania", ["{npc:1992} if you still need level 3 for {npc:2082}"] = "Tarindrella if you still need level 3 for Gilshalan", ["{npc:2082} and {npc:8583}"] = "Gilshalan and Dirania", ["{npc:2082} on the way back through {area:256}"] = "Gilshalan on the way back through Aldrassil", ["{npc:2082} takes the fang"] = "Gilshalan takes the fang", ["{npc:2082}'s egg"] = "Gilshalan's egg", ["{npc:3514} atop {area:256}"] = "Tenaron atop Aldrassil", ["{npc:3514}'s phial"] = "Tenaron's phial", ["{npc:8583}'s antidote"] = "Dirania's antidote" },
 			steps = {
 				{
 					title = "{npc:2079}",
@@ -60001,10 +60002,11 @@ do
 					},
 				},
 				{
-					title = "Thistle boars if you still need level 3",
-					when = { { k = "level", op = "<", n = 3 } },
+					title = "The rest of Ilthalaine's boars",
+					note = "Finish the boars in the glade before heading up to {npc:2082}.",
+					when = { { k = "level", op = "<", n = 3 }, { k = "onquest", q = { 457 } } },
 					goals = {
-						{ t = "level", npcName = "Thistle Boar", level = 3, grind = 1985, map = 1438, x = 55.5, y = 39.44, z = 1320.2, f = "e", spots = { { x = 56, y = 37.9, z = 1315.4, r = 59, n = 5 }, { x = 57.7, y = 35.3, z = 1315.2, r = 32, n = 2 }, { x = 59.9, y = 37.9, z = 1312.7, r = 43, n = 3 }, { x = 60, y = 34.5, z = 1319.8, r = 30, n = 3 }, { x = 61.7, y = 35.4, z = 1326.6, r = 40, n = 4 } }, lvl = 3 },
+						{ t = "kill", quest = 457, title = "The Balance of Nature", target = "Thistle Boar", npc = 1985, count = 7, oi = 2, map = 1438, x = 56.33, y = 38.36, z = 1315.7, f = "e", spots = { { x = 56.33, y = 38.36, z = 1315.7, r = 82, n = 5 }, { x = 57.7, y = 35.3, z = 1315.2, r = 32, n = 2, alt = true }, { x = 59.9, y = 37.9, z = 1312.7, r = 43, n = 3, alt = true }, { x = 60, y = 34.5, z = 1319.8, r = 30, n = 3, alt = true }, { x = 61.8, y = 38.7, z = 1322.4, r = 15, n = 1, alt = true }, { x = 61.7, y = 35.4, z = 1326.6, r = 40, n = 4, alt = true }, { x = 60, y = 31.6, z = 1329.1, r = 15, n = 1, alt = true } }, lvl = 3 },
 					},
 				},
 				{

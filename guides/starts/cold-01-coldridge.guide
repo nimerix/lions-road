@@ -1,7 +1,7 @@
 guide lions-road/alliance/solo-starts/coldridge
 title Lion's Road 3.0 - Coldridge Valley
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 5
+version 6
 faction Alliance
 race Dwarf, Gnome
 levels 1-5
@@ -76,11 +76,8 @@ step Grelin's journal
   turnin 182
   accept 218
 
-step Whelps near Grelin if you still need level 4
-  when level<4
-  level 4 grind 706
-
 step Nori's delivery
+  when level>=4
   accept 3364
   tip The brew lasts five minutes. Stop at Balir, then go straight to Durnan in Anvilmar.
 
@@ -88,6 +85,7 @@ step Balir on the way into Anvilmar
   turnin 170
 
 step Durnan inside Anvilmar
+  when onquest 3364
   turnin 3364
   accept 3365
 
@@ -133,8 +131,11 @@ step Grik'nir in the cave
   collect 2004 quest 218.1
   tip Grik'nir waits at the back of the cave.
 
-step Nori and Grelin on the way north
+step The empty mug for Nori
+  when onquest 3365
   turnin 3365
+
+step Grelin on the way north
   turnin 218
   accept 282
 

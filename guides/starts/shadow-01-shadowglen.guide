@@ -1,7 +1,7 @@
 guide lions-road/alliance/solo-starts/shadowglen
 title Lion's Road 3.0 - Shadowglen
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 5
+version 6
 faction Alliance
 race NightElf
 levels 1-5
@@ -64,9 +64,11 @@ step Tarindrella if you still need level 3 for Gilshalan
   turnin 459
   turnin 97977
 
-step Thistle boars if you still need level 3
+step The rest of Ilthalaine's boars
   when level<3
-  level 3 grind 1985
+  when onquest 457
+  kill 1985 x7 quest 457.2 @56.33,38.36 era
+  tip Finish the boars in the glade before heading up to Gilshalan.
 
 step Gilshalan and Dirania
   accept 916
