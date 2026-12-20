@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/raceway
 title Theramore and the Shimmering Flats
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 10
+version 11
 faction Alliance
 levels 30-34
 zone Wetlands
@@ -1356,12 +1356,14 @@ step The Burning Blade report
   turnin 97284
 
 step Centaur bounty
-  when complete 1387
+  when onquest 1387
+  skipto pentigast when !complete 1387
   zone Desolace
   collect 6067 x15 anywhere optional
   turnin 1387 @66.74,10.87 era
 
 step The totems for Captain Pentigast
+  label pentigast
   when complete 93224
   zone Desolace
   turnin 93224

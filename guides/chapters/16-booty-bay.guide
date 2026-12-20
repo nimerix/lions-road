@@ -4,7 +4,7 @@ levels 40-42
 zone Stranglethorn Vale
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 6
+version 7
 next lions-road/alliance/human-solo/steamwheedle
 
 step Booty Bay before the riding trip
@@ -336,19 +336,10 @@ step Angus Stern if you still have the haunch
   zone Stormwind City
   turnin 212
 
-step Mazen on the way to the kitchen
-  when !turnedin 1364
-  when !onquest 1364
-  when !turnedin 1363
-  when !onquest 1363
-  zone Stormwind City
-  accept 1363
-
 step Dellis beside Mazen
   when onquest 1363
   zone Stormwind City
   turnin 1363
-  accept 1364
 
 step Andromath before the flight to Darkshire
   when !turnedin 1477
@@ -1445,6 +1436,7 @@ step Revilgaz if you already have the plans
   accept 1183
 
 step Dizzy One-Eye if you missed him on the docks
+  when turnedin 597
   when level>=41
   zone Stranglethorn Vale
   when !onquest 576
@@ -1452,6 +1444,7 @@ step Dizzy One-Eye if you missed him on the docks
   accept 576 only Alliance
 
 step Fleet Master Seahorn if you missed his orders
+  when turnedin 599
   when level>=41
   zone Stranglethorn Vale
   when !turnedin 604
@@ -1464,6 +1457,7 @@ step Krazek if you reached level 40 after leaving the inn
   accept 2864 only Alliance
 
 step Deeg if you missed his request
+  when turnedin 597
   when level>=41
   when !turnedin 587
   when !onquest 587

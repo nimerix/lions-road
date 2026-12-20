@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/shendralas
 title Desolace and the pylons of Shen'dralas
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 6
+version 7
 faction Alliance
 levels 41-43
 zone Tanaris
@@ -58,11 +58,13 @@ step Any satyr reagents for Kreldig
   turnin 1458
 
 step The venom and hides for Kreldig
-  when complete 1459
+  skipto reagents when turnedin 1459
+  skipto orders when !complete 1459
   zone Desolace
   turnin 1459
 
 step Kreldig's last set of reagents
+  label reagents
   when turnedin 1459
   when !turnedin 1466
   when !onquest 1466
@@ -70,6 +72,7 @@ step Kreldig's last set of reagents
   accept 1466
 
 step Vahlarriel's orders before Thunder Axe
+  label orders
   when turnedin 1465
   when !turnedin 5741
   when !turnedin 97284

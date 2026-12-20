@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/gurubashi
 title From the cape to Sunnyglade and the raceway
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 7
+version 8
 faction Alliance
 levels 37-40
 zone Stranglethorn Vale
@@ -1505,6 +1505,7 @@ step Stoley's debt before leaving MacKinley
   accept 2872
 
 step Dizzy One-Eye on the way out of town
+  when turnedin 597
   when !onquest 576
   when !turnedin 576
   when level>=40
