@@ -1,48 +1,24 @@
 guide lions-road/alliance/human-solo/burning-steppes
-title The Fallen Hero and the Blackrock ruins
-levels 57-58
-zone The Barrens
+title The binding stones and Blackrock Stronghold
+levels 56-57
+zone Stranglethorn Vale
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 5
+version 6
 next lions-road/alliance/human-solo/chillwind
 
-step Ratchet flight master
-  goto 63.12,37.11 "Ratchet flight master"
-  fly "Theramore"
-
-step Theramore docks
-  zone Dustwallow Marsh
-  note "Take the ferry across to the Wetlands."
-  goto 71.73,56.66 "Menethil ferry" era
-
-step Menethil Harbor
-  zone Wetlands
-  goto 9.52,59.66 "Menethil Harbor flight master" era
-  fly "Ironforge"
-
-step Tymor in the Mystic Ward
-  zone Ironforge
-  when onquest 3461
-  turnin 3461
-
-step The royal historian in Ironforge
-  zone Ironforge
-  accept 3702
-  talk 8879 quest 3702.1
-  turnin 3702
-  accept 3701
-  train class optional
-
-step The Stormwind flight
-  goto 55.89,47.87 "Gryth Thurden"
+step Booty Bay to Stormwind for Shaw
+  zone Stranglethorn Vale
+  goto 27.53,77.67 "Booty Bay flight master" era
   fly "Stormwind"
 
 step Stormwind Keep
   zone Stormwind City
+  when level>=56
   accept 6182
 
 step Mathias Shaw in Old Town
+  when onquest 6182
   turnin 6182
   accept 6183
   turnin 6183
@@ -66,133 +42,287 @@ step The road back from Goldshire
 step Flight south to Nethergarde
   zone Stormwind City
   enter "Stormwind City"
-  goto 66.30,62.67 "Stormwind flight master"
+  goto 66.30,62.67 "Stormwind flight master" era
   fly "Nethergarde Keep"
 
-step Nethergarde Keep
-  zone Blasted Lands
-  accept 2783
-
-step The Fallen Hero at the swamp border
+step The Fallen Hero north of the pass
+  when turnedin 2801
+  when !onquest 2681
+  when !turnedin 2681
   zone Swamp of Sorrows
   enter "Swamp of Sorrows"
-  turnin 2783
-  accept 2801
-  talk 7572 quest 2801.1
-  turnin 2801
   accept 2681
+  tip Read this before pulling. Each servant is tied to a stone. Weaken it next to its own stone and click the stone as soon as it becomes helpless. The stone gives credit.
 
-step Stones near Dreadmaul Hold
+step Back down the pass to the stones
+  when onquest 2681
   zone Blasted Lands
   enter "Blasted Lands"
-  kill 7669 x3 quest 2681.2 "Weaken servants of Grol beside their stone"
-  interact 141857 -- Touch the nearby stone when each servant is helpless.
+  tip Start in the northwest and follow the hills south. Watch for Teremus overhead and give him the whole road.
 
-step The western rise
-  kill 7671 x3 quest 2681.4 "Weaken servants of Sevine beside their stone"
-  interact 141859 -- Touch the stone to release each servant.
+step The first bend below the pass
+  when level<57
+  when onquest 2681
+  zone Blasted Lands
+  kill 5988 x4 @47.80,23.40 era
+  tip Take the upper path west. Stay out of Dreadmaul Hold.
 
-step The southern stones
-  kill 7668 x9 quest 2681.1 "Weaken servants of Razelikh beside their stone"
-  interact 141812 -- Touch the stone to release each servant.
+step Two servants north of Dreadmaul Hold
+  when !complete 2681
+  when onquest 2681
+  zone Blasted Lands
+  kill 7669 x3 quest 2681.2 @43.38,10.64 era upto 1
+  tip One servant is here and the second is just to the west. Release each at its own stone. The third is far south. Do not wait here.
 
-step The stones by Serpent's Coil
-  kill 7670 x3 quest 2681.3 "Weaken servants of Allistarj beside their stone"
-  interact 141858 -- Touch the stone to release each servant.
+step The next stone west of the road
+  when !complete 2681
+  when onquest 2681
+  zone Blasted Lands
+  kill 7669 x3 quest 2681.2 @41.22,14.43 era upto 2
+  tip Check for two before turning south. Use the stone beside this servant.
+
+step The three stones of Sevine
+  when !complete 2681
+  when onquest 2681
+  zone Blasted Lands
+  kill 7671 x3 quest 2681.4 @38.24,33.88 era upto 1
+  tip Stay away from Vek’zol and follow the foothills to the first stone. Two more are southeast, above the next bend.
+
+step The last two servants of Sevine
+  when !complete 2681
+  when onquest 2681
+  zone Blasted Lands
+  kill 7671 x3 quest 2681.4 @40.99,40.09 era
+  tip Turn east after this stone for the third. Use each stone when its servant is helpless.
+
+step The path to Grol’s last stone
+  when level<57
+  when onquest 2681
+  zone Blasted Lands
+  kill 5993 x4 @46.60,40.60 era
+  tip Follow the lower ground east. Stay clear of the elite demon patrol.
+
+step Grol’s last servant at the southern stone
+  when !complete 2681
+  when onquest 2681
+  zone Blasted Lands
+  kill 7669 x3 quest 2681.2 @48.33,42.93 era
+  tip Click the stone immediately when the servant goes down. Continue southeast.
+
+step The trail above the southern stones
+  when level<57
+  when onquest 2681
+  zone Blasted Lands
+  kill 5993 x4 @53.40,42.60 era
+  tip Approach from the north. Watch for Teremus before entering the open ground.
+
+step Razelikh’s western stones
+  when !complete 2681
+  when onquest 2681
+  zone Blasted Lands
+  kill 7668 x9 quest 2681.1 @55.05,48.55 era upto 2
+  tip Take the four stones down the west side. Start here and follow them southwest. Each stone must be used separately.
+
+step The southwest corner of the stones
+  when !complete 2681
+  when onquest 2681
+  zone Blasted Lands
+  kill 7668 x9 quest 2681.1 @51.72,57.12 era upto 4
+  tip Take the southern pair before turning east. The first stones will refresh while you do the eastern ones.
+
+step Razelikh’s eastern stones
+  when !complete 2681
+  when onquest 2681
+  zone Blasted Lands
+  kill 7668 x9 quest 2681.1 @62.84,56.81 era upto 6
+  tip Move east to the pair by the bend, then north for the seventh. Do not wait for respawns.
+
+step The seventh servant below Serpent’s Coil
+  when !complete 2681
+  when onquest 2681
+  zone Blasted Lands
+  kill 7668 x9 quest 2681.1 @61.79,51.17 era upto 7
+  tip Use the stone and turn north for Allistarj. You will finish the last two on the way out.
+
+step The southern edge of Serpent’s Coil
+  when level<57
+  when onquest 2681
+  zone Blasted Lands
+  kill 6005 x3 @62.90,48.47 era
+  tip Clear the path beside the stones. Leave the caves alone.
+
+step Two stones beside Serpent’s Coil
+  when !complete 2681
+  when onquest 2681
+  zone Blasted Lands
+  kill 7670 x3 quest 2681.3 @64.28,46.82 era upto 2
+  tip Start with the southern stone, then head north along the hillside to the second.
+
+step The bend between the last two stones
+  when level<57
+  when onquest 2681
+  zone Blasted Lands
+  kill 6004 x3 @61.81,42.11 era
+  tip Stay on the slope. Keep the stone close when you pull the servant.
+
+step Allistarj’s northern stone
+  when !complete 2681
+  when onquest 2681
+  zone Blasted Lands
+  kill 7670 x3 quest 2681.3 @64.37,34.25 era
+  tip Check all three releases before returning southwest.
+
+step Razelikh’s last two releases
+  when !complete 2681
+  when onquest 2681
+  zone Blasted Lands
+  kill 7668 x9 quest 2681.1 @54.09,52.49 era
+  tip Revisit the first two stones. Use the next one south if a stone is still dark. Check the four counters before returning to the pass.
 
 step The Fallen Hero
+  when complete 2681
   zone Swamp of Sorrows
   enter "Swamp of Sorrows"
   turnin 2681
   accept 2702
 
 step Corporal Thund Splithoof
+  when onquest 2702
   turnin 2702
   accept 2701
   turnin 2701
 
-step Flight to Morgan's Vigil
+step The return to Nethergarde Keep
   zone Blasted Lands
-  when taxi "Morgan's Vigil"
-  goto 65.49,24.43 "Nethergarde flight master"
+  enter "Blasted Lands"
+  tip Stay on the eastern road past the keep. Leave the other assignments at the border.
+
+step Nethergarde to Morgan’s Vigil
+  zone Blasted Lands
+  goto 65.49,24.43 "Nethergarde Keep flight master" era
   fly "Morgan's Vigil"
 
-step The overland route to Morgan's Vigil
-  skipto morgan-vigil when taxi "Morgan's Vigil"
-  zone Blasted Lands
-  goto 65.49,24.43 "Nethergarde flight master"
-  fly "Lakeshire"
-
-step The pass north of Lakeshire
-  zone Redridge Mountains
-  goto 46.52,8.56 "Pass to the Burning Steppes"
-
-step Morgan's Vigil
-  label morgan-vigil
+step Oralius at Morgan’s Vigil
+  when turnedin 3823
+  when !turnedin 3824
+  when !onquest 3824
   zone Burning Steppes
-  enter "Burning Steppes"
-  getfp "Morgan's Vigil"
-  accept 3823
-
-step Dreadmaul Rock
-  kill 7034 quest 3823.1
-  kill 7033 quest 3823.2
-  kill 7035 quest 3823.3 @85.00,45.34 era
-  tip Work the outer camps first. The brutes stand higher on the rock.
-
-step Oralius
-  turnin 3823
   accept 3824
 
-step Flame Crest
+step The low path toward Flame Crest
+  when level<57
+  when onquest 3824
+  zone Burning Steppes
+  kill 7035 x4 @83.10,47.63 era
+  tip Take the east side of Dreadmaul Rock. Pass the ogre caves.
+
+step The northwestern shoulder of the rock
+  when level<57
+  when onquest 3824
+  zone Burning Steppes
+  kill 7034 x3 @76.79,34.85 era
+  tip Turn west below the ridge. Avoid the black dragons and Volchan.
+
+step Felnok’s package for Tinkee
+  when onquest 4810
+  zone Burning Steppes
+  turnin 4810
+
+step Maxwort at Flame Crest
+  when level>=56
+  when !turnedin 4296
+  when !onquest 4296
+  zone Burning Steppes
   accept 4296
-  accept 4726
+  tip Stay away from the Horde flight master. Use the south path down into the ruins.
 
-step Scalding broodlings between Flame Crest and the stronghold
-  along until essence
-  use 12284 quest 4726.1 @57.59,31.63 -- Mark a living broodling.
-  collect 12283 x8 quest 4726.1 @57.59,31.63 -- Loot the crystal after the kill.
+step The approach to the tablet
+  when level<57
+  when onquest 4296
+  zone Burning Steppes
+  kill 7038 x3 @56.76,35.95 era
+  tip Watch for hidden agents. Do not approach the orcs north of the tablet.
 
-step The ruins of Thaurissan
-  collect 11470 quest 4296.1
-  interact 153556 quest 3701.1 -- Read the relics around the ruins until you have all twelve.
-  tip Scalding broodlings roam near the ruins and Gor'tesh. Watch for elite patrols.
+step The west end of the ruined walls
+  when level<57
+  when onquest 4296
+  zone Burning Steppes
+  kill 7039 x3 @55.70,40.50 era
+  tip Pull the reavers out from the rocks. Check for Thauris Balgarr and the roaming core hound.
 
-step Gor'tesh by Blackrock Stronghold
-  collect 11080 quest 3824.1 @39.33,55.30
+step The tablet at the western end of the ruins
+  when !complete 4296
+  when onquest 4296
+  zone Burning Steppes
+  collect 11470 quest 4296.1 @54.03,40.66 live
+  tip Clear the doorway before reading the tablet. Take the transcript and head southwest out of the ruins.
 
-step The last broodlings on the way back to Flame Crest
-  label essence
-  use 12284 quest 4726.1 @57.59,31.63 -- Mark a living scalding broodling.
-  collect 12283 x8 quest 4726.1 @57.59,31.63 -- Kill the marked broodling and open its essence. Repeat for eight.
-  turnin 4726
+step The slope to the stronghold
+  when level<57
+  when onquest 3824
+  zone Burning Steppes
+  kill 7025 x4 @45.05,51.08 era
+  tip Follow the outside of the wall. Leave the interior and the elite patrols alone.
+
+step The Blackrock camp by the road
+  when level<57
+  when onquest 3824
+  zone Burning Steppes
+  kill 7027 x3 @41.20,55.26 era
+  tip Draw the slayers away from Gor’tesh. Watch for Gruklash and the roaming core hound.
+
+step Gor’tesh at the southern camp
+  when !complete 3824
+  when onquest 3824
+  zone Burning Steppes
+  collect 11080 quest 3824.1 npc 9176 @39.97,55.48 live
+  tip Take Gor’tesh alone and loot his head. Retrace the lower road to the ruins.
+
+step The south wall on the way back
+  when level<57
+  when complete 3824
+  zone Burning Steppes
+  kill 7025 x4 @45.02,56.80 era
+  tip Head east along the road before turning north toward Flame Crest.
+
+step The turn toward the ruined city
+  when level<57
+  when complete 3824
+  zone Burning Steppes
+  kill 7026 x3 @49.80,54.05 era
+  tip Use the rocks to break line of sight. Pass east of the stronghold.
+
+step The tablet transcript for Maxwort
+  when complete 4296
+  zone Burning Steppes
   turnin 4296
 
-step Morgan's Vigil
+step The head for Oralius
+  when complete 3824
+  zone Burning Steppes
   turnin 3824
   accept 3825
 
-step The ogre head at Dreadmaul Rock
-  interact 160840 quest 3825.1
+step The trail to the rope bridge
+  when level<57
+  when onquest 3825
+  zone Burning Steppes
+  kill 7034 x4 @76.79,34.85 era
+  tip Use the northwestern path up Dreadmaul Rock. Cross the rope bridge to reach the summit.
 
-step Return to the vigil
+step The soft dirt on Dreadmaul Rock
+  when !complete 3825
+  when onquest 3825
+  zone Burning Steppes
+  interact 160840 quest 3825.1 @81.06,46.70 live
+  tip Keep climbing after the bridge. Use the mound at the top and go back down the same path.
+
+step Oralius back at Morgan’s Vigil
+  when complete 3825
+  zone Burning Steppes
   turnin 3825
-  fly "Ironforge"
 
-step The royal historian
-  zone Ironforge
-  turnin 3701
-  train class optional
-
-step Ironforge flight master
-  zone Ironforge
-  goto 55.89,47.87 "Ironforge flight master"
-  fly "Southshore"
-
-step The pass above Southshore
-  zone Alterac Mountains
-  goto 80.66,36.42 "Pass to Chillwind Camp"
-
-step The road to Chillwind
-  zone Western Plaguelands
-  enter "Western Plaguelands"
+step The flight to Chillwind Camp
+  zone Burning Steppes
+  goto 84.38,68.30 "Morgan's Vigil flight master" era
+  fly "Chillwind Camp"

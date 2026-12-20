@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/frostfire
 title Frostfire, Everlook and the Twin Colossals
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 1
+version 2
 faction Alliance
 levels 53-55
 zone Winterspring
@@ -342,6 +342,19 @@ step Donova’s hunt if you have the introduction
   when !onquest 5082
   zone Winterspring
   accept 5082
+
+step Clear any unfinished organ samples
+  when onquest 86577
+  when !complete 86577
+  abandon 86577 -- Leave the incomplete samples behind. You will not need them at Felpaw Village.
+
+step Salfa’s hunt for the return to Winterspring
+  when level>=53
+  when !turnedin 8464
+  when !onquest 8464
+  zone Winterspring
+  accept 8464 npc 11556 @27.73,34.50 era
+  tip Pick this up on the way to the western camp. The den watchers count for both hunts on your next trip. Do not go to Winterfall Village yet.
 
 step Pathfinders above the springs
   when level>=53

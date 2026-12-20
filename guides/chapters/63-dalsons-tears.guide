@@ -1,0 +1,161 @@
+guide lions-road/alliance/human-solo/dalsons-tears
+title Dalson’s Tears and the Writhing Haunt
+folder Lion's Road 3.0 - Alliance solo 1-60
+version 1
+faction Alliance
+levels 54-55
+zone Western Plaguelands
+next lions-road/alliance/human-solo/thondroril
+
+step The second cauldron bottle
+  when turnedin 5217
+  when !turnedin 5219
+  when !onquest 5219
+  zone Western Plaguelands
+  accept 5219
+  tip Take the west bank past Felstone Field. Stay outside Andorhal and turn east north of the city.
+
+step Southwest corner of Dalson’s Tears
+  when level<55.07
+  when onquest 5219
+  zone Western Plaguelands
+  kill 4475 x4 @46.07,56.31 era
+  tip Watch for the Fallen Hero patrol. Keep the farm between you and Andorhal. Pull back down the slope.
+
+step The fence below the cauldron
+  when level<55.07
+  when onquest 5219
+  zone Western Plaguelands
+  kill 4475 x4 @47.10,52.48 era
+  tip Follow the fence on the right up toward the barn.
+
+step The barn approach
+  when level<55.07
+  when onquest 5219
+  zone Western Plaguelands
+  kill 4474 x4 @46.29,49.97 era
+  tip Clear the outside of the barn before going in.
+
+step The path from the barn to the cauldron
+  when level<55.07
+  when onquest 5219
+  zone Western Plaguelands
+  kill 1785 x4 @46.11,49.47 era
+  tip Pull back from the fields. Give the skeletal terrors room if they fear you.
+
+step Malvinious at Dalson’s Tears
+  when !complete 5219
+  when onquest 5219
+  zone Western Plaguelands
+  collect 13195 quest 5219.1 npc 11077 @46.14,52.52 live
+  tip Pick off the nearby undead before pulling the level 55 cauldron lord. Loot his key.
+
+step The Dalson cauldron
+  when complete 5219
+  zone Western Plaguelands
+  turnin 5219
+  accept 5220
+
+step Mrs. Dalson’s diary
+  when !turnedin 5058
+  zone Western Plaguelands
+  accept 5058
+  turnin 5058
+  tip Read the diary in the barn. If the Wandering Skeleton is outside, loot its key. Leave if someone has already taken it.
+
+step The locked outhouse
+  label unlocked
+  when has 12738
+  collect 12738 x1 anywhere
+  turnin 5059 direct
+
+step The ghoul at the outhouse
+  when done unlocked
+  kill 10836 -- Loot Farmer Dalson for the cabinet key when he leaves the outhouse.
+
+step The upstairs cabinet
+  when has 12739
+  collect 12739 x1 anywhere
+  turnin 5060 direct
+
+step The western fields on the way out
+  when level<55.07
+  when onquest 5220
+  zone Western Plaguelands
+  kill 4474 x3 @46.29,49.97 era
+  tip Retrace the path west toward Felstone. Cross back to Chillwind south of the bridge.
+
+step The sample from Dalson’s Tears
+  when onquest 5220
+  zone Western Plaguelands
+  turnin 5220
+  accept 5222
+
+step Marlene at Sorrow Hill
+  accept 5142
+  tip Stop at the cottage on the way to the Writhing Haunt.
+
+step Mulgris at the Writhing Haunt
+  when level>=54
+  when !turnedin 4984
+  when !onquest 4984
+  zone Western Plaguelands
+  accept 4984
+  tip Follow the lake east and turn north. Avoid Andorhal and the mounted elite patrol.
+
+step Wolves by the farm
+  along until wolves
+  kill 1817 x8 quest 4984.1 @51.09,64.35 era
+
+step The slope below the Writhing Haunt
+  when level<55.07
+  when onquest 5222
+  zone Western Plaguelands
+  kill 1793 x4 @54.28,64.80 era
+  tip Take the lone ghouls along the wall first. Keep watch for the elite patrol.
+
+step The path beside the farmhouse
+  when level<55.07
+  when onquest 5222
+  zone Western Plaguelands
+  kill 1796 x3 @52.15,63.99 era
+  tip Clear the ghouls outside the farm before moving toward the cauldron.
+
+step Razarch at the Writhing Haunt
+  when level>=54
+  when !complete 5222
+  when onquest 5222
+  zone Western Plaguelands
+  collect 13197 quest 5222.1 npc 11076 @52.71,66.04 live
+  tip Pull the level 56 cauldron lord back from the farm. Loot his key.
+
+step The Writhing Haunt cauldron
+  when complete 5222
+  zone Western Plaguelands
+  turnin 5222
+  accept 5223
+
+step The last wolves near the Writhing Haunt
+  label wolves
+  kill 1817 x8 quest 4984.1 @51.95,61.01 era
+  tip Work the strip north of the farm and return to Mulgris. Stay out of Andorhal.
+
+step Mulgris Deepriver
+  when onquest 4984
+  turnin 4984
+  accept 4985
+
+step Grizzlies around the Writhing Haunt
+  along until grizzlies
+  kill 1816 x8 quest 4985.1 @55.16,64.54 era
+
+step Grizzlies on the road to Gahrron's Withering
+  label grizzlies
+  kill 1816 x8 quest 4985.1 @57.71,58.44 era
+  tip Hunt east from the Writhing Haunt. Follow the treeline back toward the farm. Keep away from Gahrron’s Withering.
+
+step The two hunts for Mulgris
+  when complete 4985
+  zone Western Plaguelands
+  turnin 4985
+  accept 4986

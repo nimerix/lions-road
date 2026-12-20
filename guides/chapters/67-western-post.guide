@@ -1,0 +1,420 @@
+guide lions-road/alliance/human-solo/western-post
+title The Ashen Reign and the western post
+folder Lion's Road 3.0 - Alliance solo 1-60
+version 1
+faction Alliance
+levels 55-57
+zone Mount Hyjal
+next lions-road/alliance/human-solo/winterfall
+
+step The last stretch to the cage
+  when level<56
+  when onquest 96931
+  zone Mount Hyjal
+  kill 244530 x4 @46.58,86.51 live
+  tip Turn north from the crow. Leave the slime pools alone.
+
+step The four named warlocks are level 58. Finish the burrow reports and Ketharas’s orders before you approach the camp.
+  when level<56
+  level 56
+  tip Before the four warlocks
+
+step Felflick’s crystal for Brashann
+  when turnedin 95319
+  when level>=56
+  when !turnedin 95379
+  when !onquest 95379
+  zone Mount Hyjal
+  accept 95379
+
+step The three sets of bones
+  when turnedin 95319
+  when level>=56
+  when !turnedin 95378
+  when !onquest 95378
+  zone Mount Hyjal
+  accept 95378
+
+step The acolytes above the cage
+  when level<57
+  when onquest 95379
+  zone Mount Hyjal
+  kill 260422 x4 @49.32,69.52 live
+  tip Clear the edge of the camp. Watch for Overseer Myoleth near the table.
+
+step Brashann at the eastern table
+  when !complete 95379
+  when onquest 95379
+  zone Mount Hyjal
+  use 274414 quest 95379.1 @49.49,69.60 map 2482 live -- Weaken him with the crystal.
+  kill 260440 quest 95379.1 @49.49,69.60 map 2482 live
+  tip Use the crystal before fighting. If someone has the table, clear the other three tents and come back.
+
+step The three tents from east to west
+  when !complete 95378
+  when onquest 95378
+  zone Mount Hyjal
+  collect 273291 quest 95378.1 npc 260444 @46.22,67.62 map 2482 live
+  collect 273292 quest 95378.2 npc 260443 @44.69,68.24 map 2482 live
+  collect 273290 quest 95378.3 npc 260818 @42.47,72.63 map 2482 live
+  tip Isolate each warlock from the acolytes and loot all three sets of bones. Take the south side of the last tent back toward the cage.
+
+step The crystal report for Felflick
+  when complete 95379
+  zone Mount Hyjal
+  turnin 95379
+
+step The bones for Felflick
+  when complete 95378
+  zone Mount Hyjal
+  turnin 95378
+  accept 96435
+
+step The bone pile west of the pools
+  when onquest 96435
+  zone Mount Hyjal
+  interact 652449 quest 96435 @40.71,80.24 map 2482 live
+  turnin 96435
+  tip Go down past the edge of the pools. Throw the bones on the pile and use it to close the order.
+
+step The path west of Velician
+  when level<57
+  when onquest 95027
+  zone Mount Hyjal
+  kill 252063 x4 @35.10,74.70 live
+  tip Take the trail toward the burrow. Leave the high road and the flying chimaeras alone.
+
+step The huts below the plateau
+  when level<57
+  when onquest 95027
+  zone Mount Hyjal
+  kill 252063 x4 @31.70,73.60 live
+  tip Pull the guards away from the huts. Return along the south side of the hollow.
+
+step The late report from the outer huts
+  when complete 93826
+  zone Mount Hyjal
+  turnin 93826
+
+step The sentries in the ruined base
+  when level>=56
+  when !turnedin 93832
+  when !onquest 93832
+  zone Mount Hyjal
+  accept 93832 "Shatter the Stonewatchers" npc 256627 @21.77,78.98 map 2482 live
+  tip Keep this with the outpost orders. Do not approach the deep den yet.
+
+step The chieftain's staff
+  when level>=56
+  accept 95107 "Deeproar Down" optional npc 256627 @21.77,78.98 map 2482 live
+
+step The trail to Elderwild
+  when level<57
+  when onquest 95027
+  zone Mount Hyjal
+  kill 252063 x4 @22.70,66.80 live
+  tip Take the lower path past the camp and approach the western post from the south.
+
+step The feathers for Hnaz
+  when complete 95027
+  zone Mount Hyjal
+  turnin 95027
+
+step Sefira at the western post
+  when level>=56
+  when !turnedin 92449
+  when !onquest 92449
+  zone Mount Hyjal
+  accept 92449
+  tip Carry this north of the field while you collect the other orders. Hold the soldiers and raveners for the return.
+
+step The unmarked grave
+  when onquest 92449
+  accept 90702 object 651262
+
+step The edge of the ruined camp
+  when level<57
+  when onquest 92449
+  zone Mount Hyjal
+  kill 249228 x12 quest 92449.2 upto 3 @21.43,49.73 map 2482 live
+  tip Keep to the north of the graves. Loot the ring if one drops.
+
+step Shalla'kal's missing kittens
+  accept 93615
+  tip Find Solstice on the plateau and Whisperfur near the den. Brie is farther north by Johun.
+
+step Galvinquam by the trail
+  accept 96979
+
+step Solstice
+  talk 255685 quest 93615.1
+
+step Water at the bridge
+  use 275991 quest 96979.1 @41.46,44.99 map 2482 live -- Fill the gourd at the bridge above the falls.
+
+step Jereman on the bridge
+  when onquest 96931
+  zone Mount Hyjal
+  turnin 96931
+  tip Touch the Crow Effigy at the bridge to reach Jereman. Take both errands to the west.
+
+step The message for Marrosis
+  when turnedin 96931
+  when !turnedin 96939
+  when !onquest 96939
+  zone Mount Hyjal
+  accept 96939
+
+step The message for Kala’th
+  when turnedin 96931
+  when !turnedin 96978
+  when !onquest 96978
+  zone Mount Hyjal
+  accept 96978
+
+step Brie
+  talk 255773 quest 93615.3
+
+step Johun's camp
+  accept 92015
+  complete 92015 @43.56,36.68 live -- Stand on the traps behind the crates to scatter six skunks.
+  turnin 92015
+  accept 92014
+
+step Rustleaf foxes
+  collect 274586 x9 quest 92014.1 npc 249474 @42.03,37.52 map 2482 live
+
+step Johun's supply order
+  turnin 92014
+  accept 96992
+
+step The burned buildings
+  collect 276087 x30 quest 96992.1
+  collect 276088 x6 quest 96992.2
+  tip Search the burned buildings for both supplies. Stay west of the level 59 demons.
+
+step The supplies for Johun
+  turnin 96992
+
+step Kala’th above the ruined camp
+  when onquest 96978
+  zone Mount Hyjal
+  turnin 96978
+  accept 93617
+
+step Predatory stags in the Cradle of Tranquility
+  when !complete 93617
+  when onquest 93617
+  zone Mount Hyjal
+  kill 256809 x6 quest 93617.1
+  tip Take six predatory stags in the clearing east of Kala’th. Check the counter before returning.
+
+step The stags for Kala’th
+  when complete 93617
+  zone Mount Hyjal
+  turnin 93617
+
+step Marrosis at Mourning’s Rest
+  when onquest 96939
+  zone Mount Hyjal
+  turnin 96939
+  accept 96957
+
+step A second order for the same Scourge
+  when turnedin 96939
+  when !turnedin 92317
+  when !onquest 92317
+  zone Mount Hyjal
+  accept 92317
+  tip Take this before clearing the ruins. Keep the drop for the next visit to Ketharas.
+
+step Sun-bleached bones among the graves
+  when onquest 96957
+  when !complete 96957
+  zone Mount Hyjal
+  along until sunbleached
+  collect 275927 x20 quest 96957.1 @24.71,56.17 map 2482 live
+  tip Search the ground as you work south through the ruins.
+
+step A drop of stolen life
+  when onquest 92317
+  when !complete 92317
+  zone Mount Hyjal
+  along until drop
+  collect 272973 quest 92317.1 npc 249228 @21.56,55.52 map 2482 live
+  tip Loot the soldiers and raveners while looking for the ring.
+
+step Soldiers and raveners around the grave
+  along until soldiers
+  kill 249247 x3 quest 92449.1
+  kill 249228 x12 quest 92449.2
+  collect 273642 quest 90702.1 optional
+
+step The ruined Alliance base
+  when onquest 93832
+  tip Use the broken walls to pull one sentry at a time. Stay out of the northern mountains.
+  kill 249237 x6 quest 93832.1
+
+step The fallen soldiers
+  label soldiers
+  kill 249247 x3 quest 92449.1
+  kill 249228 x12 quest 92449.2
+  tip Loot the Fleshflay Raveners as you go. They can drop the lost ring.
+
+step Check the last bodies for the drop
+  label drop
+  when !complete 92317
+  when onquest 92317
+  zone Mount Hyjal
+  collect 272973 quest 92317.1 npc 249228 @21.56,55.52 map 2482 live optional
+  tip Only take this if you found it while clearing the ruins. There is another chance on the road east.
+
+step The last bones in the ruins
+  label sunbleached
+  when !complete 96957
+  when onquest 96957
+  zone Mount Hyjal
+  collect 275927 x20 quest 96957.1 @24.71,56.17 map 2482 live
+  tip Look on the ground between the tents and graves. Return to Marrosis on the way north.
+
+step The bones for Marrosis
+  when complete 96957
+  zone Mount Hyjal
+  turnin 96957
+
+step A recovered ring
+  when onquest 90702
+  when has 273642
+  collect 273642 quest 90702.1
+  turnin 90702
+
+step A missing ring
+  when onquest 90702
+  abandon 90702 -- Move on once the fallen soldiers are cleared.
+
+step The outpost
+  when onquest 92449
+  turnin 92449
+  accept 90750
+  talk 251320 quest 90750.1
+  turnin 90750
+  accept 95218
+  turnin 95218
+
+step Belle's ring
+  when turnedin 90702
+  accept 94832
+  turnin 94832
+  accept 96077
+
+step The road back toward Barkskin
+  when level<57
+  when onquest 93832
+  zone Mount Hyjal
+  kill 249228 x4 @19.41,60.08 live
+  tip Approach the burrow from the west. Leave the spectral patrols alone.
+
+step The sentries for Elder Mistpaw
+  when complete 93832
+  zone Mount Hyjal
+  turnin 93832 "Shatter the Stonewatchers" npc 256627 @21.77,78.98 map 2482 live
+
+step The orders for Deadwood Den
+  when level>=56
+  when !turnedin 95108
+  when !onquest 95108
+  zone Mount Hyjal
+  accept 95108
+  tip Combine this with the chief and the captive family. Leave an escape route at the cave entrance.
+
+step The turn from the burrow to Deadwood Den
+  when level<57
+  when onquest 95108
+  zone Mount Hyjal
+  kill 252063 x4 @24.30,66.80 live
+  tip Follow the outer huts up the slope. Watch for Head Scratcher on patrol.
+
+step The approach to the den
+  when level<57
+  when onquest 95108
+  zone Mount Hyjal
+  kill 252063 x4 @27.90,63.10 live
+  tip Clear the guards on the way to Whisperfur. Avoid the chief until his guards are apart.
+
+step Whisperfur
+  when onquest 93615
+  talk 255771 quest 93615.2 @26.51,61.82 map 2482 live
+
+step The mystics and both cauldrons
+  when !complete 95108
+  when onquest 95108
+  zone Mount Hyjal
+  kill 259876 x2 @26.82,60.19 live
+  task "Destroy both Deadwood Cauldrons and check all three objectives in the quest log."
+  tip Stay inside the den. Look for the cauldrons as you pass the mystics.
+
+step The chieftain if he is alone
+  when !complete 95107
+  when onquest 95107
+  zone Mount Hyjal
+  kill 259875 quest 95107.1 optional
+  collect 268507 quest 95107.2 optional
+  tip Take the staff only if you can pull the chief away from the guards. Otherwise pass him.
+
+step The route to the prisoners
+  when level<57
+  when onquest 95108
+  zone Mount Hyjal
+  kill 259874 x3 @29.40,58.37 live
+  tip Work toward the east side of the den. Check for the matriarch before clearing the last guards.
+
+step The captive family
+  accept 91698 optional
+  tip If the matriarch is out on another escort, skip the rescue and return to the burrow.
+
+step The warden’s key
+  when onquest 91698
+  collect 272936 quest 91698.1 npc 259874 @31.13,57.35 map 2482 live
+  turnin 91698
+  accept 91696
+
+step The rescued matriarch
+  when onquest 91696
+  task "Stay with the Barkskin Matriarch on the way out of the den."
+  turnin 91696
+
+step The cauldrons for Elder Mistpaw
+  when complete 95108
+  zone Mount Hyjal
+  turnin 95108
+
+step Any recovered staff for Elder Pinespeaker
+  when complete 95107
+  zone Mount Hyjal
+  turnin 95107 "Deeproar Down" npc 256650 @21.77,79.37 map 2482 live
+
+step Leave the occupied den
+  when onquest 95107
+  when !complete 95107
+  abandon 95107 "Deeproar Down" -- Do not wait for the chief.
+
+step Any remaining Deadwood report
+  when complete 93826
+  zone Mount Hyjal
+  turnin 93826
+
+step Leave any missing fel-tenders
+  when onquest 93826
+  when !complete 93826
+  abandon 93826 -- No more visits to this den.
+
+step The three kittens for Shalla’kal
+  when complete 93615
+  zone Mount Hyjal
+  turnin 93615
+
+step The water for Galvinquam
+  when complete 96979
+  zone Mount Hyjal
+  turnin 96979
+  accept 96991

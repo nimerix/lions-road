@@ -1,0 +1,159 @@
+guide lions-road/alliance/human-solo/dredge-strikers
+title The northern road to Cenarion Hold
+folder Lion's Road 3.0 - Alliance solo 1-60
+version 1
+faction Alliance
+levels 54-55
+zone Silithus
+next lions-road/alliance/human-solo/flame-crest
+
+step The road from the crater
+  zone Silithus
+  goto 83.68,14.26 "Road from the crater" era
+  getfp "Cenarion Hold"
+  tip Follow the road west to the hill. Leave Layo’s camp and the ruined village for the later trip.
+
+step Windcaller Proudhorn at Cenarion Hold
+  when level>=54
+  when !turnedin 8280
+  when !onquest 8280
+  zone Silithus
+  accept 8280
+  tip Start with the strikers north of the road. Do not go into Hive’Ashi.
+
+step Beetix below the flight master
+  when level>=54
+  when !turnedin 8277
+  when !onquest 8277
+  zone Silithus
+  accept 8277
+  tip Loot stingers and fangs as you hunt the strikers. This is a single circuit. Leave with the patrol complete even if venom is missing.
+
+step Strikers below the northern slope
+  when !complete 8280
+  when onquest 8280
+  zone Silithus
+  kill 11740 x15 quest 8280.1 @54.12,28.07 era upto 4
+  tip Stay east of the hive entrances. Take the strikers that come to the surface along the road.
+
+step Scorpids below the hold
+  when onquest 8277
+  when !complete 8277
+  when level<54.85
+  when !has 20373 x8
+  zone Silithus
+  kill 11735 x4 @56.06,30.24 era either
+  collect 20373 x8 anywhere either
+  tip Loot the stingers on this stretch. Leave the area after four scorpids, even if none dropped.
+
+step Skitterers below the hold
+  when onquest 8277
+  when !complete 8277
+  when level<54.85
+  when !has 20376 x8
+  zone Silithus
+  kill 11738 x4 @51.05,30.29 era either
+  collect 20376 x8 anywhere either
+  tip Take any fangs on the way to the next strikers. Do not wait for respawns.
+
+step The turn above the road
+  when !complete 8280
+  when onquest 8280
+  zone Silithus
+  kill 11740 x15 quest 8280.1 @56.66,22.26 era upto 8
+  tip Circle east into the open. Stay away from the larger elite bugs near the hive.
+
+step Scorpids at the north bend
+  when onquest 8277
+  when !complete 8277
+  when level<54.85
+  when !has 20373 x8
+  zone Silithus
+  kill 11735 x4 @54.50,24.47 era either
+  collect 20373 x8 anywhere either
+  tip Loot the stingers on this stretch. Leave the area after four scorpids, even if none dropped.
+
+step Skitterers at the north bend
+  when onquest 8277
+  when !complete 8277
+  when level<54.85
+  when !has 20376 x8
+  zone Silithus
+  kill 11738 x4 @56.04,26.97 era either
+  collect 20376 x8 anywhere either
+  tip Take any fangs on the way to the next strikers. Do not wait for respawns.
+
+step Strikers east of the bend
+  when !complete 8280
+  when onquest 8280
+  zone Silithus
+  kill 11740 x15 quest 8280.1 @62.46,27.95 era upto 12
+  tip Use the ground above the east road before turning back toward the hold.
+
+step Scorpids on the east road
+  when onquest 8277
+  when !complete 8277
+  when level<54.85
+  when !has 20373 x8
+  zone Silithus
+  kill 11735 x4 @60.50,25.70 era either
+  collect 20373 x8 anywhere either
+  tip Loot the stingers on this stretch. Leave the area after four scorpids, even if none dropped.
+
+step Skitterers on the east road
+  when onquest 8277
+  when !complete 8277
+  when level<54.85
+  when !has 20376 x8
+  zone Silithus
+  kill 11738 x4 @62.67,25.52 era either
+  collect 20376 x8 anywhere either
+  tip Take any fangs on the way to the next strikers. Do not wait for respawns.
+
+step The last strikers on the road back
+  when !complete 8280
+  when onquest 8280
+  zone Silithus
+  kill 11740 x15 quest 8280.1 @60.42,33.07 era
+  tip Sweep west along the road. Stop at fifteen. Leave the crushers to the south for another visit.
+
+step Scorpids on the way back
+  when onquest 8277
+  when !complete 8277
+  when level<54.85
+  when !has 20373 x8
+  zone Silithus
+  kill 11735 x4 @60.43,38.59 era either
+  collect 20373 x8 anywhere either
+  tip Loot the stingers on this stretch. Leave the area after four scorpids, even if none dropped.
+
+step Skitterers on the way back
+  when onquest 8277
+  when !complete 8277
+  when level<54.85
+  when !has 20376 x8
+  zone Silithus
+  kill 11738 x4 @60.95,31.85 era either
+  collect 20376 x8 anywhere either
+  tip Take any fangs on the way to the next strikers. Do not wait for respawns.
+
+step The northern patrol for Proudhorn
+  when complete 8280
+  zone Silithus
+  turnin 8280
+  tip Leave the next order until your return. The crushers reach level 58.
+
+step Any complete venom order for Beetix
+  when complete 8277
+  zone Silithus
+  turnin 8277
+
+step Leave the missing venom
+  when onquest 8277
+  when !complete 8277
+  abandon 8277 -- Do not circle again for stingers or fangs.
+
+step The flight from Cenarion Hold to Theramore
+  zone Silithus
+  goto 50.68,34.59 "Cenarion Hold flight master" era
+  fly "Theramore"

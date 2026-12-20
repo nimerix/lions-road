@@ -1,0 +1,150 @@
+guide lions-road/alliance/human-solo/winterfall
+title Winterfall Village and Salfa’s report
+folder Lion's Road 3.0 - Alliance solo 1-60
+version 1
+faction Alliance
+levels 56-57
+zone Mount Hyjal
+next lions-road/alliance/human-solo/burning-steppes
+
+step Use the hearth back to Everlook
+  when bound "Everlook"
+  when has 6948
+  when !cooldown item 6948
+  zone Mount Hyjal
+  hearth "Everlook"
+  tip Keep your hearth in Everlook for the return from the Plaguelands.
+
+step Bluebell to Everlook if the hearth is cooling
+  when zone "Mount Hyjal"
+  zone Mount Hyjal
+  goto 55.10,82.55 "Tainted Foothills flight master" live
+  fly "Everlook"
+
+step The near side of Winterfall Village
+  when level>=56
+  when !complete 8464
+  when onquest 8464
+  zone Winterspring
+  kill 7438 x8 quest 8464.3 @65.24,37.81 era upto 4
+  kill 7439 x8 quest 8464.1 @67.37,35.22 era upto 4
+  tip Start east of Everlook with the ursas outside the huts. Pull shamans away from the totems. Do not go into the high chief’s cave. Avoid Grizzle Snowpaw. Keep spirit beads.
+
+step The huts north of the cave
+  when level>=56
+  when !complete 8464
+  when onquest 8464
+  zone Winterspring
+  kill 7440 x8 quest 8464.2 @66.23,34.30 era
+  kill 7439 x8 quest 8464.1 @67.86,38.06 era
+  kill 7438 x8 quest 8464.3 @66.66,37.07 era
+  tip Most den watchers should already count from Donova’s hunt. Work south along the outside of the huts to finish shamans and ursas.
+
+step The west road out of Everlook
+  when level<57
+  when complete 8464
+  zone Winterspring
+  kill 7455 x4 @57.22,37.58 era
+  tip Take the road west to Salfa. Stay above the frozen lake.
+
+step The climb below Starfall
+  when level<57
+  when complete 8464
+  zone Winterspring
+  kill 7443 x3 @55.90,38.34 era
+  tip Pull from the slope. Watch for the patrol coming from the north.
+
+step The trees beside the Starfall road
+  when level<57
+  when complete 8464
+  zone Winterspring
+  kill 7458 x3 @52.51,33.76 era
+  tip Pass below the village and follow the path west.
+
+step The crossing above the lake
+  when level<57
+  when complete 8464
+  zone Winterspring
+  kill 7447 x3 @48.98,40.81 era
+  tip Take the path toward the west den. Avoid the high road to the north.
+
+step The road past the southern camp
+  when level<57
+  when complete 8464
+  zone Winterspring
+  kill 7442 x4 @40.85,42.52 era
+  tip Work along the outer edge. Save the spirit beads for Salfa.
+
+step The last bear trail
+  when level<57
+  when complete 8464
+  zone Winterspring
+  kill 7444 x3 @33.71,38.99 era
+  tip Stay north of the hot springs and follow the path to the tunnel.
+
+step Salfa at the tunnel entrance
+  when complete 8464
+  zone Winterspring
+  turnin 8464
+
+step Spare spirit beads for Salfa
+  when turnedin 8464
+  when has 21383 x5
+  when !turnedin 8469
+  when !onquest 8469
+  zone Winterspring
+  accept 8469
+
+step The bundle for Salfa
+  when onquest 8469
+  when has 21383 x5
+  zone Winterspring
+  collect 21383 x5 anywhere
+  turnin 8469
+  tip Only turn in a bundle you already have.
+
+step The tunnel for a late flask
+  when onquest 5086
+  when !complete 5086
+  zone Felwood
+  enter "Felwood"
+  goto 67.93,4.70 "Felwood exit" era
+  tip Only take this branch if you turned in the mystery goo on the last trip.
+
+step The last few droplets
+  when level>=53
+  when !complete 5086
+  when onquest 5086
+  zone Felwood
+  collect 12822 x3 quest 5086.1 npc 7132 @51.01,23.18 live
+  tip Avoid the Ancient Irontree Walker. Pull the horrors out to the edge of the pool. Return through the tunnel to Donova.
+
+step The passage back to the hot springs
+  when zone "Felwood"
+  when onquest 5086
+  zone Winterspring
+  enter "Winterspring"
+  goto 27.96,34.56 "Winterspring exit" era
+
+step The droplets from the late flask
+  when complete 5086
+  zone Winterspring
+  turnin 5086
+  tip Leave the patrol behind. Return east along the road to Everlook.
+
+step The two reports for the Plaguelands
+  zone Winterspring
+  accept 6028
+  accept 6030
+  tip Keep both while crossing to the Eastern Kingdoms. Leave the hearth set in Everlook.
+
+step The flight to Ratchet from Everlook
+  zone Winterspring
+  goto 62.33,36.64 "Everlook flight master" era
+  fly "Ratchet"
+
+step The ship at Ratchet
+  zone The Barrens
+  goto 63.80,38.75 "Booty Bay boat" era
+  note "Board the Booty Bay ship and stay aboard until it docks."
+  enter "Stranglethorn Vale"

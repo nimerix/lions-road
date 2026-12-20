@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/fungal-rock
 title Fungal Rock and the southern hive
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 1
+version 2
 faction Alliance
 levels 51-53
 zone Azshara
@@ -325,6 +325,24 @@ step The last scale for Torwa
   when onquest 87494
   zone Un'Goro Crater
   turnin 87494
+
+step The pelt order for the return to Fungal Rock
+  when turnedin 4289
+  when level>=51
+  when !turnedin 4301
+  when !onquest 4301
+  zone Un'Goro Crater
+  accept 4301 npc 9619 @71.64,75.96 era
+  tip Hold this until 54. Do not ride back to the cave now.
+
+step Torwa’s bait for the return to the eastern ridge
+  when turnedin 4291
+  when level>=51
+  when !turnedin 4292
+  when !onquest 4292
+  zone Un'Goro Crater
+  accept 4292 npc 9619 @71.64,75.96 era
+  tip Keep Torwa’s Pouch unopened. The bait summons a level 56 ravasaur. Wait until the return from Felwood.
 
 step The shallow crossing west of Torwa
   when level>=51

@@ -1,0 +1,206 @@
+guide lions-road/alliance/human-solo/twilight-keepers
+title The Twilight keepers
+folder Lion's Road 3.0 - Alliance solo 1-60
+version 1
+faction Alliance
+levels 57-59
+zone Silithus
+next lions-road/alliance/human-solo/blackthorne
+
+step Before the keepers
+  when level<58
+  level 58
+  tip Check Layo’s tower and the two orders at Cenarion Hold before fighting a keeper.
+
+step The commander’s search for Natalia
+  when level>=58
+  when !turnedin 8304
+  when !onquest 8304
+  zone Silithus
+  accept 8304
+  tip Talk to both explorers on the southern circuit.
+
+step The eastern edge of Twilight Base Camp
+  when level<59.75
+  when onquest 8279
+  zone Silithus
+  kill 11880 x5 @41.84,44.13 era
+  tip Pull the outer guards back into the sand. Keep encrypted texts.
+
+step The tent line near Havunth
+  when level<59.75
+  when onquest 8279
+  zone Silithus
+  kill 11881 x4 @39.55,42.86 era
+  tip Make room for a single pull on the keeper.
+
+step Chapter three at Twilight Base Camp
+  when onquest 8279
+  zone Silithus
+  collect 20396 quest 8279.3 npc 11804 @40.86,42.22 era
+  tip Pull Havunth out of the camp. Avoid the wind stones.
+
+step The near tents at Twilight Post
+  when level<59.75
+  when onquest 8279
+  zone Silithus
+  kill 11881 x4 @27.48,35.60 era
+  tip Approach from the east and keep the cleared road behind you.
+
+step The slope next to Twilight Post
+  when level<59.75
+  when onquest 8279
+  zone Silithus
+  kill 11880 x5 @25.40,36.68 era
+  tip Pull guards out of the way before taking the keeper.
+
+step Chapter one at Twilight Post
+  when onquest 8279
+  zone Silithus
+  collect 20394 quest 8279.1 npc 15200 @26.35,36.62 era
+  tip Take Mayna apart from the guards. Follow the outer edge of the map south, away from Hive’Zora.
+
+step The western desert road
+  when level<59.75
+  when onquest 8279
+  zone Silithus
+  kill 11741 x4 @20.05,47.29 era
+  tip Stay west of the hive.
+
+step Scorpions below the hive
+  when level<59.75
+  when onquest 8279
+  zone Silithus
+  kill 11737 x4 @24.29,89.91 era
+  tip Turn west below the hive and watch for the wandering elites.
+
+step The eastern approach to Twilight Outpost
+  when level<59.75
+  when onquest 8279
+  zone Silithus
+  kill 11881 x4 @20.71,88.42 era
+  tip Work west along the south side of the tents.
+
+step The outside tents at Twilight Outpost
+  when level<59.75
+  when onquest 8279
+  zone Silithus
+  kill 11880 x5 @18.13,86.92 era
+  tip Leave a clear path back out of the camp.
+
+step Chapter two at Twilight Outpost
+  when onquest 8279
+  zone Silithus
+  collect 20395 quest 8279.2 npc 11803 @16.09,86.37 era
+  tip Take Exeter alone. Follow the southern edge east to the explorers.
+
+step Spiders on the road to Bronzebeard’s camp
+  when level<59.75
+  when onquest 8279
+  zone Silithus
+  kill 11739 x4 @27.94,84.36 era
+  tip Do not climb up toward Deathclasp.
+
+step The two explorers
+  when onquest 8304
+  zone Silithus
+  talk 15171 quest 8304.1 @40.81,88.86 era
+  talk 15170 quest 8304.2 @41.28,88.45 era
+  tip Ask Frankal about Natalia first, then speak to Rutgar. Finish both conversations.
+
+step The ridge above Bronzebeard’s camp
+  when level<59.75
+  when onquest 8279
+  zone Silithus
+  kill 11739 x4 @43.72,82.75 era
+  tip Go north before turning east to Ortell. Stay out of Hive’Regal.
+
+step The open ground north of the hive
+  when level<59.75
+  when onquest 8279
+  zone Silithus
+  kill 11737 x4 @45.69,71.54 era
+  tip Keep the tunnels to your south.
+
+step All three chapters for Ortell
+  when complete 8279
+  zone Silithus
+  turnin 8279
+  accept 8287
+
+step The hermit's encrypted texts
+  when has 20404 x10
+  zone Silithus
+  accept 8323
+  collect 20404 x10 quest 8323.1
+  turnin 8323
+
+step Ortell’s warning for Mar’alith
+  when onquest 8287
+  zone Silithus
+  turnin 8287
+
+step The explorers’ report
+  when complete 8304
+  zone Silithus
+  turnin 8304
+
+step The flight north for Umber
+  when onquest 6844
+  zone Silithus
+  goto 50.68,34.59 "Cenarion Hold flight master" era
+  fly "Moonglade"
+
+step Umber in Nighthaven
+  when onquest 6844
+  zone Moonglade
+  turnin 6844
+  accept 6845
+
+step Rabine’s findings
+  when onquest 6845
+  zone Moonglade
+  turnin 6845
+
+step Return to Umber for the result
+  when turnedin 6845
+  when !turnedin 1185
+  zone Moonglade
+  accept 1185
+  turnin 1185
+
+step Moonglade to Everlook
+  when turnedin 6844
+  zone Moonglade
+  goto 47.91,67.11 "Moonglade flight master" era
+  fly "Everlook"
+
+step Straight to Everlook without the report
+  when !turnedin 6844
+  when !onquest 6844
+  zone Silithus
+  goto 50.68,34.59 "Cenarion Hold flight master" era
+  fly "Everlook"
+
+step The mechanical yeti for Umi
+  when complete 5163
+  zone Winterspring
+  turnin 5163
+
+step The parcels for Innkeeper Vizzie
+  when onquest 93197
+  zone Winterspring
+  turnin 93197
+  accept 93406
+
+step The mail among the Ice Thistle yetis
+  when onquest 93406
+  zone Winterspring
+  collect 258323 x4 quest 93406 npc 7458 @67.65,44.06 era
+  tip Check the lower slope southeast of Everlook. Stay outside the cave and avoid the rare yeti.
+
+step Vizzie’s return post
+  when complete 93406
+  zone Winterspring
+  turnin 93406
+  accept 93269

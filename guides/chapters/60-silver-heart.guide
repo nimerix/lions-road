@@ -1,11 +1,11 @@
 guide lions-road/alliance/human-solo/silver-heart
 title The silver heart and Shadow Hold
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 1
+version 2
 faction Alliance
 levels 53-55
 zone Winterspring
-next lions-road/alliance/human-solo/winterspring
+next lions-road/alliance/human-solo/torwa
 
 step The graveyard detour is optional
   label elixir
@@ -64,6 +64,13 @@ step J.D. Collie in the cave
   zone Un'Goro Crater
   turnin 3941
   accept 3942
+
+step Leave the graveyard errand here
+  when !done elixir
+  when onquest 3912
+  zone Winterspring
+  abandon 3912
+  tip Leave the elixir route if you skipped the graveyard.
 
 step Everlook to Astranaar without the graveyard
   when !done elixir
@@ -419,11 +426,10 @@ step The silver heart for Eridan
   accept 4005
 
 step The Book of Aquor
-  when has 11617
   when !has 11169
   when onquest 4005
   zone Felwood
-  use 11617 @51.35,81.51 map 1448 era
+  use 11617 @51.35,81.51 map 1448 era optional
   collect 11169 x1 npc 9116
   tip Open Eridan’s Supplies now. Keep the book, heart and claws until you reach the circle in Tanaris.
 
@@ -432,14 +438,9 @@ step The south road to Astranaar
   zone Felwood
   enter "Ashenvale"
   goto 55.85,31.70 "West toward Astranaar" map 1440 era
-  note "Leave Felwood by the same road. Return to Astranaar for the flight to Everlook."
+  note "Leave Felwood by the same road. Return to Astranaar for the southbound flight."
 
-step Astranaar to Everlook
-  zone Ashenvale
-  goto 34.50,48.02 "Astranaar flight master" era
-  fly "Everlook"
-
-step Before the Winterfall den watchers
+step Before the final trip to Torwa
   when level<54
   level 54
-  tip The den watchers reach level 56. Leave their camp until 54.
+  tip The bait summons a level 56 ravasaur. Leave it in the pouch until 54.

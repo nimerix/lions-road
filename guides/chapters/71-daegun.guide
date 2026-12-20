@@ -1,0 +1,167 @@
+guide lions-road/alliance/human-solo/daegun
+title The ruins of Dae’gun
+folder Lion's Road 3.0 - Alliance solo 1-60
+version 1
+faction Alliance
+levels 57-58
+zone Mount Hyjal
+next lions-road/alliance/human-solo/silithus
+
+step Maerion at the north end of the ruins
+  zone Mount Hyjal
+  tip Descend on the west side of the summit and follow the eastern rim of the ruins north.
+  when !turnedin 95793
+  when !onquest 97009
+  when !turnedin 97009
+  accept 97009
+  tip Wait for Doomguard Xarkul to pass before crossing.
+
+step The first hounds below Maerion
+  when onquest 92960
+  when !complete 92960
+  when !has 271220 x6
+  zone Mount Hyjal
+  kill 249230 x5 @64.36,35.43 live either
+  collect 271220 x6 anywhere either
+  tip Both orders use the same hounds. Wait for Xarkul to pass, then take singles along the eastern wall.
+
+step Hounds by the outer wall
+  when onquest 92960
+  when !complete 92960
+  when !has 271220 x6
+  zone Mount Hyjal
+  kill 249230 x5 @64.36,35.43 live either
+  collect 271220 x6 anywhere either
+  tip Follow the wall south. Do not step into the center of the ruins.
+
+step Hounds on the way back to Maerion
+  when onquest 97009
+  when !complete 97009
+  when !has 276100 x12
+  zone Mount Hyjal
+  kill 249230 x5 @64.36,35.43 live either
+  collect 276100 x12 anywhere either
+  tip One pass only. If the spikes are scarce, skip Maerion’s signal.
+
+step Maerion’s signal for the tower
+  when complete 97009
+  zone Mount Hyjal
+  turnin 97009
+  accept 97010
+
+step No waiting for spikes
+  when onquest 97009
+  when !complete 97009
+  abandon 97009 -- Use the tower for Johun even without Maerion’s signal.
+
+step The middle stretch of the ruins
+  when onquest 95793
+  zone Mount Hyjal
+  kill 249229 x12 quest 95793.1 @50.86,36.41 map 2482 live upto 8
+
+step The tower and the signal
+  when onquest 92593
+  zone Mount Hyjal
+  complete 92593 @53.66,33.48 live -- Climb to the top of the Horde tower.
+  tip Avoid the Doomguards. Stay upstairs for the signal if you have it.
+
+step Maerion’s signal from the roof
+  when onquest 97010
+  zone Mount Hyjal
+  use 276145 quest 97010.1 @53.46,33.38 map 2482 live
+
+step Wire at the tower
+  when onquest 92011
+  zone Mount Hyjal
+  collect 250775 x5 quest 92011.1 @53.15,33.60 map 2482 live
+
+step Supplies on the southern path
+  when onquest 96971
+  zone Mount Hyjal
+  collect 275958 x8 quest 96971.1 @50.11,37.08 map 2482 live
+
+step Azgalor’s ashes
+  when onquest 92335
+  zone Mount Hyjal
+  collect 253239 quest 92335.1 @49.51,34.58 map 2482 live
+
+step Scrap at the western buildings
+  when onquest 92011
+  zone Mount Hyjal
+  collect 269246 x5 quest 92011.3 @49.72,32.22 map 2482 live
+
+step The western sentinels
+  when onquest 95793
+  zone Mount Hyjal
+  kill 249229 x12 quest 95793.1 @50.86,36.41 map 2482 live
+
+step Yashiro’s two bonfires
+  when complete 96959
+  zone Mount Hyjal
+  turnin 96959
+
+step The essence for Elaena
+  when complete 92960
+  zone Mount Hyjal
+  turnin 92960
+
+step Leave any missing essence
+  when onquest 92960
+  when !complete 92960
+  abandon 92960 -- Stay on the road west.
+
+step Witherbeard’s report
+  when complete 95793
+  zone Mount Hyjal
+  turnin 95793
+
+step The tower report for Johun
+  when complete 92593
+  zone Mount Hyjal
+  turnin 92593
+
+step The signal back to Maerion
+  when complete 97010
+  zone Mount Hyjal
+  turnin 97010
+  tip Follow the cleared road east. Stay off the patrol route.
+
+step Renalard on the way down
+  when complete 96971
+  zone Mount Hyjal
+  turnin 96971
+
+step Kaylaena's workshop
+  when onquest 92011
+  zone Mount Hyjal
+  turnin 92011
+
+step The workshop demonstration
+  when turnedin 92011
+  accept 92328
+  task "Turn the two gears and connect the battery terminals on both sides."
+  turnin 92328
+
+step Ketharas and the stolen life
+  when complete 92317
+  zone Mount Hyjal
+  turnin 92317
+
+step The pinch of ashes
+  when complete 92335
+  zone Mount Hyjal
+  turnin 92335
+
+step The jewel from the nests
+  when complete 92500
+  zone Mount Hyjal
+  turnin 92500
+
+step The staff for Tiala
+  when turnedin 92317
+  when turnedin 92335
+  when turnedin 92500
+  when !turnedin 90647
+  when !onquest 90647
+  zone Mount Hyjal
+  accept 90647

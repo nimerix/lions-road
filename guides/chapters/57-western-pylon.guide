@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/western-pylon
 title The western pylon and the expedition camp
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 1
+version 2
 faction Alliance
 levels 52-54
 zone Un'Goro Crater
@@ -233,3 +233,13 @@ step The notes explained
   when onquest 4321
   zone Un'Goro Crater
   turnin 4321
+
+step Any missing dinosaur bones
+  when onquest 3882
+  when !complete 3882
+  abandon 3882 -- Leave this here if the bones did not drop.
+
+step Any missing scales
+  when onquest 4503
+  when !complete 4503
+  abandon 4503 -- Leave the flyer here if scales are still missing.

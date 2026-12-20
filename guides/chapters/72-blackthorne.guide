@@ -1,0 +1,280 @@
+guide lions-road/alliance/human-solo/blackthorne
+title The Blackthorne Pact
+folder Lion's Road 3.0 - Alliance solo 1-60
+version 1
+faction Alliance
+levels 58-59
+zone Winterspring
+next lions-road/alliance/human-solo/northpass
+
+step Everlook to the summit
+  zone Winterspring
+  goto 62.33,36.64 "Everlook flight master" era
+  fly "Summit of Eternity"
+
+step The mail for Sebelia
+  when onquest 93269
+  zone Mount Hyjal
+  turnin 93269
+
+step The staff for Tiala
+  when onquest 90647
+  zone Mount Hyjal
+  turnin 90647
+
+step Tiala’s staff against the Pact
+  when turnedin 90647
+  when !turnedin 92169
+  when !onquest 92169
+  zone Mount Hyjal
+  accept 92169
+  tip Keep the staff on your bar for every pull. Do not turn this in until you finish both kinds of cultist.
+
+step Thisalee’s two targets
+  when onquest 92169
+  when !turnedin 93584
+  when !onquest 93584
+  zone Mount Hyjal
+  accept 93584
+  tip Pull a single target back from the shore. Use the staff to strip the ward before dealing damage. Avoid the elite courier and priests.
+
+step Toron’s tools if they drop
+  when onquest 93584
+  when !turnedin 92533
+  when !onquest 92533
+  zone Mount Hyjal
+  accept 92533
+  tip Loot the two weapons during the same fights. Do not stay for extra kills.
+
+step Tiala’s thorn seeds
+  when level>=58
+  when !turnedin 93407
+  when !onquest 93407
+  zone Mount Hyjal
+  accept 93407
+
+step Marn’s inspection of the roots
+  when turnedin 92017
+  when !turnedin 92016
+  when !onquest 92016
+  zone Mount Hyjal
+  accept 92016
+
+step The incense for Marn
+  when turnedin 92017
+  when !turnedin 96302
+  when !onquest 96302
+  zone Mount Hyjal
+  accept 96302
+
+step The open slope above Marn
+  when level<59.80
+  when onquest 96302
+  zone Mount Hyjal
+  kill 249490 x3 @70.33,39.75 live
+  tip Clear the air over the path before approaching the remains.
+
+step The skeleton at the arch
+  when onquest 96302
+  zone Mount Hyjal
+  use 273801 quest 96302.1 @70.68,40.45 map 2482 live
+  tip Stand in front of the large skeleton and let the smoke finish the ritual.
+
+step The first wards on the southern shore
+  when onquest 92169
+  zone Mount Hyjal
+  use 267079 quest 92169.2 @72.74,39.43 map 2482 live upto 1
+  tip Use the staff on a single Pact member, then kill it. Repeat for both types of cultist.
+
+step The cultists near the water
+  when onquest 93584
+  zone Mount Hyjal
+  kill 249551 x10 quest 93584.1 @72.35,40.40 map 2482 live
+  tip Strip the ward on each target. Pull toward the arch and move along the shore between groups. Search small shrubs at the waterline for seeds.
+
+step The roots in the Well of Eternity
+  when onquest 92016
+  zone Mount Hyjal
+  complete 92016 @74.35,36.45 live -- Swim down to the lowest root, stay level with it and check the objective.
+  tip Start with full breath. Surface as soon as the objective changes. The bottom is too deep.
+
+step The adepts above the roots
+  when onquest 93584
+  zone Mount Hyjal
+  kill 264570 x10 quest 93584.2
+  tip Keep using the staff on each adept. Follow the north shore. Use the roots to pull casters out of the camp. Stay away from Ve’han and the courier.
+
+step Confirm the staff and the kills
+  when onquest 92169
+  when !complete 92169
+  zone Mount Hyjal
+  use 267079 quest 92169.2 @72.74,39.43 map 2482 live
+  complete 92169 @73.44,41.03 live -- Each target must lose its ward before it dies.
+  tip Only finish the outstanding counter.
+
+step Thorn seeds on the bank
+  when onquest 93407
+  when !complete 93407
+  zone Mount Hyjal
+  collect 263227 x18 quest 93407.1 @75.56,40.01 map 2482 live
+  tip Check the edge of the water and the roots for tiny sparkling shrubs. Follow the shore toward camp.
+
+step The two groups for Thisalee
+  when complete 93584
+  zone Mount Hyjal
+  turnin 93584
+  accept 96303
+
+step The staff back to Tiala
+  when complete 92169
+  zone Mount Hyjal
+  turnin 92169
+  tip Leave Ve’han alone. He is elite.
+
+step The seeds for Tiala
+  when complete 93407
+  zone Mount Hyjal
+  turnin 93407
+  accept 93127
+
+step The three planting sites
+  when turnedin 93407
+  when !turnedin 93547
+  when !onquest 93547
+  zone Mount Hyjal
+  accept 93547
+  tip Look for the small ash piles by the inn, the tower and the group of trees.
+
+step The ash by the inn
+  when onquest 93547
+  zone Mount Hyjal
+  use 259268 @71.13,48.81 live -- Plant the first seed in the ash.
+
+step The ash by the storage tower
+  when onquest 93547
+  zone Mount Hyjal
+  use 259268 @69.33,45.54 live -- Plant the second seed.
+
+step The ash by the stump
+  when onquest 93547
+  zone Mount Hyjal
+  use 259268 @70.14,48.47 map 2482 live -- Plant the last seed and check the quest log.
+
+step The three seedlings for Tiala
+  when onquest 93547
+  zone Mount Hyjal
+  turnin 93547
+
+step Check the two weapons at camp
+  when onquest 92533
+  when has 273832
+  when has 273828
+  zone Mount Hyjal
+  collect 273832 quest 92533.1 @73.95,42.32 map 2482 live optional
+  collect 273828 quest 92533.2 @79.91,38.77 map 2482 live optional
+  tip Only turn in the pair if they dropped during the two hunts.
+
+step The weapons if both dropped
+  when complete 92533
+  zone Mount Hyjal
+  turnin 92533
+
+step Leave the spare weapons
+  when onquest 92533
+  when !complete 92533
+  abandon 92533 -- No return trip for a missing drop.
+
+step The roots beneath the Well
+  when complete 92016
+  zone Mount Hyjal
+  turnin 92016
+
+step The ritual for Marn
+  when complete 96302
+  zone Mount Hyjal
+  turnin 96302
+
+step Wisps along the water
+  when onquest 96303
+  zone Mount Hyjal
+  use 273857 quest 96303.1 @74.69,39.82 map 2482 live
+  tip Target five wisps with the quest item. Use the outer shore to avoid the Pact.
+
+step The book on the shelf
+  when turnedin 92169
+  when !turnedin 93521
+  when !onquest 93521
+  zone Mount Hyjal
+  accept 93521 object 710894 @76.93,35.45 map 2482 live optional
+  tip Take the notes if the shelf is clear. Skip the step if the elite is guarding the room.
+
+step The eastern slope above the water
+  when level<59.80
+  when onquest 93127
+  zone Mount Hyjal
+  kill 249490 x3 @78.38,35.74 live
+  tip Keep off the main camp trail. Let the elite courier pass.
+
+step The southern sentinel
+  when onquest 93127
+  when !complete 93127
+  zone Mount Hyjal
+  goto 84.71,36.57 "Southern Sentinel Stone" live
+  task "Activate the southern stone and check the objective in your log."
+  tip Approach from the south. Step away from the road after using the stone.
+
+step The ridge to the northern sentinel
+  when level<59.80
+  when onquest 93127
+  zone Mount Hyjal
+  kill 249490 x3 @83.14,26.82 live
+  tip Follow the ridge north. Stay clear of the Blackthorne patrols.
+
+step The northern sentinel
+  when onquest 93127
+  when !complete 93127
+  zone Mount Hyjal
+  goto 83.07,26.60 "Northern Sentinel Stone" live
+  task "Activate the northern stone and check the objective in your log."
+  tip Head west around the upper edge and stay out of the camp.
+
+step The high path around the Well
+  when level<59.80
+  when onquest 93127
+  zone Mount Hyjal
+  kill 249490 x3 @76.57,28.81 live
+  tip Stay above the camps. Pull the flying mobs back to the ridge.
+
+step The western sentinel
+  when onquest 93127
+  when !complete 93127
+  zone Mount Hyjal
+  goto 68.39,27.28 "Western Sentinel Stone" live
+  task "Activate the western stone and check the objective in your log."
+  tip Watch for elite priests and Ghansurok. Wait for the patrol to move away, then approach from the east.
+
+step The research notes for Tiala
+  when onquest 93521
+  zone Mount Hyjal
+  turnin 93521
+
+step The three stones for Tiala
+  when onquest 93127
+  zone Mount Hyjal
+  turnin 93127
+
+step The wisps for Thisalee
+  when complete 96303
+  zone Mount Hyjal
+  turnin 96303
+
+step The flight from the summit to Ratchet
+  zone Mount Hyjal
+  goto 68.64,44.11 "Summit flight master" live
+  fly "Ratchet"
+
+step The ship at Ratchet
+  zone The Barrens
+  goto 63.80,38.75 "Booty Bay boat" era
+  note "Board the Booty Bay ship and stay aboard until it docks."
+  enter "Stranglethorn Vale"

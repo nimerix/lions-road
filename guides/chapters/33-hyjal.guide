@@ -1,68 +1,195 @@
 guide lions-road/alliance/human-solo/hyjal
-title Through Darkwhisper Gorge to the Tainted Foothills
-levels 55-57
+title Everlook to the Tainted Foothills
+levels 54-56
 zone Winterspring
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 6
-next lions-road/alliance/human-solo/silithus
+version 7
+next lions-road/alliance/human-solo/barkskin
 
-step The mountain or the desert
-  label pick-gorge
-  task "Take the shrouding potion and quest on Mount Hyjal" -- Check this task to take this route.
-  note "If you skip this step, leave out the gorge and fly to Gadgetzan."
-  note "Take the gorge for the faster route. Choose the flight if the patrols block your way. You will need more hunting XP later."
+step Evie’s shroud requires 55. Finish the patrol and the western den watchers before you leave.
+  when level<55
+  level 55
+  tip Before the road south from Everlook
 
-step Evie Whirlbrew in Everlook
-  when done pick-gorge
+step Evie near the bank in Everlook
+  when level>=55
+  when !turnedin 92859
+  when !onquest 92859
+  zone Winterspring
   accept 92859
+  tip Take this before hunting. Keep the shrouding potion for the elite patrols in Darkwhisper Gorge.
 
-step Owls and chimaeras just south of Everlook
-  when done pick-gorge
+step Umi’s second order at the inn
+  when turnedin 3783
+  when level>=55
+  when !turnedin 977
+  when !onquest 977
+  zone Winterspring
+  accept 977
+  tip Give the outer hills one pass. Target lone matriarchs. Do not wait for a pair or go deep into the cave.
+
+step The base of Ice Thistle Hills
+  when level<55.58
+  when onquest 977
+  when !complete 977
+  zone Winterspring
+  kill 7458 x4 @65.30,39.61 era
+  tip Pull the lower yetis on the way uphill. Look for matriarchs near the rocks.
+
+step The first matriarchs on the rise
+  when onquest 977
+  when !complete 977
+  when !has 12367 x2
+  zone Winterspring
+  kill 7459 x4 @66.67,41.84 era either
+  collect 12367 x2 anywhere either
+  tip Take the outer matriarchs. Pass any level 58 patriarchs.
+
+step The last matriarchs before the cave
+  when onquest 977
+  when !complete 977
+  when !has 12367 x2
+  zone Winterspring
+  kill 7459 x4 @68.32,41.07 era either
+  collect 12367 x2 anywhere either
+  tip Stop here even if you have only one horn. Turn south down the slope.
+
+step The lower path on the way out
+  when level<55.58
+  when onquest 977
+  when !complete 977
+  zone Winterspring
+  kill 7458 x4 @65.85,44.64 era
+  tip Follow the foothills southwest. Come down above the owl trees.
+
+step Leave any unfinished horn order
+  when onquest 977
+  when !complete 977
+  abandon 977 -- Take the shroud route instead of waiting for more matriarchs.
+
+step Owls on the way down to the road
+  when !complete 92859
+  when onquest 92859
+  zone Winterspring
+  collect 281242 x5 quest 92859.2 npc 7455 @63.18,43.95 era upto 2
+  collect 281241 x5 quest 92859.1 npc 7448 @61.19,41.70 era upto 2
+  tip Hunt both on the same pass. The flying owls give feathers. Leave the owlbeasts and elder chimaeras alone. Keep any uncracked horns.
+
+step The second patch of trees west of the road
+  when !complete 92859
+  when onquest 92859
+  zone Winterspring
+  collect 281242 x5 quest 92859.2 npc 7455 @59.10,46.23 era upto 4
+  collect 281241 x5 quest 92859.1 npc 7448 @58.00,44.56 era upto 4
+  tip Follow the woods west toward the lake. Keep north of the owlbeast camps.
+
+step The last feathers and fur below Everlook
+  when !complete 92859
+  when onquest 92859
+  zone Winterspring
   collect 281242 x5 quest 92859.2 npc 7455 @60.70,41.18 era
-  collect 281241 x5 quest 92859.1 npc 7448 @61.19,41.70 era
-  tip Hunt both on the same loop south of town. Flying owls drop the feathers. Owlbeasts do not.
+  collect 281241 x5 quest 92859.1 npc 7448 @59.67,41.96 era
+  tip Turn north through the trees below town. If you need more, follow the road between town and the lake, not the high ridge.
 
-step Evie's potion
-  when done pick-gorge
+step Any pair of horns for Umi
+  when complete 977
+  zone Winterspring
+  turnin 977
+  accept 5163
+
+step The first fright in Everlook
+  when !complete 5163
+  when onquest 5163
+  zone Winterspring
+  use 12928 quest 5163.1 @61.51,38.57 live
+  tip Use the mechanical yeti beside Legacki. Save the other two charges for Gadgetzan and Marshal’s Refuge.
+
+step The last chillwind horns for Felnok
+  when complete 4809
+  zone Winterspring
+  turnin 4809
+  accept 4810
+
+step Leave any missing horns
+  when onquest 4809
+  when !complete 4809
+  abandon 4809 -- Stop after Evie’s hunt. You do not need another circuit for Felnok.
+
+step The shrouding potion from Evie
+  when complete 92859
+  zone Winterspring
   turnin 92859
+  tip Keep the potion in your bags. Use it at the gorge entrance, away from the demons.
 
-step Jaron’s damaged crate on the road south
-  when !turnedin 4864
-  turnin 4861 only Alliance
-  accept 4863 only Alliance
+step The descent from Everlook
+  when level<56
+  when onquest 4861
+  zone Winterspring
+  kill 7448 x4 @59.73,45.86 era
+  tip Stay on the east side of the lake and follow the road south.
 
-step The wrecked wagon
-  when !turnedin 4864
-  turnin 4863 only Alliance
-  accept 4864 only Alliance
+step The trees above the wagon road
+  when level<56
+  when onquest 4861
+  zone Winterspring
+  kill 7455 x3 @63.47,48.33 era
+  tip Pull the flying owls back to the road. Leave the taller birds alone.
 
-step Wagon supplies and the wildkin
+step Jaron’s damaged crate by the road
+  when onquest 4861
+  zone Winterspring
+  turnin 4861
+  accept 4863
+
+step The wrecked wagon east of the crate
+  when onquest 4863
+  zone Winterspring
+  turnin 4863
+  accept 4864
+
+step Jaron’s supplies in the snow
+  when !complete 4864
   when onquest 4864
-  collect 12525 quest 4864.1 only Alliance
-  collect 12524 quest 4864.2 only Alliance
-  tip The supplies lie at the wagon. The nearby owlbeasts can drop the amulet.
+  zone Winterspring
+  collect 12525 quest 4864.1 @61.44,60.78 live
+  tip Check beside the wagon. Leave the higher level wildkin uphill alone.
+
+step The message for Ranshalla
+  when onquest 979
+  zone Winterspring
+  turnin 979
+  tip Leave the long escort here. Turn back if the route into the valley is crowded.
+
+step The amulet east of the wagon
+  when !complete 4864
+  when onquest 4864
+  zone Winterspring
+  collect 12524 quest 4864.2 npc 7452 @63.87,61.06 era
+  tip Pull a lone Crazed Owlbeast back toward the clearing. Leave the higher level Moontouched and Berserk Owlbeasts alone. Save the amulet for Starfall.
 
 step Darkwhisper approach
   when onquest 4842
   complete 4842 @59.82,74.25 era -- Reach the gorge entrance before the elite demons.
-  tip If you chose the desert, turn back here. Take the road north toward Lake Kel’Theril.
+  tip Stop before the demons. This survey only needs the entrance.
 
-step The road south of Everlook
-  skipto relics when !done pick-gorge
+step The gorge entrance without the survey
+  when !onquest 4842
+  zone Winterspring
   goto 59.82,74.25 "Entrance to Darkwhisper Gorge" era
+  tip Stay outside the patrols while you prepare the potion.
 
 step Pets in the gorge
   only Hunter,Warlock
   task "Dismiss your pet at the gorge entrance."
 
 step The tunnel into Mount Hyjal
-  when done pick-gorge
   tip The potion reduces detection until you cross the zone boundary.
+  collect 281234 x1 anywhere
   use 281234 @59.82,74.25 map 1452 era -- Drink the potion before passing the first patrol.
   goto 51.20,83.69 "Western tunnel to Mount Hyjal" era
   tip Follow the road past the violet braziers. At the green pool take the northwest tunnel. Keep right between the four pillars for the west exit.
-  tip Wait for patrols to clear blind bends and refresh the shroud if its ten-minute timer runs low.
+  tip Stay clear of each patrol. If the effect wears off, stop in a clear spot and refresh it before continuing. Do not try to fight through the gorge.
 
 step The Tainted Foothills
   zone Mount Hyjal
@@ -83,10 +210,31 @@ step Ketharas
   accept 95569
   accept 96796
 
+step The grove above Ketharas
+  when level<56
+  when onquest 95568
+  zone Mount Hyjal
+  kill 244525 x3 @77.88,75.64 live
+  tip Take the outer bears as you gather seeds. Keep an eye on the nests under the trees.
+
+step The first nests beside the flowers
+  when level<56
+  when onquest 95569
+  zone Mount Hyjal
+  kill 261914 x4 @76.83,73.76 live
+  tip Clear the birds above the nests and gather eggs. Leave the northern ridge alone.
+
+step The eastern side of the grove
+  when level<56
+  when onquest 95569
+  zone Mount Hyjal
+  kill 261914 x4 @79.73,72.91 live
+  tip Follow the flowers around the eastern edge. Start back toward Ketharas.
+
 step The foothill nests
-  collect 260176 x10 quest 95568.1 @73.56,80.46 map 2482 live
-  collect 269920 x12 quest 95569.1 @74.09,78.90 map 2482 live
-  tip Gather seeds from the flowers while you search for owl eggs.
+  collect 260176 x10 quest 95568.1
+  collect 269920 x12 quest 95569.1
+  tip Take seeds and eggs together. Stay clear of Celastrus and Sunderbark on patrol. Avoid Morqhan Arkanev.
 
 step Ketharas
   turnin 95568
@@ -94,19 +242,44 @@ step Ketharas
   accept 93759
   accept 93747
 
-step Venison and tubers near Ketharas
-  collect 251641 x2 quest 93759.1
-  collect 267289 x6 quest 93759.2 @73.66,79.42 map 2482 live
+step The bears near the tubers
+  when level<56
+  when onquest 93759
+  zone Mount Hyjal
+  kill 244530 x4 @72.24,76.05 live
+  tip Collect tubers on the way north. Stay outside the patrol route of Sunderbark.
+
+step Tubers in the clearing and venison for Ketharas
+  when !complete 93759
+  when onquest 93759
+  zone Mount Hyjal
+  collect 267289 x6 quest 93759.2 @71.52,72.96 map 2482 live
+  collect 251641 x2 quest 93759.1 npc 248041 @71.83,73.48 map 2482 live
+  tip Take ordinary Hyjal Stags. Ignore the higher level predatory stags.
 
 step Ketharas
   turnin 93759
   accept 95611
 
+step The trail down to the ballista
+  when level<56
+  when onquest 93747
+  zone Mount Hyjal
+  kill 248042 x4 @67.58,77.63 live
+  tip Head west from Ketharas and keep the ruins in sight. Let the elite ancient pass before you move on.
+
+step The first wreck beside the road
+  when level<56
+  when onquest 93747
+  zone Mount Hyjal
+  kill 261914 x4 @64.36,80.54 live
+  tip Clear the birds near the broken machines. Use the seeds at each wreck.
+
 step The old battlefield and the shrine
-  use 269944 quest 93747.1 @66.3,79.2 live -- Plant seeds beside the ruined ballista.
-  use 269944 quest 93747.2 @62.9,82.9 live -- Plant seeds beside the ruined catapult.
-  use 269944 quest 93747.3 @66.1,83.5 live -- Plant seeds beside the ruined flying machine.
-  use 269998 quest 95611.1 @66.76,83.51 live -- Bury the remains at the shrine.
+  use 269944 quest 93747.1 @66.3,79.2 map 2482 live -- Plant seeds beside the ruined ballista.
+  use 269944 quest 93747.2 @62.9,82.9 map 2482 live -- Plant seeds beside the ruined catapult.
+  use 269944 quest 93747.3 @66.1,83.5 map 2482 live -- Plant seeds beside the ruined flying machine.
+  use 269998 quest 95611.1 @66.76,83.51 map 2482 live -- Bury the remains at the shrine.
 
 step Ketharas
   turnin 93747
@@ -114,17 +287,31 @@ step Ketharas
   accept 90487
 
 step The foothills flight master
-  getfp "Tainted Foothills" @55.00,82.77 map 2482 live
+  getfp "Tainted Foothills"
 
 step Hyacinth and Fraxinus
   accept 91754
   accept 91755
   turnin 90487
 
+step The hill on the way to the workshop
+  when level<56
+  when onquest 91755
+  zone Mount Hyjal
+  kill 248042 x4 @59.36,80.13 live
+  tip Take the path north. Loot leaves from the shrubbery as you go.
+
+step The path to Kaylaena
+  when level<56
+  when onquest 91754
+  zone Mount Hyjal
+  kill 261914 x3 @58.74,75.21 live
+  tip Watch for Sunderbark near the paths. Save the main shrubbery hunt for the workshop.
+
 step Leaves and soil on the workshop road
   along until shrubs
-  collect 247892 x12 quest 91755.1 -- Take leaves from any shrubs you fight. Save the main hunt for Kaylaena.
-  collect 247889 x6 quest 91754.1 @56.26,82.18 map 2482 live
+  collect 247892 x12 quest 91755.1 npc 248395 @60.89,70.26 map 2482 live -- Take leaves from any shrubs you fight. Save the main hunt for Kaylaena.
+  collect 247889 x6 quest 91754.1 @56.83,87.25 map 2482 live
 
 step The workshop
   turnin 96796
@@ -133,21 +320,21 @@ step The workshop
 
 step Tainted shrubbery
   label shrubs
-  kill 248395 x15 quest 92594.1
-  collect 247892 x12 quest 91755.1
+  kill 248395 x15 quest 92594.1 @60.89,70.26 map 2482 live
+  collect 247892 x12 quest 91755.1 npc 248395 @60.89,70.26 map 2482 live
   tip Keep the leaves from the shrubs you clear for the workshop.
 
 step The workshop
   turnin 92594
 
 step Soil near the ancient
-  collect 247889 x6 quest 91754.1 @56.26,82.18 live
+  collect 247889 x6 quest 91754.1 @56.26,82.18 map 2482 live
 
 step Hyacinth's poultice
   turnin 91754
   turnin 91755
   accept 91770
-  use 247963 quest 91770.1 @53.33,84.26 live -- Apply the poultice to Fraxinus.
+  use 247963 quest 91770.1 @53.33,84.26 map 2482 live -- Apply the poultice to Fraxinus.
   turnin 91770
 
 step Fraxinus if you still have Ketharas's message
@@ -162,7 +349,7 @@ step The crow’s notes before leaving for the cage
   accept 95317
 
 step Notes from the acolytes
-  along until crow
+  along until notes
   collect 274396 x12 quest 95317.1
 
 step Felflick's cage
@@ -171,92 +358,88 @@ step Felflick's cage
 
 step Ashen Reign camp
   kill 260422 x12 quest 95318.1
-  tip Take any experiment notes the acolytes drop.
+  tip Loot their notes as you go. Watch for Overseer Myoleth. Stay on the south side of camp and leave the three named warlocks and Brashann for later.
 
 step Felflick
   turnin 95318
   accept 95319
 
+step Check the notes after the acolytes
+  label notes
+  when onquest 95317
+  when !complete 95317
+  zone Mount Hyjal
+  kill 260422 x4 @49.32,69.52 live either
+  collect 274396 x12 anywhere either
+  tip Take up to four more acolytes on the way south. Stop when you have twelve notes.
+
 step Crystals above the slime pools
-  collect 274412 x8 quest 95319.1 @47.21,74.04 map 2482 live
-  collect 268990 quest 95319.2 @48.07,82.64 map 2482 live
+  collect 274412 x8 quest 95319.1
+  collect 268990 quest 95319.2
 
-step The crow near the pristine crystal
-  when onquest 95317
-  skipto backtocage when !complete 95317
-  turnin 95317
-  accept 96262
-
-step Pinecones before returning to Felflick
-  when onquest 96262
-  collect 273304 x10 quest 96262.1 @48.15,87.99 map 2482 live
-  turnin 96262
-
-step Felflick
-  label backtocage
-  turnin 95319
-  accept 95379
-  accept 95378
-
-step The three warlocks
-  collect 273291 quest 95378.1
-  collect 273292 quest 95378.2
-  collect 273290 quest 95378.3
-  tip Clear a place to retreat before pulling each warlock.
-
-step Brashann Grimdark
-  use 274414 quest 95379.1 @47.17,69.85 live -- Weaken Brashann with the crystal, then defeat him.
-  kill 260440 quest 95379.1
-
-step Felflick's cage
-  turnin 95378
-  turnin 95379
-  accept 96435
-
-step Return with any finished notes
-  label crow
+step The notes for the Curious Crow
   when complete 95317
+  zone Mount Hyjal
   turnin 95317
-
-step Notes still missing
-  when onquest 95317
-  abandon 95317 -- Leave the camp once the other work is complete.
-
-step Pinecones for the Curious Crow
-  when turnedin 95317
-  when !turnedin 96262
   accept 96262
+
+step The first pinecones by the treeline
+  when level<56
+  when onquest 96262
+  zone Mount Hyjal
+  kill 244530 x3 @48.70,87.08 live
+  tip Take pinecones from the ground under the trees. Ignore the elite ancient.
 
 step Pinecones under the healthy trees
+  when !complete 96262
   when onquest 96262
-  collect 273304 x10 quest 96262.1 @48.15,87.99 map 2482 live
+  zone Mount Hyjal
+  collect 273304 x10 quest 96262.1 @48.23,87.95 map 2482 live
 
-step Back to the Curious Crow
-  when onquest 96262
+step The pinecones for the crow
+  when complete 96262
+  zone Mount Hyjal
   turnin 96262
 
-step The bone pile
-  interact 652449 quest 96435
-  turnin 96435
+step Leave any missing notes
+  when onquest 95317
+  when !complete 95317
+  abandon 95317 -- Finish the crystal order and move on. Skip the slime follow-up.
+
+step The crystals at Felflick’s cage
+  when complete 95319
+  zone Mount Hyjal
+  turnin 95319
+  tip Leave the level 58 warlocks for your next visit. Follow the path west toward the burrow.
+
+step Velician on the road west
+  when level>=55
+  when !turnedin 96321
+  when !onquest 96321
+  zone Mount Hyjal
+  accept 96321
+  tip Hold the message for the Curious Crow on your return to the camp.
 
 step Brerufa outside Barkskin Burrow
   accept 93952
 
 step Den guardians around Fenwick's tree
   along until den
-  kill 252063 x9 quest 93952.1
+  kill 252063 x9 quest 93952.1 @25.60,74.40 map 2482 live
 
 step Fenwick in the tree
+  when onquest 92094
   turnin 92094 "Rocket Gnomes" npc 249549 @25.31,75.87 map 2482 live
   accept 92702
-  collect 274617 quest 92702.1 @24.75,77.69 map 2482 live
+  collect 274617 quest 92702.1
   turnin 92702
   accept 92064
-  kill 254501 quest 92064.1 -- Break the branch holding the parachute.
+  kill 254501 quest 92064.1 @25.27,76.31 map 2482 live -- Target the branch above Fenwick and attack it to free his parachute.
   turnin 92064
   accept 96559
 
 step Fenwick's survival pack
+  when onquest 96559
   turnin 96559
   accept 93383
   complete 93383 @25.66,74.26 live -- Wait for the safety countdown before opening the pack.
@@ -264,7 +447,7 @@ step Fenwick's survival pack
 
 step The last guardians on the way back to Brerufa
   label den
-  kill 252063 x9 quest 93952.1
+  kill 252063 x9 quest 93952.1 @25.60,74.40 map 2482 live
   tip Split off guardians in the valley. Some travel with spellcasters.
   turnin 93952
   accept 92111
@@ -274,7 +457,8 @@ step Osi Mistpaw
   accept 93831
 
 step The berry bushes
-  collect 262818 x30 quest 93831.1 @22.03,72.99 live
+  collect 262818 x30 quest 93831.1 @22.03,72.99 map 2482 live
+  tip Look for berry bushes going north outside the burrow. Avoid Death Wailer on patrol.
 
 step Osi and the elders
   turnin 93831
@@ -283,397 +467,3 @@ step Osi and the elders
   talk 256627 quest 91697.2
   turnin 91697
   accept 93826
-
-step The chieftain's staff
-  accept 95107 "Deeproar Down" optional npc 256627 @21.77,78.98 map 2482 live
-
-step The stone sentries
-  accept 93832 "Shatter the Stonewatchers" optional npc 256627 @21.77,78.98 map 2482 live
-
-step Suma Mossmane
-  accept 93825
-
-step Moonveil moss
-  along until moonveil
-  collect 262802 x12 quest 93825.1 @22.05,73.11 map 2482 live -- Check tree trunks while crossing the valley.
-
-step Thobon and the veteran on the way to Sefira
-  accept 93827
-  accept 92100
-  accept 92449
-
-step The unmarked grave
-  when onquest 92449
-  accept 90702 object 651262
-
-step Soldiers and raveners around the grave
-  along until soldiers
-  kill 249247 x3 quest 92449.1
-  kill 249228 x12 quest 92449.2
-  collect 273642 quest 90702.1 optional
-
-step The ruined Alliance base
-  when onquest 93832
-  kill 249237 x6 quest 93832.1 @22.89,46.00 map 2482 live
-
-step The fallen soldiers
-  label soldiers
-  kill 249247 x3 quest 92449.1
-  kill 249228 x12 quest 92449.2
-  tip Loot the Fleshflay Raveners as you go. They can drop the lost ring.
-
-step A recovered ring
-  when onquest 90702
-  when has 273642
-  collect 273642 quest 90702.1
-  turnin 90702
-
-step A missing ring
-  when onquest 90702
-  abandon 90702 -- Move on once the fallen soldiers are cleared.
-
-step The outpost
-  turnin 92449
-  accept 90750
-  talk 251320 quest 90750.1
-  turnin 90750
-  accept 95218
-  turnin 95218
-
-step Belle's ring
-  when turnedin 90702
-  accept 94832
-  turnin 94832
-  accept 96077
-
-step Blunderflame and the scabbard west of Elderwild
-  accept 95027
-  turnin 92100 object 654121
-  accept 96550 object 654121
-  use 274795 quest 96550.1 @9.07,46.69 live -- Call the veteran and hear his account at the overlook.
-  turnin 96550
-
-step Shalla'kal's missing kittens
-  accept 93615
-  tip Find Solstice on the plateau and Whisperfur near the den. Brie is farther north by Johun.
-
-step Owl nests on the way to the den
-  along until feathers
-  collect 253341 x9 quest 95027.1
-
-step Harpy amulets
-  along until wormwing
-  collect 263028 x16 quest 93827.1
-
-step Solstice
-  talk 255685 quest 93615.1
-
-step Lisbael on the plateau
-  accept 96145
-
-step Corrupted growth in the trees
-  accept 96296 object 651409
-  interact 651409 quest 96296.1 -- Remove the smoking growths from trunks and fallen trees.
-
-step The Shrine of Aviana
-  turnin 96145
-  turnin 96296
-  accept 92147
-  accept 96252
-  accept 91883
-
-step Wormwing nests
-  label wormwing
-  collect 263028 x16 quest 93827.1
-  collect 268997 x18 quest 92147.1
-  collect 273164 x8 quest 96252.1 @52.94,60.51 map 2482 live
-  collect 268998 quest 91883.1
-  tip Zarrat stalks the plateau in stealth. Look for her while collecting the feathers and bangles.
-
-step The Shrine of Aviana
-  turnin 92147
-  turnin 96252
-  turnin 91883
-
-step The moss clearings
-  label moonveil
-  collect 262802 x12 quest 93825.1 @36.42,66.79 map 2482 live
-
-step Owl nests and the Deadwood camps
-  label feathers
-  collect 253341 x9 quest 95027.1
-  tip Look for nests in the short trees near the camps.
-  kill 252116 x8 quest 93826.1
-  kill 252096 x8 quest 93826.2
-  kill 259875 quest 95107.1 optional @29.22,62.18 map 2482 live -- Only if you can pull the chief away from the guards.
-  collect 268507 quest 95107.2 optional @29.22,62.18 map 2482 live
-
-step Whisperfur
-  talk 255771 quest 93615.2
-
-step The captive family
-  accept 91698
-  collect 272936 quest 91698.1
-  turnin 91698
-  accept 91696
-
-step The rescued matriarch
-  when onquest 91696
-  task "Stay with the Barkskin Matriarch on the way out of the den."
-  turnin 91696
-
-step The elder and the sentries
-  when onquest 93832
-  turnin 93832 "Shatter the Stonewatchers" npc 256627 @21.77,78.98 map 2482 live
-
-step Return to Barkskin Burrow
-  turnin 93826
-
-step Elder Pinespeaker's staff
-  when onquest 95107
-  when has 268507
-  turnin 95107 "Deeproar Down" npc 256650 @21.77,79.37 map 2482 live
-
-step The occupied den
-  when onquest 95107
-  abandon 95107 "Deeproar Down" -- Leave if the chief and his guards cannot be separated.
-
-step Suma at the burrow
-  turnin 93825
-
-step Thobon and the road to Elderwild
-  turnin 93827
-  turnin 95027
-
-step Galvinquam by the trail
-  accept 96979
-
-step Water at the bridge
-  use 275991 quest 96979.1 @41.46,44.99 live -- Fill the gourd at the bridge above the falls.
-
-step Brie
-  talk 255773 quest 93615.3
-
-step Johun's camp
-  accept 92015
-  complete 92015 @43.56,36.68 live -- Stand on the traps behind the crates to scatter six skunks.
-  turnin 92015
-  accept 92014
-
-step Rustleaf foxes
-  collect 274586 x9 quest 92014.1
-
-step Johun's supply order
-  turnin 92014
-  accept 96992
-
-step The burned buildings
-  collect 276087 x30 quest 96992.1 @34.37,48.18 map 2482 live
-  collect 276088 x6 quest 96992.2 @33.79,48.31 map 2482 live
-
-step Shalla'kal by the burned buildings
-  when onquest 96992
-  when onquest 93615
-  turnin 93615
-
-step Galvinquam's delivery
-  turnin 96979
-  accept 96991
-
-step The supplies for Johun
-  turnin 96992
-
-step Johun's report from Dae'gun
-  when !turnedin 96991
-  accept 92593
-
-step The west side of Dae'gun
-  when !turnedin 96991
-  accept 92960
-  accept 95793
-  accept 96959
-  tip Stay outside the main camp until you have both quests for the hounds. Avoid the elite doomguards and Legion Hulks.
-
-step Summit of Eternity
-  kill 249229 x12 quest 95793.1 optional -- Take easy pulls on the road. Finish in the ruins after the delivery.
-  turnin 96991
-  accept 93197
-
-step Summit flight master
-  when !turnedin 93197
-  when !taxi "Summit of Eternity"
-  goto 68.64,44.11 "Summit flight master" live
-  getfp "Summit of Eternity"
-
-step The flight to Everlook
-  fly "Everlook"
-
-step Sebelia's message for Innkeeper Vizzie
-  zone Winterspring
-  turnin 93197
-  accept 93406
-
-step The missing mail
-  collect 258323 x4 quest 93406
-
-step Innkeeper Vizzie
-  turnin 93406
-  accept 93269
-  tip Leave Nami’s timed delivery until you return from Starfall.
-
-step Lake Kel’Theril on the way back to the springs
-  label relics
-  zone Winterspring
-  when onquest 5245
-  use 12891 quest 5245.1 @55.14,42.98 -- Dig up the first relic fragment.
-  use 12891 quest 5245.3 @53.31,43.44 -- Dig up the third fragment.
-  use 12891 quest 5245.4 @52.42,41.50 -- Dig up the fourth fragment.
-  use 12891 quest 5245.2 @50.88,41.71 -- Dig up the second fragment.
-
-step Winterfall runners on the way back to Donova
-  when onquest 5087
-  collect 12829 quest 5087.1
-  turnin 5087
-
-step Donova at the hot springs
-  when onquest 4842
-  turnin 4842
-
-step Salfa at the tunnel
-  when onquest 8464
-  turnin 8464
-
-step Jaron at Starfall
-  when onquest 4864
-  turnin 4864 only Alliance
-
-step The Everlook reports before leaving Winterspring
-  when !turnedin 92008
-  accept 6028 only Alliance
-  accept 6030 only Alliance
-
-step Nami's crate for the workshop
-  skipto desertflight when !done pick-gorge
-  turnin 92008
-  accept 92009
-  tip Take the crate last. Fly immediately and avoid combat until you deliver it. If it expires, abandon Crate Expectations and choose Skip.
-
-step The direct flight to the foothills
-  goto 62.33,36.64 "Everlook flight master" era
-  fly "Tainted Foothills"
-
-step The crate at Kaylaena's workshop
-  zone Mount Hyjal
-  when onquest 92009
-  complete 92009 @60.65,61.62 live -- Speak to Kaylaena Springwhisper to deliver the crate before it expires.
-  turnin 92009
-
-step Parts from the old base
-  when turnedin 92009
-  accept 92011
-
-step The flight above the foothills
-  skipto latejohun when !onquest 92593
-  skipto latejohun when !onquest 96959
-  zone Mount Hyjal
-  when taxi "Summit of Eternity"
-  goto 55.10,82.55 "Bluebell at the Tainted Foothills" live
-  fly "Summit of Eternity"
-
-# Before the route changed, Johun and the western camp came after the
-# crate. Keep those pickups here for players already on the delivery.
-step Johun's report if you came straight from Everlook
-  label latejohun
-  zone Mount Hyjal
-  accept 92593 only Alliance
-
-step The western camp if you missed it on the climb
-  accept 92960 only Alliance
-  accept 95793 only Alliance
-  accept 96959 only Alliance
-
-step Sentinels on the tower road
-  along until tower
-  kill 249229 x12 quest 95793.1
-
-step Salvage as you enter the ruins
-  when onquest 92011
-  along until salvage
-  collect 250775 x5 quest 92011.1 @50.12,37.23 map 2482 live
-  collect 269244 x5 quest 92011.2 @47.60,35.44 map 2482 live
-  collect 269246 x5 quest 92011.3 @48.27,33.40 map 2482 live
-
-step Maerion at the north end of the ruins
-  zone Mount Hyjal
-  tip The summit flight lands east of the ruins near Maerion.
-  accept 97009
-  tip Wait for Doomguard Xarkul to pass before crossing.
-
-step Hounds along the edge of the camp
-  collect 276100 x12 quest 97009.1 npc 249230
-  collect 271220 x6 quest 92960.1 npc 249230
-  tip Pull one hound at a time to the cleared ground. Both drops come from the same hounds.
-
-step Maerion
-  turnin 97009
-
-step Tower and bonfires
-  label tower
-  complete 92593 @53.66,33.48 live -- Scout the Horde tower from the top.
-  interact 656669 quest 96959.2
-  interact 656668 quest 96959.1
-  kill 249229 x12 quest 95793.1
-  tip Pick off sentinels as you circle the tower. Leave the elites alone.
-
-step Finish the salvage as you head west
-  label salvage
-  when onquest 92011
-  collect 250775 x5 quest 92011.1 @50.12,37.23 map 2482 live
-  collect 269244 x5 quest 92011.2 @47.60,35.44 map 2482 live
-  collect 269246 x5 quest 92011.3 @48.27,33.40 map 2482 live
-
-step The western camps
-  turnin 96959
-  turnin 92960
-  turnin 95793
-  turnin 92593
-
-step Shalla'kal on the way back
-  when onquest 93615
-  turnin 93615
-
-step Kaylaena's workshop
-  when onquest 92011
-  turnin 92011
-
-step The workshop demonstration
-  when turnedin 92011
-  accept 92328
-  task "Turn the two gears and connect the battery terminals on both sides."
-  turnin 92328
-
-step Back up from the workshop
-  when turnedin 92011
-  when taxi "Summit of Eternity"
-  goto 55.10,82.55 "Bluebell at the Tainted Foothills" live
-  fly "Summit of Eternity"
-
-step Sebelia at the summit
-  zone Mount Hyjal
-  turnin 93269
-
-step The flight to Tanaris
-  goto 68.64,44.11 "Summit flight master" live
-  fly "Gadgetzan"
-
-step The route past the mountain
-  label desertflight
-  when !done pick-gorge
-  when onquest 92094
-  abandon 92094 "Rocket Gnomes" -- Wennzut's brother is inside Mount Hyjal.
-
-step Everlook flight to Tanaris
-  when !done pick-gorge
-  zone Winterspring
-  goto 62.33,36.64 "Everlook flight master" era
-  fly "Gadgetzan"

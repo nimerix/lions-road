@@ -1,0 +1,265 @@
+guide lions-road/alliance/human-solo/lights-hope
+title The road to Light’s Hope
+folder Lion's Road 3.0 - Alliance solo 1-60
+version 1
+faction Alliance
+levels 57-58
+zone Western Plaguelands
+next lions-road/alliance/human-solo/summit
+
+step The bridge back to the Eastern Plaguelands
+  zone Western Plaguelands
+  goto 69.67,50.24 "The Thondroril bridge" era
+  enter "Eastern Plaguelands"
+
+step The road above the bend
+  when level<57.80
+  when onquest 5542
+  zone Eastern Plaguelands
+  kill 8600 x4 @15.23,59.75 live
+  tip Head east along the southern road. Give the patrol and the dogs near the farm plenty of room.
+
+step The southern fence of Marris Stead
+  when level<57.80
+  when onquest 6185
+  zone Eastern Plaguelands
+  kill 8534 x3 @20.27,60.79 live
+  tip Stay well outside the buildings. Avoid Nathanos and the two dogs.
+
+step The safe approach to Marris Stead
+  when onquest 6185
+  zone Eastern Plaguelands
+  label insignias
+  task "Recover the insignias if the farm is clear" -- Skip to pass the farm.
+  tip Look for a clear route outside the fence. Skip if Nathanos, the dogs or a patrol are close. Do not fight them.
+
+step The SI:7 agents at Marris Stead
+  when done insignias
+  when onquest 6185
+  collect 16001 quest 6185.2 @22.79,63.72 live
+  collect 16002 quest 6185.3 @24.28,63.65 live
+  collect 16003 quest 6185.1 @24.28,68.11 live
+  complete 6185 @22.49,63.58 live -- Approach the farm from outside the buildings to identify the Blightcaller.
+  tip Recover the three insignias while keeping clear of Nathanos and his dogs.
+
+step Leave the blocked farm
+  when onquest 6185
+  when !complete 6185
+  abandon 6185 -- Skip the report if the area is unsafe. There is no need to fight the Blightcaller.
+
+step The trail toward the central crossing
+  when level<57.80
+  when onquest 5542
+  zone Eastern Plaguelands
+  kill 8601 x4 @38.66,57.14 live
+  tip Keep south of the scar. Move around Corin’s Crossing on the outside of the buildings.
+
+step The ordinary plaguehounds on the road
+  when onquest 5542
+  zone Eastern Plaguelands
+  kill 8597 quest 5542.2 @41.73,52.71 live
+  tip Check the middle line in Tirion’s log. Take only the missing ordinary hounds on this stretch. Leave the frenzied ones for the lake.
+
+step The open ground east of the crossing
+  when level<57.80
+  when onquest 5542
+  zone Eastern Plaguelands
+  kill 8601 x4 @44.44,50.43 live
+  tip Pass south of the lake. Stay outside the camps and take the east road to the chapel.
+
+step The chapel flight master
+  zone Eastern Plaguelands
+  getfp "Light's Hope Chapel"
+  tip Keep Everlook as your hearth. Unlock the flight for the return to Chillwind.
+
+step The scrap for the medic at the chapel
+  when onquest 8152
+  zone Eastern Plaguelands
+  turnin 8152 "Rapid Escape" npc 16284 @70.88,48.21 live
+  accept 97986 npc 16284 @70.88,48.21 live
+
+step Gregor’s second message for the Duke
+  when onquest 6030
+  zone Eastern Plaguelands
+  turnin 6030
+
+step Pamela’s message for Uncle Carlin
+  when onquest 5241
+  zone Eastern Plaguelands
+  turnin 5241
+  accept 5211
+
+step Chromie’s letter for Carlin
+  when onquest 5210
+  zone Eastern Plaguelands
+  turnin 5210
+  accept 5181
+
+step The eastern edge of Corin’s Crossing
+  when level<57.80
+  when onquest 5211
+  zone Eastern Plaguelands
+  kill 8525 x4 @53.32,61.84 live
+  tip Return west from the chapel to the outer buildings. Pull the warders away from the ghouls.
+
+step The first ghouls south of the crossing
+  when level<57.80
+  when onquest 5211
+  zone Eastern Plaguelands
+  kill 8531 x5 @52.46,62.48 live
+  tip Talk to each spirit as soon as it appears. A kill alone does not free it.
+
+step The spirits on the lower road
+  when !complete 5211
+  when onquest 5211
+  zone Eastern Plaguelands
+  talk 11064 quest 5211.1
+  tip Take gibbering ghouls outside the houses and talk to each spirit before it fades. Move north to the next group if the road is empty.
+
+step The approach to the shattered sword
+  when level<57.80
+  when onquest 5181
+  zone Eastern Plaguelands
+  kill 8526 x4 @51.33,57.25 live
+  tip Take the southwest path around the town. Pull the casters behind cover.
+
+step The sword on the edge of the scar
+  when !complete 5181
+  when onquest 5181
+  zone Eastern Plaguelands
+  collect 12957 quest 5181.2 @46.83,55.46 live
+  tip Approach from the east. Avoid the center of the scar and turn north for the lake.
+
+step The south shore of Blackwood Lake
+  when level<57.80
+  when onquest 5181
+  zone Eastern Plaguelands
+  kill 8601 x4 @43.44,45.06 live
+  tip Work north along the west bank. Leave room to get back out of the water.
+
+step Horgus’s skull in Blackwood Lake
+  when !complete 5181
+  when onquest 5181
+  zone Eastern Plaguelands
+  collect 12956 quest 5181.1 @44.31,41.16 live
+  tip Clear the elementals on the nearest shore. Swim down for the skull only after checking the water above it.
+
+step The medic at the Argent field camp
+  when onquest 97986
+  zone Eastern Plaguelands
+  turnin 97986 npc 2614 @40.60,35.40 live
+  accept 98109 npc 2614 @40.60,35.40 live
+
+step The frenzied hounds north of the lake
+  when !complete 5542
+  when onquest 5542
+  zone Eastern Plaguelands
+  kill 8598 x5 quest 5542.3 @45.40,35.04 live
+  tip Stay on the south side of the northern road. Finish the last five for Tirion. Leave the northern ruins and the trolls for later.
+
+step The road from the lake toward the chapel
+  when level<57.80
+  when complete 5542
+  zone Eastern Plaguelands
+  kill 8605 x4 @50.98,39.87 live
+  tip Move south of the tower and follow the open ground back east. Keep off the road if a patrol is passing.
+
+step The sword and skull for Carlin
+  when complete 5181
+  zone Eastern Plaguelands
+  turnin 5181
+
+step The freed spirits for Carlin
+  when complete 5211
+  zone Eastern Plaguelands
+  turnin 5211
+
+step Alen’s two errands for the return trip
+  zone Eastern Plaguelands
+  accept 5281
+  accept 6021
+  tip Keep both in your log for the trip back through the Undercroft. Leave your hearth in Everlook.
+
+step Light’s Hope to Chillwind
+  zone Eastern Plaguelands
+  goto 81.52,59.23 "Light's Hope Chapel flight master" era
+  fly "Chillwind Camp"
+
+step Arbington’s fragments
+  when complete 5537
+  zone Western Plaguelands
+  turnin 5537
+  tip Stop with the fragments. You do not need to pay for the Scholomance key.
+
+step The last cauldron report
+  when onquest 5226
+  zone Western Plaguelands
+  turnin 5226
+
+step Ashlam’s reward for the four farms
+  when turnedin 5226
+  when !turnedin 5237
+  zone Western Plaguelands
+  accept 5237
+  turnin 5237
+
+step Flint’s report if the farm was clear
+  when complete 6185
+  zone Western Plaguelands
+  turnin 6185
+  accept 6186
+
+step The flight to Stormwind for Bolvar
+  when onquest 6186
+  zone Western Plaguelands
+  goto 42.95,84.95 "Chillwind Camp flight master" era
+  fly "Stormwind"
+
+step Bolvar at Stormwind Keep
+  when onquest 6186
+  zone Stormwind City
+  turnin 6186
+  tip Leave the group assignment at the keep.
+
+step Everlook from Stormwind
+  when zone "Stormwind City"
+  when bound "Everlook"
+  when has 6948
+  when !cooldown item 6948
+  zone Stormwind City
+  hearth "Everlook"
+
+step Everlook directly from Chillwind
+  when zone "Western Plaguelands"
+  when bound "Everlook"
+  when has 6948
+  when !cooldown item 6948
+  zone Western Plaguelands
+  hearth "Everlook"
+
+step Stormwind to the Ratchet ship
+  when zone "Stormwind City"
+  zone Stormwind City
+  goto 66.30,62.67 "Stormwind flight master" era
+  fly "Booty Bay"
+
+step Chillwind to the Ratchet ship
+  when zone "Western Plaguelands"
+  zone Western Plaguelands
+  goto 42.95,84.95 "Chillwind Camp flight master" era
+  fly "Booty Bay"
+
+step The east pier at Booty Bay
+  when zone "Stranglethorn Vale"
+  when !zone "The Barrens"
+  zone Stranglethorn Vale
+  goto 25.67,73.08 "Boat to Ratchet" era
+  note "Board the Ratchet boat. Stay aboard until it docks in Kalimdor."
+  enter "The Barrens"
+  goto 63.80,38.75 "Ratchet wharf" map 1413 era
+
+step Ratchet to Everlook if the hearth is cooling
+  when zone "The Barrens"
+  zone The Barrens
+  goto 63.12,37.11 "Ratchet flight master" era
+  fly "Everlook"

@@ -1,187 +1,396 @@
 guide lions-road/alliance/human-solo/winterspring
-title Starfall and Winterfall Village
-levels 53-56
-zone Winterspring
+title The western dens and Timbermaw Hold
+levels 54-56
+zone Western Plaguelands
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 7
+version 8
 next lions-road/alliance/human-solo/hyjal
 
-step Donova at the hot springs
-  when !onquest 4842
-  when !turnedin 4842
-  turnin 980
-  accept 4842
+step Chillwind to the westbound ship
+  zone Western Plaguelands
+  goto 42.95,84.95 "Chillwind Camp flight master" era
+  fly "Menethil Harbor"
 
-step The missing parachutist
-  accept 92094
-  tip Wennzut is south of the hot springs. You will find his brother on the mountain.
+step The ship at Menethil Harbor
+  zone Wetlands
+  goto 4.49,56.66 "Auberdine ship" era
+  note "Stay aboard at Southshore. Get off at Auberdine."
+  enter "Darkshore"
 
-# A carried hunt from Felwood must not advance the route past Wennzut.
-# Retain the original camp, cauldron and fur steps for older saves.
-step Earlier arrivals in Winterspring
-  when !turnedin 6603
-  when !onquest 5082
-  getfp "Everlook"
-  accept 6603
-  accept 6604
-  accept 3783 only Alliance
-  tip Pick these up here if you reached Winterspring before the new Everlook stop.
+step The flight from Auberdine to Rut’theran Village
+  when taxi "Rut'theran Village"
+  zone Darkshore
+  goto 36.40,45.62 "Auberdine flight master" era
+  fly "Rut'theran Village"
 
-step Donova's Winterfall report
-  when onquest 6603
-  turnin 6603
+step The north pier at Auberdine
+  when !taxi "Rut'theran Village"
+  zone Darkshore
+  goto 33.31,39.82 "Rut’theran Village ship" era
+  note "This ship crosses to Teldrassil."
+  enter "Teldrassil"
 
-step The western camp assignment
-  when turnedin 6603
-  when !onquest 5082
-  when !turnedin 5082
-  accept 5082 only Alliance
+step The flight path at the landing
+  zone Teldrassil
+  getfp "Rut'theran Village"
 
-step Western Winterfall camps
+step The portal beside the dock
+  zone Teldrassil
+  goto 55.87,89.34 "Portal above the landing" era
+  enter "Darnassus"
+
+step The herald near the entrance
+  only Alliance
+  when level>=54
+  when !turnedin 1019
+  when !turnedin 1015
+  when !onquest 1019
+  when !onquest 1015
+  when !turnedin 6761
+  when !turnedin 1047
+  when !onquest 1047
+  zone Darnassus
+  accept 1047
+
+step The Arch Druid at the top of the tree
+  only Alliance
+  when onquest 1047
+  zone Darnassus
+  turnin 1047
+  accept 6761
+
+step Rabine’s message from Mathrengyl
+  only Alliance
+  when onquest 6761
+  zone Darnassus
+  turnin 6761
+  accept 6762
+
+step The oaken branch for Mathrengyl
+  only Alliance
+  when onquest 4986
+  zone Darnassus
+  turnin 4986
+  tip Take both reports to the same druid before going back to the portal.
+
+step The village portal behind the bank
+  when zone "Darnassus"
+  zone Darnassus
+  goto 29.13,41.21 "Portal behind the bank to Rut’theran Village" era
+  enter "Teldrassil"
+
+step Erelas beside the flight master
+  only Alliance
+  when turnedin 978
+  when !turnedin 979
+  when !onquest 979
+  zone Teldrassil
+  accept 979
+  tip Save this message for the road south of Everlook. Leave the escort for a group.
+
+step Use the Everlook hearth at the village
+  when zone "Teldrassil"
+  when has 6948
+  when !cooldown item 6948
+  when bound "Everlook"
+  zone Teldrassil
+  hearth "Everlook"
+
+step The village flight to Everlook
+  when zone "Teldrassil"
+  zone Teldrassil
+  goto 58.40,93.93 "Rut'theran Village flight master" era
+  fly "Everlook"
+
+step Felnok’s order in Everlook
+  only Alliance
+  when onquest 4808
+  zone Winterspring
+  turnin 4808
+  accept 4809
+  tip Take the horn order west. Loot the small chimaeras along the way. Stop when the guide leaves the area even if you have fewer than eight horns.
+
+step The trees west of Everlook
+  when level<55.13
   when onquest 5082
-  kill 7442 x8 quest 5082.1 only Alliance
-  kill 7440 x8 quest 5082.2 only Alliance
-  kill 7441 x8 quest 5082.3 only Alliance
-  tip Den watchers also count for Salfa. Pathfinders and totemics count for Donova.
+  zone Winterspring
+  kill 7455 x3 @57.22,37.58 era
+  tip Take the road toward Starfall and stay above Lake Kel’Theril.
 
-step A discarded firewater flask
+step The slope above the lake
+  when level<55.13
+  when onquest 5082
+  zone Winterspring
+  kill 7458 x3 @55.23,33.18 era
+  tip Use the open slopes below Starfall. Avoid the matriarchs east of Everlook.
+
+step The road below Starfall
+  when level<55.13
+  when onquest 5082
+  zone Winterspring
+  kill 7455 x3 @50.88,33.96 era
+  tip Follow the lower path toward the trees. Stay off the ice.
+
+step The first chillwinds near the lake
+  when onquest 4809
+  when !complete 4809
+  when !has 12444 x8
+  zone Winterspring
+  kill 7447 x3 @53.20,37.74 era either
+  collect 12444 x8 anywhere either
+  tip Check the treeline at the west end of the lake. Follow the road west.
+
+step The open ground west of the lake
+  when onquest 4809
+  when !complete 4809
+  when !has 12444 x8
+  zone Winterspring
+  kill 7447 x3 @48.98,40.81 era either
+  collect 12444 x8 anywhere either
+  tip Hunt the small chimaeras as you head southwest.
+
+step Chillwinds above the southern camp
+  when onquest 4809
+  when !complete 4809
+  when !has 12444 x8
+  zone Winterspring
+  kill 7447 x3 @45.77,44.94 era either
+  collect 12444 x8 anywhere either
+  tip Keep moving along the trees. Loot the horns if they drop.
+
+step The edge of the southern Winterfall camp
+  when level<55.13
+  when onquest 5082
+  zone Winterspring
+  kill 7442 x4 @40.85,42.52 era
+  tip Draw the pathfinders out to the road. Look for the den watchers behind them.
+
+step The hollow beside the southern den
+  when level<55.13
+  when onquest 5082
+  zone Winterspring
+  kill 7441 x3 @41.44,42.67 era
+  tip Stay outside the huts. Pick off the totemics before the den watchers.
+
+step Den watchers south of the road
+  only Alliance
+  when level>=54
+  when !complete 5082
+  when onquest 5082
+  zone Winterspring
+  kill 7440 x8 quest 5082.2 @41.60,42.64 era upto 4
+  tip Take four here. The same kills count for Salfa. Check both sides of the huts, then head west.
+
+step The clearing above the hot springs
+  when onquest 4809
+  when !complete 4809
+  when !has 12444 x8
+  zone Winterspring
+  kill 7447 x3 @37.18,44.46 era either
+  collect 12444 x8 anywhere either
+  tip Stay on the road to Donova. Leave the ice thistle cave alone.
+
+step The last chillwinds near the springs
+  when onquest 4809
+  when !complete 4809
+  when !has 12444 x8
+  zone Winterspring
+  kill 7447 x3 @33.80,44.64 era either
+  collect 12444 x8 anywhere either
+  tip Carry any horns you have. Another pass overlaps the shroud order.
+
+step The droplets for Donova
+  only Alliance
+  when complete 5086
+  zone Winterspring
+  turnin 5086
+
+step The discarded flask if it dropped
+  only Alliance
+  when !onquest 5084
+  when !turnedin 5084
+  when has 12771
   when !turnedin 5083
   when !onquest 5083
-  collect 12771 x1 -- Winterfall furbolgs can drop the empty flask.
-  accept 5083 item 12771 only Alliance
+  zone Winterspring
+  accept 5083 item 12771
+  tip No flask means no cauldron visit. Take another look after the second camp.
 
-step Donova's Winterfall hunt
-  when onquest 5082
-  turnin 5082 only Alliance
-
-step Donova's hot springs
+step The flask for Donova
+  only Alliance
   when onquest 5083
-  turnin 5083 only Alliance
+  zone Winterspring
+  turnin 5083
+  accept 5084
 
-step Donova’s errand to the Deadwood cauldron
-  when turnedin 5083
-  when !turnedin 5084
+step The low side of the western camp
+  when level<55.13
+  when onquest 5082
+  zone Winterspring
+  kill 7442 x4 @31.43,36.30 era
+  tip Go north of Donova to the western den. Leave the bears uphill alone.
+
+step Totemics along the huts
+  when level<55.13
+  when onquest 5082
+  zone Winterspring
+  kill 7441 x4 @30.61,35.87 era
+  tip Look for den watchers on the slope toward the tunnel.
+
+step The western den watchers
+  only Alliance
+  when level>=54
+  when !complete 5082
+  when onquest 5082
+  zone Winterspring
+  kill 7440 x8 quest 5082.2 @30.50,36.92 era
+  tip Finish the den watchers here. Work east across the huts if the entrance is busy. Loot any Empty Firewater Flask.
+
+step The flask from the second camp
+  only Alliance
   when !onquest 5084
-  accept 5084 only Alliance
-
-step Felpaw Village
-  when onquest 5084
-  zone Felwood
-  goto 67.93,4.70 "Timbermaw tunnel exit"
-  turnin 5084 only Alliance
-
-step Mystery Goo from the Deadwood cauldron
-  when turnedin 5084
-  when !turnedin 5085
-  when !onquest 5085
-  accept 5085 only Alliance
-
-step Chieftain Bloodmaw
-  when onquest 87346
-  collect 236631 quest 87346.1 only Alliance -- Isolate Chieftain Bloodmaw in the middle of Felpaw Village.
-
-step Gorn One Eye inside Timbermaw Hold
-  when onquest 87346
-  turnin 87346 only Alliance
-
-step A Winterfall totem for Kernda
-  when rep "Timbermaw Hold" Neutral
-  when has 20742
-  accept 8471 item 20742 only Alliance
-
-step The Winterfall totem
-  when onquest 8471
-  turnin 8471 only Alliance
-
-step Donova at Frostfire Hot Springs
-  when onquest 5085
+  when !turnedin 5084
+  when has 12771
+  when !turnedin 5083
+  when !onquest 5083
   zone Winterspring
-  goto 27.96,34.56 "Timbermaw tunnel exit"
-  turnin 5085 only Alliance
+  accept 5083 item 12771
+  tip Only start this if one dropped. Do not wait for a flask.
 
-step Toxic Horrors from Donova
-  when turnedin 5085
-  when !turnedin 5086
-  when !onquest 5086
-  accept 5086 only Alliance
-
-step Irontree Woods
-  when onquest 5086
-  skipto droplets when complete 5086
-  zone Felwood
-  goto 67.93,4.70 "Timbermaw tunnel exit"
-  collect 12822 x3 quest 5086.1 only Alliance
-
-step The tunnel back to the springs
-  when zone "Felwood"
+step Both camps for Donova
+  only Alliance
+  when complete 5082
   zone Winterspring
-  goto 27.96,34.56 "Winterspring exit" era
-  enter "Winterspring"
+  turnin 5082
 
-step Donova at Frostfire Hot Springs
-  label droplets
-  when onquest 5086
+step A late flask for Donova
+  only Alliance
+  when onquest 5083
   zone Winterspring
-  turnin 5086 only Alliance
+  turnin 5083
+  accept 5084
 
-step Winterfall Runners from Donova
+step Donova’s crate order for later
+  only Alliance
   when turnedin 5086
   when !turnedin 5087
   when !onquest 5087
-  accept 5087
-
-step Winterfall runners while you are at the springs
-  when level>=55
-  when onquest 5087
-  collect 12829 quest 5087.1
-  turnin 5087
-  tip The runners are level 57. Pull one away from the others.
-
-step Starfall Village
-  turnin 6604
-  accept 4861
-  turnin 5249
-  accept 5244
-  turnin 5244
-  accept 5245
-
-step The Ice Thistle on the Starfall road
-  when onquest 3783
-  collect 12366 x10 quest 3783.1 npc 7458 only Alliance
-  tip Hunt the yetis between Starfall and Everlook. Save the cave for Umi's second trip.
-
-step Everlook
-  when onquest 3783
-  turnin 3783 only Alliance
-
-step Umi’s next yeti hunt
-  when turnedin 3783
-  when !turnedin 977
-  when !onquest 977
-  accept 977 only Alliance
-
-step Shardtooth maulers west of Everlook
-  when level<55
-  level 55 grind 7443
-  tip Alternate level 54-56 maulers with yetis and raging owlbeasts on the Starfall road. Leave the level 58 patriarchs and furbolgs for 55.
-
-step Ice Thistle Hills
-  collect 12367 x2 quest 977.1 only Alliance
-
-step Salfa’s order at the exit
-  when level>=55
-  when !turnedin 8464
-  when !onquest 8464
   zone Winterspring
-  accept 8464
+  accept 5087
+  tip The runners travel as a group. Leave the crate until you see a safe pull at level 55 or higher.
 
-step Winterfall Village
-  when level>=56
-  kill 7439 x8 quest 8464.1
-  kill 7440 x8 quest 8464.2
-  kill 7438 x8 quest 8464.3
+step The tunnel to Gorn One Eye
+  zone Felwood
+  enter "Felwood"
+  tip Take the tunnel west of the winter camp. Stop at the junction before the southern exit.
 
-step Umi's horns
-  when onquest 977
-  turnin 977 only Alliance
+step A Winterfall totem for Kernda
+  only Alliance
+  when !turnedin 8471
+  when rep "Timbermaw Hold" Neutral
+  when has 20742
+  accept 8471 item 20742
+
+step The Winterfall totem
+  only Alliance
+  when !turnedin 8471
+  when onquest 8471
+  turnin 8471
+
+step Gorn’s order for Felpaw Village
+  only Alliance
+  when turnedin 86798
+  when level>=54
+  when rep "Timbermaw Hold" Neutral
+  when !turnedin 87346
+  when !onquest 87346
+  zone Felwood
+  accept 87346
+  tip Follow the branch south toward Felwood. The chieftain is in the center of Felpaw Village.
+
+step The slope below the tunnel
+  when level<55.13
+  when onquest 87346,5084
+  zone Felwood
+  kill 7158 x4 @61.46,11.15 era
+  tip Pull the shamans out to the path. Avoid the Winterfall patrol.
+
+step The huts near the cauldron
+  when level<55.13
+  when onquest 87346,5084
+  zone Felwood
+  kill 7156 x4 @62.08,7.12 era
+  tip Take the den watchers from the edge of the village.
+
+step The approach to Bloodmaw
+  when level<55.13
+  when onquest 87346
+  zone Felwood
+  kill 7157 x4 @62.67,8.45 era
+  tip Clear the avengers beside the path. Leave room to back out.
+
+step Bloodmaw in Felpaw Village
+  only Alliance
+  when level>=54
+  when !complete 87346
+  when onquest 87346
+  zone Felwood
+  collect 236631 quest 87346.1 npc 9462 @62.66,7.86 map 1448 live
+  tip Chieftain Bloodmaw is level 56. Pull him away from his guards before taking the basher.
+
+step The cauldron on the north side
+  only Alliance
+  when onquest 5084
+  zone Felwood
+  turnin 5084
+  accept 5085
+  tip Use the cauldron again for the return. Save the goo for your next visit to Donova.
+
+step The basher for Gorn
+  only Alliance
+  when complete 87346
+  zone Felwood
+  turnin 87346
+  tip Leave the elite follow-up alone. Return to the fork inside Timbermaw Hold.
+
+step The north fork of Timbermaw Hold
+  when onquest 6762
+  zone Moonglade
+  enter "Moonglade"
+  tip Take the north passage toward Moonglade and keep to the road.
+
+step The Alliance flight path in Moonglade
+  when zone "Moonglade"
+  zone Moonglade
+  getfp "Moonglade"
+  tip Speak to Sindrayl near the southern end of the lake.
+
+step Rabine Saturna at Nighthaven
+  only Alliance
+  when onquest 6762
+  zone Moonglade
+  turnin 6762
+  accept 1124
+  tip Keep the message for Layo at the entrance to Silithus. Go back to Sindrayl south of the lake.
+
+step Moonglade to Everlook
+  when zone "Moonglade"
+  zone Moonglade
+  goto 47.91,67.11 "Moonglade flight master" era
+  fly "Everlook"
+
+step The eastern passage without the Moonglade errand
+  when zone "Felwood"
+  zone Winterspring
+  enter "Winterspring"
+  goto 27.96,34.56 "Winterspring exit" era
+  tip Follow the road east from the tunnel.
+
+step Any complete horn order for Felnok
+  only Alliance
+  when complete 4809
+  zone Winterspring
+  turnin 4809
+  accept 4810
+  tip Keep this for Flame Crest. If horns are missing, keep hunting on the next leg.

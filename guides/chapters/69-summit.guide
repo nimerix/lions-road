@@ -1,0 +1,201 @@
+guide lions-road/alliance/human-solo/summit
+title The Shrine of Aviana
+folder Lion's Road 3.0 - Alliance solo 1-60
+version 1
+faction Alliance
+levels 57-58
+zone Winterspring
+next lions-road/alliance/human-solo/wormwing
+
+step Everlook to the foothills
+  zone Winterspring
+  goto 62.33,36.64 "Everlook flight master" era
+  fly "Tainted Foothills"
+
+step Kaylaena’s order for salvaged parts
+  when turnedin 92009
+  when !turnedin 92011
+  when !onquest 92011
+  zone Mount Hyjal
+  accept 92011
+  tip Save this for the trip through Dae’gun.
+
+step Lisbael on the west side of the plateau
+  when !turnedin 96145
+  when !onquest 96145
+  zone Mount Hyjal
+  accept 96145
+  tip Follow the road northwest. Save the harpies for Phoebe’s orders.
+
+step A smoking growth on the way east
+  when !turnedin 96296
+  when !onquest 96296
+  zone Mount Hyjal
+  accept 96296 object 651409
+
+step The six growths on the road to the shrine
+  when onquest 96296
+  zone Mount Hyjal
+  interact 651409 quest 96296.1 @48.54,56.33 map 2482 live
+  tip Check trunks and fallen trees as you cross the plateau.
+
+step Phoebe at the end of the crossing
+  when onquest 96145
+  zone Mount Hyjal
+  turnin 96145
+
+step The smoking growths for Phoebe
+  when complete 96296
+  zone Mount Hyjal
+  turnin 96296
+
+step Pinfeathers for Phoebe
+  when turnedin 96145
+  when !turnedin 92147
+  when !onquest 92147
+  zone Mount Hyjal
+  accept 92147
+
+step Bangles among the nests
+  when turnedin 96145
+  when !turnedin 96252
+  when !onquest 96252
+  zone Mount Hyjal
+  accept 96252
+
+step The missing spear
+  when turnedin 96145
+  when onquest 92147
+  when !turnedin 92147
+  when !turnedin 91883
+  when !onquest 91883
+  zone Mount Hyjal
+  accept 91883
+  tip Look for Zarrat while you gather feathers. Skip the spear if the ledge is busy.
+
+step Omnuron at the shrine
+  when onquest 92171
+  zone Mount Hyjal
+  turnin 92171
+  accept 92500
+
+step Fledglings on the eastern slope
+  when onquest 92147
+  when !complete 92147
+  when !has 268997 x18
+  zone Mount Hyjal
+  kill 249223 x6 @54.26,59.35 live either
+  collect 268997 x18 anywhere either
+  tip Collect feathers from fledglings and any harpies on your way. Check each nest for the small colored bangles.
+
+step The path above the shrine
+  when level<58.40
+  when onquest 92147
+  when !complete 92147
+  zone Mount Hyjal
+  kill 249222 x3 @53.90,60.26 live
+  tip Pull back toward the shrine if a second harpy comes close.
+
+step The ledge above the nests
+  when onquest 92147
+  when !complete 92147
+  when !has 268997 x18
+  zone Mount Hyjal
+  kill 249223 x6 @53.06,57.30 live either
+  collect 268997 x18 anywhere either
+  tip Move west as you clear the ledge.
+
+step The next group of nests
+  when level<58.40
+  when onquest 92147
+  when !complete 92147
+  zone Mount Hyjal
+  kill 249222 x3 @51.61,56.77 live
+  tip Leave the windwitches in the middle of the pack alone.
+
+step Zarrat in the middle of the nests
+  when onquest 91883
+  when !complete 91883
+  zone Mount Hyjal
+  collect 268998 quest 91883.1 npc 260826 @48.52,57.03 map 2482 live optional
+  tip Take her alone if she shows up. Keep moving if she is down.
+
+step The jewel for Ketharas
+  when onquest 92500
+  zone Mount Hyjal
+  collect 272974 quest 92500.1 @47.75,59.53 map 2482 live
+
+step Bangles around the jewel
+  when onquest 96252
+  when !complete 96252
+  zone Mount Hyjal
+  collect 273164 x8 quest 96252.1 @47.93,58.75 map 2482 live optional
+  tip Check the nests once. Leave the bangles if the nests are empty.
+
+step Fledglings along the lower edge
+  when onquest 92147
+  when !complete 92147
+  when !has 268997 x18
+  zone Mount Hyjal
+  kill 249223 x5 @49.54,58.22 live either
+  collect 268997 x18 anywhere either
+  tip Work back toward the shrine.
+
+step The gap below the ledge
+  when level<58.40
+  when onquest 92147
+  when !complete 92147
+  zone Mount Hyjal
+  kill 249222 x3 @51.64,60.82 live
+  tip Use the cleared ledge to separate the ambushers.
+
+step The last nests before the shrine
+  when onquest 92147
+  when !complete 92147
+  when !has 268997 x18
+  zone Mount Hyjal
+  kill 249223 x5 @53.23,61.98 live either
+  collect 268997 x18 anywhere either
+  tip Turn in what you have after this pass. No second circuit.
+
+step The feathers for Phoebe
+  when complete 92147
+  zone Mount Hyjal
+  turnin 92147
+
+step Phoebe’s bangles
+  when complete 96252
+  zone Mount Hyjal
+  turnin 96252
+
+step Return the spear if you found Zarrat
+  when complete 91883
+  zone Mount Hyjal
+  turnin 91883
+
+step Leave any missing feathers
+  when onquest 92147
+  when !complete 92147
+  abandon 92147 -- The climb does not depend on these drops.
+
+step Leave any empty nests
+  when onquest 96252
+  when !complete 96252
+  abandon 96252 -- Do not wait for more bangles.
+
+step Leave the spear behind
+  when onquest 91883
+  when !complete 91883
+  abandon 91883 -- Do not camp her spawn.
+
+step An older order from Thobon
+  when onquest 93827
+  when !complete 93827
+  abandon 93827 -- Skip the extra trip to the burrow.
+
+step The last drop for Marrosis
+  when onquest 92317
+  when !complete 92317
+  zone Mount Hyjal
+  collect 272973 quest 92317.1 npc 249228 @21.56,55.52 map 2482 live
+  tip Only go west if you still need the drop from your first visit. Follow the outskirts and avoid the frostwyrms.

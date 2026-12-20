@@ -1,0 +1,152 @@
+guide lions-road/alliance/human-solo/thondroril
+title Tirion’s riverbank and Pamela’s doll
+folder Lion's Road 3.0 - Alliance solo 1-60
+version 1
+faction Alliance
+levels 54-55
+zone Western Plaguelands
+next lions-road/alliance/human-solo/winterspring
+
+step The Thondroril crossing
+  zone Western Plaguelands
+  goto 69.67,50.24 "Bridge to Eastern Plaguelands" era
+  enter "Eastern Plaguelands"
+  tip Go east past the lake and follow the river north to the bridge. Stay south of Gahrron’s Withering.
+
+step The fallen Skyborne by the river
+  zone Eastern Plaguelands
+  accept 7790 npc 270191 @8.00,55.47 live
+
+step Tirion by the river
+  zone Eastern Plaguelands
+  accept 5542 npc 1855 @5.16,35.57 live
+  accept 5543
+  accept 5544
+  tip Follow the eastern bank north to Tirion's cottage.
+
+step The rocks below the falls
+  when onquest 7790
+  zone Eastern Plaguelands
+  turnin 7790 object 668183 @4.04,32.99 live
+  accept 8152 "Rapid Escape" object 668183 @4.04,32.99 live
+  tip A level 56 plague eater may rise from the water. Move away from the water and take the road south. Save Rapid Escape for Light’s Hope.
+
+step Runts and grubs from the falls to the bridge
+  when onquest 5542
+  when onquest 5544
+  zone Eastern Plaguelands
+  kill 8596 x20 quest 5542.1 @6.33,41.90 live upto 4
+  collect 13853 x15 quest 5544.1 npc 8603 @5.33,37.85 live upto 3
+  tip Follow the eastern bank back to the crossing. Leave the frenzied hounds in the north for later.
+
+step Three hunts on the southern road
+  when onquest 5542
+  when onquest 5543
+  when onquest 5544
+  zone Eastern Plaguelands
+  kill 8596 x20 quest 5542.1 @11.93,54.76 live upto 9
+  kill 8600 x30 quest 5543.1 @12.99,55.78 live upto 6
+  collect 13853 x15 quest 5544.1 npc 8603 @17.82,62.19 live upto 6
+  tip Watch for the Fallen Hero on patrol. Take the road southeast. Hunt plaguebats, grubs and runts together. Keep outside the walls at Marris Stead.
+
+step South of the road to Marris Stead
+  when onquest 5542
+  when onquest 5543
+  when onquest 5544
+  zone Eastern Plaguelands
+  kill 8596 x20 quest 5542.1 @15.36,67.47 live upto 14
+  kill 8600 x30 quest 5543.1 @13.80,68.69 live upto 14
+  collect 13853 x15 quest 5544.1 npc 8603 @19.13,61.85 live upto 10
+  tip Continue south of the crossroads. Only the runts count for the first part of Demon Dogs.
+
+step The approach to Darrowshire
+  when onquest 5543
+  when onquest 5544
+  zone Eastern Plaguelands
+  kill 8600 x30 quest 5543.1 @20.62,72.97 live upto 21
+  collect 13853 x15 quest 5544.1 npc 8603 @20.84,77.17 live upto 13
+  tip Turn east toward Darrowshire. Stay on the open ground south of the road.
+
+step Darrowshire
+  when onquest 5142
+  turnin 5142 only Alliance
+  accept 5149
+
+step The ruined houses
+  when onquest 5149
+  collect 12886 x1
+  collect 12887 x1
+  collect 12888 x1
+  tip A ghost can appear at each piece. Take one house at a time and combine the doll before going back to Pamela.
+  use 12886 quest 5149.1 @32.58,79.56 -- Assemble the three parts of the doll.
+
+step Pamela Redpath
+  when onquest 5149
+  turnin 5149
+  accept 5241
+  accept 5152
+
+step Plaguebats on the west road
+  when !complete 5543
+  when onquest 5543
+  zone Eastern Plaguelands
+  kill 8600 x30 quest 5543.1 @22.41,76.44 live upto 25
+  tip Keep hunting west. There is another group by the next bend.
+
+step The remaining meat for Tirion
+  when onquest 5544
+  when !complete 5544
+  zone Eastern Plaguelands
+  along until riverbank
+  collect 13853 x15 quest 5544.1 npc 8603 @19.13,61.85 live
+  tip Look for grubs on the grass below Marris Stead.
+
+step The last runts south of the crossing
+  when onquest 5542
+  zone Eastern Plaguelands
+  kill 8596 x20 quest 5542.1 @13.19,67.12 live
+  tip Stop at twenty runts. Save the other two kinds of hounds for the trip to Light’s Hope.
+
+step The last plaguebats before the river
+  when !complete 5543
+  when onquest 5543
+  zone Eastern Plaguelands
+  kill 8600 x30 quest 5543.1 @14.73,62.93 live
+  tip Work north toward the bridge as you finish the bats.
+
+step Carrion grubs along the river
+  label riverbank
+  when !complete 5544
+  when onquest 5544
+  zone Eastern Plaguelands
+  collect 13853 x15 quest 5544.1 npc 8603 @5.33,37.85 live
+  tip Finish the meat along the east bank on the way to Tirion.
+
+step The bats for Tirion
+  when complete 5543
+  zone Eastern Plaguelands
+  turnin 5543
+
+step The grubs for Tirion
+  when complete 5544
+  zone Eastern Plaguelands
+  turnin 5544
+  tip Keep Demon Dogs. Leave the northern bank alone and ride south to the crossing.
+
+step The bridge back from Darrowshire
+  zone Western Plaguelands
+  enter "Western Plaguelands"
+  goto 69.67,50.24 "The western bridgehead" era
+  tip Follow the river south and retrace the road past Mulgris.
+
+step Marlene at Sorrow Hill
+  when onquest 5152
+  turnin 5152
+  accept 5153
+  collect 12894 quest 5153.1 @49.65,76.82 live -- Save the ring for Chromie when you return to Andorhal.
+
+step The Writhing Haunt sample for MacDonnell
+  when onquest 5223
+  zone Western Plaguelands
+  turnin 5223
+  tip Leave the last bottle until you return at 56 or higher.

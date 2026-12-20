@@ -1,0 +1,435 @@
+guide lions-road/alliance/human-solo/barkskin
+title Barkskin Burrow and Elderwild
+folder Lion's Road 3.0 - Alliance solo 1-60
+version 1
+faction Alliance
+levels 55-56
+zone Mount Hyjal
+next lions-road/alliance/human-solo/western-post
+
+step Suma’s order for moss
+  when turnedin 91697
+  when !turnedin 93825
+  when !onquest 93825
+  zone Mount Hyjal
+  accept 93825
+
+step Moss on the way to Elderwild
+  when onquest 93825
+  when !complete 93825
+  zone Mount Hyjal
+  along until bark
+  collect 262802 x12 quest 93825.1 @20.04,69.84 map 2482 live
+  tip Check the shaded side of the trees as you go north. There is more near the sheep.
+
+step The path north of the burrow
+  when level<56
+  when onquest 93825
+  zone Mount Hyjal
+  kill 252063 x4 @23.40,68.80 live
+  tip Go up the western edge of the den. Pull the guards away from the casters. Leave Head Scratcher alone.
+
+step The outer Deadwood camp
+  when !complete 93826
+  when onquest 93826
+  zone Mount Hyjal
+  kill 252096 x8 quest 93826.2 upto 4
+  kill 252116 x8 quest 93826.1 upto 4
+  tip Take the casters together on this pass. Stay outside the caves. Come back along the same edge after the sheep.
+
+step The bend above the camp
+  when level<56
+  when onquest 93825
+  zone Mount Hyjal
+  kill 252063 x4 @21.60,64.90 live
+  tip Keep to the western path. Do not cut east into the ruins or approach the high ridge.
+
+step The veteran by the road to Elderwild
+  when level>=55
+  when !turnedin 92100
+  when !onquest 92100
+  zone Mount Hyjal
+  accept 92100
+  tip Approach from the south. Stay west of the raveners. The scabbard lies beyond the sheep.
+
+step Mirt’s missing sheep
+  when level>=55
+  when !turnedin 96674
+  when !onquest 96674
+  zone Mount Hyjal
+  accept 96674
+  tip Follow the village road west to the sheep and the veteran’s scabbard before you come back.
+
+step The order for nest feathers
+  when level>=55
+  when !turnedin 95027
+  when !onquest 95027
+  zone Mount Hyjal
+  accept 95027
+  tip Save this for the trip back south. Look for nests on short trees.
+
+step Moonveil moss above the village
+  label bark
+  when !complete 93825
+  when onquest 93825
+  zone Mount Hyjal
+  collect 262802 x12 quest 93825.1 @14.30,46.50 map 2482 live
+  tip Look around the trunks on both sides of the path west toward the scabbard.
+
+step The scabbard west of Elderwild
+  when onquest 92100
+  turnin 92100 object 654121
+  accept 96550 object 654121
+  use 274795 quest 96550.1 @8.83,46.50 map 2482 live -- Call the veteran and hear his account at the overlook.
+  turnin 96550
+
+step The sheep along the path to the village
+  when !complete 96674
+  when onquest 96674
+  zone Mount Hyjal
+  complete 96674 @15.90,52.65 live -- Lead six sheep back to Mirt.
+  tip Start by the scabbard. Bring the escaped sheep close to Mirt and check the count before you leave.
+
+step The last sheep for Mirt
+  when complete 96674
+  zone Mount Hyjal
+  turnin 96674
+
+step The path past the north gate
+  when level<56
+  when onquest 93826
+  zone Mount Hyjal
+  kill 252063 x4 @24.30,62.80 live
+  tip Stay on the outside of the den and take the guards before the casters.
+
+step The road south to the den
+  when level<56
+  when onquest 93826
+  zone Mount Hyjal
+  kill 252063 x4 @23.20,63.60 live
+  tip Approach the outer huts from the north. Take the lone guards and keep the retreat clear.
+
+step The second pass along the Deadwood huts
+  when !complete 93826
+  when onquest 93826
+  zone Mount Hyjal
+  kill 252116 x8 quest 93826.1
+  kill 252096 x8 quest 93826.2
+  tip Work south past the huts. If one type is missing, take the path east toward the next group. Skip this step if the camp is busy. There is a third pass later.
+
+step The first Deadwood report for the elder
+  when complete 93826
+  zone Mount Hyjal
+  turnin 93826
+
+step The moss for Suma
+  when complete 93825
+  zone Mount Hyjal
+  turnin 93825
+
+step A welcome at Barkskin Burrow
+  when turnedin 92111
+  when rep "Barkskin Burrow" Neutral
+  when !turnedin 94504
+  when !onquest 94504
+  zone Mount Hyjal
+  accept 94504
+  tip Only take this if you are already Neutral. There is no need to build standing here.
+
+step A word with Elder Mistpaw
+  when rep "Barkskin Burrow" Neutral
+  when onquest 94504
+  zone Mount Hyjal
+  turnin 94504
+
+step The trees east of the burrow
+  when level<56
+  when onquest 95027
+  zone Mount Hyjal
+  kill 249474 x3 @24.34,76.68 live
+  tip Take the south path toward the nests, clear of the water.
+
+step The west end of the nesting grounds
+  when level<56
+  when onquest 95027
+  zone Mount Hyjal
+  kill 252063 x4 @30.50,81.30 live
+  tip Check the short trees close to the trail. Look above eye level.
+
+step The south side of the nesting grounds
+  when level<56
+  when onquest 95027
+  zone Mount Hyjal
+  kill 252063 x4 @31.50,82.30 live
+  tip Pull the guards away from the nest trees. Avoid any rare patrols.
+
+step Nests on the road to the crow
+  when !complete 95027
+  when onquest 95027
+  zone Mount Hyjal
+  collect 253341 x9 quest 95027.1 @29.77,79.91 map 2482 live
+  tip Move east from the first nests toward Velician. Look along both edges of the trail for more nests. Keep the feathers for your return to Elderwild.
+
+step The clearing below Velician
+  when level<56
+  when onquest 96321
+  zone Mount Hyjal
+  kill 252063 x3 @33.00,82.90 live
+  tip Pass the ruined stonework. Turn toward the crow at the edge of the woods.
+
+step The south edge of the slime pools
+  when level<56
+  when onquest 96321
+  zone Mount Hyjal
+  kill 244530 x4 @41.66,85.38 live
+  tip Follow the grass below the pools. Leave the slimes alone.
+
+step The glowing staff for the Curious Crow
+  when onquest 96321
+  zone Mount Hyjal
+  turnin 96321
+  accept 96131
+
+step The trees above the road to the foothills
+  when level<56
+  when onquest 96131
+  zone Mount Hyjal
+  kill 244530 x4 @47.47,88.71 live
+  tip Follow the low path to Bluebell’s flight point. Keep the message for Ketharas.
+
+step Bluebell’s flight path before leaving
+  zone Mount Hyjal
+  getfp "Tainted Foothills"
+  tip Make sure you know this flight before taking the shipment in Everlook.
+
+step The flight to Everlook for the workshop
+  zone Mount Hyjal
+  goto 55.10,82.55 "Tainted Foothills flight master" live
+  fly "Everlook"
+
+step Lake Kel’Theril on the way back to the springs
+  zone Winterspring
+  when onquest 5245
+  when !complete 5245
+  tip Clear the shore before each dig. Two spirits can attack at once. Pick up the fragment and move out of range. Recover before using the next spot. Avoid the large elemental patrol.
+  use 12891 quest 5245.1 @55.14,42.98 -- Dig up the first relic fragment.
+  use 12891 quest 5245.3 @53.31,43.44 -- Dig up the third fragment.
+  use 12891 quest 5245.4 @52.42,41.50 -- Dig up the fourth fragment.
+  use 12891 quest 5245.2 @50.88,41.71 -- Dig up the second fragment.
+
+step The last of the mystery goo
+  when onquest 5085
+  zone Winterspring
+  turnin 5085
+  accept 5086
+  tip Keep this order only for an easy trip through the tunnel.
+
+step Donova’s survey of the gorge
+  when complete 4842
+  zone Winterspring
+  turnin 4842
+
+step The runners only if they are already passing
+  when onquest 5087
+  when level>=55
+  when !complete 5087
+  zone Winterspring
+  collect 12829 quest 5087.1 @28.11,35.41 live optional
+  tip Look toward the tunnel. If the level 57 runners are together or out of sight, leave them. Never fight the full patrol.
+
+step A safe crate for Donova
+  when complete 5087
+  zone Winterspring
+  turnin 5087
+
+step Leave a missed patrol
+  when onquest 5087
+  when !complete 5087
+  abandon 5087 -- Do not camp the tunnel for a crate.
+
+step Jaron at Starfall
+  when complete 4864
+  zone Winterspring
+  turnin 4864
+
+step Nami's crate for the workshop
+  when onquest 92008
+  turnin 92008
+  accept 92009
+  tip Take the crate last. Fly immediately and avoid combat until you deliver it. Take the road north out of the foothills. If the crate expires, skip delivery.
+
+step The direct flight to the foothills
+  goto 62.33,36.64 "Everlook flight master" era
+  fly "Tainted Foothills"
+
+step The crate at Kaylaena's workshop
+  zone Mount Hyjal
+  when onquest 92009
+  complete 92009 @60.40,62.04 live -- Speak to Kaylaena Springwhisper to deliver the crate before it expires.
+  turnin 92009
+
+step A spoiled shipment
+  when onquest 92009
+  when !complete 92009
+  abandon 92009 -- Do not make a second flight for an expired crate.
+
+step The road southeast of the workshop
+  when level<56
+  when onquest 96131
+  zone Mount Hyjal
+  kill 248395 x4 @60.14,63.92 live
+  tip Return south on the workshop path. Leave the harpies along the cliff alone.
+
+step The eastern bend below the workshop
+  when level<56
+  when onquest 96131
+  when !turnedin 92009
+  zone Mount Hyjal
+  kill 248395 x4 @63.87,65.83 live
+  tip If the shipment failed, take the east bend and follow the bushes down to the battlefield.
+
+step The path across the old battlefield
+  when level<56
+  when onquest 96131
+  zone Mount Hyjal
+  kill 248042 x4 @64.07,75.83 live
+  tip Follow the edge of the field east. Check for the patrolling ancients.
+
+step The low ground below the old catapult
+  when level<56
+  when onquest 96131
+  zone Mount Hyjal
+  kill 261914 x4 @68.98,79.78 live
+  tip Come around the south edge of the field. Watch for Celastrus before passing the shrine.
+
+step The last clearing west of Ketharas
+  when level<56
+  when onquest 96131
+  zone Mount Hyjal
+  kill 244530 x4 @66.77,78.02 live
+  tip Return to the first camp with the glowing branch.
+
+step The branch for Ketharas
+  when onquest 96131
+  zone Mount Hyjal
+  turnin 96131
+  accept 92612
+  tip Go west to Bluebell at the Tainted Foothills flight point.
+
+step The old field on the way to Bluebell
+  when level<56
+  when onquest 92612
+  when !turnedin 92009
+  zone Mount Hyjal
+  kill 248042 x4 @67.58,77.63 live
+  tip Return west on the lower trail. Step off it if the ancient comes down the hill.
+
+step The last turn before the flight point
+  when level<56
+  when onquest 92612
+  zone Mount Hyjal
+  kill 248395 x4 @56.53,81.32 live
+  tip Take the path to Bluebell above the camp. Leave the road north to the workshop behind.
+
+step The flight to Moonglade
+  when onquest 92612
+  zone Mount Hyjal
+  goto 55.10,82.55 "Tainted Foothills flight master" live
+  fly "Moonglade"
+
+step Dendrite Starblaze at Nighthaven
+  when onquest 92612
+  zone Moonglade
+  turnin 92612
+  accept 96209
+
+step Orokai by the lake
+  when onquest 96209
+  zone Moonglade
+  turnin 96209
+  accept 95006
+
+step The vision at the lake
+  when !complete 95006
+  when onquest 95006
+  zone Moonglade
+  talk 216289 quest 95006.1 @41.08,43.44 live
+  tip Speak to Orokai and stay for the vision. Return to Dendrite when it finishes.
+
+step The vision for Dendrite
+  when complete 95006
+  zone Moonglade
+  turnin 95006
+  accept 93773
+
+step The return to the Tainted Foothills
+  when onquest 93773
+  zone Moonglade
+  goto 47.91,67.11 "Moonglade flight master" era
+  fly "Tainted Foothills"
+
+step The east road from Bluebell
+  when level<56
+  when onquest 93773
+  zone Mount Hyjal
+  kill 248042 x4 @59.09,77.94 live
+  tip Return along the upper side of the road. Pass below the workshop on your way to Ketharas.
+
+step The turn below Sunderbark’s patrol
+  when level<56
+  when onquest 93773
+  when !turnedin 92009
+  zone Mount Hyjal
+  kill 248042 x4 @62.81,77.40 live
+  tip Stay below the hillside and watch the crest before pulling.
+
+step The old shrine on the way back to camp
+  when level<56
+  when onquest 93773
+  zone Mount Hyjal
+  kill 261914 x4 @69.29,82.53 live
+  tip Pull the birds back from the wreck and pass around the south edge.
+
+step The last bears outside camp
+  when level<56
+  when onquest 93773
+  when !turnedin 92009
+  zone Mount Hyjal
+  kill 244525 x3 @72.69,80.43 live
+  tip Clear the path ahead and take the report to Ketharas.
+
+step Dendrite’s pact for Ketharas
+  when onquest 93773
+  zone Mount Hyjal
+  turnin 93773
+  accept 96930
+  tip Return by the lower road, below the old battlefield.
+
+step The message for the Shrine of Aviana
+  when turnedin 93773
+  when !turnedin 92171
+  when !onquest 92171
+  zone Mount Hyjal
+  accept 92171
+  tip Save this until the harpy trip. Go west to the crow first.
+
+step The road from the first camp to the crow
+  when level<56
+  when onquest 96930
+  zone Mount Hyjal
+  kill 248042 x4 @61.91,80.22 live
+  tip Pass below the eastern grove. Keep to the lower side of the track.
+
+step The open ground near the old nest trees
+  when level<56
+  when onquest 96930
+  zone Mount Hyjal
+  kill 244530 x4 @48.70,87.08 live
+  tip Follow the grass above the trees and return to the crow.
+
+step The message for the crow
+  when onquest 96930
+  zone Mount Hyjal
+  turnin 96930
+  accept 96931
+  tip Keep the order for the bridge until you are crossing the mountain.

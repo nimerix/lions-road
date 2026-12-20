@@ -1,176 +1,191 @@
 guide lions-road/alliance/human-solo/silithus
-title Cenarion Hold and the Twilight camps
-levels 56-57
-zone Tanaris
+title Southwind and the desert road
+levels 57-59
+zone Mount Hyjal
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 7
-next lions-road/alliance/human-solo/burning-steppes
+version 8
+next lions-road/alliance/human-solo/twilight-keepers
 
-step Lost Rigger Cove
-  when onquest 4005
-  when has 11169
+step The flight south for Sprinkle
+  when onquest 5163
+  zone Mount Hyjal
+  goto 55.10,82.55 "Tainted Foothills flight master" live
+  fly "Gadgetzan"
+
+step Sprinkle at Gadgetzan
+  when onquest 5163
   zone Tanaris
-  use 11169 quest 4005.1 @70.40,49.90 era
-  collect 11522 quest 4005.1 @70.40,49.90 era
-  tip Aquementas makes the totem when it reaches you inside the stone circle.
+  use 12928 quest 5163.2 @51.09,26.93 live
+  tip Target Sprinkle before using Umi’s yeti.
 
-step The western Tanaris ramp
-  goto 27.08,57.20 "Ramp into Un'Goro Crater"
+step Gadgetzan to the refuge
+  when onquest 5163
+  zone Tanaris
+  goto 50.95,29.33 "Gadgetzan flight master" era
+  fly "Marshal's Refuge"
 
-step Torwa at the foot of the ramp
+step Straight to the refuge without the yeti
+  when !onquest 5163
+  zone Mount Hyjal
+  goto 55.10,82.55 "Tainted Foothills flight master" live
+  fly "Marshal's Refuge"
+
+step Quixxil at the refuge
+  when onquest 5163
   zone Un'Goro Crater
-  enter "Un'Goro Crater"
-  accept 4292
-
-step A scale from the last crater circuit
-  when !onquest 4301
-  when !turnedin 4301
-  when !turnedin 87494
-  when has 280459
-  accept 87494 item 280459
-  turnin 87494
-
-step Torwa's last hunt
-  accept 4301
-  use 11568 @71.64,75.96 map 1449 era -- Open Torwa's pouch for the meat and pheromone mixture.
-
-step The stone above the eastern pylon
-  goto 79.65,49.83 "Lar'korwi's stone" era
-  task "Set the Preserved Threshadon Meat on the flat stone, then use the Preserved Pheromone Mixture on it."
-  collect 11510 quest 4292.1
-
-step Fungal Rock beyond the eastern pylon
-  collect 11476 quest 4301.1 npc 9622
-  tip Clear your way to the back of the cave. Pull the gorillas away from nearby packs before they can call for help.
-
-step Torwa at the ramp
-  turnin 4292
-  turnin 4301
-
-step A scale from the last hunts
-  when !turnedin 87494
-  when has 280459
-  accept 87494 item 280459
-  turnin 87494
-
-step A journal from Fungal Rock
-  when !turnedin 3884
-  when has 11116
-  accept 3884 item 11116
-
-step Williden on the way through the refuge
-  when onquest 3884
-  turnin 3884
-
-step J.D. Collie and Linken
-  when complete 4005
-  zone Un'Goro Crater
-  turnin 4005
-  accept 3961
-  turnin 3961
+  use 12928 quest 5163.3 @43.70,9.40 live
+  tip Target Quixxil. Keep the mechanical yeti for Umi.
 
 step The pass in the northwest
   zone Un'Goro Crater
-  goto 29.43,22.42 "Pass to Silithus"
+  goto 29.43,22.42 "Pass to Silithus" era
 
-step Cenarion Hold
+step Layo at the edge of the pass
+  when onquest 1124
   zone Silithus
-  goto 83.68,14.26 "Road from the crater"
-  getfp "Cenarion Hold"
+  turnin 1124 npc 13220 @81.87,18.93 era
+  accept 1125 npc 13220 @81.87,18.93 era
+  tip Follow the road southwest toward the ruined village.
+
+step The dunes on the way to Southwind
+  when level<58.75
+  when onquest 1125
+  zone Silithus
+  kill 11738 x4 @71.38,35.52 era
+  tip Keep to the open sand below the mountains.
+
+step The outskirts of Southwind
+  when onquest 1125
+  zone Silithus
+  kill 12178 x8 quest 1125.1 @62.64,50.29 era upto 4
+  kill 12179 x8 quest 1125.2 @62.72,50.85 era upto 4
+  tip Pull one spirit well out of the ruins. Kill the bugs it releases before taking another. Keep an escape route to the north.
+
+step The southern houses
+  when onquest 1125
+  zone Silithus
+  kill 12178 x8 quest 1125.1 @62.65,52.84 era
+  kill 12179 x8 quest 1125.2 @62.73,54.15 era
+  tip Finish both counts outside. Leave the tower alone for now.
+
+step The low ridge back toward the pass
+  when level<58.75
+  when complete 1125
+  zone Silithus
+  kill 11735 x4 @60.43,38.59 era
+  tip Use the open ground north of the village.
+
+step Layo’s report on the spirits
+  when complete 1125
+  zone Silithus
+  turnin 1125 npc 13220 @81.87,18.93 era
+  accept 1126 npc 13220 @81.87,18.93 era
+  tip Bring full health and resources for the tower.
+
+step The road below the pass
+  when level<58.75
+  when onquest 1126
+  zone Silithus
+  kill 11738 x4 @60.95,31.85 era
+  tip Head southwest toward the tower. Avoid the twilight camp north of the road.
+
+step The remains at the top of the tower
+  when onquest 1126
+  zone Silithus
+  collect 17346 quest 1126.1 @60.28,52.97 live
+  tip Clear a way down before opening the remains upstairs. Ambushers appear when you open them. Loot the encrusted object and leave once you have it.
+
+step The encrusted object for Layo
+  when complete 1126
+  zone Silithus
+  turnin 1126 npc 13220 @81.87,18.93 era
+  accept 6844 npc 13220 @81.87,18.93 era
+  tip Save the report for Moonglade. Follow the road to Cenarion Hold.
+
+step Two orders at Cenarion Hold
+  zone Silithus
   accept 8284
-  accept 8280
-  accept 8277
+  accept 8281
+  tip Leave the venom orders behind. Take the northern road around Hive’Ashi and stay out of the tunnels.
 
-step Northern desert patrol
-  along until patrol
-  kill 11740 x15 quest 8280.1 @51.43,31.98 era
-  collect 20373 x8 quest 8277.1 npc 11735 @52.48,29.55 era
-  collect 20376 x8 quest 8277.2 npc 11738 @51.05,30.29 era
+step The sand north of the hold
+  when level<58.75
+  when onquest 8284
+  zone Silithus
+  kill 11740 x4 @54.12,28.07 era
+  tip Follow the road toward the Vale of Crystal.
 
-step The Crystal Vale
-  collect 20378 x8 quest 8284.1
-  tip Hunt strikers, scorpids and skitterers on the way northwest. Loot both stingers and fangs.
+step The western edge of Hive’Ashi
+  when level<58.75
+  when onquest 8284
+  zone Silithus
+  kill 11738 x4 @34.39,20.16 era
+  tip Stay outside the hive and keep moving northwest.
 
-step Finish the patrol on the return from the vale
-  label patrol
-  kill 11740 x15 quest 8280.1 @36.51,15.89 era
-  collect 20373 x8 quest 8277.1 npc 11735 @36.95,16.71 era
-  collect 20376 x8 quest 8277.2 npc 11738 @35.67,18.10 era
-  tip Work southeast toward the hold as you finish each count.
+step Tablet fragments in the Vale of Crystal
+  when onquest 8284
+  zone Silithus
+  collect 20378 x8 quest 8284.1 @21.65,13.25 live
+  tip Look on the ground among the crystals. Skirt the hive when leaving.
 
-step Cenarion Hold
+step Crushers below the crystals
+  when onquest 8281
+  when !complete 8281
+  zone Silithus
+  kill 11741 x20 quest 8281.1 @28.23,27.80 era upto 3
+
+step Crushers on the eastern bend
+  when onquest 8281
+  when !complete 8281
+  zone Silithus
+  kill 11741 x20 quest 8281.1 @34.97,40.42 era upto 7
+
+step Crushers across the middle flats
+  when onquest 8281
+  when !complete 8281
+  zone Silithus
+  kill 11741 x20 quest 8281.1 @44.21,48.19 era upto 10
+
+step The fragments for Larksbane
+  when complete 8284
+  zone Silithus
   turnin 8284
   accept 8285
-  turnin 8280
-  accept 8281
-  turnin 8277
-  accept 8278
 
-step Stingers among the crushers
-  along until pincers
-  collect 20374 x3 quest 8278.2 npc 11736 @51.80,58.42 era
+step Crushers south of the hold
+  when onquest 8281
+  when !complete 8281
+  zone Silithus
+  kill 11741 x20 quest 8281.1 @48.53,58.54 era upto 14
 
-step The southern hunting grounds
-  kill 11741 x20 quest 8281.1 @50.66,59.08 era
-  tip Hunt pincers alongside the crushers. Work south as you go.
+step The middle of the southern flats
+  when onquest 8281
+  when !complete 8281
+  zone Silithus
+  kill 11741 x20 quest 8281.1 @53.67,60.63 era upto 17
 
-step The last pincers
-  label pincers
-  collect 20374 x3 quest 8278.2 npc 11736 @49.65,65.66 era
+step The last crushers before the hermit
+  when onquest 8281
+  when !complete 8281
+  zone Silithus
+  kill 11741 x20 quest 8281.1 @57.78,58.99 era
 
-step Flayers among the rock stalkers
-  along until flayers
-  collect 20375 x3 quest 8278.1 npc 11737 @49.53,66.58 era
-
-step Rock stalkers south of the crushers
-  collect 20377 x3 quest 8278.3 npc 11739 @48.58,67.17 era
-  tip Loot flayers as you go. If you need more of either drop, hunt southwest before heading east to Ortell.
-
-step Last flayer stingers
-  label flayers
-  collect 20375 x3 quest 8278.1 npc 11737 @48.29,69.62 era
-
-step Hermit Ortell's cave
+step Hermit Ortell in the eastern cave
+  when onquest 8285
+  zone Silithus
   turnin 8285
   accept 8279
+  tip Keep encrypted texts from Twilight enemies. Stay above the hive entrances.
 
-step Cenarion Hold
-  turnin 8278
-  accept 8282
+step Flayers on the road back north
+  when level<58.75
+  when onquest 8279
+  zone Silithus
+  kill 11737 x3 @64.17,66.63 era
+  tip Turn northwest along the open flats.
+
+step The twenty crushers for Proudhorn
+  when complete 8281
+  zone Silithus
   turnin 8281
-
-step Stonelash pincers south of the hold
-  when level<57
-  level 57 grind 11736
-  tip The three Twilight Keepers are level 60. The pincers are level 56.
-
-step Twilight Base Camp
-  collect 20396 quest 8279.3
-
-step From the Twilight Post to the Twilight Outpost
-  collect 20394 quest 8279.1
-  collect 20395 quest 8279.2
-
-step Noggle's satchel
-  collect 20379 quest 8282.1
-  tip The satchel is on the ledge. Wait for Deathclasp to move away before looting it.
-
-step Hermit Ortell
-  turnin 8279
-  accept 8287
-
-step The hermit's encrypted texts
-  when has 20404 x10
-  accept 8323
-  collect 20404 x10 quest 8323.1
-  turnin 8323
-
-step Noggle at Cenarion Hold
-  turnin 8282
-
-step Commander Mar'alith
-  turnin 8287
-
-step Ratchet inn
-  hearth "Ratchet"

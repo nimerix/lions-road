@@ -1,0 +1,161 @@
+guide lions-road/alliance/human-solo/flame-crest
+title Broodling essence and the eastern ruins
+folder Lion's Road 3.0 - Alliance solo 1-60
+version 1
+faction Alliance
+levels 54-55
+zone Dustwallow Marsh
+next lions-road/alliance/human-solo/dalsons-tears
+
+step Theramore docks
+  zone Dustwallow Marsh
+  note "Take the ferry across to the Wetlands."
+  goto 71.73,56.66 "Menethil ferry" era r 25
+  enter "Wetlands"
+  goto 4.74,63.76 "Menethil landing" map 1437 era
+
+step The report for Tymor
+  when onquest 3461
+  zone Wetlands
+  goto 9.52,59.66 "Menethil Harbor flight master" era
+  fly "Ironforge"
+
+step Tymor in the Mystic Ward
+  zone Ironforge
+  when onquest 3461
+  turnin 3461
+
+step The southeast flight to Morgan’s Vigil
+  when zone "Ironforge"
+  zone Ironforge
+  goto 55.89,47.87 "Ironforge flight master" era
+  fly "Morgan's Vigil"
+
+step Direct from the harbor without the report
+  when zone "Wetlands"
+  zone Wetlands
+  goto 9.52,59.66 "Menethil Harbor flight master" era
+  fly "Morgan's Vigil"
+
+step The east shoulder of Dreadmaul Rock
+  when level<55
+  when onquest 3701
+  zone Burning Steppes
+  kill 7033 x4 @82.32,53.48 era
+  tip Take the road north of the flight master. Stay outside the caves.
+
+step The rise on the east side of the rock
+  when level<55
+  when onquest 3701
+  zone Burning Steppes
+  kill 7035 x4 @83.10,47.63 era
+  tip Pass the camp on the east. Pull the casters around the rocks.
+
+step The bend toward the ruins
+  when level<55
+  when onquest 3701
+  zone Burning Steppes
+  kill 7034 x4 @82.40,36.47 era
+  tip Turn west before reaching the dragonkin. Stay south of the ridge.
+
+step The path west off the rock
+  when level<55
+  when onquest 3701
+  zone Burning Steppes
+  kill 7034 x3 @76.79,34.85 era
+  tip Follow the slope down toward the ruins. Leave the orc stronghold for another trip.
+
+step The first relics on the east side
+  when level<55
+  when onquest 3701
+  zone Burning Steppes
+  kill 7039 x4 @65.87,36.55 era
+  tip Start reading relics as you go. Pull the reavers away from the walls.
+
+step The broken walls below the relics
+  when level<55
+  when onquest 3701
+  zone Burning Steppes
+  kill 7037 x3 @63.92,40.91 era
+  tip Avoid Thauris Balgarr if he is here. Use the walls to bring firewalkers into the open.
+
+step The path through the eastern buildings
+  when level<55
+  when onquest 3701
+  zone Burning Steppes
+  kill 7038 x2 @62.93,39.46 era
+  tip Watch for hidden agents near each relic. Stay on this side of the ruins.
+
+step The twelve relics of Thaurissan
+  when !complete 3701
+  when onquest 3701
+  zone Burning Steppes
+  interact 153556 quest 3701.1 @66.24,38.24 live
+  tip Check the small relics beside the pillars and walls. Work around the east end until the log reads twelve. Leave the tablet and the western camp for later.
+
+step Tinkee at Flame Crest
+  when level>=54
+  when !turnedin 4726
+  when !onquest 4726
+  zone Burning Steppes
+  accept 4726 npc 10267 @65.24,24.00 era
+  tip Climb up from the ruins. Stay well away from the Horde flight master and take only the broodling order.
+
+step East along the northern slope
+  when level<55
+  when onquest 4726
+  zone Burning Steppes
+  kill 7031 x3 @76.63,38.28 era
+  tip Take the low path back east. Keep clear of Volchan and the elite dragonkin on the ridge.
+
+step The broodlings east of Flame Crest
+  when !complete 4726
+  when onquest 4726
+  zone Burning Steppes
+  use 12284 quest 4726.1 @80.23,28.97 live -- Mark a live broodling before the kill.
+  collect 12283 x8 quest 4726.1 @80.23,28.97 live -- Open the crystal that appears on the ground.
+  tip Start with lone scalding broodlings west of the bend. Continue east for black broodlings. Watch for the large elite patrols. Pull the small dragons out one at a time.
+
+step The crystals for Tinkee
+  when complete 4726
+  zone Burning Steppes
+  turnin 4726
+  accept 4808
+  tip Keep Felnok’s order for Everlook.
+
+step South from Flame Crest
+  when level<55
+  when onquest 4808
+  zone Burning Steppes
+  kill 7039 x4 @65.87,36.55 era
+  tip Follow the edge of the ruins down to the road.
+
+step The south side of the road
+  when level<55
+  when onquest 4808
+  zone Burning Steppes
+  kill 9694 x4 @63.05,54.34 era
+  tip Turn east for Morgan’s Vigil. Avoid the orcs on the west side.
+
+step The relic report for Ironforge
+  when complete 3701
+  zone Burning Steppes
+  goto 84.38,68.30 "Morgan's Vigil flight master" era
+  fly "Ironforge"
+
+step The royal historian’s report
+  when complete 3701
+  zone Ironforge
+  turnin 3701
+
+step Morgan’s Vigil to Chillwind without a report
+  when zone "Burning Steppes"
+  zone Burning Steppes
+  goto 84.38,68.30 "Morgan's Vigil flight master" era
+  fly "Chillwind Camp"
+
+step Ironforge to Chillwind Camp
+  when zone "Ironforge"
+  zone Ironforge
+  goto 55.89,47.87 "Ironforge flight master" era
+  fly "Chillwind Camp"

@@ -1,0 +1,110 @@
+guide lions-road/alliance/human-solo/wormwing
+title From the bridge to the summit
+folder Lion's Road 3.0 - Alliance solo 1-60
+version 1
+faction Alliance
+levels 57-58
+zone Mount Hyjal
+next lions-road/alliance/human-solo/daegun
+
+step Jereman at the bridge
+  when turnedin 96931
+  when !turnedin 96964
+  when !onquest 96964
+  zone Mount Hyjal
+  accept 96964
+  tip Turn north to pick up the tower and both demon orders before going east.
+
+step Johun’s tower report
+  when turnedin 96992
+  when !turnedin 92593
+  when !onquest 92593
+  zone Mount Hyjal
+  accept 92593
+
+step Elaena and Witherbeard at the west camp
+  zone Mount Hyjal
+  accept 92960
+  accept 95793
+  tip Save the hounds for Maerion’s second order.
+
+step Yashiro’s two bonfires
+  when !turnedin 96959
+  when !onquest 96959
+  zone Mount Hyjal
+  accept 96959
+
+step The first bonfire south of Yashiro
+  when onquest 96959
+  zone Mount Hyjal
+  interact 656668 quest 96959.1 @49.09,36.03 map 2482 live
+
+step Sentinels on the south road
+  when onquest 95793
+  zone Mount Hyjal
+  kill 249229 x12 quest 95793.1 @50.86,36.41 map 2482 live upto 4
+  tip Stay clear of Doomguard Xarkul and the Legion Hulks. Keep to the outer road.
+
+step The southeast bonfire
+  when onquest 96959
+  zone Mount Hyjal
+  interact 656669 quest 96959.2 @54.82,40.01 map 2482 live
+
+step Renalard south of the ruins
+  when onquest 96964
+  zone Mount Hyjal
+  turnin 96964
+  accept 96971
+
+step The ashes for Ketharas
+  when turnedin 96964
+  when !turnedin 92335
+  when !onquest 92335
+  zone Mount Hyjal
+  accept 92335
+
+step Salvage on the way to the summit
+  when onquest 92011
+  zone Mount Hyjal
+  collect 269244 x5 quest 92011.2 @60.15,46.60 map 2482 live
+  tip Pick up the other parts as you pass through the ruins.
+
+step Marn at the summit
+  when onquest 96991
+  zone Mount Hyjal
+  turnin 96991
+
+step Sebelia’s parcels for Everlook
+  when !turnedin 93197
+  when !onquest 93197
+  zone Mount Hyjal
+  accept 93197
+  tip Keep the mail for your return from Silithus.
+
+step Marn’s feathers and hair
+  when !turnedin 92017
+  when !onquest 92017
+  zone Mount Hyjal
+  accept 92017
+
+step Summit flight master
+  when !taxi "Summit of Eternity"
+  goto 68.64,44.11 "Summit flight master" live
+  getfp "Summit of Eternity"
+
+step The southern edge of the summit
+  when onquest 92017
+  zone Mount Hyjal
+  collect 274287 x5 quest 92017.1 npc 249491 @76.63,46.59 map 2482 live
+  tip Stay south of the Blackthorne camp. Take single pulls around the ledge.
+
+step The chimaeroks beside the trail
+  when onquest 92017
+  zone Mount Hyjal
+  collect 274288 x3 quest 92017.2 npc 249490 @77.50,45.41 map 2482 live
+  tip Follow the outer path back to camp. Watch the sky above Marn.
+
+step Back to Marn
+  when complete 92017
+  zone Mount Hyjal
+  turnin 92017
