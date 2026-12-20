@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/equinex
 title Rockbiter and the Equinex Monolith
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 1
+version 2
 faction Alliance
 levels 47-49
 zone Searing Gorge
@@ -106,28 +106,14 @@ step The ferry north of the inn
   goto 31.01,39.51 "Mainland ferry" era r 25
   note "Take the ferry to the Forgotten Coast. Turn north at the dock."
 
-step The screechers above the ferry on the way out
-  when level>=47.98
-  when level<48
-  zone Feralas
-  level 48 grind 5308
-  tip Follow the road northeast of the dock. Keep away from the giants on the beach. Turn north at 48.
-
 step The screechers above the ferry
-  when level<47.98
+  when level<48.7
   zone Feralas
   kill 5308 x7 @43.97,36.36 era
-  tip Follow the road northeast of the dock. Keep away from the giants on the beach. Turn north at 48.
-
-step The road toward the vale on the way out
-  when level>=47.98
-  when level<48
-  zone Feralas
-  level 48 grind 5274
-  tip Keep to the east side of the hill below the yetis. Avoid the higher level thunderers until 48.
+  tip Follow the road northeast of the dock. Keep away from the giants on the beach.
 
 step The road toward the vale
-  when level<47.98
+  when level<48.7
   zone Feralas
   kill 5274 x4 @49.77,33.95 era
   kill 5288 x3 @49.08,32.25 era
@@ -140,34 +126,19 @@ step Another pass at Rage Scar Vale
   collect 18947 x10 quest 7733.1 npc 5296 @54.39,33.10 era
   tip Head east on the road through the trees. Work from the southern slope up toward the cave. Keep a pristine hide if you get one.
 
-step The lower slopes of Rage Scar Vale on the way out
-  when !onquest 7733
-  when level>=47.98
-  when level<48
-  zone Feralas
-  level 48 grind 5296
-  tip Check the southern slope for a pristine hide on the way up. Turn back once you reach 48.
-
 step The lower slopes of Rage Scar Vale
   when !onquest 7733
-  when level<47.98
+  when level<48.7
   zone Feralas
   kill 5296 x8 @54.39,33.10 era
-  tip Check the southern slope for a pristine hide on the way up. Turn back once you reach 48.
-
-step The elder yetis by the rocks on the way out
-  when level>=47.98
-  when level<48
-  zone Feralas
-  level 48 grind 5297
-  tip Take the path up from the lower slope and leave when you reach 48. Stay out of the cave.
+  tip Check the southern slope for a pristine hide on the way up.
 
 step The elder yetis by the rocks
-  when level<47.98
+  when level<48.7
   zone Feralas
   kill 5297 x5 @54.05,32.51 era
   kill 5299 x5 @53.00,32.00 era
-  tip Take the path up from the lower slope and leave when you reach 48. Stay out of the cave.
+  tip Take the path up from the lower slope. Stay out of the cave.
 
 step A pristine hide during the hunt
   when turnedin 2821
@@ -178,32 +149,18 @@ step A pristine hide during the hunt
   accept 7735 item 18969
   tip A bonus hide starts this quest. Do not wait for one to drop.
 
-step The far end of the vale on the way out
-  when level>=47.98
-  when level<48
-  zone Feralas
-  level 48 grind 5299
-  tip Follow the path west through the yetis. Check for the pristine hide but leave at 48.
-
 step The far end of the vale
-  when level<47.98
+  when level<48.7
   zone Feralas
   kill 5299 x8 @53.00,32.00 era
-  tip Follow the path west through the yetis. Check for the pristine hide but leave at 48.
-
-step The return to the ridge on the way out
-  when level>=47.98
-  when level<48
-  zone Feralas
-  level 48 grind 5274
-  tip Head back to the bear trail. Stop at 48. Stay clear of the thunderers until then.
+  tip Follow the path west through the yetis. Check for the pristine hide. Leave the cave alone.
 
 step The return to the ridge
-  when level<47.98
+  when level<48.7
   zone Feralas
   kill 5274 x3 @50.57,31.28 era
   kill 5288 x2 @49.08,32.25 era
-  tip Head back to the bear trail. Stop at 48. Stay clear of the thunderers until then.
+  tip Head back to the bear trail. Avoid thunderers below 48.
 
 step Before the northern ruins
   when level<48
@@ -211,7 +168,7 @@ step Before the northern ruins
   tip The thunderers and harpies reach 50. Finish the path through the vale before heading north.
 
 step The east trail past the giants
-  when level<48.17
+  when level<48.89
   when level>=48
   zone Feralas
   kill 5274 x4 @50.57,31.28 era
@@ -219,7 +176,7 @@ step The east trail past the giants
   tip Keep east of the cliff giants on the climb. Save livers if Rhapsody still needs them. Turn west above the ridge.
 
 step The trail to Rockbiter
-  when level<48.2
+  when level<48.92
   when level>=48
   zone Feralas
   kill 5274 x5 @43.08,23.87 era
@@ -236,7 +193,7 @@ step Rockbiter outside Ravenwind
 
 step The south edge of Ravenwind
   when level>=48
-  when level<48.27
+  when level<48.99
   when onquest 2879,2844
   zone Feralas
   kill 5362 x4 @40.02,14.34 era
@@ -252,7 +209,7 @@ step Byltan at the southern ruins
   tip Click the Flame of Byltan. Keep the essence for the monolith.
 
 step The path between the columns
-  when level<48.3
+  when level<49.02
   when onquest 2879,2844
   zone Feralas
   kill 5364 x3 @37.92,15.92 era
@@ -267,7 +224,7 @@ step Lahassa on the west side
   collect 9255 x1 @37.75,12.18 era
 
 step The north end of the court
-  when level<48.32
+  when level<49.04
   when onquest 2879,2844
   zone Feralas
   kill 5364 x3 @38.71,11.23 era
@@ -343,7 +300,7 @@ step If you lost Shay
 step The slope back toward the road
   when onquest 1452
   when !has 6259 x3
-  when level<48.37
+  when level<49.09
   zone Feralas
   kill 5262 x8 @41.78,21.58 era either
   collect 6259 x3 quest 1452.3 either
@@ -352,7 +309,7 @@ step The slope back toward the road
 step Patriarchs on the way down
   when onquest 1452
   when !has 6258 x3
-  when level<48.39
+  when level<49.11
   zone Feralas
   kill 5274 x8 @50.08,27.92 era either
   collect 6258 x3 quest 1452.2 either

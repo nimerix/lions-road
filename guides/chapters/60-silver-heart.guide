@@ -1,0 +1,445 @@
+guide lions-road/alliance/human-solo/silver-heart
+title The silver heart and Shadow Hold
+folder Lion's Road 3.0 - Alliance solo 1-60
+version 1
+faction Alliance
+levels 53-55
+zone Winterspring
+next lions-road/alliance/human-solo/winterspring
+
+step The graveyard detour is optional
+  label elixir
+  when onquest 3912
+  when has 11243
+  zone Winterspring
+  task "Take the elixir route through Gadgetzan" -- Check this only if you accept a deliberate death.
+  tip Drinking the elixir kills you. Skip this step on Hardcore or to stay alive. The route continues in Felwood either way.
+
+step Everlook to Gadgetzan
+  when done elixir
+  when onquest 3912
+  when has 11243
+  zone Winterspring
+  goto 62.33,36.64 "Everlook flight master" era
+  fly "Gadgetzan"
+
+step The graveyard beside Gadgetzan
+  when done elixir
+  when has 11243
+  when onquest 3912
+  zone Tanaris
+  use 11243 @53.81,29.06 era -- Only drink if you accept a deliberate death.
+  tip The elixir kills you. Never use it on Hardcore. Release and stay in ghost form. Run north to Gaeriyan before you resurrect.
+
+step Gaeriyan north of the graveyard
+  when done elixir
+  when onquest 3912
+  zone Tanaris
+  turnin 3912
+  accept 3913
+  tip Speak to him as a ghost. Return to your body and resurrect before using the gravestone.
+
+step The conspicuous grave by your body
+  when onquest 3913
+  zone Tanaris
+  turnin 3913
+  accept 3914
+  tip Examine the grave after returning to life. Take the sword back to Linken.
+
+step Gadgetzan to Marshal’s Refuge
+  when onquest 3914,3941,3942
+  when zone "Tanaris"
+  zone Tanaris
+  goto 50.95,29.33 "Gadgetzan flight master" era
+  fly "Marshal's Refuge"
+
+step The sword for Linken
+  when onquest 3914
+  zone Un'Goro Crater
+  turnin 3914
+  accept 3941
+
+step J.D. Collie in the cave
+  when onquest 3941
+  zone Un'Goro Crater
+  turnin 3941
+  accept 3942
+
+step Everlook to Astranaar without the graveyard
+  when !done elixir
+  when zone "Winterspring"
+  zone Winterspring
+  goto 62.33,36.64 "Everlook flight master" era
+  fly "Astranaar"
+
+step Gadgetzan to Astranaar without the sword
+  when zone "Tanaris"
+  zone Tanaris
+  goto 50.95,29.33 "Gadgetzan flight master" era
+  fly "Astranaar"
+
+step Marshal’s Refuge to Astranaar
+  when zone "Un'Goro Crater"
+  zone Un'Goro Crater
+  goto 45.30,5.97 "Marshal's Refuge flight master" era
+  fly "Astranaar"
+
+step The north road out of Ashenvale
+  zone Ashenvale
+  goto 55.85,31.70 "Road into Felwood" era
+  note "Leave the east road before the Horde outpost. Take the north road into Felwood."
+
+step J.D.’s message for Eridan
+  when onquest 3942
+  zone Felwood
+  turnin 3942
+  accept 4084
+  tip Take the silver heart order before hunting the beasts on the way north.
+
+step Greta’s water for Shadow Hold
+  when level>=53
+  when turnedin 5159
+  when !turnedin 5242
+  when !onquest 5242
+  when !turnedin 5165
+  when !onquest 5165
+  zone Felwood
+  accept 5165
+  tip Take the water. This is a cave with level 55 demons. Leave if the entrance is crowded or if you cannot pull one at a time.
+
+step Claws on the road north
+  when onquest 4084
+  when !complete 4084
+  zone Felwood
+  along until claws
+  collect 11172 x11 quest 4084.1 npc 8959 @49.73,80.21 era
+  tip Check bears and wolves as you travel.
+
+step The first wolves by the sanctuary
+  when level>=53
+  when onquest 4084
+  when !complete 4084
+  when !has 11172 x11
+  zone Felwood
+  kill 8959 x5 @49.73,80.21 era either
+  collect 11172 x11 anywhere either
+  tip Loot claws on the road up toward Jaedenar.
+
+step The bears along the southern road
+  when level>=53
+  when onquest 4084
+  when !complete 4084
+  when !has 11172 x11
+  zone Felwood
+  kill 8956 x5 @49.07,79.69 era either
+  collect 11172 x11 anywhere either
+  tip Take the bears on either side of the road. Leave the satyr camp alone.
+
+step Scavengers below the ruins
+  when level>=53
+  when onquest 4084
+  when !complete 4084
+  when !has 11172 x11
+  zone Felwood
+  kill 8960 x5 @44.40,70.21 era either
+  collect 11172 x11 anywhere either
+  tip Take the wolves on the rise. Look for the path west just past the bend.
+
+step The slope above the ruins
+  when level>=53
+  when onquest 4084
+  when !complete 4084
+  when !has 11172 x11
+  zone Felwood
+  kill 8958 x5 @42.94,62.91 era either
+  collect 11172 x11 anywhere either
+  tip Check the bears as you turn west. There are more opportunities on the way out.
+
+step The road to the moonwell
+  when level<54.07
+  when onquest 5165
+  zone Felwood
+  kill 8960 x5 @44.40,70.21 era
+  tip Take the wolves on the way to Jaedenar and check the bodies for any missing organs.
+
+step The shoulder above the moonwell
+  when level<54.07
+  when onquest 5165
+  zone Felwood
+  kill 8958 x5 @42.94,62.91 era
+  tip Work down toward the moonwell from the trees. Keep the road clear behind you.
+
+step The open approach to Shadow Hold
+  when level>=53
+  when level<54.83
+  when onquest 5165
+  zone Felwood
+  kill 7115 x4 @37.66,61.23 era
+  tip Use the broken walls to draw the adepts around the corner. Keep a retreat along the road.
+
+step The turn toward the cave
+  when level>=53
+  when level<54.83
+  when onquest 5165
+  zone Felwood
+  kill 7113 x5 @36.92,61.28 era
+  tip Go west past the outer guards. Watch for respawns on the path behind you.
+
+step The path above the moonwell
+  when level>=53
+  when level<54.83
+  when onquest 5165
+  zone Felwood
+  kill 7112 x4 @35.42,60.05 era
+  tip Clear to the entrance from the moonwell side. Do not enter if you cannot separate the first group.
+
+step The guards at the cave mouth
+  when level>=53
+  when level<54.83
+  when onquest 5165
+  zone Felwood
+  kill 7113 x3 @35.54,58.89 era
+  tip Use the corner to separate the guards before moving down the ramp.
+
+step The first room in Shadow Hold
+  when level>=53
+  when level<54.83
+  when onquest 5165
+  zone Felwood
+  kill 7120 x2 @35.60,57.41 era
+  tip Bring the warlocks back around the entrance to avoid extra casters. Watch for Prince Xavalis.
+
+step The Brazier of Pain
+  when level>=53
+  when !complete 5165
+  when onquest 5165
+  zone Felwood
+  use 12906 quest 5165.1 @36.26,56.22 live
+  interact 176158 quest 5165.1 @36.26,56.22 live
+  tip Use Greta’s water beside the brazier. Keep to the cleared side of the room.
+
+step The red key if you looted one
+  when level>=53
+  when !turnedin 5203
+  when !onquest 5203
+  when has 13140
+  when !turnedin 5202
+  when !onquest 5202
+  zone Felwood
+  accept 5202 item 13140
+  tip Open the quest from your bag. Do not wait for another drop.
+
+step The captive beside the first braziers
+  when onquest 5202
+  zone Felwood
+  turnin 5202
+  tip Give the key to Arko’narin if you have it. Leave the escort alone while the deeper rooms are occupied.
+
+step The Brazier of Hatred
+  when level>=53
+  when !complete 5165
+  when onquest 5165
+  zone Felwood
+  use 12906 quest 5165.4 @36.52,55.26 live
+  interact 176161 quest 5165.4 @36.52,55.26 live
+  tip Use the water in the next chamber. Stop if the prince or a patrol joins the pull.
+
+step The bend past the cells
+  when level>=53
+  when level<54.83
+  when onquest 5165
+  zone Felwood
+  kill 7118 x3 @36.68,53.24 era
+  tip Pull the casters around the bend. Wait for the legionnaire to pass.
+
+step The Brazier of Suffering
+  when level>=53
+  when !complete 5165
+  when onquest 5165
+  zone Felwood
+  use 12906 quest 5165.3 @36.78,53.34 live
+  interact 176160 quest 5165.3 @36.78,53.34 live
+  tip Follow the same passage north. Check for credit before going around the corner.
+
+step The Brazier of Malice
+  when level>=53
+  when !complete 5165
+  when onquest 5165
+  zone Felwood
+  use 12906 quest 5165.2 @37.61,52.66 live
+  interact 176159 quest 5165.2 @37.61,52.66 live
+  tip Stop at this brazier and turn around. Do not push deeper toward Rakaiah or the shadow lord.
+
+step The route back up from the last brazier
+  when level>=53
+  when level<54.83
+  when complete 5165
+  zone Felwood
+  kill 7118 x3 @36.68,53.24 era
+  tip Follow the same passage back to the cells. Pull any new casters into the passage.
+
+step The upper path out of Jaedenar
+  when level>=53
+  when level<54.83
+  when complete 5165
+  zone Felwood
+  kill 7113 x4 @36.92,61.28 era
+  tip Return east past the moonwell and rejoin the road.
+
+step The low walls above the moonwell
+  when level>=53
+  when level<54.05
+  when complete 5165
+  when !onquest 4084
+  zone Felwood
+  kill 7112 x4 @35.13,61.21 era
+  tip Keep to your cleared side of the moonwell. Pull stragglers away from the center.
+
+step The last adepts by the exit
+  when level>=53
+  when level<54.05
+  when complete 5165
+  when !onquest 4084
+  zone Felwood
+  kill 7115 x4 @37.66,61.23 era
+  tip Turn east for the road. Pull the casters around the wall before crossing.
+
+step The maulers on the east side
+  when level>=53
+  when onquest 4084
+  when !complete 4084
+  when !has 11172 x11
+  zone Felwood
+  kill 8958 x5 @43.66,65.84 era either
+  collect 11172 x11 anywhere either
+  tip Use the slope east of the road if you still need claws.
+
+step The slope west of Shatter Scar
+  when level>=53
+  when level<54.83
+  when onquest 4084,5086
+  zone Felwood
+  kill 7099 x3 @38.23,42.02 era
+  tip Continue north. Avoid the large infernals and stay west of the pools.
+
+step The slope into Irontree Woods
+  when level>=53
+  when level<54.83
+  when onquest 5086
+  when !onquest 4084
+  zone Felwood
+  kill 7139 x4 @48.43,29.16 era
+  tip Approach on the road. Check every fallen tree for the heart.
+
+step The Irontree Heart
+  when !has 11173
+  when !complete 4084
+  when onquest 4084
+  zone Felwood
+  collect 11173 quest 4084.2 npc 7139 @49.06,36.10 live
+  tip Take the walking trees beside the road and the pool. Both stompers and wanderers can drop the heart. Do not follow them into the cave.
+
+step Droplets in the Irontree pools
+  when level>=53
+  when !complete 5086
+  when onquest 5086
+  zone Felwood
+  collect 12822 x3 quest 5086.1 npc 7132 @51.01,23.18 live
+  tip Avoid the Ancient Irontree Walker. Pull the horrors out to the edge of the pool. You can report to Donova on the next trip to Winterspring.
+
+step Scavengers on the way back
+  when level>=53
+  when onquest 4084
+  when !complete 4084
+  when !has 11172 x11
+  zone Felwood
+  kill 8960 x5 @44.40,70.21 era either
+  collect 11172 x11 anywhere either
+  tip Follow the south road toward the sanctuary. Stop for any missing claws.
+
+step The last claws near Eridan
+  label claws
+  when !complete 4084
+  when !has 11172 x11
+  when onquest 4084
+  zone Felwood
+  collect 11172 x11 quest 4084.1 npc 8959 @49.73,80.21 era
+  tip Take nearby bears and wolves on the way to the sanctuary. Check your bag before returning to the grove.
+
+step Bears on the road back to Greta
+  when level>=53
+  when level<54.05
+  when complete 5165
+  when !onquest 4084
+  zone Felwood
+  kill 8958 x5 @43.66,65.84 era
+  tip Keep to the road south. Check nearby bears for Kelek’s organs and any shards.
+
+step Scavengers on the return to the sanctuary
+  when level>=53
+  when level<54.05
+  when complete 5165
+  when !onquest 4084
+  zone Felwood
+  kill 8960 x5 @45.04,70.88 era
+  tip Continue down the road. Check the wolves for the last of Kelek’s samples.
+
+step The open bend above the sanctuary
+  when level>=53
+  when level<54.05
+  when complete 5165
+  when !onquest 4084
+  zone Felwood
+  kill 7097 x3 @47.80,77.19 era
+  tip Stay on the open side of the path to the sanctuary.
+
+step The trees beside the camp
+  when level>=53
+  when level<54.05
+  when complete 5165
+  when !onquest 4084
+  zone Felwood
+  kill 8956 x4 @49.07,79.69 era
+  tip Leave the road at the sanctuary. Give Greta the water before you continue south.
+
+step The water for Greta
+  when complete 5165
+  zone Felwood
+  turnin 5165
+
+step The last of Kelek’s samples
+  when complete 86577
+  zone Felwood
+  turnin 86577
+
+step The silver heart for Eridan
+  when complete 4084
+  zone Felwood
+  turnin 4084
+  accept 4005
+
+step The Book of Aquor
+  when has 11617
+  when !has 11169
+  when onquest 4005
+  zone Felwood
+  use 11617 @51.35,81.51 map 1448 era
+  collect 11169 x1 npc 9116
+  tip Open Eridan’s Supplies now. Keep the book, heart and claws until you reach the circle in Tanaris.
+
+step The south road to Astranaar
+  when zone "Felwood"
+  zone Felwood
+  enter "Ashenvale"
+  goto 55.85,31.70 "West toward Astranaar" map 1440 era
+  note "Leave Felwood by the same road. Return to Astranaar for the flight to Everlook."
+
+step Astranaar to Everlook
+  zone Ashenvale
+  goto 34.50,48.02 "Astranaar flight master" era
+  fly "Everlook"
+
+step Before the Winterfall den watchers
+  when level<54
+  level 54
+  tip The den watchers reach level 56. Leave their camp until 54.

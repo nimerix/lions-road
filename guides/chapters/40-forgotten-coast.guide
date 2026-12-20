@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/forgotten-coast
 title The Forgotten Coast and the missing courier
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 1
+version 2
 faction Alliance
 levels 46-48
 zone The Barrens
@@ -35,6 +35,7 @@ step Talrendis Point
   getfp "Talrendis Point"
 
 step Commander Truesong on the western shore
+  only Alliance
   when level>=45
   when !turnedin 88807
   when !onquest 88807
@@ -44,7 +45,7 @@ step Commander Truesong on the western shore
 
 step The short way past Shadowsong
   when onquest 88807
-  when level<46.87
+  when level<47.46
   zone Azshara
   kill 6116 x5 @17.89,68.85 era
   kill 6117 x4 @17.11,66.61 era
@@ -52,7 +53,7 @@ step The short way past Shadowsong
 
 step The approach around the satyr camp
   when onquest 88807
-  when level<46.82
+  when level<47.41
   zone Azshara
   kill 6125 x5 @21.30,60.44 era
   kill 6126 x4 @20.27,62.23 era
@@ -60,7 +61,7 @@ step The approach around the satyr camp
 
 step The north edge of Haldarr
   when onquest 88807
-  when level<46.85
+  when level<47.44
   zone Azshara
   kill 6127 x6 @20.16,60.57 era
   kill 6125 x3 @20.40,63.69 era
@@ -68,12 +69,13 @@ step The north edge of Haldarr
 
 step Mosshoof runners west of the camp
   when onquest 88807
-  when level<46.9
+  when level<47.49
   zone Azshara
   kill 8759 x6 @22.10,64.14 era
   tip Work across the lower slope, keeping clear of the satyrs.
 
 step Spitelash warriors on the west side
+  only Alliance
   when level>=45
   when onquest 88807
   zone Azshara
@@ -81,6 +83,7 @@ step Spitelash warriors on the west side
   tip Pull the warriors up the shore one at a time. Stay on the western bank.
 
 step Screamers on the lower bank
+  only Alliance
   when level>=46
   when onquest 88807
   zone Azshara
@@ -89,7 +92,7 @@ step Screamers on the lower bank
 
 step The bank below Eldarath
   when onquest 88807
-  when level<46.92
+  when level<47.51
   zone Azshara
   kill 6190 x5 @28.54,52.84 era
   kill 6193 x3 @29.76,52.96 era
@@ -97,20 +100,21 @@ step The bank below Eldarath
 
 step Timberwebs on the way out
   when onquest 88807
-  when level<46.92
+  when level<47.51
   zone Azshara
   kill 8762 x5 @24.38,49.83 era
   tip Take the western path above the shore. Watch for the next spider before you pull.
 
 step The southern end of the bank
   when onquest 88807
-  when level<46.95
+  when level<47.54
   zone Azshara
   kill 6190 x4 @25.85,61.60 era
   kill 6193 x3 @23.76,60.01 era
   tip Follow the water south and cut west to Talrendis. Leave the high ruins for the next visit.
 
 step The Spitelash report if both camps are done
+  only Alliance
   when complete 88807
   zone Azshara
   turnin 88807
@@ -276,6 +280,7 @@ step Angelas before the ferry
   tip Keep the message for Marvon at the Broken Pillar.
 
 step Latronicus if you missed the report
+  only Alliance
   when !onquest 4125
   when !turnedin 4125
   when !turnedin 4127
@@ -286,6 +291,7 @@ step Latronicus if you missed the report
   accept 4124
 
 step The report for Ginro
+  only Alliance
   when onquest 4124
   zone Feralas
   turnin 4124
@@ -326,54 +332,33 @@ step The turn above the beach
   zone Feralas
   vendor nearest
 
-step The ridge above Zorbin on the way out
-  when level>=46.98
-  when level<47
-  zone Feralas
-  level 47 grind 5308
-  tip Stay inland. Follow the screechers south of the ferry. Stop at 47.
-
 step The ridge above Zorbin
-  when level<46.98
+  when level<47
   zone Feralas
   kill 5308 x7 @46.55,47.61 era
   tip Stay inland. Follow the screechers south of the ferry. Stop at 47.
 
 step The trail toward the vale
-  when level<46.98
+  when level<47
   zone Feralas
   kill 5272 x6 @51.53,46.64 era
   kill 5287 x5 @51.53,46.64 era
   tip Work east on the road. Loot bears for any livers you still need. Turn south at the vale.
 
-step The northern end of Feral Scar Vale on the way out
-  when level>=46.98
-  when level<47
-  zone Feralas
-  level 47 grind 5295
-  tip Use the open ground and pull the yetis up to the path. Turn back at 47.
-
 step The northern end of Feral Scar Vale
-  when level<46.98
+  when level<47
   zone Feralas
   kill 5295 x8 @53.13,56.13 era
   tip Use the open ground and pull the yetis up to the path. Turn back at 47.
 
-step The bend west of the vale on the way out
-  when level>=46.98
-  when level<47
-  zone Feralas
-  level 47 grind 5293
-  tip Keep to the outside of the bend. Return to the coast once you reach 47.
-
 step The bend west of the vale
-  when level<46.98
+  when level<47
   zone Feralas
   kill 5293 x8 @51.83,57.22 era
   tip Keep to the outside of the bend. Return to the coast once you reach 47.
 
 step The trees east of the vale
-  when level<46.98
+  when level<47
   when onquest 1452
   when !has 6259 x3
   zone Feralas
@@ -381,43 +366,22 @@ step The trees east of the vale
   collect 6259 x3 quest 1452.3 either
   tip Check the trees for the last livers on the way to the highlands. Do not stop to farm them.
 
-step The highland trail on the way out
-  when level>=46.98
-  when level<47
-  zone Feralas
-  level 47 grind 5304
-  tip Climb only as far as the first nests. Turn around as soon as you reach 47.
-
 step The highland trail
-  when level<46.98
+  when level<47
   zone Feralas
   kill 5304 x8 @55.00,64.35 era
   kill 5305 x6 @53.84,64.37 era
   tip Climb only as far as the first nests. Turn around as soon as you reach 47.
 
-step The east path to the first ogre huts on the way out
-  when level>=46.98
-  when level<47
-  zone Feralas
-  level 47 grind 5241
-  tip Take the outer path toward the high camps. Pull single ogres and turn back at 47.
-
 step The east path to the first ogre huts
-  when level<46.98
+  when level<47
   zone Feralas
   kill 5241 x7 @59.96,65.38 era
   kill 5238 x5 @59.66,67.14 era
   tip Take the outer path toward the high camps. Pull single ogres and turn back at 47.
 
-step The south approach to the huts on the way out
-  when level>=46.98
-  when level<47
-  zone Feralas
-  level 47 grind 5239
-  tip Keep to the rim, pulling the casters around the rocks. At 47 retrace the trail through the vale.
-
 step The south approach to the huts
-  when level<46.98
+  when level<47
   zone Feralas
   kill 5239 x7 @60.27,67.24 era
   kill 5238 x5 @59.66,67.14 era
@@ -543,7 +507,7 @@ step The forest road from the ferry
 
 step The eastern Woodpaw tents
   when onquest 4131
-  when level<47.78
+  when level<48.37
   zone Feralas
   kill 5254 x5 @72.74,56.49 era
   kill 5255 x3 @73.06,56.42 era
@@ -565,7 +529,7 @@ step The parcel from the backpacks
   accept 4281 item 11463
 
 step The path through the hive
-  when level<47.86
+  when level<48.45
   when onquest 4135
   zone Feralas
   kill 5245 x4 @72.82,62.90 era
@@ -573,7 +537,7 @@ step The path through the hive
   tip Approach from the gnoll camp. Take the wasps before you enter and watch the tunnelers near the mouth.
 
 step The chamber by the pod
-  when level<47.9
+  when level<48.49
   when onquest 4135
   zone Feralas
   kill 5244 x4 @73.26,63.67 era

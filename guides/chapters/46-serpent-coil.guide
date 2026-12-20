@@ -1,0 +1,520 @@
+guide lions-road/alliance/human-solo/serpent-coil
+title Felstone Field, Serpent’s Coil and Dalaran
+folder Lion's Road 3.0 - Alliance solo 1-60
+version 1
+faction Alliance
+levels 51-53
+zone Dustwallow Marsh
+next lions-road/alliance/human-solo/constellas
+
+step Theramore docks
+  zone Dustwallow Marsh
+  note "Take the ferry across to the Wetlands."
+  goto 71.73,56.66 "Menethil ferry" era r 25
+  enter "Wetlands"
+  goto 4.74,63.76 "Menethil landing" map 1437 era
+
+step Menethil to Ironforge
+  when complete 4512
+  zone Wetlands
+  goto 9.52,59.66 "Menethil Harbor flight master" era
+  fly "Ironforge"
+
+step The paired samples for Laris
+  when complete 4512
+  zone Ironforge
+  turnin 4512
+
+step From Laris to Chillwind Camp
+  when zone "Ironforge"
+  zone Ironforge
+  goto 55.89,47.87 "Ironforge flight master" era
+  fly "Chillwind Camp"
+
+step Straight to Chillwind without samples
+  when zone "Wetlands"
+  zone Wetlands
+  goto 9.52,59.66 "Menethil Harbor flight master" era
+  fly "Chillwind Camp"
+
+step The western road to the farmhouse
+  when level>=52
+  when level<53
+  when !turnedin 5021
+  zone Western Plaguelands
+  kill 1783 x5 @37.28,59.38 era
+  tip Stay on the western approach to Felstone. Avoid Andorhal. Leave the cauldron for your trip back.
+
+step The bend before the farm
+  when level>=52
+  when level<53
+  when !turnedin 5021
+  zone Western Plaguelands
+  kill 1791 x4 @37.08,57.55 era
+  tip Approach from the west. Check for the Fallen Hero before entering the field.
+
+step The western fence line
+  when level>=52
+  when level<53
+  when !turnedin 5021
+  zone Western Plaguelands
+  kill 1784 x4 @35.74,56.20 era
+  tip Move north along the outside of the field, clear of the cauldron. Pull casters behind the fence.
+
+step The lane by the Felstone cottage
+  when level>=52
+  when level<53.27
+  when !turnedin 5021
+  zone Western Plaguelands
+  kill 1791 x4 @37.78,53.96 era
+  tip Work north along the outside of the farm. The house is on the far side of the lane.
+
+step The door to the farmhouse
+  when level>=52
+  when level<53.27
+  when !turnedin 5021
+  zone Western Plaguelands
+  kill 1784 x4 @37.99,54.17 era
+  tip Keep clear of the center of the field. Use the doorway to bring casters around the corner.
+
+step Janice inside the farmhouse
+  when level>=52
+  when !turnedin 5022
+  when !onquest 5022
+  when !turnedin 5021
+  when !onquest 5021
+  zone Western Plaguelands
+  accept 5021
+  tip Go upstairs to speak to Janice. The package she needs is in the barn next door.
+
+step The yard between house and barn
+  when level>=52
+  when level<53.27
+  when onquest 5021
+  zone Western Plaguelands
+  kill 1783 x5 @38.88,54.93 era
+  tip Cross to the barn after the patrol moves away. Pull the stragglers one at a time.
+
+step The package at the barn
+  when onquest 5021
+  zone Western Plaguelands
+  turnin 5021
+  accept 5022
+  tip Use the parcel again for the Stormwind delivery. You can deliver it before the flight to Nethergarde.
+
+step The lower yard beyond the barn
+  when level>=52
+  when level<53
+  when onquest 5022
+  zone Western Plaguelands
+  kill 1783 x5 @38.35,54.13 era
+  tip Head back around the barn. Follow your cleared path and watch for patrols.
+
+step The road back from the house
+  when level>=52
+  when level<53
+  when onquest 5022
+  zone Western Plaguelands
+  kill 1784 x4 @37.36,56.33 era
+  tip Stay on the western road toward camp. Draw casters to cover.
+
+step The path back to the bridge
+  when level>=52
+  when level<53
+  when onquest 5022
+  zone Western Plaguelands
+  kill 1783 x5 @37.65,58.05 era
+  tip Leave the field by the southwest road. Follow the river back to camp.
+
+step From Chillwind to Stormwind
+  when onquest 5022,5048
+  zone Western Plaguelands
+  goto 42.95,84.95 "Chillwind Camp flight master" era
+  fly "Stormwind"
+
+step The package for Bathrilor
+  when onquest 5022
+  zone Stormwind City
+  turnin 5022
+  accept 5048
+
+step Ol’ Emma’s good luck charm
+  when onquest 5048
+  zone Stormwind City
+  turnin 5048
+  accept 5050
+  tip Hold this for Janice on the next trip to the farms.
+
+step Stormwind to Nethergarde Keep
+  when zone "Stormwind City"
+  zone Stormwind City
+  goto 66.30,62.67 "Stormwind flight master" era
+  fly "Nethergarde Keep"
+
+step Direct to Nethergarde without the parcel
+  when zone "Western Plaguelands"
+  zone Western Plaguelands
+  goto 42.95,84.95 "Chillwind Camp flight master" era
+  fly "Nethergarde Keep"
+
+step Aria’s letter if still in your log
+  when onquest 96797
+  zone Blasted Lands
+  turnin 96797
+
+step Before Serpent’s Coil
+  when level<52
+  level 52
+  tip The tunnel has packs of level 53 cultists and adepts. Stay near the keep until 52.
+
+step Connar’s missing sergeant
+  when turnedin 96797
+  when level>=52
+  when !onquest 96811
+  when !turnedin 96811
+  when !turnedin 96798
+  when !onquest 96798
+  zone Blasted Lands
+  accept 96798
+  tip Only enter the cave if the way in is clear. Expect cultists, thugs and adepts. Leave the rescue if the exit is crowded.
+
+step The slope outside Serpent’s Coil
+  when level>=52
+  when level<53
+  when onquest 96798
+  zone Blasted Lands
+  kill 6006 x4 @63.70,31.82 era
+  tip Approach from the northwest. Pull the adepts around the wall before entering.
+
+step The lower entrance near the road
+  when level>=52
+  when level<53
+  when onquest 96798
+  zone Blasted Lands
+  kill 6004 x5 @64.85,32.53 era
+  tip Bring the cultists back toward the slope. Leave the basin to the west.
+
+step The cave entrance southeast of the keep
+  when onquest 96798
+  when level>=52
+  zone Blasted Lands
+  kill 6005 x3 @64.71,30.91 era
+  kill 6006 x3 @65.84,30.87 era
+  tip Pull the shadowsworn away from the entrance and clear a route back toward the keep. Do not go down the valley.
+
+step The tunnel to Sergeant Danneth
+  when onquest 96798
+  when level>=52
+  zone Blasted Lands
+  kill 6004 x4 @66.02,31.69 era
+  tip Stay close to the exit path. Look in the passage for the sergeant and recover before starting his escort.
+
+step The opening before Danneth
+  when level>=52
+  when level<53
+  when onquest 96798
+  zone Blasted Lands
+  kill 6005 x4 @64.71,30.91 era
+  tip Check the way back to the entrance. Speak to the sergeant only when the passage is clear.
+
+step Find the sergeant in Serpent’s Coil
+  when level>=52
+  when onquest 96798
+  zone Blasted Lands
+  turnin 96798
+  accept 96811
+  tip Escort Sergeant Danneth back to the keep. Stay with him and keep the road ahead clear.
+
+step Lieutenant Connar inside the keep
+  when onquest 96811
+  zone Blasted Lands
+  tip Stay with Danneth until he reaches the keep. If the escort fails, skip the report and the letter.
+  turnin 96811
+  accept 96799
+
+step Danneth at his new post
+  when onquest 96799
+  zone Blasted Lands
+  turnin 96799
+  accept 96812
+
+step The road back to the basin
+  when level>=52
+  when level<53
+  when onquest 93684
+  zone Blasted Lands
+  kill 6004 x5 @64.85,32.53 era
+  tip Take the north road out of the cave. Keep away from the southern ritual circle.
+
+step Helboars on the edge of the basin
+  when level>=52
+  when onquest 93684
+  when !has 8392 x6
+  zone Blasted Lands
+  kill 5993 x7 @51.80,35.40 era either
+  collect 8392 x6 anywhere either
+  tip Approach Kum’isha from the north. Split the helboars from the hounds. Leave if the infernal blocks your path.
+
+step Kum’isha below the rise
+  when level>=52
+  when onquest 93684
+  zone Blasted Lands
+  turnin 93684
+  tip If the road is clear, give him the message from Magtoor. Leave the sphere quest alone. Wait for Calefactus to move away or skip this stop.
+
+step An imperfect fragment if you have one
+  when has 10593
+  when turnedin 93684
+  when level>=52
+  when !turnedin 3501
+  when !onquest 3501
+  zone Blasted Lands
+  accept 3501
+
+step Kum’isha’s fragment
+  when has 10593
+  when onquest 3501
+  zone Blasted Lands
+  collect 10593 x1 anywhere
+  turnin 3501
+
+step Any letters for Dalaran
+  skipto dal when onquest 96812
+  skipto dal when complete 96609
+  skipto dal when has 274966 x10
+  skipto camp when !onquest 96812
+  zone Blasted Lands
+  vendor nearest
+
+step Southshore for the letters
+  label dal
+  zone Blasted Lands
+  goto 65.49,24.43 "Nethergarde Keep flight master" era
+  fly "Southshore"
+
+step The north shore for Dalaran
+  zone Alterac Mountains
+  goto 23.50,86.00 "Lake shore path from Southshore up to Dalaran" era r 30
+  enter "Alterac Mountains"
+
+step The letter for the orphan matron
+  when onquest 96812
+  zone Alterac Mountains
+  turnin 96812
+
+step Arille’s order from the Thalassian camp
+  when has 274966 x10
+  when onquest 96609
+  zone Alterac Mountains
+  turnin 96609
+
+step The road from Dalaran to Southshore
+  when zone "Alterac Mountains"
+  zone Alterac Mountains
+  goto 23.50,86.00 "Lake shore road to Southshore" era r 30
+  enter "Hillsbrad Foothills"
+
+step From Southshore to Chillwind Camp
+  when taxi "Chillwind Camp"
+  when zone "Hillsbrad Foothills"
+  zone Hillsbrad Foothills
+  goto 49.44,52.10 "Southshore flight master" era
+  fly "Chillwind Camp"
+
+step Direct to Chillwind without a letter
+  label camp
+  when taxi "Chillwind Camp"
+  when zone "Blasted Lands"
+  zone Blasted Lands
+  goto 65.49,24.43 "Nethergarde Keep flight master" era
+  fly "Chillwind Camp"
+
+step Southshore if you missed the camp
+  when !taxi "Chillwind Camp"
+  when zone "Blasted Lands"
+  zone Blasted Lands
+  goto 65.49,24.43 "Nethergarde Keep flight master" era
+  fly "Southshore"
+
+step The pass above Southshore
+  when !taxi "Chillwind Camp"
+  zone Alterac Mountains
+  goto 80.66,36.42 "Pass to Chillwind Camp"
+
+step The road to Chillwind
+  when !taxi "Chillwind Camp"
+  zone Western Plaguelands
+  enter "Western Plaguelands"
+
+step The flight master before the farms
+  when !taxi "Chillwind Camp"
+  zone Western Plaguelands
+  getfp "Chillwind Camp"
+
+step Any missing wine
+  when onquest 96609
+  when !complete 96609
+  abandon 96609 -- Do not return for missing bottles. Keep this job only if you want to check the tents on your own.
+
+step The first bottle from MacDonnell
+  when turnedin 5215
+  when level>=52
+  when !turnedin 5217
+  when !onquest 5217
+  when !turnedin 5216
+  when !onquest 5216
+  zone Western Plaguelands
+  accept 5216
+  tip Take the western approach to Felstone Field. Stay out of Andorhal. Pull the undead back into open ground.
+
+step The southern edge of Felstone Field
+  when level>=52
+  when level<53.27
+  when onquest 5216
+  zone Western Plaguelands
+  kill 1783 x5 @37.07,58.36 era
+  tip Approach from the southwest. Use the cleared grass as a retreat. Do not ride into the center of the field.
+
+step The western furrows
+  when level>=52
+  when level<53.27
+  when onquest 5216
+  zone Western Plaguelands
+  kill 1791 x5 @37.08,57.55 era
+  tip Take the ghouls from the outside. Watch the taller Jabbering Ghouls near the cauldron.
+
+step The casters west of the cauldron
+  when level>=52
+  when level<53.27
+  when onquest 5216
+  zone Western Plaguelands
+  kill 1784 x5 @35.74,56.20 era
+  tip Use the rise to draw the casters away from the cauldron. Keep the way out clear.
+
+step The path to the cauldron
+  when level>=52
+  when level<53.27
+  when onquest 5216
+  zone Western Plaguelands
+  kill 1783 x4 @36.79,56.77 era
+  tip Pull the skeletons to the cleared furrow. Wait for Bilemaw to stand alone.
+
+step Cauldron Lord Bilemaw
+  when level>=52
+  when !complete 5216
+  when onquest 5216
+  zone Western Plaguelands
+  collect 13194 quest 5216.1 npc 11075 @37.00,57.33 live
+  tip Take the key and open the cauldron. If there is no clear pull, leave the bottle for your trip back.
+
+step The bottle at Felstone Field
+  when complete 5216
+  zone Western Plaguelands
+  turnin 5216
+  accept 5217
+
+step The road up to Janice
+  when level>=52
+  when level<53
+  when onquest 5050
+  zone Western Plaguelands
+  kill 1791 x4 @37.78,53.96 era
+  tip Pass along the west edge of the yard. Use the farmhouse door for cover.
+
+step The charm for Janice
+  when onquest 5050
+  zone Western Plaguelands
+  turnin 5050
+  accept 5051
+  tip Return upstairs. Take her half of the charm and go back into the farmyard.
+
+step The yard under the farmhouse
+  when level>=52
+  when level<53
+  when onquest 5051
+  when !complete 5051
+  zone Western Plaguelands
+  kill 1784 x4 @37.99,54.17 era
+  tip Clear a path to the ghoul. Pull from the doorway and watch for the Fallen Hero.
+
+step The other half of Janice’s charm
+  when level>=52
+  when !has 12722
+  when !complete 5051
+  when onquest 5051
+  zone Western Plaguelands
+  collect 12722 x1 npc 10801 @37.88,55.71 live
+  tip Look for a level 54 Jabbering Ghoul patrolling by the buildings. Pull it back to the door. Do not fight a Fallen Hero.
+
+step Join the two halves
+  when has 12722
+  when !complete 5051
+  when onquest 5051
+  zone Western Plaguelands
+  use 12722 quest 5051.1 @37.88,55.71 live
+  tip Use the ghoul’s half to put the charm back together before going upstairs.
+
+step The restored charm for Janice
+  when complete 5051
+  zone Western Plaguelands
+  turnin 5051
+
+step The lane back past the field
+  when level>=52
+  when level<53.27
+  when onquest 5217
+  zone Western Plaguelands
+  kill 1784 x5 @37.36,56.33 era
+  tip Take the west road back to Chillwind. Do not cut through Andorhal.
+
+step The south field on the return
+  when level>=52
+  when level<53.27
+  when onquest 5217
+  zone Western Plaguelands
+  kill 1783 x5 @37.65,58.05 era
+  tip Turn south at the edge of the field and follow the west bank toward camp.
+
+step The bottle for MacDonnell
+  when onquest 5217
+  zone Western Plaguelands
+  turnin 5217
+  tip Leave Dalson’s Tears for the next trip.
+
+step Twenty scourgestones if you have them
+  when turnedin 5401
+  when has 12840 x20
+  when level>=52
+  when !turnedin 5402
+  when !onquest 5402
+  zone Western Plaguelands
+  accept 5402
+
+step The stones for Pureheart
+  when has 12840 x20
+  when onquest 5402
+  zone Western Plaguelands
+  collect 12840 x20 anywhere
+  turnin 5402
+
+step Use the Ratchet hearth if it is ready
+  when bound "Ratchet"
+  when has 6948
+  when !cooldown item 6948
+  when zone "Western Plaguelands"
+  zone Western Plaguelands
+  hearth "Ratchet"
+
+step From the flight master to Booty Bay
+  when zone "Western Plaguelands"
+  zone Western Plaguelands
+  goto 42.95,84.95 "Chillwind Camp flight master" era
+  fly "Booty Bay"
+
+step The east pier at Booty Bay
+  when zone "Stranglethorn Vale"
+  when !zone "The Barrens"
+  zone Stranglethorn Vale
+  goto 25.67,73.08 "Boat to Ratchet" era
+  note "Board the Ratchet boat. Stay aboard until it docks in Kalimdor."
+  enter "The Barrens"

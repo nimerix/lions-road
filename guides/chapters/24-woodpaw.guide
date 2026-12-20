@@ -4,7 +4,7 @@ levels 43-46
 zone Tanaris
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 6
+version 7
 next lions-road/alliance/human-solo/searing-gorge
 
 step Back to Thalanaar
@@ -46,7 +46,7 @@ step Kindal above the Grimtotem camp
 
 step Before you open the cage
   when onquest 2969
-  when level<44.50
+  when level<44.79
   zone Feralas
   kill 7725 x4 @67.08,47.20 era
   kill 7726 x3 @67.27,46.67 era
@@ -111,7 +111,7 @@ step The bear trail to the ruins
 
 step Bears south of the pass
   when !turnedin 2982
-  when level<44.55
+  when level<44.84
   zone Feralas
   kill 5268 x7 @68.73,44.92 era
   kill 5272 x7 @60.44,51.05 era
@@ -145,7 +145,7 @@ step The western side of the vale
 
 step Apes below Feral Scar Vale
   when !turnedin 2982
-  when level<44.59
+  when level<44.88
   when onquest 1452
   when !has 6259 x3
   zone Feralas
@@ -241,7 +241,7 @@ step Scales along the edge of the island
 
 step The outer wall of the ruins
   when level>=41
-  when level<43.45
+  when level<43.74
   when !complete 2869
   when onquest 2869
   zone Feralas
@@ -321,7 +321,7 @@ step Bears above the dock
   when onquest 1452
   when !has 6258 x3
   when level>=44
-  when level<44.82
+  when level<45.11
   zone Feralas
   kill 5272 x7 @51.53,46.64 era either
   collect 6258 x3 quest 1452.2 either
@@ -330,7 +330,7 @@ step Bears above the dock
 step Through the pass to Feral Scar Vale
   when complete 3520
   when level>=44
-  when level<44.79
+  when level<45.08
   zone Feralas
   kill 5287 x6 @51.53,47.27 era
   tip Stay inland after the screechers. Separate the howlers on the path and stop at the fork.
@@ -391,7 +391,7 @@ step Livers before the pen
 step The path east of the cave
   when onquest 1452
   when !complete 1452
-  when level<44.84
+  when level<45.13
   zone Feralas
   kill 5260 x8 @56.87,54.49 era
   kill 5268 x8 @58.01,55.80 era
@@ -401,7 +401,7 @@ step The grassy path above the ruins
   when level>=44
   when onquest 1452
   when !has 6258 x3
-  when level<44.88
+  when level<45.17
   zone Feralas
   kill 5272 x6 @60.44,51.05 era either
   collect 6258 x3 quest 1452.2 either
@@ -740,14 +740,14 @@ step Feathers to the west of the bunker
   when onquest 3661
   when !complete 3661
   when level>=44
-  when level<44.88
+  when level<45.17
   zone The Hinterlands
   kill 2927 x6 @26.56,53.16 era either
   collect 10819 x15 quest 3661.1 either
   tip Sweep the grass east from the last feather patch, pulling one owlbeast at a time. Leave the rest for the return trip.
 
 step The wolves below the bunker
-  when level<44.85
+  when level<45.14
   when !complete 3661
   when onquest 3661
   zone The Hinterlands
@@ -770,7 +770,7 @@ step The grass above the trolls
   tip Take the feathers along the outer edge of the woods. Avoid the troll huts. Keep riding east if the trail is clear.
 
 step The trees between the villages
-  when level<44.97
+  when level<45.26
   when onquest 3661
   when !complete 3661
   zone The Hinterlands
@@ -780,7 +780,7 @@ step The trees between the villages
 
 step Trolls between the rye and the wood
   when level>=44
-  when level<45.12
+  when level<45.41
   when !has 740
   when onquest 49
   zone The Hinterlands
@@ -799,7 +799,7 @@ step The outer tents below the altar
   when onquest 49
   when has 740
   when level>=44
-  when level<44.94
+  when level<45.23
   zone The Hinterlands
   kill 2653 x4 @36.68,66.13 era either
   collect 9259 x5 anywhere either
@@ -809,7 +809,7 @@ step The edge of the wolf trail
   when level>=44
   when onquest 3661
   when !complete 3661
-  when level<44.96
+  when level<45.25
   zone The Hinterlands
   kill 2925 x6 @40.95,55.09 era either
   collect 10819 x15 quest 3661.1 either
@@ -819,7 +819,7 @@ step The path to the north of the wood
   when onquest 3661
   when !complete 3661
   when level>=44
-  when level<44.97
+  when level<45.26
   zone The Hinterlands
   kill 2925 x5 @39.86,50.59 era either
   collect 10819 x15 quest 3661.1 either
@@ -829,7 +829,7 @@ step Below the bunker on the way home
   when level>=44
   when onquest 3661
   when !complete 3661
-  when level<45
+  when level<45.29
   zone The Hinterlands
   kill 2928 x8 @40.11,46.28 era
   kill 2924 x8 @36.78,51.66 era
@@ -849,7 +849,7 @@ step The clearing just below the lodge
   when onquest 3661
   when !complete 3661
   when onquest 49
-  when level<44.93
+  when level<45.22
   zone The Hinterlands
   kill 2927 x7 @26.28,54.29 era
   tip Collect the last feathers below the lodge. Stop at the road to Rhapsody.
@@ -868,7 +868,7 @@ step The bend toward Aerie Peak
   when onquest 49
   when onquest 3661
   when !complete 3661
-  when level<44.94
+  when level<45.23
   zone The Hinterlands
   kill 2924 x6 @24.70,51.08 era
   tip Take the wolves between the lodge and the road. Head straight to Rhapsody when you reach the path.

@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/searing-gorge
 title The Badlands and Thorium Point
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 6
+version 7
 faction Alliance
 levels 44-46
 zone The Hinterlands
@@ -59,7 +59,7 @@ step The north trail to the lower camps
   when onquest 86616
   when !complete 86616
   when !onquest 3661
-  when level<45.09
+  when level<45.4
   zone The Hinterlands
   kill 2928 x6 @39.09,52.64 era
   kill 2925 x5 @40.95,55.09 era
@@ -68,7 +68,7 @@ step The north trail to the lower camps
 step The road beyond the bunker
   when onquest 86616
   when onquest 3661
-  when level<45.14
+  when level<45.45
   zone The Hinterlands
   kill 2928 x7 @39.09,52.64 era
   kill 2925 x4 @40.95,55.09 era
@@ -83,7 +83,7 @@ step Totems around the lower huts
 step Wolf pups on the northern approach
   when onquest 86616
   when !complete 86616
-  when level<45.15
+  when level<45.46
   zone The Hinterlands
   kill 2680 x4 @44.65,65.40 era either
   collect 279225 x12 quest 86616.1 either
@@ -92,7 +92,7 @@ step Wolf pups on the northern approach
 step The west approach to the Vilebranch
   when onquest 86616
   when !complete 86616
-  when level<45.23
+  when level<45.54
   zone The Hinterlands
   kill 2639 x4 @43.35,65.38 era
   kill 4466 x4 @45.29,62.74 era
@@ -101,7 +101,7 @@ step The west approach to the Vilebranch
 step At the foot of the altar
   when onquest 86616
   when !complete 86616
-  when level<45.25
+  when level<45.56
   zone The Hinterlands
   kill 4467 x7 @45.34,66.67 era either
   collect 279225 x12 quest 86616.1 either
@@ -118,7 +118,7 @@ step The last totems by the lower huts
 step The track north of the altar
   when onquest 86616
   when !has 9259 x5
-  when level<45.28
+  when level<45.59
   zone The Hinterlands
   kill 4466 x5 @49.45,65.46 era either
   collect 9259 x5 anywhere either
@@ -127,7 +127,7 @@ step The track north of the altar
 step Feathers in the eastern woods
   when onquest 3661
   when !complete 3661
-  when level<45.28
+  when level<45.59
   zone The Hinterlands
   kill 2929 x7 @51.40,58.40 era either
   collect 10819 x15 quest 3661.1 either
@@ -203,6 +203,7 @@ step Lotwil’s greater elementals
   when !onquest 712
   zone Badlands
   accept 712
+  tip Bring any Frost Oil and a Gyrochronatom to Lotwil when you return. Lucien can use a pair of Patterned Bronze Bracers.
 
 step Bracers south of the ogres
   when level>=42
@@ -380,7 +381,7 @@ step The first three elementals
   when onquest 3442
   when !has 10509 x4
   when level>=45
-  when level<45.92
+  when level<46.23
   zone Searing Gorge
   kill 5850 x3 @45.49,47.81 era either
   collect 10509 x4 quest 3442.1 either
@@ -390,7 +391,7 @@ step The ridge before the dig
   when onquest 3442
   when !has 10509 x4
   when level>=45
-  when level<45.92
+  when level<46.23
   zone Searing Gorge
   kill 5850 x3 @57.56,45.02 era either
   collect 10509 x4 quest 3442.1 either
@@ -400,7 +401,7 @@ step Tempered golems around the dig
   when onquest 3442
   when !has 10511 x4
   when level>=45
-  when level<45.92
+  when level<46.23
   zone Searing Gorge
   kill 5853 x5 @63.99,58.22 era either
   collect 10511 x4 quest 3442.2 either
@@ -448,7 +449,7 @@ step Oil from the northern camp
   when level>=45
   when onquest 3442
   when !has 10511 x4
-  when level<45.94
+  when level<46.25
   zone Searing Gorge
   kill 5853 x2 @68.10,33.47 era either
   collect 10511 x4 quest 3442.2 either
@@ -485,7 +486,7 @@ step Goodsteel’s ledger
 step The spider trail north of the outhouse
   when onquest 4450
   when !has 11725 x20
-  when level<46.79
+  when level<47.1
   zone Searing Gorge
   kill 5856 x5 @63.53,50.79 era either
   collect 11725 x20 quest 4450.2 npc 5856 @63.53,50.79 era either

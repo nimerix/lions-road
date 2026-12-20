@@ -1,16 +1,21 @@
 guide lions-road/alliance/human-solo/gaping-chasm
 title The Gaping Chasm and Thistleshrub Valley
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 1
+version 2
 faction Alliance
 levels 48-49
 zone Tanaris
-next lions-road/alliance/human-solo/nethergarde
+next lions-road/alliance/human-solo/ungoro
 
 step The ledger and supplies for Goodsteel
   when complete 4450
   zone Tanaris
   turnin 4450
+
+step Goodsteel’s missing parts
+  when onquest 4450
+  when !complete 4450
+  abandon 4450 -- Skip this step to keep the order. The route leaves the spider shafts here.
 
 step The tragan from the Hinterlands
   when complete 2641
@@ -88,10 +93,34 @@ step The homing robot east of the chasm
   turnin 351
   tip Hand over the beacon if you found one. Leave the escort.
 
+step The open sand south of the pillar
+  when onquest 10
+  when !complete 10
+  when level<48.91
+  zone Tanaris
+  kill 5420 x3 @50.22,50.14 era
+  tip Head southeast from the pillar. Leave the ogres to the west.
+
+step The approach to the chasm
+  when onquest 10
+  when !complete 10
+  when level<48.91
+  zone Tanaris
+  kill 5424 x4 @51.20,55.97 era
+  tip Cut east through the scorpids to approach the hive from the north.
+
+step The bank above the entrance
+  when onquest 10
+  when !complete 10
+  when level<48.91
+  zone Tanaris
+  kill 5426 x3 @53.23,57.36 era
+  tip Follow the bank down to the hive. Look for the entrance below the ridge.
+
 step The lip of the Gaping Chasm
   when !complete 10
   when level>=48
-  when level<48.58
+  when level<49.38
   when onquest 10
   zone Tanaris
   kill 5441 x4 @55.04,64.63 era
@@ -101,7 +130,7 @@ step The lip of the Gaping Chasm
 step The curved path into the hive
   when !complete 10
   when level>=48
-  when level<48.58
+  when level<49.38
   when onquest 10
   zone Tanaris
   kill 5451 x3 @54.07,66.11 era
@@ -111,7 +140,7 @@ step The curved path into the hive
 step The northeast tunnel
   when !complete 10
   when level>=48
-  when level<48.58
+  when level<49.38
   when onquest 10
   zone Tanaris
   kill 5454 x3 @54.78,69.31 era
@@ -121,7 +150,7 @@ step The northeast tunnel
 step The opening into the large chamber
   when !complete 10
   when level>=48
-  when level<48.58
+  when level<49.38
   when onquest 10
   zone Tanaris
   kill 5452 x4 @54.35,71.06 era
@@ -138,7 +167,7 @@ step The gear against the left wall
 
 step The way out of the hive
   when complete 10
-  when level<48.52
+  when level<49.32
   zone Tanaris
   kill 5453 x3 @56.02,71.30 era
   kill 5454 x3 @54.78,69.31 era
@@ -146,12 +175,47 @@ step The way out of the hive
 
 step A clear cave at 47
   when level>=48
-  when level>=47
   when !complete 5863
   when onquest 5863
   zone Tanaris
   kill 12046 quest 5863.3 @41.39,57.72 era
-  tip Wait for the patrol to leave the entrance. Pull Gor’marok out of the cave. If he has company, leave him until the survey trip.
+  tip Wait for the patrol to leave the entrance. Pull Gor’marok out of the cave. If he has company, skip the cave.
+
+step The western edge of the chasm road
+  when onquest 1452
+  when !complete 1452
+  when level<49.03
+  when !has 6257 x3
+  zone Tanaris
+  kill 5430 x5 @41.05,64.62 era either
+  collect 6257 x3 anywhere either
+  tip Check the rocs over the ruins for any missing gizzards. Leave as soon as the path ahead is clear.
+
+step The broken walls east of the valley
+  when onquest 3362
+  when !complete 3362
+  when level<49
+  zone Tanaris
+  kill 5427 x5 @38.19,67.68 era
+  tip Take the hyenas between the ruins. Keep moving west toward the shrubs.
+
+step The second group of rocs
+  when onquest 1452
+  when !complete 1452
+  when level<49.03
+  when !has 6257 x3
+  zone Tanaris
+  kill 5430 x5 @36.67,69.73 era either
+  collect 6257 x3 anywhere either
+  tip Check the rocs over the ruins for any missing gizzards. Leave as soon as the path ahead is clear.
+
+step The rise above the valley
+  when onquest 3362
+  when !complete 3362
+  when level<49
+  zone Tanaris
+  kill 5421 x4 @35.65,67.60 era
+  tip Go west past the basilisks. Pull them away from the shrubs and wait out the stun before moving on.
 
 step The dew collectors among the roots
   when onquest 2605

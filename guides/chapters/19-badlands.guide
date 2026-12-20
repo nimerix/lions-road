@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/badlands
 title The temple and the Badlands
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 8
+version 9
 faction Alliance
 levels 41-43
 zone Riverglades
@@ -11,6 +11,7 @@ step Farholde Keep to Booty Bay
   zone Riverglades
   goto 60.59,81.57 "Farholde Keep flight master" live
   fly "Booty Bay"
+  note "If you have Frost Oil, a Gyrochronatom or Patterned Bronze Bracers in the bank, take them to the Badlands. Skip anything you would have to farm."
 
 step News of the race for Krazek
   when onquest 1115
@@ -109,7 +110,7 @@ step The last bend before Booty Bay
   tip Loot on the way back for Dizzy and Deeg. Leave the beach when you reach the path, even if the drops are missing.
 
 step The path back through the Bloodsail camps
-  when level<42.15
+  when level<42.25
   when complete 604
   when onquest 587
   when !complete 587
@@ -242,7 +243,7 @@ step The east path out of the western ruins
   when onquest 621
   when !complete 621
   when onquest 609
-  when level<42.55
+  when level<42.65
   zone Stranglethorn Vale
   kill 1491 x5 @34.97,50.57 era either
   collect 4016 x12 quest 621.1 npc 1491 @34.97,50.57 era either
@@ -759,7 +760,7 @@ step Scrap at the camp by the supply crate
 step The rise beyond the troggs
   when onquest 706
   when !complete 706
-  when level<42.41
+  when level<42.51
   zone Badlands
   kill 2730 x5 @72.68,33.39 era
   tip Stay above the ravine. Stop at the first whelps.
@@ -871,7 +872,7 @@ step The east side of Agmond's End
   tip Approach from the east, well outside the tents. Keep to the scattered bonesnappers.
 
 step The southern edge of Agmond’s End
-  when level<42.30
+  when level<42.4
   when onquest 732
   when turnedin 739
   zone Badlands
@@ -952,7 +953,7 @@ step The southern path into the ravine
   when level>=42
   when onquest 712
   when !complete 712
-  when level<42.71
+  when level<42.81
   zone Badlands
   kill 2718 x4 @9.53,77.84 era
   tip Use the path on the western edge of the ogres for the last test. Pull shamans out of camp before turning southeast.
@@ -973,6 +974,96 @@ step Bracers at the west pass
   when onquest 712
   when !complete 712
   abandon 712 -- Skip to keep the bracers. Move on even if the last few did not drop.
+
+step Frost Oil at the camp
+  when level>=42
+  when has 3829
+  when !turnedin 713
+  when !onquest 713
+  zone Badlands
+  accept 713 optional
+
+step Frost Oil at the camp from your bags
+  when level>=42
+  when has 3829 x1
+  when onquest 713
+  zone Badlands
+  collect 3829 x1 anywhere
+  turnin 713
+
+step The Gyrochronatom
+  when level>=42
+  when turnedin 713
+  when has 4389
+  when !turnedin 714
+  when !onquest 714
+  zone Badlands
+  accept 714
+
+step The Gyrochronatom from your bags
+  when level>=42
+  when has 4389 x1
+  when onquest 714
+  zone Badlands
+  collect 4389 x1 anywhere
+  turnin 714
+
+step Bronze bracers for Lucien
+  when level>=42
+  when turnedin 712
+  when has 2868
+  when !turnedin 716
+  when !onquest 716
+  zone Badlands
+  accept 716
+
+step Bronze bracers for Lucien from your bags
+  when level>=42
+  when has 2868 x1
+  when onquest 716
+  zone Badlands
+  collect 2868 x1 anywhere
+  turnin 716
+
+step Lotwil's binding
+  when level>=43
+  when level>=42
+  when turnedin 712
+  when turnedin 714
+  when !turnedin 734
+  when !onquest 734
+  zone Badlands
+  accept 734
+
+step Lucien by the wagon
+  when level>=42
+  when onquest 734
+  zone Badlands
+  turnin 734
+  accept 777
+
+step Lotwil's experiment
+  when level>=43
+  when level>=42
+  when onquest 777
+  zone Badlands
+  turnin 777
+  accept 778
+  tip Finish your preparations before you accept. The elemental appears at the camp.
+
+step The elemental at the camp
+  when level>=43
+  when level>=42
+  when onquest 778
+  zone Badlands
+  collect 4847 quest 778.1 npc 2919 @26.01,45.78 era
+  tip Kill the summoned guardian and loot the shackles.
+
+step The shackles for Lotwil
+  when level>=42
+  when complete 778
+  zone Badlands
+  turnin 778
 
 step The western pass to Searing Gorge
   goto 1.09,62.92 "Searing Gorge pass"

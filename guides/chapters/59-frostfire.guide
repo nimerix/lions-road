@@ -1,0 +1,484 @@
+guide lions-road/alliance/human-solo/frostfire
+title Frostfire, Everlook and the Twin Colossals
+folder Lion's Road 3.0 - Alliance solo 1-60
+version 1
+faction Alliance
+levels 53-55
+zone Winterspring
+next lions-road/alliance/human-solo/silver-heart
+
+step Wennzut near the springs
+  when level>=53
+  when !turnedin 92094
+  when !onquest 92094
+  zone Winterspring
+  accept 92094
+  tip Take the message for Mount Hyjal. Hold it until you cross the gorge.
+
+step The path below Wennzut
+  when level>=53
+  when level<54.45
+  when onquest 3909,980,978,4842
+  zone Winterspring
+  kill 7450 x3 @28.99,45.03 era
+  tip Take the edge of the snowfield. Look for loose feathers around the springs.
+
+step The feathers at Frostfire Hot Springs
+  when !complete 978
+  when onquest 978
+  zone Winterspring
+  collect 12383 x10 quest 978.1 @32.81,44.14 live
+  tip Pick them up from the snow around the pools. They are ground spawns. Look on the east side toward the road if the nearest ones have been taken.
+
+step The snowfield east of the springs
+  when level>=53
+  when level<54.45
+  when onquest 3909,980,978,4842
+  zone Winterspring
+  kill 7444 x4 @34.38,43.88 era
+  tip Head east along the valley, staying south of the furbolg camp.
+
+step The bend above Frostfire
+  when level>=53
+  when level<54.45
+  when onquest 3909,980,978,4842
+  zone Winterspring
+  kill 7450 x3 @37.77,40.56 era
+  tip Take the open slope toward the road. Avoid the camp southeast of you.
+
+step The first fork in the road
+  when level>=53
+  when level<54.45
+  when onquest 3909,980,978,4842
+  zone Winterspring
+  kill 7444 x4 @39.47,38.87 era
+  tip Follow the road east toward Everlook. Keep clear of the furbolg sentries to the south.
+
+step The path above the fork
+  when level>=53
+  when level<54.45
+  when onquest 3909,980,978,4842
+  zone Winterspring
+  kill 7450 x3 @44.02,37.62 era
+  tip Stay close to the road and away from the lake. Leave the yetis for Umi’s order.
+
+step The tree line below Starfall
+  when level>=53
+  when level<54.45
+  when onquest 3909,980,978,4842
+  zone Winterspring
+  kill 7444 x4 @48.11,34.82 era
+  tip Use the road north of the lake. Stay away from the ruins and avoid the high ground beyond Starfall.
+
+step The eastern edge of the snowfield
+  when level>=53
+  when level<54.45
+  when onquest 3909,980,978,4842
+  zone Winterspring
+  kill 7450 x3 @49.35,35.12 era
+  tip Leave the owlbeasts east of this stretch alone. The next stop is Everlook.
+
+step The Everlook flight master
+  when !taxi "Everlook"
+  zone Winterspring
+  getfp "Everlook"
+  tip Learn the flight before you bind.
+
+step The inn at Everlook
+  when !bound "Everlook"
+  zone Winterspring
+  sethome "Everlook"
+  tip Use this hearth for the return from Feralas.
+
+step Meggi’s report for Donova
+  when level>=52
+  when !turnedin 5082
+  when !onquest 5082
+  when !turnedin 6603
+  when !onquest 6603
+  zone Winterspring
+  accept 6603
+
+step Harlo’s report for Jaron
+  when level>=53
+  when !turnedin 4861
+  when !onquest 4861
+  when !turnedin 6604
+  when !onquest 6604
+  zone Winterspring
+  accept 6604
+
+step Umi’s first yeti order
+  when level>=52
+  when !turnedin 977
+  when !onquest 977
+  when !turnedin 3783
+  when !onquest 3783
+  zone Winterspring
+  accept 3783
+  tip Take the fur order now. Use the lower road west of town before you try the ice caves.
+
+step Everlook to Feathermoon
+  when onquest 4142,3909
+  zone Winterspring
+  goto 62.33,36.64 "Everlook flight master" era
+  fly "Feathermoon"
+
+step The bloodpetal at the Twin Colossals
+  when onquest 4142
+  zone Feralas
+  turnin 4142
+  tip Do not take the temple assignment. Gregan also has the bait for Donova’s order.
+
+step Gregan’s bait for Miblon
+  when !complete 3909
+  when !has 11141
+  when !has 11242
+  when !has 11243
+  when onquest 3909
+  zone Feralas
+  buy 11141 x1 npc 7775
+  tip Ask Gregan for the bait. Keep it until you reach the doorway.
+
+step Gregan’s elixir exchange
+  when onquest 3909
+  when !complete 3909
+  when !has 11243
+  when !turnedin 4041
+  when !onquest 4041
+  zone Feralas
+  accept 4041 optional
+  tip Take the exchange if offered. If Gregan uses dialogue, trade the root through his dialogue instead.
+
+step The doorway north of Gregan
+  when !complete 3909
+  when has 11141
+  when !has 11242
+  when !has 11243
+  when onquest 3909
+  zone Feralas
+  use 11141 @44.62,10.52 era -- Bait Miblon away from the door.
+  collect 11242 x1 @44.62,10.52 era
+  tip Drop the bait on the ground in front of Miblon and go through the door for the Evoroot while he moves.
+
+step Gregan’s exchange at the Colossals
+  when has 11242
+  when onquest 4041
+  zone Feralas
+  turnin 4041 optional
+
+step The root for Gregan
+  when !complete 3909
+  when onquest 3909
+  zone Feralas
+  collect 11243 quest 3909.1 npc 7775 @45.11,25.53 live
+  tip Bring the root to Gregan. Keep the spare elixirs. You will need one in Gadgetzan.
+
+step Check the spare elixirs
+  when onquest 3909
+  when has 11243
+  zone Feralas
+  collect 11243 x3 anywhere
+  tip Keep the entire stack for the later trip. Skip this check if you have fewer. You can leave out the graveyard detour.
+
+step From Feathermoon to Erelas
+  when complete 978
+  when zone "Feralas"
+  zone Feralas
+  goto 30.26,43.32 "Feathermoon flight master" era
+  fly "Rut'theran Village"
+
+step From Everlook to Erelas without the Feralas errand
+  when complete 978
+  when zone "Winterspring"
+  zone Winterspring
+  goto 62.33,36.64 "Everlook flight master" era
+  fly "Rut'theran Village"
+
+step The feathers for Erelas
+  when complete 978
+  zone Teldrassil
+  turnin 978
+
+step Use the Everlook hearth at the village
+  when zone "Teldrassil"
+  when has 6948
+  when !cooldown item 6948
+  when bound "Everlook"
+  zone Teldrassil
+  hearth "Everlook"
+
+step The village flight to Everlook
+  when zone "Teldrassil"
+  zone Teldrassil
+  goto 58.40,93.93 "Rut'theran Village flight master" era
+  fly "Everlook"
+
+step Use the Everlook hearth in Feralas
+  when zone "Feralas"
+  when has 6948
+  when !cooldown item 6948
+  when bound "Everlook"
+  zone Feralas
+  hearth "Everlook"
+
+step Feathermoon to Everlook if the hearth is cooling
+  when zone "Feralas"
+  zone Feralas
+  goto 30.26,43.32 "Feathermoon flight master" era
+  fly "Everlook"
+
+step The western approach from Everlook
+  when level>=53
+  when onquest 3783
+  when !complete 3783
+  when !has 12366 x10
+  zone Winterspring
+  kill 7457 x4 @54.43,36.30 era either
+  collect 12366 x10 anywhere either
+  tip Hunt the lone yetis by the road. Avoid maulers and leave the eastern cave for later.
+
+step Harlo’s message at Starfall
+  when onquest 6604
+  zone Winterspring
+  turnin 6604
+  accept 4861
+  tip Carry the order until the trip south. Do not pass through the dragon camp.
+
+step Ivy’s message to Wynd
+  when onquest 5249
+  zone Winterspring
+  turnin 5249
+  accept 5244
+
+step Jaron beside Wynd
+  when onquest 5244
+  zone Winterspring
+  turnin 5244
+  accept 5245
+  tip Keep the digging tool. The ghosts at the lake are for a later trip.
+
+step The descent from Starfall
+  when level>=53
+  when onquest 3783
+  when !complete 3783
+  when !has 12366 x10
+  zone Winterspring
+  kill 7457 x5 @53.19,35.95 era either
+  collect 12366 x10 anywhere either
+  tip Stay around the snowfield below the village and keep moving west.
+
+step The western end of Starfall
+  when level>=53
+  when level<54.5
+  when onquest 6603,3783,5249,3909,6604
+  zone Winterspring
+  kill 7444 x4 @48.11,34.82 era
+  tip Follow the road west. Avoid the lake to the south and the maulers to the north.
+
+step The ridge on the road west
+  when level>=53
+  when onquest 3783
+  when !complete 3783
+  when !has 12366 x10
+  zone Winterspring
+  kill 7457 x5 @44.69,35.63 era either
+  collect 12366 x10 anywhere either
+  tip Work along the slope beside the road. Check the scattered yetis for fur.
+
+step The edge above the lake road
+  when level>=53
+  when level<54.5
+  when onquest 6603,3783,5249,3909,6604
+  zone Winterspring
+  kill 7450 x3 @44.02,37.62 era
+  tip Work along the open side of the ridge. Stay off the ice.
+
+step The next stretch of road
+  when level>=53
+  when onquest 3783
+  when !complete 3783
+  when !has 12366 x10
+  zone Winterspring
+  kill 7457 x6 @40.17,39.32 era either
+  collect 12366 x10 anywhere either
+  tip There are more rogue yetis in the low ground on both sides of this bend.
+
+step The downhill road back to the springs
+  when level>=53
+  when level<54.5
+  when onquest 6603,3783,5249,3909,6604
+  zone Winterspring
+  kill 7444 x4 @39.47,38.87 era
+  tip Pass above the southern furbolg camp for now. Pick up both reports at Frostfire.
+
+step The last hill near the springs
+  when level>=53
+  when onquest 3783
+  when !complete 3783
+  when !has 12366 x10
+  zone Winterspring
+  kill 7457 x4 @32.39,39.98 era either
+  collect 12366 x10 anywhere either
+  tip Check the last strays. You will pass these hills again on the way to Everlook.
+
+step The elixir for Donova
+  when complete 3909
+  zone Winterspring
+  turnin 3909
+  accept 3912
+  tip Keep a spare elixir. The graveyard quest involves dying and is optional.
+
+step Meggi’s letter at the springs
+  when onquest 6603
+  zone Winterspring
+  turnin 6603
+  accept 5082
+
+step Donova’s hunt if you have the introduction
+  when turnedin 6603
+  when level>=53
+  when !turnedin 5082
+  when !onquest 5082
+  zone Winterspring
+  accept 5082
+
+step Pathfinders above the springs
+  when level>=53
+  when !complete 5082
+  when onquest 5082
+  zone Winterspring
+  kill 7442 x8 quest 5082.1 @31.43,36.30 era upto 4
+  kill 7441 x8 quest 5082.3 @33.03,36.83 era upto 4
+  tip Pull the pathfinders and totemics off the edge of camp. Avoid the level 56 den watchers. Loot a flask if you see it.
+
+step The southern Winterfall camp
+  when level>=53
+  when !complete 5082
+  when onquest 5082
+  zone Winterspring
+  kill 7442 x8 quest 5082.1 @40.85,42.52 era
+  kill 7441 x8 quest 5082.3 @40.07,43.41 era
+  tip Follow the road east then turn south at the bend. Take the last pathfinders and totemics on the outside of camp. Keep an Empty Firewater Flask if it drops.
+
+step The discarded flask if it dropped
+  when !onquest 5084
+  when !turnedin 5084
+  when has 12771
+  when !turnedin 5083
+  when !onquest 5083
+  zone Winterspring
+  accept 5083 item 12771
+  tip No flask means no cauldron visit. There will be another chance at the den watchers.
+
+step The flask for Donova
+  when onquest 5083
+  zone Winterspring
+  turnin 5083
+  accept 5084
+
+step Return to the Felwood side of the tunnel
+  when onquest 5084
+  when rep "Timbermaw Hold" Unfriendly
+  zone Felwood
+  enter "Felwood"
+  goto 67.93,4.70 "Felwood exit" era
+  tip Take the southern fork. Leave the Timbermaw alone.
+
+step A Winterfall totem for Kernda
+  when rep "Timbermaw Hold" Neutral
+  when has 20742
+  accept 8471 item 20742
+
+step The Winterfall totem
+  when onquest 8471
+  turnin 8471
+
+step The rise beside the northern village
+  when level>=53
+  when level<54.5
+  when onquest 5084
+  zone Felwood
+  kill 7158 x4 @61.46,11.15 era
+  tip Use the edge of the camp. Pull the shamans past the huts.
+
+step The path to the cauldron
+  when level>=53
+  when level<54.5
+  when onquest 5084
+  zone Felwood
+  kill 7156 x4 @62.08,7.12 era
+  tip Pass above the huts. Avoid Bloodmaw while he patrols the middle.
+
+step The cauldron on the north side
+  when onquest 5084
+  zone Felwood
+  turnin 5084
+  accept 5085
+  tip Use the cauldron again for the return. Stay on the outer side of the camp.
+
+step The east fork for Donova
+  when onquest 5085
+  zone Winterspring
+  enter "Winterspring"
+  goto 27.96,34.56 "Winterspring exit" era
+
+step The sample for Donova
+  when onquest 5085
+  zone Winterspring
+  turnin 5085
+  accept 5086
+  tip Take the order for droplets and save it for Irontree Woods.
+
+step The southern side of the fork
+  when level>=53
+  when level<54.03
+  when onquest 3783,5082
+  zone Winterspring
+  kill 7450 x3 @37.77,40.56 era
+  tip Move back toward the road from the southern camp. Take the owlbeasts along the snowbank.
+
+step The trees along the fur trail
+  when level>=53
+  when level<54.03
+  when onquest 3783,5082
+  zone Winterspring
+  kill 7444 x4 @39.47,38.87 era
+  tip Cross the main road and look for lone bears among the yetis. Stay out of the camp.
+
+step The low hills on the way east
+  when !complete 3783
+  when onquest 3783
+  zone Winterspring
+  collect 12366 x10 quest 3783.1 npc 7457 @39.64,39.74 live
+  tip Check the rogue yetis you pass on both sides of the road. If this hill is clear, keep heading toward the village. Avoid the higher ice caves.
+
+step The rise between the two camps
+  when level>=53
+  when level<54.03
+  when onquest 3783,5082
+  zone Winterspring
+  kill 7450 x3 @44.02,37.62 era
+  tip Rejoin the main road. Stay clear of the lake.
+
+step The high path back to Everlook
+  when level>=53
+  when level<54.03
+  when onquest 3783,5082
+  zone Winterspring
+  kill 7444 x4 @48.11,34.82 era
+  tip Head toward Everlook. Keep away from the larger maulers.
+
+step The turn toward town
+  when level>=53
+  when level<54.03
+  when onquest 3783,5082
+  zone Winterspring
+  kill 7457 x4 @53.19,35.95 era
+  tip Follow the road east. Check the last rogue yetis for missing fur.
+
+step The first bundle of fur for Umi
+  when complete 3783
+  zone Winterspring
+  turnin 3783
+  tip Leave the horn order for 55. You will need to face level 57 yetis.

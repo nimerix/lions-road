@@ -1,0 +1,329 @@
+guide lions-road/alliance/human-solo/thalassian-camp
+title Kim’jael and the Tower of Eldara
+folder Lion's Road 3.0 - Alliance solo 1-60
+version 1
+faction Alliance
+levels 51-53
+zone Burning Steppes
+next lions-road/alliance/human-solo/fungal-rock
+
+step Use the Ratchet hearth if it is ready
+  when bound "Ratchet"
+  when has 6948
+  when !cooldown item 6948
+  when zone "Burning Steppes"
+  zone Burning Steppes
+  hearth "Ratchet"
+
+step From the flight master to Booty Bay
+  when zone "Burning Steppes"
+  zone Burning Steppes
+  goto 84.38,68.30 "Morgan's Vigil flight master" era
+  fly "Booty Bay"
+
+step The east pier at Booty Bay
+  when zone "Stranglethorn Vale"
+  when !zone "The Barrens"
+  zone Stranglethorn Vale
+  goto 25.67,73.08 "Boat to Ratchet" era
+  note "Board the Ratchet boat. Stay aboard until it docks in Kalimdor."
+  enter "The Barrens"
+  goto 63.80,38.75 "Ratchet wharf" map 1413 era
+
+step Ratchet to Talrendis Point
+  when zone "The Barrens"
+  zone The Barrens
+  goto 63.12,37.11 "Ratchet flight master" era
+  fly "Talrendis Point"
+
+step The order for Razorgill if you left it
+  when turnedin 88884
+  when level>=51
+  when !turnedin 89037
+  when !onquest 89037
+  zone Azshara
+  accept 89037
+
+step The western bank below the ridge
+  when level>=51
+  when level<52.05
+  when onquest 89037
+  zone Azshara
+  kill 6190 x5 @25.60,54.93 era
+  tip Work northeast from the bridge. Stay on the open side of the trees.
+
+step The bend by the naga
+  when level>=51
+  when level<52.05
+  when onquest 89037
+  zone Azshara
+  kill 6193 x5 @29.76,52.96 era
+  tip Follow the stream east before turning north. Do not bother the furbolgs.
+
+step The path north of Eldarath
+  when level>=51
+  when level<52.05
+  when onquest 89037
+  zone Azshara
+  kill 8762 x5 @37.01,40.76 era
+  tip Look for Ekkal up the slope. Avoid the Timbermaw camps.
+
+step Ekkal north of the ruins
+  when level>=51
+  when !turnedin 86746
+  when !onquest 86746
+  zone Azshara
+  accept 86746
+  tip Take the Legashi order. Leave any work that needs Timbermaw standing for another visit.
+
+step The ridge east of Kim’jael
+  when level>=51
+  when onquest 86746
+  when !complete 86746
+  zone Azshara
+  along until ledge
+  kill 6200 x5 quest 86746.1 @57.69,21.60 live
+  kill 6201 x5 quest 86746.2 @57.68,21.15 live
+  kill 6202 x5 quest 86746.3 @57.71,21.00 live
+  tip Take any Legashi you pass on the way to the camp. Watch for hidden rogues. Leave the rest for the crest after the crates.
+
+step Kim’jael on the ridge
+  when level>=51
+  when !turnedin 3601
+  when !onquest 3601
+  zone Azshara
+  accept 3601
+  tip Talk to Kim’jael before opening the crates. Arille’s wine and the four belongings come from the same camp.
+
+step The bottles for Arille
+  when onquest 96609
+  when !complete 96609
+  zone Azshara
+  along until wine
+  collect 274966 x10 quest 96609.1 npc 6198 @55.46,29.50 era
+
+step The four missing pieces
+  when onquest 3601
+  when !complete 3601
+  zone Azshara
+  along until crates
+  collect 10717 quest 3601.1 @56.30,28.80 era
+  collect 10715 quest 3601.2 @56.40,28.40 era
+  collect 10722 quest 3601.3 @57.00,28.40 era
+  collect 10718 quest 3601.4 @57.90,29.10 era
+  tip Open crates around the tents. Check each for all four items.
+
+step The north tents of the Thalassian camp
+  when level>=51
+  when level<52.05
+  when onquest 3601,96609
+  zone Azshara
+  kill 6199 x5 @55.93,26.17 era
+  tip Approach from the hill. Pull the casters up the slope and check each crate as you go.
+
+step Surveyors along the west edge
+  when level>=51
+  when onquest 96609
+  when !complete 96609
+  when !has 274966 x10
+  zone Azshara
+  kill 6198 x6 @55.46,29.50 era either
+  collect 274966 x10 anywhere either
+  tip Circle the outside of the tents. Loot the surveyors while checking the crates.
+
+step The second row of tents
+  when level>=51
+  when onquest 96609
+  when !complete 96609
+  when !has 274966 x10
+  zone Azshara
+  kill 6198 x5 @58.02,28.18 era either
+  collect 274966 x10 anywhere either
+  tip Take the southeast line of tents. Mark the last crate you checked and head north.
+
+step The narrow gap between the tents
+  when level>=51
+  when level<52.05
+  when onquest 3601,96609
+  zone Azshara
+  kill 6199 x5 @56.75,27.28 era
+  tip Use the tent corners to bring the casters out one at a time. Watch for Hawkhelm.
+
+step The Thalassian supply crates
+  label crates
+  when onquest 3601
+  when !complete 3601
+  zone Azshara
+  collect 10717 quest 3601.1
+  collect 10715 quest 3601.2
+  collect 10722 quest 3601.3
+  collect 10718 quest 3601.4
+  tip Open the scattered crates for each of the four belongings.
+
+step The four belongings for Kim’jael
+  when complete 3601
+  zone Azshara
+  turnin 3601
+  accept 5534
+  tip Keep the rune job for the naga on the return from the tower.
+
+step The Legashi on the ridge above the camp
+  label ledge
+  when level>=51
+  when !complete 86746
+  when onquest 86746
+  zone Azshara
+  kill 6200 x5 quest 86746.1 @57.69,21.60 live
+  kill 6201 x5 quest 86746.2 @57.68,21.15 live
+  kill 6202 x5 quest 86746.3 @57.71,21.00 live
+  tip Follow the crest east of Kim’jael. Take the roaming satyrs before the casters. Do not cross into the stronghold.
+
+step The approach to the eastern camp
+  when level>=51
+  when onquest 96609
+  when !complete 96609
+  when !has 274966 x10
+  zone Azshara
+  kill 246920 x5 @66.35,27.30 era either
+  collect 274966 x10 anywhere either
+  tip Look for the last bottles on the arcanists. Pull from the western side, well away from the middle.
+
+step Arcanists on the seaward side
+  when level>=51
+  when onquest 96609
+  when !complete 96609
+  when !has 274966 x10
+  zone Azshara
+  kill 246920 x5 @68.79,29.51 era either
+  collect 274966 x10 anywhere either
+  tip Stay outside and pull single arcanists. Leave the remaining bottles if you cannot split the group.
+
+step The east path down to the shore
+  label wine
+  when level>=51
+  when level<52.05
+  when onquest 89037
+  when !complete 89037
+  zone Azshara
+  kill 6348 x3 @67.79,33.15 era
+  tip Turn southeast toward the coast. Check the water before going down to the beach.
+
+step The shoreline before the peninsula
+  when level>=51
+  when level<52.05
+  when onquest 89037
+  when !complete 89037
+  zone Azshara
+  kill 6370 x3 @70.50,35.14 era
+  tip Follow the northern shore toward the tower. Stay in the shallows and away from the islands.
+
+step The western edge of the murloc camp
+  when level>=51
+  when level<52.05
+  when onquest 89037
+  when !complete 89037
+  zone Azshara
+  kill 239966 x4 @83.49,37.37 era
+  tip Pull the tidecallers back along the beach. Watch for runners and stay away from the water behind you.
+
+step The strip of sand below the tower
+  when level>=51
+  when level<52.05
+  when onquest 89037
+  when !complete 89037
+  zone Azshara
+  kill 6371 x5 @87.59,33.35 era
+  tip Take the warriors first. Make room to pull Razorgill away from the camp.
+
+step Razorgill by the Tower of Eldara
+  when level>=51
+  when !complete 89037
+  when onquest 89037
+  zone Azshara
+  collect 238385 quest 89037.1 npc 239971 @89.23,30.95 era
+  tip Look along the beach for the orange murloc. Pull him back to the clear sand. Leave him for the Ravencrest trip if the camp is crowded.
+
+step The return along the water
+  when level>=51
+  when level<52.05
+  when complete 89037
+  zone Azshara
+  kill 239966 x4 @87.12,32.94 era
+  tip Head back west on the same shore. Stop before the first rocks to break up groups.
+
+step The western end of the strand
+  when level>=51
+  when level<52.05
+  when complete 89037
+  zone Azshara
+  kill 239966 x4 @65.66,33.31 era
+  tip Follow the shore back toward Saria. Keep the Thalassian camp uphill.
+
+step The last tidecallers near the camp
+  when level>=51
+  when level<52.05
+  when complete 89037
+  zone Azshara
+  kill 239966 x4 @56.95,36.73 era
+  tip Stay on the mainland. Turn southwest for Saria as soon as the beach opens up.
+
+step The memory crystal for Saria
+  when complete 89037
+  zone Azshara
+  turnin 89037
+  tip Leave the monument and the island to the south for level 54.
+
+step The first naga below Saria
+  when level>=51
+  when onquest 5534
+  when !complete 5534
+  when !has 13815 x1
+  zone Azshara
+  kill 6195 x5 @45.45,42.01 era either
+  collect 13815 x1 anywhere either
+  tip Check the sirens as you head down the strand. Only one rune is needed.
+
+step Myrmidons by the inlet
+  when level>=51
+  when onquest 5534
+  when !complete 5534
+  when !has 13815 x1
+  zone Azshara
+  kill 6196 x6 @46.25,45.03 era either
+  collect 13815 x1 anywhere either
+  tip Stay outside the ruined walls. Myrmidons and sirens both drop the rune.
+
+step The waterline below Eldarath
+  when level>=51
+  when onquest 5534
+  when !complete 5534
+  when !has 13815 x1
+  zone Azshara
+  kill 6196 x6 @43.69,50.93 era either
+  collect 13815 x1 anywhere either
+  tip Check the myrmidons below the ruins. Work south along the bank.
+
+step The turn back toward Ekkal
+  when level>=51
+  when onquest 5534
+  when !complete 5534
+  when !has 13815 x1
+  zone Azshara
+  kill 6195 x5 @44.82,53.00 era either
+  collect 13815 x1 anywhere either
+  tip Head back toward Ekkal after this pass, even without a rune. You can check Ravencrest later.
+
+step The Legashi report for Ekkal
+  when complete 86746
+  zone Azshara
+  turnin 86746
+
+step The rune for Kim’jael
+  when complete 5534
+  zone Azshara
+  turnin 5534
+
+step The missing rune
+  when onquest 5534
+  when !complete 5534
+  abandon 5534 -- Leave the tower behind. Skip this step if you want to keep searching on your own.

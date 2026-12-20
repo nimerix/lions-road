@@ -4,7 +4,7 @@ levels 41-44
 zone Loch Modan
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 9
+version 10
 next lions-road/alliance/human-solo/feralas
 
 step The report from Agmond’s End
@@ -202,7 +202,7 @@ step Witherbark scalpers at the first village
   tip Pull scalpers and zealots to the north as you cross the edge of the camp. Leave missing necklaces for the trip to the cages.
 
 step The path to the first cages
-  when level<42.70
+  when level<42.84
   when onquest 2988
   when turnedin 2880
   zone The Hinterlands
@@ -218,7 +218,7 @@ step The cages by the first huts
   tip The cages stand side by side. Check both before turning east.
 
 step The western approach to the third cage
-  when level<42.70
+  when level<42.84
   when onquest 2988
   zone The Hinterlands
   kill 2651 x5 @28.01,58.94 era
@@ -245,7 +245,7 @@ step The last huts before Rhapsody
 step Above the last cage
   when onquest 2988
   when !complete 2988
-  when level<42.87
+  when level<43.01
   zone The Hinterlands
   kill 2652 x5 @31.99,58.42 era
   tip Clear around the last cage. Stop when you can open it and stay well away from Zul’arek.
@@ -265,7 +265,7 @@ step The path out of the huts
   tip Leave by the west path. Avoid Zul’arek if he is up.
 
 step The west path through the huts
-  when level<42.31
+  when level<42.45
   when onquest 2988
   zone The Hinterlands
   kill 2651 x7 @28.01,58.94 era
@@ -438,7 +438,7 @@ step Riftan’s escape route
   tip Bring the last corrupters back toward the rescue path. Leave the champions near the enforcers alone.
 
 step The trail out of Twilight’s Shroud
-  when level<42.45
+  when level<42.59
   when onquest 94888
   zone Riverglades
   kill 256797 x7 @25.18,45.40 live
@@ -464,7 +464,7 @@ step The mine behind the camp
 step The exit past the rescue tents
   when complete 94888
   when level>=42
-  when level<42.9
+  when level<43.04
   zone Riverglades
   kill 256795 x6 @31.31,42.30 live
   kill 256799 x4 @32.21,42.16 live
@@ -516,7 +516,7 @@ step Dunston in the ogre camp
 
 step The ogres in front of Dunston
   when level>=42
-  when level<42.95
+  when level<43.09
   when onquest 96126
   zone Riverglades
   kill 255850 x6 @66.12,19.12 live
@@ -540,7 +540,7 @@ step The opening for Dunston
   tip Check the path from the cage to the gate. Pull brutes into the open before starting the rescue.
 
 step The trail from Gronok to Dunston
-  when level<42.61
+  when level<42.75
   when complete 96126
   when !turnedin 94927
   zone Riverglades
@@ -964,7 +964,7 @@ step The end of the naga beach
   tip Stay below the spring while you clear the bend. Stop if Lord Sakrasis moves down onto the sand.
 
 step The path up from the reeds
-  when level<42.83
+  when level<42.97
   when onquest 617
   when level>=42
   zone Stranglethorn Vale
@@ -985,7 +985,7 @@ step Zanzil's mixture from both camps
 
 step The west wall of the ruins
   when level>=42
-  when level<43.08
+  when level<43.22
   when onquest 621
   when !complete 621
   when onquest 609

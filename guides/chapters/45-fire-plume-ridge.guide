@@ -1,0 +1,122 @@
+guide lions-road/alliance/human-solo/fire-plume-ridge
+title Fire Plume Ridge and the return to Ratchet
+folder Lion's Road 3.0 - Alliance solo 1-60
+version 1
+faction Alliance
+levels 52-54
+zone Un'Goro Crater
+next lions-road/alliance/human-solo/azshara
+
+step Spraggle’s missing friend
+  when level>=52
+  when !onquest 4491
+  when !turnedin 4491
+  when !turnedin 4492
+  when !onquest 4492
+  zone Un'Goro Crater
+  accept 4492
+  tip Take this before leaving the refuge. Find Ringo after the summit so you can walk him straight home.
+
+step Krakle on the way to the ridge
+  when level>=52
+  when !turnedin 980
+  when !onquest 980
+  when !turnedin 974
+  when !onquest 974
+  zone Un'Goro Crater
+  accept 974
+  tip Follow the west bank to the hot springs. Pick up the thermometer before starting up.
+
+step Before Fire Plume Ridge
+  when level<53
+  level 53
+  tip The upper lava pools have level 55 enemies. Leave the climb until 53.
+
+step The west slope of Fire Plume Ridge
+  when level>=53
+  when !complete 4502
+  when onquest 4502
+  zone Un'Goro Crater
+  collect 11829 x9 quest 4502.1 npc 6520 @46.83,45.43 era upto 4
+  tip Loot the elementals along the lower slope. Pass around the elite patrol.
+
+step The hot spot at the summit
+  when level>=53
+  when !complete 974
+  when onquest 974
+  zone Un'Goro Crater
+  use 12472 quest 974.1 @49.64,45.76 live
+  tip Climb from the west. Stand beside the bubbling vent and take the reading. Avoid the elite elemental.
+
+step Ash below the summit
+  when level>=53
+  when !complete 4502
+  when onquest 4502
+  zone Un'Goro Crater
+  collect 11829 x9 quest 4502.1 npc 6520 @49.38,48.03 live
+  tip Work round the outside of the lava, away from Blazerunner. Stick with ordinary elementals, then go down the west side to Krakle.
+
+step The reading for Krakle
+  when complete 974
+  zone Un'Goro Crater
+  turnin 974
+  accept 980
+  tip Take the Winterspring lead. Circle the south foot of the ridge to reach Ringo.
+
+step Ringo inside the cave
+  when level>=53
+  when onquest 4492
+  zone Un'Goro Crater
+  turnin 4492
+  tip Look inside the small cave on the southeast face of the mountain. Check the path north before taking the escort.
+
+step A clear route to the refuge
+  when turnedin 4492
+  when level>=53
+  when !turnedin 4491
+  when !onquest 4491
+  zone Un'Goro Crater
+  accept 4491
+  tip Make room for Spraggle’s Canteen. Ringo follows you. Walk north off the lava and avoid the tar pools and devilsaur patrols.
+
+step Bring Ringo back to Spraggle
+  when onquest 4491
+  zone Un'Goro Crater
+  use 11804 optional -- Use the canteen when Ringo faints.
+  complete 4491
+  tip Stay on foot. Watch behind you and stop beside Ringo whenever he falls. Follow the west side of the river north into the refuge.
+
+step Ringo at the refuge
+  when complete 4491
+  zone Un'Goro Crater
+  turnin 4491
+
+step The sword for Donova
+  when turnedin 3845
+  when !turnedin 3909
+  when !onquest 3909
+  when !turnedin 3908
+  when !onquest 3908
+  zone Un'Goro Crater
+  accept 3908
+  tip Take the sword before the flight. Hold it for Frostfire Hot Springs.
+
+step Muigin’s bloodpetal for Gregan
+  when turnedin 4141
+  when !turnedin 4143
+  when !onquest 4143
+  when !turnedin 4142
+  when !onquest 4142
+  zone Un'Goro Crater
+  accept 4142
+  tip Keep this for Gregan on the next visit to Feralas.
+
+step Marshal’s Refuge to Ratchet
+  zone Un'Goro Crater
+  goto 45.30,5.97 "Marshal's Refuge flight master" era
+  fly "Ratchet"
+
+step The ash for Liv
+  when complete 4502
+  zone The Barrens
+  turnin 4502

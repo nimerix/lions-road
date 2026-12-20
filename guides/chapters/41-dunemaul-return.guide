@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/dunemaul-return
 title Dunemaul and the road to Southshore
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 1
+version 2
 faction Alliance
 levels 47-48
 zone Feralas
@@ -55,14 +55,30 @@ step Rocs on the western approach
   label ridge
   when onquest 1452
   when !has 6257 x3
-  when level<47.51
+  when level<48.16
   zone Tanaris
   kill 5429 x8 @49.34,43.12 era either
   collect 6257 x3 quest 1452.1 either
   tip Look for gizzards between the pillar and the northern tents. Stay north of the ogres.
 
+step Gazers on the south road
+  when level<47.96
+  when onquest 5863
+  when !complete 5863
+  zone Tanaris
+  kill 5420 x4 @48.34,50.42 era
+  tip Follow the road southwest to the compound. Take the gazers between the dunes.
+
+step The turn toward the ruined wall
+  when level<47.96
+  when onquest 5863
+  when !complete 5863
+  zone Tanaris
+  kill 5424 x4 @47.27,52.70 era
+  tip Keep going west toward the wall. Give the packs by the southern pillar room.
+
 step The ruins before the cave
-  when level<47.51
+  when level<48.16
   when onquest 5863
   zone Tanaris
   kill 5473 x3 @39.56,53.78 era
@@ -79,7 +95,7 @@ step Brutes between the tents
   tip Pull north to the sand. Work south outside the wall for the last enforcers. Clear the path to the cave.
 
 step The entrance to Gor’marok’s cave
-  when level<47.52
+  when level<48.17
   when onquest 5863
   when !complete 5863
   zone Tanaris
@@ -95,10 +111,17 @@ step A clear cave at 47
   kill 12046 quest 5863.3 @41.39,57.72 era
   tip Wait for the patrol to leave the entrance. Pull Gor’marok out of the cave. If he has company, leave him until the survey trip.
 
+step The north exit from the compound
+  when level<48
+  when complete 5863
+  zone Tanaris
+  kill 5426 x4 @39.70,46.96 era
+  tip Leave by the north gap and turn northeast toward the rocs.
+
 step The trail back to the northern dunes
   when onquest 1452
   when !has 6257 x3
-  when level<47.58
+  when level<48.23
   zone Tanaris
   kill 5429 x8 @44.02,41.04 era either
   collect 6257 x3 quest 1452.1 either
@@ -212,7 +235,7 @@ step Berdun and the pellet gun
 
 step The edge of Shadowsong on the way north
   when onquest 89013
-  when level<47.62
+  when level<48.27
   zone Azshara
   kill 6116 x5 @16.55,72.73 era
   kill 6117 x5 @17.11,66.61 era
@@ -220,7 +243,7 @@ step The edge of Shadowsong on the way north
 
 step The west edge of Haldarr
   when onquest 89013
-  when level<47.66
+  when level<48.31
   zone Azshara
   kill 6126 x4 @20.27,62.23 era
   kill 6127 x4 @20.16,60.57 era

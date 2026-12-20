@@ -1,379 +1,384 @@
 guide lions-road/alliance/human-solo/ungoro
-title The Un'Goro crater circuit
-levels 49-51
-zone Un'Goro Crater
+title The eastern pools of Un’Goro
+levels 48-50
+zone Tanaris
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 7
-next lions-road/alliance/human-solo/azshara
+version 8
+next lions-road/alliance/human-solo/outer-crater
 
 step The western Tanaris ramp
   zone Tanaris
-  goto 27.08,57.20 "Ramp into Un'Goro"
+  goto 27.08,57.20 "Path down to the crater" era
+  note "Take the descending path west of Thistleshrub Valley. Follow it north below the cliffs."
 
-step Torwa at the foot of the Tanaris ramp
+step The camp below the pass
   zone Un'Goro Crater
   enter "Un'Goro Crater"
-  accept 4289
-  accept 4290
-  note "Pick up loose power crystals as you go. J.D. Collie needs seven of each color."
+  goto 71.64,75.96 "Torwa Pathfinder" era
+  note "Stay on the path all the way down. Watch for roaming devilsaurs and let them pass."
+
+step Torwa by the trail
+  when level>=48
+  when !turnedin 4290
+  when !onquest 4290
+  zone Un'Goro Crater
+  accept 4290 npc 9619 @71.64,75.96 era
+  tip Gather soil and seven power crystals of each color as you travel. Keep a Crystal Infused Scale and A Mangled Journal if they drop.
+
+step Soil along the eastern circuit
+  when onquest 3764
+  when !complete 3764
+  zone Un'Goro Crater
+  along until soil
+  collect 11018 x20 quest 3764.1 @66.58,34.38 live
+
+step The pools west of Torwa
+  when level>=48
+  when level<49.78
+  when onquest 4290
+  when !complete 4290
+  zone Un'Goro Crater
+  kill 6505 x5 @67.65,72.14 era
+  kill 6506 x3 @66.77,71.13 era
+  tip Take the low ground toward the raft. Pull clear of the eggs. Leave Venomhide Ravasaurs alone.
+
+step The shore of the small pond
+  when level>=48
+  when level<49.78
+  when !turnedin 3845
+  when !onquest 3845
+  zone Un'Goro Crater
+  kill 6505 x4 @62.59,71.99 era
+  kill 6506 x3 @61.63,70.89 era
+  tip Work west along the water. Avoid the matriarch. The wreck is at the edge of the pool.
 
 step The wrecked raft
+  when level>=48
+  when !turnedin 3844
+  when !onquest 3844
+  zone Un'Goro Crater
   accept 3844
+  tip Look under the water just off the raft for the small pack.
+
+step The submerged pack
+  when onquest 3844
+  zone Un'Goro Crater
   turnin 3844
   accept 3845
-  use 11107 quest 3845.1 @63.11,69.06 -- Open the pack to recover Linken's belongings.
-  collect 11105 quest 3845.2 @63.11,69.06
-  collect 11106 quest 3845.3 @63.11,69.06
 
-step The fresh kill
-  collect 11504 quest 4290.1
-
-step Torwa's camp
-  turnin 4290
-
-step A scale with the carcass
-  when !onquest 4291
-  when !turnedin 4291
-  when !turnedin 87494
-  when has 280459
-  accept 87494 item 280459
-  turnin 87494
-
-step Torwa's next hunt
-  accept 4291
-
-step Torwa's crystal sample if already level 50
-  when onquest 4291
-  when level>=50
-  accept 87492
-
-step Ravasaur nests
-  collect 11509 x2 quest 4291.1
-  tip Keep a Crystal Infused Scale and A Mangled Journal if they drop. Neither is worth a separate hunt.
-  tip Crossing a nest brings out Lar'korwi's mate, which carries the gland.
-
-step The crystal islet beside the nests
-  when onquest 4291
-  when onquest 87492
-  collect 280417 quest 87492.1
-  turnin 87492
-
-step Torwa's camp
-  turnin 4291
-
-step A scale from the nests
+step The belongings inside
+  when !complete 3845
   when onquest 3845
-  when !turnedin 87494
+  zone Un'Goro Crater
+  use 11107 quest 3845.1 @63.15,68.94 live
+  collect 11105 quest 3845.2 @63.11,69.06 era
+  collect 11106 quest 3845.3 @63.11,69.06 era
+  tip Open the pack from your bags. Save the three items for Linken in the north.
+
+step North from the wreck
+  when level>=48
+  when level<49.78
+  when onquest 4290
+  when !complete 4290
+  zone Un'Goro Crater
+  kill 6505 x5 @65.15,65.40 era
+  kill 6506 x4 @64.47,63.96 era
+  tip Keep to the pools on the right of the path. Pull runners back from the nests.
+
+step From the ferns to the ford
+  when level<49.09
+  when onquest 4290
+  zone Un'Goro Crater
+  kill 6506 x4 @64.47,63.96 era
+  tip Take the runners between the ferns and the bank. Keep an eye on the river for the big patrol.
+
+step The approach to the carcass
+  when level>=48
+  when level<49.78
+  when onquest 4290
+  when !complete 4290
+  zone Un'Goro Crater
+  kill 6507 x4 @64.29,58.65 era
+  kill 6507 x3 @67.14,57.25 era
+  tip Follow the water east. Wait for a clear path to the carcass and keep out of range of the venomhide patrols.
+
+step East end of the shallows
+  when level<49.09
+  when onquest 4290
+  zone Un'Goro Crater
+  kill 6507 x4 @69.65,56.09 era
+  tip Approach the carcass from the riverbank. Leave the cliff to the venomhide patrols.
+
+step The threshadon carcass
+  when !complete 4290
+  when onquest 4290
+  zone Un'Goro Crater
+  collect 11504 quest 4290.1 @68.64,57.21 live
+  tip Take the meat from the carcass. Head south along the same pools, keeping west of the eastern cliff.
+
+step The southern bank of the river
+  when level>=48
+  when level<49.78
+  when onquest 3764
+  when !complete 3764
+  when complete 4290
+  zone Un'Goro Crater
+  kill 6505 x6 @68.23,61.22 era either
+  collect 11018 x20 anywhere either
+  tip Loot soil along the bank. Leave when you have twenty or the path back to Torwa is clear.
+
+step The ford below the carcass
+  when level<49.2
+  when complete 4290
+  zone Un'Goro Crater
+  kill 6505 x5 @67.03,62.91 era
+  tip Cross the ford on the way back to Torwa. Take the ravasaurs on the riverbank and leave the nests alone.
+
+step The meat for Torwa
+  when complete 4290
+  zone Un'Goro Crater
+  turnin 4290 npc 9619 @71.64,75.96 era
+
+step The scent at the nests
+  when turnedin 4290
+  when !turnedin 4291
+  when !onquest 4291
+  zone Un'Goro Crater
+  accept 4291 npc 9619 @71.64,75.96 era
+  tip Approach one nest at a time. Each set of eggs can call a mate.
+
+step The nests west of the camp
+  when level>=48
+  when level<49.78
+  when onquest 4291
+  when !complete 4291
+  zone Un'Goro Crater
+  kill 6505 x4 @68.13,67.45 era
+  kill 6506 x3 @66.27,68.05 era
+  tip Pull the runners away from the eggs before you step close. Leave the large raptors by the cliff alone.
+
+step The southern approach to the nests
+  when level<49.12
+  when onquest 4291
+  when !complete 4291
+  zone Un'Goro Crater
+  kill 6506 x4 @64.06,72.12 era
+  tip Circle toward the eggs from the pond. Avoid touching the eggs until you have room for the mate.
+
+step Two glands from the nests
+  when !complete 4291
+  when onquest 4291
+  zone Un'Goro Crater
+  collect 11509 x2 quest 4291.1 npc 9683 @66.61,70.52 live
+  tip Step onto the eggs to draw out a mate. Move to the next nest after looting a gland. Turn back after two.
+
+step The glands at Torwa’s camp
+  when complete 4291
+  zone Un'Goro Crater
+  turnin 4291 npc 9619 @71.64,75.96 era
+
+step The crystal inside a scale
   when has 280459
-  accept 87494 item 280459
-  turnin 87494
-
-step Tar on the way north
-  when onquest 4504
-  along until pickups
-  collect 11834 x12 npc 6517 -- Loot tar beasts and creepers on the way north. Finish at the eastern pits.
-
-step Marshal's Refuge
-  getfp "Marshal's Refuge"
-  turnin 3845
-  accept 3908
-  accept 3883
-
-step A journal on the first visit
-  when !onquest 3881
-  when !turnedin 3881
-  when !turnedin 3884
-  when has 11116
-  accept 3884 item 11116
-
-step Williden Marshal
-  when !onquest 3881
-  when !turnedin 3881
-  when onquest 3884
-  turnin 3884
-
-step Williden and the refuge pickups
-  label pickups
-  accept 3881
-  accept 3882
-  accept 4284
-  accept 4501
-
-step Spraggle's search on the first visit
-  when !onquest 4243
-  when !turnedin 4243
-  when level>=50
-  accept 4492
-
-step The last pickups at the refuge
-  accept 4141
-  accept 4503
-  accept 4243
-
-step Crystals along the circuit
-  along until crystals
-  complete 4284 @39.30,14.50 era -- Seven each of red, yellow, green and blue.
-
-step Diemetradons and bloodpetals
-  along until bonebed
-  collect 11830 x8 quest 4503.1
-  collect 11114 x8 quest 3882.1
-  collect 11316 x15 quest 4141.1
-
-step Pterrordax on the north and south rims
-  along until southrim
-  kill 9166 x10 quest 4501.1
-
-step Wing scales from both kinds of Pterrordax
-  along until westcliffs
-  collect 11831 x8 quest 4503.2
-
-step Tar pits on the way to the eastern camp
-  collect 11834 x12 quest 4504.1 npc 6517 @59.98,24.95 era
-  tip Loot tar beasts and creepers as you cross the pits east toward the camp. Avoid the higher-level lurkers and lords.
-  note "Pick up seven crystals of each color on the circuit."
-
-step Food at the eastern camp
-  collect 11113 quest 3881.1
-
-step Ravasaurs around the nests
-  when level<50
-  level 50 grind 6506
-  tip The runners are level 49-50. Leave as soon as you reach 50 so you can pick up the rescue at the refuge.
-
-step The Slithering Scar and the last regular Pterrordax
-  label southrim
-  use 11132 quest 3883.1 @48.69,85.32 -- Scrape the wall in the chamber with hanging larvae.
-  tip Finish the regular Pterrordax outside the hive before heading west.
-  kill 9166 x10 quest 4501.1
-
-step Frenzied Pterrordax on the west side
-  along until westcliffs
-  kill 9167 x15 quest 4501.2
-
-step The southern camp
-  collect 11112 quest 3881.2
-
-step The western bone beds
-  label bonebed
-  collect 11114 x8 quest 3882.1
-  collect 11830 x8 quest 4503.1
-  collect 11316 x15 quest 4141.1
-  tip Diemetradons can drop both dinosaur bones and webbed scales.
-
-step The western cliffs
-  label westcliffs
-  kill 9166 x10 quest 4501.1
-  kill 9167 x15 quest 4501.2
-  collect 11831 x8 quest 4503.2
-
-step West and north crystal fields
-  label crystals
-  collect 11186 x7 quest 4284.1
-  collect 11188 x7 quest 4284.2
-  collect 11185 x7 quest 4284.3
-  collect 11184 x7 quest 4284.4
-
-step Krakle before the first climb
-  when !turnedin 4284
-  when onquest 4492
-  when level>=51
-  accept 974
-
-step Ash on the first trip to Ringo
-  when !turnedin 4503
-  when !turnedin 4284
-  when onquest 4492
-  when onquest 4502
-  along until cave
-  collect 11829 x9 npc 6520
-
-step Take Krakle's reading on the way up
-  when !turnedin 4284
-  when onquest 974
-  when onquest 4492
-  use 12472 quest 974.1 @49.69,45.64 -- Take a reading at the hot spot.
-
-step Last ash before the rescue
-  when !turnedin 4284
-  label cave
-  when onquest 4492
-  when onquest 4502
-  when level>=51
-  collect 11829 x9 quest 4502.1 npc 6520 @49.38,48.03 era
-  tip Work east toward Ringo’s cave. Stay clear of the elite at the summit.
-
-step Ringo on the first circuit
-  when !turnedin 4284
-  when onquest 4492
-  collect 11829 x9 quest 4502.1 npc 6520 optional -- At 50, loot lone scorching elementals on the way to Ringo. Finish any missing ash on the climb for Krakle at 51.
-  turnin 4492
-  accept 4491
-
-step North to the refuge with Ringo
-  when onquest 4491
-  use 11804 optional -- Revive Ringo whenever he collapses.
-  complete 4491
-  turnin 4491
-
-step The Pterrordax report with Ringo
-  when turnedin 4491
-  turnin 4501
-
-step Marshal's Refuge
-  turnin 4503
-  turnin 4141
-  accept 4142
-
-step Spraggle without Ringo
-  when onquest 4501
-  turnin 4501
-
-step Spraggle's search on the return to the refuge
-  when !turnedin 4492
-  when !onquest 4492
-  accept 4492
-
-step Spark and the Marshals
-  turnin 3882
-  turnin 3883
-  turnin 3881
-
-step A journal from the crater circuit
-  when !turnedin 3884
-  when has 11116
-  accept 3884 item 11116
-
-step Williden at the refuge
-  when onquest 3884
-  turnin 3884
-
-step J.D. Collie's pylons
-  turnin 4284
-  accept 4285
-  accept 4287
-  accept 4288
-
-step The northern pylon
-  interact 164955 quest 4285.1
-
-step Fungal Rock
-  turnin 4243
-  collect 11478 x2 quest 4289.1
-  collect 11479 x2 quest 4289.2
-  collect 11480 x2 quest 4289.3
-
-step The eastern pylon
-  interact 164957 quest 4287.1
-
-step Torwa's pelts
-  turnin 4289
-
-step A scale with the pelts
   when !turnedin 87494
-  when has 280459
+  when !onquest 87494
+  zone Un'Goro Crater
   accept 87494 item 280459
-  collect 280459 quest 87494.1
 
-step Torwa's crystal scale
+step A scale for Torwa
   when onquest 87494
+  zone Un'Goro Crater
   turnin 87494
+  tip Save the crystal sample until level 50. Leave the bait for a later trip.
 
-step Torwa's crystal sample on the return to the ramp
-  when !turnedin 87492
-  accept 87492
-  collect 280417 quest 87492.1
-  turnin 87492
+step The route to the refuge
+  zone Un'Goro Crater
+  goto 68.23,61.22 "Pools east of the river" era
+  note "Stay east of the volcano. Avoid the stone patrols, the tall devilsaurs and the pterrordax above the ridges."
 
-step The herds south of Fire Plume Ridge
-  when level<51
-  level 51 grind 9163
-  tip Finding the Source needs level 51. Hunt level 51-52 diemetradons south of the volcano on the way west.
+step The hunters at the river bend
+  when level>=48
+  when level<49.19
+  when turnedin 4291
+  zone Un'Goro Crater
+  kill 6507 x6 @66.37,51.76 era
+  tip Follow the river north. Loot the soil and keep the crystals. Give the largest dinosaurs room.
 
-step The western pylon
-  interact 164956 quest 4288.1
+step The northern end of the hunting grounds
+  when level>=48
+  when level<49.19
+  when turnedin 4291
+  zone Un'Goro Crater
+  kill 6507 x4 @67.97,45.17 era
+  tip Follow the trees toward the abandoned tents. Stay west of the stone guardians.
 
-step Krakle at the hot springs
-  when !onquest 974
-  when !turnedin 974
-  accept 974
+step The ferns along the river
+  when level>=48
+  when level<49.19
+  when turnedin 4291
+  zone Un'Goro Crater
+  kill 6509 x6 @69.02,34.59 era
+  tip The lashers also drop soil. Cross toward the shallow pools below the tar pits.
 
-step Ash on the way up Fire Plume Ridge
-  when onquest 4502
-  when !complete 4502
-  along until ash
-  collect 11829 x9 quest 4502.1 npc 6520
+step The eastern stream
+  when level>=48
+  when level<49.19
+  when turnedin 4291
+  zone Un'Goro Crater
+  kill 6511 x5 @68.45,30.13 era
+  tip Stay on the south side of the tar pits. Head northwest to the refuge. Leave any missing soil for the next trip.
 
-step Fire Plume Ridge
-  when onquest 974
-  skipto ash when complete 974
-  use 12472 quest 974.1 @49.69,45.64 -- Take a reading at the hot spot.
+step Marshal’s Refuge above the pools
+  zone Un'Goro Crater
+  getfp "Marshal's Refuge"
+  tip Skirt the tar pits on the grassy side. Run west below the northern cliffs and climb the path into camp. Do not enter the gorilla cave.
 
-step Ash for Liv on the way back to Krakle
-  label ash
-  when onquest 4502
-  when onquest 974
-  collect 11829 x9 quest 4502.1 npc 6520 @46.83,45.43 era
-  tip Hunt scorching elementals on the way down the west side toward Krakle.
-  turnin 974
+step The pack for Linken
+  when complete 3845
+  zone Un'Goro Crater
+  turnin 3845
 
-step Krakle by the hot springs
-  when onquest 974
-  turnin 974
-
-step The New Springs from Krakle
-  when turnedin 974
-  accept 980
-
-step Ringo's cave
-  when onquest 4492
-  turnin 4492
-
-step Start the return to Marshal's Refuge
-  when turnedin 4492
-  when !turnedin 4491
-  accept 4491
-
-step Return with Ringo
-  when onquest 4491
-  use 11804 optional -- Revive Ringo whenever he collapses.
-  complete 4491
-
-step Spraggle with Ringo
-  when onquest 4491
-  turnin 4491
-
-step A journal from the pylon circuit
-  when onquest 4285
-  when !turnedin 3884
+step A journal from the ravasaurs
   when has 11116
+  when !turnedin 3884
+  when !onquest 3884
+  zone Un'Goro Crater
   accept 3884 item 11116
 
-step Williden Marshal
-  when onquest 4285
+step The journal for Williden
   when onquest 3884
+  zone Un'Goro Crater
   turnin 3884
 
-step Marshal's Refuge
-  turnin 4285
-  turnin 4287
-  turnin 4288
-  accept 4321
-  turnin 4321
+step The supplies for Williden
+  when level>=48
+  when !turnedin 3881
+  when !onquest 3881
+  zone Un'Goro Crater
+  accept 3881
+  tip Take the food from the eastern camp. Leave the western equipment for the return when you can handle the larger dinosaurs.
 
-step Flight to Gadgetzan
-  fly "Gadgetzan"
+step J.D. Collie inside the cave
+  when level>=47
+  when !turnedin 4284
+  when !onquest 4284
+  zone Un'Goro Crater
+  accept 4284
+  tip Use the cave behind camp. Check the crystals you picked up on the way here.
 
-step Tran'rek
-  zone Tanaris
-  turnin 4504
+step The bloodpetals for Muigin
+  when level>=47
+  when !turnedin 4141
+  when !onquest 4141
+  zone Un'Goro Crater
+  accept 4141
+  tip The lashers and threshers in the east both count. Leave the higher level plants in the west.
 
-step Ratchet inn
-  note "Teleport to Stormwind or Ironforge and train before you use the hearthstone." only Mage
-  hearth "Ratchet"
+step Power crystals on the way
+  when onquest 4284
+  when !complete 4284
+  zone Un'Goro Crater
+  along until colors
+  complete 4284 @69.60,35.10 era
 
-step Liv Rizzlefix beside the inn
-  zone The Barrens
-  when onquest 4502
-  turnin 4502
+step Bloodpetals on the way out
+  when onquest 4141
+  when !complete 4141
+  zone Un'Goro Crater
+  along until plants
+  collect 11316 x15 quest 4141.1 npc 6509 @65.79,31.66 era
+
+step The stream below the northern cliff
+  when level>=48
+  when level<48.96
+  when onquest 4141
+  when !complete 4141
+  zone Un'Goro Crater
+  collect 11316 x15 quest 4141.1 npc 6511 upto 5 @63.73,33.37 era
+  tip Start with threshers between the pools. Loot every plant. Keep away from the mouths of the caves.
+
+step The young diemetradons by the crystal field
+  when level>=48
+  when level<49.78
+  when onquest 4284
+  when !complete 4284
+  zone Un'Goro Crater
+  kill 9162 x4 @62.72,35.86 era
+  tip Pick up crystals at the edge of the water as you go. Leave the adults alone.
+
+step The crate at the eastern camp
+  when !has 11113
+  when !complete 3881
+  when onquest 3881
+  zone Un'Goro Crater
+  collect 11113 quest 3881.1 @68.52,36.54 live
+  tip Lift the crate from the camp. Avoid the stone guardian and head north along the low ground. Keep the crate for your next circuit.
+
+step The lashers and threshers
+  label plants
+  when !complete 4141
+  when onquest 4141
+  zone Un'Goro Crater
+  collect 11316 x15 quest 4141.1 npc 6509 @67.74,34.25 live
+  tip Work north from the tents. Both kinds of bloodpetal drop what Muigin needs. Finish the count and move on.
+
+step The last soil from the threshers
+  when level>=48
+  when level<49.78
+  when onquest 3764
+  when !complete 3764
+  zone Un'Goro Crater
+  kill 6511 x6 @70.67,27.71 era either
+  collect 11018 x20 anywhere either
+  tip Check the red soil piles as well. Leave any remaining soil for the return to camp.
+
+step The last crystals on the east bank
+  when level>=48
+  when level<49.78
+  when onquest 4284
+  when !complete 4284
+  zone Un'Goro Crater
+  kill 9162 x4 @66.12,30.42 era
+  tip Turn west at the tar pits. Leave the tar beasts for 49. Pick up loose crystals along the water.
+
+step Seven of each color
+  label colors
+  when !complete 4284
+  when onquest 4284
+  zone Un'Goro Crater
+  collect 11186 x7 quest 4284.1 @69.60,35.10 era
+  collect 11188 x7 quest 4284.2 @69.59,35.07 live
+  collect 11185 x7 quest 4284.3 @68.29,25.42 live
+  collect 11184 x7 quest 4284.4 @72.27,34.39 live
+  tip Any crystal deposit can be one of the four colors. Work back toward camp along the water. Skip if a color is missing instead of camping the spot.
+
+step Soil from the plants and soil piles
+  label soil
+  when !complete 3764
+  when onquest 3764
+  zone Un'Goro Crater
+  collect 11018 x20 quest 3764.1 @66.58,34.38 live
+  tip Check soil piles along the river on the way back. Skip this if you are still short. Do not wait for more spawns.
+
+step The journal if it dropped on the way back
+  when has 11116
+  when !turnedin 3884
+  when !onquest 3884
+  zone Un'Goro Crater
+  accept 3884 item 11116
+
+step The journal on the return
+  when onquest 3884
+  zone Un'Goro Crater
+  turnin 3884
+
+step The plants for Muigin
+  when complete 4141
+  zone Un'Goro Crater
+  turnin 4141
+
+step The crystals for J.D. Collie
+  when complete 4284
+  zone Un'Goro Crater
+  turnin 4284
+  tip The western pylon has level 54 enemies. Keep the pylons for the next circuit.

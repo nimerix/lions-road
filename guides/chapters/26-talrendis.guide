@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/talrendis
 title Talrendis Point and the Isle of Dread
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 6
+version 7
 faction Alliance
 levels 45-47
 zone Ironforge
@@ -163,7 +163,7 @@ step The north end of Shadowsong
   when onquest 89001
   when !complete 89001
   when complete 5535
-  when level<45.32
+  when level<45.65
   zone Azshara
   kill 6116 x4 @17.89,68.85 era
   kill 6117 x3 @17.11,66.61 era
@@ -415,7 +415,7 @@ step The path to the island cave
   when onquest 2870
   when !complete 2870
   when level>=45
-  when level<45.59
+  when level<45.92
   zone Feralas
   kill 5334 x4 @24.40,62.77 era
   kill 5336 x4 @24.87,63.44 era
@@ -425,7 +425,7 @@ step The shore of the Isle of Dread
   when level>=45
   when onquest 2870
   when !complete 2870
-  when level<45.66
+  when level<45.99
   zone Feralas
   kill 5334 x4 @26.57,65.14 era
   kill 5333 x4 @25.72,66.40 era
@@ -435,7 +435,7 @@ step The path through the naga
   when level>=45
   when onquest 2870
   when !complete 2870
-  when level<45.74
+  when level<46.07
   zone Feralas
   kill 5333 x6 @27.93,69.90 era
   kill 5336 x5 @28.12,69.48 era
@@ -445,7 +445,7 @@ step The last bend before Shalzaru
   when onquest 2870
   when !complete 2870
   when level>=45
-  when level<45.71
+  when level<46.04
   zone Feralas
   kill 5333 x4 @27.18,70.38 era
   kill 5336 x4 @26.84,69.54 era
@@ -499,7 +499,7 @@ step A pristine hide during the hunt
 step The road back from Rage Scar Vale
   when onquest 1452
   when !has 6258 x3
-  when level<45.58
+  when level<45.91
   zone Feralas
   kill 5272 x8 @51.53,46.64 era either
   collect 6258 x3 quest 1452.2 either
@@ -508,7 +508,7 @@ step The road back from Rage Scar Vale
 step The inland trail to the vale
   when onquest 1452
   when !complete 1452
-  when level<45.56
+  when level<45.89
   zone Feralas
   kill 5287 x6 @51.56,46.92 era
   tip Use the road inland to avoid the giants on the shore. Pass the howlers and turn south toward the cave.
@@ -522,7 +522,7 @@ step The beacon on the way to the vale
 
 step The path up to the homing robot
   when onquest 2766
-  when level<45.83
+  when level<46.16
   zone Feralas
   kill 5295 x5 @51.45,57.94 era
   kill 5293 x6 @52.24,60.07 era
@@ -537,7 +537,7 @@ step The homing robot if the cave is clear
 step The lower trail above the apes
   when onquest 1452
   when !has 6259 x3
-  when level<45.68
+  when level<46.01
   zone Feralas
   kill 5260 x7 @56.87,54.49 era either
   collect 6259 x3 quest 1452.3 either
@@ -560,7 +560,7 @@ step The entrance to Frayfeather Highlands
 step The path past the first nests
   when !has 8564
   when !turnedin 2741
-  when level<45.88
+  when level<46.21
   zone Feralas
   kill 5300 x6 @55.29,64.79 era
   kill 5304 x7 @54.02,68.72 era
@@ -569,7 +569,7 @@ step The path past the first nests
 step The western nesting grounds
   when !has 8564
   when !turnedin 2741
-  when level<45.78
+  when level<46.11
   zone Feralas
   kill 5305 x6 @54.08,71.65 era
   kill 5306 x4 @53.67,72.37 era
@@ -578,7 +578,7 @@ step The western nesting grounds
 step The nest below the western ridge
   when !has 8564
   when !turnedin 2741
-  when level<45.9
+  when level<46.23
   zone Feralas
   kill 5305 x7 @54.99,74.45 era either
   collect 8564 x1 @53.66,74.37 era either
@@ -611,7 +611,7 @@ step The northbound trail past the nests
   when !has 8564
   when !turnedin 2741
   when !onquest 51
-  when level<45.79
+  when level<46.12
   zone Feralas
   kill 5306 x3 @54.99,71.97 era
   kill 5304 x5 @55.64,68.29 era
@@ -620,7 +620,7 @@ step The northbound trail past the nests
 step Apes on the way out of the highlands
   when onquest 1452
   when !has 6259 x3
-  when level<45.84
+  when level<46.17
   zone Feralas
   kill 5260 x6 @56.30,54.93 era either
   collect 6259 x3 quest 1452.3 either
@@ -629,7 +629,7 @@ step Apes on the way out of the highlands
 step The turn down toward the ferry
   when onquest 1452
   when !has 6258 x3
-  when level<45.8
+  when level<46.13
   zone Feralas
   kill 5272 x5 @51.53,46.64 era either
   collect 6258 x3 quest 1452.2 either

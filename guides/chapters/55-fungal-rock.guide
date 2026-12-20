@@ -1,0 +1,552 @@
+guide lions-road/alliance/human-solo/fungal-rock
+title Fungal Rock and the southern hive
+folder Lion's Road 3.0 - Alliance solo 1-60
+version 1
+faction Alliance
+levels 51-53
+zone Azshara
+next lions-road/alliance/human-solo/irontree
+
+step The insect report before the southern hive
+  skipto direct when turnedin 4496
+  skipto direct when onquest 4496
+  skipto desert when onquest 4493
+  skipto direct when turnedin 4493
+  skipto island when turnedin 162
+  skipto direct when !turnedin 162
+  zone Azshara
+  vendor nearest
+
+step Talrendis Point to Rut’theran Village
+  label island
+  when taxi "Rut'theran Village"
+  zone Azshara
+  goto 11.90,77.48 "Talrendis Point flight master" era
+  fly "Rut'theran Village"
+
+step Auberdine if you still need the boat
+  when !taxi "Rut'theran Village"
+  zone Azshara
+  goto 11.90,77.48 "Talrendis Point flight master" era
+  fly "Auberdine"
+
+step The north pier at Auberdine
+  when !taxi "Rut'theran Village"
+  zone Darkshore
+  goto 33.31,39.82 "Rut’theran Village ship" era
+  note "This ship crosses to Teldrassil."
+  enter "Teldrassil"
+
+step The flight path at the landing
+  zone Teldrassil
+  getfp "Rut'theran Village"
+
+step The portal beside the dock
+  zone Teldrassil
+  goto 55.87,89.34 "Portal above the landing" era
+  enter "Darnassus"
+
+step The report from Gracina
+  when level>=50
+  when turnedin 162
+  when !turnedin 4493
+  when !onquest 4493
+  zone Darnassus
+  accept 4493
+  tip The alchemist in Gadgetzan can use samples from the same hive as Hol’anyee.
+
+step The village portal behind the bank
+  when zone "Darnassus"
+  zone Darnassus
+  goto 29.13,41.21 "Portal behind the bank to Rut’theran Village" era
+  enter "Teldrassil"
+
+step To Gadgetzan with Gracina’s letter
+  label desert
+  when zone "Azshara"
+  zone Azshara
+  goto 11.90,77.48 "Talrendis Point flight master" era
+  fly "Gadgetzan"
+
+step From the landing to Gadgetzan
+  when zone "Teldrassil"
+  zone Teldrassil
+  goto 58.40,93.93 "Rut'theran Village flight master" era
+  fly "Gadgetzan"
+
+step Gracina’s report for Pestlezugg
+  when onquest 4493
+  zone Tanaris
+  turnin 4493
+  tip Keep five soil. Take the scent gland while you are looking for the hatchery. Leave the queen job.
+
+step Pestlezugg’s gland order if you missed it
+  when turnedin 4493
+  when level>=50
+  when !turnedin 4496
+  when !onquest 4496
+  zone Tanaris
+  accept 4496
+
+step Gadgetzan to the refuge
+  when zone "Tanaris"
+  zone Tanaris
+  goto 50.95,29.33 "Gadgetzan flight master" era
+  fly "Marshal's Refuge"
+
+step Straight to the refuge without an insect report
+  label direct
+  when zone "Azshara"
+  zone Azshara
+  goto 11.90,77.48 "Talrendis Point flight master" era
+  fly "Marshal's Refuge"
+
+step Karna on the path below camp
+  when level>=51
+  when !turnedin 4243
+  when !onquest 4243
+  zone Un'Goro Crater
+  accept 4243
+  tip Look for A-Me inside Fungal Rock. You can finish this part without a Mithril Casing.
+
+step Hol’anyee’s scraping vial
+  when level>=51
+  when !turnedin 3883
+  when !onquest 3883
+  zone Un'Goro Crater
+  accept 3883
+  tip Save the vial for the southern hive. Keep five Un’Goro Soil for Gadgetzan if you took the gland job.
+
+step Soil on the way to the hive
+  when onquest 4496
+  when !has 11018 x5
+  zone Un'Goro Crater
+  along until scar
+  collect 11018 x5 quest 4496.2 @58.21,35.11 live
+
+step The path below the first ledge
+  when level>=51
+  when level<52.16
+  when onquest 4243,4289
+  zone Un'Goro Crater
+  kill 9166 x4 @50.60,10.00 era
+  tip Follow the wall east. Stay on the lower side of the ledge and take the pterrordax above you.
+
+step The low ground under the northern pylon
+  when level>=51
+  when level<52.16
+  when onquest 4243,4289
+  zone Un'Goro Crater
+  kill 9166 x5 @56.40,11.40 era
+  tip Follow the cliff to the mouth of Fungal Rock. Keep on the grass below the pylon.
+
+step The gorillas outside Fungal Rock
+  when level>=51
+  when onquest 4289
+  when !complete 4289
+  when !has 11478 x2
+  zone Un'Goro Crater
+  kill 6514 x6 @61.59,18.14 era either
+  collect 11478 x2 anywhere either
+  tip Take the ordinary gorillas first. Pull them back to the open ground.
+
+step Stompers on the first bend
+  when level>=51
+  when onquest 4289
+  when !complete 4289
+  when !has 11479 x2
+  zone Un'Goro Crater
+  kill 6513 x6 @64.13,16.30 era either
+  collect 11479 x2 anywhere either
+  tip Stay to the outside. Make room before pulling a stomper and keep your back to the wall.
+
+step The mouth of Fungal Rock
+  when level>=51
+  when level<52.16
+  when onquest 4243
+  zone Un'Goro Crater
+  kill 6514 x4 @64.87,16.75 era
+  tip Split the entrance guards from the patrol. Pull back outside if a second group joins.
+
+step Thunderers above the bend
+  when level>=51
+  when onquest 4289
+  when !complete 4289
+  when !has 11480 x2
+  zone Un'Goro Crater
+  kill 6516 x6 @65.65,14.68 era either
+  collect 11480 x2 anywhere either
+  tip Use the bend to pull one at a time. Keep the way out clear and do not press into a group.
+
+step The side passage to A-Me
+  when level>=51
+  when level<52.16
+  when onquest 4243
+  zone Un'Goro Crater
+  kill 6513 x4 @67.66,16.62 era
+  tip Pull back around the bend. Check the side of the passage for A-Me before going any deeper.
+
+step A-Me in the passage
+  when onquest 4243
+  zone Un'Goro Crater
+  turnin 4243
+  tip You can leave after this hand-in. Only offer a casing if you brought one and the way back is clear.
+
+step A spare Mithril Casing
+  when level>=52
+  when turnedin 4243
+  when has 10561
+  when !turnedin 4244
+  when !onquest 4244
+  zone Un'Goro Crater
+  accept 4244
+
+step The casing for A-Me
+  when has 10561
+  when onquest 4244
+  zone Un'Goro Crater
+  collect 10561 x1 anywhere
+  turnin 4244
+
+step The return escort if you want it
+  when level>=52
+  when turnedin 4244
+  when complete 4289
+  when !turnedin 4245
+  when !onquest 4245
+  zone Un'Goro Crater
+  accept 4245 optional
+  tip Only start after you have both pelts of each kind. Stay with A-Me all the way to Karna.
+
+step A-Me back at the trail
+  when complete 4245
+  zone Un'Goro Crater
+  turnin 4245
+
+step The last thunderer pelts
+  when level>=51
+  when !complete 4289
+  when !has 11480 x2
+  when onquest 4289
+  zone Un'Goro Crater
+  collect 11480 x2 quest 4289.3 npc 6516 @66.69,15.87 live
+  tip Check the remaining adults as you leave the cave. Move on if this side is clear. Do not wait for another spawn.
+
+step The last stomper pelts
+  when level>=51
+  when !complete 4289
+  when !has 11479 x2
+  when onquest 4289
+  zone Un'Goro Crater
+  collect 11479 x2 quest 4289.2 npc 6513 @65.53,16.18 live
+  tip Check the remaining adults as you leave the cave. Move on if this side is clear. Do not wait for another spawn.
+
+step The ordinary pelts on the way out
+  when level>=51
+  when !complete 4289
+  when !has 11478 x2
+  when onquest 4289
+  zone Un'Goro Crater
+  collect 11478 x2 quest 4289.1 npc 6514 @64.19,16.63 live
+  tip Check the remaining adults as you leave the cave. Move on if this side is clear. Do not wait for another spawn.
+
+step Tar on the path out of Fungal Rock
+  when onquest 4504
+  when !complete 4504
+  when !has 11834 x12
+  zone Un'Goro Crater
+  kill 6527 x4 @59.31,23.92 era either
+  collect 11834 x12 anywhere either
+  tip Use the small pools south of the cave. Only take the creepers and tar beasts.
+
+step The track to the eastern river
+  when level>=51
+  when level<52.16
+  when onquest 4289,3883,4496
+  zone Un'Goro Crater
+  kill 6510 x5 @56.27,22.40 era
+  tip Turn south along the open ground below the cave. The large dinosaurs patrol this path.
+
+step The pools by the eastern river
+  when onquest 4504
+  when !complete 4504
+  when !has 11834 x12
+  zone Un'Goro Crater
+  kill 6517 x3 @58.98,31.38 era either
+  collect 11834 x12 anywhere either
+  tip Leave after these pools. Only turn in tar if the stack is complete.
+
+step The east fork around the volcano
+  when level>=51
+  when level<52.16
+  when onquest 4289,3883,4496
+  zone Un'Goro Crater
+  kill 6511 x5 @59.17,35.29 era
+  tip Turn east well before the lava. Follow the river south on the side closest to the old tents.
+
+step The abandoned camp at the stream
+  when level>=51
+  when level<52.16
+  when onquest 4289,3883,4496
+  zone Un'Goro Crater
+  kill 6509 x5 @65.96,33.45 era
+  tip Pass the old camp on the right. Pick up loose soil as you travel.
+
+step The hunters along the east bend
+  when level>=51
+  when level<52.16
+  when onquest 4289,3883,4496
+  zone Un'Goro Crater
+  kill 6507 x5 @66.37,51.76 era
+  tip Cross toward the inside of the bend. Leave the venomhide nests alone.
+
+step The southern approach to Torwa
+  when level>=51
+  when level<52.16
+  when onquest 4289,3883,4496
+  zone Un'Goro Crater
+  kill 6505 x5 @67.24,65.68 era
+  tip Pull the raptors away from the nests before heading back to the camp.
+
+step The six pelts at the pass
+  when complete 4289
+  zone Un'Goro Crater
+  turnin 4289
+  tip Look for Torwa below the ramp into Tanaris.
+
+step The crystal scale on the return
+  when has 280459
+  when !turnedin 87494
+  when !onquest 87494
+  zone Un'Goro Crater
+  accept 87494 item 280459
+
+step The last scale for Torwa
+  when onquest 87494
+  zone Un'Goro Crater
+  turnin 87494
+
+step The shallow crossing west of Torwa
+  when level>=51
+  when level<52.25
+  when onquest 3883,4496
+  zone Un'Goro Crater
+  kill 6505 x5 @65.12,71.09 era
+  tip Approach from the south side of the river and avoid the nests on the north bank.
+
+step The open sand above the river
+  when level>=51
+  when level<52.25
+  when onquest 3883,4496
+  zone Un'Goro Crater
+  kill 6506 x4 @64.06,72.12 era
+  tip Pass west toward the raft. Keep away from the matriarchs.
+
+step The south shore of the pond
+  when level>=51
+  when level<52.25
+  when onquest 3883,4496
+  zone Un'Goro Crater
+  kill 6505 x5 @59.66,70.99 era
+  tip Cross the western bank. Look for a clear line to the southern hive.
+
+step Bones beside the southern pools
+  when onquest 3882
+  when !complete 3882
+  when !has 11114 x8
+  zone Un'Goro Crater
+  kill 9163 x5 @58.26,72.54 era either
+  collect 11114 x8 anywhere either
+  tip Take the last bones you need here. Keep any remaining scale stacks together.
+
+step The plants above the hive entrance
+  when level>=51
+  when level<52.25
+  when onquest 3883,4496
+  zone Un'Goro Crater
+  kill 6510 x6 @54.83,72.41 era
+  tip Head southwest. Pull the flayers back to the water.
+
+step A scent gland from the hive
+  label scar
+  when onquest 4496
+  when !complete 4496
+  zone Un'Goro Crater
+  along until gland
+  collect 11837 quest 4496.1 npc 6552 @51.25,73.98 era
+
+step Wasps on the outer slope
+  when level>=51
+  when onquest 4496
+  when !complete 4496
+  when !has 11837 x1
+  zone Un'Goro Crater
+  kill 6551 x4 @53.78,74.73 era either
+  collect 11837 x1 anywhere either
+  tip Start on the high ground outside the hive. Leave any patrol that has company.
+
+step Workers above the ravine
+  when level>=51
+  when level<52.25
+  when onquest 3883,4496
+  zone Un'Goro Crater
+  kill 6552 x5 @51.25,73.98 era
+  tip Follow the north side toward the way down. Pull workers clear of the stingers.
+
+step The reavers along the opening
+  when level>=51
+  when level<52.25
+  when onquest 3883,4496
+  zone Un'Goro Crater
+  kill 6553 x5 @47.40,73.53 era
+  tip Follow the slope south. The western chambers contain the queen. Stay out of them.
+
+step Stingers on the eastern slope
+  when level>=51
+  when level<52.25
+  when onquest 3883,4496
+  zone Un'Goro Crater
+  kill 6554 x3 @50.25,79.65 era
+  tip Work down the eastern side. Take stingers separately and recover before entering.
+
+step The workers at the fork
+  when level>=51
+  when level<52.25
+  when onquest 3883,4496
+  zone Un'Goro Crater
+  kill 6552 x5 @48.74,80.00 era
+  tip Take the branch toward the southeast hatchery. Stay on this side of the hive.
+
+step The entrance to the hatchery
+  when level>=51
+  when level<52.25
+  when onquest 3883,4496
+  zone Un'Goro Crater
+  kill 6555 x4 @48.39,82.02 era
+  tip Clear a way back. Take each tunneler around the corner and watch for patrols.
+
+step The wall above the pool
+  when level>=51
+  when level<52.25
+  when onquest 3883,4496
+  zone Un'Goro Crater
+  kill 6553 x4 @49.36,84.23 era
+  tip Check the chamber before you go farther. If Clutchmother Zavas is there, skip the sample and turn back.
+
+step Hol’anyee’s hive wall sample
+  when level>=51
+  when !complete 3883
+  when onquest 3883
+  zone Un'Goro Crater
+  use 11132 quest 3883.1 @48.59,85.25 live
+  tip Use the vial beside the hatchery wall. Keep clear of Clutchmother Zavas. Do not cross the chamber for this.
+
+step A last gland on the return
+  when level>=51
+  when onquest 4496
+  when !complete 4496
+  when !has 11837 x1
+  zone Un'Goro Crater
+  kill 6551 x4 @48.33,81.52 era either
+  collect 11837 x1 anywhere either
+  tip Check the wasps as you leave. Stop once you are back at the opening, even without a gland.
+
+step The last workers at the exit
+  label gland
+  when level>=51
+  when level<52.25
+  when onquest 3883,4496
+  zone Un'Goro Crater
+  kill 6552 x4 @44.56,78.46 era
+  tip Head back outside. Turn north before the bend toward the queen.
+
+step The north bank beyond the ravine
+  when level>=51
+  when level<52.25
+  when onquest 3883,4496
+  zone Un'Goro Crater
+  kill 6551 x4 @46.37,74.48 era
+  tip Follow the north bank out of the hive area. Check the river for the last adult herd.
+
+step Scales below the western fork
+  when onquest 4503
+  when !complete 4503
+  when !has 11830 x8
+  zone Un'Goro Crater
+  kill 9163 x4 @46.74,65.25 era either
+  collect 11830 x8 anywhere either
+  tip Stay east of the stegodons and look for scales in the water.
+
+step The southern bend below Fire Plume Ridge
+  when onquest 3882
+  when !complete 3882
+  when !has 11114 x8
+  zone Un'Goro Crater
+  kill 9163 x4 @49.46,66.68 era either
+  collect 11114 x8 anywhere either
+  tip Move on if the herd is gone. Give the volcano and the large patrols plenty of room.
+
+step The southern river crossing
+  when level>=51
+  when level<52.25
+  when onquest 3883,4496
+  zone Un'Goro Crater
+  kill 6510 x5 @50.01,65.13 era
+  tip Stay on the river and go east around the lava. Cross onto the grass above the southern pools.
+
+step The east bank below the lava
+  when level>=51
+  when level<52.25
+  when onquest 3883,4496
+  zone Un'Goro Crater
+  kill 6510 x5 @52.76,64.45 era
+  tip Climb northeast. Keep the volcano to your left. Leave any fire patrols on the slope.
+
+step The last stretch north to the refuge
+  when level>=51
+  when level<52.25
+  when onquest 3883,4496
+  zone Un'Goro Crater
+  kill 6510 x5 @53.79,31.11 era
+  tip Head north between the pools and turn west below the northern cliff. Avoid the large tar lords.
+
+step Soil for the alchemist on the way back
+  when has 11837
+  when !has 11018 x5
+  when onquest 4496
+  zone Un'Goro Crater
+  collect 11018 x5 quest 4496.2 @58.21,35.11 live
+  tip Look for loose soil as you pass the last tar pits. Skip the hand-in if you are still short.
+
+step The hatchery sample for Hol’anyee
+  when complete 3883
+  zone Un'Goro Crater
+  turnin 3883
+
+step The scale stacks for Shizzle
+  when complete 4503
+  zone Un'Goro Crater
+  turnin 4503
+
+step The bones on the way back to the refuge
+  when complete 3882
+  zone Un'Goro Crater
+  turnin 3882
+
+step The refuge flight to Gadgetzan
+  zone Un'Goro Crater
+  goto 45.30,5.97 "Marshal's Refuge flight master" era
+  fly "Gadgetzan"
+
+step The last tar for Tran’rek
+  when has 11834 x12
+  when onquest 4504
+  zone Tanaris
+  turnin 4504
+
+step The gland for Pestlezugg
+  when onquest 4496
+  when has 11837
+  when has 11018 x5
+  zone Tanaris
+  turnin 4496

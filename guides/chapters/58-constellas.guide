@@ -1,0 +1,280 @@
+guide lions-road/alliance/human-solo/constellas
+title The ruins of Constellas and Jadefire Run
+folder Lion's Road 3.0 - Alliance solo 1-60
+version 1
+faction Alliance
+levels 52-54
+zone The Barrens
+next lions-road/alliance/human-solo/western-pylon
+
+step Ratchet to Astranaar
+  zone The Barrens
+  goto 63.12,37.11 "Ratchet flight master" era
+  fly "Astranaar"
+
+step The north road out of Ashenvale
+  zone Ashenvale
+  goto 55.85,31.70 "Road into Felwood" era
+  note "Leave the east road before the Horde outpost. Take the north road into Felwood."
+
+step Arathandris before the ruins
+  when turnedin 4101
+  when !has 11511
+  when !turnedin 5882
+  zone Felwood
+  talk 9528 @54.15,86.83 era
+  tip Ask Arathandris for a Cenarion Beacon. Keep it in your bags to see shards on fallen beasts. Skip this if you already have one.
+
+step Shards on the way to Constellas
+  when turnedin 4101
+  when !turnedin 5882
+  when !has 11515 x6
+  zone Felwood
+  along until border
+  collect 11515 x6 anywhere
+
+step The bears below the sanctuary
+  when level>=52
+  when level<53
+  when onquest 4421
+  zone Felwood
+  kill 8956 x4 @48.47,86.40 era
+  tip Check the bears for shards and any remaining organs. Follow the path northwest.
+
+step The wolf trail west of the sanctuary
+  when level>=52
+  when level<53
+  when onquest 4421
+  zone Felwood
+  kill 8959 x4 @47.89,81.58 era
+  tip Stay above the road and keep moving toward the ruins. Loot the wolves as you pass.
+
+step The last bend before the ruins
+  when level>=52
+  when level<53
+  when onquest 4421
+  zone Felwood
+  kill 8960 x5 @44.40,70.21 era
+  tip Loot the wolves on the way up. Watch for stealthed satyrs at the turn.
+
+step The outer terrace above the road
+  when level>=52
+  when level<53
+  when onquest 4421
+  zone Felwood
+  kill 7106 x3 @37.66,68.58 era
+  tip Clear the path across the terrace. Pull rogues to the ridge away from the next group.
+
+step The steps to the inner terrace
+  when level>=52
+  when level<53
+  when onquest 4421
+  zone Felwood
+  kill 7109 x3 @33.38,66.72 era
+  tip Use the corner to break line of sight. Stop before reaching the named satyr.
+
+step The terrace beside Xavathras
+  when level>=52
+  when level<53
+  when onquest 4421
+  zone Felwood
+  kill 7110 x3 @32.76,66.24 era
+  tip Check behind you for stealth. Bring the nearest enemies back around the corner.
+
+step Xavathras on the west side
+  when level>=52
+  when !complete 4421
+  when onquest 4421
+  zone Felwood
+  kill 9454 quest 4421.4 @32.50,67.03 live
+  tip Xavathras is 54. Wait for a clean pull and bring him back to the cleared steps. Leave if the terrace repopulates.
+
+step Back along the edge of the ruins
+  when level>=52
+  when level<53
+  when complete 4421
+  zone Felwood
+  kill 7110 x3 @37.13,67.29 era
+  tip Take the eastern exit. Stay on the upper path until the road is clear.
+
+step The slope down to the road
+  when level>=52
+  when level<53
+  when complete 4421
+  zone Felwood
+  kill 8958 x5 @44.66,65.53 era
+  tip Take the bears on the way south. Keep the beacon in your bags.
+
+step Wolves along the return path
+  when level>=52
+  when level<53
+  when complete 4421
+  zone Felwood
+  kill 8960 x4 @44.40,70.21 era
+  tip Stay on the road to Emerald Sanctuary. Check the last wolves for Kelek.
+
+step The first corruption report for Eridan
+  when complete 4421
+  zone Felwood
+  turnin 4421
+  accept 4906
+  tip Take the new order for Jadefire Run. Save Xavaric himself for 53.
+
+step Both sets of organs for Kelek
+  when complete 86577
+  zone Felwood
+  turnin 86577
+
+step Salve for a full stack of shards
+  label border
+  when turnedin 4101
+  when has 11515 x6
+  when !turnedin 5882
+  when !onquest 5882
+  zone Felwood
+  accept 5882
+  tip Only visit Arathandris with all six. Do not stay here for more shards.
+
+step The shards for Arathandris
+  when has 11515 x6
+  when onquest 5882
+  zone Felwood
+  turnin 5882
+
+step Bears on the north road
+  when level>=52
+  when level<53
+  when onquest 4906,5156
+  zone Felwood
+  kill 8958 x5 @42.94,62.91 era
+  tip Follow the road north. Stop short of the satyr camps.
+
+step The road above the pools
+  when level>=52
+  when level<53
+  when onquest 4906,5156
+  zone Felwood
+  kill 7099 x3 @38.59,49.39 era
+  tip Stay on the west bank and look north for the path below the craters.
+
+step The two craters in Shatter Scar Vale
+  when level>=52
+  when !complete 5156
+  when onquest 5156
+  zone Felwood
+  kill 9878 x2 quest 5156.1 @40.93,41.30 live
+  kill 9879 x2 quest 5156.2 @40.83,42.15 live
+  tip Pull beasts and horrors uphill to the road. Wait out the Infernal Bodyguard patrol. Do not fight it.
+
+step The water at the craters
+  when level>=52
+  when !complete 5156
+  when onquest 5156
+  zone Felwood
+  complete 5156 @41.53,42.97 live
+  tip Move up to the edge of the pools and check for credit. Skip this if an infernal blocks the path.
+
+step North to the forest
+  when level>=52
+  when level<53
+  when onquest 4906
+  zone Felwood
+  kill 7139 x4 @48.43,29.16 era
+  tip Leave Shatter Scar along the road. Avoid the patrol at the eastern pool.
+
+step The western tree line
+  when level>=52
+  when level<53
+  when onquest 4906
+  zone Felwood
+  kill 7139 x4 @48.78,19.44 era
+  tip Keep west of the pools. Take the open ground toward Jadefire Run.
+
+step The entrance to Jadefire Run
+  when level>=52
+  when !complete 4906
+  when onquest 4906
+  zone Felwood
+  kill 7107 x8 quest 4906.3 @42.68,17.98 era upto 4
+  kill 7108 x8 quest 4906.2 @42.46,19.72 era upto 4
+  tip Clear from the northeast. Take the tricksters and betrayers together as you move toward the bend.
+
+step Hellcallers in the middle of the run
+  when level>=52
+  when !complete 4906
+  when onquest 4906
+  zone Felwood
+  kill 7111 x8 quest 4906.1 @41.05,18.86 era upto 4
+  kill 7107 x8 quest 4906.3 @40.72,19.81 era
+  tip Pull the casters behind the rocks. Leave the basin at the south end alone.
+
+step The turn above the last basin
+  when level>=52
+  when !complete 4906
+  when onquest 4906
+  zone Felwood
+  kill 7108 x8 quest 4906.2 @41.78,19.13 era
+  kill 7111 x8 quest 4906.1 @39.39,21.00 era
+  tip Turn back before Xavaric. He is 55. If the last few satyrs are down, pick them up on your next visit.
+
+step The north side of Irontree
+  when level>=52
+  when level<53
+  when onquest 4906
+  zone Felwood
+  kill 8957 x5 @49.93,13.14 era
+  tip Take the high path east. Keep clear of the water and the tree patrol below.
+
+step The wooded bend above Talonbranch
+  when level>=52
+  when level<53
+  when onquest 8462,4906
+  zone Felwood
+  kill 7098 x4 @57.49,15.91 era
+  tip Look north for the path toward Nafien. Stay south of the Deadwood camp.
+
+step The letter for Nafien
+  when onquest 8462
+  zone Felwood
+  turnin 8462
+  accept 8461
+  tip Stay outside the tunnel. Take the Deadwood job and keep any feathers. Leave the avengers for 53.
+
+step Nafien if you missed Grazle
+  when level>=52
+  when !turnedin 8465
+  when !onquest 8465
+  when !turnedin 8461
+  when !onquest 8461
+  zone Felwood
+  accept 8461
+  tip Wait on the road for a clear approach. Do not attack Timbermaw furbolgs.
+
+step Shamans on the southern edge of Felpaw Village
+  when level>=52
+  when !complete 8461
+  when onquest 8461
+  zone Felwood
+  kill 7158 x6 quest 8461.3 @61.46,11.15 era
+  tip Stay on the southern edge. Pull each shaman out to the trees. Avoid level 55 avengers. Save feathers for Nafien.
+
+step The den watchers near the road
+  when level>=52
+  when !complete 8461
+  when onquest 8461
+  zone Felwood
+  kill 7156 x6 quest 8461.1 @62.08,7.12 era
+  tip Take isolated watchers by the road. If the avengers are too close, leave the rest for the return.
+
+step The east road to Talonbranch
+  when level>=52
+  when level<53
+  when onquest 4906
+  zone Felwood
+  kill 8961 x5 @61.98,19.01 era
+  tip Follow the road southeast and take the ramp up to the flight master.
+
+step Talonbranch to the refuge
+  zone Felwood
+  goto 62.46,24.19 "Talonbranch Glade flight master" era
+  fly "Marshal's Refuge"

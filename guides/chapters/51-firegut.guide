@@ -1,0 +1,76 @@
+guide lions-road/alliance/human-solo/firegut
+title The camps around Dreadmaul Rock
+folder Lion's Road 3.0 - Alliance solo 1-60
+version 1
+faction Alliance
+levels 50-52
+zone Burning Steppes
+next lions-road/alliance/human-solo/thalassian-camp
+
+step Oralius at the watch post
+  when level>=50
+  when !turnedin 3823
+  when !onquest 3823
+  zone Burning Steppes
+  accept 3823
+  tip Take the ogre order before climbing Dreadmaul Rock. Stay on the south side until level 51.
+
+step The ogres on the south road
+  when !complete 3823
+  when level>=50
+  when onquest 3823
+  zone Burning Steppes
+  kill 7033 quest 3823.2 @76.33,55.91 era
+  tip Go west from the camp toward the lower tents. Take the ordinary ogres on the way. Follow the count in your log, then head north.
+
+step The first mages on the west side
+  when level>=50
+  when !complete 3823
+  when onquest 3823
+  zone Burning Steppes
+  kill 7034 x15 quest 3823.1 upto 5 @74.63,47.17 era
+  tip Use the rocks to bring the mages down to the trail. Stay below the brutes. Continue north when the way is clear.
+
+step The southern slope below the mages
+  when level<51
+  when onquest 3823
+  zone Burning Steppes
+  kill 7033 x5 @82.32,53.48 era
+  tip Use the south side of the rock. Leave the brutes above you and pull ogres downhill.
+
+step Mages on the lower path
+  when level>=50
+  when level<51
+  when !complete 3823
+  when onquest 3823
+  zone Burning Steppes
+  kill 7034 x15 quest 3823.1 upto 8 @74.60,43.30 era
+  tip Finish the last singles along the western path. Do not climb past the brutes.
+
+step Before climbing Dreadmaul Rock
+  when level<51
+  level 51
+  tip The brutes reach 53. Leave the top of the rock until 51.
+
+step The northwestern tents
+  when level>=51
+  when !complete 3823
+  when onquest 3823
+  zone Burning Steppes
+  kill 7034 x15 quest 3823.1 upto 9 @76.79,34.85 era
+  tip Move up the western slope toward the north. Stop at the tents. Watch the road for dragons.
+
+step The upper circle of Dreadmaul Rock
+  when level>=51
+  when !complete 3823
+  when onquest 3823
+  zone Burning Steppes
+  kill 7035 x7 quest 3823.3 @85.00,45.34 era
+  kill 7034 x15 quest 3823.1 @83.52,52.21 era
+  tip Work clockwise around the camp. Pull from the path and keep a way out behind you. If you run out of singles, leave the rest for your next visit.
+
+step Report to Oralius at Morgan’s Vigil
+  when complete 3823
+  zone Burning Steppes
+  turnin 3823
+  tip Leave Gor’tesh for the return to the Blackrock camps.

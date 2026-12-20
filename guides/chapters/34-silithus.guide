@@ -4,10 +4,12 @@ levels 56-57
 zone Tanaris
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 6
+version 7
 next lions-road/alliance/human-solo/burning-steppes
 
 step Lost Rigger Cove
+  when onquest 4005
+  when has 11169
   zone Tanaris
   use 11169 quest 4005.1 @70.40,49.90 era
   collect 11522 quest 4005.1 @70.40,49.90 era
@@ -62,6 +64,7 @@ step Williden on the way through the refuge
   turnin 3884
 
 step J.D. Collie and Linken
+  when complete 4005
   zone Un'Goro Crater
   turnin 4005
   accept 3961
@@ -78,10 +81,6 @@ step Cenarion Hold
   accept 8284
   accept 8280
   accept 8277
-
-step The inn at Cenarion Hold
-  when skill Cooking 285
-  accept 8307
 
 step Northern desert patrol
   along until patrol
@@ -149,12 +148,6 @@ step Stonelash pincers south of the hold
 step Twilight Base Camp
   collect 20396 quest 8279.3
 
-step The cookbook at Twilight Base Camp
-  when skill Cooking 285
-  when onquest 8307
-  turnin 8307 object 180503
-  accept 8313 object 180503
-
 step From the Twilight Post to the Twilight Outpost
   collect 20394 quest 8279.1
   collect 20395 quest 8279.2
@@ -175,10 +168,6 @@ step The hermit's encrypted texts
 
 step Noggle at Cenarion Hold
   turnin 8282
-
-step The recipe page
-  when onquest 8313
-  turnin 8313
 
 step Commander Mar'alith
   turnin 8287

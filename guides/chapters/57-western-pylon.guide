@@ -1,0 +1,235 @@
+guide lions-road/alliance/human-solo/western-pylon
+title The western pylon and the expedition camp
+folder Lion's Road 3.0 - Alliance solo 1-60
+version 1
+faction Alliance
+levels 52-54
+zone Un'Goro Crater
+next lions-road/alliance/human-solo/fire-plume-ridge
+
+step The western pylon from J.D. Collie
+  when level>=52
+  when turnedin 4284
+  when !turnedin 4288
+  when !onquest 4288
+  zone Un'Goro Crater
+  accept 4288
+  tip Take this before heading west. Expect frenzied pterrordax along the cliffs.
+
+step The pterrordax notice if you missed it
+  when level>=52
+  when !turnedin 4501
+  when !onquest 4501
+  zone Un'Goro Crater
+  accept 4501
+
+step Wing scales along the western cliffs
+  when onquest 4503
+  when !complete 4503
+  zone Un'Goro Crater
+  along until river
+  collect 11831 x8 quest 4503.2 npc 9167 @29.40,32.60 era
+
+step The north pool below camp
+  when level>=52
+  when level<53.42
+  when onquest 4501,4288,3881
+  zone Un'Goro Crater
+  kill 6519 x4 @45.72,15.49 era
+  tip Take the tar lords nearest the bank before going southwest. Stay out of the middle of the pools.
+
+step The rocky bend west of the camp
+  when level>=52
+  when level<53.42
+  when onquest 4501,4288,3881
+  zone Un'Goro Crater
+  kill 6518 x5 @42.90,22.20 era
+  tip Pass the pools on the dry side and turn west toward the pterrordax.
+
+step The first western ledge
+  when level>=52
+  when !complete 4501
+  when onquest 4501
+  zone Un'Goro Crater
+  kill 9167 x15 quest 4501.2 upto 4 @33.20,32.00 era
+  tip Climb up to the first flock. Stay well south of the gorillas and move on after the first four.
+
+step The northwest shelf
+  when level>=52
+  when !complete 4501
+  when onquest 4501
+  zone Un'Goro Crater
+  kill 9167 x15 quest 4501.2 upto 8 @29.40,32.60 era
+  tip Take the next group on the shelf to the west. If the flock is thin, sweep on toward the pylon.
+
+step The path below the shelf
+  when level>=52
+  when level<53.42
+  when onquest 4501,4288,3881
+  zone Un'Goro Crater
+  kill 6512 x5 @30.31,40.74 era
+  tip Take the trappers just below the cliff. Stay away from the stegodons on the plain.
+
+step The western pass toward the pylon
+  when level>=52
+  when !complete 4501
+  when onquest 4501
+  zone Un'Goro Crater
+  kill 9167 x15 quest 4501.2 upto 11 @25.40,39.80 era
+  tip Keep to the cliffs. Pull one at a time and leave room to recover if you get feared.
+
+step The shelf above the western pylon
+  when level>=52
+  when level<52.82
+  when onquest 4501
+  when !complete 4501
+  zone Un'Goro Crater
+  kill 9167 x15 quest 4501.2 upto 14 @29.00,47.60 era
+  tip Take the flock above the pass as you approach the ramp. Stay on the wall side away from the stone patrol.
+
+step The pylon ledge
+  when level>=52
+  when !complete 4501
+  when onquest 4501
+  zone Un'Goro Crater
+  kill 9167 x15 quest 4501.2 @22.40,59.40 era
+  tip Clear the ramp and look for any missing scales. Go south to the next ledge if you still need pterrordax.
+
+step The pylon at the top of the ramp
+  when !complete 4288
+  when onquest 4288
+  zone Un'Goro Crater
+  interact 164956 quest 4288.1 @23.86,59.19 era
+  tip Follow the cliff to the top. Inspect the pylon and wait for credit before coming down.
+
+step The southern valley below the pylon
+  when level>=52
+  when level<53.42
+  when onquest 4501,4288,3881
+  zone Un'Goro Crater
+  kill 6512 x5 @29.45,57.01 era
+  tip Follow the curve southeast below the cliff. Do not pull the stegodons.
+
+step The southern end of the cliffs
+  when level>=52
+  when !complete 4501
+  when onquest 4501
+  zone Un'Goro Crater
+  kill 9167 x15 quest 4501.2 @31.20,70.80 era
+  tip Check the southern ledge as you pass. Leave any remaining fliers for the lower camp.
+
+step The low track above the equipment
+  when level>=52
+  when level<53.42
+  when onquest 4501,4288,3881
+  zone Un'Goro Crater
+  kill 6512 x6 @36.50,68.17 era
+  tip Approach the abandoned camp from the south. Watch the path of the elder diemetradons.
+
+step The ledge below the camp
+  when level>=52
+  when !complete 4501
+  when onquest 4501
+  zone Un'Goro Crater
+  kill 9167 x15 quest 4501.2 @36.40,70.60 era
+  tip Check the last flock south of the tents. Skip the rest if it is empty.
+
+step The expedition’s missing equipment
+  when level>=52
+  when !complete 3881
+  when onquest 3881
+  zone Un'Goro Crater
+  collect 11112 quest 3881.2 @38.51,66.00 live
+  tip Wait for the elder diemetradons and elite stegodons to move away. Take the equipment and leave east. Skip the camp if the patrols block it.
+
+step The adult herd east of the camp
+  label river
+  when level>=52
+  when onquest 3882
+  when !complete 3882
+  when !has 11114 x8
+  zone Un'Goro Crater
+  kill 9163 x5 @43.03,65.23 era either
+  collect 11114 x8 anywhere either
+  tip Loot bones on the path east. The younger adults are safer than the elders by the tents.
+
+step The scales from the southern herd
+  when level>=52
+  when onquest 4503
+  when !complete 4503
+  when !has 11830 x8
+  zone Un'Goro Crater
+  kill 9163 x6 @43.98,72.70 era either
+  collect 11830 x8 anywhere either
+  tip Check the waterline south of the tents. Do not go back to the eastern cliffs for scales.
+
+step The plants beside the south fork
+  when level>=52
+  when level<53.42
+  when onquest 3881,4288,4501
+  zone Un'Goro Crater
+  kill 6510 x6 @45.52,66.91 era
+  tip Turn northeast at the fork. Leave the hive behind.
+
+step The river below the western slope
+  when level>=52
+  when level<53.42
+  when onquest 4501,4288,3881
+  zone Un'Goro Crater
+  kill 9163 x5 @46.34,62.72 era
+  tip Follow the bank north on the west side of the ridge. Leave the lava and its elementals for the climb.
+
+step The side path to the hot springs
+  when level>=52
+  when level<53.42
+  when onquest 4501,4288,3881
+  zone Un'Goro Crater
+  kill 6512 x5 @35.42,40.75 era
+  tip Stay on the grass outside the lava. Check for elite patrols before turning north to camp.
+
+step The return to the pools
+  when level>=52
+  when level<53.42
+  when onquest 4501,4288,3881
+  zone Un'Goro Crater
+  kill 6519 x5 @44.40,17.19 era
+  tip Return to the refuge by the north pools. Leave on the side closest to the cliff.
+
+step The notice for Spraggle
+  when complete 4501
+  zone Un'Goro Crater
+  turnin 4501
+
+step Both crates for Williden
+  when complete 3881
+  zone Un'Goro Crater
+  turnin 3881
+
+step The last bones for Spark
+  when complete 3882
+  zone Un'Goro Crater
+  turnin 3882
+
+step The last scales for Shizzle
+  when complete 4503
+  zone Un'Goro Crater
+  turnin 4503
+
+step J.D. Collie in the cave
+  when complete 4288
+  zone Un'Goro Crater
+  turnin 4288
+
+step The notes from all three pylons
+  when turnedin 4285
+  when turnedin 4287
+  when turnedin 4288
+  when !turnedin 4321
+  when !onquest 4321
+  zone Un'Goro Crater
+  accept 4321
+
+step The notes explained
+  when onquest 4321
+  zone Un'Goro Crater
+  turnin 4321

@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/bloodsail-fleet
 title The Bloodsail fleet and Skulk Rock
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 1
+version 2
 faction Alliance
 levels 46-47
 zone Tanaris
@@ -258,8 +258,8 @@ step The western ship’s cabin
   when !turnedin 624
   when !onquest 624
   zone Stranglethorn Vale
-  collect 4056 x1 @29.19,88.60 era optional
-  tip Leave the cabin if the scroll is elsewhere.
+  collect 4056 x1 @29.19,88.60 era
+  tip Look on the floor beside Keelhaul. Skip this step if the scroll is missing. There is one more cabin on the way out.
 
 step The southern ship and its deck
   when level>=46
@@ -457,7 +457,7 @@ step Wildkin feathers in the grass
   collect 10819 x15 quest 3661.1 @25.90,53.72 era
 
 step The low trail to the lake
-  when level<46.32
+  when level<46.63
   when onquest 2877,2641
   zone The Hinterlands
   kill 2928 x6 @39.09,52.64 era
@@ -472,7 +472,7 @@ step Sprinkle’s violet tragan
   tip Check the water at the edge of the pool. Pick the mushroom before turning northeast.
 
 step The last pool before the turn
-  when level<46.34
+  when level<46.65
   when onquest 2877
   when !complete 2877
   zone The Hinterlands
@@ -511,13 +511,13 @@ step The road above the cliffs
 step The east road past Skulk Rock
   label east
   when level>=46
-  when level<46.46
+  when level<46.77
   zone The Hinterlands
   kill 2929 x7 @57.00,52.80 era
   tip Follow the north road past the rock. Clear the owlbeasts in the way and watch for hidden wolves.
 
 step The trees above the east pools
-  when level<46.4
+  when level<46.71
   when !onquest 4297
   zone The Hinterlands
   kill 2929 x5 @55.60,51.40 era
@@ -534,7 +534,7 @@ step Flanks east of Skulk Rock
 step Stalkers on the way to the overlook
   when !onquest 4297
   when level>=46
-  when level<46.47
+  when level<46.78
   zone The Hinterlands
   kill 2926 x4 @67.39,51.48 era
   tip Keep to the trail. Take the stalkers that come out of hiding on the way to the cliffs.
@@ -569,7 +569,7 @@ step Cortello’s treasure at the waterfall
   tip Check the water below the falls. Stay clear of Ironback and leave if it is guarding the pool.
 
 step The westbound trail above the cliffs
-  when level<46.43
+  when level<46.74
   when onquest 580,4297,2944,2877
   zone The Hinterlands
   kill 2929 x6 @62.80,52.40 era

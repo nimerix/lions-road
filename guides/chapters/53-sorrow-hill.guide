@@ -1,0 +1,421 @@
+guide lions-road/alliance/human-solo/sorrow-hill
+title Chillwind Camp and Sorrow Hill
+folder Lion's Road 3.0 - Alliance solo 1-60
+version 1
+faction Alliance
+levels 50-52
+zone Un'Goro Crater
+next lions-road/alliance/human-solo/firegut
+
+step From the refuge to Theramore
+  when zone "Un'Goro Crater"
+  zone Un'Goro Crater
+  goto 45.30,5.97 "Marshal's Refuge flight master" era
+  fly "Theramore"
+
+step From Gadgetzan to Theramore
+  when zone "Tanaris"
+  zone Tanaris
+  goto 50.95,29.33 "Gadgetzan flight master" era
+  fly "Theramore"
+
+step Theramore docks
+  zone Dustwallow Marsh
+  note "Take the ferry across to the Wetlands."
+  goto 71.73,56.66 "Menethil ferry" era r 25
+  enter "Wetlands"
+  goto 4.74,63.76 "Menethil landing" map 1437 era
+
+step Menethil to Ironforge
+  zone Wetlands
+  goto 9.52,59.66 "Menethil Harbor flight master" era
+  fly "Ironforge"
+
+step Courier Hammerfall by the gates
+  when level>=50
+  when !turnedin 5092
+  when !onquest 5092
+  when !onquest 5066,5091
+  when !turnedin 5066
+  when !turnedin 5091
+  when !turnedin 5090
+  when !onquest 5090
+  zone Ironforge
+  accept 5090
+  tip Pick up the call to Chillwind before visiting the historian.
+
+step The royal historian in Ironforge
+  when level>=50
+  when !turnedin 3701
+  when !onquest 3701
+  when !turnedin 3702
+  when !onquest 3702
+  zone Ironforge
+  accept 3702
+
+step The story of Thaurissan
+  when !complete 3702
+  when onquest 3702
+  zone Ironforge
+  talk 8879 quest 3702.1
+  tip Ask about Thaurissan and follow the conversation through the last page.
+
+step The historian’s account
+  when complete 3702
+  zone Ironforge
+  turnin 3702
+
+step The relic order if you have heard the story
+  when turnedin 3702
+  when level>=50
+  when !turnedin 3701
+  when !onquest 3701
+  zone Ironforge
+  accept 3701
+
+step The sample kit from Laris
+  when level>=50
+  when !turnedin 4513
+  when !onquest 4513
+  when !turnedin 4512
+  when !onquest 4512
+  zone Ironforge
+  accept 4512
+  tip Take the containers while you are in the city. In Felwood each filled jar comes from using the right empty jar on a corpse. You need six of each.
+
+step Ironforge to Chillwind Camp
+  when taxi "Chillwind Camp"
+  zone Ironforge
+  goto 55.89,47.87 "Ironforge flight master" era
+  fly "Chillwind Camp"
+
+step Southshore for the mountain pass
+  when !taxi "Chillwind Camp"
+  zone Ironforge
+  goto 55.89,47.87 "Ironforge flight master" era
+  fly "Southshore"
+
+step The pass above Southshore
+  when !taxi "Chillwind Camp"
+  zone Alterac Mountains
+  goto 80.66,36.42 "Pass to Chillwind Camp"
+
+step The road to Chillwind
+  when !taxi "Chillwind Camp"
+  zone Western Plaguelands
+  enter "Western Plaguelands"
+
+step The gryphon at the south end of camp
+  when !taxi "Chillwind Camp"
+  zone Western Plaguelands
+  getfp "Chillwind Camp"
+
+step The call to arms for Commander Valorfist
+  when onquest 5090
+  zone Western Plaguelands
+  turnin 5090
+
+step The Stormwind letter if you took it
+  when onquest 5066
+  zone Western Plaguelands
+  turnin 5066
+
+step The Darnassus letter if you took it
+  when onquest 5091
+  zone Western Plaguelands
+  turnin 5091
+
+step Argent Officer Pureheart before the graveyard
+  when level>=50
+  when !turnedin 5401
+  when !onquest 5401
+  zone Western Plaguelands
+  accept 5401
+  tip If you can get the commission, equip it before the graveyard. Save the scourgestones you find.
+
+step The Argent Dawn Commission
+  when onquest 5401
+  zone Western Plaguelands
+  turnin 5401
+
+step The road east to Sorrow Hill
+  when level>=50
+  when !turnedin 5092
+  when !onquest 5092
+  zone Western Plaguelands
+  accept 5092
+  tip Both targets are in the graveyard east of camp. Avoid the road north to Andorhal.
+
+step The western verge of the cemetery
+  when level<50.91
+  when onquest 5092
+  zone Western Plaguelands
+  kill 1783 x10 quest 5092.1 upto 4 @47.30,80.50 era
+  tip Take the flayers on the way in. Do not pass through the center of the graves.
+
+step The western gravestones
+  when level>=50
+  when !complete 5092
+  when onquest 5092
+  zone Western Plaguelands
+  kill 1783 x10 quest 5092.1 upto 5 @48.15,78.60 era
+  kill 1791 x10 quest 5092.2 upto 5 @49.89,78.04 era
+  tip Take the loose skeletons from the outer graves. Pull the ghouls back into cleared ground.
+
+step The turn past the first crypt
+  when level<50.96
+  when onquest 5092
+  zone Western Plaguelands
+  kill 1791 x10 quest 5092.2 upto 8 @49.61,82.77 era
+  tip Bring the ghouls back toward the western fence. Watch the path behind the crypt.
+
+step The southern graves
+  when level>=50
+  when !complete 5092
+  when onquest 5092
+  zone Western Plaguelands
+  kill 1783 x10 quest 5092.1 @50.77,80.55 era
+  kill 1791 x10 quest 5092.2 @50.36,80.05 era
+  tip Sweep south along the stones. Stay west of the casters on the hill and turn back when both counts are full.
+
+step The foot of the hill on the way back
+  when level<51
+  when complete 5092
+  zone Western Plaguelands
+  kill 1791 x5 @48.70,80.40 era
+  tip Turn west toward camp. Pull the ghouls away from the tents.
+
+step The southern path back to camp
+  when level<51
+  when complete 5092
+  zone Western Plaguelands
+  kill 1783 x5 @48.12,82.81 era
+  tip Use the southern track. Stay well away from the road north.
+
+step The cleared road for Valorfist
+  when complete 5092
+  zone Western Plaguelands
+  turnin 5092
+  accept 5215
+
+step MacDonnell’s first bottle
+  when onquest 5215
+  zone Western Plaguelands
+  turnin 5215
+  tip The first cauldron is surrounded by level 54 ghouls. Leave the bottle for your return to camp.
+
+step Chillwind Camp to Nethergarde Keep
+  zone Western Plaguelands
+  goto 42.95,84.95 "Chillwind Camp flight master" era
+  fly "Nethergarde Keep"
+
+step Ardalan at the keep
+  when level>=50
+  when !turnedin 2783
+  when !onquest 2783
+  zone Blasted Lands
+  accept 2783
+
+step Aria’s letter if still in your log
+  when onquest 96797
+  zone Blasted Lands
+  turnin 96797
+
+step Boars along the road west of Nethergarde
+  when level>=50
+  when !has 8392 x6
+  zone Blasted Lands
+  kill 5992 x3 @58.25,27.28 era either
+  collect 8392 x6 anywhere either
+  tip Loot the boars on the way to the ridge. Bring the spare lungs from your first crossing.
+
+step Scales and brains from the same basilisks
+  when onquest 87295
+  when !complete 87295
+  when level>=50
+  zone Blasted Lands
+  kill 5990 x3 @60.94,27.83 era either
+  collect 280181 x10 anywhere either
+  tip Keep basilisk brains for the bloodmages. Leave the southern crystalhides alone.
+
+step Slayers above the road
+  when level>=50
+  when !has 8396 x14
+  zone Blasted Lands
+  kill 5982 x5 @60.40,27.00 era either
+  collect 8396 x14 anywhere either
+  tip Take single birds above the road. Skip missing birds and continue west.
+
+step The ridge toward the swamp
+  when level>=50
+  when !has 8391 x5
+  zone Blasted Lands
+  kill 5984 x5 @48.30,17.84 era either
+  collect 8391 x5 anywhere either
+  tip Check the hyenas among the birds. Save your jowls until you reach the camp.
+
+step Stingers along the north side
+  when level>=50
+  when !has 8393 x6
+  zone Blasted Lands
+  kill 5988 x7 @47.20,18.60 era either
+  collect 8393 x6 anywhere either
+  tip Keep the high ground. Stop at six pincers or at the edge of the ridge.
+
+step Black slayers on the west slope
+  when level>=50
+  when !has 8396 x14
+  zone Blasted Lands
+  kill 5982 x6 @50.00,18.60 era either
+  collect 8396 x14 anywhere either
+  tip Turn east toward the bloodmages. Stay well clear of the Shadow of Doom and Dreadmaul Hold to the west.
+
+step The eastern trail to the bloodmages
+  when level>=50
+  when !has 8393 x6
+  zone Blasted Lands
+  kill 5988 x6 @49.60,17.80 era either
+  collect 8393 x6 anywhere either
+  tip Work east toward camp. Leave the stingers as soon as you have the pincers.
+
+step The last flock by camp
+  when level>=50
+  when !has 8396 x14
+  zone Blasted Lands
+  kill 5982 x4 @50.60,18.20 era either
+  collect 8396 x14 anywhere either
+  tip Take any missing gizzards from these birds. Hand in complete sets only. Do not wait for more drops.
+
+step Drazial’s pincers from the stingers
+  when has 8393 x3
+  when has 8396 x2
+  when has 8392
+  when !turnedin 2585
+  when !onquest 2585
+  zone Blasted Lands
+  accept 2585
+
+step The pincers and spare lung
+  when onquest 2585
+  when has 8393 x3
+  when has 8396 x2
+  when has 8392
+  zone Blasted Lands
+  turnin 2585
+
+step The hyena order for Drazial
+  when has 8391 x3
+  when has 8392 x2
+  when has 8393
+  when !turnedin 2581
+  when !onquest 2581
+  zone Blasted Lands
+  accept 2581
+
+step The jowls and two lungs
+  when onquest 2581
+  when has 8391 x3
+  when has 8392 x2
+  when has 8393
+  zone Blasted Lands
+  turnin 2581
+
+step Lynnore’s gizzard order
+  when has 8396 x10
+  when has 8391 x2
+  when !turnedin 2603
+  when !onquest 2603
+  zone Blasted Lands
+  accept 2603
+
+step The gizzards and jowls for Lynnore
+  when onquest 2603
+  when has 8396 x10
+  when has 8391 x2
+  zone Blasted Lands
+  turnin 2603
+
+step Lungs and a brain for Drazial
+  when has 8392 x3
+  when has 8393 x2
+  when has 8394
+  when !turnedin 2583
+  when !onquest 2583
+  zone Blasted Lands
+  accept 2583
+
+step The boar order
+  when onquest 2583
+  when has 8392 x3
+  when has 8393 x2
+  when has 8394
+  zone Blasted Lands
+  collect 8394 x1 anywhere
+  turnin 2583
+
+step Spare brains for Lynnore
+  when has 8394 x10
+  when has 8396 x2
+  when !turnedin 2601
+  when !onquest 2601
+  zone Blasted Lands
+  accept 2601
+
+step The basilisk order
+  when onquest 2601
+  when has 8394 x10
+  when has 8396 x2
+  zone Blasted Lands
+  collect 8394 x10 anywhere
+  turnin 2601
+
+step The Fallen Hero by the swamp road
+  when onquest 2783
+  zone Swamp of Sorrows
+  enter "Swamp of Sorrows"
+  turnin 2783
+  accept 2801
+  talk 7572 quest 2801.1
+  turnin 2801
+  tip Speak to the hero at the border. Leave the stones for a later visit.
+
+step Return to the keep by the north road
+  when zone "Swamp of Sorrows"
+  zone Blasted Lands
+  enter "Blasted Lands"
+  goto 65.49,24.43 "Nethergarde flight master" era
+
+step The scales if you have ten
+  when complete 87295
+  when has 280181 x10
+  zone Blasted Lands
+  turnin 87295
+
+step Any unfinished scales
+  when onquest 87295
+  when !complete 87295
+  abandon 87295 -- Keep completed scales. Leave the order here if you ran out of basilisks.
+
+step Nethergarde to Morgan’s Vigil
+  when taxi "Morgan's Vigil"
+  zone Blasted Lands
+  goto 65.49,24.43 "Nethergarde Keep flight master" era
+  fly "Morgan's Vigil"
+
+step Lakeshire for the southern pass
+  when !taxi "Morgan's Vigil"
+  zone Blasted Lands
+  goto 65.49,24.43 "Nethergarde Keep flight master" era
+  fly "Lakeshire"
+
+step The ridge above Lakeshire
+  when zone "Redridge Mountains"
+  zone Redridge Mountains
+  goto 46.52,8.56 "Pass to the Burning Steppes"
+  enter "Burning Steppes"
+  tip Follow the road north. Turn east as soon as you crest the pass and stay on the southern edge. Leave the whelps and the dragons alone.
+
+step The griffon at Morgan’s Vigil
+  when !taxi "Morgan's Vigil"
+  zone Burning Steppes
+  getfp "Morgan's Vigil"

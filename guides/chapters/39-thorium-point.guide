@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/thorium-point
 title The Cauldron and the Suntara Stones
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 1
+version 2
 faction Alliance
 levels 46-47
 zone The Hinterlands
@@ -97,7 +97,7 @@ step Charred oak on the east side of the pit
   tip Look for the bundle on the ground by the magma elementals.
 
 step The turn from the rim to the oak
-  when level<46.53
+  when level<47.04
   when onquest 3442
   when !complete 3442
   zone Searing Gorge
@@ -106,7 +106,7 @@ step The turn from the rim to the oak
   tip Take the blazing elementals on the slope before the oak. Leave as soon as the last heart drops.
 
 step The lower edge of the oak grove
-  when level<46.57
+  when level<47.08
   when onquest 3442
   when !complete 3442
   zone Searing Gorge
@@ -131,7 +131,7 @@ step Spider legs along the wall
   collect 11725 x20 quest 4450.2 npc 5856 @63.85,51.21 live
 
 step The path from the east wall to the dig
-  when level<46.59
+  when level<47.1
   zone Searing Gorge
   kill 5850 x3 @57.56,45.02 era
   kill 5856 x4 @63.53,50.79 era
@@ -168,7 +168,7 @@ step Geologists at the dig
   collect 4306 x15 quest 4449.2
 
 step The ground around the outhouse
-  when level<46.56
+  when level<47.07
   when !onquest 4449
   when !turnedin 4449
   when !has 4306 x15
@@ -178,7 +178,7 @@ step The ground around the outhouse
   tip Keep any silk you get in the dig. Do not wait for more if you are short.
 
 step The opening beside Dorius
-  when level<46.64
+  when level<47.15
   when !turnedin 3367
   when !onquest 3367
   zone Searing Gorge
@@ -191,14 +191,6 @@ step The silk and the dig for Grimesilt
   when complete 4449
   zone Searing Gorge
   turnin 4449
-
-step The ledger next to Grimesilt
-  when turnedin 4449
-  when !turnedin 4450
-  when !onquest 4450
-  zone Searing Gorge
-  accept 4450
-  tip Take the ledger from beside the outhouse before you leave. The other pieces are in the gorge, the marsh and the swamp.
 
 step Goodsteel’s ledger
   when !has 11727
@@ -237,7 +229,7 @@ step If the ambush got through
 
 step The upper pass north of the dig
   label pass
-  when level<46.68
+  when level<47.19
   when onquest 3368,4450
   zone Searing Gorge
   kill 5856 x3 @71.13,18.40 era
@@ -258,7 +250,7 @@ step The last of the geologists for Grimesilt
   turnin 4449
 
 step The bend toward Windblade
-  when level<46.66
+  when level<47.17
   when !turnedin 3367
   when !onquest 3367
   zone Searing Gorge
@@ -298,7 +290,7 @@ step The tuyere on the ledge
   collect 18959 quest 7728.1 npc 5840 @40.01,48.33 era
 
 step The west ramp into the Cauldron
-  when level<46.68
+  when level<47.19
   when onquest 3443
   when !has 10551 x8
   zone Searing Gorge
@@ -315,7 +307,7 @@ step The forge above the lower ledge
   tip Start on the western lip. Loot steamsmiths for the tuyere and daggers. Leave after one pass.
 
 step The far side of the forge
-  when level<46.72
+  when level<47.23
   when onquest 3443
   when !has 10551 x8
   zone Searing Gorge
@@ -341,7 +333,7 @@ step Daggers from the last patrols
   tip Loot slavers and taskmasters. Both drop the daggers. Skip this stop if they have all been cleared.
 
 step The climb out of the Cauldron
-  when level<46.69
+  when level<47.2
   when onquest 7729
   when !has 18959
   when onquest 7728

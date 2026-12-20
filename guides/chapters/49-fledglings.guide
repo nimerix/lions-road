@@ -1,0 +1,344 @@
+guide lions-road/alliance/human-solo/fledglings
+title The eastern pylon and the two flocks
+folder Lion's Road 3.0 - Alliance solo 1-60
+version 1
+faction Alliance
+levels 49-51
+zone Blasted Lands
+next lions-road/alliance/human-solo/eldarath
+
+step The return to Ratchet
+  skipto crater when zone "Un'Goro Crater"
+  skipto inn when zone "The Barrens"
+  skipto boat when zone "Stranglethorn Vale"
+  skipto fly when !bound "Ratchet"
+  skipto fly when cooldown item 6948
+  skipto fly when !has 6948
+  zone Blasted Lands
+  vendor nearest
+
+step The hearth from the keep
+  when bound "Ratchet"
+  when has 6948
+  when !cooldown item 6948
+  zone Blasted Lands
+  hearth "Ratchet"
+
+step Nethergarde Keep to Booty Bay
+  label fly
+  when zone "Blasted Lands"
+  zone Blasted Lands
+  goto 65.49,24.43 "Nethergarde Keep flight master" era
+  fly "Booty Bay"
+
+step The east pier at Booty Bay
+  label boat
+  when !zone "The Barrens"
+  zone Stranglethorn Vale
+  goto 25.67,73.08 "Boat to Ratchet" era
+  note "Board the Ratchet boat. Stay aboard until it docks in Kalimdor."
+  enter "The Barrens"
+  goto 63.80,38.75 "Ratchet wharf" map 1413 era
+
+step Liv on the way to the flight master
+  label inn
+  when level>=49
+  when !turnedin 4502
+  when !onquest 4502
+  zone The Barrens
+  accept 4502
+  tip Hold the ash order for the later climb on Fire Plume Ridge.
+
+step The flight south
+  skipto contact when onquest 95194,95196,95198
+  skipto direct when !onquest 95194,95196,95198
+  zone The Barrens
+  vendor nearest
+
+step Shaw’s assignment in Theramore
+  label contact
+  zone The Barrens
+  goto 63.12,37.11 "Ratchet flight master" era
+  fly "Theramore"
+
+step Sully near the barracks
+  when !complete 95194
+  when onquest 95194
+  zone Dustwallow Marsh
+  talk 260146 quest 95194.1 @66.24,45.11 live
+  tip Speak to Sully and follow his directions to the next meeting point.
+
+step Find out where to meet Sully
+  when complete 95194
+  zone Dustwallow Marsh
+  turnin 95194
+  accept 95196
+
+step Meet Sully away from the docks
+  when !complete 95196
+  when onquest 95196
+  zone Dustwallow Marsh
+  talk 260271 quest 95196.1 @63.46,42.40 live
+
+step Sully and the disguise
+  when complete 95196
+  zone Dustwallow Marsh
+  turnin 95196
+  accept 95198
+
+step The sentry inside the tower
+  when !complete 95198
+  when onquest 95198
+  zone Dustwallow Marsh
+  use 269000 @66.39,49.41 live
+  complete 95198 @66.39,49.41 live
+  tip Use the disguise kit, relieve the guard and stay close enough to hear the conversation. Wait for credit.
+
+step The report for Sully
+  when complete 95198
+  zone Dustwallow Marsh
+  turnin 95198
+  tip Leave the follow-up for a dungeon group.
+
+step Theramore to Marshal’s Refuge
+  when zone "Dustwallow Marsh"
+  zone Dustwallow Marsh
+  goto 67.46,51.20 "Theramore flight master" era
+  fly "Marshal's Refuge"
+
+step From Ratchet to the refuge
+  label direct
+  when !zone "Dustwallow Marsh"
+  when !zone "Un'Goro Crater"
+  zone The Barrens
+  goto 63.12,37.11 "Ratchet flight master" era
+  fly "Marshal's Refuge"
+
+step J.D. Collie’s eastern pylon
+  label crater
+  when level>=49
+  when turnedin 4284
+  when !turnedin 4287
+  when !onquest 4287
+  zone Un'Goro Crater
+  accept 4287
+  tip Only take the eastern pylon. The other two approaches have stronger enemies.
+
+step Dinosaur bones for Spark
+  when level>=49
+  when !turnedin 3882
+  when !onquest 3882
+  zone Un'Goro Crater
+  accept 3882
+  tip Loot both bones and scales from young diemetradons. Save partial stacks. More herds lie on the next circuit.
+
+step Scales for Shizzle
+  when level>=49
+  when !turnedin 4503
+  when !onquest 4503
+  zone Un'Goro Crater
+  accept 4503
+  tip Pick up both sorts of scales as you travel. The bigger pterrordax count too, once you are ready for the northern cliffs.
+
+step Two jobs in the same herd
+  when onquest 3882,4503
+  zone Un'Goro Crater
+  along until back
+  collect 11114 x8 quest 3882.1 npc 9162 @64.79,35.40 era
+  collect 11830 x8 quest 4503.1 npc 9162 @64.79,35.40 era
+  collect 11831 x8 quest 4503.2 npc 9165 @78.70,39.55 era
+
+step The shallow pits east of the refuge
+  when onquest 4504
+  when !complete 4504
+  when !has 11834 x12
+  zone Un'Goro Crater
+  kill 6517 x3 @59.98,24.95 era either
+  collect 11834 x12 anywhere either
+  tip Follow the eastern bank south. Pull tar beasts away from the creepers and lurkers. The pools to the west are harder.
+
+step The southern end of the pools
+  when onquest 4504
+  when !complete 4504
+  when !has 11834 x12
+  zone Un'Goro Crater
+  kill 6517 x3 @58.98,31.38 era either
+  collect 11834 x12 anywhere either
+  tip Follow the edge toward the first young diemetradons. Keep a clear path behind you if a devilsaur approaches.
+
+step The bank by the young herd
+  when level<49.97
+  when onquest 4503,3882,4287,4504
+  zone Un'Goro Crater
+  kill 6511 x4 @59.17,35.29 era
+  tip Pass south of the tar pits. Keep the river on your left and check the water for bones.
+
+step Young diemetradons east of the pools
+  when onquest 3882
+  when !complete 3882
+  when !has 11114 x8
+  zone Un'Goro Crater
+  kill 9162 x2 @58.06,33.90 era either
+  collect 11114 x8 anywhere either
+  tip Move east along the water. Leave the adult herd to the west alone.
+
+step The stream south of the crate
+  when level<49.65
+  when onquest 3882,4503
+  zone Un'Goro Crater
+  kill 6509 x4 @64.52,30.74 era
+  kill 6511 x4 @66.50,35.94 era
+  tip Keep to the eastern bank. Pull plants away from the patrols and pick up crystals on the way.
+
+step Lashers above the camp
+  when level<49.97
+  when onquest 4503,3882,4287,4504
+  zone Un'Goro Crater
+  kill 6509 x4 @65.96,33.45 era
+  tip Work along the edge of the stream. Look for young diemetradons below the plants.
+
+step The young herd below the eastern camp
+  when onquest 3882
+  when !complete 3882
+  when !has 11114 x8
+  zone Un'Goro Crater
+  kill 9162 x3 @64.79,35.40 era either
+  collect 11114 x8 anywhere either
+  tip Check the water on both sides of the trail. Keep the bones and any webbed scales.
+
+step The east side of the abandoned camp
+  when level<49.97
+  when onquest 4503,3882,4287,4504
+  zone Un'Goro Crater
+  kill 6511 x5 @67.18,34.79 era
+  tip Cross east between the tents and the river. Keep away from the cliff patrols.
+
+step Diemetradons at the fork
+  when onquest 4503
+  when !complete 4503
+  when !has 11830 x8
+  zone Un'Goro Crater
+  kill 9162 @72.46,31.60 era either
+  collect 11830 x8 anywhere either
+  tip Head east as the stream bends. Pull the lone young diemetradon away from the raptors. Let the stone guardians pass.
+
+step The approach to the eastern wall
+  when level<49.65
+  when onquest 4287,4503
+  zone Un'Goro Crater
+  kill 6511 x3 @72.98,40.98 era
+  kill 6509 x2 @74.99,39.62 era
+  tip Stay on the ground below the eastern wall. Look up for the first flock. Leave the stone guardians alone.
+
+step The northern flock on the east wall
+  when onquest 4503
+  when !complete 4503
+  when !has 11831 x8
+  zone Un'Goro Crater
+  kill 9165 x6 @78.70,39.55 era either
+  collect 11831 x8 anywhere either
+  tip Approach from the river and check the ledges on the way south. Do not wait for more spawns.
+
+step The eastern pylon above the river
+  when !complete 4287
+  when onquest 4287
+  zone Un'Goro Crater
+  interact 164957 quest 4287.1 @77.16,49.98 era
+  tip Climb the ramp from the river. Inspect the pylon and wait for credit. Do not use bait in the nest nearby.
+
+step The second flock below the pylon
+  when onquest 4503
+  when !complete 4503
+  when !has 11831 x8
+  zone Un'Goro Crater
+  kill 9165 x6 @77.98,58.73 era either
+  collect 11831 x8 anywhere either
+  tip Keep to the cliff as you go south. Stop at eight scales or after one pass. Return along the river.
+
+step The water below the ledges
+  when level<49.63
+  when onquest 4503
+  when !has 11831 x8
+  zone Un'Goro Crater
+  kill 6508 x5 @71.56,53.41 era
+  tip Cross west below the ledge and follow the water north. Check levels before you pull. Take only isolated level 50 or 51 ravasaurs. Give the level 60 ones and the nests a wide berth.
+
+step The north end of the herd
+  when onquest 3882
+  when !complete 3882
+  when !has 11114 x8
+  zone Un'Goro Crater
+  kill 9162 x3 @69.03,26.37 era either
+  collect 11114 x8 anywhere either
+  tip Look for bones and scales on your way north. Skip missing animals and save the remaining loot for the adults on the next visit.
+
+step The ledge on the way back north
+  when onquest 4503
+  when !complete 4503
+  when !has 11831 x8
+  zone Un'Goro Crater
+  kill 9165 x2 @68.25,21.34 era either
+  collect 11831 x8 anywhere either
+  tip Check the two fledglings north of the camp. Leave the rest for the bigger flock on the next visit.
+
+step The way back toward the pits
+  when level<49.97
+  when onquest 4503,3882,4287,4504
+  zone Un'Goro Crater
+  kill 6511 x4 @67.01,26.17 era
+  tip Follow the south side of the pits toward the refuge. Give the stone patrols room.
+
+step Tar beside the northeast stream
+  when onquest 4504
+  when !complete 4504
+  when !has 11834 x12
+  zone Un'Goro Crater
+  kill 6517 x3 @65.08,23.97 era either
+  collect 11834 x12 anywhere either
+  tip Check the shallow pools on your way back. Keep the rest of the order for the northern circuit.
+
+step The last ledge on the way west
+  when onquest 4503
+  when !complete 4503
+  when !has 11831 x8
+  zone Un'Goro Crater
+  kill 9165 @57.68,35.32 era either
+  collect 11831 x8 anywhere either
+  tip Check the lone fledgling by the river if you still need a scale. Move on immediately if it is gone.
+
+step The shallow pool below the refuge
+  when onquest 4504
+  when !complete 4504
+  when !has 11834 x12
+  zone Un'Goro Crater
+  kill 6517 x4 @47.08,34.57 era either
+  collect 11834 x12 anywhere either
+  tip Pull the smaller tar beasts east from the pool. Stay on the grass and walk around the lurkers.
+
+step The bones if you have eight
+  label back
+  when complete 3882
+  zone Un'Goro Crater
+  turnin 3882
+
+step The two stacks for Shizzle
+  when complete 4503
+  zone Un'Goro Crater
+  turnin 4503
+
+step The eastern pylon for J.D. Collie
+  when complete 4287
+  zone Un'Goro Crater
+  turnin 4287
+
+step A journal from the river
+  when has 11116
+  when !turnedin 3884
+  when !onquest 3884
+  zone Un'Goro Crater
+  accept 3884 item 11116
+
+step The journal for Williden Marshal
+  when onquest 3884
+  zone Un'Goro Crater
+  turnin 3884

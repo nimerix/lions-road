@@ -4,7 +4,7 @@ levels 45-47
 zone Tanaris
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 6
+version 7
 next lions-road/alliance/human-solo/bloodsail-fleet
 
 step The letter for Curgle
@@ -84,7 +84,7 @@ step A bangle from the Dunemaul
 step Rocs on the western approach
   when onquest 1452
   when !has 6257 x3
-  when level<45.84
+  when level<46.28
   zone Tanaris
   kill 5429 x8 @49.34,43.12 era either
   collect 6257 x3 quest 1452.1 either
@@ -93,7 +93,7 @@ step Rocs on the western approach
 step Mounds in the low dunes
   when onquest 3161
   when !complete 3161
-  when level<45.82
+  when level<46.26
   zone Tanaris
   kill 5420 x6 @50.67,44.01 era
   kill 5426 x5 @47.05,46.51 era
@@ -102,7 +102,7 @@ step Mounds in the low dunes
 step The dunes below the pillar
   when onquest 3161
   when !complete 3161
-  when level<45.8
+  when level<46.24
   zone Tanaris
   kill 5420 x6 @48.34,50.42 era
   kill 5426 x5 @45.15,51.51 era
@@ -111,7 +111,7 @@ step The dunes below the pillar
 step The compound from the north
   when !complete 97530
   when onquest 97530
-  when level<45.87
+  when level<46.31
   zone Tanaris
   kill 5473 x2 @39.56,53.78 era either
   collect 278186 quest 97530.1 either
@@ -128,7 +128,7 @@ step Enforcers by the west road
 step Through the gap west of the compound
   when onquest 3161
   when !complete 3161
-  when level<45.87
+  when level<46.31
   zone Tanaris
   kill 5420 x6 @36.50,52.77 era
   tip Look along the west side for ornaments. Stay on the flat ground as you turn south toward the ruins.
@@ -136,7 +136,7 @@ step Through the gap west of the compound
 step The sand before Southmoon
   when onquest 3161
   when !complete 3161
-  when level<45.87
+  when level<46.31
   zone Tanaris
   kill 5424 x7 @39.66,67.59 era
   tip Look for mounds as you go. Stay above the thistleshrubs and turn east into the ruins.
@@ -144,7 +144,7 @@ step The sand before Southmoon
 step Bangles on the north side of Southmoon
   when onquest 97530
   when !complete 97530
-  when level<45.95
+  when level<46.39
   zone Tanaris
   kill 5471 x6 @41.50,70.48 era either
   collect 278186 quest 97530.1 either
@@ -162,7 +162,7 @@ step The last bangle check on the way north
   label bangle
   when onquest 97530
   when !complete 97530
-  when level<45.94
+  when level<46.38
   zone Tanaris
   kill 5473 x1 @41.03,71.23 era either
   collect 278186 quest 97530.1 either
@@ -171,14 +171,14 @@ step The last bangle check on the way north
 step The eastern trail back to Marvon
   when onquest 3161
   when level>=45
-  when level<45.98
+  when level<46.42
   zone Tanaris
   kill 5424 x6 @42.31,64.89 era
   tip Ride north on the east side of the compound. Stay outside the camps.
 
 step The path east of the tents
   when onquest 3161
-  when level<45.97
+  when level<46.41
   zone Tanaris
   kill 5424 x6 @45.38,59.01 era
   kill 5420 x6 @48.02,54.45 era
@@ -194,7 +194,7 @@ step The slope before the pillar on the way out
 
 step The slope before the pillar
   when onquest 3161
-  when level<45.95
+  when level<46.39
   zone Tanaris
   kill 5424 x6 @45.20,54.88 era
   tip Check the sand around the last dunestalkers as you ride north. Leave as soon as you reach the pillar.
@@ -214,7 +214,7 @@ step The sand north of the pillar on the way out
 
 step The sand north of the pillar
   when level>=45
-  when level<45.93
+  when level<46.37
   zone Tanaris
   kill 5420 x7 @52.18,41.90 era
   tip Work north along the shallow dunes. Stop at the first fork for Gadgetzan.
@@ -229,7 +229,7 @@ step The west road through the rocs on the way out
 
 step The west road through the rocs
   when level>=45
-  when level<45.95
+  when level<46.39
   zone Tanaris
   kill 5429 x10 @44.46,40.71 era
   tip Sweep the nesting ground toward Gadgetzan. If you have Rhapsody’s list, check the rocs for gizzards.
@@ -244,7 +244,7 @@ step The turn for Gadgetzan on the way out
 
 step The turn for Gadgetzan
   when level>=45
-  when level<45.98
+  when level<46.42
   zone Tanaris
   kill 5426 x9 @45.47,39.31 era
   tip The hyenas and rocs share this stretch. Finish on the north side, then follow the open sand back to town.
@@ -337,7 +337,7 @@ step Rabid blisterpaws on the way to the valley
   when onquest 2605
   when !complete 2605
   when level>=46
-  when level<46.3
+  when level<46.74
   zone Tanaris
   kill 5427 x5 @35.79,60.55 era
   tip Cross west toward the open end of Thistleshrub Valley. Avoid the taller plants.
@@ -352,7 +352,7 @@ step The lower dew collectors
   when onquest 2605
   when !complete 2605
   when level>=46
-  when level<46.64
+  when level<47.08
   zone Tanaris
   kill 5481 x8 @28.37,68.67 era either
   collect 8428 quest 2605.1 npc 5481 @28.37,68.67 era either

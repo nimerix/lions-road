@@ -1,24 +1,51 @@
 guide lions-road/alliance/human-solo/nethergarde
-title The road to Nethergarde Keep
+title Nethergarde and the northern flats
 levels 48-50
-zone Tanaris
+zone Felwood
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 5
-next lions-road/alliance/human-solo/ungoro
+version 6
+next lions-road/alliance/human-solo/fledglings
 
-step Hearth to the Ratchet inn
+step Back to the Eastern Kingdoms
+  skipto arrive when zone "Blasted Lands"
+  skipto bay when zone "Stranglethorn Vale"
+  skipto wharf when zone "The Barrens"
+  skipto south when !bound "Ratchet"
+  skipto south when cooldown item 6948
+  skipto south when !has 6948
+  zone Felwood
+  vendor nearest
+
+step The hearth to Ratchet
   when bound "Ratchet"
   when has 6948
   when !cooldown item 6948
-  zone Tanaris
+  zone Felwood
   hearth "Ratchet"
 
-step Gadgetzan to Ratchet if the hearth is down
-  when zone "Tanaris"
-  zone Tanaris
-  goto 50.95,29.33 "Gadgetzan flight master" era
+step The south road if the hearth is down
+  label south
+  when zone "Felwood"
+  zone Felwood
+  enter "Ashenvale"
+  goto 55.85,31.70 "West toward Astranaar" map 1440 era
+  note "Leave Felwood by the same road. Return to Astranaar for the flight to Ratchet."
+
+step Astranaar to Ratchet
+  when zone "Ashenvale"
+  zone Ashenvale
+  goto 34.50,48.02 "Astranaar flight master" era
   fly "Ratchet"
+
+step Liv Rizzlefix by the inn
+  label wharf
+  when level>=49
+  when !turnedin 4502
+  when !onquest 4502
+  zone The Barrens
+  accept 4502
+  tip Keep the errand for the later climb on Fire Plume Ridge.
 
 step The ship back to Booty Bay
   zone The Barrens
@@ -27,156 +54,350 @@ step The ship back to Booty Bay
   enter "Stranglethorn Vale"
   goto 25.67,73.08 "Booty Bay landing" map 1434 era
 
-step Booty Bay to Nethergarde Keep
-  when taxi "Nethergarde Keep"
-  when zone "Stranglethorn Vale"
+step The flight out of Booty Bay
+  label bay
+  skipto city when onquest 1469
+  skipto bog when onquest 93678
+  skipto bog when turnedin 93678
+  skipto bog when !taxi "Nethergarde Keep"
+  skipto keep when taxi "Nethergarde Keep"
+  zone Stranglethorn Vale
+  vendor nearest
+
+step Booty Bay to Stormwind
+  label city
   zone Stranglethorn Vale
   goto 27.53,77.67 "Booty Bay flight master" era
-  fly "Nethergarde Keep"
+  fly "Stormwind"
 
-step The flight to Darkshire if you missed the keep
-  when !taxi "Nethergarde Keep"
+step The report in Stormwind
+  when onquest 1469
+  zone Stormwind City
+  turnin 1469
+
+step Shaw’s contact in Theramore
+  when level>=48
+  when !onquest 95196,95198
+  when !turnedin 95196
+  when !turnedin 95198
+  when !turnedin 95194
+  when !onquest 95194
+  zone Stormwind City
+  accept 95194
+  tip Take the errand for Theramore. Stay in the Eastern Kingdoms until the return crossing.
+
+step The road to the keep
+  skipto bog when onquest 93678
+  skipto bog when turnedin 93678
+  skipto keep when taxi "Nethergarde Keep"
+  zone Stormwind City
+  vendor nearest
+
+step Booty Bay to Darkshire
+  label bog
   when zone "Stranglethorn Vale"
   zone Stranglethorn Vale
   goto 27.53,77.67 "Booty Bay flight master" era
   fly "Darkshire"
 
+step Stormwind to Darkshire
+  when zone "Stormwind City"
+  zone Stormwind City
+  goto 66.30,62.67 "Stormwind flight master" era
+  fly "Darkshire"
+
 step Deadwind Pass
-  when !taxi "Nethergarde Keep"
   zone Duskwood
   goto 89.88,41.25 "Take the eastern road into Deadwind Pass" era
 
 step The northern road
-  when !taxi "Nethergarde Keep"
   zone Deadwind Pass
   goto 58.29,41.44 "Stay on the northern road to the Swamp of Sorrows" era
   enter "Swamp of Sorrows"
 
+step Azore's notes for Magtoor
+  when onquest 93678
+  zone Swamp of Sorrows
+  turnin 93678
+
+step Magtoor at the western camp
+  when level>=45
+  when turnedin 93678
+  when !turnedin 93679
+  when !onquest 93679
+  zone Swamp of Sorrows
+  accept 93679
+
+step Onku’s vision beside Magtoor
+  when !complete 93679
+  when onquest 93679
+  zone Swamp of Sorrows
+  complete 93679 @24.69,31.48 era
+  tip Speak to Magtoor and stay for the vision. Do not attack the exiles.
+
+step The vision for Magtoor
+  when complete 93679
+  zone Swamp of Sorrows
+  turnin 93679
+  accept 93684
+  tip Hold the note for a later visit to Kum’isha. The southern road to him has helboars up to level 53.
+
+step The south road
+  when level>=40
+  zone Swamp of Sorrows
+  goto 33.83,66.07 "Road to the Blasted Lands" era
+  enter "Blasted Lands"
+
 step Nethergarde Keep
-  when !taxi "Nethergarde Keep"
   when level>=40
   zone Blasted Lands
   goto 52.03,5.60 "South road to Nethergarde" era
   getfp "Nethergarde Keep"
   tip Stay on the road. Avoid the beasts on both sides.
 
-step The message for Lieutenant Connar
+step The direct flight from Booty Bay
+  label keep
+  when taxi "Nethergarde Keep"
+  when zone "Stranglethorn Vale"
+  zone Stranglethorn Vale
+  goto 27.53,77.67 "Booty Bay flight master" era
+  fly "Nethergarde Keep"
+
+step The flight from Stormwind
+  when taxi "Nethergarde Keep"
+  when zone "Stormwind City"
+  zone Stormwind City
+  goto 66.30,62.67 "Stormwind flight master" era
+  fly "Nethergarde Keep"
+
+step Lieutenant Connar in the keep
+  label arrive
   when onquest 96797
   zone Blasted Lands
   turnin 96797
-  tip Hold off on the caves until you can handle enemies up to level 53.
+  tip Stay out of the caves. The rescue goes through level 53 enemies and is saved for the return trip.
 
-step Lieutenant Connar’s orders
-  when turnedin 96797
-  when !turnedin 96798
-  when !onquest 96798
-  zone Blasted Lands
-  accept 96798
-
-step Scales for Bernie
-  when level>=46
+step The quartermaster in the keep
+  when level>=48
   when !turnedin 87295
   when !onquest 87295
   zone Blasted Lands
   accept 87295
+  tip Take the scales only from ordinary redstone basilisks on this trip. Leave the crystalhides and the rest of the scales until later.
 
-step The bloodmages' camp
-  accept 2581
-  accept 2583
-  accept 2585
-  accept 2601
+step The first birds below the keep
+  when level<49.75
+  zone Blasted Lands
+  kill 5982 x4 @60.40,27.00 era
+  tip Stay below the keep. Avoid Grunter and the cave to the east. Save the gizzards for the bloodmages.
+
+step The first scales near the road
+  when level<49
+  when onquest 87295
+  when !has 280181 x10
+  zone Blasted Lands
+  kill 5990 x3 @61.82,26.17 era either
+  collect 280181 x10 anywhere either
+  tip Check the redstone basilisks. Watch the sky for Spiteflayer. Keep any basilisk brains.
+
+step The boars along the road
+  when level<49
+  zone Blasted Lands
+  kill 5992 x3 @58.25,27.28 era
+  tip Loot lungs on the way northwest. Avoid Grunter and the larger helboars.
+
+step The road west of the keep
+  when level<49.75
+  zone Blasted Lands
+  kill 5984 @56.04,17.57 era
+  tip Check the hyenas for jowls on the way to the two bloodmages. Keep north of the scorpids.
+
+step The ridge above the bloodmages
+  when level<49.75
+  zone Blasted Lands
+  kill 5982 x3 @50.00,18.60 era
+  kill 5984 x3 @48.30,17.84 era
+  tip Collect jowls and gizzards as you pass the ridge. You can bring these parts to the bloodmages without taking up quest slots. Leave the scorpids for 49.
+
+step The birds on the path back to Lynnore
+  when level<49
+  when !turnedin 2603
+  when !has 8396 x10
+  zone Blasted Lands
+  kill 5982 x3 @50.20,17.80 era either
+  collect 8396 x10 anywhere either
+  tip Pull the birds back up the slope. Leave the stingers alone.
+
+step Check the first orders by the ridge
+  when level<49
+  when has 8391 x2
+  when has 8396 x10
+  when !turnedin 2603
+  zone Blasted Lands
+  collect 8391 x2 anywhere
+  collect 8396 x10 anywhere
+
+step Lynnore if you have ten gizzards
+  when level<49
+  when has 8396 x10
+  when has 8391 x2
+  when !turnedin 2603
+  when !onquest 2603
+  zone Blasted Lands
   accept 2603
 
-step Animal parts across the Blasted Lands
-  along until parts
-  collect 8391 x5
-  collect 8392 x6
-  collect 8393 x6
-  collect 8394 x11
-  collect 8396 x14
-  collect 280181 x10 quest 87295.1
-
-step The western flats
-  loop
-  tip The totals in the reminder cover all five bloodmage hand-ins. Basilisks drop both brains and scales.
-  tip If an Imperfect Draenethyst Fragment or Flawless Draenethyst Sphere drops, trade it to Kum'isha on the way back. Leave as soon as the bloodmage parts are complete.
-  goto 46.00,19.00 "Western flats"
-  goto 48.00,23.00 "Western flats"
-  goto 44.00,26.00 "Western flats"
-  collect 8391 x5
-  collect 8393 x6
-  tip Starving Snickerfangs and Scorpok Stingers share the flats west of the camp.
-
-step The redstone basin
-  label parts
-  collect 8392 x6
-  collect 8394 x11
-  collect 8396 x14
-  collect 280181 x10 quest 87295.1
-  tip Ashmane Boars, Redstone Basilisks and Black Slayers range between the road and Serpent's Coil.
-
-step The bloodmages
-  collect 8391 quest 2581.1
-  collect 8392 quest 2581.2
-  collect 8393 quest 2581.3
-  turnin 2581
-  collect 8392 quest 2583.1
-  collect 8393 quest 2583.2
-  collect 8394 quest 2583.3
-  turnin 2583
-  collect 8393 quest 2585.1
-  collect 8396 quest 2585.2
-  collect 8392 quest 2585.3
-  turnin 2585
-  collect 8394 quest 2601.1
-  collect 8396 quest 2601.2
-  turnin 2601
-  collect 8396 quest 2603.1
-  collect 8391 quest 2603.2
+step The first bundle for Lynnore
+  when level<49
+  when onquest 2603
+  when has 8396 x10
+  when has 8391 x2
+  zone Blasted Lands
   turnin 2603
 
-step The quartermaster at Nethergarde Keep
+step Before the scorpids
+  when level<49
+  level 49
+  tip The stingers reach 51. Finish the message for Connar and the first stretch above the flats.
+
+step The shared ingredients for Drazial and Lynnore
+  zone Blasted Lands
+  along until parts
+  collect 8391 x5 anywhere
+  collect 8392 x3 anywhere
+  collect 8393 x4 anywhere
+  collect 8396 x12 anywhere
+
+step Black slayers below the camp
+  when level>=49
+  when !has 8396 x12
+  zone Blasted Lands
+  kill 5982 x5 @50.00,18.60 era either
+  collect 8396 x12 anywhere either
+  tip Collect the parts without taking the quests. Head west through the birds first. Keep the leftovers for the return trip.
+
+step The northern hyenas
+  when level>=49
+  when !has 8391 x5
+  zone Blasted Lands
+  kill 5984 x5 @48.30,17.84 era either
+  collect 8391 x5 anywhere either
+  tip Work west along the outside of the packs. Give Deatheye room if he is up.
+
+step The scorpids below the ridge
+  when level>=49
+  when !has 8393 x4
+  zone Blasted Lands
+  kill 5988 x6 @47.20,18.60 era either
+  collect 8393 x4 anywhere either
+  tip Pick off stingers one at a time. Stop at four pincers. Leave Clack the Reaver alone.
+
+step Hyenas along the western edge
+  when level>=49
+  when !has 8391 x5
+  zone Blasted Lands
+  kill 5984 x4 @47.77,23.53 era either
+  collect 8391 x5 anywhere either
+  tip Stay north of the larger hyenas. Head back east after this group.
+
+step The eastern turn on the flats
+  when level>=49
+  when !has 8393 x4
+  zone Blasted Lands
+  kill 5988 x7 @47.80,23.40 era either
+  collect 8393 x4 anywhere either
+  tip Sweep back toward the road and leave the scorpids as soon as the four pincers are in your bags.
+
+step The birds above the western road
+  when level>=49
+  when !has 8396 x12
+  zone Blasted Lands
+  kill 5982 x4 @50.60,18.20 era either
+  collect 8396 x12 anywhere either
+  tip Turn back toward the road before the scar. Loot the birds you pass.
+
+step Ashmane boars below the keep
+  when level>=49
+  when !has 8392 x3
+  zone Blasted Lands
+  kill 5992 x3 @58.25,27.28 era either
+  collect 8392 x3 anywhere either
+  tip Look on both sides of the road. Only take Ashmane Boars. Avoid Grunter, the red helboars and the caves. Save any lungs you get.
+
+step Redstone basilisks near the road
+  when level>=49
+  when onquest 87295
+  when !has 280181 x10
+  zone Blasted Lands
+  kill 5990 x3 @61.82,26.17 era either
+  collect 280181 x10 anywhere either
+  tip Avoid Spiteflayer. Loot scales and save brains. Do not go south for more. The crystalhides are harder than the basilisks.
+
+step The birds below Nethergarde
+  when level>=49
+  when !has 8396 x12
+  zone Blasted Lands
+  kill 5982 x4 @60.40,27.00 era either
+  collect 8396 x12 anywhere either
+  tip Work northwest back toward the bloodmages. Leave the rest for your next visit.
+
+step Pincers for Drazial
+  label parts
+  when has 8393 x3
+  when has 8396 x2
+  when has 8392
+  when !turnedin 2585
+  when !onquest 2585
+  zone Blasted Lands
+  accept 2585
+  tip Hand in only the supplies you have. Save any leftovers for the return to Nethergarde.
+
+step Drazial’s striker ingredients
+  when onquest 2585
+  when has 8393 x3
+  when has 8396 x2
+  when has 8392
+  zone Blasted Lands
+  turnin 2585
+
+step Jowls and lungs for Drazial
+  when has 8391 x3
+  when has 8392 x2
+  when has 8393
+  when !turnedin 2581
+  when !onquest 2581
+  zone Blasted Lands
+  accept 2581
+
+step The first jowl order
+  when onquest 2581
+  when has 8391 x3
+  when has 8392 x2
+  when has 8393
+  zone Blasted Lands
+  turnin 2581
+
+step Gizzards for Lynnore
+  when has 8396 x10
+  when has 8391 x2
+  when !turnedin 2603
+  when !onquest 2603
+  zone Blasted Lands
+  accept 2603
+
+step The gizzards and two jowls
+  when onquest 2603
+  when has 8396 x10
+  when has 8391 x2
+  zone Blasted Lands
+  turnin 2603
+
+step The scales if you have ten
   when complete 87295
+  when has 280181 x10
+  zone Blasted Lands
   turnin 87295
 
-step The approach to Serpent's Coil
-  when level<49
-  level 49 grind 5992
-  tip After the five hand-ins, finish the level on Ashmane Boars and Redstone Basilisks. This prepares you for the escort and opens Volcanic Activity at Ratchet.
-
-step Sergeant Danneth in the Serpent's Coil caves
-  zone Blasted Lands
-  when onquest 96798
-  turnin 96798
-  accept 96811
-
-step Lieutenant Connar at the keep
-  tip Stay close to the sergeant on the way out of the caves. He must reach the keep alive.
-  turnin 96811
-  accept 96799
-
-step Danneth inside the keep
-  turnin 96799
-  accept 96812
-
-step Nethergarde flight tower
-  goto 65.49,24.43 "Nethergarde flight master"
-  fly "Southshore"
-
-step Back to the orphan matron
-  zone Alterac Mountains
-  goto 23.50,86.00 "Lake shore path from Southshore up to Dalaran" era r 30
-  turnin 96812
-
-step Ratchet inn
-  hearth "Ratchet"
-
-step Liv Rizzlefix near the Ratchet inn
-  zone The Barrens
-  when level>=49
-  accept 4502
-
-step Ratchet flight master
-  zone The Barrens
-  goto 63.12,37.11 "Ratchet flight master"
-  fly "Gadgetzan"
+step Unfinished ingredients for Rhapsody
+  when onquest 1452
+  when !complete 1452
+  abandon 1452 -- Leave the incomplete order here. The last visit to Aerie Peak is behind you.

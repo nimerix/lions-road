@@ -1,0 +1,642 @@
+guide lions-road/alliance/human-solo/jaedenar
+title Jadefire Run and the Timbermaw passage
+folder Lion's Road 3.0 - Alliance solo 1-60
+version 1
+faction Alliance
+levels 53-55
+zone Azshara
+next lions-road/alliance/human-solo/frostfire
+
+step Ekkal’s report if the Timbermaw are neutral
+  when rep "Timbermaw Hold" Neutral
+  when turnedin 86746
+  when level>=53
+  when !turnedin 86752
+  when !onquest 86752
+  zone Azshara
+  accept 86752 "Report to Rageroar" npc 235903 @42.00,38.88 map 1447 era
+  tip Take the report only if you can already talk to the Timbermaw. You can leave Azshara without doing this circuit.
+
+step Furze above the road
+  when rep "Timbermaw Hold" Neutral
+  when onquest 86752
+  when !turnedin 86799
+  when !onquest 86799
+  zone Azshara
+  accept 86799 "Encroaching Corruption" npc 235909 @45.27,22.34 map 1447 era
+
+step Gatekeeper Rageroar at Ursolan
+  when onquest 86752
+  zone Azshara
+  turnin 86752 "Report to Rageroar" npc 236573 @42.28,20.13 map 1447 era
+  accept 86791 "Missing Blackmaw Scouts" npc 236573 @42.28,20.13 map 1447 era
+
+step Elder Bramblesnap at Ursolan
+  when onquest 86799
+  zone Azshara
+  turnin 86799 "Encroaching Corruption" npc 235906 @41.67,19.54 map 1447 era
+  accept 86804 "An Unlikely Source" npc 235906 @41.67,19.54 map 1447 era
+
+step The Legashi cauldron before the stronghold
+  when onquest 86804
+  zone Azshara
+  turnin 86804 "An Unlikely Source" object 506307 @57.70,21.02 map 1447 era
+  accept 86925 "Toil and Trouble" object 506307 @57.70,21.02 map 1447 era
+
+step Korsa at the stronghold
+  when onquest 86791
+  zone Azshara
+  turnin 86791 "Missing Blackmaw Scouts" npc 236770 @63.01,21.43 map 1447 era
+  accept 86777 "Master Feardred" npc 236770 @63.01,21.43 map 1447 era
+
+step Korsa’s other order
+  when turnedin 86791
+  when !turnedin 86792
+  when !onquest 86792
+  zone Azshara
+  accept 86792 "Thinning Their Forces" npc 236770 @63.01,21.43 map 1447 era
+
+step The firewater recipe along the way
+  when onquest 86925
+  when !complete 86925
+  zone Azshara
+  along until recipe
+  collect 235645 quest 86925.1 @58.92,21.53 map 1447 live
+  tip Check every Legashi satyr. Save the recipe for the trip back.
+
+step The lower tents above Korsa
+  when level>=53
+  when !complete 86792
+  when onquest 86792
+  zone Azshara
+  kill 236874 x6 quest 86792.1 @63.42,18.20 map 1447 live
+  kill 236867 x4 quest 86792.2 @62.97,17.98 map 1447 live
+  kill 236876 x2 quest 86792.3 @66.80,17.03 map 1447 live
+  tip Pull from the edge and avoid Prince Halanox, an elite. Check the gate before approaching Graal.
+
+step Graal at the cage
+  when level>=53
+  when onquest 86792
+  when !turnedin 86796
+  when !onquest 86796
+  zone Azshara
+  accept 86796 optional
+  tip Take the escort only if you can handle two satyrs at once. Skip it if the gate has filled up again.
+
+step Graal’s escape
+  when !complete 86796
+  when onquest 86796
+  zone Azshara
+  complete 86796
+  tip Follow Graal out and watch for ambushes near the tents.
+
+step Graal’s escape for Korsa
+  when complete 86796
+  zone Azshara
+  turnin 86796 "Later, Satyr" npc 236770 @63.01,21.43 map 1447 era
+
+step Feardred on the lower path
+  when level>=53
+  when !complete 86777
+  when onquest 86777
+  zone Azshara
+  collect 235334 quest 86777.1 npc 236496 @61.51,26.53 map 1447 live
+  tip Draw him back from the other satyrs. Check the body for the amulet.
+
+step Feardred’s amulet for Korsa
+  when complete 86777
+  zone Azshara
+  turnin 86777 "Master Feardred" npc 236770 @63.01,21.43 map 1447 era
+
+step The remaining scouts for Korsa
+  when complete 86792
+  zone Azshara
+  turnin 86792 "Thinning Their Forces" npc 236770 @63.01,21.43 map 1447 era
+
+step Korsa’s report
+  when turnedin 86777
+  when turnedin 86792
+  when !turnedin 86797
+  when !onquest 86797
+  zone Azshara
+  accept 86797 "Return to Rageroar" npc 236770 @63.01,21.43 map 1447 era
+
+step The last camp beside the cauldron
+  label recipe
+  when level>=53
+  when onquest 86925
+  when !complete 86925
+  when !has 235645 x1
+  zone Azshara
+  kill 6200 x5 @58.92,21.53 live either
+  collect 235645 x1 anywhere either
+  tip Check for the recipe as you head west. Leave it if the nearby satyrs have none.
+
+step The recipe at the cauldron
+  when complete 86925
+  zone Azshara
+  turnin 86925 "Toil and Trouble" object 506307 @57.70,21.02 map 1447 era
+  accept 86926 "Felfire Burn, Cauldron Bubble" object 506307 @57.70,21.02 map 1447 era
+
+step The satyrweed and the mote
+  when level>=53
+  when !complete 86926
+  when onquest 86926
+  zone Azshara
+  collect 235470 x5 quest 86926.1 @58.35,23.85 map 1447 live
+  collect 235471 quest 86926.2 @61.44,25.14 map 1447 live
+  tip Collect the weed around the lower camp and the mote near Feardred.
+
+step Use the cauldron again
+  when complete 86926
+  zone Azshara
+  turnin 86926 "Felfire Burn, Cauldron Bubble" object 506307 @57.70,21.02 map 1447 era
+  accept 86927 "Running Firewater" object 506307 @57.70,21.02 map 1447 era
+
+step The mixture for Bramblesnap
+  when onquest 86927
+  zone Azshara
+  turnin 86927 "Running Firewater" npc 235906 @41.67,19.54 map 1447 era
+  accept 86812 "Transmuted Tincture" npc 235906 @41.67,19.54 map 1447 era
+
+step Rageroar’s report for Gorn
+  only Alliance
+  when onquest 86797
+  zone Azshara
+  turnin 86797 "Return to Rageroar" npc 236573 @42.28,20.13 map 1447 era
+  accept 86798 "Timbermaw Reinforcements" npc 236573 @42.28,20.13 map 1447 era
+
+step Test the tincture below Ursolan
+  when level>=53
+  when !complete 86812
+  when onquest 86812
+  zone Azshara
+  complete 86812 @46.33,18.90 live
+  tip Weaken a green-glowing Courser or Skystormer and use the Satyrweed Tincture. Repeat until the log shows three.
+
+step The test results for Bramblesnap
+  when complete 86812
+  zone Azshara
+  turnin 86812 "Transmuted Tincture" npc 235906 @41.67,19.54 map 1447 era
+  accept 86813 "Potential Panacea" npc 235906 @41.67,19.54 map 1447 era
+
+step Furze below Ursolan
+  when !complete 86813
+  when onquest 86813
+  zone Azshara
+  complete 86813 @45.27,22.33 live
+  tip Give Furze the panacea.
+
+step The cure for Bramblesnap
+  when complete 86813
+  zone Azshara
+  turnin 86813 "Potential Panacea" npc 235906 @41.67,19.54 map 1447 era
+
+step Talrendis Point to Talonbranch Glade
+  zone Azshara
+  goto 11.90,77.48 "Talrendis Point flight master" era
+  fly "Talonbranch Glade"
+
+step The track northwest of Talonbranch
+  when level>=53
+  when level<54.2
+  when onquest 4906
+  zone Felwood
+  kill 8961 x4 @61.98,19.01 era
+  tip Take the west road toward Irontree Woods. Loot the wolves for Kelek and check for shards.
+
+step The bears above the road
+  when level>=53
+  when level<54.2
+  when onquest 4906
+  zone Felwood
+  kill 8957 x4 @56.05,22.16 era
+  tip Stay out of the amber grove on the north side. Check the bears for organs.
+
+step The path to Jadefire Run
+  when level>=53
+  when level<54.2
+  when onquest 4906
+  zone Felwood
+  kill 7139 x5 @48.78,19.44 era
+  tip Work around the north side of the corrupted water. Stay out of the cave.
+
+step The ridge above the satyr camp
+  when level>=53
+  when level<54.2
+  when onquest 4906
+  zone Felwood
+  kill 7107 x4 @42.68,17.98 era
+  tip Enter from the northeast and thin the first group. Leave space behind you for a retreat.
+
+step The center of the run
+  when level>=53
+  when level<54.2
+  when onquest 4906
+  zone Felwood
+  kill 7108 x4 @42.14,18.67 era
+  tip Pull the betrayers to the open side. Watch for fleeing satyrs.
+
+step The slope above Xavaric
+  when level>=53
+  when level<54.2
+  when onquest 4906
+  zone Felwood
+  kill 7111 x3 @39.39,21.00 era
+  tip Use the slope to break line of sight. Wait until Xavaric stands apart.
+
+step Xavaric at the south end of the run
+  only Alliance
+  when level>=53
+  when !complete 4906
+  when onquest 4906
+  zone Felwood
+  kill 10648 quest 4906.4 @39.14,22.11 live
+  tip Xavaric is 55. Pull him from the cleared slope. Loot him and look for a flute. Leave if you cannot separate him.
+
+step The flute if Xavaric dropped it
+  when has 11668
+  when !turnedin 939
+  when !onquest 939
+  zone Felwood
+  accept 939 item 11668
+  tip Start the flute before you leave the run. Do not wait for another spawn if you missed it.
+
+step The last of Eridan’s satyrs
+  only Alliance
+  when level>=53
+  when !complete 4906
+  when onquest 4906
+  zone Felwood
+  kill 7111 x8 quest 4906.1 @41.05,18.86 era
+  kill 7108 x8 quest 4906.2 @42.14,18.67 era
+  kill 7107 x8 quest 4906.3 @42.68,17.98 era
+  tip Finish only the missing satyrs on your way out. Loot the bodies for felbind.
+
+step Felbind on the way out
+  when level>=53
+  when onquest 939
+  when !complete 939
+  when !has 11674 x5
+  zone Felwood
+  kill 7108 x5 @42.14,18.67 era either
+  collect 11674 x5 anywhere either
+  tip Check the betrayers as you work back east. Stop as soon as you have five.
+
+step The last group beside the entrance
+  when level>=53
+  when onquest 939
+  when !complete 939
+  when !has 11674 x5
+  zone Felwood
+  kill 7107 x5 @42.68,17.98 era either
+  collect 11674 x5 anywhere either
+  tip Take the satyrs by the entrance. There are more on the south road if you are short.
+
+step The trees east of the run
+  when level>=53
+  when level<54.2
+  when onquest 4906
+  zone Felwood
+  kill 7139 x5 @48.78,19.44 era
+  tip Return to the road by the north end of the pools. Leave the toxic horrors in the water.
+
+step The lower edge of Irontree Woods
+  when level>=53
+  when level<54.2
+  when onquest 4906
+  zone Felwood
+  kill 7139 x4 @48.51,29.84 era
+  tip Follow the road down to Shatter Scar. Pass west of the infernals.
+
+step The two craters in Shatter Scar Vale
+  only Alliance
+  when level>=52
+  when !complete 5156
+  when onquest 5156
+  zone Felwood
+  kill 9878 x2 quest 5156.1 @40.93,41.30 live
+  kill 9879 x2 quest 5156.2 @40.83,42.15 live
+  tip Pull beasts and horrors uphill to the road. Wait out the Infernal Bodyguard patrol. Do not fight it.
+
+step The water at the craters
+  only Alliance
+  when level>=52
+  when !complete 5156
+  when onquest 5156
+  zone Felwood
+  complete 5156 @41.53,42.97 live
+  tip Move up to the edge of the pools and check for credit. Skip this if an infernal blocks the path.
+
+step The slope to Jaedenar
+  when level>=53
+  when level<54.2
+  when onquest 4906
+  zone Felwood
+  kill 7099 x3 @38.59,49.39 era
+  tip Continue south on the road. Do not enter Shadow Hold.
+
+step The short path above the terraces
+  when level>=53
+  when level<54.2
+  when onquest 4906
+  zone Felwood
+  kill 8958 x5 @42.94,62.91 era
+  tip Check any remaining bear organs for Kelek before the turn.
+
+step The edge of Constellas if you need felbind
+  when level>=53
+  when onquest 939
+  when !complete 939
+  when !has 11674 x5
+  zone Felwood
+  kill 7106 x4 @36.90,66.85 era either
+  collect 11674 x5 anywhere either
+  tip Check the outside of the camp. Do not cross the ruins.
+
+step The turn south above the road
+  when level>=53
+  when level<54.2
+  when onquest 4906
+  zone Felwood
+  kill 8960 x5 @44.40,70.21 era
+  tip Loot any wolves for Kelek. Turn toward the sanctuary.
+
+step The upper huts in Jadefire Glen
+  when level>=53
+  when onquest 939
+  when !complete 939
+  when !has 11674 x5
+  zone Felwood
+  kill 7109 x4 @42.24,86.36 era either
+  collect 11674 x5 anywhere either
+  tip Finish the last felbind here if it drops. Move on after this group.
+
+step The crater report if you still have it
+  only Alliance
+  when complete 5156
+  zone Felwood
+  turnin 5156
+
+step Kelek’s last organs
+  when complete 86577
+  zone Felwood
+  turnin 86577
+
+step Xavaric’s defeat for Eridan
+  only Alliance
+  when complete 4906
+  zone Felwood
+  turnin 4906
+
+step The flute and felbind for Eridan
+  when complete 939
+  zone Felwood
+  turnin 939
+  accept 4441
+
+step Ivy Leafrunner at Emerald Sanctuary
+  when level>=53
+  when !turnedin 5244
+  when !onquest 5244
+  when !turnedin 5249
+  when !onquest 5249
+  zone Felwood
+  accept 5249
+  tip Take this now for Starfall Village.
+
+step Spare shards at the border
+  when turnedin 4101
+  when has 11515 x6
+  when !turnedin 5882
+  when !onquest 5882
+  zone Felwood
+  accept 5882
+
+step A full stack for Arathandris
+  when has 11515 x6
+  when onquest 5882
+  zone Felwood
+  turnin 5882
+
+step The flight from Ashenvale
+  skipto island when onquest 4441
+  skipto north when turnedin 978
+  skipto north when onquest 978
+  skipto island when turnedin 3661
+  skipto north when !onquest 4441
+  zone Felwood
+  vendor nearest
+
+step The south road to Astranaar
+  label island
+  when zone "Felwood"
+  zone Felwood
+  enter "Ashenvale"
+  goto 55.85,31.70 "West toward Astranaar" map 1440 era
+  note "Leave Felwood by the same road. Return to Astranaar for the flight to Rut’theran Village."
+
+step Astranaar to the village
+  zone Ashenvale
+  goto 34.50,48.02 "Astranaar flight master" era
+  fly "Rut'theran Village"
+
+step Erelas at Rut’theran Village
+  when turnedin 3661
+  when level>=52
+  when !turnedin 978
+  when !onquest 978
+  zone Teldrassil
+  accept 978
+  tip Keep this for the western side of Winterspring.
+
+step The portal beside the dock
+  when onquest 4441
+  zone Teldrassil
+  goto 55.87,89.34 "Portal above the landing" era
+  enter "Darnassus"
+
+step The pool inside the Temple of the Moon
+  when !complete 4441
+  when onquest 4441
+  zone Darnassus
+  use 11682 quest 4441.1 @39.46,84.52 live
+  tip Step into the shallow water inside the temple. Use Eridan’s Vial and check for the filled vial.
+
+step The village portal behind the bank
+  when zone "Darnassus"
+  zone Darnassus
+  goto 29.13,41.21 "Portal behind the bank to Rut’theran Village" era
+  enter "Teldrassil"
+
+step Return to Astranaar with the vial
+  when onquest 4441
+  zone Teldrassil
+  goto 58.40,93.93 "Rut'theran Village flight master" era
+  fly "Astranaar"
+
+step The north road out of Ashenvale
+  when onquest 4441
+  zone Ashenvale
+  goto 55.85,31.70 "Road into Felwood" era
+  note "Leave the east road before the Horde outpost. Take the north road into Felwood."
+
+step The blessed water for Eridan
+  when complete 4441
+  zone Felwood
+  turnin 4441
+  accept 4442
+
+step Eridan’s purified flute
+  when onquest 4442
+  zone Felwood
+  turnin 4442
+  tip Speak to Eridan again after she finishes. Keep the flute for Arei.
+
+step The south road back to Astranaar
+  label north
+  when zone "Felwood"
+  zone Felwood
+  enter "Ashenvale"
+  goto 55.85,31.70 "West toward Astranaar" map 1440 era
+  tip Follow the road out to Ashenvale and turn west for Astranaar.
+
+step The northbound flight to Talonbranch
+  when zone "Ashenvale"
+  zone Ashenvale
+  goto 34.50,48.02 "Astranaar flight master" era
+  fly "Talonbranch Glade"
+
+step Direct flight from the village to Talonbranch
+  when zone "Teldrassil"
+  zone Teldrassil
+  goto 58.40,93.93 "Rut'theran Village flight master" era
+  fly "Talonbranch Glade"
+
+step The north road to Felpaw Village
+  when level>=53
+  when level<54.2
+  when onquest 8461,8462
+  zone Felwood
+  kill 8961 x4 @61.98,19.01 era
+  tip Take the road north from the glade. Stop before entering the tunnel.
+
+step Nafien if the letter is still in your bags
+  only Alliance
+  when onquest 8462
+  zone Felwood
+  turnin 8462
+  accept 8461
+
+step Nafien outside the tunnel
+  only Alliance
+  when level>=53
+  when !onquest 8465
+  when !turnedin 8465
+  when !turnedin 8461
+  when !onquest 8461
+  zone Felwood
+  accept 8461
+
+step The last of the northern Deadwood
+  only Alliance
+  when level>=53
+  when !complete 8461
+  when onquest 8461
+  zone Felwood
+  kill 7158 x6 quest 8461.3 @61.46,11.15 era
+  kill 7156 x6 quest 8461.1 @62.08,7.12 era
+  kill 7157 x6 quest 8461.2 @61.10,9.04 era
+  tip Stay outside the huts. Bring avengers back to the road one at a time and save the feathers. Give Chieftain Bloodmaw a wide berth.
+
+step The village report for Nafien
+  only Alliance
+  when complete 8461
+  zone Felwood
+  turnin 8461
+  accept 8465
+
+step A feather bundle for Nafien
+  when turnedin 8461
+  when has 21377 x5
+  when !turnedin 8467
+  when !onquest 8467
+  zone Felwood
+  accept 8467
+
+step The feathers for the tunnel
+  when has 21377 x5
+  when onquest 8467
+  zone Felwood
+  collect 21377 x5 anywhere
+  turnin 8467
+  tip Trade any remaining sets of five with Nafien if your standing is below Unfriendly.
+
+step Check the Timbermaw before entering
+  when !rep "Timbermaw Hold" Unfriendly
+  zone Felwood
+  rep "Timbermaw Hold" Unfriendly
+  tip Check both Deadwood hand-ins and trade your spare feathers first. If still Hostile, take Deadwood outside Felpaw Village until Unfriendly. Do not attack anyone in the tunnel.
+
+step The Deadwood totem if you found one
+  when has 20741
+  when rep "Timbermaw Hold" Neutral
+  when !turnedin 8470
+  when !onquest 8470
+  zone Felwood
+  accept 8470 item 20741
+
+step Kernda in the tunnel
+  when rep "Timbermaw Hold" Neutral
+  when onquest 8470
+  zone Felwood
+  turnin 8470
+
+step The order for Gorn One Eye
+  only Alliance
+  when onquest 86798
+  zone Felwood
+  turnin 86798 "Timbermaw Reinforcements" npc 11555 @65.18,2.68 map 1448 era
+  tip Leave Chieftain Bloodmaw for your return from Winterspring. He is level 56.
+
+step Meilosh with spare runecloth
+  when has 14047 x30
+  when rep "Timbermaw Hold" Friendly
+  when !turnedin 6031
+  when !onquest 6031
+  zone Felwood
+  accept 6031
+  tip Only offer the cloth if you have thirty to spare.
+
+step Runecloth for Meilosh
+  when has 14047 x30
+  when onquest 6031
+  zone Felwood
+  collect 14047 x30 anywhere
+  turnin 6031
+
+step The Winterspring exit
+  when !zone "Winterspring"
+  zone Winterspring
+  enter "Winterspring"
+  tip Take the east passage at the fork. Keep to the tunnel until you see snow.
+
+step The message for Salfa
+  when onquest 8465
+  zone Winterspring
+  turnin 8465
+  tip The deeper Winterfall camp has level 58 enemies. Save that order for the return.
+
+step Krakle’s report for Donova
+  when onquest 980
+  zone Winterspring
+  turnin 980
+  accept 4842
+  tip Keep the southern survey for a later pass.
+
+step Linken’s sword at Frostfire Hot Springs
+  when onquest 3908
+  zone Winterspring
+  turnin 3908
+  accept 3909
+  tip Take the elixir request before visiting Everlook. Gregan is in Feralas.

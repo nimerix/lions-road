@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/greater-lava-spiders
 title The Slag Pit and the western ridge
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 1
+version 2
 faction Alliance
 levels 47-48
 zone Hillsbrad Foothills
@@ -14,8 +14,18 @@ step The orphan matron in Dalaran
   when !turnedin 96798
   zone Alterac Mountains
   goto 23.50,86.00 "Lake shore path from Southshore up to Dalaran" era r 30
+  enter "Alterac Mountains"
   accept 96797
-  tip Take Aria’s message for the keep. Save the actual rescue until level 51.
+  tip Take Aria’s message for the keep. Save the rescue for level 52.
+
+step Arille’s request while you are in Dalaran
+  when zone "Alterac Mountains"
+  when level>=44
+  when !turnedin 96609
+  when !onquest 96609
+  zone Alterac Mountains
+  accept 96609
+  tip Save the order for the trip to the Thalassian camp in Azshara. Loot the bottles while opening crates for Kim’jael.
 
 step The road from Dalaran to Southshore
   when zone "Alterac Mountains"
@@ -189,7 +199,7 @@ step Slavers and taskmasters on the ledges
 step The ramp from the north
   when onquest 7727
   when !complete 7727
-  when level<47.78
+  when level<48.45
   when turnedin 7729
   zone Searing Gorge
   kill 5846 x4 @43.13,40.18 live
@@ -197,7 +207,7 @@ step The ramp from the north
   tip Take the north ramp down. Pull patrols off the bridge. If high-level elementals are active above the gorge, stay on the lower ledges.
 
 step The passage toward the east wall
-  when level<47.75
+  when level<48.42
   when onquest 7727
   when !complete 7727
   zone Searing Gorge
@@ -208,7 +218,7 @@ step The passage toward the east wall
 step The last turn before the tunnel
   when onquest 7727
   when !complete 7727
-  when level<47.67
+  when level<48.34
   zone Searing Gorge
   kill 5843 x5 @40.06,39.30 era
   kill 5844 x3 @42.81,40.54 era
@@ -223,7 +233,7 @@ step The first lava pool
   tip Take the lower entrance on the east wall of the pit, by the metal walkway. Bear right inside and follow the lava north. Turn back at ten or when you run out of targets.
 
 step The ramp up to the forge
-  when level<47.79
+  when level<48.46
   when onquest 7727
   when !complete 7727
   zone Searing Gorge
@@ -273,7 +283,7 @@ step The spiders below the ridge
   tip Follow the ridge south toward the road. Watch the quest counter. The smaller spiders east of the Cauldron do not count.
 
 step The south road between the watchtowers
-  when level<47.82
+  when level<48.49
   when onquest 7723
   when !complete 7723
   zone Searing Gorge
@@ -308,7 +318,7 @@ step The last steamsmiths on the way in
   tip Check the forge on your way past and keep moving. Do not wait on a missing tool.
 
 step The edge of the lava on the way back
-  when level<47.82
+  when level<48.49
   when onquest 7727
   when !complete 7727
   zone Searing Gorge
@@ -317,7 +327,7 @@ step The edge of the lava on the way back
   tip Cross the lava edge to the eastern ramp. Watch for Scald, and turn away if you see him.
 
 step The upper walkway
-  when level<47.94
+  when level<48.61
   when onquest 7727
   when !complete 7727
   zone Searing Gorge
@@ -334,7 +344,7 @@ step The north end of the lava pools
   tip Use the same east entrance and turn right. Follow the lava past the first bend. Finish the count and retrace your steps. If the cave is empty, move on.
 
 step The way out of the Slag Pit
-  when level<47.82
+  when level<48.49
   when onquest 7727
   when complete 7727
   zone Searing Gorge
@@ -344,7 +354,7 @@ step The way out of the Slag Pit
 
 step The climb to Thorium Point
   when complete 7727
-  when level<47.82
+  when level<48.49
   zone Searing Gorge
   kill 5843 x5 @41.58,33.72 era
   kill 5846 x6 @43.29,28.24 era

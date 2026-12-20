@@ -1,10 +1,10 @@
 guide lions-road/alliance/human-solo/winterspring
 title Starfall and Winterfall Village
-levels 53-55
+levels 53-56
 zone Winterspring
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 6
+version 7
 next lions-road/alliance/human-solo/hyjal
 
 step Donova at the hot springs
@@ -14,7 +14,7 @@ step Donova at the hot springs
   accept 4842
 
 step The missing parachutist
-  accept 92094 "Rocket Gnomes" npc 249550 @27.68,44.07 map 1452 era
+  accept 92094
   tip Wennzut is south of the hot springs. You will find his brother on the mountain.
 
 # A carried hunt from Felwood must not advance the route past Wennzut.
@@ -79,11 +79,11 @@ step Mystery Goo from the Deadwood cauldron
 
 step Chieftain Bloodmaw
   when onquest 87346
-  collect 236631 quest 87346.1 only Alliance @62.75,7.74 map 1448 era -- Isolate Chieftain Bloodmaw in the middle of Felpaw Village.
+  collect 236631 quest 87346.1 only Alliance -- Isolate Chieftain Bloodmaw in the middle of Felpaw Village.
 
 step Gorn One Eye inside Timbermaw Hold
   when onquest 87346
-  turnin 87346 "Chieftain Bloodmaw" only Alliance npc 11555 @65.18,2.68 map 1448 era
+  turnin 87346 only Alliance
 
 step A Winterfall totem for Kernda
   when rep "Timbermaw Hold" Neutral
@@ -132,7 +132,7 @@ step Winterfall Runners from Donova
   accept 5087
 
 step Winterfall runners while you are at the springs
-  when level>=54
+  when level>=55
   when onquest 5087
   collect 12829 quest 5087.1
   turnin 5087
@@ -169,7 +169,15 @@ step Shardtooth maulers west of Everlook
 step Ice Thistle Hills
   collect 12367 x2 quest 977.1 only Alliance
 
+step Salfa’s order at the exit
+  when level>=55
+  when !turnedin 8464
+  when !onquest 8464
+  zone Winterspring
+  accept 8464
+
 step Winterfall Village
+  when level>=56
   kill 7439 x8 quest 8464.1
   kill 7440 x8 quest 8464.2
   kill 7438 x8 quest 8464.3

@@ -1,171 +1,287 @@
 guide lions-road/alliance/human-solo/azshara
-title The Legashi camps and the ruins of Eldarath
+title Ravencrest and the island landing pad
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 6
+version 7
 faction Alliance
-levels 51-52
+levels 53-55
 zone The Barrens
-next lions-road/alliance/human-solo/felwood
+next lions-road/alliance/human-solo/jaedenar
 
-step The Talrendis flight from Ratchet
-  goto 63.12,37.11 "Ratchet flight master"
+step Ratchet to Talrendis Point
+  zone The Barrens
+  goto 63.12,37.11 "Ratchet flight master" era
   fly "Talrendis Point"
 
-step Commander Truesong at Talrendis Point
+step Commander Truesong’s ward
+  when level>=53
+  when turnedin 88807
+  when !turnedin 88812
+  when !onquest 88812
   zone Azshara
-  accept 88821
-  accept 88809
   accept 88812
+  tip Take the ward. Check for the flare gun and the four rubbings before leaving. The route visits all three stones on one trip.
 
-step The Blackmaw scout at the edge of Eldarath
-  accept 86746
+step The northern approach to Eldarath
+  when level>=53
+  when level<53.92
+  when onquest 88812,89038,3449
+  zone Azshara
+  kill 6194 x4 @39.51,49.13 era
+  tip Pass north of the central ruins. Avoid the warlord on the lower terrace.
 
-step Legashi on the way to Kim'jael
-  along until legashi
-  kill 6200 x5 quest 86746.1 @57.69,21.60 era
-  kill 6201 x5 quest 86746.2 @57.68,21.15 era
-  kill 6202 x5 quest 86746.3 @57.71,21.00 era
+step The gap east of the stairs
+  when level>=53
+  when level<53.92
+  when onquest 88812,89038,3449
+  zone Azshara
+  kill 6196 x3 @42.83,48.17 era
+  tip Move east through the gap. Pull the nearby myrmidons around the corner.
 
-step Kim'jael above the Thalassian camp
-  accept 3601
-  tip Kill the Legashi you pass going up. Finish the rest when you come back with the equipment.
+step The beach before Saria
+  when level>=53
+  when level<53.92
+  when onquest 88812,89038,3449
+  zone Azshara
+  kill 247470 x5 @47.20,45.92 era
+  tip Take the north end of the beach. Saria is just above the waterline.
 
-step The Thalassian supply crates
-  collect 10717 quest 3601.1
-  collect 10715 quest 3601.2
-  collect 10722 quest 3601.3
-  collect 10718 quest 3601.4
-  tip Open the scattered crates for each of the four belongings.
-
-step The ridge over the camp
-  turnin 3601
-  accept 5534
-
-step Finish the western Legashi camp and report to Ekkal
-  label legashi
-  kill 6200 x5 quest 86746.1 @57.69,21.60 era
-  kill 6201 x5 quest 86746.2 @57.68,21.15 era
-  kill 6202 x5 quest 86746.3 @57.71,21.00 era
-  turnin 86746
-  tip Hand Ekkal any sets of five Severed Legashi Horns. His next scout report requires Neutral standing with Timbermaw Hold.
-
-step Naga on the way down to the strand
-  along until runes
-  collect 13815 quest 5534.1 @44.37,53.93
-  collect 280608 x12 quest 88809.1 @39.76,58.60
-
-step Saria on the Shattered Strand
-  turnin 88821
-  accept 88917
-
-step Lady Sesspira's patrol
-  collect 238345 @37.42,51.82 -- Kill Lady Sesspira for the key. Clear the room before opening her hoard.
-
-step Sesspira's hoard
-  collect 238347 quest 88917.1 @40.99,50.56
-  tip Loot sirens and myrmidons for both the rune and relics. Serpent guards also drop relics.
-
-step The runes and the naga
-  label runes
-  use 10445 quest 3449.2 @39.56,50.25 -- Take the rubbing at Jin'yael.
-  use 10445 quest 3449.1 @36.91,53.17 -- Take the rubbing at Beth'Amara.
-  use 10445 quest 3449.3 @39.36,55.48 -- Take the rubbing at Markri.
-  collect 280610 quest 88809.2 @36.57,57.11
-  collect 13815 quest 5534.1 @44.37,53.93
-  collect 280608 x12 quest 88809.1 @39.76,58.60
-
-step Saria's tablets
-  turnin 88917
-  accept 88884
-
-step The three shrines on Southridge Beach
-  collect 238244 quest 88884.1 @49.17,49.58
-  collect 238245 quest 88884.2 @48.85,55.20
-  collect 238246 quest 88884.3 @50.00,63.79
-  use 10445 quest 3449.4 @42.38,64.15 -- Take the rubbing at Sael'hai.
-
-step Back up the beach
-  turnin 88884
-  accept 89037
-  tip Follow the path west of Saria up the cliff, then ride north.
-
-step Ekkal if you still have the Legashi report
-  when onquest 86746
-  turnin 86746
-
-step Kim'jael's rune
-  turnin 5534
-
-step The Tower of Eldara
-  collect 238385 quest 89037.1 @89.23,30.95
-  tip Follow the northern peninsula to the tower. Pull the orange murloc Razorgill away from the others on the beach.
-
-step Saria's expedition to Ravencrest
-  turnin 89037
+step Saria’s mark at the monument
+  when level>=53
+  when turnedin 89037
+  when !turnedin 89053
+  when !onquest 89053
+  when !turnedin 89038
+  when !onquest 89038
+  zone Azshara
   accept 89038
+  tip Take Saria’s order before going south. If you already have the ward you can do both jobs on the same crossing.
 
-step Southridge Beach below Saria's camp
-  when level<52
-  level 52 grind 247470
-  tip The Ravencrest naga reach level 55, as does the last fight of this chain. The burrowers and Spitelash myrmidons on the beach are level 50-51.
+step The southbound shore below the strand
+  when level>=53
+  when level<53.92
+  when onquest 88812,89038,3449
+  zone Azshara
+  kill 247470 x5 @47.94,50.94 era
+  tip Walk down the sand. Keep the water to your left and the naga ruins to your right.
 
-step Spitelash naga by the power stones
-  along until ravencrest
-  kill 7885 x5 quest 88812 @66.04,77.08 era
-  kill 7886 x5 quest 88812 @66.21,77.80 era
+step The bend in the beach
+  when level>=53
+  when level<53.92
+  when onquest 88812,89038,3449
+  zone Azshara
+  kill 6195 x4 @45.49,56.06 era
+  tip Pull the sirens away from the ruins. Keep to the shore rather than crossing the terraces.
+
+step The path past the lower steps
+  when level>=53
+  when level<53.92
+  when onquest 88812,89038,3449
+  zone Azshara
+  kill 6196 x4 @44.43,58.04 era
+  tip Circle south on the beach. Stay out of the ruins to the west.
+
+step The south end of the inlet
+  when level>=53
+  when level<53.92
+  when onquest 88812,89038,3449
+  zone Azshara
+  kill 247470 x5 @47.57,61.74 era
+  tip Leave the lower stairway behind. Follow the beach toward the point.
+
+step The lower shelf above the water
+  when level>=53
+  when level<53.92
+  when onquest 88812,89038,3449
+  zone Azshara
+  kill 6195 x3 @46.53,65.68 era
+  tip Finish the last sirens between you and the turn east.
+
+step The coast toward the monument
+  when level>=53
+  when level<53.92
+  when onquest 88812,89038,3449
+  zone Azshara
+  kill 272374 x4 @57.65,73.69 era
+  tip Stay on shore. Avoid the deep channel and its sharks.
+
+step The approach to the first stone
+  when level>=53
+  when level<53.92
+  when onquest 88812,89038,3449
+  zone Azshara
+  kill 272374 x3 @63.44,77.27 era
+  tip Look left before you reach the bridge. The first stone is on this side.
+
+step Battlemasters before the bridge
+  when level>=53
+  when !complete 88812
+  when onquest 88812
+  zone Azshara
+  kill 7885 x5 quest 88812 @65.74,76.95 era upto 2
+  tip Clear the first stone from the approach. Enchantresses can be 55. Pull casters back behind the rocks.
 
 step The first power stone
+  when level>=53
+  when onquest 88812
+  when !complete 88812
   use 238449 quest 88812.3 @66.10,77.20 -- Turn left before the bridge and use the Nullifying Ward at the stone.
 
 step The bridge to Ravencrest
+  when level>=53
+  when onquest 88812
+  when !complete 88812
   use 238449 quest 88812.4 @70.60,81.40
 
-step Ravencrest Monument
-  label ravencrest
-  kill 7885 x5 quest 88812
-  kill 7886 x5 quest 88812
-  use 238449 quest 88812.5 @66.00,91.00
-  collect 238517 quest 89038.1 @71.24,89.51
+step The far end of the bridge
+  when level>=53
+  when !complete 88812
+  when onquest 88812
+  zone Azshara
+  kill 7885 x5 quest 88812 @69.18,83.46 era
+  kill 7886 x5 quest 88812 @69.82,84.39 era upto 3
+  tip Use the near edge as a retreat. There are more naga up on the monument, so do not wait here for respawns.
 
-step The island landing pad
-  use 10444 @77.81,91.40 map 1447 era -- Signal the pilot from the helipad.
+step The third stone on the upper terrace
+  when level>=53
+  when !complete 88812
+  when onquest 88812
+  zone Azshara
+  use 238449 quest 88812.5 @66.00,91.00
+  kill 7886 x5 quest 88812 @66.71,90.68 live
+  kill 7885 x5 quest 88812 @66.90,90.39 live
+  tip Use the ward near the stone on top. Finish only the missing naga, then look east for the mark.
+
+step The mark in the eastern ruins
+  when level>=53
+  when !complete 89038
+  when onquest 89038
+  zone Azshara
+  collect 238517 quest 89038.1 @71.19,89.62 live
+  tip Take the mark before leaving the high ground. The landing pad is farther east.
+
+step Signal Xiggs at the landing pad
+  when level>=53
+  when has 10444
+  when complete 3449
+  when onquest 3449
+  zone Azshara
+  use 10444 @77.81,91.40 map 1447 era -- Stand on the pad and signal the pilot.
+  tip Watch the water before crossing. Avoid the elite shark and stay on the island while the pilot lands. Skip the crossing if the channel is unsafe.
+
+step The four rubbings for Xiggs
+  when has 10444
+  when level>=53
+  when complete 3449
+  zone Azshara
   turnin 3449
   accept 3461
+  tip Wait for the pilot to land. Keep the report for Ironforge. If he does not arrive, skip this stop.
 
-step The Shattered Strand
+step The strand below the bridge
+  when level>=53
+  when level<53.92
+  when onquest 88812,89038,3449
+  zone Azshara
+  kill 272374 x4 @57.65,73.69 era
+  tip Retrace the bridge and follow the coast west. Leave the open water alone.
+
+step North past the beach stairs
+  when level>=53
+  when level<53.92
+  when onquest 88812,89038,3449
+  zone Azshara
+  kill 247470 x5 @47.57,61.74 era
+  tip Use the sand north toward Saria. Stay below the ruins.
+
+step The middle of the strand
+  when level>=53
+  when level<53.92
+  when onquest 88812,89038,3449
+  zone Azshara
+  kill 247470 x5 @47.21,54.26 era
+  tip Follow the waterline to the north. Watch for patrols just inside the ruins.
+
+step The approach to Saria’s camp
+  when level>=53
+  when level<53.92
+  when complete 89038
+  zone Azshara
+  kill 6196 x4 @47.93,42.34 era
+  tip Clear the edge of the beach first. Saria can turn hostile during the hand-in.
+
+step Return the mark to Saria
+  when level>=53
+  when complete 89038
+  zone Azshara
   turnin 89038
   accept 89053
+  tip Recover before accepting the next quest. Saria is 55. Stay with her when the event starts.
 
-step Saria's last discovery
-  kill 239831 quest 89053 @50.56,42.70 -- Stay with Saria. Defeat her when she turns hostile, then inspect the knapsack.
+step Saria beside the knapsack
+  when level>=53
+  when !complete 89053
+  when onquest 89053
+  zone Azshara
+  kill 239831 quest 89053 @49.57,42.16 live
+  tip Fight on the ground you cleared. If the event is already in progress, let it finish. Use the knapsack after your kill.
+
+step The knapsack at the campsite
+  when complete 89053
+  zone Azshara
   turnin 89053
   accept 89470
 
-step Talrendis Point
+step The way out below Eldarath
+  when level>=53
+  when level<53.92
+  when onquest 89470,88812
+  zone Azshara
+  kill 6196 x3 @42.83,48.17 era
+  tip Return by the upper path west. Stay north of Krellian.
+
+step The northwestern exit
+  when level>=53
+  when level<53.92
+  when onquest 89470,88812
+  zone Azshara
+  kill 6194 x4 @39.51,49.13 era
+  tip Stay clear of the warlord while you leave. His order only opens after your report.
+
+step The ward for Truesong
+  when complete 88812
+  zone Azshara
   turnin 88812
-  turnin 88809
+
+step The knapsack for Truesong
+  when complete 89470
+  zone Azshara
   turnin 89470
 
 step One last pass through Eldarath
+  when level>=53
+  when !turnedin 88813
   when turnedin 88809
   when turnedin 88812
   when turnedin 89470
   label pick-krellian
   task "Return to Eldarath for Warlord Krellian" -- Check this task to take this route.
-  note "If you skip this step, leave for Felwood now."
-  note "Krellian is level 55. Skip the return trip if you struggle with enemies three levels above you."
+  note "Skip this step to leave for Felwood."
+  note "Krellian is level 55. Skip the return trip if you struggle with the enemies in the inner ruins."
 
 step The Head of the Serpent
+  when level>=53
   when done pick-krellian
   accept 88813
 
 step Warlord Krellian
+  when level>=53
   when done pick-krellian
   when onquest 88813
-  collect 238057 quest 88813.1 npc 8408
+  collect 238057 quest 88813.1 npc 8408 @40.53,53.02 live
   tip Clear one side of the ruins before pulling the warlord.
 
 step Commander Truesong
+  when level>=53
   when done pick-krellian
   when onquest 88813
   turnin 88813

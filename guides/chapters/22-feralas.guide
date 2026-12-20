@@ -4,7 +4,7 @@ levels 42-44
 zone Tanaris
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 9
+version 10
 next lions-road/alliance/human-solo/lost-rigger
 
 step Jhordy at the east gate
@@ -37,7 +37,7 @@ step From the wells back to town
 
 step Sand between the east gate and the wells
   when onquest 97536
-  when level<42.89
+  when level<43.06
   zone Tanaris
   kill 5422 x5 @55.80,26.99 era
   kill 5425 x7 @57.16,25.56 era
@@ -48,7 +48,7 @@ step The rocs along the refuse route
   when onquest 1452
   when onquest 97536
   when !has 6257 x3
-  when level<43.22
+  when level<43.39
   zone Tanaris
   kill 5428 x7 @56.09,25.38 era either
   collect 6257 x3 quest 1452.1 npc 5428 @56.09,25.38 era either
@@ -170,7 +170,7 @@ step Livers on the path to Kindal
   tip Loot bears as you ride west along the slope. Do not double back for livers. Leave any remaining bears when you reach the path to Kindal.
 
 step Bears along the slope above the Horde camp
-  when level<43.07
+  when level<43.24
   zone Feralas
   kill 5268 x12 @70.39,42.71 era
   tip Loot bears as you ride west along the slope. Do not double back for livers. Leave any remaining bears when you reach the path to Kindal.
@@ -185,7 +185,7 @@ step Kindal above the Grimtotem camp
 
 step Before you open the cage
   when onquest 2969
-  when level<43.12
+  when level<43.29
   zone Feralas
   kill 7725 x4 @67.08,47.20 era
   kill 7726 x3 @67.27,46.67 era
@@ -252,14 +252,14 @@ step The northern pass toward the ferry
   when onquest 2972
   when onquest 1452
   when !has 6258 x3
-  when level<43.4
+  when level<43.57
   zone Feralas
   kill 5272 x7 @59.80,51.19 era either
   collect 6258 x3 quest 1452.2 either
   tip Use the slope above the ogres. Loot bears for Rhapsody until you reach the turn toward Feral Scar Vale.
 
 step Apes between the ogre trail and the ferry
-  when level<43.25
+  when level<43.42
   zone Feralas
   kill 5260 x12 @57.86,55.52 era
   tip Follow the road west through the apes. Check for livers if you have the order. Stay out of the hills. Leave when you reach Feral Scar Vale.
@@ -267,7 +267,7 @@ step Apes between the ogre trail and the ferry
 step The slope before the dock
   when level>=42
   when onquest 2972
-  when level<43.47
+  when level<43.64
   zone Feralas
   kill 5287 x6 @51.53,47.27 era
   tip Take the howlers blocking the way down toward the dock. Swing inland before the coast to avoid the elementals.
@@ -315,7 +315,7 @@ step Scales along the edge of the island
 
 step The outer wall of the ruins
   when level>=41
-  when level<43.45
+  when level<43.62
   when !complete 2869
   when onquest 2869
   zone Feralas
@@ -365,7 +365,7 @@ step The road out of Feral Scar Vale
   tip Turn east for the ogres and clear the last stretch of the valley as you leave. Do not go inside the cave.
 
 step The route from the hides to the ogres
-  when level<43.32
+  when level<43.49
   when complete 2821
   when onquest 2982
   zone Feralas
@@ -399,7 +399,7 @@ step The path north from the ogres
   when complete 2982
   when onquest 1452
   when !has 6259 x3
-  when level<43.66
+  when level<43.83
   zone Feralas
   kill 5260 x8 @57.53,54.33 era either
   collect 6259 x3 quest 1452.3 npc 5260 @57.53,54.33 era either
