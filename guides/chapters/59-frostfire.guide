@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/frostfire
 title Frostfire, Everlook and the Twin Colossals
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 2
+version 3
 faction Alliance
 levels 53-55
 zone Winterspring
@@ -17,7 +17,7 @@ step Wennzut near the springs
 
 step The path below Wennzut
   when level>=53
-  when level<54.45
+  when level<55.2
   when onquest 3909,980,978,4842
   zone Winterspring
   kill 7450 x3 @28.99,45.03 era
@@ -32,7 +32,7 @@ step The feathers at Frostfire Hot Springs
 
 step The snowfield east of the springs
   when level>=53
-  when level<54.45
+  when level<55.2
   when onquest 3909,980,978,4842
   zone Winterspring
   kill 7444 x4 @34.38,43.88 era
@@ -40,7 +40,7 @@ step The snowfield east of the springs
 
 step The bend above Frostfire
   when level>=53
-  when level<54.45
+  when level<55.2
   when onquest 3909,980,978,4842
   zone Winterspring
   kill 7450 x3 @37.77,40.56 era
@@ -48,7 +48,7 @@ step The bend above Frostfire
 
 step The first fork in the road
   when level>=53
-  when level<54.45
+  when level<55.2
   when onquest 3909,980,978,4842
   zone Winterspring
   kill 7444 x4 @39.47,38.87 era
@@ -56,7 +56,7 @@ step The first fork in the road
 
 step The path above the fork
   when level>=53
-  when level<54.45
+  when level<55.2
   when onquest 3909,980,978,4842
   zone Winterspring
   kill 7450 x3 @44.02,37.62 era
@@ -64,7 +64,7 @@ step The path above the fork
 
 step The tree line below Starfall
   when level>=53
-  when level<54.45
+  when level<55.2
   when onquest 3909,980,978,4842
   zone Winterspring
   kill 7444 x4 @48.11,34.82 era
@@ -72,7 +72,7 @@ step The tree line below Starfall
 
 step The eastern edge of the snowfield
   when level>=53
-  when level<54.45
+  when level<55.2
   when onquest 3909,980,978,4842
   zone Winterspring
   kill 7450 x3 @49.35,35.12 era
@@ -270,7 +270,7 @@ step The descent from Starfall
 
 step The western end of Starfall
   when level>=53
-  when level<54.5
+  when level<55.25
   when onquest 6603,3783,5249,3909,6604
   zone Winterspring
   kill 7444 x4 @48.11,34.82 era
@@ -288,7 +288,7 @@ step The ridge on the road west
 
 step The edge above the lake road
   when level>=53
-  when level<54.5
+  when level<55.25
   when onquest 6603,3783,5249,3909,6604
   zone Winterspring
   kill 7450 x3 @44.02,37.62 era
@@ -306,7 +306,7 @@ step The next stretch of road
 
 step The downhill road back to the springs
   when level>=53
-  when level<54.5
+  when level<55.25
   when onquest 6603,3783,5249,3909,6604
   zone Winterspring
   kill 7444 x4 @39.47,38.87 era
@@ -389,6 +389,7 @@ step The flask for Donova
   zone Winterspring
   turnin 5083
   accept 5084
+  tip Take the south fork in the tunnel to reach Felwood. Leave the Timbermaw alone.
 
 step Return to the Felwood side of the tunnel
   when onquest 5084
@@ -396,7 +397,6 @@ step Return to the Felwood side of the tunnel
   zone Felwood
   enter "Felwood"
   goto 67.93,4.70 "Felwood exit" era
-  tip Take the southern fork. Leave the Timbermaw alone.
 
 step A Winterfall totem for Kernda
   when rep "Timbermaw Hold" Neutral
@@ -409,7 +409,7 @@ step The Winterfall totem
 
 step The rise beside the northern village
   when level>=53
-  when level<54.5
+  when level<55.25
   when onquest 5084
   zone Felwood
   kill 7158 x4 @61.46,11.15 era
@@ -417,7 +417,7 @@ step The rise beside the northern village
 
 step The path to the cauldron
   when level>=53
-  when level<54.5
+  when level<55.25
   when onquest 5084
   zone Felwood
   kill 7156 x4 @62.08,7.12 era
@@ -440,12 +440,20 @@ step The sample for Donova
   when onquest 5085
   zone Winterspring
   turnin 5085
+
+step The droplet order before Irontree
+  when turnedin 5085
+  when !turnedin 5087
+  when !onquest 5087
+  when !turnedin 5086
+  when !onquest 5086
+  zone Winterspring
   accept 5086
   tip Take the order for droplets and save it for Irontree Woods.
 
 step The southern side of the fork
   when level>=53
-  when level<54.03
+  when level<54.78
   when onquest 3783,5082
   zone Winterspring
   kill 7450 x3 @37.77,40.56 era
@@ -453,7 +461,7 @@ step The southern side of the fork
 
 step The trees along the fur trail
   when level>=53
-  when level<54.03
+  when level<54.78
   when onquest 3783,5082
   zone Winterspring
   kill 7444 x4 @39.47,38.87 era
@@ -468,7 +476,7 @@ step The low hills on the way east
 
 step The rise between the two camps
   when level>=53
-  when level<54.03
+  when level<54.78
   when onquest 3783,5082
   zone Winterspring
   kill 7450 x3 @44.02,37.62 era
@@ -476,7 +484,7 @@ step The rise between the two camps
 
 step The high path back to Everlook
   when level>=53
-  when level<54.03
+  when level<54.78
   when onquest 3783,5082
   zone Winterspring
   kill 7444 x4 @48.11,34.82 era
@@ -484,7 +492,7 @@ step The high path back to Everlook
 
 step The turn toward town
   when level>=53
-  when level<54.03
+  when level<54.78
   when onquest 3783,5082
   zone Winterspring
   kill 7457 x4 @53.19,35.95 era

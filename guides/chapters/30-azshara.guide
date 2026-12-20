@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/azshara
 title Ravencrest and the island landing pad
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 7
+version 8
 faction Alliance
 levels 53-55
 zone The Barrens
@@ -23,7 +23,7 @@ step Commander Truesong’s ward
 
 step The northern approach to Eldarath
   when level>=53
-  when level<53.92
+  when level<54.62
   when onquest 88812,89038,3449
   zone Azshara
   kill 6194 x4 @39.51,49.13 era
@@ -31,7 +31,7 @@ step The northern approach to Eldarath
 
 step The gap east of the stairs
   when level>=53
-  when level<53.92
+  when level<54.62
   when onquest 88812,89038,3449
   zone Azshara
   kill 6196 x3 @42.83,48.17 era
@@ -39,7 +39,7 @@ step The gap east of the stairs
 
 step The beach before Saria
   when level>=53
-  when level<53.92
+  when level<54.62
   when onquest 88812,89038,3449
   zone Azshara
   kill 247470 x5 @47.20,45.92 era
@@ -58,7 +58,7 @@ step Saria’s mark at the monument
 
 step The southbound shore below the strand
   when level>=53
-  when level<53.92
+  when level<54.62
   when onquest 88812,89038,3449
   zone Azshara
   kill 247470 x5 @47.94,50.94 era
@@ -66,7 +66,7 @@ step The southbound shore below the strand
 
 step The bend in the beach
   when level>=53
-  when level<53.92
+  when level<54.62
   when onquest 88812,89038,3449
   zone Azshara
   kill 6195 x4 @45.49,56.06 era
@@ -74,7 +74,7 @@ step The bend in the beach
 
 step The path past the lower steps
   when level>=53
-  when level<53.92
+  when level<54.62
   when onquest 88812,89038,3449
   zone Azshara
   kill 6196 x4 @44.43,58.04 era
@@ -82,7 +82,7 @@ step The path past the lower steps
 
 step The south end of the inlet
   when level>=53
-  when level<53.92
+  when level<54.62
   when onquest 88812,89038,3449
   zone Azshara
   kill 247470 x5 @47.57,61.74 era
@@ -90,7 +90,7 @@ step The south end of the inlet
 
 step The lower shelf above the water
   when level>=53
-  when level<53.92
+  when level<54.62
   when onquest 88812,89038,3449
   zone Azshara
   kill 6195 x3 @46.53,65.68 era
@@ -98,7 +98,7 @@ step The lower shelf above the water
 
 step The coast toward the monument
   when level>=53
-  when level<53.92
+  when level<54.62
   when onquest 88812,89038,3449
   zone Azshara
   kill 272374 x4 @57.65,73.69 era
@@ -106,7 +106,7 @@ step The coast toward the monument
 
 step The approach to the first stone
   when level>=53
-  when level<53.92
+  when level<54.62
   when onquest 88812,89038,3449
   zone Azshara
   kill 272374 x3 @63.44,77.27 era
@@ -179,7 +179,7 @@ step The four rubbings for Xiggs
 
 step The strand below the bridge
   when level>=53
-  when level<53.92
+  when level<54.62
   when onquest 88812,89038,3449
   zone Azshara
   kill 272374 x4 @57.65,73.69 era
@@ -187,7 +187,7 @@ step The strand below the bridge
 
 step North past the beach stairs
   when level>=53
-  when level<53.92
+  when level<54.62
   when onquest 88812,89038,3449
   zone Azshara
   kill 247470 x5 @47.57,61.74 era
@@ -195,7 +195,7 @@ step North past the beach stairs
 
 step The middle of the strand
   when level>=53
-  when level<53.92
+  when level<54.62
   when onquest 88812,89038,3449
   zone Azshara
   kill 247470 x5 @47.21,54.26 era
@@ -203,7 +203,7 @@ step The middle of the strand
 
 step The approach to Saria’s camp
   when level>=53
-  when level<53.92
+  when level<54.62
   when complete 89038
   zone Azshara
   kill 6196 x4 @47.93,42.34 era
@@ -233,7 +233,7 @@ step The knapsack at the campsite
 
 step The way out below Eldarath
   when level>=53
-  when level<53.92
+  when level<54.62
   when onquest 89470,88812
   zone Azshara
   kill 6196 x3 @42.83,48.17 era
@@ -241,7 +241,7 @@ step The way out below Eldarath
 
 step The northwestern exit
   when level>=53
-  when level<53.92
+  when level<54.62
   when onquest 89470,88812
   zone Azshara
   kill 6194 x4 @39.51,49.13 era

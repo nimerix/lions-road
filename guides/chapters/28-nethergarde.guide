@@ -4,7 +4,7 @@ levels 48-50
 zone Felwood
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 6
+version 7
 next lions-road/alliance/human-solo/fledglings
 
 step Back to the Eastern Kingdoms
@@ -186,13 +186,13 @@ step The quartermaster in the keep
   tip Take the scales only from ordinary redstone basilisks on this trip. Leave the crystalhides and the rest of the scales until later.
 
 step The first birds below the keep
-  when level<49.75
+  when level<50.25
   zone Blasted Lands
   kill 5982 x4 @60.40,27.00 era
   tip Stay below the keep. Avoid Grunter and the cave to the east. Save the gizzards for the bloodmages.
 
 step The first scales near the road
-  when level<49
+  when level<49.5
   when onquest 87295
   when !has 280181 x10
   zone Blasted Lands
@@ -201,26 +201,26 @@ step The first scales near the road
   tip Check the redstone basilisks. Watch the sky for Spiteflayer. Keep any basilisk brains.
 
 step The boars along the road
-  when level<49
+  when level<49.5
   zone Blasted Lands
   kill 5992 x3 @58.25,27.28 era
   tip Loot lungs on the way northwest. Avoid Grunter and the larger helboars.
 
 step The road west of the keep
-  when level<49.75
+  when level<50.25
   zone Blasted Lands
   kill 5984 @56.04,17.57 era
   tip Check the hyenas for jowls on the way to the two bloodmages. Keep north of the scorpids.
 
 step The ridge above the bloodmages
-  when level<49.75
+  when level<50.25
   zone Blasted Lands
   kill 5982 x3 @50.00,18.60 era
   kill 5984 x3 @48.30,17.84 era
   tip Collect jowls and gizzards as you pass the ridge. You can bring these parts to the bloodmages without taking up quest slots. Leave the scorpids for 49.
 
 step The birds on the path back to Lynnore
-  when level<49
+  when level<49.5
   when !turnedin 2603
   when !has 8396 x10
   zone Blasted Lands

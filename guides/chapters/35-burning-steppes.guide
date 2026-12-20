@@ -4,7 +4,7 @@ levels 56-57
 zone Stranglethorn Vale
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 6
+version 7
 next lions-road/alliance/human-solo/chillwind
 
 step Booty Bay to Stormwind for Shaw
@@ -52,16 +52,15 @@ step The Fallen Hero north of the pass
   zone Swamp of Sorrows
   enter "Swamp of Sorrows"
   accept 2681
-  tip Read this before pulling. Each servant is tied to a stone. Weaken it next to its own stone and click the stone as soon as it becomes helpless. The stone gives credit.
+  tip Read this before pulling. Each servant is tied to a stone. Weaken it next to its own stone and click the stone as soon as it becomes helpless. The stone gives credit. Follow the hills south from the northwest. Watch for Teremus overhead and give him the whole road.
 
 step Back down the pass to the stones
   when onquest 2681
   zone Blasted Lands
   enter "Blasted Lands"
-  tip Start in the northwest and follow the hills south. Watch for Teremus overhead and give him the whole road.
 
 step The first bend below the pass
-  when level<57
+  when level<58.12
   when onquest 2681
   zone Blasted Lands
   kill 5988 x4 @47.80,23.40 era
@@ -96,7 +95,7 @@ step The last two servants of Sevine
   tip Turn east after this stone for the third. Use each stone when its servant is helpless.
 
 step The path to Grol’s last stone
-  when level<57
+  when level<58.12
   when onquest 2681
   zone Blasted Lands
   kill 5993 x4 @46.60,40.60 era
@@ -110,7 +109,7 @@ step Grol’s last servant at the southern stone
   tip Click the stone immediately when the servant goes down. Continue southeast.
 
 step The trail above the southern stones
-  when level<57
+  when level<58.12
   when onquest 2681
   zone Blasted Lands
   kill 5993 x4 @53.40,42.60 era
@@ -145,7 +144,7 @@ step The seventh servant below Serpent’s Coil
   tip Use the stone and turn north for Allistarj. You will finish the last two on the way out.
 
 step The southern edge of Serpent’s Coil
-  when level<57
+  when level<58.12
   when onquest 2681
   zone Blasted Lands
   kill 6005 x3 @62.90,48.47 era
@@ -159,7 +158,7 @@ step Two stones beside Serpent’s Coil
   tip Start with the southern stone, then head north along the hillside to the second.
 
 step The bend between the last two stones
-  when level<57
+  when level<58.12
   when onquest 2681
   zone Blasted Lands
   kill 6004 x3 @61.81,42.11 era
@@ -191,11 +190,11 @@ step Corporal Thund Splithoof
   turnin 2702
   accept 2701
   turnin 2701
+  tip Stay on the eastern road back to Nethergarde.
 
 step The return to Nethergarde Keep
   zone Blasted Lands
   enter "Blasted Lands"
-  tip Stay on the eastern road past the keep. Leave the other assignments at the border.
 
 step Nethergarde to Morgan’s Vigil
   zone Blasted Lands
@@ -210,14 +209,14 @@ step Oralius at Morgan’s Vigil
   accept 3824
 
 step The low path toward Flame Crest
-  when level<57
+  when level<58.12
   when onquest 3824
   zone Burning Steppes
   kill 7035 x4 @83.10,47.63 era
   tip Take the east side of Dreadmaul Rock. Pass the ogre caves.
 
 step The northwestern shoulder of the rock
-  when level<57
+  when level<58.12
   when onquest 3824
   zone Burning Steppes
   kill 7034 x3 @76.79,34.85 era
@@ -237,14 +236,21 @@ step Maxwort at Flame Crest
   tip Stay away from the Horde flight master. Use the south path down into the ruins.
 
 step The approach to the tablet
-  when level<57
+  when level<58.12
   when onquest 4296
   zone Burning Steppes
   kill 7038 x3 @56.76,35.95 era
   tip Watch for hidden agents. Do not approach the orcs north of the tablet.
 
+step Reavers in the ruined street
+  when level<58.12
+  when onquest 4296
+  zone Burning Steppes
+  kill 7039 x4 @59.40,37.85 era
+  tip Use the fallen walls to pull the reavers away from the tablet. Stay outside the orc fortress.
+
 step The west end of the ruined walls
-  when level<57
+  when level<58.12
   when onquest 4296
   zone Burning Steppes
   kill 7039 x3 @55.70,40.50 era
@@ -258,18 +264,32 @@ step The tablet at the western end of the ruins
   tip Clear the doorway before reading the tablet. Take the transcript and head southwest out of the ruins.
 
 step The slope to the stronghold
-  when level<57
+  when level<58.12
   when onquest 3824
   zone Burning Steppes
   kill 7025 x4 @45.05,51.08 era
   tip Follow the outside of the wall. Leave the interior and the elite patrols alone.
 
+step The casters along the southern wall
+  when level<58.12
+  when onquest 3824
+  zone Burning Steppes
+  kill 7026 x3 @44.74,57.29 era
+  tip Pull around the corner to get the sorcerers out of the camp. Clear a way back east.
+
 step The Blackrock camp by the road
-  when level<57
+  when level<58.12
   when onquest 3824
   zone Burning Steppes
   kill 7027 x3 @41.20,55.26 era
   tip Draw the slayers away from Gor’tesh. Watch for Gruklash and the roaming core hound.
+
+step The worgs by the outer camp
+  when level<58.12
+  when onquest 3824
+  zone Burning Steppes
+  kill 7055 x2 @38.69,54.52 era
+  tip Clear the south side of the building without entering the stronghold.
 
 step Gor’tesh at the southern camp
   when !complete 3824
@@ -279,23 +299,51 @@ step Gor’tesh at the southern camp
   tip Take Gor’tesh alone and loot his head. Retrace the lower road to the ruins.
 
 step The south wall on the way back
-  when level<57
+  when level<58.12
   when complete 3824
   zone Burning Steppes
   kill 7025 x4 @45.02,56.80 era
   tip Head east along the road before turning north toward Flame Crest.
 
 step The turn toward the ruined city
-  when level<57
+  when level<58.12
   when complete 3824
   zone Burning Steppes
   kill 7026 x3 @49.80,54.05 era
   tip Use the rocks to break line of sight. Pass east of the stronghold.
 
+step The path out of Blackrock territory
+  when level<58.12
+  when complete 3824
+  zone Burning Steppes
+  kill 7027 x4 @51.67,54.31 era
+  tip Head east for the break in the wall and turn north toward the ruins.
+
+step The last tents below the ruins
+  when level<58.12
+  when complete 3824
+  zone Burning Steppes
+  kill 7026 x3 @53.55,52.78 era
+  tip Break line of sight and use the southern path back to Flame Crest.
+
 step The tablet transcript for Maxwort
   when complete 4296
   zone Burning Steppes
   turnin 4296
+
+step The southeast road from Flame Crest
+  when level<58.12
+  when complete 3824
+  zone Burning Steppes
+  kill 9695 x4 @62.54,55.58 era
+  tip Use the road south of the rock to avoid the elite dragonkin.
+
+step The low road toward the flight master
+  when level<58.12
+  when complete 3824
+  zone Burning Steppes
+  kill 9694 x3 @68.16,60.96 era
+  tip Follow the road east to the vigil.
 
 step The head for Oralius
   when complete 3824
@@ -304,7 +352,7 @@ step The head for Oralius
   accept 3825
 
 step The trail to the rope bridge
-  when level<57
+  when level<58.12
   when onquest 3825
   zone Burning Steppes
   kill 7034 x4 @76.79,34.85 era

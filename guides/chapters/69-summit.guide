@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/summit
 title The Shrine of Aviana
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 1
+version 2
 faction Alliance
 levels 57-58
 zone Winterspring
@@ -89,7 +89,7 @@ step Fledglings on the eastern slope
   tip Collect feathers from fledglings and any harpies on your way. Check each nest for the small colored bangles.
 
 step The path above the shrine
-  when level<58.40
+  when level<58.75
   when onquest 92147
   when !complete 92147
   zone Mount Hyjal
@@ -106,7 +106,7 @@ step The ledge above the nests
   tip Move west as you clear the ledge.
 
 step The next group of nests
-  when level<58.40
+  when level<58.75
   when onquest 92147
   when !complete 92147
   zone Mount Hyjal
@@ -142,7 +142,7 @@ step Fledglings along the lower edge
   tip Work back toward the shrine.
 
 step The gap below the ledge
-  when level<58.40
+  when level<58.75
   when onquest 92147
   when !complete 92147
   zone Mount Hyjal

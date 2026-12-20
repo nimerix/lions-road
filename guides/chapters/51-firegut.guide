@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/firegut
 title The camps around Dreadmaul Rock
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 1
+version 2
 faction Alliance
 levels 50-52
 zone Burning Steppes
@@ -32,7 +32,7 @@ step The first mages on the west side
   tip Use the rocks to bring the mages down to the trail. Stay below the brutes. Continue north when the way is clear.
 
 step The southern slope below the mages
-  when level<51
+  when level<51.7
   when onquest 3823
   zone Burning Steppes
   kill 7033 x5 @82.32,53.48 era
@@ -40,7 +40,7 @@ step The southern slope below the mages
 
 step Mages on the lower path
   when level>=50
-  when level<51
+  when level<51.7
   when !complete 3823
   when onquest 3823
   zone Burning Steppes

@@ -4,7 +4,7 @@ levels 57-59
 zone Mount Hyjal
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 8
+version 9
 next lions-road/alliance/human-solo/twilight-keepers
 
 step The flight south for Sprinkle
@@ -49,7 +49,7 @@ step Layo at the edge of the pass
   tip Follow the road southwest toward the ruined village.
 
 step The dunes on the way to Southwind
-  when level<58.75
+  when level<59.33
   when onquest 1125
   zone Silithus
   kill 11738 x4 @71.38,35.52 era
@@ -70,7 +70,7 @@ step The southern houses
   tip Finish both counts outside. Leave the tower alone for now.
 
 step The low ridge back toward the pass
-  when level<58.75
+  when level<59.33
   when complete 1125
   zone Silithus
   kill 11735 x4 @60.43,38.59 era
@@ -84,7 +84,7 @@ step Layo’s report on the spirits
   tip Bring full health and resources for the tower.
 
 step The road below the pass
-  when level<58.75
+  when level<59.33
   when onquest 1126
   zone Silithus
   kill 11738 x4 @60.95,31.85 era
@@ -110,14 +110,14 @@ step Two orders at Cenarion Hold
   tip Leave the venom orders behind. Take the northern road around Hive’Ashi and stay out of the tunnels.
 
 step The sand north of the hold
-  when level<58.75
+  when level<59.33
   when onquest 8284
   zone Silithus
   kill 11740 x4 @54.12,28.07 era
   tip Follow the road toward the Vale of Crystal.
 
 step The western edge of Hive’Ashi
-  when level<58.75
+  when level<59.33
   when onquest 8284
   zone Silithus
   kill 11738 x4 @34.39,20.16 era
@@ -179,7 +179,7 @@ step Hermit Ortell in the eastern cave
   tip Keep encrypted texts from Twilight enemies. Stay above the hive entrances.
 
 step Flayers on the road back north
-  when level<58.75
+  when level<59.33
   when onquest 8279
   zone Silithus
   kill 11737 x3 @64.17,66.63 era

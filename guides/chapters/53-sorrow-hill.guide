@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/sorrow-hill
 title Chillwind Camp and Sorrow Hill
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 1
+version 2
 faction Alliance
 levels 50-52
 zone Un'Goro Crater
@@ -147,7 +147,7 @@ step The road east to Sorrow Hill
   tip Both targets are in the graveyard east of camp. Avoid the road north to Andorhal.
 
 step The western verge of the cemetery
-  when level<50.91
+  when level<51.56
   when onquest 5092
   zone Western Plaguelands
   kill 1783 x10 quest 5092.1 upto 4 @47.30,80.50 era
@@ -163,7 +163,7 @@ step The western gravestones
   tip Take the loose skeletons from the outer graves. Pull the ghouls back into cleared ground.
 
 step The turn past the first crypt
-  when level<50.96
+  when level<51.61
   when onquest 5092
   zone Western Plaguelands
   kill 1791 x10 quest 5092.2 upto 8 @49.61,82.77 era
@@ -179,14 +179,14 @@ step The southern graves
   tip Sweep south along the stones. Stay west of the casters on the hill and turn back when both counts are full.
 
 step The foot of the hill on the way back
-  when level<51
+  when level<51.65
   when complete 5092
   zone Western Plaguelands
   kill 1791 x5 @48.70,80.40 era
   tip Turn west toward camp. Pull the ghouls away from the tents.
 
 step The southern path back to camp
-  when level<51
+  when level<51.65
   when complete 5092
   zone Western Plaguelands
   kill 1783 x5 @48.12,82.81 era
@@ -411,9 +411,8 @@ step Lakeshire for the southern pass
 step The ridge above Lakeshire
   when zone "Redridge Mountains"
   zone Redridge Mountains
-  goto 46.52,8.56 "Pass to the Burning Steppes"
+  goto 46.52,8.56 "Keep east at the pass to avoid the dragons"
   enter "Burning Steppes"
-  tip Follow the road north. Turn east as soon as you crest the pass and stay on the southern edge. Leave the whelps and the dragons alone.
 
 step The griffon at Morgan’s Vigil
   when !taxi "Morgan's Vigil"

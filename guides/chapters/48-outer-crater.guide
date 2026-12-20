@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/outer-crater
 title Darnassus and the Deadwood village
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 1
+version 2
 faction Alliance
 levels 48-50
 zone Un'Goro Crater
@@ -168,7 +168,7 @@ step Kelek’s samples on the road
   collect 277959 x10 quest 86577.2 npc 8959 @50.77,86.44 live
 
 step Wolves on the path below camp
-  when level<49.91
+  when level<50.41
   when onquest 86577
   when !has 277959 x10
   when !complete 86577
@@ -178,7 +178,7 @@ step Wolves on the path below camp
   tip Work west along the treeline. Stay above the satyr camps.
 
 step Bears north of the road
-  when level<49.91
+  when level<50.41
   when onquest 86577
   when !has 277958 x8
   when !complete 86577
@@ -188,7 +188,7 @@ step Bears north of the road
   tip Head north for the clearing. Loot the bears on the way up.
 
 step The turn west through the trees
-  when level<49.91
+  when level<50.41
   when onquest 86577
   when !has 277958 x8
   when !complete 86577
@@ -198,7 +198,7 @@ step The turn west through the trees
   tip Stay on the grassy side of the ridge and avoid the patrols near Jaedenar.
 
 step Wolves above the glen
-  when level<49.91
+  when level<50.41
   when onquest 86577
   when !has 277959 x10
   when !complete 86577
@@ -208,7 +208,7 @@ step Wolves above the glen
   tip Turn southwest toward the path above the glen. Leave if you have the ten samples.
 
 step The return to the road
-  when level<49.91
+  when level<50.41
   when onquest 86577
   when !has 277959 x10
   when !complete 86577
@@ -218,7 +218,7 @@ step The return to the road
   tip Take the path back toward the village. Keep east of the satyrs.
 
 step Bears on the way back to Deadwood
-  when level<49.91
+  when level<50.41
   when onquest 86577
   when !has 277958 x8
   when !complete 86577
@@ -236,14 +236,14 @@ step The western pathfinders
   tip Check the northwestern huts, then the village entrance on the return to Grazle. Leave the den alone.
 
 step The warriors on the road out
-  when level<49.48
+  when level<49.98
   when complete 8460
   zone Felwood
   kill 7153 x5 @48.34,90.89 era
   tip Use the north side of the huts on the way back to Grazle. These Deadwood give standing for the tunnel.
 
 step The last gardens before the road
-  when level<49.5
+  when level<50
   when complete 8460
   zone Felwood
   kill 7154 x4 @49.23,91.44 era
@@ -273,7 +273,7 @@ step Five feathers for Grazle
   turnin 8466
 
 step Bears by the eastern ridge
-  when level<49.91
+  when level<50.41
   when onquest 86577
   when !has 277958 x8
   when !complete 86577
@@ -283,7 +283,7 @@ step Bears by the eastern ridge
   tip Cross east above the road. Collect what you can on one pass.
 
 step The eastern pack on the way north
-  when level<49.91
+  when level<50.41
   when onquest 86577
   when !has 277959 x10
   when !complete 86577
@@ -293,7 +293,7 @@ step The eastern pack on the way north
   tip Turn north from the road. Pass the sanctuary on the way to the scavengers.
 
 step The road to the scavengers
-  when level<50.19
+  when level<50.69
   when onquest 86577
   when !complete 86577
   when !has 277959 x10
@@ -303,7 +303,7 @@ step The road to the scavengers
   tip Follow the road northwest. Look for scavengers on the outside of the bend. Leave the bears for the next clearing.
 
 step Scavengers on the next bend
-  when level<50.19
+  when level<50.69
   when onquest 86577
   when !complete 86577
   when !has 277959 x10
@@ -313,7 +313,7 @@ step Scavengers on the next bend
   tip Stay on the road. Head toward the bears as soon as you have ten organs.
 
 step The maulers above the road
-  when level<50.19
+  when level<50.69
   when onquest 86577
   when !complete 86577
   when !has 277958 x8
@@ -323,7 +323,7 @@ step The maulers above the road
   tip Take the bears between the bend and the ridge. Leave the ruins to the west alone.
 
 step The maulers east of Jaedenar
-  when level<50.19
+  when level<50.69
   when onquest 86577
   when !complete 86577
   when !has 277958 x8
@@ -338,7 +338,7 @@ step The specimens for Kelek on the return
   turnin 86577
 
 step Feathers at the village entrance
-  when level<49.89
+  when level<50.39
   when turnedin 8460
   when !has 21377 x5
   zone Felwood
@@ -347,7 +347,7 @@ step Feathers at the village entrance
   tip Take the warriors by the entrance as you cross west. Keep any headdress feathers. Five earn Timbermaw standing for the tunnel to Winterspring.
 
 step The north side of the huts
-  when level<49.89
+  when level<50.39
   when turnedin 8460
   when !has 21377 x5
   zone Felwood
@@ -356,7 +356,7 @@ step The north side of the huts
   tip Keep to the northern huts. Stay clear of Ragepaw and the den.
 
 step The crossing between the huts
-  when level<49.57
+  when level<50.07
   when onquest 8462
   when has 21377 x5
   zone Felwood
@@ -364,7 +364,7 @@ step The crossing between the huts
   tip Follow the west trail for Timbermaw standing. Keep your feathers for Grazle. Do not go south to the den.
 
 step The path west to the satyrs
-  when level<49.59
+  when level<50.09
   when onquest 8462
   when has 21377 x5
   zone Felwood
@@ -372,7 +372,7 @@ step The path west to the satyrs
   tip Leave the gardeners at the edge of the village and cross to Jadefire Glen.
 
 step The pathfinders on the outside
-  when level<49.89
+  when level<50.39
   when turnedin 8460
   when !has 21377 x5
   zone Felwood
@@ -381,14 +381,14 @@ step The pathfinders on the outside
   tip Leave the village by the western path. Do not wait for more patrols.
 
 step Jadefire patrols at the edge of the glen
-  when level<49.88
+  when level<50.38
   when turnedin 8460
   zone Felwood
   kill 7105 x6 @43.49,86.92 era
   tip Head west above the village. Stick to the ordinary satyrs and stay out of the huts. The felsworn reach 51.
 
 step The ridge above the satyrs
-  when level<49.88
+  when level<50.38
   when turnedin 8460
   zone Felwood
   kill 8959 x5 @42.19,82.07 era
@@ -421,7 +421,7 @@ step Eridan’s first satyr camp
 
 step The approach to Jadefire Glen
   when level>=49
-  when level<50.2
+  when level<50.7
   when onquest 4421
   when !complete 4421
   zone Felwood
@@ -438,7 +438,7 @@ step The eastern huts in the glen
 
 step Across the clearing to the second group
   when level>=49
-  when level<50.22
+  when level<50.72
   when onquest 4421
   when !complete 4421
   zone Felwood
@@ -455,14 +455,14 @@ step The western huts in the glen
 
 step The path out of Jadefire Glen
   when level>=49
-  when level<49.68
+  when level<50.18
   when onquest 4421
   zone Felwood
   kill 7105 x6 @39.34,84.05 era
   tip Leave by the north side. Stay clear of Alshirr Banebreath. Avoid pulling a second group when the satyrs run.
 
 step The path back to the road
-  when level<50.16
+  when level<50.66
   when onquest 86577
   when !has 277958 x8
   zone Felwood
@@ -471,7 +471,7 @@ step The path back to the road
   tip Check the bears on the way east. Leave the rest for the north road.
 
 step The last wolves before camp
-  when level<50.16
+  when level<50.66
   when onquest 86577
   when !has 277959 x10
   zone Felwood

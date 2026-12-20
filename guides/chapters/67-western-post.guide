@@ -1,22 +1,23 @@
 guide lions-road/alliance/human-solo/western-post
 title The Ashen Reign and the western post
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 1
+version 2
 faction Alliance
 levels 55-57
 zone Mount Hyjal
 next lions-road/alliance/human-solo/winterfall
 
 step The last stretch to the cage
-  when level<56
+  when level<57.37
   when onquest 96931
   zone Mount Hyjal
   kill 244530 x4 @46.58,86.51 live
   tip Turn north from the crow. Leave the slime pools alone.
 
-step The four named warlocks are level 58. Finish the burrow reports and Ketharas’s orders before you approach the camp.
+step Before the warlock camp
   when level<56
   level 56
+  tip The four named warlocks are level 58. Finish the burrow reports and Ketharas’s orders before approaching the camp.
   tip Before the four warlocks
 
 step Felflick’s crystal for Brashann
@@ -36,11 +37,20 @@ step The three sets of bones
   accept 95378
 
 step The acolytes above the cage
-  when level<57
+  when level<57.37
   when onquest 95379
   zone Mount Hyjal
   kill 260422 x4 @49.32,69.52 live
-  tip Clear the edge of the camp. Watch for Overseer Myoleth near the table.
+  tip Check for the crow’s missing notes as you clear the edge. Watch for Overseer Myoleth near the table.
+
+step The last notes on the way to Brashann
+  when onquest 95317
+  when !complete 95317
+  when level>=57.37
+  zone Mount Hyjal
+  kill 260422 x4 @49.32,69.52 live either
+  collect 274396 x12 anywhere either
+  tip Check the four by the first table. Leave for the tents once you reach the table.
 
 step Brashann at the eastern table
   when !complete 95379
@@ -70,6 +80,29 @@ step The bones for Felflick
   turnin 95378
   accept 96435
 
+step The finished notes on the way back to the crow
+  when complete 95317
+  zone Mount Hyjal
+  turnin 95317
+  accept 96262
+
+step Pinecones on the way back up the slope
+  when !complete 96262
+  when onquest 96262
+  zone Mount Hyjal
+  collect 273304 x10 quest 96262.1 @48.23,87.95 map 2482 live
+  tip Look under the healthy trees beside the crow. Stay away from the elite ancient.
+
+step The crow’s pinecones before heading west
+  when complete 96262
+  zone Mount Hyjal
+  turnin 96262
+
+step Leave the remaining notes at the cage
+  when onquest 95317
+  when !complete 95317
+  abandon 95317 -- Keep moving west. Do not wait for another acolyte.
+
 step The bone pile west of the pools
   when onquest 96435
   zone Mount Hyjal
@@ -78,14 +111,22 @@ step The bone pile west of the pools
   tip Go down past the edge of the pools. Throw the bones on the pile and use it to close the order.
 
 step The path west of Velician
-  when level<57
+  when level<57.37
   when onquest 95027
   zone Mount Hyjal
   kill 252063 x4 @35.10,74.70 live
   tip Take the trail toward the burrow. Leave the high road and the flying chimaeras alone.
 
+step The last pass through the outer huts
+  when !complete 93826
+  when onquest 93826
+  zone Mount Hyjal
+  kill 252116 x8 quest 93826.1 @33.10,69.82 map 2482 live
+  kill 252096 x8 quest 93826.2 @33.23,68.49 map 2482 live
+  tip Only finish what is left as you pass the huts. If the camp is empty, skip this step and carry on west.
+
 step The huts below the plateau
-  when level<57
+  when level<57.37
   when onquest 95027
   zone Mount Hyjal
   kill 252063 x4 @31.70,73.60 live
@@ -104,12 +145,8 @@ step The sentries in the ruined base
   accept 93832 "Shatter the Stonewatchers" npc 256627 @21.77,78.98 map 2482 live
   tip Keep this with the outpost orders. Do not approach the deep den yet.
 
-step The chieftain's staff
-  when level>=56
-  accept 95107 "Deeproar Down" optional npc 256627 @21.77,78.98 map 2482 live
-
 step The trail to Elderwild
-  when level<57
+  when level<57.37
   when onquest 95027
   zone Mount Hyjal
   kill 252063 x4 @22.70,66.80 live
@@ -133,7 +170,7 @@ step The unmarked grave
   accept 90702 object 651262
 
 step The edge of the ruined camp
-  when level<57
+  when level<57.37
   when onquest 92449
   zone Mount Hyjal
   kill 249228 x12 quest 92449.2 upto 3 @21.43,49.73 map 2482 live
@@ -234,7 +271,6 @@ step Sun-bleached bones among the graves
   zone Mount Hyjal
   along until sunbleached
   collect 275927 x20 quest 96957.1 @24.71,56.17 map 2482 live
-  tip Search the ground as you work south through the ruins.
 
 step A drop of stolen life
   when onquest 92317
@@ -242,7 +278,6 @@ step A drop of stolen life
   zone Mount Hyjal
   along until drop
   collect 272973 quest 92317.1 npc 249228 @21.56,55.52 map 2482 live
-  tip Loot the soldiers and raveners while looking for the ring.
 
 step Soldiers and raveners around the grave
   along until soldiers
@@ -259,7 +294,7 @@ step The fallen soldiers
   label soldiers
   kill 249247 x3 quest 92449.1
   kill 249228 x12 quest 92449.2
-  tip Loot the Fleshflay Raveners as you go. They can drop the lost ring.
+  tip Gather bones as you head south and check the Fleshflay Raveners for the lost ring.
 
 step Check the last bodies for the drop
   label drop
@@ -308,7 +343,7 @@ step Belle's ring
   accept 96077
 
 step The road back toward Barkskin
-  when level<57
+  when level<57.37
   when onquest 93832
   zone Mount Hyjal
   kill 249228 x4 @19.41,60.08 live
@@ -319,6 +354,14 @@ step The sentries for Elder Mistpaw
   zone Mount Hyjal
   turnin 93832 "Shatter the Stonewatchers" npc 256627 @21.77,78.98 map 2482 live
 
+step The chieftain's staff
+  when level>=56
+  when !turnedin 95107
+  when !onquest 95107
+  zone Mount Hyjal
+  accept 95107 "Deeproar Down" npc 256627 @21.77,78.98 map 2482 live
+  tip Take this with the cauldrons. Pass the chief if his guards are too close.
+
 step The orders for Deadwood Den
   when level>=56
   when !turnedin 95108
@@ -328,14 +371,14 @@ step The orders for Deadwood Den
   tip Combine this with the chief and the captive family. Leave an escape route at the cave entrance.
 
 step The turn from the burrow to Deadwood Den
-  when level<57
+  when level<57.37
   when onquest 95108
   zone Mount Hyjal
   kill 252063 x4 @24.30,66.80 live
   tip Follow the outer huts up the slope. Watch for Head Scratcher on patrol.
 
 step The approach to the den
-  when level<57
+  when level<57.37
   when onquest 95108
   zone Mount Hyjal
   kill 252063 x4 @27.90,63.10 live
@@ -357,20 +400,24 @@ step The chieftain if he is alone
   when !complete 95107
   when onquest 95107
   zone Mount Hyjal
-  kill 259875 quest 95107.1 optional
-  collect 268507 quest 95107.2 optional
-  tip Take the staff only if you can pull the chief away from the guards. Otherwise pass him.
+  kill 259875 quest 95107.1
+  collect 268507 quest 95107.2
+  tip Take the staff only if you can pull the chief away from the guards. Skip this step if he has company.
 
 step The route to the prisoners
-  when level<57
+  when level<57.37
   when onquest 95108
   zone Mount Hyjal
   kill 259874 x3 @29.40,58.37 live
   tip Work toward the east side of the den. Check for the matriarch before clearing the last guards.
 
 step The captive family
-  accept 91698 optional
-  tip If the matriarch is out on another escort, skip the rescue and return to the burrow.
+  when level>=56
+  when !turnedin 91698
+  when !onquest 91698
+  zone Mount Hyjal
+  accept 91698
+  tip If another player is escorting her, skip this step and return to the burrow. You can hand in the cauldrons without her.
 
 step The warden’s key
   when onquest 91698

@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/irontree
 title The road to Irontree Woods
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 1
+version 2
 faction Alliance
 levels 51-53
 zone Tanaris
@@ -60,7 +60,7 @@ step The remaining organs for Kelek
 step The sanctuary road to the north
   when onquest 4101
   when level>=51
-  when level<52.17
+  when level<52.87
   zone Felwood
   kill 7097 x5 @47.80,77.19 era
   tip Follow the road above the sanctuary. Take the owls on the open bend.
@@ -110,7 +110,7 @@ step The maulers below Jaedenar
 
 step The road before the tainted pools
   when level>=51
-  when level<51.85
+  when level<52.55
   when onquest 4101
   zone Felwood
   kill 8958 x5 @42.94,62.91 era
@@ -126,7 +126,7 @@ step Six tainted samples below Jaedenar
 step The rise around Jaedenar
   when onquest 4101
   when level>=51
-  when level<52.17
+  when level<52.87
   zone Felwood
   kill 7099 x5 @38.59,49.39 era
   tip Pass the entrance from the main road. Look for the hillside above the oozes.
@@ -144,7 +144,7 @@ step The statue above the road
 step The road around the vale
   when onquest 4101
   when level>=51
-  when level<52.17
+  when level<52.87
   zone Felwood
   kill 7099 x5 @38.23,42.02 era
   tip Stay on the road west of the craters. Watch for the infernal patrol.
@@ -152,7 +152,7 @@ step The road around the vale
 step The approach to Irontree Woods
   when onquest 4101
   when level>=51
-  when level<52.17
+  when level<52.87
   zone Felwood
   kill 7139 x6 @48.51,29.84 era
   tip Go northeast without crossing the green pools. Leave the toxic horrors in the water.
@@ -160,7 +160,7 @@ step The approach to Irontree Woods
 step The grizzlies west of the road
   when onquest 4101
   when level>=51
-  when level<52.17
+  when level<52.87
   zone Felwood
   kill 8957 x5 @53.45,28.06 era
   tip Look for grizzlies along the rise. Check them for Kelek’s organs.
@@ -168,7 +168,7 @@ step The grizzlies west of the road
 step The northern wolf packs
   when onquest 4101
   when level>=51
-  when level<52.17
+  when level<52.87
   zone Felwood
   kill 8961 x5 @53.81,27.74 era
   tip Cut northeast through the wolves. Loot the last organs if you still need them.
@@ -176,14 +176,14 @@ step The northern wolf packs
 step The uphill path past the screechers
   when onquest 4101
   when level>=51
-  when level<52.17
+  when level<52.87
   zone Felwood
   kill 7098 x4 @53.72,27.04 era
   tip Stick to the high side above the pools. Turn north when you reach the trees.
 
 step The bears above the north path
   when level>=51
-  when level<51.94
+  when level<52.64
   when onquest 4101
   zone Felwood
   kill 8957 x3 @52.09,16.09 era
@@ -192,7 +192,7 @@ step The bears above the north path
 step The wooded approach from the west
   when onquest 4101
   when level>=51
-  when level<52.17
+  when level<52.87
   zone Felwood
   kill 7138 x3 @53.39,23.10 era
   tip Follow the western edge of the trees. Pull a single wanderer away from the pool.
@@ -200,7 +200,7 @@ step The wooded approach from the west
 step The meadow outside the amber grove
   when onquest 4101
   when level>=51
-  when level<52.17
+  when level<52.87
   zone Felwood
   kill 8957 x5 @56.05,22.16 era
   tip Work up the outside of the slope. Stay away from Dessecus near the center.
@@ -208,7 +208,7 @@ step The meadow outside the amber grove
 step The top of the slope
   when onquest 4101
   when level>=51
-  when level<52.17
+  when level<52.87
   zone Felwood
   kill 8961 x4 @56.53,21.22 era
   tip Turn north before the middle of the grove. Wait for the patrol to move away.
@@ -222,14 +222,14 @@ step Blood amber in the north grove
   tip Sweep north, then east along the treeline. At 51 take only Warpwood Moss Flayers. At 52 the shredders also work. Avoid Dessecus and leave if the grove is empty.
 
 step The track east of the moss flayers
-  when level<51.9
+  when level<52.6
   when complete 4101
   zone Felwood
   kill 7098 x4 @57.49,15.91 era
   tip Pass above the grove. Watch for Dessecus and leave the cave behind.
 
 step The first clearing above the grove
-  when level<51.95
+  when level<52.65
   when complete 4101
   zone Felwood
   kill 8957 x4 @56.05,22.16 era
@@ -238,7 +238,7 @@ step The first clearing above the grove
 step The eastern edge of Irontree
   when complete 4101
   when level>=51
-  when level<52.17
+  when level<52.87
   zone Felwood
   kill 8961 x5 @57.27,18.63 era
   tip Head east above the main grove. Stay high and turn right toward the flight master.
@@ -246,7 +246,7 @@ step The eastern edge of Irontree
 step The ridge overlooking Talonbranch
   when complete 4101
   when level>=51
-  when level<52.17
+  when level<52.87
   zone Felwood
   kill 8957 x5 @60.19,14.85 era
   tip Work east through the bears. Leave the Deadwood to the north.
@@ -254,7 +254,7 @@ step The ridge overlooking Talonbranch
 step The turn south to the flight master
   when complete 4101
   when level>=51
-  when level<52.17
+  when level<52.87
   zone Felwood
   kill 7098 x5 @62.46,15.96 era
   tip Take the trail south toward the glade. Do not enter Felpaw Village.
@@ -262,7 +262,7 @@ step The turn south to the flight master
 step The path into the glade
   when complete 4101
   when level>=51
-  when level<52.17
+  when level<52.87
   zone Felwood
   kill 8957 x4 @63.00,19.72 era
   tip Keep to the trail and turn south for Talonbranch Glade.
@@ -278,14 +278,14 @@ step The bauble for Golhine
   turnin 86611
 
 step Ravagers above the glade
-  when level<52
+  when level<52.7
   when onquest 5156
   zone Felwood
   kill 8961 x4 @61.98,19.01 era
   tip Take the wolves by the path. Check the bodies for the last of Kelek’s organs.
 
 step Bears on the road west
-  when level<52
+  when level<52.7
   when onquest 5156
   zone Felwood
   kill 8957 x4 @56.05,22.16 era
@@ -294,7 +294,7 @@ step Bears on the road west
 step The southwest path to the pools
   when onquest 5156
   when level>=51
-  when level<52.17
+  when level<52.87
   zone Felwood
   kill 7098 x4 @55.55,23.34 era
   tip Stay above the pools as you head back toward the road.
@@ -302,7 +302,7 @@ step The southwest path to the pools
 step Stompers on the southern bank
   when onquest 5156
   when level>=51
-  when level<52.17
+  when level<52.87
   zone Felwood
   kill 7139 x5 @48.43,29.16 era
   tip Follow the outside of the pool toward the road. Leave the deep water and its horrors alone.
@@ -310,7 +310,7 @@ step Stompers on the southern bank
 step The western edge of the vale
   when onquest 5156
   when level>=51
-  when level<52.17
+  when level<52.87
   zone Felwood
   kill 7099 x5 @38.23,42.02 era
   tip Check the patrols before you cross. If you are below 52, stay on the road all the way past the craters.
@@ -335,7 +335,7 @@ step The water at the craters
 step The southward road below the vale
   when onquest 5156
   when level>=51
-  when level<52.17
+  when level<52.87
   zone Felwood
   kill 7099 x5 @38.59,49.39 era
   tip Follow the road past Jaedenar. Stay away from the entrances to Shadow Hold.
@@ -343,7 +343,7 @@ step The southward road below the vale
 step The south road toward the sanctuary
   when onquest 5156
   when level>=51
-  when level<52.17
+  when level<52.87
   zone Felwood
   kill 8958 x5 @42.94,62.91 era
   tip Work down the side of the road. Check for Kelek’s last samples before returning to the sanctuary.
@@ -351,7 +351,7 @@ step The south road toward the sanctuary
 step The lower slope toward the bend
   when onquest 5156
   when level>=51
-  when level<52.17
+  when level<52.87
   zone Felwood
   kill 8960 x6 @44.40,70.21 era
   tip Follow the wolves south past the bend to Emerald Sanctuary.
@@ -368,14 +368,14 @@ step Kelek’s samples if both stacks are full
   turnin 86577
 
 step The path to Arathandris
-  when level<51.98
+  when level<52.68
   when complete 4101
   zone Felwood
   kill 8959 x5 @49.73,80.21 era
   tip Turn south toward Arathandris. Take the wolves in your path and check the organs before leaving.
 
 step Bears on the last bend
-  when level<51.98
+  when level<52.68
   when complete 4101
   zone Felwood
   kill 8956 x5 @49.28,85.45 era

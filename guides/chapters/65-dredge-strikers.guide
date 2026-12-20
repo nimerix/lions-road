@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/dredge-strikers
 title The northern road to Cenarion Hold
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 1
+version 2
 faction Alliance
 levels 54-55
 zone Silithus
@@ -39,7 +39,7 @@ step Strikers below the northern slope
 step Scorpids below the hold
   when onquest 8277
   when !complete 8277
-  when level<54.85
+  when level<55.25
   when !has 20373 x8
   zone Silithus
   kill 11735 x4 @56.06,30.24 era either
@@ -49,7 +49,7 @@ step Scorpids below the hold
 step Skitterers below the hold
   when onquest 8277
   when !complete 8277
-  when level<54.85
+  when level<55.25
   when !has 20376 x8
   zone Silithus
   kill 11738 x4 @51.05,30.29 era either
@@ -66,7 +66,7 @@ step The turn above the road
 step Scorpids at the north bend
   when onquest 8277
   when !complete 8277
-  when level<54.85
+  when level<55.25
   when !has 20373 x8
   zone Silithus
   kill 11735 x4 @54.50,24.47 era either
@@ -76,7 +76,7 @@ step Scorpids at the north bend
 step Skitterers at the north bend
   when onquest 8277
   when !complete 8277
-  when level<54.85
+  when level<55.25
   when !has 20376 x8
   zone Silithus
   kill 11738 x4 @56.04,26.97 era either
@@ -93,7 +93,7 @@ step Strikers east of the bend
 step Scorpids on the east road
   when onquest 8277
   when !complete 8277
-  when level<54.85
+  when level<55.25
   when !has 20373 x8
   zone Silithus
   kill 11735 x4 @60.50,25.70 era either
@@ -103,7 +103,7 @@ step Scorpids on the east road
 step Skitterers on the east road
   when onquest 8277
   when !complete 8277
-  when level<54.85
+  when level<55.25
   when !has 20376 x8
   zone Silithus
   kill 11738 x4 @62.67,25.52 era either
@@ -120,7 +120,7 @@ step The last strikers on the road back
 step Scorpids on the way back
   when onquest 8277
   when !complete 8277
-  when level<54.85
+  when level<55.25
   when !has 20373 x8
   zone Silithus
   kill 11735 x4 @60.43,38.59 era either
@@ -130,7 +130,7 @@ step Scorpids on the way back
 step Skitterers on the way back
   when onquest 8277
   when !complete 8277
-  when level<54.85
+  when level<55.25
   when !has 20376 x8
   zone Silithus
   kill 11738 x4 @60.95,31.85 era either

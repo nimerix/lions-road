@@ -1,25 +1,30 @@
 guide lions-road/alliance/human-solo/winterfall
 title Winterfall Village and Salfa’s report
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 1
+version 2
 faction Alliance
 levels 56-57
 zone Mount Hyjal
 next lions-road/alliance/human-solo/burning-steppes
 
-step Use the hearth back to Everlook
+step Hearth to Everlook and keep it bound here
   when bound "Everlook"
   when has 6948
   when !cooldown item 6948
   zone Mount Hyjal
   hearth "Everlook"
-  tip Keep your hearth in Everlook for the return from the Plaguelands.
 
 step Bluebell to Everlook if the hearth is cooling
   when zone "Mount Hyjal"
   zone Mount Hyjal
   goto 55.10,82.55 "Tainted Foothills flight master" live
   fly "Everlook"
+
+step The yeti from the earlier visit
+  label umi_before
+  when onquest 5163
+  zone Winterspring
+  note "Keep Umi’s yeti for Gadgetzan and Marshal’s Refuge."
 
 step The near side of Winterfall Village
   when level>=56
@@ -40,43 +45,122 @@ step The huts north of the cave
   kill 7438 x8 quest 8464.3 @66.66,37.07 era
   tip Most den watchers should already count from Donova’s hunt. Work south along the outside of the huts to finish shamans and ursas.
 
+step The northern path to the yeti cave
+  when onquest 977
+  when !complete 977
+  when level>=56
+  when !has 12367 x2
+  zone Winterspring
+  kill 7459 x4 @68.91,40.97 era either
+  collect 12367 x2 anywhere either
+  tip Finish Umi’s pair as you come down from Winterfall Village. Loot the matriarchs and patriarchs.
+
+step Patriarchs outside the cave
+  when onquest 977
+  when !complete 977
+  when level>=56
+  when !has 12367 x2
+  zone Winterspring
+  kill 7460 x4 @69.68,41.60 era either
+  collect 12367 x2 anywhere either
+  tip Stay on the upper slope and wait for the patrol to pass. Keep any single horn.
+
+step The lower ledge outside the cave
+  when onquest 977
+  when !complete 977
+  when level>=56
+  when !has 12367 x2
+  zone Winterspring
+  kill 7460 x3 @66.83,41.02 era either
+  collect 12367 x2 anywhere either
+  tip Take the outer ledge west. Stop after this pass even if you have only one horn.
+
+step Chimaeras below the yeti slope
+  when onquest 4809
+  when !complete 4809
+  when level>=56
+  when !has 12444 x8
+  zone Winterspring
+  kill 7448 x4 @66.83,47.42 era either
+  collect 12444 x8 anywhere either
+  tip Pick off chimaeras outside the owl thicket. Stop when you have Felnok’s eight horns.
+
+step Chimaeras on the road to Everlook
+  when onquest 4809
+  when !complete 4809
+  when level>=56
+  when !has 12444 x8
+  zone Winterspring
+  kill 7448 x4 @59.73,45.86 era either
+  collect 12444 x8 anywhere either
+  tip Follow the valley west and head north for Umi. Leave the cave behind.
+
+step The pristine horns for Umi
+  when complete 977
+  zone Winterspring
+  turnin 977
+  accept 5163
+
+step Legacki by the Everlook inn
+  when onquest 5163
+  when !complete 5163
+  when !done umi_before
+  zone Winterspring
+  use 12928 quest 5163.1 @61.51,38.57 live
+  tip Target Legacki and scare her with Umi’s mechanical yeti.
+
+step No more yeti hunts
+  when onquest 977
+  when !complete 977
+  abandon 977 -- Keep Evie’s shroud. The next flight works without Umi’s yeti.
+
 step The west road out of Everlook
-  when level<57
+  when level<57.65
   when complete 8464
   zone Winterspring
   kill 7455 x4 @57.22,37.58 era
   tip Take the road west to Salfa. Stay above the frozen lake.
 
 step The climb below Starfall
-  when level<57
+  when level<57.65
   when complete 8464
   zone Winterspring
   kill 7443 x3 @55.90,38.34 era
   tip Pull from the slope. Watch for the patrol coming from the north.
 
 step The trees beside the Starfall road
-  when level<57
+  when level<57.65
   when complete 8464
   zone Winterspring
   kill 7458 x3 @52.51,33.76 era
   tip Pass below the village and follow the path west.
 
+step Fledglings north of the lake
+  when onquest 4809
+  when !complete 4809
+  when level>=56
+  when !has 12444 x8
+  zone Winterspring
+  kill 7447 x3 @48.09,42.75 era either
+  collect 12444 x8 anywhere either
+  tip Move west with the lake to your south. Pass the chimaeras when you have all eight horns.
+
 step The crossing above the lake
-  when level<57
+  when level<57.65
   when complete 8464
   zone Winterspring
   kill 7447 x3 @48.98,40.81 era
   tip Take the path toward the west den. Avoid the high road to the north.
 
 step The road past the southern camp
-  when level<57
+  when level<57.65
   when complete 8464
   zone Winterspring
   kill 7442 x4 @40.85,42.52 era
   tip Work along the outer edge. Save the spirit beads for Salfa.
 
 step The last bear trail
-  when level<57
+  when level<57.65
   when complete 8464
   zone Winterspring
   kill 7444 x3 @33.71,38.99 era
@@ -108,8 +192,7 @@ step The tunnel for a late flask
   when !complete 5086
   zone Felwood
   enter "Felwood"
-  goto 67.93,4.70 "Felwood exit" era
-  tip Only take this branch if you turned in the mystery goo on the last trip.
+  goto 67.93,4.70 "South fork to Felwood for the cauldron" era
 
 step The last few droplets
   when level>=53
@@ -131,6 +214,37 @@ step The droplets from the late flask
   zone Winterspring
   turnin 5086
   tip Leave the patrol behind. Return east along the road to Everlook.
+
+step The hills on the return from Salfa
+  when onquest 4809
+  when !complete 4809
+  when level>=56
+  when !has 12444 x8
+  zone Winterspring
+  kill 7447 x3 @38.52,38.53 era either
+  collect 12444 x8 anywhere either
+  tip Turn east toward Everlook. Check the ridge as you go.
+
+step The northern ridge toward Everlook
+  when onquest 4809
+  when !complete 4809
+  when level>=56
+  when !has 12444 x8
+  zone Winterspring
+  kill 7447 x3 @44.97,36.31 era either
+  collect 12444 x8 anywhere either
+  tip Take only the fledglings by the road. Stay clear of the giants.
+
+step The uncracked horns for Felnok
+  when complete 4809
+  zone Winterspring
+  turnin 4809
+  accept 4810
+
+step End the horn search at Everlook
+  when onquest 4809
+  when !complete 4809
+  abandon 4809 -- The trip to Flame Crest does not depend on this delivery.
 
 step The two reports for the Plaguelands
   zone Winterspring

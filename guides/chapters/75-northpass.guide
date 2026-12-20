@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/northpass
 title Northpass and the Plaguewood
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 1
+version 2
 faction Alliance
 levels 58-60
 zone Stranglethorn Vale
@@ -36,7 +36,6 @@ step Egan’s message if you missed it
 
 step The head for Alen if you missed his order
   when !turnedin 6021
-  when !turnedin 6021
   when !onquest 6021
   zone Eastern Plaguelands
   accept 6021
@@ -44,9 +43,8 @@ step The head for Alen if you missed his order
 step The eastern road from Chillwind
   when zone "Western Plaguelands"
   zone Western Plaguelands
-  goto 69.67,50.24 "The Thondroril bridge" era
+  goto 69.67,50.24 "Skirt Andorhal and take the south fork after the bridge" era
   enter "Eastern Plaguelands"
-  tip Ride east around Andorhal. Take the southern fork across the bridge for the cemetery.
 
 step The approach from the river
   when level<60

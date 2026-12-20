@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/serpent-coil
 title Felstone Field, Serpent’s Coil and Dalaran
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 1
+version 2
 faction Alliance
 levels 51-53
 zone Dustwallow Marsh
@@ -39,7 +39,7 @@ step Straight to Chillwind without samples
 
 step The western road to the farmhouse
   when level>=52
-  when level<53
+  when level<53.7
   when !turnedin 5021
   zone Western Plaguelands
   kill 1783 x5 @37.28,59.38 era
@@ -47,7 +47,7 @@ step The western road to the farmhouse
 
 step The bend before the farm
   when level>=52
-  when level<53
+  when level<53.7
   when !turnedin 5021
   zone Western Plaguelands
   kill 1791 x4 @37.08,57.55 era
@@ -55,7 +55,7 @@ step The bend before the farm
 
 step The western fence line
   when level>=52
-  when level<53
+  when level<53.7
   when !turnedin 5021
   zone Western Plaguelands
   kill 1784 x4 @35.74,56.20 era
@@ -63,7 +63,7 @@ step The western fence line
 
 step The lane by the Felstone cottage
   when level>=52
-  when level<53.27
+  when level<53.97
   when !turnedin 5021
   zone Western Plaguelands
   kill 1791 x4 @37.78,53.96 era
@@ -71,7 +71,7 @@ step The lane by the Felstone cottage
 
 step The door to the farmhouse
   when level>=52
-  when level<53.27
+  when level<53.97
   when !turnedin 5021
   zone Western Plaguelands
   kill 1784 x4 @37.99,54.17 era
@@ -89,7 +89,7 @@ step Janice inside the farmhouse
 
 step The yard between house and barn
   when level>=52
-  when level<53.27
+  when level<53.97
   when onquest 5021
   zone Western Plaguelands
   kill 1783 x5 @38.88,54.93 era
@@ -104,7 +104,7 @@ step The package at the barn
 
 step The lower yard beyond the barn
   when level>=52
-  when level<53
+  when level<53.7
   when onquest 5022
   zone Western Plaguelands
   kill 1783 x5 @38.35,54.13 era
@@ -112,7 +112,7 @@ step The lower yard beyond the barn
 
 step The road back from the house
   when level>=52
-  when level<53
+  when level<53.7
   when onquest 5022
   zone Western Plaguelands
   kill 1784 x4 @37.36,56.33 era
@@ -120,7 +120,7 @@ step The road back from the house
 
 step The path back to the bridge
   when level>=52
-  when level<53
+  when level<53.7
   when onquest 5022
   zone Western Plaguelands
   kill 1783 x5 @37.65,58.05 era
@@ -180,7 +180,7 @@ step Connar’s missing sergeant
 
 step The slope outside Serpent’s Coil
   when level>=52
-  when level<53
+  when level<53.7
   when onquest 96798
   zone Blasted Lands
   kill 6006 x4 @63.70,31.82 era
@@ -188,7 +188,7 @@ step The slope outside Serpent’s Coil
 
 step The lower entrance near the road
   when level>=52
-  when level<53
+  when level<53.7
   when onquest 96798
   zone Blasted Lands
   kill 6004 x5 @64.85,32.53 era
@@ -211,7 +211,7 @@ step The tunnel to Sergeant Danneth
 
 step The opening before Danneth
   when level>=52
-  when level<53
+  when level<53.7
   when onquest 96798
   zone Blasted Lands
   kill 6005 x4 @64.71,30.91 era
@@ -240,7 +240,7 @@ step Danneth at his new post
 
 step The road back to the basin
   when level>=52
-  when level<53
+  when level<53.7
   when onquest 93684
   zone Blasted Lands
   kill 6004 x5 @64.85,32.53 era
@@ -369,7 +369,7 @@ step The first bottle from MacDonnell
 
 step The southern edge of Felstone Field
   when level>=52
-  when level<53.27
+  when level<53.97
   when onquest 5216
   zone Western Plaguelands
   kill 1783 x5 @37.07,58.36 era
@@ -377,7 +377,7 @@ step The southern edge of Felstone Field
 
 step The western furrows
   when level>=52
-  when level<53.27
+  when level<53.97
   when onquest 5216
   zone Western Plaguelands
   kill 1791 x5 @37.08,57.55 era
@@ -385,7 +385,7 @@ step The western furrows
 
 step The casters west of the cauldron
   when level>=52
-  when level<53.27
+  when level<53.97
   when onquest 5216
   zone Western Plaguelands
   kill 1784 x5 @35.74,56.20 era
@@ -393,7 +393,7 @@ step The casters west of the cauldron
 
 step The path to the cauldron
   when level>=52
-  when level<53.27
+  when level<53.97
   when onquest 5216
   zone Western Plaguelands
   kill 1783 x4 @36.79,56.77 era
@@ -415,7 +415,7 @@ step The bottle at Felstone Field
 
 step The road up to Janice
   when level>=52
-  when level<53
+  when level<53.7
   when onquest 5050
   zone Western Plaguelands
   kill 1791 x4 @37.78,53.96 era
@@ -430,7 +430,7 @@ step The charm for Janice
 
 step The yard under the farmhouse
   when level>=52
-  when level<53
+  when level<53.7
   when onquest 5051
   when !complete 5051
   zone Western Plaguelands
@@ -461,7 +461,7 @@ step The restored charm for Janice
 
 step The lane back past the field
   when level>=52
-  when level<53.27
+  when level<53.97
   when onquest 5217
   zone Western Plaguelands
   kill 1784 x5 @37.36,56.33 era
@@ -469,7 +469,7 @@ step The lane back past the field
 
 step The south field on the return
   when level>=52
-  when level<53.27
+  when level<53.97
   when onquest 5217
   zone Western Plaguelands
   kill 1783 x5 @37.65,58.05 era

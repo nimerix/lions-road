@@ -4,7 +4,7 @@ levels 54-56
 zone Winterspring
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 7
+version 8
 next lions-road/alliance/human-solo/barkskin
 
 step Evie’s shroud requires 55. Finish the patrol and the western den watchers before you leave.
@@ -44,7 +44,7 @@ step The first matriarchs on the rise
   zone Winterspring
   kill 7459 x4 @66.67,41.84 era either
   collect 12367 x2 anywhere either
-  tip Take the outer matriarchs. Pass any level 58 patriarchs.
+  tip Take the outer matriarchs. Leave the level 58 patriarchs for the return trip at 56.
 
 step The last matriarchs before the cave
   when onquest 977
@@ -53,7 +53,7 @@ step The last matriarchs before the cave
   zone Winterspring
   kill 7459 x4 @68.32,41.07 era either
   collect 12367 x2 anywhere either
-  tip Stop here even if you have only one horn. Turn south down the slope.
+  tip Turn south down the slope. Keep any single horn for the return trip.
 
 step The lower path on the way out
   when level<55.58
@@ -62,11 +62,6 @@ step The lower path on the way out
   zone Winterspring
   kill 7458 x4 @65.85,44.64 era
   tip Follow the foothills southwest. Come down above the owl trees.
-
-step Leave any unfinished horn order
-  when onquest 977
-  when !complete 977
-  abandon 977 -- Take the shroud route instead of waiting for more matriarchs.
 
 step Owls on the way down to the road
   when !complete 92859
@@ -111,10 +106,10 @@ step The last chillwind horns for Felnok
   turnin 4809
   accept 4810
 
-step Leave any missing horns
-  when onquest 4809
-  when !complete 4809
-  abandon 4809 -- Stop after Evie’s hunt. You do not need another circuit for Felnok.
+step Unfinished orders for Umi and Felnok
+  when onquest 977,4809
+  zone Winterspring
+  note "Keep any horns. Finish both orders on the return from Hyjal at 56 without waiting for respawns."
 
 step The shrouding potion from Evie
   when complete 92859
@@ -176,8 +171,7 @@ step Darkwhisper approach
 step The gorge entrance without the survey
   when !onquest 4842
   zone Winterspring
-  goto 59.82,74.25 "Entrance to Darkwhisper Gorge" era
-  tip Stay outside the patrols while you prepare the potion.
+  goto 59.82,74.25 "Avoid patrols at the gorge entrance" era
 
 step Pets in the gorge
   only Hunter,Warlock
@@ -401,10 +395,11 @@ step The pinecones for the crow
   zone Mount Hyjal
   turnin 96262
 
-step Leave any missing notes
+step Leave the notes if you found fewer than eight
+  when !has 274396 x8
   when onquest 95317
   when !complete 95317
-  abandon 95317 -- Finish the crystal order and move on. Skip the slime follow-up.
+  abandon 95317 -- You will pass four more acolytes on the way to Brashann. Leave the slime order alone.
 
 step The crystals at Felflick’s cage
   when complete 95319

@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/fungal-rock
 title Fungal Rock and the southern hive
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 2
+version 3
 faction Alliance
 levels 51-53
 zone Azshara
@@ -126,7 +126,7 @@ step Soil on the way to the hive
 
 step The path below the first ledge
   when level>=51
-  when level<52.16
+  when level<52.81
   when onquest 4243,4289
   zone Un'Goro Crater
   kill 9166 x4 @50.60,10.00 era
@@ -134,7 +134,7 @@ step The path below the first ledge
 
 step The low ground under the northern pylon
   when level>=51
-  when level<52.16
+  when level<52.81
   when onquest 4243,4289
   zone Un'Goro Crater
   kill 9166 x5 @56.40,11.40 era
@@ -162,7 +162,7 @@ step Stompers on the first bend
 
 step The mouth of Fungal Rock
   when level>=51
-  when level<52.16
+  when level<52.81
   when onquest 4243
   zone Un'Goro Crater
   kill 6514 x4 @64.87,16.75 era
@@ -180,7 +180,7 @@ step Thunderers above the bend
 
 step The side passage to A-Me
   when level>=51
-  when level<52.16
+  when level<52.81
   when onquest 4243
   zone Un'Goro Crater
   kill 6513 x4 @67.66,16.62 era
@@ -261,7 +261,7 @@ step Tar on the path out of Fungal Rock
 
 step The track to the eastern river
   when level>=51
-  when level<52.16
+  when level<52.81
   when onquest 4289,3883,4496
   zone Un'Goro Crater
   kill 6510 x5 @56.27,22.40 era
@@ -278,7 +278,7 @@ step The pools by the eastern river
 
 step The east fork around the volcano
   when level>=51
-  when level<52.16
+  when level<52.81
   when onquest 4289,3883,4496
   zone Un'Goro Crater
   kill 6511 x5 @59.17,35.29 era
@@ -286,7 +286,7 @@ step The east fork around the volcano
 
 step The abandoned camp at the stream
   when level>=51
-  when level<52.16
+  when level<52.81
   when onquest 4289,3883,4496
   zone Un'Goro Crater
   kill 6509 x5 @65.96,33.45 era
@@ -294,7 +294,7 @@ step The abandoned camp at the stream
 
 step The hunters along the east bend
   when level>=51
-  when level<52.16
+  when level<52.81
   when onquest 4289,3883,4496
   zone Un'Goro Crater
   kill 6507 x5 @66.37,51.76 era
@@ -302,7 +302,7 @@ step The hunters along the east bend
 
 step The southern approach to Torwa
   when level>=51
-  when level<52.16
+  when level<52.81
   when onquest 4289,3883,4496
   zone Un'Goro Crater
   kill 6505 x5 @67.24,65.68 era
@@ -346,7 +346,7 @@ step Torwa’s bait for the return to the eastern ridge
 
 step The shallow crossing west of Torwa
   when level>=51
-  when level<52.25
+  when level<52.9
   when onquest 3883,4496
   zone Un'Goro Crater
   kill 6505 x5 @65.12,71.09 era
@@ -354,7 +354,7 @@ step The shallow crossing west of Torwa
 
 step The open sand above the river
   when level>=51
-  when level<52.25
+  when level<52.9
   when onquest 3883,4496
   zone Un'Goro Crater
   kill 6506 x4 @64.06,72.12 era
@@ -362,7 +362,7 @@ step The open sand above the river
 
 step The south shore of the pond
   when level>=51
-  when level<52.25
+  when level<52.9
   when onquest 3883,4496
   zone Un'Goro Crater
   kill 6505 x5 @59.66,70.99 era
@@ -379,7 +379,7 @@ step Bones beside the southern pools
 
 step The plants above the hive entrance
   when level>=51
-  when level<52.25
+  when level<52.9
   when onquest 3883,4496
   zone Un'Goro Crater
   kill 6510 x6 @54.83,72.41 era
@@ -405,7 +405,7 @@ step Wasps on the outer slope
 
 step Workers above the ravine
   when level>=51
-  when level<52.25
+  when level<52.9
   when onquest 3883,4496
   zone Un'Goro Crater
   kill 6552 x5 @51.25,73.98 era
@@ -413,7 +413,7 @@ step Workers above the ravine
 
 step The reavers along the opening
   when level>=51
-  when level<52.25
+  when level<52.9
   when onquest 3883,4496
   zone Un'Goro Crater
   kill 6553 x5 @47.40,73.53 era
@@ -421,7 +421,7 @@ step The reavers along the opening
 
 step Stingers on the eastern slope
   when level>=51
-  when level<52.25
+  when level<52.9
   when onquest 3883,4496
   zone Un'Goro Crater
   kill 6554 x3 @50.25,79.65 era
@@ -429,7 +429,7 @@ step Stingers on the eastern slope
 
 step The workers at the fork
   when level>=51
-  when level<52.25
+  when level<52.9
   when onquest 3883,4496
   zone Un'Goro Crater
   kill 6552 x5 @48.74,80.00 era
@@ -437,7 +437,7 @@ step The workers at the fork
 
 step The entrance to the hatchery
   when level>=51
-  when level<52.25
+  when level<52.9
   when onquest 3883,4496
   zone Un'Goro Crater
   kill 6555 x4 @48.39,82.02 era
@@ -445,7 +445,7 @@ step The entrance to the hatchery
 
 step The wall above the pool
   when level>=51
-  when level<52.25
+  when level<52.9
   when onquest 3883,4496
   zone Un'Goro Crater
   kill 6553 x4 @49.36,84.23 era
@@ -472,7 +472,7 @@ step A last gland on the return
 step The last workers at the exit
   label gland
   when level>=51
-  when level<52.25
+  when level<52.9
   when onquest 3883,4496
   zone Un'Goro Crater
   kill 6552 x4 @44.56,78.46 era
@@ -480,7 +480,7 @@ step The last workers at the exit
 
 step The north bank beyond the ravine
   when level>=51
-  when level<52.25
+  when level<52.9
   when onquest 3883,4496
   zone Un'Goro Crater
   kill 6551 x4 @46.37,74.48 era
@@ -506,7 +506,7 @@ step The southern bend below Fire Plume Ridge
 
 step The southern river crossing
   when level>=51
-  when level<52.25
+  when level<52.9
   when onquest 3883,4496
   zone Un'Goro Crater
   kill 6510 x5 @50.01,65.13 era
@@ -514,7 +514,7 @@ step The southern river crossing
 
 step The east bank below the lava
   when level>=51
-  when level<52.25
+  when level<52.9
   when onquest 3883,4496
   zone Un'Goro Crater
   kill 6510 x5 @52.76,64.45 era
@@ -522,7 +522,7 @@ step The east bank below the lava
 
 step The last stretch north to the refuge
   when level>=51
-  when level<52.25
+  when level<52.9
   when onquest 3883,4496
   zone Un'Goro Crater
   kill 6510 x5 @53.79,31.11 era

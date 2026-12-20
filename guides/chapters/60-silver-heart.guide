@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/silver-heart
 title The silver heart and Shadow Hold
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 2
+version 3
 faction Alliance
 levels 53-55
 zone Winterspring
@@ -114,13 +114,12 @@ step Greta’s water for Shadow Hold
   accept 5165
   tip Take the water. This is a cave with level 55 demons. Leave if the entrance is crowded or if you cannot pull one at a time.
 
-step Claws on the road north
+step Loot bears and wolves for claws
   when onquest 4084
   when !complete 4084
   zone Felwood
   along until claws
   collect 11172 x11 quest 4084.1 npc 8959 @49.73,80.21 era
-  tip Check bears and wolves as you travel.
 
 step The first wolves by the sanctuary
   when level>=53
@@ -163,14 +162,14 @@ step The slope above the ruins
   tip Check the bears as you turn west. There are more opportunities on the way out.
 
 step The road to the moonwell
-  when level<54.07
+  when level<54.92
   when onquest 5165
   zone Felwood
   kill 8960 x5 @44.40,70.21 era
   tip Take the wolves on the way to Jaedenar and check the bodies for any missing organs.
 
 step The shoulder above the moonwell
-  when level<54.07
+  when level<54.92
   when onquest 5165
   zone Felwood
   kill 8958 x5 @42.94,62.91 era
@@ -178,7 +177,7 @@ step The shoulder above the moonwell
 
 step The open approach to Shadow Hold
   when level>=53
-  when level<54.83
+  when level<55.68
   when onquest 5165
   zone Felwood
   kill 7115 x4 @37.66,61.23 era
@@ -186,7 +185,7 @@ step The open approach to Shadow Hold
 
 step The turn toward the cave
   when level>=53
-  when level<54.83
+  when level<55.68
   when onquest 5165
   zone Felwood
   kill 7113 x5 @36.92,61.28 era
@@ -194,7 +193,7 @@ step The turn toward the cave
 
 step The path above the moonwell
   when level>=53
-  when level<54.83
+  when level<55.68
   when onquest 5165
   zone Felwood
   kill 7112 x4 @35.42,60.05 era
@@ -202,7 +201,7 @@ step The path above the moonwell
 
 step The guards at the cave mouth
   when level>=53
-  when level<54.83
+  when level<55.68
   when onquest 5165
   zone Felwood
   kill 7113 x3 @35.54,58.89 era
@@ -210,7 +209,7 @@ step The guards at the cave mouth
 
 step The first room in Shadow Hold
   when level>=53
-  when level<54.83
+  when level<55.68
   when onquest 5165
   zone Felwood
   kill 7120 x2 @35.60,57.41 era
@@ -253,7 +252,7 @@ step The Brazier of Hatred
 
 step The bend past the cells
   when level>=53
-  when level<54.83
+  when level<55.68
   when onquest 5165
   zone Felwood
   kill 7118 x3 @36.68,53.24 era
@@ -279,7 +278,7 @@ step The Brazier of Malice
 
 step The route back up from the last brazier
   when level>=53
-  when level<54.83
+  when level<55.68
   when complete 5165
   zone Felwood
   kill 7118 x3 @36.68,53.24 era
@@ -287,7 +286,7 @@ step The route back up from the last brazier
 
 step The upper path out of Jaedenar
   when level>=53
-  when level<54.83
+  when level<55.68
   when complete 5165
   zone Felwood
   kill 7113 x4 @36.92,61.28 era
@@ -295,7 +294,7 @@ step The upper path out of Jaedenar
 
 step The low walls above the moonwell
   when level>=53
-  when level<54.05
+  when level<54.9
   when complete 5165
   when !onquest 4084
   zone Felwood
@@ -304,7 +303,7 @@ step The low walls above the moonwell
 
 step The last adepts by the exit
   when level>=53
-  when level<54.05
+  when level<54.9
   when complete 5165
   when !onquest 4084
   zone Felwood
@@ -323,7 +322,7 @@ step The maulers on the east side
 
 step The slope west of Shatter Scar
   when level>=53
-  when level<54.83
+  when level<55.68
   when onquest 4084,5086
   zone Felwood
   kill 7099 x3 @38.23,42.02 era
@@ -331,7 +330,7 @@ step The slope west of Shatter Scar
 
 step The slope into Irontree Woods
   when level>=53
-  when level<54.83
+  when level<55.68
   when onquest 5086
   when !onquest 4084
   zone Felwood
@@ -375,7 +374,7 @@ step The last claws near Eridan
 
 step Bears on the road back to Greta
   when level>=53
-  when level<54.05
+  when level<54.9
   when complete 5165
   when !onquest 4084
   zone Felwood
@@ -384,7 +383,7 @@ step Bears on the road back to Greta
 
 step Scavengers on the return to the sanctuary
   when level>=53
-  when level<54.05
+  when level<54.9
   when complete 5165
   when !onquest 4084
   zone Felwood
@@ -393,7 +392,7 @@ step Scavengers on the return to the sanctuary
 
 step The open bend above the sanctuary
   when level>=53
-  when level<54.05
+  when level<54.9
   when complete 5165
   when !onquest 4084
   zone Felwood
@@ -402,7 +401,7 @@ step The open bend above the sanctuary
 
 step The trees beside the camp
   when level>=53
-  when level<54.05
+  when level<54.9
   when complete 5165
   when !onquest 4084
   zone Felwood

@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/eldarath
 title The Shattered Strand and Eldarath
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 1
+version 2
 faction Alliance
 levels 49-51
 zone Un'Goro Crater
@@ -85,35 +85,35 @@ step Relics on the way to Saria
 
 step The first rise east of Talrendis
   when level>=49
-  when level<50
+  when level<50.55
   when onquest 88809,88821
   zone Azshara
   kill 6375 x5 @17.98,61.85 era
   tip Head east from the bridge. Pull from the road and stay south of the satyrs.
 
 step Hippogryphs at the bend
-  when level<49.95
+  when level<50.5
   when onquest 88809,88821
   zone Azshara
   kill 6375 x5 @19.91,58.10 era
   tip Turn east before the climb to the satyr camp. Stay on this side of the ridge.
 
 step The lower trail through the warriors
-  when level<49.97
+  when level<50.52
   when onquest 88809,88821
   zone Azshara
   kill 6190 x5 @25.60,54.93 era
   tip Stay on the edge of the stream. Take the warriors on dry ground, away from the screamers.
 
 step The stream below Talrendis
-  when level<50
+  when level<50.55
   when onquest 88809,88821
   zone Azshara
   kill 6190 x6 @25.85,61.60 era
   tip Pass east of the satyrs and follow the stream toward Eldarath. Stay south of the furbolgs.
 
 step The south bank on the way to Eldarath
-  when level<50
+  when level<50.55
   when onquest 88809,88821
   zone Azshara
   kill 6193 x6 @27.68,59.79 era
@@ -121,7 +121,7 @@ step The south bank on the way to Eldarath
 
 step Warriors before the broken wall
   when level>=49
-  when level<50
+  when level<50.55
   when onquest 88809,88821
   zone Azshara
   kill 6190 x4 @31.92,59.18 era
@@ -129,21 +129,21 @@ step Warriors before the broken wall
 
 step Screamers along the stream
   when level>=49
-  when level<50
+  when level<50.55
   when onquest 88809,88821
   zone Azshara
   kill 6193 x4 @31.55,55.99 era
   tip Take the last bend before the wall. Pull runners back across the water.
 
 step The crossing near the first ruins
-  when level<49.99
+  when level<50.54
   when onquest 88809,88821
   zone Azshara
   kill 6193 x4 @29.76,52.96 era
   tip Cross toward the wall where the ground opens up. Keep the ruins to the east.
 
 step Serpent guards below the ruins
-  when level<50
+  when level<50.55
   when onquest 88809
   when !has 280608 x12
   zone Azshara
@@ -152,7 +152,7 @@ step Serpent guards below the ruins
   tip Work along the low side of the wall. Pull guards away from the sirens and watch for Sarthiss.
 
 step The lower path through the guards
-  when level<50
+  when level<50.55
   when onquest 88809
   when !has 280608 x12
   zone Azshara
@@ -161,7 +161,7 @@ step The lower path through the guards
   tip Follow the wall east. Leave the northern steps for the return trip.
 
 step Myrmidons above the southern shore
-  when level<50
+  when level<50.55
   when onquest 88809
   when !has 280608 x12
   zone Azshara
@@ -170,7 +170,7 @@ step Myrmidons above the southern shore
   tip Take the slope east to the beach. Pull the myrmidons uphill away from the water.
 
 step The south end of the beach
-  when level<50
+  when level<50.55
   when onquest 88809
   when !has 280608 x12
   zone Azshara
@@ -180,28 +180,28 @@ step The south end of the beach
 
 step The first rocks along the beach
   when level>=49
-  when level<50
+  when level<50.55
   when onquest 88809,88821
   zone Azshara
   kill 247470 x5 @48.04,59.99 era
   tip Work around the rocks toward the narrow stretch of beach. Avoid the sirens on the terraces.
 
 step Burrowers on the rocky bank
-  when level<50
+  when level<50.55
   when onquest 88809,88821
   zone Azshara
   kill 247470 x6 @43.84,53.15 era
   tip Stay below the ruins. Work north along the edge of the slope.
 
 step The shallow inlet below the terraces
-  when level<50
+  when level<50.55
   when onquest 88809,88821
   zone Azshara
   kill 6196 x5 @45.47,54.03 era
   tip Take the myrmidons on the sheltered side. Loot the relics and follow the beach north.
 
 step Myrmidons by the waterline
-  when level<50
+  when level<50.55
   when onquest 88809
   when !has 280608 x12
   zone Azshara
@@ -210,21 +210,21 @@ step Myrmidons by the waterline
   tip Follow the beach toward the camp. Take a single myrmidon at a time.
 
 step The rocks below the upper path
-  when level<50
+  when level<50.55
   when onquest 88809,88821
   zone Azshara
   kill 247470 x7 @44.85,47.32 era
   tip Keep north past the rocks. Give any sirens on the slope room.
 
 step The curve above the beach
-  when level<50
+  when level<50.55
   when onquest 88809,88821
   zone Azshara
   kill 6196 x5 @46.69,44.09 era
   tip Pull south from the water. Cross east when you see the camp.
 
 step The north end of the beach
-  when level<50
+  when level<50.55
   when onquest 88809
   when !has 280608 x12
   zone Azshara
@@ -234,7 +234,7 @@ step The north end of the beach
 
 step The turn above the strand
   when level>=49
-  when level<50
+  when level<50.55
   when onquest 88809,88821
   zone Azshara
   kill 247470 x5 @46.32,44.88 era
@@ -248,7 +248,7 @@ step Saria above the Shattered Strand
   tip Take the job for the staff. You need Lady Sesspira’s key before you can open her hoard.
 
 step The ridge west of Saria
-  when level<50
+  when level<50.55
   when onquest 88809
   when !has 280608 x12
   zone Azshara
@@ -257,7 +257,7 @@ step The ridge west of Saria
   tip Look for the last relics above the shore. Stop at the edge of the ruins.
 
 step Serpent guards at the north entrance
-  when level<50
+  when level<50.55
   when onquest 88809
   when !has 280608 x12
   zone Azshara
@@ -267,7 +267,7 @@ step Serpent guards at the north entrance
 
 step The path to the northern wall
   when level>=49
-  when level<50
+  when level<50.55
   when onquest 88917,3449
   zone Azshara
   kill 6194 x4 @41.58,46.42 era
@@ -275,7 +275,7 @@ step The path to the northern wall
 
 step Screamers on the outer wall
   when level>=49
-  when level<50
+  when level<50.55
   when onquest 88917,3449
   zone Azshara
   kill 6193 x5 @36.59,46.16 era
@@ -283,7 +283,7 @@ step Screamers on the outer wall
 
 step The bend in the outer wall
   when level>=49
-  when level<50
+  when level<50.55
   when onquest 88917,3449
   zone Azshara
   kill 6190 x5 @37.49,45.80 era
@@ -297,7 +297,7 @@ step Before entering Eldarath
 
 step The top of the stairs
   when level>=50
-  when level<50.67
+  when level<51.22
   when onquest 3449,88809,88917
   zone Azshara
   kill 6195 x5 @39.91,47.18 era
@@ -313,7 +313,7 @@ step Jin’yael at the north wall
 
 step The western chambers
   when level>=50
-  when level<50.67
+  when level<51.22
   when onquest 3449,88809,88917
   zone Azshara
   kill 6194 x5 @40.80,49.16 era
@@ -338,7 +338,7 @@ step The Beth’Amara rubbing
 
 step Guards below the first two rubbings
   when level>=50
-  when level<50.62
+  when level<51.17
   when onquest 88917
   zone Azshara
   kill 6194 x5 @39.93,50.83 era
@@ -355,7 +355,7 @@ step The hoard in the ruins
 
 step The path below the hoard
   when level>=50
-  when level<50.67
+  when level<51.22
   when onquest 3449,88809,88917
   zone Azshara
   kill 6195 x4 @41.13,55.76 era
@@ -388,7 +388,7 @@ step Relics on the way out of the ruins
 
 step The slope back to Saria
   when level>=50
-  when level<50.67
+  when level<51.22
   when complete 88917
   zone Azshara
   kill 6196 x6 @43.69,50.93 era
@@ -402,7 +402,7 @@ step The staff for Saria
 
 step The first shrine on the beach
   when level>=50
-  when level<50.67
+  when level<51.22
   when onquest 88884
   zone Azshara
   kill 6196 x6 @49.36,43.68 era
@@ -418,7 +418,7 @@ step The tablet of creation
 
 step The stretch between shrines
   when level>=50
-  when level<50.67
+  when level<51.22
   when onquest 88884
   zone Azshara
   kill 247470 x5 @43.84,53.15 era
@@ -426,7 +426,7 @@ step The stretch between shrines
 
 step The shore at the second tablet
   when level>=50
-  when level<50.75
+  when level<51.3
   when onquest 88884
   zone Azshara
   kill 6196 x5 @47.34,57.17 era
@@ -441,14 +441,14 @@ step The tablet of manipulation
 
 step The third shrine
   when level>=50
-  when level<50.67
+  when level<51.22
   when onquest 88884
   zone Azshara
   kill 6196 x6 @48.73,57.02 era
   tip Take the myrmidons along the beach on the way to the last tablet.
 
 step The last bend before the southern tablet
-  when level<50.72
+  when level<51.27
   when onquest 88884
   when !complete 88884
   zone Azshara
@@ -465,7 +465,7 @@ step The tablet of power
 
 step The terrace by the last rune
   when level>=50
-  when level<50.67
+  when level<51.22
   when onquest 3449
   when !complete 3449
   zone Azshara
@@ -482,7 +482,7 @@ step Sael’hai above the beach
 
 step The return along the beach
   when level>=50
-  when level<50.8
+  when level<51.35
   when complete 88884
   zone Azshara
   kill 6195 x5 @48.71,62.71 era

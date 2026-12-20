@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/fire-plume-ridge
 title Fire Plume Ridge and the return to Ratchet
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 1
+version 2
 faction Alliance
 levels 52-54
 zone Un'Goro Crater
@@ -60,8 +60,16 @@ step The reading for Krakle
   when complete 974
   zone Un'Goro Crater
   turnin 974
+
+step Krakle’s lead for Winterspring
+  when turnedin 974
+  when !turnedin 4842
+  when !onquest 4842
+  when !turnedin 980
+  when !onquest 980
+  zone Un'Goro Crater
   accept 980
-  tip Take the Winterspring lead. Circle the south foot of the ridge to reach Ringo.
+  tip Circle the south foot of the ridge to reach Ringo.
 
 step Ringo inside the cave
   when level>=53

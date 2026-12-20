@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/thalassian-camp
 title Kim’jael and the Tower of Eldara
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 1
+version 2
 faction Alliance
 levels 51-53
 zone Burning Steppes
@@ -46,7 +46,7 @@ step The order for Razorgill if you left it
 
 step The western bank below the ridge
   when level>=51
-  when level<52.05
+  when level<52.55
   when onquest 89037
   zone Azshara
   kill 6190 x5 @25.60,54.93 era
@@ -54,7 +54,7 @@ step The western bank below the ridge
 
 step The bend by the naga
   when level>=51
-  when level<52.05
+  when level<52.55
   when onquest 89037
   zone Azshara
   kill 6193 x5 @29.76,52.96 era
@@ -62,7 +62,7 @@ step The bend by the naga
 
 step The path north of Eldarath
   when level>=51
-  when level<52.05
+  when level<52.55
   when onquest 89037
   zone Azshara
   kill 8762 x5 @37.01,40.76 era
@@ -74,7 +74,7 @@ step Ekkal north of the ruins
   when !onquest 86746
   zone Azshara
   accept 86746
-  tip Take the Legashi order. Leave any work that needs Timbermaw standing for another visit.
+  tip Take the Legashi order. Leave any work that needs Timbermaw standing for another visit. Watch for hidden rogues on the ridge. Take stray Legashi on the way to Kim’jael.
 
 step The ridge east of Kim’jael
   when level>=51
@@ -85,7 +85,6 @@ step The ridge east of Kim’jael
   kill 6200 x5 quest 86746.1 @57.69,21.60 live
   kill 6201 x5 quest 86746.2 @57.68,21.15 live
   kill 6202 x5 quest 86746.3 @57.71,21.00 live
-  tip Take any Legashi you pass on the way to the camp. Watch for hidden rogues. Leave the rest for the crest after the crates.
 
 step Kim’jael on the ridge
   when level>=51
@@ -93,7 +92,7 @@ step Kim’jael on the ridge
   when !onquest 3601
   zone Azshara
   accept 3601
-  tip Talk to Kim’jael before opening the crates. Arille’s wine and the four belongings come from the same camp.
+  tip Talk to Kim’jael before opening the crates. Arille’s wine and the four belongings come from the same camp. Check every crate around the tents for all four parts.
 
 step The bottles for Arille
   when onquest 96609
@@ -111,11 +110,10 @@ step The four missing pieces
   collect 10715 quest 3601.2 @56.40,28.40 era
   collect 10722 quest 3601.3 @57.00,28.40 era
   collect 10718 quest 3601.4 @57.90,29.10 era
-  tip Open crates around the tents. Check each for all four items.
 
 step The north tents of the Thalassian camp
   when level>=51
-  when level<52.05
+  when level<52.55
   when onquest 3601,96609
   zone Azshara
   kill 6199 x5 @55.93,26.17 era
@@ -143,7 +141,7 @@ step The second row of tents
 
 step The narrow gap between the tents
   when level>=51
-  when level<52.05
+  when level<52.55
   when onquest 3601,96609
   zone Azshara
   kill 6199 x5 @56.75,27.28 era
@@ -201,7 +199,7 @@ step Arcanists on the seaward side
 step The east path down to the shore
   label wine
   when level>=51
-  when level<52.05
+  when level<52.55
   when onquest 89037
   when !complete 89037
   zone Azshara
@@ -210,7 +208,7 @@ step The east path down to the shore
 
 step The shoreline before the peninsula
   when level>=51
-  when level<52.05
+  when level<52.55
   when onquest 89037
   when !complete 89037
   zone Azshara
@@ -219,7 +217,7 @@ step The shoreline before the peninsula
 
 step The western edge of the murloc camp
   when level>=51
-  when level<52.05
+  when level<52.55
   when onquest 89037
   when !complete 89037
   zone Azshara
@@ -228,7 +226,7 @@ step The western edge of the murloc camp
 
 step The strip of sand below the tower
   when level>=51
-  when level<52.05
+  when level<52.55
   when onquest 89037
   when !complete 89037
   zone Azshara
@@ -245,7 +243,7 @@ step Razorgill by the Tower of Eldara
 
 step The return along the water
   when level>=51
-  when level<52.05
+  when level<52.55
   when complete 89037
   zone Azshara
   kill 239966 x4 @87.12,32.94 era
@@ -253,7 +251,7 @@ step The return along the water
 
 step The western end of the strand
   when level>=51
-  when level<52.05
+  when level<52.55
   when complete 89037
   zone Azshara
   kill 239966 x4 @65.66,33.31 era
@@ -261,7 +259,7 @@ step The western end of the strand
 
 step The last tidecallers near the camp
   when level>=51
-  when level<52.05
+  when level<52.55
   when complete 89037
   zone Azshara
   kill 239966 x4 @56.95,36.73 era

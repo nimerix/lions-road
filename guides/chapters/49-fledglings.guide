@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/fledglings
 title The eastern pylon and the two flocks
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 1
+version 2
 faction Alliance
 levels 49-51
 zone Blasted Lands
@@ -167,7 +167,7 @@ step The southern end of the pools
   tip Follow the edge toward the first young diemetradons. Keep a clear path behind you if a devilsaur approaches.
 
 step The bank by the young herd
-  when level<49.97
+  when level<50.57
   when onquest 4503,3882,4287,4504
   zone Un'Goro Crater
   kill 6511 x4 @59.17,35.29 era
@@ -183,7 +183,7 @@ step Young diemetradons east of the pools
   tip Move east along the water. Leave the adult herd to the west alone.
 
 step The stream south of the crate
-  when level<49.65
+  when level<50.25
   when onquest 3882,4503
   zone Un'Goro Crater
   kill 6509 x4 @64.52,30.74 era
@@ -191,7 +191,7 @@ step The stream south of the crate
   tip Keep to the eastern bank. Pull plants away from the patrols and pick up crystals on the way.
 
 step Lashers above the camp
-  when level<49.97
+  when level<50.57
   when onquest 4503,3882,4287,4504
   zone Un'Goro Crater
   kill 6509 x4 @65.96,33.45 era
@@ -207,7 +207,7 @@ step The young herd below the eastern camp
   tip Check the water on both sides of the trail. Keep the bones and any webbed scales.
 
 step The east side of the abandoned camp
-  when level<49.97
+  when level<50.57
   when onquest 4503,3882,4287,4504
   zone Un'Goro Crater
   kill 6511 x5 @67.18,34.79 era
@@ -223,7 +223,7 @@ step Diemetradons at the fork
   tip Head east as the stream bends. Pull the lone young diemetradon away from the raptors. Let the stone guardians pass.
 
 step The approach to the eastern wall
-  when level<49.65
+  when level<50.25
   when onquest 4287,4503
   zone Un'Goro Crater
   kill 6511 x3 @72.98,40.98 era
@@ -256,7 +256,7 @@ step The second flock below the pylon
   tip Keep to the cliff as you go south. Stop at eight scales or after one pass. Return along the river.
 
 step The water below the ledges
-  when level<49.63
+  when level<50.23
   when onquest 4503
   when !has 11831 x8
   zone Un'Goro Crater
@@ -282,7 +282,7 @@ step The ledge on the way back north
   tip Check the two fledglings north of the camp. Leave the rest for the bigger flock on the next visit.
 
 step The way back toward the pits
-  when level<49.97
+  when level<50.57
   when onquest 4503,3882,4287,4504
   zone Un'Goro Crater
   kill 6511 x4 @67.01,26.17 era

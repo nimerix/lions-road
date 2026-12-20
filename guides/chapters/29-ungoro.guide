@@ -4,7 +4,7 @@ levels 48-50
 zone Tanaris
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 8
+version 9
 next lions-road/alliance/human-solo/outer-crater
 
 step The western Tanaris ramp
@@ -35,7 +35,7 @@ step Soil along the eastern circuit
 
 step The pools west of Torwa
   when level>=48
-  when level<49.78
+  when level<50.08
   when onquest 4290
   when !complete 4290
   zone Un'Goro Crater
@@ -45,7 +45,7 @@ step The pools west of Torwa
 
 step The shore of the small pond
   when level>=48
-  when level<49.78
+  when level<50.08
   when !turnedin 3845
   when !onquest 3845
   zone Un'Goro Crater
@@ -78,7 +78,7 @@ step The belongings inside
 
 step North from the wreck
   when level>=48
-  when level<49.78
+  when level<50.08
   when onquest 4290
   when !complete 4290
   zone Un'Goro Crater
@@ -87,7 +87,7 @@ step North from the wreck
   tip Keep to the pools on the right of the path. Pull runners back from the nests.
 
 step From the ferns to the ford
-  when level<49.09
+  when level<49.39
   when onquest 4290
   zone Un'Goro Crater
   kill 6506 x4 @64.47,63.96 era
@@ -95,7 +95,7 @@ step From the ferns to the ford
 
 step The approach to the carcass
   when level>=48
-  when level<49.78
+  when level<50.08
   when onquest 4290
   when !complete 4290
   zone Un'Goro Crater
@@ -104,7 +104,7 @@ step The approach to the carcass
   tip Follow the water east. Wait for a clear path to the carcass and keep out of range of the venomhide patrols.
 
 step East end of the shallows
-  when level<49.09
+  when level<49.39
   when onquest 4290
   zone Un'Goro Crater
   kill 6507 x4 @69.65,56.09 era
@@ -119,7 +119,7 @@ step The threshadon carcass
 
 step The southern bank of the river
   when level>=48
-  when level<49.78
+  when level<50.08
   when onquest 3764
   when !complete 3764
   when complete 4290
@@ -129,7 +129,7 @@ step The southern bank of the river
   tip Loot soil along the bank. Leave when you have twenty or the path back to Torwa is clear.
 
 step The ford below the carcass
-  when level<49.2
+  when level<49.5
   when complete 4290
   zone Un'Goro Crater
   kill 6505 x5 @67.03,62.91 era
@@ -150,7 +150,7 @@ step The scent at the nests
 
 step The nests west of the camp
   when level>=48
-  when level<49.78
+  when level<50.08
   when onquest 4291
   when !complete 4291
   zone Un'Goro Crater
@@ -159,7 +159,7 @@ step The nests west of the camp
   tip Pull the runners away from the eggs before you step close. Leave the large raptors by the cliff alone.
 
 step The southern approach to the nests
-  when level<49.12
+  when level<49.42
   when onquest 4291
   when !complete 4291
   zone Un'Goro Crater
@@ -198,7 +198,7 @@ step The route to the refuge
 
 step The hunters at the river bend
   when level>=48
-  when level<49.19
+  when level<49.49
   when turnedin 4291
   zone Un'Goro Crater
   kill 6507 x6 @66.37,51.76 era
@@ -206,7 +206,7 @@ step The hunters at the river bend
 
 step The northern end of the hunting grounds
   when level>=48
-  when level<49.19
+  when level<49.49
   when turnedin 4291
   zone Un'Goro Crater
   kill 6507 x4 @67.97,45.17 era
@@ -214,7 +214,7 @@ step The northern end of the hunting grounds
 
 step The ferns along the river
   when level>=48
-  when level<49.19
+  when level<49.49
   when turnedin 4291
   zone Un'Goro Crater
   kill 6509 x6 @69.02,34.59 era
@@ -222,7 +222,7 @@ step The ferns along the river
 
 step The eastern stream
   when level>=48
-  when level<49.19
+  when level<49.49
   when turnedin 4291
   zone Un'Goro Crater
   kill 6511 x5 @68.45,30.13 era
@@ -299,7 +299,7 @@ step The stream below the northern cliff
 
 step The young diemetradons by the crystal field
   when level>=48
-  when level<49.78
+  when level<50.08
   when onquest 4284
   when !complete 4284
   zone Un'Goro Crater
@@ -324,7 +324,7 @@ step The lashers and threshers
 
 step The last soil from the threshers
   when level>=48
-  when level<49.78
+  when level<50.08
   when onquest 3764
   when !complete 3764
   zone Un'Goro Crater
@@ -334,7 +334,7 @@ step The last soil from the threshers
 
 step The last crystals on the east bank
   when level>=48
-  when level<49.78
+  when level<50.08
   when onquest 4284
   when !complete 4284
   zone Un'Goro Crater

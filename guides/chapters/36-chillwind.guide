@@ -4,7 +4,7 @@ levels 56-58
 zone Western Plaguelands
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 6
+version 7
 next lions-road/alliance/human-solo/lights-hope
 
 step Gregor’s report for the Argent Dawn
@@ -28,7 +28,7 @@ step The beacon torch from Ashlam
   tip Mark the four towers from outside. Stay clear of Araj and the elite tower guards.
 
 step The western approach to Andorhal
-  when level<57.42
+  when level<58.22
   when onquest 5097
   zone Western Plaguelands
   kill 1787 x4 @38.69,70.07 era
@@ -42,7 +42,7 @@ step The southwest tower
   tip Stand at the doorway while the guard is clear. Use the torch and back out. Leave the center of town alone.
 
 step The road to Chromie’s inn
-  when level<57.42
+  when level<58.22
   when onquest 5097
   zone Western Plaguelands
   kill 1789 x4 @39.87,67.93 era
@@ -63,7 +63,7 @@ step Chromie’s temporal displacer
   tip Keep the displacer ready for the ruined silos northeast of the inn.
 
 step The back of the inn
-  when level<57.42
+  when level<58.22
   when onquest 5097
   zone Western Plaguelands
   kill 1795 x3 @40.68,66.43 era
@@ -77,7 +77,7 @@ step The tower east of the inn
   tip Use the doorway. Stay clear of the center courtyard and the elites.
 
 step The outer path north of the houses
-  when level<57.42
+  when level<58.22
   when onquest 5097
   zone Western Plaguelands
   kill 1789 x4 @42.68,67.08 era
@@ -99,7 +99,7 @@ step The ruined grain silos
   tip Use the displacer beside a silo. Clear each wave and recover before using it again. Stop as soon as the quest counter fills.
 
 step The north entrance to the town hall
-  when level<57.42
+  when level<58.22
   when onquest 5097
   zone Western Plaguelands
   kill 1794 x4 @44.12,68.28 era
@@ -113,7 +113,7 @@ step The real book in the town hall
   tip Look at the edges of the pages from the side. Choose a book with one solid page color. Leave the striped decoys alone or they will summon enemies.
 
 step The west road back to Chromie
-  when level<57.42
+  when level<58.22
   when onquest 5097
   zone Western Plaguelands
   kill 1787 x3 @41.12,69.22 era
@@ -144,7 +144,7 @@ step Chromie’s five watches
   turnin 4972
 
 step The outer road to the eastern tower
-  when level<57.42
+  when level<58.22
   when onquest 5097
   zone Western Plaguelands
   kill 1787 x3 @44.99,66.93 era
@@ -200,21 +200,21 @@ step The last skeletons on the lake road
   tip Take the last pieces on the road toward the lake. The turn-in waits until you return to Chillwind.
 
 step The east bank above the Writhing Haunt
-  when level<57.42
+  when level<58.22
   when onquest 5225
   zone Western Plaguelands
   kill 4472 x4 @62.12,60.59 era
   tip Follow the old lake road east of the last farm. Check both ways for the Fallen Hero before turning north.
 
 step The west wall at Gahrron’s Withering
-  when level<57.42
+  when level<58.22
   when onquest 5225
   zone Western Plaguelands
   kill 1802 x3 @60.68,58.28 era
   tip Pull the wraiths away from the cauldron. Leave the path open behind you.
 
 step The north corner of the farm
-  when level<57.42
+  when level<58.22
   when onquest 5225
   zone Western Plaguelands
   kill 1804 x3 @60.75,57.88 era
@@ -236,14 +236,14 @@ step The last cauldron
   tip Keep the bottle for the return flight. Follow the road north around the field, then take the fork toward the lumber camp.
 
 step Bears west of the cauldron
-  when level<57.68
+  when level<58.22
   when onquest 5226
   zone Western Plaguelands
   kill 1816 x4 @60.47,51.95 era
   tip Leave the diseased farm behind. Follow the open ground northwest.
 
 step The path toward the Scarlet camps
-  when level<57.68
+  when level<58.22
   when onquest 5226
   zone Western Plaguelands
   kill 1824 x4 @54.96,45.82 era
@@ -278,7 +278,7 @@ step The second medic by the road
   tip If you already have both medics, finish the other counts before returning north.
 
 step The road back to Kirsta
-  when level<57.68
+  when level<58.22
   when onquest 6004
   zone Western Plaguelands
   kill 1833 x3 @50.76,40.47 era
@@ -291,14 +291,14 @@ step Kirsta’s two targets
   accept 6023
 
 step The patrol on the east road
-  when level<57.68
+  when level<58.22
   when onquest 6023
   zone Western Plaguelands
   kill 4493 x3 @54.89,34.04 era
   tip Clear a retreat toward the hills. Stay south of the Hearthglen gate.
 
 step Spellbinders on the bend
-  when level<57.68
+  when level<58.22
   when onquest 6023
   zone Western Plaguelands
   kill 4494 x2 @55.40,34.34 era
@@ -311,14 +311,14 @@ step Radley and his hound
   tip Let the patrol pass and separate the nearby mage first. Expect Bloodshot to join Radley.
 
 step The lower approach to Durgen’s tower
-  when level<57.68
+  when level<58.22
   when onquest 6023
   zone Western Plaguelands
   kill 4493 x2 @54.50,24.12 era
   tip Clear the guards separately. Wait for Durgen to come down the tower.
 
 step The casters outside the tower
-  when level<57.68
+  when level<58.22
   when onquest 6023
   zone Western Plaguelands
   kill 4494 x2 @54.82,23.45 era

@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/lights-hope
 title The road to Light’s Hope
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 1
+version 2
 faction Alliance
 levels 57-58
 zone Western Plaguelands
@@ -13,14 +13,14 @@ step The bridge back to the Eastern Plaguelands
   enter "Eastern Plaguelands"
 
 step The road above the bend
-  when level<57.80
+  when level<58.52
   when onquest 5542
   zone Eastern Plaguelands
   kill 8600 x4 @15.23,59.75 live
   tip Head east along the southern road. Give the patrol and the dogs near the farm plenty of room.
 
 step The southern fence of Marris Stead
-  when level<57.80
+  when level<58.52
   when onquest 6185
   zone Eastern Plaguelands
   kill 8534 x3 @20.27,60.79 live
@@ -48,7 +48,7 @@ step Leave the blocked farm
   abandon 6185 -- Skip the report if the area is unsafe. There is no need to fight the Blightcaller.
 
 step The trail toward the central crossing
-  when level<57.80
+  when level<58.52
   when onquest 5542
   zone Eastern Plaguelands
   kill 8601 x4 @38.66,57.14 live
@@ -61,7 +61,7 @@ step The ordinary plaguehounds on the road
   tip Check the middle line in Tirion’s log. Take only the missing ordinary hounds on this stretch. Leave the frenzied ones for the lake.
 
 step The open ground east of the crossing
-  when level<57.80
+  when level<58.52
   when onquest 5542
   zone Eastern Plaguelands
   kill 8601 x4 @44.44,50.43 live
@@ -96,14 +96,14 @@ step Chromie’s letter for Carlin
   accept 5181
 
 step The eastern edge of Corin’s Crossing
-  when level<57.80
+  when level<58.52
   when onquest 5211
   zone Eastern Plaguelands
   kill 8525 x4 @53.32,61.84 live
   tip Return west from the chapel to the outer buildings. Pull the warders away from the ghouls.
 
 step The first ghouls south of the crossing
-  when level<57.80
+  when level<58.52
   when onquest 5211
   zone Eastern Plaguelands
   kill 8531 x5 @52.46,62.48 live
@@ -117,7 +117,7 @@ step The spirits on the lower road
   tip Take gibbering ghouls outside the houses and talk to each spirit before it fades. Move north to the next group if the road is empty.
 
 step The approach to the shattered sword
-  when level<57.80
+  when level<58.52
   when onquest 5181
   zone Eastern Plaguelands
   kill 8526 x4 @51.33,57.25 live
@@ -131,7 +131,7 @@ step The sword on the edge of the scar
   tip Approach from the east. Avoid the center of the scar and turn north for the lake.
 
 step The south shore of Blackwood Lake
-  when level<57.80
+  when level<58.52
   when onquest 5181
   zone Eastern Plaguelands
   kill 8601 x4 @43.44,45.06 live
@@ -158,7 +158,7 @@ step The frenzied hounds north of the lake
   tip Stay on the south side of the northern road. Finish the last five for Tirion. Leave the northern ruins and the trolls for later.
 
 step The road from the lake toward the chapel
-  when level<57.80
+  when level<58.52
   when complete 5542
   zone Eastern Plaguelands
   kill 8605 x4 @50.98,39.87 live

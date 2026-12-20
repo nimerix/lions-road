@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/dalsons-tears
 title Dalson’s Tears and the Writhing Haunt
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 1
+version 2
 faction Alliance
 levels 54-55
 zone Western Plaguelands
@@ -16,32 +16,39 @@ step The second cauldron bottle
   tip Take the west bank past Felstone Field. Stay outside Andorhal and turn east north of the city.
 
 step Southwest corner of Dalson’s Tears
-  when level<55.07
+  when level<55.84
   when onquest 5219
   zone Western Plaguelands
   kill 4475 x4 @46.07,56.31 era
   tip Watch for the Fallen Hero patrol. Keep the farm between you and Andorhal. Pull back down the slope.
 
 step The fence below the cauldron
-  when level<55.07
+  when level<55.84
   when onquest 5219
   zone Western Plaguelands
   kill 4475 x4 @47.10,52.48 era
   tip Follow the fence on the right up toward the barn.
 
 step The barn approach
-  when level<55.07
+  when level<55.84
   when onquest 5219
   zone Western Plaguelands
   kill 4474 x4 @46.29,49.97 era
   tip Clear the outside of the barn before going in.
 
 step The path from the barn to the cauldron
-  when level<55.07
+  when level<55.84
   when onquest 5219
   zone Western Plaguelands
   kill 1785 x4 @46.11,49.47 era
   tip Pull back from the fields. Give the skeletal terrors room if they fear you.
+
+step The side of the barn by the outhouse
+  when level<55.84
+  when onquest 5219
+  zone Western Plaguelands
+  kill 1785 x5 @47.11,50.51 era
+  tip Check dropped keys now. Keep the way out to the field clear while you pull the cauldron lord.
 
 step Malvinious at Dalson’s Tears
   when !complete 5219
@@ -79,11 +86,18 @@ step The upstairs cabinet
   turnin 5060 direct
 
 step The western fields on the way out
-  when level<55.07
+  when level<55.84
   when onquest 5220
   zone Western Plaguelands
   kill 4474 x3 @46.29,49.97 era
   tip Retrace the path west toward Felstone. Cross back to Chillwind south of the bridge.
+
+step The fence south of the outhouse
+  when level<55.84
+  when onquest 5220
+  zone Western Plaguelands
+  kill 4475 x5 @47.10,52.48 era
+  tip Loot the zombies for the outhouse key on your way out. Do not stay for a key.
 
 step The sample from Dalson’s Tears
   when onquest 5220
@@ -108,18 +122,25 @@ step Wolves by the farm
   kill 1817 x8 quest 4984.1 @51.09,64.35 era
 
 step The slope below the Writhing Haunt
-  when level<55.07
+  when level<55.84
   when onquest 5222
   zone Western Plaguelands
   kill 1793 x4 @54.28,64.80 era
   tip Take the lone ghouls along the wall first. Keep watch for the elite patrol.
 
 step The path beside the farmhouse
-  when level<55.07
+  when level<55.84
   when onquest 5222
   zone Western Plaguelands
   kill 1796 x3 @52.15,63.99 era
   tip Clear the ghouls outside the farm before moving toward the cauldron.
+
+step The gap beside the cauldron
+  when level<55.84
+  when onquest 5222
+  zone Western Plaguelands
+  kill 1793 x4 @54.28,64.80 era
+  tip Pull the ghouls back to the fence. Keep a clear line to the road before taking Razarch.
 
 step Razarch at the Writhing Haunt
   when level>=54
@@ -159,3 +180,24 @@ step The two hunts for Mulgris
   zone Western Plaguelands
   turnin 4985
   accept 4986
+
+step The woods north of the farm
+  when level<55.84
+  when onquest 5223
+  zone Western Plaguelands
+  kill 1824 x4 @60.44,54.11 era
+  tip Cross above the lake. Stay out of the field at Gahrron’s Withering for now.
+
+step The woods before the bridge
+  when level<55.84
+  when onquest 5223
+  zone Western Plaguelands
+  kill 1816 x4 @62.86,49.89 era
+  tip Take the road east toward the river. Watch the crossing for the patrol.
+
+step The eastern fork by the river
+  when level<55.84
+  when onquest 5223
+  zone Western Plaguelands
+  kill 1824 x4 @65.30,50.29 era
+  tip Stay on this bank until you reach the bridge.

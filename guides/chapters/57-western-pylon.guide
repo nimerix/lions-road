@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/western-pylon
 title The western pylon and the expedition camp
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 2
+version 3
 faction Alliance
 levels 52-54
 zone Un'Goro Crater
@@ -32,7 +32,7 @@ step Wing scales along the western cliffs
 
 step The north pool below camp
   when level>=52
-  when level<53.42
+  when level<54.12
   when onquest 4501,4288,3881
   zone Un'Goro Crater
   kill 6519 x4 @45.72,15.49 era
@@ -40,7 +40,7 @@ step The north pool below camp
 
 step The rocky bend west of the camp
   when level>=52
-  when level<53.42
+  when level<54.12
   when onquest 4501,4288,3881
   zone Un'Goro Crater
   kill 6518 x5 @42.90,22.20 era
@@ -64,7 +64,7 @@ step The northwest shelf
 
 step The path below the shelf
   when level>=52
-  when level<53.42
+  when level<54.12
   when onquest 4501,4288,3881
   zone Un'Goro Crater
   kill 6512 x5 @30.31,40.74 era
@@ -80,7 +80,7 @@ step The western pass toward the pylon
 
 step The shelf above the western pylon
   when level>=52
-  when level<52.82
+  when level<53.52
   when onquest 4501
   when !complete 4501
   zone Un'Goro Crater
@@ -104,7 +104,7 @@ step The pylon at the top of the ramp
 
 step The southern valley below the pylon
   when level>=52
-  when level<53.42
+  when level<54.12
   when onquest 4501,4288,3881
   zone Un'Goro Crater
   kill 6512 x5 @29.45,57.01 era
@@ -120,7 +120,7 @@ step The southern end of the cliffs
 
 step The low track above the equipment
   when level>=52
-  when level<53.42
+  when level<54.12
   when onquest 4501,4288,3881
   zone Un'Goro Crater
   kill 6512 x6 @36.50,68.17 era
@@ -165,7 +165,7 @@ step The scales from the southern herd
 
 step The plants beside the south fork
   when level>=52
-  when level<53.42
+  when level<54.12
   when onquest 3881,4288,4501
   zone Un'Goro Crater
   kill 6510 x6 @45.52,66.91 era
@@ -173,7 +173,7 @@ step The plants beside the south fork
 
 step The river below the western slope
   when level>=52
-  when level<53.42
+  when level<54.12
   when onquest 4501,4288,3881
   zone Un'Goro Crater
   kill 9163 x5 @46.34,62.72 era
@@ -181,7 +181,7 @@ step The river below the western slope
 
 step The side path to the hot springs
   when level>=52
-  when level<53.42
+  when level<54.12
   when onquest 4501,4288,3881
   zone Un'Goro Crater
   kill 6512 x5 @35.42,40.75 era
@@ -189,7 +189,7 @@ step The side path to the hot springs
 
 step The return to the pools
   when level>=52
-  when level<53.42
+  when level<54.12
   when onquest 4501,4288,3881
   zone Un'Goro Crater
   kill 6519 x5 @44.40,17.19 era

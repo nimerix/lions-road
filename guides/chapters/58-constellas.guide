@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/constellas
 title The ruins of Constellas and Jadefire Run
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 1
+version 2
 faction Alliance
 levels 52-54
 zone The Barrens
@@ -35,7 +35,7 @@ step Shards on the way to Constellas
 
 step The bears below the sanctuary
   when level>=52
-  when level<53
+  when level<53.7
   when onquest 4421
   zone Felwood
   kill 8956 x4 @48.47,86.40 era
@@ -43,7 +43,7 @@ step The bears below the sanctuary
 
 step The wolf trail west of the sanctuary
   when level>=52
-  when level<53
+  when level<53.7
   when onquest 4421
   zone Felwood
   kill 8959 x4 @47.89,81.58 era
@@ -51,7 +51,7 @@ step The wolf trail west of the sanctuary
 
 step The last bend before the ruins
   when level>=52
-  when level<53
+  when level<53.7
   when onquest 4421
   zone Felwood
   kill 8960 x5 @44.40,70.21 era
@@ -59,7 +59,7 @@ step The last bend before the ruins
 
 step The outer terrace above the road
   when level>=52
-  when level<53
+  when level<53.7
   when onquest 4421
   zone Felwood
   kill 7106 x3 @37.66,68.58 era
@@ -67,7 +67,7 @@ step The outer terrace above the road
 
 step The steps to the inner terrace
   when level>=52
-  when level<53
+  when level<53.7
   when onquest 4421
   zone Felwood
   kill 7109 x3 @33.38,66.72 era
@@ -75,7 +75,7 @@ step The steps to the inner terrace
 
 step The terrace beside Xavathras
   when level>=52
-  when level<53
+  when level<53.7
   when onquest 4421
   zone Felwood
   kill 7110 x3 @32.76,66.24 era
@@ -91,7 +91,7 @@ step Xavathras on the west side
 
 step Back along the edge of the ruins
   when level>=52
-  when level<53
+  when level<53.7
   when complete 4421
   zone Felwood
   kill 7110 x3 @37.13,67.29 era
@@ -99,7 +99,7 @@ step Back along the edge of the ruins
 
 step The slope down to the road
   when level>=52
-  when level<53
+  when level<53.7
   when complete 4421
   zone Felwood
   kill 8958 x5 @44.66,65.53 era
@@ -107,7 +107,7 @@ step The slope down to the road
 
 step Wolves along the return path
   when level>=52
-  when level<53
+  when level<53.7
   when complete 4421
   zone Felwood
   kill 8960 x4 @44.40,70.21 era
@@ -143,7 +143,7 @@ step The shards for Arathandris
 
 step Bears on the north road
   when level>=52
-  when level<53
+  when level<53.7
   when onquest 4906,5156
   zone Felwood
   kill 8958 x5 @42.94,62.91 era
@@ -151,7 +151,7 @@ step Bears on the north road
 
 step The road above the pools
   when level>=52
-  when level<53
+  when level<53.7
   when onquest 4906,5156
   zone Felwood
   kill 7099 x3 @38.59,49.39 era
@@ -176,7 +176,7 @@ step The water at the craters
 
 step North to the forest
   when level>=52
-  when level<53
+  when level<53.7
   when onquest 4906
   zone Felwood
   kill 7139 x4 @48.43,29.16 era
@@ -184,7 +184,7 @@ step North to the forest
 
 step The western tree line
   when level>=52
-  when level<53
+  when level<53.7
   when onquest 4906
   zone Felwood
   kill 7139 x4 @48.78,19.44 era
@@ -219,7 +219,7 @@ step The turn above the last basin
 
 step The north side of Irontree
   when level>=52
-  when level<53
+  when level<53.7
   when onquest 4906
   zone Felwood
   kill 8957 x5 @49.93,13.14 era
@@ -227,7 +227,7 @@ step The north side of Irontree
 
 step The wooded bend above Talonbranch
   when level>=52
-  when level<53
+  when level<53.7
   when onquest 8462,4906
   zone Felwood
   kill 7098 x4 @57.49,15.91 era
@@ -268,7 +268,7 @@ step The den watchers near the road
 
 step The east road to Talonbranch
   when level>=52
-  when level<53
+  when level<53.7
   when onquest 4906
   zone Felwood
   kill 8961 x5 @61.98,19.01 era

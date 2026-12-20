@@ -4,7 +4,7 @@ levels 54-56
 zone Western Plaguelands
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 8
+version 9
 next lions-road/alliance/human-solo/hyjal
 
 step Chillwind to the westbound ship
@@ -112,21 +112,21 @@ step Felnok’s order in Everlook
   tip Take the horn order west. Loot the small chimaeras along the way. Stop when the guide leaves the area even if you have fewer than eight horns.
 
 step The trees west of Everlook
-  when level<55.13
+  when level<55.98
   when onquest 5082
   zone Winterspring
   kill 7455 x3 @57.22,37.58 era
   tip Take the road toward Starfall and stay above Lake Kel’Theril.
 
 step The slope above the lake
-  when level<55.13
+  when level<55.98
   when onquest 5082
   zone Winterspring
   kill 7458 x3 @55.23,33.18 era
   tip Use the open slopes below Starfall. Avoid the matriarchs east of Everlook.
 
 step The road below Starfall
-  when level<55.13
+  when level<55.98
   when onquest 5082
   zone Winterspring
   kill 7455 x3 @50.88,33.96 era
@@ -160,14 +160,14 @@ step Chillwinds above the southern camp
   tip Keep moving along the trees. Loot the horns if they drop.
 
 step The edge of the southern Winterfall camp
-  when level<55.13
+  when level<55.98
   when onquest 5082
   zone Winterspring
   kill 7442 x4 @40.85,42.52 era
   tip Draw the pathfinders out to the road. Look for the den watchers behind them.
 
 step The hollow beside the southern den
-  when level<55.13
+  when level<55.98
   when onquest 5082
   zone Winterspring
   kill 7441 x3 @41.44,42.67 era
@@ -225,14 +225,14 @@ step The flask for Donova
   accept 5084
 
 step The low side of the western camp
-  when level<55.13
+  when level<55.98
   when onquest 5082
   zone Winterspring
   kill 7442 x4 @31.43,36.30 era
   tip Go north of Donova to the western den. Leave the bears uphill alone.
 
 step Totemics along the huts
-  when level<55.13
+  when level<55.98
   when onquest 5082
   zone Winterspring
   kill 7441 x4 @30.61,35.87 era
@@ -271,6 +271,16 @@ step A late flask for Donova
   turnin 5083
   accept 5084
 
+step The droplets if you already delivered the sample
+  when turnedin 5085
+  when !turnedin 5087
+  when !onquest 5087
+  when !turnedin 5086
+  when !onquest 5086
+  zone Winterspring
+  accept 5086
+  tip Keep this for the next visit to Felwood.
+
 step Donova’s crate order for later
   only Alliance
   when turnedin 5086
@@ -280,10 +290,9 @@ step Donova’s crate order for later
   accept 5087
   tip The runners travel as a group. Leave the crate until you see a safe pull at level 55 or higher.
 
-step The tunnel to Gorn One Eye
+step West through the tunnel to Gorn at the fork
   zone Felwood
   enter "Felwood"
-  tip Take the tunnel west of the winter camp. Stop at the junction before the southern exit.
 
 step A Winterfall totem for Kernda
   only Alliance
@@ -310,21 +319,21 @@ step Gorn’s order for Felpaw Village
   tip Follow the branch south toward Felwood. The chieftain is in the center of Felpaw Village.
 
 step The slope below the tunnel
-  when level<55.13
+  when level<55.98
   when onquest 87346,5084
   zone Felwood
   kill 7158 x4 @61.46,11.15 era
   tip Pull the shamans out to the path. Avoid the Winterfall patrol.
 
 step The huts near the cauldron
-  when level<55.13
+  when level<55.98
   when onquest 87346,5084
   zone Felwood
   kill 7156 x4 @62.08,7.12 era
   tip Take the den watchers from the edge of the village.
 
 step The approach to Bloodmaw
-  when level<55.13
+  when level<55.98
   when onquest 87346
   zone Felwood
   kill 7157 x4 @62.67,8.45 era
@@ -352,13 +361,12 @@ step The basher for Gorn
   when complete 87346
   zone Felwood
   turnin 87346
-  tip Leave the elite follow-up alone. Return to the fork inside Timbermaw Hold.
+  tip Leave the elite follow-up alone. Return to the fork inside Timbermaw Hold. Follow the north fork to Moonglade.
 
 step The north fork of Timbermaw Hold
   when onquest 6762
   zone Moonglade
   enter "Moonglade"
-  tip Take the north passage toward Moonglade and keep to the road.
 
 step The Alliance flight path in Moonglade
   when zone "Moonglade"
@@ -384,8 +392,7 @@ step The eastern passage without the Moonglade errand
   when zone "Felwood"
   zone Winterspring
   enter "Winterspring"
-  goto 27.96,34.56 "Winterspring exit" era
-  tip Follow the road east from the tunnel.
+  goto 27.96,34.56 "East fork to Winterspring" era
 
 step Any complete horn order for Felnok
   only Alliance

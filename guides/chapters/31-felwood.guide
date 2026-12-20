@@ -4,7 +4,7 @@ levels 50-51
 zone Azshara
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 8
+version 9
 next lions-road/alliance/human-solo/northern-pylon
 
 step The road west from Talrendis Point
@@ -61,14 +61,14 @@ step Collect samples on both sides of the road
   collect 277959 x10 quest 86577.2 npc 8960 @45.50,68.17 era
 
 step The north road past the wolves
-  when level<50.8
+  when level<51.4
   when onquest 5155
   zone Felwood
   kill 8959 x5 @47.36,77.04 era
   tip Take the wolves on the bend before the road turns north. Keep any missing organs for Kelek.
 
 step The turn toward the ruins
-  when level<50.8
+  when level<51.4
   when onquest 5155
   zone Felwood
   kill 8956 x5 @48.54,76.81 era
@@ -91,7 +91,7 @@ step Bears on the turn toward the ruins
   tip Turn west below the road. Keep the rest of the samples for the next crossing.
 
 step The crossing below the ruins
-  when level<50.85
+  when level<51.45
   when onquest 4421,5155
   zone Felwood
   kill 8960 x6 @44.40,70.21 era
@@ -135,14 +135,14 @@ step The two camps outside the moonwell
 
 step The sentries on the path back
   when complete 5155
-  when level<50.9
+  when level<51.5
   zone Felwood
   kill 7113 x5 @38.34,59.42 era
   tip Leave on the same side as the hounds. Take guards one at a time and ride back past the road.
 
 step The first bears on the way south
   when complete 5155
-  when level<50.9
+  when level<51.5
   zone Felwood
   kill 8958 x6 @42.94,62.91 era
   tip Turn south on the main road and check the bears for missing organs.
@@ -179,7 +179,7 @@ step Maulers by the path to the moonwell
 
 step The approach to the moonwell
   when level>=50
-  when level<50.95
+  when level<51.55
   when onquest 5157
   when !complete 5157
   zone Felwood
@@ -188,7 +188,7 @@ step The approach to the moonwell
 
 step The last tents by the water
   when level>=50
-  when level<50.95
+  when level<51.55
   when onquest 5157
   when !complete 5157
   zone Felwood
@@ -204,21 +204,21 @@ step Fill the canteen at the open moonwell
   tip Follow the same path to the moonwell. Clear only the guards in your way. Do not go into the cave.
 
 step The camp on the way out
-  when level<51
+  when level<51.6
   when complete 5157
   zone Felwood
   kill 7112 x4 @35.13,61.21 era
   tip Retrace your steps past the cultists. Do not take the tunnel.
 
 step The southeast track to the sanctuary
-  when level<51
+  when level<51.6
   when complete 5157
   zone Felwood
   kill 8960 x5 @44.40,70.21 era
   tip Keep left at the fork. Save any organs you find for Kelek.
 
 step The far end of the camp
-  when level<51
+  when level<51.6
   when complete 5157
   zone Felwood
   kill 7113 x5 @36.92,61.28 era

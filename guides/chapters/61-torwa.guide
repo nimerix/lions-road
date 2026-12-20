@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/torwa
 title Aquementas and Torwa’s final hunts
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 1
+version 2
 faction Alliance
 levels 54-55
 zone Ashenvale
@@ -53,7 +53,7 @@ step The totem for Linken
 
 step The northern path east from camp
   when level>=54
-  when level<54.63
+  when level<55.12
   when onquest 4301
   zone Un'Goro Crater
   kill 9166 x4 @50.40,10.40 era
@@ -61,7 +61,7 @@ step The northern path east from camp
 
 step The rise to Fungal Rock
   when level>=54
-  when level<54.63
+  when level<55.12
   when onquest 4301
   zone Un'Goro Crater
   kill 9166 x4 @56.40,12.40 era
@@ -69,7 +69,7 @@ step The rise to Fungal Rock
 
 step The outer group at Fungal Rock
   when level>=54
-  when level<54.63
+  when level<55.12
   when onquest 4301
   zone Un'Goro Crater
   kill 6514 x4 @63.32,16.82 era
@@ -77,7 +77,7 @@ step The outer group at Fungal Rock
 
 step The first bend inside the cave
   when level>=54
-  when level<54.63
+  when level<55.12
   when onquest 4301
   zone Un'Goro Crater
   kill 6513 x4 @64.13,16.30 era
@@ -85,7 +85,7 @@ step The first bend inside the cave
 
 step The bend below U’cha
   when level>=54
-  when level<54.63
+  when level<55.12
   when onquest 4301
   zone Un'Goro Crater
   kill 6516 x4 @65.65,14.68 era
@@ -93,7 +93,7 @@ step The bend below U’cha
 
 step The last room at Fungal Rock
   when level>=54
-  when level<54.63
+  when level<55.12
   when onquest 4301
   zone Un'Goro Crater
   kill 6513 x4 @67.37,15.13 era
@@ -110,7 +110,7 @@ step U’cha in the back chamber
 
 step The path back toward the entrance
   when level>=54
-  when level<54.63
+  when level<55.12
   when complete 4301
   zone Un'Goro Crater
   kill 6514 x4 @65.85,15.62 era
@@ -118,7 +118,7 @@ step The path back toward the entrance
 
 step The last bend before the open air
   when level>=54
-  when level<54.63
+  when level<55.12
   when complete 4301
   zone Un'Goro Crater
   kill 6516 x4 @64.87,16.75 era
@@ -126,11 +126,18 @@ step The last bend before the open air
 
 step The eastern shelf above the pylon
   when level>=54
-  when level<54.63
+  when level<55.12
   when onquest 4292
   zone Un'Goro Crater
   kill 9165 x3 @77.31,39.98 era
   tip Follow the east side of the crater. Avoid the large patrols in the center.
+
+step The approach to the flat stone
+  when level<55.12
+  when onquest 4292
+  zone Un'Goro Crater
+  kill 6507 x3 @69.56,49.71 era
+  tip Clear the slope west of the rock so you have room when Lar’korwi comes.
 
 step Open Torwa’s Pouch at the flat stone
   when has 11568
@@ -154,7 +161,7 @@ step The bait for Lar’korwi
 
 step The lower eastern cliffs
   when level>=54
-  when level<54.63
+  when level<55.12
   when complete 4292
   zone Un'Goro Crater
   kill 9165 x4 @77.98,58.73 era
@@ -162,7 +169,7 @@ step The lower eastern cliffs
 
 step The track above the river
   when level>=54
-  when level<54.63
+  when level<55.12
   when complete 4292
   zone Un'Goro Crater
   kill 6508 x3 @71.56,61.48 era
@@ -199,6 +206,7 @@ step The crystal scale at the bottom of the ramp
   turnin 87494
 
 step A journal from Fungal Rock or the eastern ridge
+  only Alliance
   when has 11116
   when !turnedin 3884
   when !onquest 3884
@@ -206,16 +214,65 @@ step A journal from Fungal Rock or the eastern ridge
   accept 3884 item 11116
   tip Only if it dropped on this visit.
 
+step The western track out of Torwa’s camp
+  when level<55.12
+  when turnedin 4301
+  zone Un'Goro Crater
+  kill 6506 x3 @66.77,71.13 era
+  tip Follow the river to the northwest, keeping away from the marsh to the south.
+
+step The crossing below the hot springs
+  when level<55.12
+  when turnedin 4301
+  zone Un'Goro Crater
+  kill 9163 x3 @56.42,65.09 era
+  tip Watch for the devilsaur patrol. Turn north on the east side of the volcano.
+
+step The low bank east of the volcano
+  when level<55.12
+  when turnedin 4301
+  zone Un'Goro Crater
+  kill 6510 x3 @57.45,54.52 era
+  tip Follow the bank north. Leave the elementals on the hillside.
+
+step The trail between the trees and the mountain
+  when level<55.12
+  when turnedin 4301
+  zone Un'Goro Crater
+  kill 9163 x2 @57.09,47.62 era
+  tip Keep the ridge on the left. Sidestep the patrol before crossing the open ground.
+
+step Above the eastern bend
+  when level<55.12
+  when turnedin 4301
+  zone Un'Goro Crater
+  kill 6510 x3 @59.65,41.48 era
+  tip Turn northwest on the far side of the ridge.
+
+step The fork toward the tar pits
+  when level<55.12
+  when turnedin 4301
+  zone Un'Goro Crater
+  kill 9163 x4 @52.77,31.83 era
+  tip Stay on the dry ground to the east of the pools.
+
 step The trail across the crater to the northwest pass
   zone Un'Goro Crater
-  goto 49.24,20.86 "North side of the tar pits" era
-  tip Cut northwest above the marsh and pass east of the volcano. Cross behind the north side of the tar pits. Watch for devilsaurs and leave the wasps alone.
+  goto 49.24,20.86 "Pass east of the volcano to the north rim" era
 
 step The journal at Marshal’s Refuge
+  only Alliance
   when onquest 3884
   zone Un'Goro Crater
   turnin 3884
   tip Only go into the refuge with the journal. Otherwise keep west below the cliffs.
+
+step The dry ground west of the tar pits
+  when level<55.12
+  when !onquest 3884
+  zone Un'Goro Crater
+  kill 6512 x3 @40.30,23.29 era
+  tip Follow the western edge toward the pass. Watch for the devilsaur crossing the path.
 
 step The pass above the northwest river
   zone Un'Goro Crater

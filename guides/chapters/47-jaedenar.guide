@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/jaedenar
 title Jadefire Run and the Timbermaw passage
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 1
+version 2
 faction Alliance
 levels 53-55
 zone Azshara
@@ -42,6 +42,7 @@ step The Legashi cauldron before the stronghold
   zone Azshara
   turnin 86804 "An Unlikely Source" object 506307 @57.70,21.02 map 1447 era
   accept 86925 "Toil and Trouble" object 506307 @57.70,21.02 map 1447 era
+  tip Check every Legashi satyr for the recipe.
 
 step Korsa at the stronghold
   when onquest 86791
@@ -62,7 +63,6 @@ step The firewater recipe along the way
   zone Azshara
   along until recipe
   collect 235645 quest 86925.1 @58.92,21.53 map 1447 live
-  tip Check every Legashi satyr. Save the recipe for the trip back.
 
 step The lower tents above Korsa
   when level>=53
@@ -199,7 +199,7 @@ step Talrendis Point to Talonbranch Glade
 
 step The track northwest of Talonbranch
   when level>=53
-  when level<54.2
+  when level<54.9
   when onquest 4906
   zone Felwood
   kill 8961 x4 @61.98,19.01 era
@@ -207,7 +207,7 @@ step The track northwest of Talonbranch
 
 step The bears above the road
   when level>=53
-  when level<54.2
+  when level<54.9
   when onquest 4906
   zone Felwood
   kill 8957 x4 @56.05,22.16 era
@@ -215,7 +215,7 @@ step The bears above the road
 
 step The path to Jadefire Run
   when level>=53
-  when level<54.2
+  when level<54.9
   when onquest 4906
   zone Felwood
   kill 7139 x5 @48.78,19.44 era
@@ -223,7 +223,7 @@ step The path to Jadefire Run
 
 step The ridge above the satyr camp
   when level>=53
-  when level<54.2
+  when level<54.9
   when onquest 4906
   zone Felwood
   kill 7107 x4 @42.68,17.98 era
@@ -231,7 +231,7 @@ step The ridge above the satyr camp
 
 step The center of the run
   when level>=53
-  when level<54.2
+  when level<54.9
   when onquest 4906
   zone Felwood
   kill 7108 x4 @42.14,18.67 era
@@ -239,7 +239,7 @@ step The center of the run
 
 step The slope above Xavaric
   when level>=53
-  when level<54.2
+  when level<54.9
   when onquest 4906
   zone Felwood
   kill 7111 x3 @39.39,21.00 era
@@ -295,7 +295,7 @@ step The last group beside the entrance
 
 step The trees east of the run
   when level>=53
-  when level<54.2
+  when level<54.9
   when onquest 4906
   zone Felwood
   kill 7139 x5 @48.78,19.44 era
@@ -303,7 +303,7 @@ step The trees east of the run
 
 step The lower edge of Irontree Woods
   when level>=53
-  when level<54.2
+  when level<54.9
   when onquest 4906
   zone Felwood
   kill 7139 x4 @48.51,29.84 era
@@ -330,7 +330,7 @@ step The water at the craters
 
 step The slope to Jaedenar
   when level>=53
-  when level<54.2
+  when level<54.9
   when onquest 4906
   zone Felwood
   kill 7099 x3 @38.59,49.39 era
@@ -338,7 +338,7 @@ step The slope to Jaedenar
 
 step The short path above the terraces
   when level>=53
-  when level<54.2
+  when level<54.9
   when onquest 4906
   zone Felwood
   kill 8958 x5 @42.94,62.91 era
@@ -356,7 +356,7 @@ step The edge of Constellas if you need felbind
 
 step The turn south above the road
   when level>=53
-  when level<54.2
+  when level<54.9
   when onquest 4906
   zone Felwood
   kill 8960 x5 @44.40,70.21 era
@@ -498,8 +498,7 @@ step The south road back to Astranaar
   when zone "Felwood"
   zone Felwood
   enter "Ashenvale"
-  goto 55.85,31.70 "West toward Astranaar" map 1440 era
-  tip Follow the road out to Ashenvale and turn west for Astranaar.
+  goto 55.85,31.70 "Turn west for Astranaar" map 1440 era
 
 step The northbound flight to Talonbranch
   when zone "Ashenvale"
@@ -515,7 +514,7 @@ step Direct flight from the village to Talonbranch
 
 step The north road to Felpaw Village
   when level>=53
-  when level<54.2
+  when level<54.9
   when onquest 8461,8462
   zone Felwood
   kill 8961 x4 @61.98,19.01 era
@@ -615,11 +614,10 @@ step Runecloth for Meilosh
   collect 14047 x30 anywhere
   turnin 6031
 
-step The Winterspring exit
+step Take the east fork to Winterspring
   when !zone "Winterspring"
   zone Winterspring
   enter "Winterspring"
-  tip Take the east passage at the fork. Keep to the tunnel until you see snow.
 
 step The message for Salfa
   when onquest 8465
