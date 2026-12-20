@@ -1,11 +1,11 @@
 guide lions-road/alliance/human-solo/steamwheedle
 title Theramore, Dragonmurk and Steamwheedle
-levels 41-42
+levels 40-42
 zone Stranglethorn Vale
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 8
-next lions-road/alliance/human-solo/riverglades
+version 9
+next lions-road/alliance/human-solo/shendralas
 
 step The Ratchet boat
   note "The ship crosses to Kalimdor."
@@ -29,11 +29,28 @@ step Ratchet flight master
   goto 63.12,37.11 "Flight master"
   fly "Theramore"
 
+step The legs for Morgan at the inn
+  when complete 1258
+  zone Dustwallow Marsh
+  turnin 1258
+
 step Theramore's harbor and barracks
   zone Dustwallow Marsh
   turnin 623
+
+step Captain Vimes and the deserters
+  when turnedin 1285
+  when !turnedin 1286
+  when !onquest 1286
+  zone Dustwallow Marsh
   accept 1286
+
+step Guard Jameson at the gates
+  when !turnedin 98233
+  when !onquest 98233
+  zone Dustwallow Marsh
   accept 98233
+  tip Check only the oozes already in your way. Skip the sword if you miss it.
 
 step Commander Samaul
   when onquest 1264
@@ -103,50 +120,111 @@ step Jaina at Theramore
   accept 1267
   turnin 1267
 
-step The corrosive oozes
+step The sword on the west road
   when onquest 98233
   zone Dustwallow Marsh
-  loop
-  goto 50.97,50.28 era
-  goto 44.93,54.90 era
+  along until westpath
   collect 280203 quest 98233.1 npc 4392
-  tip Look for Jameson's sword on Corrosive Swamp Oozes as you go west. Avoid Elder Daggermaws and Bubbling Swamp Oozes. Skip after one pass.
 
-step Balos and the deserters
-  turnin 1286
-  accept 1287
-  tip Defeat Balos if he challenges you, then speak to him when he yields.
+step The wreck near the southern road
+  when level>=39
+  when !complete 1187
+  when onquest 1187
+  zone Dustwallow Marsh
+  collect 5862 quest 1187.1 @54.07,56.49 era
+  tip Look for the booster in the wreck. Pass it by if The Rot or the bubbling oozes are at the wreck. Do not stop to hunt oozes.
+
+step Balos at the deserters' camp
+  when level>=38
+  when onquest 1286
+  zone Dustwallow Marsh
+  turnin 1286 @36.09,54.31 era
+  accept 1287 @36.09,54.31 era
+  tip Follow the main road west. If Balos challenges you, clear space, fight until he yields and speak to him again.
+
+step The fork to the dragon nests
+  label westpath
+  zone Dustwallow Marsh
+  note "Take the south trail to Drazzit. Leave the oozes behind even if you have not found the sword."
+  goto 41.01,75.73 "Drazzit Dripvalve" era
+
+step Drazzit’s whelp hunt
+  when level>=41
+  when !turnedin 98205
+  when !onquest 98205
+  zone Dustwallow Marsh
+  accept 98205
 
 step Drazzit and Gizzix
-  accept 98205
   accept 98215
   accept 98231
 
+step The eastern edge of the nests
+  when onquest 98215
+  when level<41
+  zone Dustwallow Marsh
+  collect 279934 x20 quest 98215.1 npc 4323 @44.80,78.40 era
+  tip Take scales from the hatchlings. Stay east of the den. Leave the remaining scales for the way out.
+
+step Drazzit if the first nests brought you to 41
+  when level>=41
+  when !turnedin 98205
+  when !onquest 98205
+  zone Dustwallow Marsh
+  accept 98205
+
 step Wyrmtail and scales among the nests
+  zone Dustwallow Marsh
   along until nests
-  collect 280092 x10 quest 98231.1 @43.57,73.29 era
-  collect 279934 x20 quest 98215.1 @41.79,75.36 era
+  collect 280092 x10 quest 98231.1 @42.99,73.96 era
+  collect 279934 x20 quest 98215.1 npc 4323 @44.80,78.40 era
 
-step Searing hatchlings and whelps east of camp
-  kill 4323 x8 quest 98205.1 @45.40,73.60 era
-  kill 4324 x8 quest 98205.2 @45.40,73.60 era
-  tip Hunt east from Drazzit. Loot the whelps for scales and gather Wyrmtail between pulls.
+step Searing hatchlings east of camp
+  when onquest 98205
+  zone Dustwallow Marsh
+  kill 4323 x8 quest 98205.1 @44.80,78.40 era
+  tip Start with the hatchlings. Watch for the older whelps and avoid the den.
 
-step Last Wyrmtail and scales on the way back
+step Searing whelps west of camp
+  when level>=41
+  when onquest 98205
+  zone Dustwallow Marsh
+  kill 4324 x8 quest 98205.2 @41.40,73.80 era
+  tip Fight at the edge of the nests. Leave the dragons at the den alone.
+
+step The scales and Wyrmtail on the way out
   label nests
-  collect 280092 x10 quest 98231.1 @43.57,73.29 era
-  collect 279934 x20 quest 98215.1 @41.79,75.36 era
+  zone Dustwallow Marsh
+  collect 280092 x10 quest 98231.1 @42.99,73.96 era
+  collect 279934 x20 quest 98215.1 npc 4323 @44.80,78.40 era
+  tip Check the ground for shed scales. Skip any missing drops once you reach the tents.
 
-step Drazzit and Gizzix
+step The nests for Drazzit
+  when complete 98205
+  zone Dustwallow Marsh
   turnin 98205
+
+step The scales for Drazzit
+  when complete 98215
+  zone Dustwallow Marsh
   turnin 98215
+
+step The Wyrmtail for Gizzix
+  when complete 98231
+  zone Dustwallow Marsh
   turnin 98231
 
 step Jameson's sword
   when complete 98233
   turnin 98233
 
+step Leave the sword behind if you need the slot
+  when onquest 98233
+  when !complete 98233
+  abandon 98233 -- Skip to keep it for a later visit. Do not wait for more oozes.
+
 step Captain Vimes
+  when onquest 1287
   turnin 1287
 
 step Theramore flight master
@@ -161,12 +239,144 @@ step Gadgetzan
   accept 1707
   accept 95144
 
-step Water pouches at the northern wells
-  kill 5618 x10 quest 1690.1
-  kill 5616 x10 quest 1690.2
-  collect 8483 x5 quest 1707.1
-  tip Loot pouches as you work east through the wells. Continue to the port and turn in both quests when you fly back to Gadgetzan after the Hinterlands.
-  tip Keep any Mageweave Cloth from the bandits. With 20 pieces you can start Wound Dressings on your next visit to Farholde Keep.
+step The raceway on the way out of Gadgetzan
+  when onquest 1112,1117,1119,1137,1183,1186,1187,1188,1190,1194,2769
+  zone Tanaris
+  goto 50.68,24.29 "Thousand Needles pass" era
+  enter "Thousand Needles"
 
-step Steamwheedle Port
-  turnin 2872
+step Wizzle at Mirage Raceway
+  when onquest 2769
+  zone Thousand Needles
+  turnin 2769
+
+step Dizzywig's parts for Kravel
+  when onquest 1112
+  zone Thousand Needles
+  turnin 1112
+  accept 1114
+  turnin 1114
+  accept 1115
+
+step Kravel beside the track
+  when onquest 1117
+  zone Thousand Needles
+  turnin 1117
+  accept 1118
+
+step Indurium for Fizzle
+  when onquest 1137
+  zone Thousand Needles
+  turnin 1137
+
+step Baron Revilgaz's sponsorship
+  when onquest 1183
+  zone Thousand Needles
+  turnin 1183
+  accept 1186
+
+step Razzeric on the far side of the stands
+  when onquest 1186
+  zone Thousand Needles
+  turnin 1186
+  accept 1187
+
+step Pozzik's request
+  when turnedin 1137
+  when !turnedin 1190
+  when !onquest 1190
+  zone Thousand Needles
+  accept 1190
+
+step The distraction at the stands
+  when onquest 1190
+  zone Thousand Needles
+  goto 79.81,77.03 "Zamek by the racetrack" era
+  note "Ask Zamek for a distraction. Go to the hut while Rizzle is outside."
+
+step Rizzle's unguarded plans
+  when onquest 1190
+  zone Thousand Needles
+  turnin 1190
+  accept 1194
+  tip Use the plans in the hut while Rizzle is away. Ask Zamek again if he returns.
+
+step The sample for Pozzik
+  when onquest 1194
+  zone Thousand Needles
+  turnin 1194
+
+step The booster from the marsh
+  when complete 1187
+  zone Thousand Needles
+  turnin 1187
+
+step The delivery for Shreev
+  when turnedin 1187
+  when !turnedin 1189
+  when !onquest 1189
+  when !turnedin 1188
+  when !onquest 1188
+  zone Thousand Needles
+  accept 1188
+
+step The southern pass back to Gadgetzan
+  zone Thousand Needles
+  goto 74.24,93.62 "Tanaris pass" era
+  enter "Tanaris"
+
+step Shreev back in Gadgetzan
+  when onquest 1188
+  zone Tanaris
+  turnin 1188
+
+step The reply for Razzeric
+  when turnedin 1188
+  when !turnedin 1189
+  when !onquest 1189
+  zone Tanaris
+  accept 1189
+  tip Keep the reply for the next trip through the flats.
+
+step The north wells east of Gadgetzan
+  when onquest 1707
+  zone Tanaris
+  along until pouches
+  collect 8483 x5 quest 1707.1 npc 5616 @59.96,23.42 era
+
+step Bandits and thieves at the first two wells
+  when onquest 1690
+  zone Tanaris
+  kill 5618 x10 quest 1690.1 @60.79,24.20 era
+  kill 5616 x10 quest 1690.2 @59.96,23.42 era
+  tip Stay north of the south camp. Take pouches as you clear the wells. Save 20 Mageweave Cloth for Brother Lowley.
+
+step The last pouches by the road
+  label pouches
+  when onquest 1707
+  zone Tanaris
+  collect 8483 x5 quest 1707.1 npc 5616 @59.96,23.42 era
+  tip Hand in what you have in town. No need to wait for more thieves.
+
+step The road to Gadgetzan
+  when level>=40.88
+  when level<40.93
+  when complete 1690
+  zone Tanaris
+  level 40.93 grind 5616
+  tip Work back toward town through the thieves at the northern wells. Skip the south camp and stop at the wall.
+
+step The water for Spigot
+  when complete 1707
+  zone Tanaris
+  turnin 1707
+
+step The first wells for Bilgewhizzle
+  when complete 1690
+  zone Tanaris
+  turnin 1690
+
+step Before Desolace
+  when level<41
+  level 41
+  tip Check the two well reports and any raceway deliveries before taking the flight west.

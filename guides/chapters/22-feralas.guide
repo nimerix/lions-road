@@ -1,11 +1,65 @@
 guide lions-road/alliance/human-solo/feralas
-title Feathermoon and the western shore
-levels 45-46
+title Thalanaar and Feathermoon
+levels 42-44
 zone Tanaris
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 7
-next lions-road/alliance/human-solo/shendralas
+version 8
+next lions-road/alliance/human-solo/lost-rigger
+
+step Jhordy at the east gate
+  when level<43
+  when !turnedin 97536
+  when !onquest 97536
+  zone Tanaris
+  accept 97536
+
+step Out of Gadgetzan with the crate
+  when onquest 97536
+  zone Tanaris
+  along until refuse
+  use 278194 quest 97536.1 @58.08,25.81 live -- Use the crate five times in open sand. Move away from each load.
+
+step Rocs below the northern wells
+  when onquest 1452
+  when onquest 97536
+  zone Tanaris
+  along until refuse
+  collect 6257 x3 quest 1452.1 npc 5428 @56.09,25.38 era
+
+step From the wells back to town
+  when onquest 97536
+  when level>=42.89
+  when level<42.91
+  zone Tanaris
+  level 42.91 grind 5425
+  tip Use the crate as you ride past the scorpids. Check rocs for gizzards if you have Rhapsody’s order. Stop at the first well.
+
+step Sand between the east gate and the wells
+  when onquest 97536
+  when level<42.89
+  zone Tanaris
+  kill 5422 x5 @55.80,26.99 era
+  kill 5425 x7 @57.16,25.56 era
+  tip Use the crate as you ride past the scorpids. Check rocs for gizzards if you have Rhapsody’s order. Stop at the first well.
+
+step The last load before returning to town
+  when onquest 97536
+  label refuse
+  zone Tanaris
+  use 278194 quest 97536.1 @58.08,25.81 live -- Discard the last loads on the way west. Stay clear of other people's refuse.
+
+step Back at the east gate with the empty crate
+  when complete 97536
+  zone Tanaris
+  turnin 97536
+
+step Curgle’s crate for the village
+  when level>=42
+  when !turnedin 3022
+  when !onquest 3022
+  zone Tanaris
+  accept 3022
 
 step From Tanaris into Thousand Needles
   goto 50.68,24.29 "Road to the Shimmering Flats"
@@ -19,34 +73,180 @@ step Kravel at the raceway
   zone Thousand Needles
   turnin 1117
 
+step Shreev’s reply for Razzeric
+  when onquest 1189
+  zone Thousand Needles
+  turnin 1189
+
+step The mixture for Kravel
+  when onquest 1119
+  zone Thousand Needles
+  turnin 1119
+
+step The gnomes at the next pit
+  when turnedin 1119
+  when !turnedin 1121
+  when !onquest 1121
+  when !turnedin 1122
+  when !onquest 1122
+  when !turnedin 1120
+  when !onquest 1120
+  zone Thousand Needles
+  accept 1120
+  tip Take the gnome delivery or hand over the goblin order if you already have it. You only need one.
+
+step The stout for the gnomes
+  when onquest 1120
+  zone Thousand Needles
+  turnin 1120
+
+step The stout for the goblins
+  when onquest 1121
+  zone Thousand Needles
+  turnin 1121
+
+step Kravel on the way out
+  when turnedin 1120
+  when !turnedin 1122
+  when !onquest 1122
+  zone Thousand Needles
+  accept 1122
+
+step Kravel after the goblin order
+  when turnedin 1121
+  when !turnedin 1122
+  when !onquest 1122
+  zone Thousand Needles
+  accept 1122
+
+step The sponsorship for Pozzik
+  when onquest 1183
+  zone Thousand Needles
+  turnin 1183
+  accept 1186
+
+step Razzeric by the stands
+  when onquest 1186
+  zone Thousand Needles
+  turnin 1186
+  accept 1187
+  tip Keep the booster request for your next trip to Theramore.
+
 step Scouts at the border
   zone Feralas
   goto 89.10,41.14 "Western road from Thousand Needles"
   getfp "Thalanaar"
   tip From Gadgetzan, cross the Shimmering Flats and follow the canyon west to Feralas.
 
-step Grimtotem camp
+step North of Camp Mojache
+  zone Feralas
+  goto 76.88,40.85 "Leave the road before the Horde camp" era
+  goto 74.38,40.12 "Stay north of the guards" era
+  goto 72.31,40.00 "Cross west above the camp" era
+  note "Turn north before the Horde camp and follow the slope west. Stay uphill until you are past the last guard. Do not take the road through the camp."
+
+step Ironfur bears on the way to the pen
+  when onquest 1452
+  zone Feralas
+  along until kindal
+  collect 6258 x3 quest 1452.2 npc 5268 @70.39,42.71 era
+
+step Livers on the path to Kindal
+  when level>=43.07
+  when level<43.09
+  zone Feralas
+  level 43.09 grind 5268
+  tip Loot bears as you ride west along the slope. Do not double back for livers. Leave any remaining bears when you reach the path to Kindal.
+
+step Bears along the slope above the Horde camp
+  when level<43.07
+  zone Feralas
+  kill 5268 x12 @70.39,42.71 era
+  tip Loot bears as you ride west along the slope. Do not double back for livers. Leave any remaining bears when you reach the path to Kindal.
+
+step Kindal above the Grimtotem camp
+  when level>=42
+  when !turnedin 2969
+  when !onquest 2969
+  zone Feralas
   accept 2969
+  tip Take the path up the hill to the two night elves. Thin out guards near the cage before you use the key.
 
-step The sprite darter pen
-  use 12301 quest 2969.1 @67.27,46.67 -- Unlock the pen and protect the darters.
+step Before you open the cage
+  when onquest 2969
+  when level<43.12
+  zone Feralas
+  kill 7725 x4 @67.08,47.20 era
+  kill 7726 x3 @67.27,46.67 era
+  tip Clear the guards around the pen first. Leave the key until the exit is clear. If the path is already open, free the darters now.
 
-step Kindal and Jer'kai
+step The pen at the edge of the camp
+  label kindal
+  when level>=42
+  when onquest 2969
+  zone Feralas
+  use 12301 quest 2969.1 @67.27,46.67 era -- Open the pen and protect the escaping sprite darters.
+  tip Stand between the pen and the first group of guards. Skip the rescue if the camp is packed.
+
+step Kindal after the escape
+  when complete 2969
+  zone Feralas
   turnin 2969
+
+step Jer'kai and the Grimtotem guards
+  when turnedin 2969
+  when level>=42
+  when !turnedin 2970
+  when !onquest 2970
+  zone Feralas
   accept 2970
 
-step Grimtotem camp
-  kill 7726 x12 quest 2970.1
-  kill 7725 x10 quest 2970.2
-  kill 7727 x6 quest 2970.3
+step Raiders by the pen and shamans up the slope
+  when level>=42
+  when onquest 2970
+  zone Feralas
+  kill 7725 x10 quest 2970.2 @67.08,47.20 era
+  kill 7726 x12 quest 2970.1 @69.57,38.76 era
+  kill 7727 x6 quest 2970.3 @68.96,40.14 era
+  tip Sweep north from the pen. Take the casters first and pull the raiders out of the tents. Stop before the road back to the Horde camp.
 
-step Jer'kai Moonweaver
+step Jer'kai with the camp report
+  when complete 2970
+  zone Feralas
   turnin 2970
 
-step The Feathermoon ferry
-  note "The island stronghold is across the strait."
-  goto 43.13,42.76 "Feathermoon ferry"
-  tip On the way west, use the bramble on each dead Rogue Vale Screecher and speak to its spirit. Finish any missing spirits on the way back to the docks.
+step Jer'kai's report for Tyrande
+  when turnedin 2970
+  when !turnedin 2972
+  when !onquest 2972
+  zone Feralas
+  accept 2972
+
+step The road west through the trees
+  when onquest 1452
+  zone Feralas
+  along until ferry
+  collect 6259 x3 quest 1452.3 npc 5260 @57.86,55.52 era
+  collect 6258 x3 quest 1452.2 npc 5268 @58.01,55.80 era
+
+step The downhill path to the ferry
+  when level>=43.25
+  when level<43.27
+  zone Feralas
+  level 43.27 grind 5260
+  tip Follow the road west through the apes. Check for livers if you have the order. Stay out of the hills. Leave when you reach Feral Scar Vale.
+
+step Apes between the ogre trail and the ferry
+  when level<43.25
+  zone Feralas
+  kill 5260 x12 @57.86,55.52 era
+  tip Follow the road west through the apes. Check for livers if you have the order. Stay out of the hills. Leave when you reach Feral Scar Vale.
+
+step The crossing to Feathermoon
+  label ferry
+  zone Feralas
+  goto 43.13,42.76 "Feathermoon ferry" era
+  note "Follow the west road past Feral Scar Vale. Stay inland to avoid the sea elementals. Board the ferry at the dock. Save any livers along the way, then move on."
 
 step Feathermoon Stronghold
   getfp "Feathermoon"
@@ -55,6 +255,13 @@ step Feathermoon Stronghold
 step The cask from Powderfuse
   when onquest 95219
   turnin 95219
+
+step Troyas and the history of Feralas
+  when level>=42
+  when !turnedin 2939
+  when !onquest 2939
+  zone Feralas
+  accept 2939
 
 step Shandris Feathermoon
   accept 2866
@@ -69,103 +276,212 @@ step Shandris and Latronicus
   turnin 3130
   accept 2869
 
-step Hatecrest ruins
-  collect 9247 x10 quest 2869.1
+step Scales along the edge of the island
+  when level>=41
+  when onquest 2869
+  zone Feralas
+  along until gazebo
+  collect 9247 x10 quest 2869.1 npc 5335 @27.64,53.70 era
 
-step Latronicus Moonspear
+step The outer wall of the ruins
+  when level>=41
+  when level<43.45
+  when !complete 2869
+  when onquest 2869
+  zone Feralas
+  kill 5335 x4 @27.64,53.70 era
+  kill 5331 x4 @26.78,54.22 era
+  tip Bring the screamers back toward the shallows. Work down the outside of the wall. Stop when the tenth scale drops.
+
+step Scales around the ruined gazebo
+  label gazebo
+  when level>=41
+  when onquest 2869
+  zone Feralas
+  collect 9247 x10 quest 2869.1 npc 5332 @27.30,54.94 era
+  tip Take the wave riders and screamers on the shoreline. Leave the deep water alone. Turn back at the end of the ruins even if a few scales are missing.
+
+step The scales for Latronicus
+  when complete 2869
+  zone Feralas
   turnin 2869
-  accept 2870
 
-step Lord Shalzaru's cave
-  collect 9248 quest 2870.1
-  tip The cave lies on the Isle of Dread, south of the stronghold.
-
-step The relic at the stronghold
-  turnin 2870
-  accept 4124
-  accept 2871
-  turnin 2871
-
-step Courier records
+step The ogres of the High Wilderness
+  when level>=42
+  when !turnedin 2982
+  when !onquest 2982
+  zone Feralas
   accept 2982
-  turnin 4124
-  accept 4125
 
-step Mainland shore
-  note "The ferry returns to the Forgotten Coast."
-  goto 31.01,39.51 "Mainland ferry"
+step The ferry for Feral Scar Vale
+  zone Feralas
+  note "The ferry returns to the Forgotten Coast. Stay on the road inland and leave the giants and the courier’s boat for later."
+  goto 31.01,39.51 "Mainland ferry" era
 
-step Zorbin at the mainland dock
-  accept 7721
-  accept 7003
+step Yetis outside the cave
+  when level>=42
+  when onquest 2821
+  zone Feralas
+  collect 8973 x10 quest 2821.1 npc 5292 @55.55,56.47 era
+  tip Hunt the yetis in the open at the mouth of the vale. Avoid the enraged ones farther west. Leave if the cave starts to refill.
 
-step Cores and residue on the way to the rowboat
-  along until shore
-  collect 18958 x10 quest 7721.1 @44.97,46.29 era
-  collect 18956 x15 quest 7003.1 @44.34,46.61 era
+step The road out of Feral Scar Vale
+  when level>=43.32
+  when level<43.35
+  when complete 2821
+  when onquest 2982
+  zone Feralas
+  level 43.35 grind 5292
+  tip Turn east for the ogres and clear the last stretch of the valley as you leave. Do not go inside the cave.
 
-step The courier's rowboat
-  use 18904 quest 7003.1 @44.34,46.61 era optional -- Shrink each giant from range before attacking it.
-  turnin 4125
-  accept 4127
-  tip Follow the shore south. Loot Sea Elementals and Sea Sprays for cores and zapped giants for residue.
+step The route from the hides to the ogres
+  when level<43.32
+  when complete 2821
+  when onquest 2982
+  zone Feralas
+  kill 5292 x7 @55.55,56.47 era
+  tip Turn east for the ogres and clear the last stretch of the valley as you leave. Do not go inside the cave.
 
-step Last cores and residue on the way north
-  label shore
-  collect 18958 x10 quest 7721.1 @45.33,63.58
-  use 18904 quest 7003.1 @46.78,57.88 era -- Shrink each giant before combat.
-  collect 18956 x15 quest 7003.1 @46.78,57.88 era
-  tip Turn east for Feral Scar Vale. Hand in both quests on the way to the ferry.
+step The first two groups of ogres
+  when level>=42
+  when onquest 2982
+  zone Feralas
+  kill 5232 x8 quest 2982.3 @61.38,54.97 era
+  kill 5240 x8 quest 2982.1 @61.10,56.51 era
+  tip Start on the northern edge. Pull the brutes out first and break line of sight to bring the warlocks away from the huts. Leave the shamans until 43.
 
-step Feral Scar Vale on the way to the High Wilderness
-  collect 8973 x10 quest 2821.1 @55.48,55.07 era
+step Through the apes toward the ferry
+  when level>=42.84
+  when level<42.89
+  zone Feralas
+  level 42.89 grind 5260
+  tip Use the lower path back toward the ferry. Leave when the path meets the road.
 
-step High Wilderness ogres
-  kill 5240 x8 quest 2982.1
-  kill 5236 x8 quest 2982.2
-  kill 5232 x8 quest 2982.3
-  tip Save up to 15 Silk Cloth from the ogres for the outhouse in Searing Gorge. Move on after the last kill, even if you're short.
-
-step Last screecher spirits on the way to Zorbin
-  when onquest 3520
-  skipto zorbin when complete 3520
-  kill 5308 "Rogue Vale Screecher" @46.55,47.61 era
-  use 10699 @46.55,47.61 map 1444 era -- Use the bramble on a fresh corpse.
-  talk 8612 quest 3520.1 @46.55,47.61 era -- Speak with each spirit until three count.
-
-step Zorbin before the ferry
-  label zorbin
-  turnin 7721
-  turnin 7003
+step Shamans south of the ruins
+  when level>=43
+  when onquest 2982
+  zone Feralas
+  kill 5236 x8 quest 2982.2 @60.03,66.38 era
+  tip Pull single shamans away from the ruins. Leave the ogres on the southern ridge alone.
 
 step Return ferry from the Forgotten Coast
   note "The next stop is Feathermoon Stronghold."
   goto 43.13,42.76 "Feathermoon ferry" era r 25
 
-step Feathermoon quartermasters
+step The hides for Pratt
+  when complete 2821
+  zone Feralas
   turnin 2821
-  accept 7733
+
+step The ogre report at the stronghold
+  when complete 2982
+  zone Feralas
   turnin 2982
-  turnin 4127
-  accept 4129
-  turnin 4129
-  accept 4130
-  turnin 4130
-  accept 4131
 
-step Mainland ferry for Rockbiter
-  note "The trail to Rockbiter runs north from the mainland shore."
-  goto 31.01,39.51 "Forgotten Coast ferry" era r 25
+step The direct flight to Rut’theran
+  when taxi "Rut'theran Village"
+  zone Feralas
+  goto 30.26,43.32 "Feathermoon flight master" era
+  fly "Rut'theran Village"
 
-step Rockbiter
-  accept 2844
+step Auberdine for the north pier
+  when !taxi "Rut'theran Village"
+  zone Feralas
+  goto 30.26,43.32 "Feathermoon flight master" era
+  fly "Auberdine"
 
-step Shay Leafrunner
-  turnin 2844
-  accept 2845
-  collect 9189 quest 2845.1
+step The north pier at Auberdine
+  when !taxi "Rut'theran Village"
+  zone Darkshore
+  goto 33.31,39.82 "Rut’theran Village ship" era
+  note "This ship crosses to Teldrassil."
+  enter "Teldrassil"
 
-step Bring Shay back to Rockbiter
-  use 9189 optional -- Ring Shay's bell when she wanders away.
-  complete 2845 @42.33,21.85
-  turnin 2845
+step The flight path at the landing
+  zone Teldrassil
+  getfp "Rut'theran Village"
+
+step Curgle's crate for Erelas
+  when onquest 3022
+  zone Teldrassil
+  turnin 3022
+
+step Feathers for Erelas
+  when level>=42
+  when !turnedin 3661
+  when !onquest 3661
+  zone Teldrassil
+  accept 3661
+  tip This is a ground pickup on the next trip to the Hinterlands. Keep the request with Daryn’s camera.
+
+step Daryn in the village
+  when onquest 2939
+  zone Teldrassil
+  turnin 2939
+
+step The history beside Daryn
+  when turnedin 2939
+  when !turnedin 2940
+  when !onquest 2940
+  zone Teldrassil
+  accept 2940
+
+step The book for Daryn
+  when onquest 2940
+  zone Teldrassil
+  turnin 2940
+  accept 2941
+
+step The portal above the pier
+  when onquest 2972
+  zone Teldrassil
+  goto 55.87,89.34 "Portal to Darnassus above the landing" era
+  enter "Darnassus"
+
+step The report for Tyrande
+  when onquest 2972
+  zone Darnassus
+  turnin 2972
+
+step The village portal behind the bank
+  when zone "Darnassus"
+  zone Darnassus
+  goto 29.13,41.21 "Portal behind the bank to Rut’theran Village" era
+  enter "Teldrassil"
+
+step The hearth back to Ratchet
+  when bound "Ratchet"
+  when has 6948
+  when !cooldown item 6948
+  zone Teldrassil
+  hearth "Ratchet"
+
+step The return flight to Gadgetzan
+  when !zone "The Barrens"
+  zone Teldrassil
+  goto 58.40,93.93 "Rut'theran Village flight master" era
+  fly "Gadgetzan"
+
+step The flight from Ratchet to Gadgetzan
+  when zone "The Barrens"
+  zone The Barrens
+  goto 63.12,37.11 "Ratchet flight master" era
+  fly "Gadgetzan"
+
+step The letter for Curgle
+  when onquest 2941
+  zone Tanaris
+  turnin 2941
+
+step The camera for the Hinterlands
+  when turnedin 2941
+  when !turnedin 2944
+  when !onquest 2944
+  zone Tanaris
+  accept 2944
+  tip Keep the camera. You will use it on the next trip to the coast of the Hinterlands.
+
+step Before the southern wells
+  when level<43
+  level 43
+  tip Turn in the hides, the reports from the Grimtotem camp and the letter from Daryn before leaving for the southern wells.

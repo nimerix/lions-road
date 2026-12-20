@@ -1,91 +1,1055 @@
 guide lions-road/alliance/human-solo/lost-rigger
-title Lost Rigger Cove
-levels 44-45
+title Lost Rigger Cove and the Eastsea ships
+levels 43-45
 zone Tanaris
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 4
-next lions-road/alliance/human-solo/feralas
+version 5
+next lions-road/alliance/human-solo/woodpaw
+
+step The northern wells if this is your first visit
+  when !turnedin 1691
+  when !onquest 1691
+  when !turnedin 1690
+  when !onquest 1690
+  zone Tanaris
+  accept 1690
+
+step Empty waterskins for Spigot
+  when onquest 1690
+  when !turnedin 1707
+  when !onquest 1707
+  zone Tanaris
+  accept 1707
+
+step The north wells east of Gadgetzan
+  when onquest 1707
+  zone Tanaris
+  along until pouches
+  collect 8483 x5 quest 1707.1 npc 5616 @59.96,23.42 era
+
+step Bandits and thieves at the first two wells
+  when onquest 1690
+  zone Tanaris
+  kill 5618 x10 quest 1690.1 @60.79,24.20 era
+  kill 5616 x10 quest 1690.2 @59.96,23.42 era
+  tip Stay north of the south camp. Take pouches as you clear the wells. Save 20 Mageweave Cloth for Brother Lowley.
+
+step The last pouches by the road
+  label pouches
+  when onquest 1707
+  zone Tanaris
+  collect 8483 x5 quest 1707.1 npc 5616 @59.96,23.42 era
+  tip Hand in what you have in town. No need to wait for more thieves.
+
+step The water for Spigot
+  when complete 1707
+  zone Tanaris
+  turnin 1707
+
+step The first wells for Bilgewhizzle
+  when complete 1690
+  zone Tanaris
+  turnin 1690
+
+step The southern wells for Bilgewhizzle
+  when turnedin 1690
+  when !turnedin 1691
+  when !onquest 1691
+  zone Tanaris
+  accept 1691
+
+step Fire rocs on the way to the thieves
+  when onquest 1452
+  when onquest 1691
+  zone Tanaris
+  along until field
+  collect 6257 x3 quest 1452.1 npc 5428 @56.09,25.38 era
+
+step The east edge of Waterspring Field
+  label field
+  when onquest 1691
+  zone Tanaris
+  kill 5617 x10 quest 1691.3 @61.99,35.10 era
+  kill 5623 x6 quest 1691.2 @60.09,37.41 era
+  kill 5615 x8 quest 1691.1 @61.66,38.23 era
+  tip Check rocs on the way. Start on the northeast edge with shadow mages. Keep 20 mageweave for Farholde. Watch for stealthed assassins and pull the rogues away from the tents. Let the caliph and both guards pass. Go north to the port when you're done.
+
+step The road out of Waterspring Field
+  when level>=43.61
+  when level<43.64
+  when complete 1691
+  when !has 4338 x20
+  zone Tanaris
+  level 43.64 grind 5615
+  tip Work north through the rogues for cloth. Keep east of the caliph and ride for the port when the road opens.
+
+step Mageweave by the northern tents
+  when level<43.61
+  when complete 1691
+  when !has 4338 x20
+  zone Tanaris
+  kill 5615 x8 @61.66,38.23 era
+  tip Work north through the rogues for cloth. Keep east of the caliph and ride for the port when the road opens.
+
+step Stoley at Steamwheedle Port
+  when onquest 2872
+  zone Tanaris
+  turnin 2872
 
 step Friz's shipment
   when onquest 95296
+  zone Tanaris
   turnin 95296
+
+step The wharfmaster's receipt
+  when turnedin 95296
+  when !turnedin 95383
+  when !onquest 95383
+  zone Tanaris
   accept 95383
+
+step Tazzik at the wharf
+  when onquest 95383
+  zone Tanaris
   turnin 95383
+
+step A message for Fizbuz
+  when turnedin 95383
+  when !turnedin 95312
+  when !onquest 95312
+  zone Tanaris
   accept 95312
 
-step Steamwheedle Port
+step Stoley's missing cargo
+  when turnedin 2872
+  when !turnedin 2873
+  when !onquest 2873
+  zone Tanaris
   accept 2873
-  accept 97530
-  accept 8366
-  accept 2781
-  accept 2875 object 142122
-  accept 3520
-  accept 8365
 
-# Keep the 3.0.1 pickup order here so a save at Friz's shipment
-# does not reopen at the Wastewander camps. The port stop above covers it.
-step Any missed pickups at Steamwheedle Port
+step The ogres' bangle for later
+  when !turnedin 97530
+  when !onquest 97530
+  zone Tanaris
+  accept 97530
+
+step The Southsea pirates
+  when !turnedin 8366
+  when !onquest 8366
+  zone Tanaris
+  accept 8366
+
+step The poster by the port
   when !turnedin 2875
   when !onquest 2875
-  accept 2781
-  accept 2873
-  accept 97530
-  accept 8366
-  accept 8365
-  accept 3520
+  zone Tanaris
   accept 2875 object 142122
 
-step Rogues and assassins on the road to the cove
-  along until camps
-  kill 5615 x8 quest 1691.1 @65.15,37.01 era
-  kill 5623 x6 quest 1691.2 @65.21,37.89 era
+step The bramble for Feralas
+  when !turnedin 3520
+  when !onquest 3520
+  zone Tanaris
+  accept 3520
 
-step Shadow mages by the cove road
-  along until camps
-  kill 5617 x10 quest 1691.3 @65.44,36.95 era
+step Hats only while clearing the cove
+  when onquest 8366
+  when !turnedin 8365
+  when !onquest 8365
+  zone Tanaris
+  accept 8365
+  tip Take hats from the pirates on your list. Leave as soon as you have the cargo and the kills, even if you have no hats.
 
 step Hats throughout Lost Rigger Cove
   when onquest 8365
+  zone Tanaris
   along until hats
-  collect 20519 x20
+  collect 20519 x20 quest 8365.1 optional
 
-step Lost Rigger Cove
-  kill 7855 x10 quest 8366.1
-  kill 7856 x10 quest 8366.2
-  kill 7857 x10 quest 8366.3
-  kill 7858 x10 quest 8366.4
-  collect 9244 quest 2873.1
-  collect 9246 quest 2875.1
-  tip The four pirate types also drop hats. Stoley's cargo is upstairs in the compound.
+step The tunnel into Lost Rigger Cove
+  when onquest 8366
+  zone Tanaris
+  kill 7856 x10 quest 8366.2 @71.49,46.60 era
+  kill 7855 x10 quest 8366.1 @72.95,46.18 era
+  tip Stay outside the buildings to start. Pull freebooters and pirates back toward the tunnel. Give Kregg Keelhaul room if he is up.
 
-step Last hats before leaving the cove
+step The courtyard below Stoley’s cargo
+  when level>=43.71
+  when level<43.74
+  when onquest 2873
+  when onquest 8366
+  zone Tanaris
+  level 43.74 grind 7855
+  tip Take the courtyard pirates below the stairs before going up. Check any footlockers for the ship schedule. Do not go after hats.
+
+step The last stairs to the upper floor
+  when level<43.71
+  when onquest 2873
+  when onquest 8366
+  zone Tanaris
+  kill 7855 x8 @72.95,46.18 era
+  tip Take the courtyard pirates below the stairs before going up. Check any footlockers for the ship schedule. Do not go after hats.
+
+step Stoley's shipment upstairs
+  when onquest 2873
+  zone Tanaris
+  collect 9244 quest 2873.1 @72.22,46.77 live
+  tip Go upstairs in the compound. Clear the landing before you take the shipment.
+
+step Andre Firebeard outside the buildings
+  when onquest 2875
+  zone Tanaris
+  collect 9246 quest 2875.1 npc 7883 @73.37,47.14 era
+  tip Separate the guards first. Skip Andre if you cannot pull him alone.
+
+step The docks beyond the compound
+  when onquest 8366
+  zone Tanaris
+  kill 7857 x10 quest 8366.3 @74.12,47.22 era
+  kill 7858 x10 quest 8366.4 @75.28,45.69 era
+  tip Clear the docks from west to east. Go back through the tunnel when the four counts are done.
+
+step Back to the port
+  when onquest 2873,2875,8365,8366
   label hats
-  collect 20519 x20 quest 8365.1
+  zone Tanaris
+  goto 67.06,23.89 "Security Chief Bilgewhizzle" era
 
-step Deliver the cargo and hats
+step The shipment for Stoley
+  when complete 2873
+  zone Tanaris
   turnin 2873
+
+step Cargo for MacKinley
+  when turnedin 2873
+  when !turnedin 2874
+  when !onquest 2874
+  zone Tanaris
+  accept 2874
+
+step The schedule from a footlocker
+  when has 9250
+  when !turnedin 2876
+  when !onquest 2876
+  zone Tanaris
+  accept 2876 item 9250
+  tip Only open footlockers you already have. Leave the cove when the pirate counts are done.
+
+step The schedule for the security chief
+  when onquest 2876
+  zone Tanaris
+  turnin 2876
+
+step The head for Bilgewhizzle
+  when complete 2875
+  zone Tanaris
   turnin 2875
+
+step The pirate report
+  when complete 8366
+  zone Tanaris
   turnin 8366
+
+step Hats for Haughty if you have all twenty
+  when complete 8365
+  zone Tanaris
   turnin 8365
 
-step Caliph Scorpidsting at Waterspring Field
-  collect 8723 quest 2781.1
-  tip Kill Wastewanders as you approach. The caliph walks with two guards. Pull them away from the camp.
+step Leave the rest of the hats
+  when onquest 8365
+  when !complete 8365
+  abandon 8365 -- No extra pirate kills. Skip this step if you want to keep the quest.
 
-step The last Wastewanders on the way back to Gadgetzan
-  label camps
-  kill 5615 x8 quest 1691.1 @61.66,38.23 era
-  kill 5623 x6 quest 1691.2 @60.09,37.41 era
-  kill 5617 x10 quest 1691.3 @58.93,35.85 era
+step If Andre was guarded
+  when onquest 2875
+  when !complete 2875
+  abandon 2875 -- Skip to keep the bounty. Don't wait on the guards.
 
-step Gadgetzan
-  turnin 1691
-  turnin 2781
+step Orders for the eastern dock
+  skipto wharf when onquest 1122,2874,95327,95295,94893,95975,95325,95326
+  skipto wells when turnedin 95165
+  skipto wells when !turnedin 95119
+  zone Tanaris
   vendor nearest
 
-step Fizbuz on the way out of Gadgetzan
+step Steamwheedle's eastern dock
+  label wharf
+  note "The Powderfuse ship crosses to the Eastern Kingdoms."
+  goto 68.58,22.99 "Boat to Powderfuse Port"
+
+step The Powderfuse landing
+  zone Riverglades
+  goto 80.60,54.61 "Arrive from Steamwheedle" live
+  enter "Powderfuse Port"
+
+step Ruzzgot’s report for Friz
+  when onquest 95327
+  zone Riverglades
+  turnin 95327
+
+step The package for Bentcoin
+  when level>=43
+  when turnedin 95288
+  when !turnedin 95293
+  when !onquest 95293
+  zone Riverglades
+  accept 95293
+
+step The wharfmaster and the gun crews
+  when level>=43
+  when turnedin 95119
+  when !turnedin 95122
+  when !onquest 95122
+  zone Riverglades
+  accept 95122
+
+step Kegs for the wharfmaster
+  when level>=43
+  when turnedin 95119
+  when !turnedin 95123
+  when !onquest 95123
+  zone Riverglades
+  accept 95123
+
+step The Eastsea gun crews
+  when level>=43
+  when onquest 95122,95123
+  zone Riverglades
+  kill 257915 x8 quest 95122.1 @78.73,33.14 live
+  kill 257916 x8 quest 95122.2 @78.74,33.17 live
+  collect 268346 x5 quest 95123.1 @78.64,33.03 live
+  tip Stay on the west side of the guns and take the kegs as you clear each camp. Return to the wharf for the charges before boarding.
+
+step The approach to the southern pier
+  when level>=43.94
+  when level<43.97
+  when onquest 95123
+  when complete 95122
+  when !has 4338 x20
+  zone Riverglades
+  level 43.97 grind 257916
+  tip Follow the tents toward the powder kegs. Take mageweave from the bombardiers on the way to the pier.
+
+step The powder tents along the shore
+  when level<43.94
+  when onquest 95123
+  when complete 95122
+  when !has 4338 x20
+  zone Riverglades
+  kill 257916 x8 @78.74,33.17 live
+  tip Follow the tents toward the powder kegs. Take mageweave from the bombardiers on the way to the pier.
+
+step The gun crews for Whizzbuzz
+  when level>=43
+  when complete 95122
+  zone Riverglades
+  turnin 95122
+
+step The kegs for Whizzbuzz
+  when level>=43
+  when complete 95123
+  zone Riverglades
+  turnin 95123
+
+step The charges from Whizzbuzz
+  when level>=43
+  when turnedin 95123
+  when !turnedin 95165
+  when !onquest 95165
+  zone Riverglades
+  accept 95165
+
+step Lamora and the loot
+  when level>=43
+  when turnedin 95123
+  when !turnedin 95124
+  when !onquest 95124
+  zone Riverglades
+  accept 95124
+
+step The approach to the charges
+  when level>=43
+  when level>=44.13
+  when level<44.15
+  when onquest 95165
+  zone Riverglades
+  level 44.15 grind 257915
+  tip Pull the raiders from the gangplank before boarding. Stay off any deck with Gul’gash.
+
+step The gangplank of the southern ship
+  when level>=43
+  when level<44.13
+  when onquest 95165
+  zone Riverglades
+  kill 257915 x9 @91.38,39.94 live
+  tip Pull the raiders from the gangplank before boarding. Stay off any deck with Gul’gash.
+
+step The southern Eastsea ship
+  when level>=43
+  when onquest 95293,95165
+  zone Riverglades
+  turnin 95293
+  accept 95294
+  use 268505 quest 95165.3 @90.91,39.46 live -- Plant the southern charge.
+  tip Board at the southern ship. Stay clear of Gul'gash. If the deck is crowded, leave the ships and take the reports back to town.
+
+step The admiral's ship
+  when level>=43
+  when onquest 95124,95165
+  zone Riverglades
+  kill 257861 quest 95124.1 @90.60,29.20 live
+  collect 268506 quest 95124.2 @90.54,29.20 live
+  use 268505 quest 95165.2 @90.58,29.54 live -- Plant the middle charge.
+  tip Skip the deck if Gul'gash is there or the admiral won't separate from the crew.
+
+step The northern Eastsea ship
+  when level>=43
+  when onquest 95165
+  zone Riverglades
+  use 268505 quest 95165.1 @88.36,25.80 live -- Plant the northern charge.
+
+step The charges for Whizzbuzz
+  when level>=43
+  when complete 95165
+  zone Riverglades
+  turnin 95165
+
+step Lamora for Whizzbuzz
+  when level>=43
+  when complete 95124
+  zone Riverglades
+  turnin 95124
+
+step The bargain for Friz
+  when level>=43
+  when onquest 95294
+  zone Riverglades
+  turnin 95294
+
+step The delivery for Tanaris
+  when level>=43
+  when turnedin 95294
+  when !turnedin 95296
+  when !onquest 95296
+  zone Riverglades
+  accept 95296
+
+step The delivery for Booty Bay
+  when level>=43
+  when turnedin 95294
+  when !turnedin 95295
+  when !onquest 95295
+  zone Riverglades
+  accept 95295
+
+step Wildflowers between the inn and the keep
+  when onquest 95975
+  zone Riverglades
+  collect 271823 x20 quest 95975.1 @67.52,58.61 map 2548 live
+  tip Look for flowers by the road and on the bank around Terral’s Watch. Head southwest as you gather. Stop at the keep even if you are short.
+
+step Flowers for Tessa
+  when complete 95975
+  zone Riverglades
+  turnin 95975
+
+step Cloth from the two pirate camps
+  zone Riverglades
+  when turnedin 94877
+  when has 4338 x20
+  accept 96081
+
+step Wound dressings
+  zone Riverglades
+  when onquest 96081
+  collect 4338 x20 anywhere
+  turnin 96081
+
+step Doctor's orderly
+  zone Riverglades
+  when turnedin 96081
+  accept 96082
+
+step The infirmary
+  zone Riverglades
+  when onquest 96082
+  use 272126 quest 96082.1 @65.47,79.22 live -- Bandage three wounded soldiers.
+  turnin 96082
+  accept 96083
+
+step Sister Rowland at the chapel
+  zone Riverglades
+  when onquest 96083
+  turnin 96083
+  accept 96084
+
+step Freshwater sample
+  zone Riverglades
+  when onquest 96084
+  use 281229 quest 96084.1 @61.97,56.24 live -- Fill the phial on the bank.
+
+step The sample for Sister Rowland
+  when complete 96084
+  zone Riverglades
+  turnin 96084
+
+step The field marshal if you returned the log
+  when turnedin 94885
+  when level>=43
+  when !turnedin 94887
+  when !onquest 94887
+  zone Riverglades
+  accept 94887
+
+step Ashe's soulstone
+  when turnedin 94881
+  when level>=43
+  when !turnedin 94907
+  when !onquest 94907
+  zone Riverglades
+  accept 94907
+  tip Skip the conduit if Kargra is present. The mine and patrols do not need it.
+
+step The ridge west of the conduit
+  when level>=43
+  when level<44.34
+  when onquest 94907
+  zone Riverglades
+  kill 256797 x6 @25.18,45.40 live
+  tip Keep west of the camp. Bring the corrupters out of the way before using the soulstone. Leave elite guards alone.
+
+step The twilight conduit
+  when level>=43
+  when onquest 94907
+  zone Riverglades
+  use 268646 quest 94907.1 @26.61,47.77 live -- Summon the thrall and use the soulstone on it.
+  tip Skip if Kargra the Blind or an enforcer is near the conduit. Leave the elite patrols alone.
+
+step Marshal Ryan inside the camp
+  when onquest 94887
+  when level>=43
+  zone Riverglades
+  talk 257250 quest 94887 @26.21,40.77 live
+  turnin 94887
+  accept 94892
+  tip Check the path between the scouts. Leave the marshal if the enforcers are close.
+
+step Ashe after the conduit
+  when complete 94907
+  zone Riverglades
+  turnin 94907
+
+step The crest for Demar
+  when onquest 94892
+  zone Riverglades
+  turnin 94892
+  accept 94893
+
+step Stormwind for Abigail
+  when onquest 94893
+  zone Riverglades
+  goto 60.59,81.57 "Farholde Keep flight master" live
+  fly "Stormwind"
+
+step The letter for Abigail
+  when onquest 94893
+  zone Stormwind City
+  turnin 94893
+
+step The flight south for the cargo
+  skipto bay when onquest 1122,2874,95295,95325,95326,95322
+  skipto keep when zone "Stormwind City"
+  skipto finalport when !onquest 1122,2874,95295,95325,95326,95322
+  zone Riverglades
+  vendor nearest
+
+step The flight to Booty Bay
+  label bay
+  fly "Booty Bay"
+
+step MacKinley's cargo
+  when onquest 2874
+  zone Stranglethorn Vale
+  turnin 2874
+
+step The report for Crank
+  when onquest 1122
+  zone Stranglethorn Vale
+  turnin 1122
+
+step Notes for Dudd
+  when has 213127
+  when !turnedin 95384
+  when !onquest 95384
+  zone Stranglethorn Vale
+  accept 95384 item 213127
+
+step The notes in the inn
+  when onquest 95384
+  zone Stranglethorn Vale
+  turnin 95384
+
+step The scroll for Dudd
+  when has 217161
+  when !turnedin 95385
+  when !onquest 95385
+  zone Stranglethorn Vale
+  accept 95385 item 217161
+
+step Dudd at the inn
+  when onquest 95385
+  zone Stranglethorn Vale
+  turnin 95385
+
+step News of the race for Krazek
+  when onquest 1115
+  zone Stranglethorn Vale
+  turnin 1115
+
+step The recipe for Crank
+  when onquest 1118
+  zone Stranglethorn Vale
+  turnin 1118
+
+step Caravaneer Ruzzgot on the road out
+  when onquest 95295
+  zone Stranglethorn Vale
+  turnin 95295
+
+step The missing trunk
+  when turnedin 95295
+  when !turnedin 95322
+  when !onquest 95322
+  zone Stranglethorn Vale
+  accept 95322
+
+step The trunk in the Bloodsail camp
+  when onquest 95322
+  zone Stranglethorn Vale
+  interact 639870 quest 95322.1 @29.85,71.00 era
+  tip Look among the tents as you leave town. Skip the trunk if the pirates are packed together.
+
+step The trunk for Ruzzgot
+  when complete 95322
+  zone Stranglethorn Vale
+  turnin 95322
+
+step The trail to the Venture Co. ledger
+  when turnedin 95322
+  when !turnedin 95325
+  when !onquest 95325
+  zone Stranglethorn Vale
+  accept 95325
+
+step North to the Venture Co. ledger
+  when turnedin 95322
+  when !turnedin 95325
+  when !onquest 95325
+  zone Stranglethorn Vale
+  accept 95325
+
+step Tusks on the way to the ledger
+  when turnedin 189
+  when onquest 95325
+  when level<44.55
+  when !turnedin 209
+  when !onquest 209
+  zone Stranglethorn Vale
+  accept 209
+  tip Take this only for the ride north to the ledger. You will not need all eighteen.
+
+step Tusks among the eastern ruins
+  when onquest 209
+  zone Stranglethorn Vale
+  along until ledgerroad
+  collect 1524 x18 quest 209.1 npc 667 @42.18,35.79 era
+
+step The trail north through the ruins
+  when onquest 209
+  when onquest 95325
+  zone Stranglethorn Vale
+  kill 667 x6 @42.18,35.79 era
+  kill 696 x6 @42.30,36.11 era
+  kill 780 x6 @42.73,35.19 era
+  tip Pull the mystics first. Ride north to the lake when you reach the far side. Do not wait for the tusks.
+
+step Leave the eastern ruins for the lake
+  when onquest 95325
+  label ledgerroad
+  zone Stranglethorn Vale
+  goto 42.77,18.54 "Venture Co. Ledger" era
+
+step The ledger above the lake
+  when onquest 95325
+  zone Stranglethorn Vale
+  turnin 95325
+
+step The shipment beside the ledger
+  when turnedin 95325
+  when !turnedin 95326
+  when !onquest 95326
+  zone Stranglethorn Vale
+  accept 95326
+
+step The agents outside the camp
+  when onquest 95326
+  zone Stranglethorn Vale
+  collect 268810 quest 95326.1 npc 260429 @43.36,20.43 era
+  tip Ride south toward the ruins when you have the shipment. Leave the lumber camp if the agents are gone.
+
+step Ruzzgot on the road into Booty Bay
+  when complete 95326
+  zone Stranglethorn Vale
+  turnin 95326
+
+step The return letter for Friz
+  when turnedin 95326
+  when !turnedin 95327
+  when !onquest 95327
+  zone Stranglethorn Vale
+  accept 95327
+
+step Tusks for Kebok if you got all eighteen
+  when complete 209
+  zone Stranglethorn Vale
+  turnin 209
+
+step Leave the tusks behind
+  when onquest 209
+  when !complete 209
+  abandon 209 -- Skip this step to keep the quest. The detour is over.
+
+step The spring water on your way north
+  when complete 48
+  zone Stranglethorn Vale
+  goto 27.53,77.67 "Booty Bay flight master" era
+  fly "Sentinel Hill"
+
+step The water for Grimbooze
+  when complete 48
+  zone Westfall
+  turnin 48
+
+step The three sacks for Sweet Amber
+  when turnedin 48
+  when !turnedin 49
+  when !onquest 49
+  zone Westfall
+  accept 49
+  tip We will pass the grain in the swamp, Tanaris and the Hinterlands. Keep one truesilver bar if you already have one.
+
+step Sentinel Hill to Darkshire
+  when zone "Westfall"
+  zone Westfall
+  goto 56.57,52.67 "Sentinel Hill flight master" era
+  fly "Darkshire"
+
+step The northern road from Booty Bay
+  skipto swamp when onquest 49,1398,93678,1425,1448
+  skipto thelsamar when turnedin 1398
+  skipto thelsamar when !turnedin 1421
+  skipto thelsamar when level>=44.5
+  vendor nearest
+
+step The flight to Darkshire
+  label swamp
+  when !zone "Duskwood"
+  zone Stranglethorn Vale
+  goto 27.53,77.67 "Booty Bay flight master" era
+  fly "Darkshire"
+
+step Deadwind Pass
+  zone Duskwood
+  goto 89.88,41.25 "Take the eastern road into Deadwind Pass" era
+
+step The northern road
+  zone Deadwind Pass
+  goto 58.29,41.44 "Stay on the northern road to the Swamp of Sorrows" era
+  enter "Swamp of Sorrows"
+
+step Driftwood if Biggs has the caravan supplies
+  when level>=42
+  when turnedin 1421
+  when !turnedin 1425
+  when !turnedin 94929
+  when !turnedin 1398
+  when !onquest 1398
+  zone Swamp of Sorrows
+  accept 1398
+
+step Azore's notes for Magtoor
+  when onquest 93678
+  zone Swamp of Sorrows
+  turnin 93678
+
+step Barley at the Lost One camp
+  when !has 738
+  when onquest 49
+  zone Swamp of Sorrows
+  collect 738 quest 49.1 @62.54,23.11 era
+  tip Stay on the north side of the swamp. Check the sack in camp on the way to the beach. Keep east of Stonard.
+
+step Crabs in the driftwood
+  when onquest 1398
+  zone Swamp of Sorrows
+  along until sand
+  collect 6146 x8 quest 1398.1 @87.13,18.86 live
+
+step Crabs on the return stretch
+  when level>=44.47
+  when level<44.49
+  when onquest 1398
+  zone Swamp of Sorrows
+  level 44.49 grind 1088
+  tip Approach the beach from the west. Pick up driftwood around the silt crawlers, then head south through the bigger crabs. Turn back when you have eight pieces.
+
+step The tide line below the Lost Ones
+  when level<44.47
+  when onquest 1398
+  zone Swamp of Sorrows
+  kill 922 x4 @82.68,12.63 era
+  kill 1088 x10 @90.20,20.60 era
+  tip Approach the beach from the west. Pick up driftwood around the silt crawlers, then head south through the bigger crabs. Turn back when you have eight pieces.
+
+step Driftwood beyond the north beach
+  label sand
+  when level>=42
+  when onquest 1398
+  zone Swamp of Sorrows
+  collect 6146 x8 quest 1398.1 @87.13,18.86 live
+  tip Start on the sand near the silt crawlers. Follow the tide line south to the bend and turn inland. Leave any missing wood behind.
+
+step The surface above the Sunken Temple
+  when level>=41
+  when onquest 1448
+  zone Swamp of Sorrows
+  complete 1448 @66.10,45.90 live -- Swim on the surface until the temple search counts.
+  tip Approach from the north bank. Stay at the surface and turn back as soon as you get credit. Skip if the dragons block the water. Do not dive into the ruins.
+
+step Driftwood at the western camp
+  when complete 1398
+  zone Swamp of Sorrows
+  turnin 1398
+
+step Biggs at the western camp
+  when complete 1421
+  zone Swamp of Sorrows
+  turnin 1421
+
+step The first shipment for Lungertz
+  when turnedin 1398
+  when !turnedin 1425
+  when !onquest 1425
+  zone Swamp of Sorrows
+  accept 1425
+
+step The second shipment for Demar
+  when turnedin 1398
+  when !turnedin 94929
+  when !onquest 94929
+  zone Swamp of Sorrows
+  accept 94929
+
+step Nethergarde Keep
+  when level>=40
+  zone Blasted Lands
+  goto 52.03,5.60 "South road to Nethergarde" era
+  getfp "Nethergarde Keep"
+  tip Stay on the road. Avoid the beasts on both sides.
+
+step The driftwood for Lungertz
+  when onquest 1425
+  zone Blasted Lands
+  turnin 1425
+
+step North for the Badlands
+  label thelsamar
+  skipto keep when level>=45
+  skipto keep when turnedin 712
+  fly "Thelsamar"
+
+step The southern pass above Hammertoe's dig
+  zone Loch Modan
+  goto 47.19,80.82 "Badlands pass" era
+  enter "Badlands"
+
+step Lotwil’s greater elementals
+  when level>=42
+  when turnedin 711
+  when !turnedin 712
+  when !onquest 712
+  zone Badlands
+  accept 712
+
+step Bracers south of the ogres
+  when level>=42
+  when onquest 712
+  zone Badlands
+  collect 4628 x5 quest 712.1 npc 2736 @16.16,85.47 era
+  tip Sweep the southern edge once for the bracers. If you reach the west pass short, skip the rest and keep moving.
+
+step Lotwil on the way out
+  when complete 712
+  zone Badlands
+  turnin 712
+
+step Bracers at the west pass
+  when onquest 712
+  when !complete 712
+  abandon 712 -- Skip to keep the bracers. Move on even if the last few did not drop.
+
+step The western pass to Searing Gorge
+  goto 1.09,62.92 "Searing Gorge pass"
+  enter "Searing Gorge"
+
+step Across the northern rim
+  zone Searing Gorge
+  getfp "Thorium Point"
+  tip Follow the high road west. Leave the outhouse and the dig for a later visit when you can handle the golems. Keep 15 silk cloth.
+
+step Farholde on the way back to the port
+  label keep
+  fly "Farholde Keep"
+
+step The shipment for Demar
+  when onquest 94929
+  zone Riverglades
+  turnin 94929
+
+step The letter for Friz
+  label finalport
+  when onquest 95327
+  zone Riverglades
+  turnin 95327
+
+step The Powderfuse ship back to Tanaris
+  zone Riverglades
+  goto 80.60,54.61 "Steamwheedle boat" live
+  note "Ride east from the keep to Powderfuse. Stop at Friz before you board if you have Ruzzgot's letter."
+
+step The western crossing
+  zone Tanaris
+  goto 68.58,22.99 "Arrive at Steamwheedle Port" era
+  enter "Steamwheedle Port"
+
+step Friz's shipment
+  when onquest 95296
+  zone Tanaris
+  turnin 95296
+
+step The wharfmaster's receipt
+  when turnedin 95296
+  when !turnedin 95383
+  when !onquest 95383
+  zone Tanaris
+  accept 95383
+
+step Tazzik at the wharf
+  when onquest 95383
+  zone Tanaris
+  turnin 95383
+
+step A message for Fizbuz
+  when turnedin 95383
+  when !turnedin 95312
+  when !onquest 95312
+  zone Tanaris
+  accept 95312
+
+step The southern wells for the chief engineer
+  label wells
+  when complete 1691
+  zone Tanaris
+  turnin 1691
+
+step Fizbuz by the bank
   when onquest 95312
+  zone Tanaris
   turnin 95312
+
+step The assignment for Tazzik
+  when turnedin 95312
+  when !turnedin 95321
+  when !onquest 95321
+  zone Tanaris
   accept 95321
-  tip Confront Tazzik when you return to Steamwheedle after Feralas.
+
+step Spare pouches for the operator
+  when turnedin 1707
+  when has 8483 x5
+  when !turnedin 1878
+  zone Tanaris
+  accept 1878
+  turnin 1878
+
+step The detector at the Broken Pillar
+  when level>=43
+  when level<44.7
+  when !turnedin 3161
+  when !onquest 3161
+  zone Tanaris
+  accept 3161
+  tip Wear Marvon’s detector. Search toward the rocs while the next steps are up. Keep the detector for the southern ruins.
+
+step Ornaments at the pillar and in the sand
+  when onquest 3161
+  zone Tanaris
+  along until returntown
+  collect 8443 x30 quest 3161.1 @53.70,46.20 era
+
+step Gizzards west of the pillar
+  when onquest 3161
+  when onquest 1452
+  zone Tanaris
+  along until returntown
+  collect 6257 x3 quest 1452.1 npc 5429 @48.83,43.73 era
+
+step Gizzards on the way around the hill
+  when level>=44.53
+  when level<44.55
+  when onquest 3161
+  zone Tanaris
+  level 44.55 grind 5429
+  tip Check the sand as you clear the rocs and hyenas. Turn north at the foot of the hill. Save the rest of the ornaments for the Dunemaul trip.
+
+step The sand west of the pillar
+  when level<44.53
+  when onquest 3161
+  zone Tanaris
+  kill 5429 x10 @48.83,43.73 era
+  kill 5426 x5 @48.32,45.03 era
+  tip Check the sand as you clear the rocs and hyenas. Turn north at the foot of the hill. Save the rest of the ornaments for the Dunemaul trip.
+
+step The last dunes before Gadgetzan
+  when level>=44.53
+  when level<44.55
+  when onquest 3161
+  zone Tanaris
+  level 44.55 grind 5420
+  tip Loop back over the sand toward the scorpids. Check for ornaments as you go.
+
+step Sand between the gazers
+  when level>=44
+  when level<44.53
+  when onquest 3161
+  zone Tanaris
+  kill 5420 x9 @50.19,42.95 era
+  tip Loop back over the sand toward the scorpids. Check for ornaments as you go.
+
+step North between the dunes
+  when level<44.57
+  when onquest 3161
+  zone Tanaris
+  kill 5423 x6 @51.27,42.75 era
+  tip Check the last patches on the way to Gadgetzan. Keep your distance from the trolls to the west.
+
+step Marvon if you have all thirty ornaments
+  when complete 3161
+  zone Tanaris
+  turnin 3161
+
+step The flight master in Gadgetzan
+  label returntown
+  when onquest 3161
+  zone Tanaris
+  goto 50.95,29.33 "Gadgetzan flight master" era

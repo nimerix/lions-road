@@ -1,15 +1,182 @@
 guide lions-road/alliance/human-solo/shendralas
-title The pylons of Shen'dralas
+title Desolace and the pylons of Shen'dralas
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 5
+version 6
 faction Alliance
-levels 45-46
-zone Feralas
-next lions-road/alliance/human-solo/woodpaw
+levels 41-43
+zone Tanaris
+next lions-road/alliance/human-solo/riverglades
+
+step The Desolace flight from Gadgetzan
+  when taxi "Nijel's Point"
+  when !zone "Feralas"
+  when !zone "Desolace"
+  when !zone "Shen'dralas"
+  zone Tanaris
+  goto 50.95,29.33 "Gadgetzan flight master" era
+  fly "Nijel's Point"
+
+step The mountain pass if you need the flight path
+  when !taxi "Nijel's Point"
+  when zone "Tanaris"
+  zone Tanaris
+  goto 50.95,29.33 "Gadgetzan flight master" era
+  fly "Stonetalon Peak"
+
+step The Charred Vale
+  when !taxi "Nijel's Point"
+  when !zone "Feralas"
+  when !zone "Shen'dralas"
+  zone Stonetalon Mountains
+  goto 30.21,75.61 "Desolace pass" era
+  enter "Desolace"
+
+step The flight master above the northern pass
+  when !taxi "Nijel's Point"
+  when !zone "Feralas"
+  when !zone "Shen'dralas"
+  zone Desolace
+  getfp "Nijel's Point"
 
 step The northern road into Desolace
+  when zone "Feralas"
   goto 45.45,2.82 "Road into Desolace" live
   enter "Desolace"
+
+step The north edge of Sargeron after the marsh
+  only Alliance
+  when onquest 1458
+  when !complete 1458
+  zone Desolace
+  collect 6246 x10 quest 1458.1 npc 4670 @73.81,16.77 era
+  collect 6247 x10 quest 1458.2 npc 4670 @73.81,16.77 era
+  tip Check the first tents as you pass Nijel's Point. Skip the rest at the bend.
+
+step Any satyr reagents for Kreldig
+  when complete 1458
+  zone Desolace
+  turnin 1458
+
+step The venom and hides for Kreldig
+  when complete 1459
+  zone Desolace
+  turnin 1459
+
+step Kreldig's last set of reagents
+  when turnedin 1459
+  when !turnedin 1466
+  when !onquest 1466
+  zone Desolace
+  accept 1466
+
+step Vahlarriel's orders before Thunder Axe
+  when turnedin 1465
+  when !turnedin 5741
+  when !turnedin 97284
+  when !onquest 97284
+  zone Desolace
+  accept 97284
+
+step Azore and the seer's tower
+  when !turnedin 5741
+  when !onquest 5741
+  zone Desolace
+  accept 5741
+
+step The outer wall of Thunder Axe Fortress
+  only Alliance
+  when onquest 97284
+  zone Desolace
+  kill 4663 x4 quest 97284.1 @56.65,23.50 era
+  kill 4665 x4 quest 97284.3 @53.57,26.28 era
+  kill 4664 x4 quest 97284.2 @55.14,28.62 era
+  kill 4666 x4 quest 97284.4 @55.61,28.64 era
+  tip Start with the outer patrols and pull one at a time. Avoid the elites and the buildings with named guards.
+
+step The seer in the tower
+  when level>=32
+  when onquest 5741
+  zone Desolace
+  collect 15750 quest 5741.1 npc 13019 @55.17,30.15 era
+  tip Clear the stairs first. Skip the sceptre if the seer won't come alone.
+
+step Return the sceptre to Azore
+  only Alliance
+  when complete 5741
+  zone Desolace
+  turnin 5741
+
+step The book from the island
+  when turnedin 5741
+  when !turnedin 6027
+  when !onquest 6027
+  zone Desolace
+  accept 6027
+
+step The notes for Azore
+  when turnedin 93464
+  when !turnedin 93465
+  when !onquest 93465
+  zone Desolace
+  accept 93465
+
+step The statue beyond the treasure
+  when level>=37
+  when onquest 6027
+  zone Desolace
+  collect 15803 quest 6027.1 npc 12369 @28.24,6.67 era
+  tip Clear a space beside the Serpent Statue. Use the Gem of the Serpent there, then take the book from Lord Kragaru. Skip the statue if the naga are packed together.
+
+step The book for Azore
+  when complete 6027
+  zone Desolace
+  turnin 6027
+
+step Brains and wings from the northern portals
+  when onquest 1466
+  zone Desolace
+  along until wings
+  collect 6250 x10 quest 1466.1 npc 4678 @51.40,67.98 era
+  collect 6251 x10 quest 1466.2 npc 4679 @50.36,71.45 era
+
+step Captains below the western portal
+  when onquest 1466
+  zone Desolace
+  along until captains
+  collect 6252 x10 quest 1466.3 npc 4680 @51.61,84.32 era
+
+step The second set of reagents on the south road
+  when onquest 1459
+  when !complete 1459
+  zone Desolace
+  collect 6249 x3 quest 1459.2 npc 4700 @51.95,56.10 era
+  tip Leave the ancient kodos alone. Only hunt aged kodos as you cross the graveyard.
+
+step The first captains on the way south
+  when onquest 1466
+  zone Desolace
+  goto 51.44,81.84 "Captains around the southern portal" era
+  note "Take the captains you can separate, then head east for the valley. Loot hunters and sisters on the way. Avoid Des’Altek and Lord Azrethoc."
+
+step Gimashi's tower above the ravine
+  when onquest 93465
+  zone Desolace
+  collect 258774 quest 93465.1 npc 255003 @80.87,76.54 era
+  tip Take the eastern path and climb the tower. Pull the summoners back down the stairs. Leave the notes if you cannot separate the warlocks.
+
+step The hounds east of the valley
+  when onquest 1466
+  when onquest 93465
+  zone Desolace
+  along until hounds
+  collect 6250 x10 quest 1466.1 npc 4685 @79.16,81.51 era
+
+step The north path above the valley
+  when level<41.26
+  when turnedin 6027
+  zone Desolace
+  kill 11561 x6 @63.97,81.50 era
+  tip Keep to the north road past the scattered ravagers. Stay well above the skeletons. Turn toward the pass when the path is clear.
 
 step The Valley of Bones
   zone Desolace
@@ -18,7 +185,21 @@ step The Valley of Bones
 
 step The western pylon
   zone Shen'dralas
-  accept 92914 object 577959 -- Stay beside it until the western pylon counts.
+  accept 92914 object 577959 -- Stay until the western pylon counts. Approach from the south when the elite patrol has passed.
+
+step The lower path to Bristleback Retreat
+  when onquest 92914
+  zone Shen'dralas
+  note "Stay south of the giant skeletons. Let the elite Magram Necrokhan and Corpsefeeder pass before crossing to the eastern pylon. Leave the upper camp alone."
+  goto 73.01,23.64 "Bristleback Retreat" live
+
+step The south approach to the eastern pylon
+  when level<41.33
+  when onquest 92914
+  zone Shen'dralas
+  kill 253524 x5 @72.63,26.04 live
+  kill 253526 x4 @72.08,26.16 live
+  tip Pull nomads and skullcrushers down the slope one at a time. Stop when you can safely reach the pylon.
 
 step The eastern pylon at Bristleback Retreat
   when onquest 92914
@@ -48,6 +229,7 @@ step The centaur fragments
   zone Desolace
   collect 255656 quest 96010.1 @68.06,78.90
   collect 255657 quest 96010.2 @36.19,85.65
+  tip Approach each fragment from outside the village. The guards can be hostile. Draw them away in singles and leave the fragment if the camp is crowded.
 
 step The pass back to the overlook
   goto 58.39,88.23 "Western entrance to Shen'dralas" live
@@ -78,6 +260,28 @@ step Repair the eastern pylon first
 
 step The western pylon on the way back to Mordent
   use 271882 quest 96018.2 @43.68,34.74 live
+
+step Marauders between the pylons
+  when level<41.39
+  when onquest 96018
+  zone Shen'dralas
+  kill 254284 x7 @38.67,61.02 live
+  tip Stay below the walls. Keep the marauders on the open ground away from the riders.
+
+step From the wall to the overlook
+  when level>=41.39
+  when level<41.41
+  when onquest 96018
+  zone Shen'dralas
+  level 41.41 grind 254283
+  tip Clear single scouts on the lower road toward the overlook. Skip any behind the wall. Stay south of the patrols at the western pylon.
+
+step The lower road back to the overlook
+  when level<41.39
+  when onquest 96018
+  zone Shen'dralas
+  kill 254283 x11 @32.53,59.05 live
+  tip Clear single scouts on the lower road toward the overlook. Skip any behind the wall. Stay south of the patrols at the western pylon.
 
 step Mordent's account at the overlook
   turnin 96018
@@ -110,9 +314,9 @@ step Mithera at the temple
 
 step Flowers on the way to Woodwyrd
   along until flowers
-  kill 254566 x4 quest 93362.1 @61.03,74.56 live
-  kill 254567 x4 quest 93362.2 @62.42,75.33 live
-  kill 254572 x20 quest 93362.3 @64.89,72.26 live
+  kill 254566 x4 quest 93362.1 @65.01,75.27 live
+  kill 254567 x4 quest 93362.2 @66.15,74.15 live
+  kill 254572 x20 quest 93362.3 @66.55,68.17 live
 
 step Woodwyrd in the gardens
   turnin 93594
@@ -120,13 +324,28 @@ step Woodwyrd in the gardens
 
 step The last flowers near Woodwyrd
   label flowers
-  kill 254566 x4 quest 93362.1
-  kill 254567 x4 quest 93362.2
-  kill 254572 x20 quest 93362.3 -- Walk over the marigolds.
+  kill 254566 x4 quest 93362.1 @65.01,75.27 live
+  kill 254567 x4 quest 93362.2 @66.15,74.15 live
+  kill 254572 x20 quest 93362.3 @66.55,68.17 live -- Walk over the marigolds.
+
+step The collar above the gardens
+  when level>=41.52
+  when level<41.54
+  when onquest 99257
+  zone Shen'dralas
+  level 41.54 grind 255207
+  tip Check the trail northwest from the gardens for prowlers. Keep the collar if one drops. Leave the cats when you reach the rifts.
+
+step Through the prowlers to the pylon
+  when level<41.52
+  when onquest 99257
+  zone Shen'dralas
+  kill 255207 x10 @52.60,57.45 live
+  tip Check the trail northwest from the gardens for prowlers. Keep the collar if one drops. Leave the cats when you reach the rifts.
 
 step The guardian's heart at the western pylon
-  collect 286647 quest 99257.1 npc 252711 @46.38,39.13 live
-  tip Head northwest from the gardens. Bring both reports back to the temple together.
+  collect 286647 quest 99257.1 npc 252711 @43.14,35.54 live
+  tip Pull one decrepit protector off the south side of the pylon. Leave the nascent protectors and Corpsefeeder alone. Return to the temple with both reports.
 
 step A collar from the prowlers
   when !turnedin 93568
@@ -141,12 +360,144 @@ step Mithera at the temple
   turnin 93362
 
 step Historian Biraxas inside the temple
+  when complete 99257
   turnin 99257
 
 step Leave the Valley of Bones by its western pass
   goto 21.02,22.39 "Western exit to Desolace" live
   enter "Desolace"
 
-step The road back to Feralas
+step More captains on the way back
+  when onquest 1466
+  label captains
   zone Desolace
-  goto 40.91,90.72 "Southern road to Feralas" live
+  collect 6252 x10 quest 1466.3 npc 4680 @51.61,84.32 era
+  tip Check the five captains again. If they are gone, leave the rest. No need to wait for more.
+
+step Wings between the two portals
+  when onquest 1466
+  label wings
+  zone Desolace
+  collect 6251 x10 quest 1466.2 npc 4682 @54.15,78.22 era
+  tip Loot the maidens, sisters and sorceresses as you head north. Leave any guarded by a crowd.
+
+step Felhounds above the portals
+  when onquest 1466
+  label hounds
+  zone Desolace
+  collect 6250 x10 quest 1466.1 npc 4681 @55.87,72.78 era
+  tip Check the mage hunters on the north side and leave when you reach the road.
+
+step Azore on the coast
+  when complete 93465
+  zone Desolace
+  turnin 93465
+
+step A copy for the Harborage
+  when turnedin 93465
+  when !turnedin 1398
+  when !turnedin 93678
+  when !onquest 93678
+  zone Desolace
+  accept 93678
+
+step Scorpions on the return to the point
+  when onquest 1459
+  when !complete 1459
+  zone Desolace
+  collect 6248 x7 quest 1459.1 npc 4696 @73.91,31.35 era
+  tip Watch for snappers as you head north. Stop when the path turns toward the flight master.
+
+step The old order on the way back
+  when complete 1459
+  zone Desolace
+  turnin 1459
+
+step Kreldig at Nijel’s Point
+  when complete 1466
+  zone Desolace
+  turnin 1466
+
+step The Burning Blade report
+  when complete 97284
+  zone Desolace
+  turnin 97284
+
+step The parcel for Ironforge
+  when turnedin 1466
+  when !turnedin 1467
+  when !onquest 1467
+  zone Desolace
+  accept 1467
+
+step Leave any missing reagents
+  when onquest 1466
+  when !complete 1466
+  abandon 1466 -- Skip to keep the reagents. Do not wait at the portals.
+
+step A stop at Theramore for the whelp hunt
+  when level<42.18
+  when !turnedin 98205
+  zone Desolace
+  goto 64.67,10.44 "Nijel's Point flight master" era
+  fly "Theramore"
+
+step The fork to the dragon nests
+  when level<42.18
+  when !turnedin 98205
+  zone Dustwallow Marsh
+  note "Take the south trail to Drazzit. Stick to the path. Pass the den to reach the camp."
+  goto 41.01,75.73 "Drazzit Dripvalve" era
+
+step Drazzit’s whelp hunt
+  when level<42.18
+  when level>=41
+  when !turnedin 98205
+  when !onquest 98205
+  zone Dustwallow Marsh
+  accept 98205
+
+step Searing hatchlings east of camp
+  when onquest 98205
+  zone Dustwallow Marsh
+  kill 4323 x8 quest 98205.1 @44.80,78.40 era
+  tip Start with the hatchlings. Watch for the older whelps and avoid the den.
+
+step Searing whelps west of camp
+  when level>=41
+  when onquest 98205
+  zone Dustwallow Marsh
+  kill 4324 x8 quest 98205.2 @41.40,73.80 era
+  tip Fight at the edge of the nests. Leave the dragons at the den alone.
+
+step The path back to Drazzit
+  when level>=41.64
+  when level<41.67
+  when complete 98205
+  zone Dustwallow Marsh
+  level 41.67 grind 4324
+  tip Finish on the outer path by Drazzit. Stay out of the den.
+
+step The west edge of the nests
+  when level<41.64
+  when complete 98205
+  zone Dustwallow Marsh
+  kill 4324 x8 @42.60,79.40 era
+  tip Return along the edge of the nests. Check whelps blocking your path for scales. Leave at the fork to Drazzit.
+
+step The nests for Drazzit
+  when complete 98205
+  zone Dustwallow Marsh
+  turnin 98205
+
+step Theramore to Gadgetzan
+  when zone "Dustwallow Marsh"
+  zone Dustwallow Marsh
+  goto 67.46,51.20 "Theramore flight master" era
+  fly "Gadgetzan"
+
+step The flight back to Gadgetzan
+  when zone "Desolace"
+  zone Desolace
+  goto 64.67,10.44 "Nijel's Point flight master" era
+  fly "Gadgetzan"
