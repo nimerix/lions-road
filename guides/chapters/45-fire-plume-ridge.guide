@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/fire-plume-ridge
 title Fire Plume Ridge and the return to Ratchet
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 3
+version 4
 faction Alliance
 levels 52-54
 zone Un'Goro Crater
@@ -87,7 +87,7 @@ step A clear route to the refuge
 step Bring Ringo back to Spraggle
   when onquest 4491
   zone Un'Goro Crater
-  use 11804 optional -- Use the canteen when Ringo faints.
+  use 11804 anywhere optional -- Use the canteen when Ringo faints.
   complete 4491
   tip Stay on foot. Watch behind you and stop beside Ringo whenever he falls. Follow the west side of the river north into the refuge.
 

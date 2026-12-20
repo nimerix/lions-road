@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/duskwood
 title Darkshire and Raven Hill
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 12
+version 13
 faction Alliance
 levels 20-24
 zone Duskwood
@@ -47,6 +47,11 @@ step Black widow hatchlings on the cemetery road
   when level>=23
   along until cemetery
   collect 1130 x5 npc 930 @77.81,58.35 era
+
+step Spare spider legs on the cemetery road
+  when level>=23
+  when has 2251
+  along until cemetery
   collect 2251 x6 npc 930 @77.81,58.35 era
 
 step Tranquil Gardens Cemetery
@@ -79,6 +84,11 @@ step Black widow hatchlings on the road to Jitters
   when level>=23
   along until river
   collect 1130 x5 npc 930 @34.65,59.10 era
+
+step Spare spider legs on the road to Jitters
+  when level>=23
+  when has 2251
+  along until river
   collect 2251 x6 npc 930 @34.65,59.10 era
 
 step The book in Raven Hill village
@@ -95,8 +105,12 @@ step Spiders on the way to Sven's camp
   label river
   along until spiders
   collect 1130 x5 quest 101.2 npc 569 @13.02,50.98 era
+  kill 539 x15 quest 245.1 @12.00,51.24 era -- Save six Gooey Spider Legs for Chef Grual.
+
+step Spare spider legs on the riverbank
+  when has 2251
+  along until spiders
   collect 2251 x6 npc 569 @13.02,50.98 era
-  kill 539 x15 quest 245.1 @12.00,51.24 era
 
 step Skeleton fingers on both trips past Raven Hill
   when onquest 101
@@ -131,8 +145,11 @@ step Recluses on the walk to the shack
   kill 569 x5 @11.04,41.94 era
   tip Pick off the green recluses near the river. Loot venom and legs for town. Move on as soon as you have both.
 
-step Any missing venom and legs east of the river
+step Any missing venom east of the river
   collect 1130 x5 quest 101.2 npc 569 @11.04,41.94 era
+
+step Finish a partial stack before leaving the river
+  when has 2251
   collect 2251 x6 npc 569 @11.04,41.94 era
 
 step The hermit's shack
@@ -151,6 +168,14 @@ step Darkshire hearth
 step Chef Grual at the tavern
   turnin 5
   accept 93
+
+step Any missing legs north of Darkshire
+  when onquest 93
+  when !has 2251 x6
+  collect 2251 x6 npc 217 @70.81,21.59 era
+  tip Take the lower-level spiders north of town. Leave as soon as you have six legs.
+
+step Chef Grual's cakes
   turnin 93
   accept 240
 
@@ -260,6 +285,7 @@ step Watcher Dodds on the road west
   turnin 245
 
 step Raven Hill village
+  when onquest 240
   turnin 240
 
 step Fingers and fangs from Jitters to Sven

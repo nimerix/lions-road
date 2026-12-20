@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/redridge
 title The lighthouse and the road to Astranaar
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 10
+version 11
 faction Alliance
 levels 17-22
 zone Redridge Mountains
@@ -14,6 +14,14 @@ step Lakeshire flight master
 step Osgood's forge
   accept 124
   accept 122
+
+step Murloc Poachers if you are already visiting Baren
+  when level>=20
+  when !turnedin 127
+  when !onquest 127
+  when !turnedin 150
+  when !onquest 150
+  accept 150
 
 step Selling Fish if you missed the dock
   when !turnedin 127
@@ -41,7 +49,14 @@ step Spotted sunfish on both trips between the bridge and the toolbox
   collect 1467 x10 npc 422 @35.67,55.64 live
 
 step Murloc fins for Dockmaster Baren
+  when onquest 150
+  along until dock
+  collect 1468 x8 npc 422 @35.67,55.64 live
+
+step Spare fins from the lake
+  when !onquest 150
   when !turnedin 150
+  when has 1468
   along until dock
   collect 1468 x8 npc 422 @35.67,55.64 live
 
@@ -120,6 +135,7 @@ step The lighthouse keeper
   when has 814 x5
   zone Westfall
   accept 103
+  collect 814 x5 quest 103.1
   turnin 103
 
 step Captain Grayson's bounty
@@ -1192,10 +1208,16 @@ step Spotted sunfish on the south shore
   tip Keep the fins from the same murlocs for Baren.
 
 step Murloc fins before crossing the bridge
-  when !available 127
+  when onquest 150
+  collect 1468 x8 quest 150.1 npc 422 @43.17,67.38 live
+
+step Spare fins before crossing the bridge
+  when level>=20
+  when !onquest 150
   when !turnedin 150
+  when has 1468
   collect 1468 x8 npc 422 @43.17,67.38 live
-  tip The fins drop before you take Murloc Poachers at level 20.
+  tip Finish the stack here so you can hand it straight to Baren at the dock.
 
 step Guard Howe on the way back across the bridge
   when level>=20

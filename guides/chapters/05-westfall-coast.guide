@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/westfall-coast
 title Moonbrook and the Lakeshire road
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 8
+version 9
 faction Alliance
 levels 16-19
 zone Westfall
@@ -25,12 +25,15 @@ step Spare parts from the harvest watchers
   collect 255007 x14 quest 92909.1
   collect 255010 x5 quest 92909.2
 
+step Oil for the lighthouse
+  when has 814
+  when onquest 9
+  along until harvest
+  collect 814 x5 npc 114
+
 step Harvest watchers at the fields
   when onquest 9
-  kill 114 x20 quest 9.1
-
-step Oil still needed for the lighthouse
-  collect 814 x5 npc 114 -- Keep the oil for Captain Grayson.
+  kill 114 x20 quest 9.1 -- Save five Flasks of Oil if they drop. No extra watchers are needed.
 
 step Farmer Saldean
   label harvest

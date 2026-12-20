@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/westfall-farms
 title Sentinel Hill and the northern farms
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 10
+version 11
 faction Alliance
 levels 10-13
 zone Westfall
@@ -149,8 +149,7 @@ step Harvest watchers if you reached level 14
   when onquest 9
   when onquest 22,38
   skipto salma when level<14
-  kill 114 x20 quest 9.1 @53.15,30.63 era
-  collect 814 x5 npc 114 @53.15,30.63 era
+  kill 114 x20 quest 9.1 @53.15,30.63 era -- Keep five Flasks of Oil for the lighthouse. Leave when the watchers are done.
 
 step Salma's stew and pie
   label salma
@@ -193,7 +192,7 @@ step Hearth to Alba at Sentinel Hill
   when onquest 12
   when bound "Sentinel Hill"
   when has 6948
-  use 6948 optional
+  use 6948 anywhere optional
   enter "Sentinel Hill"
   tip Use your Hearthstone or skip this step to walk.
 

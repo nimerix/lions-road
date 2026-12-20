@@ -4,7 +4,7 @@ levels 41-44
 zone Loch Modan
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 13
+version 14
 next lions-road/alliance/human-solo/feralas
 
 step The report from Agmond’s End
@@ -953,7 +953,7 @@ step Hearth back from the ruins
   when onquest 621
   when bound "Booty Bay"
   when has 6948
-  use 6948 optional
+  use 6948 anywhere optional
   enter "Booty Bay"
   tip Use your Hearthstone or skip this step to walk.
 
