@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/wetlands
 title Menethil, Astranaar and Raven Hill
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 10
+version 11
 faction Alliance
 levels 24-28
 zone Wetlands
@@ -160,6 +160,13 @@ step The last harbor stores on the way to the marsh
 step Crocolisks along the water
   collect 3397 x4 quest 484.1 npc 1417 @14.39,51.59 era
 
+step The pools south of Gobbler
+  when level<24.43
+  when onquest 279
+  zone Wetlands
+  kill 1025 x4 @13.62,41.18 era
+  tip Pull the puddlejumpers in front of Gobbler as you work north. Keep an eye out for the last supplies.
+
 step Bluegill Marsh
   kill 1024 x12 quest 279.1
   collect 3618 quest 279.2
@@ -205,6 +212,13 @@ step The last two huts
 step The half-buried barrel
   turnin 285
   accept 286
+
+step The bank on the way to the giants
+  when level<24.56
+  when onquest 471
+  zone Wetlands
+  kill 1400 x5 @17.48,55.77 era
+  tip Head southeast to the larger crocolisks, away from the wrecks. Take the smaller ones on the near bank if they are in the way.
 
 step Giant crocolisks just east of the harbor
   collect 3348 x6 quest 471.1 npc 2089 @16.79,59.70 era
@@ -401,7 +415,7 @@ step Gershala if you have Argos's message
   turnin 3765
 
 step Barithras and the Cliffspring road
-  skipto south when turnedin 967
+  skipto escortroad when turnedin 967
   skipto south when level>=26.35
   skipto balthule when turnedin 950
   zone Darkshore
@@ -502,7 +516,7 @@ step Thundris if the eye dropped
 
 step Elissa before the north road
   label balthule
-  skipto south when turnedin 967
+  skipto escortroad when turnedin 967
   zone Darkshore
   accept 965
 
@@ -547,6 +561,8 @@ step Onu's relics
   turnin 951
 
 step Kerlonian on the way to Maestra's Post
+  when level<26.35
+  label escortroad
   when turnedin 950
   when !turnedin 5321
   accept 5321
@@ -730,6 +746,13 @@ step Melyria on the way past the shrine
   accept 1022
   tip Keep the book for the return through Ashenvale at level 28 or later.
 
+step The outer guards on the trail to Ilkrud
+  when level<24.78
+  when onquest 973
+  zone Ashenvale
+  kill 3772 x4 @26.09,62.56 era
+  tip Take the lesser felguards along the tree line. Avoid Akkrilus and stay away from the cracks.
+
 step The guards by Ilkrud
   when onquest 973
   when level<25.65
@@ -758,12 +781,28 @@ step Shindrell by the flight master
   turnin 1008
 
 step Raene if the gem dropped
-  when complete 1023
+  when onquest 1023
+  skipto dal when !complete 1023
   turnin 1023
   accept 1024
   accept 1025
 
+step The camp entrance below Dal
+  when level<24.94
+  when onquest 1054
+  zone Ashenvale
+  kill 3925 x4 @39.06,36.85 era
+  tip Go up the slope north of town. Split off the guards below Dal and pull them down the trail.
+
+step Shamans beside the camp
+  when level<24.94
+  when onquest 1054
+  zone Ashenvale
+  kill 3924 x4 @38.52,35.40 era
+  tip Use the slope to bring the casters out of camp. Keep out of the cave.
+
 step Dal Bloodclaw north of Astranaar
+  label dal
   when onquest 1054
   collect 5544 quest 1054.1
   tip Pull the guards away first. Skip Dal if you can't get him alone.
@@ -774,6 +813,13 @@ step The near side of the island
   zone Ashenvale
   kill 3780 x3 @45.88,48.06 era
   tip Take the moss eaters where you come ashore. Go straight to the tear if the water's edge is clear.
+
+step The bank beside the tear
+  when level<25.03
+  when onquest 1033
+  zone Ashenvale
+  kill 3780 x4 @45.86,46.93 era
+  tip Cross the island toward the tear. Clear the moss eaters by the water as you go.
 
 step Elune's Tear on the island
   when onquest 1033
@@ -814,6 +860,13 @@ step The Divining Scroll
 step The divined scroll for Velene
   when complete 1016
   turnin 1016
+
+step The north wall of the ruins
+  when level<25.35
+  when onquest 1034
+  zone Ashenvale
+  kill 3781 x4 @34.08,65.73 era
+  tip Check the bushes as you pass the wood shapers. Keep to the outside of the wall.
 
 step The bushes at the edge of the ruins
   when onquest 1034
@@ -954,10 +1007,28 @@ step Venom sacs on the climb
   along until peak
   collect 5808 x12 anywhere
 
+step Wyverns by the egg trail
+  when onquest 1134
+  when level<25.57
+  when !has 5808 x12
+  zone Stonetalon Mountains
+  kill 4012 x5 @51.83,43.16 era either
+  collect 5808 x12 anywhere either
+  tip Check the slope above the eggs. Loot the wyverns for both orders as you pass.
+
 step Supplies on the climb
   when onquest 86574
   collect 277917 x6 quest 86574.1 npc 4014 @49.02,40.22 era
   tip Loot Pridewings as you climb toward the peak. Avoid Sorrow Wing. If you're short at the top, skip the supplies.
+
+step Skyhunters above the trail
+  when onquest 1134
+  when level<25.57
+  when !has 5808 x12
+  zone Stonetalon Mountains
+  kill 4013 x6 @52.69,37.42 era either
+  collect 5808 x12 anywhere either
+  tip Stay on the ridge as you turn toward the peak. Leave any missing venom behind.
 
 step Last eggs on the approach to the peak
   when onquest 1069
@@ -987,6 +1058,15 @@ step Basilisks on the way through the Charred Vale
   along until scales
   collect 5675 x8 quest 1078.1 npc 4044
 
+step Basilisks along the descent
+  when onquest 1078
+  when level<25.78
+  when !has 5675 x8
+  zone Stonetalon Mountains
+  kill 4044 x4 @36.12,49.24 era either
+  collect 5675 x8 anywhere either
+  tip Watch the track south as you leave the peak. Look for scales on the way into the vale.
+
 step The path from the peak to the harpies
   when onquest 1057
   when onquest 1078
@@ -1004,12 +1084,13 @@ step Bloodfury harpies in the Charred Vale
   tip Avoid Sun Rock Retreat. Take blackened and singed basilisks as you pass them. Start with the harpies and ambushers, then work southeast toward the slayers and roguefeathers.
 
 step Last scales as you leave the vale
-  when has 5675 x4
   when onquest 1078
   when level<26.1
+  when !has 5675 x8
   zone Stonetalon Mountains
-  collect 5675 x8 quest 1078.1 npc 4042 @35.96,64.09 era
-  tip Check the singed basilisks on the way out. Skip if you still need scales at the road. Don't wait for respawns.
+  kill 4042 x3 @35.96,64.09 era either
+  collect 5675 x8 anywhere either
+  tip Check the singed basilisks between the harpies. Leave any missing scales once you reach the road.
 
 step Scales on the way back to the peak
   label scales
@@ -1092,6 +1173,15 @@ step Clear the path to the chest
   zone Ashenvale
   kill 3919 x2 @55.07,33.12 era
   tip Pull the trees that block the chest. Stop as soon as the way is clear.
+
+step The slope beneath the chest
+  when level>=25
+  when level<25.96
+  when onquest 1026
+  when has 5475
+  zone Ashenvale
+  kill 3818 x4 @53.60,35.19 era
+  tip Cross the slope to the chest. Take the stags on this side and keep clear of the worgen.
 
 step The chest under the trees
   when level>=25
@@ -1430,11 +1520,175 @@ step Foreman Oslow on the bridge
   turnin 345
   accept 347
 
+step Marris if you missed the Blackrock axes
+  when onquest 347
+  when level<26.52
+  when !turnedin 20
+  when !onquest 20
+  zone Redridge Mountains
+  accept 20
+
+step The supplies for Marshal Marris
+  when onquest 347
+  when level<26.52
+  when !turnedin 98387
+  when !onquest 98387
+  zone Redridge Mountains
+  accept 98387
+
+step Oslow if the mill is still ahead
+  when onquest 347
+  when level<26.52
+  when turnedin 89
+  when !turnedin 98386
+  when !onquest 98386
+  zone Redridge Mountains
+  accept 98386
+
+step Conacher in the town hall
+  when onquest 347
+  when level<26.52
+  when !turnedin 91
+  when !onquest 91
+  zone Redridge Mountains
+  accept 91
+
+step Axes on the way to the mill
+  when onquest 347
+  when onquest 20
+  zone Redridge Mountains
+  along until redroad
+  collect 3014 x10 quest 20.1 npc 440 @35.08,40.68 live
+
+step Tarantulas and eggs at the mill
+  when onquest 347
+  when !complete 98386
+  when onquest 98386
+  zone Redridge Mountains
+  kill 505 x12 quest 98386.1
+  interact 673101 quest 98386.2
+
+step The camps below Stonewatch
+  when onquest 347
+  when !complete 91
+  when onquest 91
+  zone Redridge Mountains
+  collect 1075 x10 quest 91.1 npc 434
+  tip Go around the east side. Stay below the keep and leave the elites alone.
+
+step Blackrock supplies south of the keep
+  when onquest 347
+  when !complete 98387
+  when onquest 98387
+  zone Redridge Mountains
+  collect 280841 x8 quest 98387.1
+  collect 280839 x10 quest 98387.2
+  tip Head southwest through the tents. Loot axes as you go.
+
+step Axes at the last camp before the lake
+  label redroad
+  when onquest 347
+  when !complete 20
+  when onquest 20
+  zone Redridge Mountains
+  collect 3014 x10 quest 20.1 npc 440 @68.76,78.31 live
+  tip Stick to the lower tents and leave the cave alone.
+
+step The axes on the way to Osgood
+  when onquest 347
+  when complete 20
+  zone Redridge Mountains
+  turnin 20
+
+step The supplies for Marris
+  when onquest 347
+  when complete 98387
+  zone Redridge Mountains
+  turnin 98387
+
+step Oslow’s report from the mill
+  when onquest 347
+  when complete 98386
+  zone Redridge Mountains
+  turnin 98386
+
+step The pendants at the town hall
+  when onquest 347
+  when complete 91
+  zone Redridge Mountains
+  turnin 91
+
+step Howe if you missed the champions
+  when onquest 347
+  when level<26.52
+  when !turnedin 128
+  when !onquest 128
+  zone Redridge Mountains
+  accept 128
+
+step Osgood if Yowler is still at large
+  when onquest 347
+  when level<26.52
+  when turnedin 124
+  when !turnedin 126
+  when !onquest 126
+  zone Redridge Mountains
+  accept 126
+
+step Martie on the road to the farm
+  when onquest 347
+  when level<26.52
+  when !turnedin 34
+  when !onquest 34
+  zone Redridge Mountains
+  accept 34
+
+step The boar outside the farm
+  when onquest 347
+  when !complete 34
+  when onquest 34
+  zone Redridge Mountains
+  collect 3631 quest 34.1
+
+step Bellygrub’s tusk
+  when onquest 347
+  when complete 34
+  zone Redridge Mountains
+  turnin 34
+
+step Yowler above the farm
+  when onquest 347
+  when !complete 126
+  when onquest 126
+  zone Redridge Mountains
+  collect 3614 quest 126.1
+  tip Take the slope to the north. Clear the gnolls around Yowler first.
+
+step The champions above the ore trail
+  when onquest 347
+  when !complete 128
+  when onquest 128
+  zone Redridge Mountains
+  kill 435 x15 quest 128.1 @25.37,8.81 live
+  tip Follow the top of the canyon east to Render’s Camp. Clear west toward the mine. Stay outside the caves.
+
 step Drudgers on the northwest trail
   zone Redridge Mountains
   when onquest 347
   collect 2798 x5 quest 347.1 npc 580 @14.64,19.51 era
   tip Take the drudgers outside the caverns on the way west. You only need five pieces of ore.
+
+step Yowler’s paw for Osgood
+  when onquest 347
+  when complete 126
+  zone Redridge Mountains
+  turnin 126
+
+step Howe at the bridge
+  when onquest 347
+  when complete 128
+  zone Redridge Mountains
+  turnin 128
 
 step The return to Northshire
   when complete 347
@@ -1647,6 +1901,27 @@ step Calor before the long walk west
   accept 221
   tip Save the dark runners for the way back at level 27.
 
+step Sirra’s request for the Raven Hill tome
+  when level<26.79
+  when !turnedin 96139
+  when !onquest 96139
+  zone Duskwood
+  accept 96139
+
+step Jitters on the west road
+  when level<26.79
+  when !turnedin 163
+  when !onquest 163
+  zone Duskwood
+  accept 163
+
+step Elaine’s delivery beside the town hall
+  when level<26.79
+  when !turnedin 164
+  when !onquest 164
+  zone Duskwood
+  accept 164
+
 step The Lost Stalker on the west road
   when level<27.5
   when !turnedin 96137
@@ -1687,6 +1962,44 @@ step Defias on the road to Raven Hill
   kill 910 x7 quest 79363.2 @21.27,71.96 era
   tip Pull from outside the farm. Use a wall to bring the enchanters closer. Leave any packed groups for the return to Addle's Stead.
 
+step The book in Raven Hill village
+  when !complete 96139
+  when onquest 96139
+  zone Duskwood
+  collect 281046 quest 96139.1
+  tip Use single-target attacks near the book. Avoid the invisible Unseen. Skip the book if you cannot reach it safely.
+
+step Jitters on the way through Raven Hill
+  when onquest 163
+  zone Duskwood
+  turnin 163
+  accept 5
+
+step Sven on the river road
+  when onquest 164
+  zone Duskwood
+  turnin 164
+
+step Lars beside Sven
+  when level<26.88
+  when !turnedin 226
+  when !onquest 226
+  zone Duskwood
+  accept 226
+
+step The wolves between the river and the graves
+  when !complete 226
+  when onquest 226
+  zone Duskwood
+  kill 213 x12 quest 226.1 @10.69,47.85 era
+  kill 565 x8 quest 226.2 @10.04,46.42 era
+  tip Take the riverbank south from Sven. Stay west of the graves. Skip any missing wolves at the village, then head to the hermit.
+
+step The river wolves for Lars
+  when complete 226
+  zone Duskwood
+  turnin 226
+
 step Fangs for Madame Eva
   when onquest 101
   along until fangs
@@ -1709,8 +2022,17 @@ step Plague spreaders outside the mausoleum
   kill 604 x20 quest 58.1 @24.11,27.52 era only Alliance
   tip Start north of the mausoleum and pull single ghouls outside. Loot them for ribs and fangs. Avoid Lord Malathrom.
 
-step Fangs and ribs from the same Flesh Eaters
+step Flesh Eaters below the hermit
   label fangs
+  when onquest 133
+  when level<26.99
+  when !has 884 x7
+  zone Duskwood
+  kill 3 x6 @25.37,39.03 era either
+  collect 884 x7 anywhere either
+  tip Check for ribs and fangs as you pass the graves beneath the shack. Skip ahead when you reach the path.
+
+step Fangs and ribs from the same Flesh Eaters
   when onquest 101
   zone Duskwood
   collect 1129 x10 quest 101.1 npc 3 @25.37,39.03 era
@@ -1843,6 +2165,16 @@ step The mayor's letter
   turnin 401
   accept 252
   turnin 252
+
+step Grual’s message from Jitters
+  when onquest 5
+  zone Duskwood
+  turnin 5
+
+step The Raven Hill tome for Sirra
+  when complete 96139
+  zone Duskwood
+  turnin 96139
 
 step Silvia's sword at the town hall
   when complete 79363

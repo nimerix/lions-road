@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/duskwood
 title Darkshire and Raven Hill
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 9
+version 10
 faction Alliance
 levels 20-24
 zone Duskwood
@@ -89,9 +89,14 @@ step Black widow hatchlings on the road to Jitters
   collect 1130 x5 npc 930 @34.65,59.10 era
   collect 2251 x6 npc 930 @34.65,59.10 era
 
+step The book in Raven Hill village
+  when onquest 96139
+  when !complete 96139
+  collect 281046 quest 96139.1
+  tip Use single-target attacks near the book. Avoid the invisible Unseen. Skip the book if you cannot reach it safely.
+
 step Raven Hill village
   tip From level 23, loot lone black widow hatchlings on the way west for venom and legs. Save six legs for Chef Grual.
-  collect 281046 quest 96139.1
   turnin 163
   accept 5
 
@@ -116,8 +121,8 @@ step Sven and Lars
   accept 226
 
 step Wolves around Raven Hill
-  kill 213 x12 quest 226.1
-  kill 565 x8 quest 226.2
+  kill 213 x12 quest 226.1 @10.69,47.85 era
+  kill 565 x8 quest 226.2 @10.04,46.42 era
   tip Both kinds of spider drop venom and legs. Pick off any you pass while hunting wolves.
 
 step Lars's report
@@ -236,9 +241,12 @@ step Althea if the skeletons are done
   turnin 57
   accept 58
 
-step Darkshire town hall on the way west
+step Sirra’s book at the town hall
   label clerk
+  when complete 96139
   turnin 96139
+
+step Darkshire town hall on the way west
   turnin 66
   accept 67
 

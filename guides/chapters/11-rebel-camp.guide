@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/rebel-camp
 title The northern river and Booty Bay
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 9
+version 10
 faction Alliance
 levels 34-35
 zone Stranglethorn Vale
@@ -287,36 +287,6 @@ step Hemet's next hunt
   tip The Lashtails are south of camp. Leave the panthers and Sin'Dall for a later hunt.
 
 step Room in your log for the next contracts
-  when onquest 470
-  when !complete 470
-  abandon 470 -- Only if you need the slot. Skip to keep your progress. The route leaves this quest here.
-
-step Room in your log for the next contracts
-  when onquest 464
-  when !complete 464
-  abandon 464 -- Only if you need the slot. Skip to keep your progress. The route leaves this quest here.
-
-step Room in your log for the next contracts
-  when onquest 98072
-  when !complete 98072
-  abandon 98072 -- Only if you need the slot. Skip to keep your progress. The route leaves this quest here.
-
-step Room in your log for the next contracts
-  when onquest 98221
-  when !complete 98221
-  abandon 98221 -- Only if you need the slot. Skip to keep your progress. The route leaves this quest here.
-
-step Room in your log for the next contracts
-  when onquest 98282
-  when !complete 98282
-  abandon 98282 -- Only if you need the slot. Skip to keep your progress. The route leaves this quest here.
-
-step Room in your log for the next contracts
-  when onquest 290
-  when !complete 290
-  abandon 290 -- Only if you need the slot. Skip to keep your progress. The route leaves this quest here.
-
-step Room in your log for the next contracts
   when onquest 101
   when !complete 101
   abandon 101 -- Only if you need the slot. Skip to keep your progress. The route leaves this quest here.
@@ -329,6 +299,14 @@ step Brother Nimetz if you already have all four tablets
   collect 2007 x1 anywhere optional
   collect 2008 x1 anywhere optional
   turnin 207
+
+step The first bend south of the tents
+  when level>=34
+  when level<34.03
+  when onquest 195
+  zone Stranglethorn Vale
+  level 34.03 grind 682
+  tip Follow the river south through the tigers below the tents. Leave Sin'Dall alone.
 
 step South from the expedition
   when level>=34.03

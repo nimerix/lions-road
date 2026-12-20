@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/thandol
 title The Thandol Span and Southshore
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 11
+version 12
 faction Alliance
 levels 27-30
 zone Wetlands
@@ -438,6 +438,11 @@ step Shindrell if you have all twelve sacs
   when complete 1134
   turnin 1134
 
+step Any last venom sacs
+  when onquest 1134
+  when !complete 1134
+  abandon 1134 -- Leave the unfinished order here. Do not stay at the peak for more venom.
+
 step Shael'dryn east of the island
   when done missedforest
   when !turnedin 95737
@@ -814,10 +819,73 @@ step Captain McManus
   zone Hillsbrad Foothills
   turnin 98059
 
+step The river crossing for Dun Garok
+  when onquest 98071
+  when level<27.79
+  zone Hillsbrad Foothills
+  kill 2385 x3 @60.16,58.47 era
+  tip Cross the river east of Southshore. Keep to the low ground below the lions. Pull one at a time as you go southeast.
+
+step The road below the gnoll camp
+  when onquest 98071
+  when level<27.79
+  zone Hillsbrad Foothills
+  kill 2372 x5 @64.65,65.64 era
+  tip Take the outer gnolls on the road toward Dun Garok. Keep away from the campfires.
+
+step The last bend before Dun Garok
+  when onquest 98071
+  when level<27.79
+  zone Hillsbrad Foothills
+  kill 2348 x4 @65.71,71.17 era
+  tip Keep south toward the dwarves. Watch for spiders in the grass above the road.
+
+step Lions in the gully leading to the dwarves
+  when level<27.735
+  when onquest 98071
+  zone Hillsbrad Foothills
+  kill 2385 x4 @64.87,69.26 era
+  tip Take the lions between the gnolls and the entrance to Dun Garok. Keep to the hills above the naga.
+
 step Dun Garok
   zone Hillsbrad Foothills
   complete 98071 @72.03,80.43 era -- Deliver the case of Fallrook Varietal at Dun Garok.
   collect 279389 quest 98071.2 @72.03,80.43 map 1424 era
+
+step The upper slope out of Dun Garok
+  when level<27.75
+  when onquest 98071
+  zone Hillsbrad Foothills
+  kill 2348 x4 @67.30,65.90 era
+  tip Take the northeast path on the way back to town. Watch the grass by the gnoll huts.
+
+step Hops back through the north camp
+  when level<27.855
+  when onquest 98071
+  zone Hillsbrad Foothills
+  kill 2372 x5 @65.00,63.12 era
+  tip Head northwest past the gnolls. Keep north of the camp you cleared on the way in. The hops and letters should unlock Longbeard’s errand in Ironforge.
+
+step Shamans on the crest above the river
+  when level<27.855
+  when onquest 98071
+  zone Hillsbrad Foothills
+  kill 2373 x5 @64.13,61.92 era
+  tip Draw out the shamans behind the first huts as you cross back toward Southshore. Keep outside the camp.
+
+step The grass above the ford
+  when level<27.855
+  when onquest 98071
+  zone Hillsbrad Foothills
+  kill 2348 x3 @61.10,63.21 era
+  tip Watch for spiders on the way west across the river. Return to Bilger at the inn.
+
+step Back to town through the river grass
+  when level<27.855
+  when onquest 98071
+  zone Hillsbrad Foothills
+  kill 2385 x3 @58.52,55.59 era
+  tip Finish on the riverbank. Cross west to the inn.
 
 step Brewmeister Bilger
   zone Hillsbrad Foothills
@@ -1083,6 +1151,16 @@ step Madame Eva if the last fangs dropped
   when complete 101
   zone Duskwood
   turnin 101
+
+step Grant’s mace if it dropped in the cemetery
+  when complete 79362
+  zone Duskwood
+  turnin 79362
+
+step Leaving Raven Hill
+  when onquest 79362
+  when !complete 79362
+  abandon 79362 -- Only if you still need the mace. Skip to keep the order if you plan to return.
 
 step The inscription for Sirra
   when onquest 225
@@ -1358,11 +1436,35 @@ step Shandrina at Silverwind
   when !turnedin 86757
   accept 86757
 
+step The trees on the approach to Fallen Sky Lake
+  when level>=28
+  when level<28.74
+  when onquest 86757
+  zone Ashenvale
+  kill 3782 x4 @66.74,80.52 era
+  tip Circle the east bank on the way to the orcs. Clear the stone movers on the bank. Avoid the oracle.
+
+step The last trees by the moonstone
+  when level>=28
+  when level<28.76
+  when onquest 86757
+  zone Ashenvale
+  kill 3784 x3 @65.80,81.75 era
+  tip Follow the shore east to the scout camp. Leave the oracle for level 29.
+
 step The oracle on Fallen Sky Lake
   when onquest 1035
   when level>=29
   collect 5508 quest 1035.1 npc 3931 @66.66,82.17 era
-  tip Clear the lower-level trees first. Pull the oracle alone and skip the moonstone if the spot is taken.
+  tip The oracle is level 30. Clear the trees first. Pull the oracle alone or skip the moonstone and continue to the scouts.
+
+step The camp entrance east of the lake
+  when level>=28
+  when level<28.77
+  when onquest 86757
+  zone Ashenvale
+  kill 11681 x2 @69.79,84.02 era
+  tip Take the deforesters by the tents first. Check the scouts for weapons as you pass.
 
 step The scouts at the edge of the camp
   when level>=28
@@ -1410,6 +1512,22 @@ step The bottle outside the barrow
   zone Ashenvale
   collect 5440 quest 1011.1 @75.27,71.80 era
   tip Watch for stealthed guards. Skip the bottle if you can't reach it from outside. Keep it until you return to Forest Song.
+
+step The first bend into Night Run
+  when level>=28
+  when level<28.82
+  when onquest 1140
+  zone Ashenvale
+  kill 3762 x4 @66.74,55.27 era
+  tip Pull the felsworn out from the trees on the uphill side of the circle. Do not go into the cave.
+
+step Night Run on the way to the circle
+  when level>=28
+  when level<28.85
+  when onquest 1140
+  zone Ashenvale
+  kill 3763 x4 @66.73,57.17 era
+  tip Pull the stealthed satyrs back to the edge of the camp. Head for the circle when the path is clear.
 
 step The western circle at Night Run
   when onquest 1140
@@ -1459,6 +1577,14 @@ step The iron shaft on the way out
 step The shaft at the moonwell
   when complete 1026
   turnin 1026
+
+step The trail through Howling Vale
+  when level>=28
+  when level<28.89
+  when onquest 1022
+  zone Ashenvale
+  kill 3789 x5 @50.16,38.30 era
+  tip Take single fleshrippers near the book. Leave the camp if the Terrowulf Packlord is up.
 
 step The tome in the Howling Vale
   when level>=28
@@ -1562,7 +1688,6 @@ step Wharfmaster Dizzywig at the pier
   when onquest 1039
   zone The Barrens
   turnin 1039
-  accept 1040
 
 step South to the Great Lift
   zone The Barrens
@@ -1603,6 +1728,13 @@ step The trail back into Thousand Needles
   goto 89.10,41.14 "Thousand Needles road" era
   enter "Thousand Needles"
 
+step The turn south to Highperch
+  when onquest 98155
+  when level<28.89
+  zone Thousand Needles
+  kill 4120 x3 @13.24,25.60 era
+  tip Take the boulderkin between the canyon wall and the snarlers. Head south toward the ledges and stay on the lower trail.
+
 step Snarlers on the way to Highperch
   zone Thousand Needles
   when onquest 98155
@@ -1633,6 +1765,30 @@ step Back into the canyon
   note "Follow the road east through the canyon. Stay south of Freewind Post."
   goto 89.10,41.14 "Thousand Needles road" era
   enter "Thousand Needles"
+
+step The road below Freewind Post
+  when level>=28
+  when level<28.93
+  when turnedin 98155
+  zone Thousand Needles
+  kill 4126 x3 @50.32,47.06 era
+  tip Stay south of the lifts. Pull the stalkers beside the road as you head east.
+
+step Cloud serpents on the way to the flats
+  when level>=28
+  when level<28.96
+  when turnedin 98155
+  zone Thousand Needles
+  kill 4119 x7 @56.22,48.83 era
+  tip Check the air above the trail on both sides. Leave the serpents when you reach the bend into the flats.
+
+step The last bend before the salt flats
+  when level>=28
+  when level<28.96
+  when turnedin 98155
+  zone Thousand Needles
+  kill 4124 x4 @64.79,55.61 era
+  tip Take the cougars along the road as it turns southeast. Keep clear of the basilisks until 29.
 
 step The northern end of the track
   when level>=28
@@ -1731,10 +1887,18 @@ step Highperch venom for Fiora
   turnin 1135
 
 step Ratchet for the Booty Bay ship
-  when onquest 1040
+  when turnedin 1039
+  when !turnedin 1040
   zone Dustwallow Marsh
   goto 67.46,51.20 "Theramore flight master" era
   fly "Ratchet"
+
+step A passage from Dizzywig on the dock
+  when turnedin 1039
+  when !turnedin 1040
+  when !onquest 1040
+  zone The Barrens
+  accept 1040
 
 step The boat for the caravan
   when onquest 1040
@@ -1819,12 +1983,36 @@ step Before the southern dens
   level 29
   tip Turn in any letters for the clerk or the mayor before the worgen dens. Avoid Fenros.
 
+step The near side of the dens
+  when level>=29
+  when level<29.345
+  when onquest 222
+  zone Duskwood
+  kill 533 x4 @67.33,70.77 era
+  tip Draw the shadow weavers out of the trees on the road to the dens. Avoid Nefaru.
+
+step The slope toward the vile fangs
+  when level>=29
+  when level<29.355
+  when onquest 222
+  zone Duskwood
+  kill 205 x7 @66.23,73.96 era
+  tip Clear the runners on the path between the two dens. Stay outside the caves.
+
 step The southern worgen dens
   when level>=29
   when onquest 222
   tip Pull from the mouth of the dens. Avoid Nefaru.
   kill 206 x8 quest 222.1 @71.06,71.49 era
   kill 920 x8 quest 222.2 @63.60,84.20 era
+
+step North from the vile fangs
+  when level>=29
+  when level<29.44
+  when complete 222
+  zone Duskwood
+  kill 205 x7 @63.70,75.48 era
+  tip Come out on the northwest side. Pull the runners along the path to Darkshire and give Nefaru room.
 
 step Calor at the Carevin house
   when complete 222
@@ -1874,6 +2062,16 @@ step The first panther hunt
   when turnedin 583
   when !turnedin 190
   accept 190
+
+step The river crossing at the expedition
+  when level>=29
+  when level<29.56
+  when onquest 575
+  when !complete 575
+  zone Stranglethorn Vale
+  kill 1150 x4 @34.58,10.46 era either
+  collect 4053 x2 quest 575.1 npc 1150 @34.58,10.46 era either
+  tip Look for skins at the crossing. Keep going as soon as you have both.
 
 step The river by Nesingwary's camp
   when level>=29
@@ -2029,19 +2227,43 @@ step Return to Southshore from Darkshire
 
 step The market if you arrived before level 28
   label river
-  zone Hillsbrad Foothills
-  when !onquest 555
+  when level>=28
   when !turnedin 555
+  when !onquest 555
+  zone Hillsbrad Foothills
   accept 555
+
+step Kelly’s message for the bay
+  when level>=28
+  when !turnedin 98463
+  when !onquest 98463
+  zone Hillsbrad Foothills
   accept 98463
-  buy 3713 x4 npc 2381 -- One for the bisque and three for the manor.
+
+step Spices from the Southshore market
+  when onquest 555
+  when !has 3713 x4
+  zone Hillsbrad Foothills
+  buy 3713 x4 npc 2381
+  tip One for Chef Jessen and three for the manor. Check your bags before leaving the inn.
 
 step The river turtles
   when level>=29
   when onquest 555
+  when !has 3712 x10
   zone Hillsbrad Foothills
-  collect 3712 x10 quest 555.1
-  tip Walk north along the river. Pull lone Snapjaws. Leave if you reach the bridge without all ten pieces.
+  kill 2408 x6 @55.94,53.95 era either
+  collect 3712 x10 quest 555.1 npc 2408 @55.94,53.95 era either
+  tip Start by the river east of town. Any turtle meat from the Shimmering Flats counts. Leave the bank as soon as you have ten.
+
+step Snapjaws upstream
+  when level>=29
+  when onquest 555
+  when !has 3712 x10
+  zone Hillsbrad Foothills
+  kill 2408 x6 @56.83,47.22 era either
+  collect 3712 x10 quest 555.1 npc 2408 @56.83,47.22 era either
+  tip Follow the river toward the bridge. If you are still short, leave the rest for the next visit.
 
 step Chef Jessen
   when complete 555

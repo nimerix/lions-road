@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/shendralas
 title Desolace and the pylons of Shen'dralas
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 7
+version 8
 faction Alliance
 levels 41-43
 zone Tanaris
@@ -194,7 +194,7 @@ step The lower path to Bristleback Retreat
   when onquest 92914
   zone Shen'dralas
   note "Stay south of the giant skeletons. Let the elite Magram Necrokhan and Corpsefeeder pass before crossing to the eastern pylon. Leave the upper camp alone."
-  goto 73.01,23.64 "Bristleback Retreat" live
+  goto 72.63,26.04 "South of the eastern pylon" live
 
 step The south approach to the eastern pylon
   when level<41.33

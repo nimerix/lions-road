@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/raceway
 title Theramore and the Shimmering Flats
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 11
+version 12
 faction Alliance
 levels 30-34
 zone Wetlands
@@ -23,6 +23,60 @@ step Menethil docks
   zone Wetlands
   when onquest 98459
   turnin 98459
+
+step James if you have all eight scales
+  when complete 98072
+  collect 279385 x8 anywhere optional
+  turnin 98072
+
+step Banners for Captain Stoutfist
+  when complete 464
+  collect 3337 x8 anywhere optional
+  turnin 464
+
+step The attack plans at Menethil Keep
+  when complete 98221
+  turnin 98221
+
+step Sida if you already have her bag
+  when complete 470
+  collect 3349 x1 anywhere optional
+  turnin 470
+
+step Caitlin if you have the gland
+  when complete 98282
+  collect 280319 x1 anywhere optional
+  turnin 98282
+
+step Any unfinished search for Sida
+  when onquest 470
+  when !complete 470
+  abandon 470 -- Only if you need the slot for Theramore. Skip to keep your progress.
+
+step Any missing banners
+  when onquest 464
+  when !complete 464
+  abandon 464 -- Only if you need the slot for Theramore. Skip to keep your progress.
+
+step Any missing scales
+  when onquest 98072
+  when !complete 98072
+  abandon 98072 -- Only if you need the slot for Theramore. Skip to keep your progress.
+
+step Any unfinished search for the attack plans
+  when onquest 98221
+  when !complete 98221
+  abandon 98221 -- Only if you need the slot for Theramore. Skip to keep your progress.
+
+step Any missing gland
+  when onquest 98282
+  when !complete 98282
+  abandon 98282 -- Only if you need the slot for Theramore. Skip to keep your progress.
+
+step The wreck if you left the captain
+  when onquest 290
+  when !complete 290
+  abandon 290 -- Only if you need the slot for Theramore. Skip to keep your progress.
 
 step Red Jack at the docks
   when !turnedin 616
@@ -400,7 +454,6 @@ step Wharfmaster Dizzywig at the pier
   when onquest 1039
   zone The Barrens
   turnin 1039
-  accept 1040
 
 # A character returning from the first Booty Bay visit may have
 # done the raceway and sponsorship without ever seeing the forest.
@@ -831,11 +884,10 @@ step The journal on the same pier
   when onquest 1039
   zone The Barrens
   turnin 1039
-  accept 1040
 
 step Ratchet to Astranaar
   when onquest 1095
-  when onquest 1040
+  when turnedin 1039
   zone The Barrens
   goto 63.12,37.11 "Ratchet flight master" era
   fly "Astranaar"
@@ -1266,12 +1318,14 @@ step Vahlarriel's request for Dalinda
   accept 1438
 
 step The first reagents
-  when complete 1458
+  when onquest 1458
+  skipto melkins when !complete 1458
   zone Desolace
   turnin 1458
   accept 1459
 
 step Melkins beside the captain
+  label melkins
   when level>=30
   when !onquest 464
   when !onquest 1387
@@ -1346,11 +1400,13 @@ step The seer in the tower
 
 step Return the sceptre to Azore
   only Alliance
-  when complete 5741
+  when onquest 5741
+  skipto bladereport when !complete 5741
   zone Desolace
   turnin 5741
 
 step The Burning Blade report
+  label bladereport
   when complete 97284
   zone Desolace
   turnin 97284
@@ -1417,6 +1473,12 @@ step Dizzywig after the western forest
   when onquest 1039
   zone The Barrens
   turnin 1039
+
+step Dizzywig before boarding for Booty Bay
+  when turnedin 1039
+  when !turnedin 1040
+  when !onquest 1040
+  zone The Barrens
   accept 1040
 
 step The Booty Bay boat
@@ -1858,11 +1920,13 @@ step Herod's records
   tip Leave the strongbox in the back of the cave for later.
 
 step Medicine for the Rebel Camp
-  when complete 204
+  when onquest 204
+  skipto firstrapto when !complete 204
   zone Stranglethorn Vale
   turnin 204
 
 step The raptor hunt
+  label firstrapto
   when level>=32
   when turnedin 583
   zone Stranglethorn Vale
@@ -2166,19 +2230,40 @@ step Jessen if you missed the river
   when !onquest 555
   zone Hillsbrad Foothills
   accept 555
+
+step Any missing spices for Jessen
+  when onquest 555
+  when !has 3713
+  zone Hillsbrad Foothills
   buy 3713 x1 npc 2381
 
 step The river turtles
   when level>=32
   when onquest 555
+  when !has 3712 x10
   zone Hillsbrad Foothills
-  collect 3712 x10 quest 555.1
-  tip Walk north along the river. Pull lone Snapjaws. Leave if you reach the bridge without all ten pieces.
+  kill 2408 x4 @55.94,53.95 era either
+  collect 3712 x10 quest 555.1 npc 2408 @55.94,53.95 era either
+  tip Check the river east of town. Leave as soon as you have ten pieces.
+
+step The north stretch of river
+  when level>=32
+  when onquest 555
+  when !has 3712 x10
+  zone Hillsbrad Foothills
+  kill 2408 x4 @56.83,47.22 era either
+  collect 3712 x10 quest 555.1 npc 2408 @56.83,47.22 era either
+  tip Stay on the riverbank toward the bridge. If you are still short, leave the order unfinished.
 
 step Chef Jessen
   when complete 555
   zone Hillsbrad Foothills
   turnin 555
+
+step Turtle meat if the river was empty
+  when onquest 555
+  when !complete 555
+  abandon 555 -- Leave the unfinished order if you still need meat. Do not wait for more turtles.
 
 step Lieutenant Farren's first orders
   when level>=32
@@ -2798,11 +2883,13 @@ step The supply crate on the return to Kurzen
   tip Check outside the huts for medicine men and the fern extract. Skip any missing supplies when you reach the cave mouth.
 
 step Missing remedies for Sergeant Yohwa
-  when complete 204
+  when onquest 204
+  skipto laterpatrol when !complete 204
   zone Stranglethorn Vale
   turnin 204
 
 step The camp's second patrol
+  label laterpatrol
   when turnedin 203
   when turnedin 204
   zone Stranglethorn Vale
@@ -2830,12 +2917,6 @@ step Any finished tablet report
   collect 2008 x1 anywhere optional
   turnin 207
   tip Leave any missing tablets. The shore by the second tablet is guarded by elite murlocs.
-
-step Brother Nimetz if you already have his report
-  when turnedin 207
-  zone Stranglethorn Vale
-  accept 205
-  tip Keep this for the Skullsplitter camps on the later trip south.
 
 step Hemet if Kravel sent you back to the tents
   when onquest 5762
