@@ -1424,104 +1424,24 @@ do
 			zoneName = "Azshara",
 			next = "lions-road/alliance/human-solo/jaedenar",
 			author = "Michael Pearce",
-			version = 11,
-			names = { ["item:238449"] = "Nullifying Ward", ["npc:239822"] = "Commander Truesong", ["npc:239831"] = "Saria Fairmoon", ["npc:8408"] = "Warlord Krellian", ["quest:88813"] = "The Head of the Serpent", ["zone:1448"] = "Felwood" },
-			written = { ["Clear the edge of the beach first. {npc:239831} can turn hostile during the hand-in."] = "Clear the edge of the beach first. Saria can turn hostile during the hand-in.", ["Recover before accepting the next quest. {npc:239831} is 55. Stay with her when the event starts."] = "Recover before accepting the next quest. Saria is 55. Stay with her when the event starts.", ["Return the mark to {npc:239831}"] = "Return the mark to Saria", ["Take the north end of the beach. {npc:239831} is just above the waterline."] = "Take the north end of the beach. Saria is just above the waterline.", ["Take {npc:239831}’s order before going south. If you already have the ward you can do both jobs on the same crossing."] = "Take Saria’s order before going south. If you already have the ward you can do both jobs on the same crossing.", ["The approach to {npc:239831}’s camp"] = "The approach to Saria’s camp", ["The beach before {npc:239831}"] = "The beach before Saria", ["Use the sand north toward {npc:239831}. Stay below the ruins."] = "Use the sand north toward Saria. Stay below the ruins.", ["{npc:239831} beside the knapsack"] = "Saria beside the knapsack", ["{npc:239831}’s mark at the monument"] = "Saria’s mark at the monument" },
+			version = 12,
+			names = { ["area:3137"] = "Talrendis Point", ["item:238449"] = "Nullifying Ward", ["npc:239822"] = "Commander Truesong", ["npc:239831"] = "Saria Fairmoon", ["npc:8408"] = "Warlord Krellian", ["quest:88813"] = "The Head of the Serpent", ["zone:1448"] = "Felwood" },
+			written = { ["Cross back over the bridge and take the beach north to {npc:239831}. Clear a spot and recover before the hand-in. {npc:239831} is level 55 and turns hostile during the quest."] = "Cross back over the bridge and take the beach north to Saria. Clear a spot and recover before the hand-in. Saria is level 55 and turns hostile during the quest.", ["Pass north of the ruins to {npc:239831}. Take her order, then follow the beach south to the bridge. Pull only what blocks the path."] = "Pass north of the ruins to Saria. Take her order, then follow the beach south to the bridge. Pull only what blocks the path.", ["Return the mark to {npc:239831}"] = "Return the mark to Saria", ["Take the ward. If {npc:239831} has no order for you, go straight to the bridge. Stay on shore and avoid the deep channel."] = "Take the ward. If Saria has no order for you, go straight to the bridge. Stay on shore and avoid the deep channel.", ["{npc:239831} beside the knapsack"] = "Saria beside the knapsack", ["{npc:239831}’s mark at the monument"] = "Saria’s mark at the monument" },
 			steps = {
 				{
 					title = "{npc:239822}’s ward",
-					note = "Take the ward. Check for the flare gun and the four rubbings before leaving. The route visits all three stones on one trip.",
+					note = "Take the ward. If {npc:239831} has no order for you, go straight to the bridge. Stay on shore and avoid the deep channel.",
 					when = { { k = "level", op = ">=", n = 53 }, { k = "turnedin", q = 88807 }, { k = "turnedin", neg = true, q = 88812 }, { k = "onquest", neg = true, q = { 88812 } } },
 					goals = {
 						{ t = "accept", quest = 88812, title = "Reclaiming Ravencrest", npc = 239822, npcName = "Commander Truesong", minLevel = 47, qlvl = 55, pre = { 88807 }, preTitles = { [88807] = "Slay the Spitelash" }, map = 1447, x = 11.81, y = 78.36, z = 107.2, f = "e" },
 					},
 				},
 				{
-					title = "The northern approach to Eldarath",
-					note = "Pass north of the central ruins. Avoid the warlord on the lower terrace.",
-					when = { { k = "level", op = ">=", n = 53 }, { k = "level", op = "<", n = 54, frac = 0.62 }, { k = "onquest", q = { 88812, 89038, 3449 } } },
-					goals = {
-						{ t = "kill", target = "Spitelash Serpent Guard", npc = 6194, count = 4, map = 1447, x = 39.51, y = 49.13, z = 88.8, f = "e", spots = { { x = 39.51, y = 49.13, z = 88.8, r = 69, n = 3 }, { x = 41, y = 50, z = 111.5, r = 42, n = 5, alt = true }, { x = 37.9, y = 49.7, z = 83.4, r = 45, n = 3, alt = true }, { x = 41, y = 46.3, z = 87.5, r = 42, n = 2, alt = true }, { x = 40.9, y = 53.9, z = 107.5, r = 79, n = 7, alt = true }, { x = 36.3, y = 52.2, z = 85.2, r = 69, n = 5, alt = true }, { x = 37.7, y = 54.4, z = 86, r = 42, n = 1, alt = true }, { x = 39.4, y = 58.2, z = 96.7, r = 42, n = 2, alt = true }, { x = 36.1, y = 56.7, z = 82.1, r = 62, n = 4, alt = true }, { x = 37, y = 60.5, z = 91, r = 53, n = 4, alt = true }, { x = 39.3, y = 61.4, z = 85.3, r = 42, n = 2, alt = true }, { x = 41.8, y = 61.6, z = 98, r = 42, n = 1, alt = true }, { x = 40.2, y = 64, z = 87.1, r = 42, n = 1, alt = true }, { x = 44, y = 63.7, z = 103.7, r = 42, n = 1, alt = true } }, lvl = 49 },
-					},
-				},
-				{
-					title = "The gap east of the stairs",
-					note = "Move east through the gap. Pull the nearby myrmidons around the corner.",
-					when = { { k = "level", op = ">=", n = 53 }, { k = "level", op = "<", n = 54, frac = 0.62 }, { k = "onquest", q = { 88812, 89038, 3449 } } },
-					goals = {
-						{ t = "kill", target = "Spitelash Myrmidon", npc = 6196, count = 3, map = 1447, x = 42.83, y = 48.17, z = 43.2, f = "e", spots = { { x = 42.83, y = 48.17, z = 43.2, r = 71, n = 3 }, { x = 44.8, y = 50.4, z = 14.6, r = 60, n = 4, alt = true }, { x = 41, y = 52.6, z = 129.1, r = 47, n = 3, alt = true }, { x = 47, y = 47.9, z = 7.9, r = 67, n = 6, alt = true }, { x = 46.1, y = 43.1, z = 19.1, r = 84, n = 5, alt = true }, { x = 46.7, y = 54.5, z = 6.7, r = 78, n = 7, alt = true }, { x = 48.5, y = 51, z = -1.2, r = 64, n = 5, alt = true }, { x = 44.4, y = 57.8, z = 18, r = 60, n = 4, alt = true }, { x = 48.8, y = 43.4, z = 11.8, r = 59, n = 6, alt = true }, { x = 48, y = 57.7, z = 6.5, r = 71, n = 5, alt = true }, { x = 44.3, y = 60.9, z = 42.2, r = 69, n = 5, alt = true }, { x = 47.9, y = 60.9, z = 0.9, r = 47, n = 3, alt = true }, { x = 47.4, y = 64.2, z = 26.4, r = 69, n = 3, alt = true }, { x = 50.2, y = 62.6, z = -4.7, r = 47, n = 1, alt = true }, { x = 46, y = 67.1, z = 61.8, r = 47, n = 1, alt = true }, { x = 49.7, y = 66.8, z = 10.5, r = 47, n = 3, alt = true } }, lvl = 51 },
-					},
-				},
-				{
-					title = "The beach before {npc:239831}",
-					note = "Take the north end of the beach. {npc:239831} is just above the waterline.",
-					when = { { k = "level", op = ">=", n = 53 }, { k = "level", op = "<", n = 54, frac = 0.62 }, { k = "onquest", q = { 88812, 89038, 3449 } } },
-					goals = {
-						{ t = "kill", target = "Makrinni Burrower", npc = 247470, count = 5, map = 1447, x = 47.2, y = 45.92, f = "e", spots = { { x = 47.2, y = 45.92, r = 117, n = 11 }, { x = 47.5, y = 48.3, r = 56, n = 9, alt = true }, { x = 48.8, y = 44.5, r = 40, n = 4, alt = true }, { x = 46.9, y = 42.7, r = 40, n = 4, alt = true }, { x = 45.3, y = 48.2, r = 58, n = 7, alt = true }, { x = 46.7, y = 51.3, r = 65, n = 13, alt = true }, { x = 48.3, y = 53.1, r = 47, n = 5, alt = true }, { x = 44.6, y = 53.3, r = 52, n = 4, alt = true }, { x = 46.6, y = 54.6, r = 43, n = 6, alt = true }, { x = 48, y = 55.1, r = 40, n = 3, alt = true }, { x = 47, y = 57, r = 46, n = 6, alt = true }, { x = 44.1, y = 56.6, r = 46, n = 3, alt = true }, { x = 46.2, y = 59.4, r = 40, n = 4, alt = true }, { x = 48, y = 59.9, r = 40, n = 6, alt = true }, { x = 47.6, y = 61.7, r = 40, n = 1, alt = true }, { x = 45.8, y = 62.6, r = 57, n = 6, alt = true }, { x = 48.2, y = 64.1, r = 61, n = 8, alt = true } }, lvl = 51 },
-					},
-				},
-				{
 					title = "{npc:239831}’s mark at the monument",
-					note = "Take {npc:239831}’s order before going south. If you already have the ward you can do both jobs on the same crossing.",
+					note = "Pass north of the ruins to {npc:239831}. Take her order, then follow the beach south to the bridge. Pull only what blocks the path.",
 					when = { { k = "level", op = ">=", n = 53 }, { k = "turnedin", q = 89037 }, { k = "turnedin", neg = true, q = 89053 }, { k = "onquest", neg = true, q = { 89053 } }, { k = "turnedin", neg = true, q = 89038 }, { k = "onquest", neg = true, q = { 89038 } } },
 					goals = {
 						{ t = "accept", quest = 89038, title = "A Monumental Task", npc = 239831, npcName = "Saria Fairmoon", minLevel = 47, qlvl = 55, pre = { 89037 }, preTitles = { [89037] = "Murloc Thieves" }, map = 1447, x = 50.56, y = 42.7, z = 6.5, f = "e" },
-					},
-				},
-				{
-					title = "The southbound shore below the strand",
-					note = "Walk down the sand. Keep the water to your left and the naga ruins to your right.",
-					when = { { k = "level", op = ">=", n = 53 }, { k = "level", op = "<", n = 54, frac = 0.62 }, { k = "onquest", q = { 88812, 89038, 3449 } } },
-					goals = {
-						{ t = "kill", target = "Makrinni Burrower", npc = 247470, count = 5, map = 1447, x = 47.94, y = 50.94, f = "e", spots = { { x = 47.94, y = 50.94, r = 130, n = 13 }, { x = 48.3, y = 53.1, r = 47, n = 5, alt = true }, { x = 47.5, y = 48.3, r = 56, n = 9, alt = true }, { x = 48, y = 55.1, r = 40, n = 3, alt = true }, { x = 46.6, y = 54.6, r = 43, n = 6, alt = true }, { x = 48.1, y = 46.3, r = 40, n = 3, alt = true }, { x = 45.3, y = 48.2, r = 58, n = 7, alt = true }, { x = 44.6, y = 53.3, r = 52, n = 4, alt = true }, { x = 47, y = 57, r = 46, n = 6, alt = true }, { x = 47, y = 44.8, r = 77, n = 8, alt = true }, { x = 48.8, y = 44.5, r = 40, n = 4, alt = true }, { x = 44.1, y = 56.6, r = 46, n = 3, alt = true }, { x = 46.9, y = 42.7, r = 40, n = 4, alt = true }, { x = 46.2, y = 59.4, r = 40, n = 4, alt = true }, { x = 48, y = 59.9, r = 40, n = 6, alt = true }, { x = 47.6, y = 61.7, r = 40, n = 1, alt = true }, { x = 45.8, y = 62.6, r = 57, n = 6, alt = true }, { x = 48.2, y = 64.1, r = 61, n = 8, alt = true } }, lvl = 51 },
-					},
-				},
-				{
-					title = "The bend in the beach",
-					note = "Pull the sirens away from the ruins. Keep to the shore rather than crossing the terraces.",
-					when = { { k = "level", op = ">=", n = 53 }, { k = "level", op = "<", n = 54, frac = 0.62 }, { k = "onquest", q = { 88812, 89038, 3449 } } },
-					goals = {
-						{ t = "kill", target = "Spitelash Siren", npc = 6195, count = 4, map = 1447, x = 45.49, y = 56.06, z = 14.3, f = "e", spots = { { x = 45.49, y = 56.06, z = 14.3, r = 114, n = 5 }, { x = 44.7, y = 54, z = 21.5, r = 48, n = 3, alt = true }, { x = 46.3, y = 59.4, z = 10.1, r = 48, n = 2, alt = true }, { x = 48.6, y = 57.1, z = 5.8, r = 59, n = 4, alt = true }, { x = 44.8, y = 50.9, z = 19.3, r = 66, n = 4, alt = true }, { x = 46.1, y = 61.6, z = 15.6, r = 49, n = 3, alt = true }, { x = 49.2, y = 53.3, z = 1.1, r = 48, n = 2, alt = true }, { x = 47.8, y = 50.7, z = 3.8, r = 78, n = 5, alt = true }, { x = 49.5, y = 60.2, z = 15.9, r = 48, n = 1, alt = true }, { x = 41, y = 53.1, z = 129.1, r = 91, n = 5, alt = true }, { x = 45.6, y = 47.5, z = 11.9, r = 48, n = 1, alt = true }, { x = 47.8, y = 64.5, z = 19.6, r = 89, n = 7, alt = true }, { x = 42.6, y = 64.1, z = 92.6, r = 55, n = 3, alt = true }, { x = 47.7, y = 47.2, z = 5.8, r = 48, n = 1, alt = true }, { x = 38.6, y = 55.8, z = 85.9, r = 87, n = 8, alt = true }, { x = 49.8, y = 64.3, z = 3, r = 48, n = 2, alt = true }, { x = 43.3, y = 46.1, z = 30.6, r = 48, n = 2, alt = true }, { x = 39.2, y = 61.3, z = 86.5, r = 56, n = 4, alt = true }, { x = 38.6, y = 51.8, z = 89.8, r = 61, n = 3, alt = true }, { x = 48.1, y = 45.1, z = 6.7, r = 75, n = 4, alt = true }, { x = 39.3, y = 47.1, z = 86.3, r = 48, n = 3, alt = true }, { x = 45, y = 42.6, z = 35.6, r = 78, n = 4, alt = true }, { x = 36.9, y = 49, z = 84.4, r = 65, n = 4, alt = true }, { x = 50.2, y = 43.1, z = 1.7, r = 48, n = 1, alt = true }, { x = 35.5, y = 58.8, z = 91.6, r = 48, n = 1, alt = true }, { x = 35.2, y = 54, z = 84.1, r = 83, n = 7, alt = true }, { x = 46.4, y = 39.8, z = 35.3, r = 48, n = 1, alt = true } }, lvl = 52 },
-					},
-				},
-				{
-					title = "The path past the lower steps",
-					note = "Circle south on the beach. Stay out of the ruins to the west.",
-					when = { { k = "level", op = ">=", n = 53 }, { k = "level", op = "<", n = 54, frac = 0.62 }, { k = "onquest", q = { 88812, 89038, 3449 } } },
-					goals = {
-						{ t = "kill", target = "Spitelash Myrmidon", npc = 6196, count = 4, map = 1447, x = 44.43, y = 58.04, z = 18, f = "e", spots = { { x = 44.43, y = 58.04, z = 18, r = 69, n = 4 }, { x = 44.3, y = 60.9, z = 42.2, r = 69, n = 5, alt = true }, { x = 46.7, y = 54.5, z = 6.7, r = 78, n = 7, alt = true }, { x = 48, y = 57.7, z = 6.5, r = 71, n = 5, alt = true }, { x = 47.9, y = 60.9, z = 0.9, r = 47, n = 3, alt = true }, { x = 41, y = 52.6, z = 129.1, r = 47, n = 3, alt = true }, { x = 47.4, y = 64.2, z = 26.4, r = 69, n = 3, alt = true }, { x = 44.8, y = 50.4, z = 14.6, r = 60, n = 4, alt = true }, { x = 48.5, y = 51, z = -1.2, r = 64, n = 5, alt = true }, { x = 46, y = 67.1, z = 61.8, r = 47, n = 1, alt = true }, { x = 50.2, y = 62.6, z = -4.7, r = 47, n = 1, alt = true }, { x = 42.7, y = 48.2, z = 43.2, r = 64, n = 3, alt = true }, { x = 47, y = 47.9, z = 7.9, r = 67, n = 6, alt = true }, { x = 49.7, y = 66.8, z = 10.5, r = 47, n = 3, alt = true }, { x = 46.1, y = 43.1, z = 19.1, r = 84, n = 5, alt = true }, { x = 48.8, y = 43.4, z = 11.8, r = 59, n = 6, alt = true } }, lvl = 51 },
-					},
-				},
-				{
-					title = "The south end of the inlet",
-					note = "Leave the lower stairway behind. Follow the beach toward the point.",
-					when = { { k = "level", op = ">=", n = 53 }, { k = "level", op = "<", n = 54, frac = 0.62 }, { k = "onquest", q = { 88812, 89038, 3449 } } },
-					goals = {
-						{ t = "kill", target = "Makrinni Burrower", npc = 247470, count = 5, map = 1447, x = 47.57, y = 61.74, f = "e", spots = { { x = 47.57, y = 61.74, r = 43, n = 1 }, { x = 48, y = 59.9, r = 40, n = 6, alt = true }, { x = 48.2, y = 64.1, r = 61, n = 8, alt = true }, { x = 45.8, y = 62.6, r = 57, n = 6, alt = true }, { x = 46.2, y = 59.4, r = 40, n = 4, alt = true }, { x = 47, y = 57, r = 46, n = 6, alt = true }, { x = 48, y = 55.1, r = 40, n = 3, alt = true }, { x = 46.6, y = 54.6, r = 43, n = 6, alt = true }, { x = 44.1, y = 56.6, r = 46, n = 3, alt = true }, { x = 48.3, y = 53.1, r = 47, n = 5, alt = true }, { x = 44.6, y = 53.3, r = 52, n = 4, alt = true }, { x = 46.7, y = 51.3, r = 65, n = 13, alt = true }, { x = 47.5, y = 48.3, r = 56, n = 9, alt = true }, { x = 45.3, y = 48.2, r = 58, n = 7, alt = true }, { x = 48.1, y = 46.3, r = 40, n = 3, alt = true }, { x = 47, y = 44.8, r = 77, n = 8, alt = true }, { x = 48.8, y = 44.5, r = 40, n = 4, alt = true }, { x = 46.9, y = 42.7, r = 40, n = 4, alt = true } }, lvl = 51 },
-					},
-				},
-				{
-					title = "The lower shelf above the water",
-					note = "Finish the last sirens between you and the turn east.",
-					when = { { k = "level", op = ">=", n = 53 }, { k = "level", op = "<", n = 54, frac = 0.62 }, { k = "onquest", q = { 88812, 89038, 3449 } } },
-					goals = {
-						{ t = "kill", target = "Spitelash Siren", npc = 6195, count = 3, map = 1447, x = 46.53, y = 65.68, z = 44.9, f = "e", spots = { { x = 46.53, y = 65.68, z = 44.9, r = 165, n = 7 }, { x = 46.1, y = 61.6, z = 15.6, r = 49, n = 3, alt = true }, { x = 49.8, y = 64.3, z = 3, r = 48, n = 2, alt = true }, { x = 42.6, y = 64.1, z = 92.6, r = 55, n = 3, alt = true }, { x = 46.3, y = 59.4, z = 10.1, r = 48, n = 2, alt = true }, { x = 49.5, y = 60.2, z = 15.9, r = 48, n = 1, alt = true }, { x = 44.9, y = 57.1, z = 14.7, r = 67, n = 5, alt = true }, { x = 48.6, y = 57.1, z = 5.8, r = 59, n = 4, alt = true }, { x = 39.2, y = 61.3, z = 86.5, r = 56, n = 4, alt = true }, { x = 44.7, y = 54, z = 21.5, r = 48, n = 3, alt = true }, { x = 49.2, y = 53.3, z = 1.1, r = 48, n = 2, alt = true }, { x = 44.8, y = 50.9, z = 19.3, r = 66, n = 4, alt = true }, { x = 41, y = 53.1, z = 129.1, r = 91, n = 5, alt = true }, { x = 47.8, y = 50.7, z = 3.8, r = 78, n = 5, alt = true }, { x = 38.6, y = 55.8, z = 85.9, r = 87, n = 8, alt = true }, { x = 35.5, y = 58.8, z = 91.6, r = 48, n = 1, alt = true }, { x = 45.6, y = 47.5, z = 11.9, r = 48, n = 1, alt = true }, { x = 38.6, y = 51.8, z = 89.8, r = 61, n = 3, alt = true }, { x = 47.7, y = 47.2, z = 5.8, r = 48, n = 1, alt = true }, { x = 43.3, y = 46.1, z = 30.6, r = 48, n = 2, alt = true }, { x = 35.2, y = 54, z = 84.1, r = 83, n = 7, alt = true }, { x = 48.1, y = 45.1, z = 6.7, r = 75, n = 4, alt = true }, { x = 39.3, y = 47.1, z = 86.3, r = 48, n = 3, alt = true }, { x = 36.9, y = 49, z = 84.4, r = 65, n = 4, alt = true }, { x = 45, y = 42.6, z = 35.6, r = 78, n = 4, alt = true }, { x = 50.2, y = 43.1, z = 1.7, r = 48, n = 1, alt = true }, { x = 46.4, y = 39.8, z = 35.3, r = 48, n = 1, alt = true } }, lvl = 52 },
-					},
-				},
-				{
-					title = "The coast toward the monument",
-					note = "Stay on shore. Avoid the deep channel and its sharks.",
-					when = { { k = "level", op = ">=", n = 53 }, { k = "level", op = "<", n = 54, frac = 0.62 }, { k = "onquest", q = { 88812, 89038, 3449 } } },
-					goals = {
-						{ t = "kill", target = "Enormous Crustacean", npc = 272374, count = 4, map = 1447, x = 57.65, y = 73.69, f = "e", spots = { { x = 57.65, y = 73.69, r = 103, n = 5 }, { x = 59.3, y = 73.9, r = 41, n = 1, alt = true }, { x = 63.2, y = 77.8, r = 41, n = 2, alt = true }, { x = 62.9, y = 80.9, r = 41, n = 3, alt = true }, { x = 64.1, y = 84.2, r = 60, n = 3, alt = true }, { x = 61.3, y = 88.4, r = 41, n = 3, alt = true }, { x = 72.5, y = 80.3, r = 41, n = 2, alt = true }, { x = 74.2, y = 77.8, r = 72, n = 4, alt = true }, { x = 73.8, y = 82.3, r = 41, n = 2, alt = true }, { x = 75.2, y = 75.1, r = 41, n = 1, alt = true }, { x = 78.8, y = 89.2, r = 41, n = 3, alt = true } }, lvl = 54 },
-					},
-				},
-				{
-					title = "The approach to the first stone",
-					note = "Look left before you reach the bridge. The first stone is on this side.",
-					when = { { k = "level", op = ">=", n = 53 }, { k = "level", op = "<", n = 54, frac = 0.62 }, { k = "onquest", q = { 88812, 89038, 3449 } } },
-					goals = {
-						{ t = "kill", target = "Enormous Crustacean", npc = 272374, count = 3, map = 1447, x = 63.44, y = 77.27, f = "e", spots = { { x = 63.44, y = 77.27, r = 63, n = 2 }, { x = 62.9, y = 80.9, r = 41, n = 3, alt = true }, { x = 64.1, y = 84.2, r = 60, n = 3, alt = true }, { x = 59.3, y = 73.9, r = 41, n = 1, alt = true }, { x = 56.7, y = 73.3, r = 53, n = 5, alt = true }, { x = 61.3, y = 88.4, r = 41, n = 3, alt = true }, { x = 72.5, y = 80.3, r = 41, n = 2, alt = true }, { x = 74.2, y = 77.8, r = 72, n = 4, alt = true }, { x = 73.8, y = 82.3, r = 41, n = 2, alt = true }, { x = 75.2, y = 75.1, r = 41, n = 1, alt = true }, { x = 78.8, y = 89.2, r = 41, n = 3, alt = true } }, lvl = 54 },
 					},
 				},
 				{
@@ -1567,7 +1487,7 @@ do
 				},
 				{
 					title = "The mark in the eastern ruins",
-					note = "Take the mark before leaving the high ground. The landing pad is farther east.",
+					note = "Loot the mark before leaving the high ground. Only head east to the landing pad with all four rubbings and the flare gun.",
 					when = { { k = "level", op = ">=", n = 53 }, { k = "onquest", q = { 89038 } } },
 					goals = {
 						{ t = "collect", quest = 89038, title = "A Monumental Task", item = 238517, itemName = "Mark of the Queen", count = 1, oi = 1, map = 1447, x = 71.19, y = 89.62, spots = { { x = 71.19, y = 89.62, r = 15 } }, from = "Mark of the Queen", fromKind = "object", fromId = 525677 },
@@ -1590,40 +1510,8 @@ do
 					},
 				},
 				{
-					title = "The strand below the bridge",
-					note = "Retrace the bridge and follow the coast west. Leave the open water alone.",
-					when = { { k = "level", op = ">=", n = 53 }, { k = "level", op = "<", n = 54, frac = 0.62 }, { k = "onquest", q = { 88812, 89038, 3449 } } },
-					goals = {
-						{ t = "kill", target = "Enormous Crustacean", npc = 272374, count = 4, map = 1447, x = 57.65, y = 73.69, f = "e", spots = { { x = 57.65, y = 73.69, r = 103, n = 5 }, { x = 59.3, y = 73.9, r = 41, n = 1, alt = true }, { x = 63.2, y = 77.8, r = 41, n = 2, alt = true }, { x = 62.9, y = 80.9, r = 41, n = 3, alt = true }, { x = 64.1, y = 84.2, r = 60, n = 3, alt = true }, { x = 61.3, y = 88.4, r = 41, n = 3, alt = true }, { x = 72.5, y = 80.3, r = 41, n = 2, alt = true }, { x = 74.2, y = 77.8, r = 72, n = 4, alt = true }, { x = 73.8, y = 82.3, r = 41, n = 2, alt = true }, { x = 75.2, y = 75.1, r = 41, n = 1, alt = true }, { x = 78.8, y = 89.2, r = 41, n = 3, alt = true } }, lvl = 54 },
-					},
-				},
-				{
-					title = "North past the beach stairs",
-					note = "Use the sand north toward {npc:239831}. Stay below the ruins.",
-					when = { { k = "level", op = ">=", n = 53 }, { k = "level", op = "<", n = 54, frac = 0.62 }, { k = "onquest", q = { 88812, 89038, 3449 } } },
-					goals = {
-						{ t = "kill", target = "Makrinni Burrower", npc = 247470, count = 5, map = 1447, x = 47.57, y = 61.74, f = "e", spots = { { x = 47.57, y = 61.74, r = 43, n = 1 }, { x = 48, y = 59.9, r = 40, n = 6, alt = true }, { x = 48.2, y = 64.1, r = 61, n = 8, alt = true }, { x = 45.8, y = 62.6, r = 57, n = 6, alt = true }, { x = 46.2, y = 59.4, r = 40, n = 4, alt = true }, { x = 47, y = 57, r = 46, n = 6, alt = true }, { x = 48, y = 55.1, r = 40, n = 3, alt = true }, { x = 46.6, y = 54.6, r = 43, n = 6, alt = true }, { x = 44.1, y = 56.6, r = 46, n = 3, alt = true }, { x = 48.3, y = 53.1, r = 47, n = 5, alt = true }, { x = 44.6, y = 53.3, r = 52, n = 4, alt = true }, { x = 46.7, y = 51.3, r = 65, n = 13, alt = true }, { x = 47.5, y = 48.3, r = 56, n = 9, alt = true }, { x = 45.3, y = 48.2, r = 58, n = 7, alt = true }, { x = 48.1, y = 46.3, r = 40, n = 3, alt = true }, { x = 47, y = 44.8, r = 77, n = 8, alt = true }, { x = 48.8, y = 44.5, r = 40, n = 4, alt = true }, { x = 46.9, y = 42.7, r = 40, n = 4, alt = true } }, lvl = 51 },
-					},
-				},
-				{
-					title = "The middle of the strand",
-					note = "Follow the waterline to the north. Watch for patrols just inside the ruins.",
-					when = { { k = "level", op = ">=", n = 53 }, { k = "level", op = "<", n = 54, frac = 0.62 }, { k = "onquest", q = { 88812, 89038, 3449 } } },
-					goals = {
-						{ t = "kill", target = "Makrinni Burrower", npc = 247470, count = 5, map = 1447, x = 47.21, y = 54.26, f = "e", spots = { { x = 47.21, y = 54.26, r = 90, n = 9 }, { x = 48.3, y = 53.1, r = 47, n = 5, alt = true }, { x = 47, y = 57, r = 46, n = 6, alt = true }, { x = 46.7, y = 51.3, r = 65, n = 13, alt = true }, { x = 44.6, y = 53.3, r = 52, n = 4, alt = true }, { x = 44.1, y = 56.6, r = 46, n = 3, alt = true }, { x = 46.2, y = 59.4, r = 40, n = 4, alt = true }, { x = 48, y = 59.9, r = 40, n = 6, alt = true }, { x = 47.5, y = 48.3, r = 56, n = 9, alt = true }, { x = 45.3, y = 48.2, r = 58, n = 7, alt = true }, { x = 47.6, y = 61.7, r = 40, n = 1, alt = true }, { x = 48.1, y = 46.3, r = 40, n = 3, alt = true }, { x = 45.8, y = 62.6, r = 57, n = 6, alt = true }, { x = 47, y = 44.8, r = 77, n = 8, alt = true }, { x = 48.2, y = 64.1, r = 61, n = 8, alt = true }, { x = 48.8, y = 44.5, r = 40, n = 4, alt = true }, { x = 46.9, y = 42.7, r = 40, n = 4, alt = true } }, lvl = 51 },
-					},
-				},
-				{
-					title = "The approach to {npc:239831}’s camp",
-					note = "Clear the edge of the beach first. {npc:239831} can turn hostile during the hand-in.",
-					when = { { k = "level", op = ">=", n = 53 }, { k = "level", op = "<", n = 54, frac = 0.62 }, { k = "complete", q = 89038 } },
-					goals = {
-						{ t = "kill", target = "Spitelash Myrmidon", npc = 6196, count = 4, map = 1447, x = 47.93, y = 42.34, z = 19.7, f = "e", spots = { { x = 47.93, y = 42.34, z = 19.7, r = 181, n = 11 }, { x = 47, y = 47.9, z = 7.9, r = 67, n = 6, alt = true }, { x = 48.5, y = 51, z = -1.2, r = 64, n = 5, alt = true }, { x = 44.8, y = 50.4, z = 14.6, r = 60, n = 4, alt = true }, { x = 42.7, y = 48.2, z = 43.2, r = 64, n = 3, alt = true }, { x = 46.7, y = 54.5, z = 6.7, r = 78, n = 7, alt = true }, { x = 41, y = 52.6, z = 129.1, r = 47, n = 3, alt = true }, { x = 48, y = 57.7, z = 6.5, r = 71, n = 5, alt = true }, { x = 44.4, y = 57.8, z = 18, r = 60, n = 4, alt = true }, { x = 47.9, y = 60.9, z = 0.9, r = 47, n = 3, alt = true }, { x = 44.3, y = 60.9, z = 42.2, r = 69, n = 5, alt = true }, { x = 50.2, y = 62.6, z = -4.7, r = 47, n = 1, alt = true }, { x = 47.4, y = 64.2, z = 26.4, r = 69, n = 3, alt = true }, { x = 49.7, y = 66.8, z = 10.5, r = 47, n = 3, alt = true }, { x = 46, y = 67.1, z = 61.8, r = 47, n = 1, alt = true } }, lvl = 51 },
-					},
-				},
-				{
 					title = "Return the mark to {npc:239831}",
-					note = "Recover before accepting the next quest. {npc:239831} is 55. Stay with her when the event starts.",
+					note = "Cross back over the bridge and take the beach north to {npc:239831}. Clear a spot and recover before the hand-in. {npc:239831} is level 55 and turns hostile during the quest.",
 					when = { { k = "level", op = ">=", n = 53 }, { k = "complete", q = 89038 } },
 					goals = {
 						{ t = "turnin", quest = 89038, title = "A Monumental Task", npc = 239831, npcName = "Saria Fairmoon", map = 1447, x = 50.56, y = 42.7, z = 6.5, f = "e" },
@@ -1647,23 +1535,8 @@ do
 					},
 				},
 				{
-					title = "The way out below Eldarath",
-					note = "Return by the upper path west. Stay north of Krellian.",
-					when = { { k = "level", op = ">=", n = 53 }, { k = "level", op = "<", n = 54, frac = 0.62 }, { k = "onquest", q = { 89470, 88812 } } },
-					goals = {
-						{ t = "kill", target = "Spitelash Myrmidon", npc = 6196, count = 3, map = 1447, x = 42.83, y = 48.17, z = 43.2, f = "e", spots = { { x = 42.83, y = 48.17, z = 43.2, r = 71, n = 3 }, { x = 44.8, y = 50.4, z = 14.6, r = 60, n = 4, alt = true }, { x = 41, y = 52.6, z = 129.1, r = 47, n = 3, alt = true }, { x = 47, y = 47.9, z = 7.9, r = 67, n = 6, alt = true }, { x = 46.1, y = 43.1, z = 19.1, r = 84, n = 5, alt = true }, { x = 46.7, y = 54.5, z = 6.7, r = 78, n = 7, alt = true }, { x = 48.5, y = 51, z = -1.2, r = 64, n = 5, alt = true }, { x = 44.4, y = 57.8, z = 18, r = 60, n = 4, alt = true }, { x = 48.8, y = 43.4, z = 11.8, r = 59, n = 6, alt = true }, { x = 48, y = 57.7, z = 6.5, r = 71, n = 5, alt = true }, { x = 44.3, y = 60.9, z = 42.2, r = 69, n = 5, alt = true }, { x = 47.9, y = 60.9, z = 0.9, r = 47, n = 3, alt = true }, { x = 47.4, y = 64.2, z = 26.4, r = 69, n = 3, alt = true }, { x = 50.2, y = 62.6, z = -4.7, r = 47, n = 1, alt = true }, { x = 46, y = 67.1, z = 61.8, r = 47, n = 1, alt = true }, { x = 49.7, y = 66.8, z = 10.5, r = 47, n = 3, alt = true } }, lvl = 51 },
-					},
-				},
-				{
-					title = "The northwestern exit",
-					note = "Stay clear of the warlord while you leave. His order only opens after your report.",
-					when = { { k = "level", op = ">=", n = 53 }, { k = "level", op = "<", n = 54, frac = 0.62 }, { k = "onquest", q = { 89470, 88812 } } },
-					goals = {
-						{ t = "kill", target = "Spitelash Serpent Guard", npc = 6194, count = 4, map = 1447, x = 39.51, y = 49.13, z = 88.8, f = "e", spots = { { x = 39.51, y = 49.13, z = 88.8, r = 69, n = 3 }, { x = 41, y = 50, z = 111.5, r = 42, n = 5, alt = true }, { x = 37.9, y = 49.7, z = 83.4, r = 45, n = 3, alt = true }, { x = 41, y = 46.3, z = 87.5, r = 42, n = 2, alt = true }, { x = 40.9, y = 53.9, z = 107.5, r = 79, n = 7, alt = true }, { x = 36.3, y = 52.2, z = 85.2, r = 69, n = 5, alt = true }, { x = 37.7, y = 54.4, z = 86, r = 42, n = 1, alt = true }, { x = 39.4, y = 58.2, z = 96.7, r = 42, n = 2, alt = true }, { x = 36.1, y = 56.7, z = 82.1, r = 62, n = 4, alt = true }, { x = 37, y = 60.5, z = 91, r = 53, n = 4, alt = true }, { x = 39.3, y = 61.4, z = 85.3, r = 42, n = 2, alt = true }, { x = 41.8, y = 61.6, z = 98, r = 42, n = 1, alt = true }, { x = 40.2, y = 64, z = 87.1, r = 42, n = 1, alt = true }, { x = 44, y = 63.7, z = 103.7, r = 42, n = 1, alt = true } }, lvl = 49 },
-					},
-				},
-				{
 					title = "The ward for Truesong",
+					note = "If you only have the ward, return straight to {area:3137}. Leave the inner ruins alone.",
 					when = { { k = "complete", q = 88812 } },
 					goals = {
 						{ t = "turnin", quest = 88812, title = "Reclaiming Ravencrest", npc = 239822, npcName = "Commander Truesong", map = 1447, x = 11.81, y = 78.36, z = 107.2, f = "e" },

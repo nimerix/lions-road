@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/azshara
 title Ravencrest and the island landing pad
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 11
+version 12
 faction Alliance
 levels 54-56
 zone Azshara
@@ -14,31 +14,7 @@ step Commander Truesong’s ward
   when !onquest 88812
   zone Azshara
   accept 88812
-  tip Take the ward. Check for the flare gun and the four rubbings before leaving. The route visits all three stones on one trip.
-
-step The northern approach to Eldarath
-  when level>=53
-  when level<54.62
-  when onquest 88812,89038,3449
-  zone Azshara
-  kill 6194 x4 @39.51,49.13 era
-  tip Pass north of the central ruins. Avoid the warlord on the lower terrace.
-
-step The gap east of the stairs
-  when level>=53
-  when level<54.62
-  when onquest 88812,89038,3449
-  zone Azshara
-  kill 6196 x3 @42.83,48.17 era
-  tip Move east through the gap. Pull the nearby myrmidons around the corner.
-
-step The beach before Saria
-  when level>=53
-  when level<54.62
-  when onquest 88812,89038,3449
-  zone Azshara
-  kill 247470 x5 @47.20,45.92 era
-  tip Take the north end of the beach. Saria is just above the waterline.
+  tip Take the ward. If Saria has no order for you, go straight to the bridge. Stay on shore and avoid the deep channel.
 
 step Saria’s mark at the monument
   when level>=53
@@ -49,63 +25,7 @@ step Saria’s mark at the monument
   when !onquest 89038
   zone Azshara
   accept 89038
-  tip Take Saria’s order before going south. If you already have the ward you can do both jobs on the same crossing.
-
-step The southbound shore below the strand
-  when level>=53
-  when level<54.62
-  when onquest 88812,89038,3449
-  zone Azshara
-  kill 247470 x5 @47.94,50.94 era
-  tip Walk down the sand. Keep the water to your left and the naga ruins to your right.
-
-step The bend in the beach
-  when level>=53
-  when level<54.62
-  when onquest 88812,89038,3449
-  zone Azshara
-  kill 6195 x4 @45.49,56.06 era
-  tip Pull the sirens away from the ruins. Keep to the shore rather than crossing the terraces.
-
-step The path past the lower steps
-  when level>=53
-  when level<54.62
-  when onquest 88812,89038,3449
-  zone Azshara
-  kill 6196 x4 @44.43,58.04 era
-  tip Circle south on the beach. Stay out of the ruins to the west.
-
-step The south end of the inlet
-  when level>=53
-  when level<54.62
-  when onquest 88812,89038,3449
-  zone Azshara
-  kill 247470 x5 @47.57,61.74 era
-  tip Leave the lower stairway behind. Follow the beach toward the point.
-
-step The lower shelf above the water
-  when level>=53
-  when level<54.62
-  when onquest 88812,89038,3449
-  zone Azshara
-  kill 6195 x3 @46.53,65.68 era
-  tip Finish the last sirens between you and the turn east.
-
-step The coast toward the monument
-  when level>=53
-  when level<54.62
-  when onquest 88812,89038,3449
-  zone Azshara
-  kill 272374 x4 @57.65,73.69 era
-  tip Stay on shore. Avoid the deep channel and its sharks.
-
-step The approach to the first stone
-  when level>=53
-  when level<54.62
-  when onquest 88812,89038,3449
-  zone Azshara
-  kill 272374 x3 @63.44,77.27 era
-  tip Look left before you reach the bridge. The first stone is on this side.
+  tip Pass north of the ruins to Saria. Take her order, then follow the beach south to the bridge. Pull only what blocks the path.
 
 step Battlemasters before the bridge
   when level>=53
@@ -146,7 +66,7 @@ step The mark in the eastern ruins
   when onquest 89038
   zone Azshara
   collect 238517 quest 89038.1 @71.19,89.62 live
-  tip Take the mark before leaving the high ground. The landing pad is farther east.
+  tip Loot the mark before leaving the high ground. Only head east to the landing pad with all four rubbings and the flare gun.
 
 step Signal Xiggs at the landing pad
   when level>=53
@@ -165,45 +85,13 @@ step The four rubbings for Xiggs
   turnin 3449
   tip Use the flare on the landing pad. If the pilot does not arrive, skip this stop.
 
-step The strand below the bridge
-  when level>=53
-  when level<54.62
-  when onquest 88812,89038,3449
-  zone Azshara
-  kill 272374 x4 @57.65,73.69 era
-  tip Retrace the bridge and follow the coast west. Leave the open water alone.
-
-step North past the beach stairs
-  when level>=53
-  when level<54.62
-  when onquest 88812,89038,3449
-  zone Azshara
-  kill 247470 x5 @47.57,61.74 era
-  tip Use the sand north toward Saria. Stay below the ruins.
-
-step The middle of the strand
-  when level>=53
-  when level<54.62
-  when onquest 88812,89038,3449
-  zone Azshara
-  kill 247470 x5 @47.21,54.26 era
-  tip Follow the waterline to the north. Watch for patrols just inside the ruins.
-
-step The approach to Saria’s camp
-  when level>=53
-  when level<54.62
-  when complete 89038
-  zone Azshara
-  kill 6196 x4 @47.93,42.34 era
-  tip Clear the edge of the beach first. Saria can turn hostile during the hand-in.
-
 step Return the mark to Saria
   when level>=53
   when complete 89038
   zone Azshara
   turnin 89038
   accept 89053
-  tip Recover before accepting the next quest. Saria is 55. Stay with her when the event starts.
+  tip Cross back over the bridge and take the beach north to Saria. Clear a spot and recover before the hand-in. Saria is level 55 and turns hostile during the quest.
 
 step Saria beside the knapsack
   when level>=53
@@ -218,26 +106,11 @@ step The knapsack at the campsite
   turnin 89053
   accept 89470
 
-step The way out below Eldarath
-  when level>=53
-  when level<54.62
-  when onquest 89470,88812
-  zone Azshara
-  kill 6196 x3 @42.83,48.17 era
-  tip Return by the upper path west. Stay north of Krellian.
-
-step The northwestern exit
-  when level>=53
-  when level<54.62
-  when onquest 89470,88812
-  zone Azshara
-  kill 6194 x4 @39.51,49.13 era
-  tip Stay clear of the warlord while you leave. His order only opens after your report.
-
 step The ward for Truesong
   when complete 88812
   zone Azshara
   turnin 88812
+  tip If you only have the ward, return straight to Talrendis Point. Leave the inner ruins alone.
 
 step The knapsack for Truesong
   when complete 89470

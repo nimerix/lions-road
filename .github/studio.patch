@@ -220,8 +220,8 @@ diff --git a/guides/chapters/27-searing-gorge.guide b/guides/chapters/27-searing
 diff --git a/guides/chapters/30-azshara.guide b/guides/chapters/30-azshara.guide
 --- a/guides/chapters/30-azshara.guide
 +++ b/guides/chapters/30-azshara.guide
-@@ -108,37 +108,29 @@
-   tip Look left before you reach the bridge. The first stone is on this side.
+@@ -28,37 +28,29 @@
+   tip Pass north of the ruins to Saria. Take her order, then follow the beach south to the bridge. Pull only what blocks the path.
 
 -step Battlemasters before the bridge
 +step The first power stone
