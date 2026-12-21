@@ -8,30 +8,19 @@ diff --git a/guides/chapters/14-farholde.guide b/guides/chapters/14-farholde.gui
 +  talk 257087 @60.59,81.57 map 2548 live -- Learn the Farholde Keep flight path from Gretchen Mayberry.
    accept 95943
    accept 95156
-@@ -483,6 +483,8 @@
-   skipto port when level<37
-   zone Riverglades
-+  when zone "Riverglades"
-+  keep boarding Fly to Refuge Pointe.
-   goto 60.59,81.57 "Farholde flight master" live
--  fly "Refuge Pointe"
-+  enter "Arathi Highlands" -- Fly to Refuge Pointe.
+@@ -481,6 +481,7 @@
 
- step Shards of Myzrael
-@@ -630,6 +632,8 @@
- step Return flight to Booty Bay
+ step From Farholde to the valley
++  keep boarding Fly to Thelsamar.
    when zone "Riverglades"
-+  keep boarding Fly to Booty Bay.
-+  zone Riverglades
-   goto 60.59,81.57 "Farholde flight master" live
--  fly "Booty Bay"
-+  enter "Stranglethorn Vale" -- Fly to Booty Bay.
-
- step Booty Bay from Refuge Pointe
+   zone Riverglades
+   goto 60.59,81.57 "Farholde Keep flight master" live
+-  fly "Thelsamar"
++  enter "Loch Modan" -- Fly to Thelsamar.
 diff --git a/guides/chapters/15-gurubashi.guide b/guides/chapters/15-gurubashi.guide
 --- a/guides/chapters/15-gurubashi.guide
 +++ b/guides/chapters/15-gurubashi.guide
-@@ -725,6 +725,7 @@
+@@ -312,6 +312,7 @@
    when zone "Arathi Highlands"
    zone Arathi Highlands
 +  keep boarding Fly to Farholde Keep.
@@ -40,7 +29,7 @@ diff --git a/guides/chapters/15-gurubashi.guide b/guides/chapters/15-gurubashi.g
 +  enter "Riverglades" -- Fly to Farholde Keep.
 
  step Farholde if you stayed at Thelsamar
-@@ -734,6 +735,7 @@
+@@ -321,6 +322,7 @@
    when zone "Loch Modan"
    zone Loch Modan
 +  keep boarding Fly to Farholde Keep.
@@ -48,43 +37,20 @@ diff --git a/guides/chapters/15-gurubashi.guide b/guides/chapters/15-gurubashi.g
 -  fly "Farholde Keep"
 +  enter "Riverglades" -- Fly to Farholde Keep.
 
- step Before the Sunnyglade ruins
-@@ -1103,6 +1105,7 @@
+ step The west road from Farholde
+@@ -798,9 +800,10 @@
+
+ step From the keep to the foothills
++  keep boarding Fly to Southshore.
+   label homestretch
    when zone "Riverglades"
    zone Riverglades
-+  keep boarding Fly to Booty Bay.
    goto 60.59,81.57 "Farholde Keep flight master" live
--  fly "Booty Bay"
-+  enter "Stranglethorn Vale" -- Fly to Booty Bay.
+-  fly "Southshore"
++  enter "Hillsbrad Foothills" -- Fly to Southshore.
 
- step The flight from the loch to the bay
-@@ -1852,12 +1855,14 @@
-   when zone "Stormwind City"
-   zone Stormwind City
-+  keep boarding Fly to Farholde Keep.
-   goto 66.30,62.67 "Stormwind flight master" era
--  fly "Farholde Keep"
-+  enter "Riverglades" -- Fly to Farholde Keep.
-
- step Farholde from Darkshire
-   when zone "Duskwood"
-   zone Duskwood
-+  keep boarding Fly to Farholde Keep.
-   goto 77.59,44.38 "Darkshire flight master" era
--  fly "Farholde Keep"
-+  enter "Riverglades" -- Fly to Farholde Keep.
-
- step Supplies for Brother Lowley
-@@ -2088,6 +2093,7 @@
-   when !bound "Booty Bay"
-   zone Riverglades
-+  keep boarding Fly to Booty Bay.
-   goto 60.59,81.57 "Farholde Keep flight master" live
--  fly "Booty Bay"
-+  enter "Stranglethorn Vale" -- Fly to Booty Bay.
-
- step Return to Booty Bay
-@@ -2121,6 +2127,7 @@
+ step The flight from the loch to the foothills
+@@ -1722,6 +1725,7 @@
    when zone "Riverglades"
    zone Riverglades
 +  keep boarding Fly to Booty Bay.
@@ -96,21 +62,24 @@ diff --git a/guides/chapters/15-gurubashi.guide b/guides/chapters/15-gurubashi.g
 diff --git a/guides/chapters/16-booty-bay.guide b/guides/chapters/16-booty-bay.guide
 --- a/guides/chapters/16-booty-bay.guide
 +++ b/guides/chapters/16-booty-bay.guide
-@@ -878,6 +878,8 @@
- step Aerie Peak to Farholde Keep
-   zone The Hinterlands
-+  when zone "The Hinterlands"
+@@ -654,7 +654,9 @@
+
+ step Thelsamar to Farholde Keep
++  when zone "Loch Modan"
 +  keep boarding Fly to Farholde Keep.
-   goto 11.11,46.09 "Aerie Peak flight master" era
+   zone Loch Modan
+   goto 33.94,50.79 "Thelsamar flight master" era
 -  fly "Farholde Keep"
 +  enter "Riverglades" -- Fly to Farholde Keep.
 
  step The west road from Farholde
-@@ -1460,6 +1462,8 @@
+@@ -1243,8 +1245,10 @@
+
  step Back to the bay for the crossing
-   zone Riverglades
 +  when zone "Riverglades"
 +  keep boarding Fly to Booty Bay.
+   when !zone "Stranglethorn Vale"
+   zone Riverglades
    goto 60.59,81.57 "Farholde Keep flight master" live
 -  fly "Booty Bay"
 +  enter "Stranglethorn Vale" -- Fly to Booty Bay.
@@ -140,37 +109,7 @@ diff --git a/guides/chapters/19-badlands.guide b/guides/chapters/19-badlands.gui
 diff --git a/guides/chapters/20-aerie-peak.guide b/guides/chapters/20-aerie-peak.guide
 --- a/guides/chapters/20-aerie-peak.guide
 +++ b/guides/chapters/20-aerie-peak.guide
-@@ -268,6 +268,8 @@
- step Aerie Peak to Farholde Keep
-   zone The Hinterlands
-+  when zone "The Hinterlands"
-+  keep boarding Fly to Farholde Keep.
-   goto 11.11,46.09 "Aerie Peak flight master" era
--  fly "Farholde Keep"
-+  enter "Riverglades" -- Fly to Farholde Keep.
-
- step The shipment for Demar
-@@ -734,6 +736,8 @@
-   when taxi "Sentinel Hill"
-   zone Riverglades
-+  when zone "Riverglades"
-+  keep boarding Fly to Sentinel Hill.
-   goto 60.59,81.57 "Farholde Keep flight master" live
--  fly "Sentinel Hill"
-+  enter "Westfall" -- Fly to Sentinel Hill.
-
- step Grimbooze south of Sentinel Hill
-@@ -756,6 +760,8 @@
-   when !zone "Stranglethorn Vale"
-   zone Riverglades
-+  when zone "Riverglades"
-+  keep boarding Fly to Booty Bay.
-   goto 60.59,81.57 "Farholde Keep flight master" live
--  fly "Booty Bay"
-+  enter "Stranglethorn Vale" -- Fly to Booty Bay.
-
- step Dizzy One-Eye if you missed him on the docks
-@@ -855,5 +861,6 @@
+@@ -254,5 +254,6 @@
    when onquest 95322
    zone Stranglethorn Vale
 -  interact 639870 "Bloodsail Trunk" quest 95322.1 @29.85,71.00 era
@@ -178,49 +117,10 @@ diff --git a/guides/chapters/20-aerie-peak.guide b/guides/chapters/20-aerie-peak
 +  task "Open the Bloodsail Trunk among the tents." @29.85,71.00 era
    tip Look among the tents as you leave town. Skip the trunk if the mercenaries are packed together.
 
-diff --git a/guides/chapters/21-lost-rigger.guide b/guides/chapters/21-lost-rigger.guide
---- a/guides/chapters/21-lost-rigger.guide
-+++ b/guides/chapters/21-lost-rigger.guide
-@@ -604,6 +604,8 @@
-   when onquest 94893
-   zone Riverglades
-+  when zone "Riverglades"
-+  keep boarding Fly to Stormwind.
-   goto 60.59,81.57 "Farholde Keep flight master" live
--  fly "Stormwind"
-+  enter "Stormwind City" -- Fly to Stormwind.
-
- step The letter for Abigail
-@@ -629,6 +631,7 @@
-   when zone "Riverglades"
-   zone Riverglades
-+  keep boarding Fly to Booty Bay.
-   goto 60.59,81.57 "Farholde Keep flight master" live
--  fly "Booty Bay"
-+  enter "Stranglethorn Vale" -- Fly to Booty Bay.
-
- step MacKinley's cargo
-@@ -855,5 +858,6 @@
-   when onquest 95322
-   zone Stranglethorn Vale
--  interact 639870 "Bloodsail Trunk" quest 95322.1 @29.85,71.00 era
-+  when !complete 95322
-+  task "Open the Bloodsail Trunk among the tents." @29.85,71.00 era
-   tip Look among the tents as you leave town. Skip the trunk if the mercenaries are packed together.
-
-@@ -1326,5 +1330,7 @@
- step Farholde on the way back to the port
-   label keep
--  fly "Farholde Keep"
-+  when !zone "Riverglades"
-+  keep boarding Fly from your current flight master to Farholde Keep.
-+  enter "Riverglades" -- Fly to Farholde Keep from your current flight master.
-
- step The shipment for Demar
 diff --git a/guides/chapters/23-shendralas.guide b/guides/chapters/23-shendralas.guide
 --- a/guides/chapters/23-shendralas.guide
 +++ b/guides/chapters/23-shendralas.guide
-@@ -333,5 +333,7 @@
+@@ -334,5 +334,7 @@
 
  step The sieve on the temple's upper floor
 -  collect 255662 quest 96018 @46.02,78.06 live
@@ -229,7 +129,7 @@ diff --git a/guides/chapters/23-shendralas.guide b/guides/chapters/23-shendralas
 +  collect 255662 @46.02,78.06 live
 
  step Mana from the rifts
-@@ -340,8 +342,12 @@
+@@ -341,8 +343,12 @@
 
  step Repair the eastern pylon first
 -  use 271882 quest 96018.3 @73.62,23.07 live
@@ -244,7 +144,7 @@ diff --git a/guides/chapters/23-shendralas.guide b/guides/chapters/23-shendralas
 +  use 271882 @43.68,34.74 live -- Repair the western pylon with your last four crystals. Check both repairs before leaving.
 
  step Marauders between the pylons
-@@ -360,5 +366,8 @@
+@@ -361,5 +367,8 @@
 
  step Mordent's account at the overlook
 +  when complete 96018
@@ -256,41 +156,41 @@ diff --git a/guides/chapters/23-shendralas.guide b/guides/chapters/23-shendralas
 diff --git a/guides/chapters/24-woodpaw.guide b/guides/chapters/24-woodpaw.guide
 --- a/guides/chapters/24-woodpaw.guide
 +++ b/guides/chapters/24-woodpaw.guide
-@@ -475,10 +475,9 @@
-   when turnedin 3842
-   when taxi "Aerie Peak"
--  when taxi "Farholde Keep"
-   when !turnedin 3843
-   when !onquest 3843
-   zone Thousand Needles
-   accept 3843
--  tip The egg lasts an hour. Only take it if you are boarding the next boat at Steamwheedle. Fly straight from Farholde to Aerie Peak.
-+  tip Skip the egg unless you know the Farholde Keep flight path and can board the next boat at Steamwheedle. You have one hour. Fly straight from Farholde to Aerie Peak.
+@@ -315,8 +315,10 @@
 
- step The booster from the marsh
-@@ -631,6 +630,8 @@
-   label lodge
-   zone Riverglades
+ step Stormwind for Abigail
 +  when zone "Riverglades"
-+  keep boarding Fly to Aerie Peak.
++  keep boarding Fly to Stormwind.
+   when onquest 94893
+   zone Riverglades
    goto 60.59,81.57 "Farholde Keep flight master" live
--  fly "Aerie Peak"
-+  enter "The Hinterlands" -- Fly to Aerie Peak.
+-  fly "Stormwind"
++  enter "Stormwind City" -- Fly to Stormwind.
 
- step The timed delivery to Agnar
+ step The letter for Abigail
+@@ -333,8 +335,9 @@
+
+ step The cargo flight from Farholde Keep
++  keep boarding Fly to Booty Bay.
+   when zone "Riverglades"
+   zone Riverglades
+   goto 60.59,81.57 "Farholde Keep flight master" live
+-  fly "Booty Bay"
++  enter "Stranglethorn Vale" -- Fly to Booty Bay.
+
+ step MacKinley's cargo
+@@ -405,5 +408,6 @@
+   when onquest 95322
+   zone Stranglethorn Vale
+-  interact 639870 "Bloodsail Trunk" quest 95322.1 @29.85,71.00 era
++  when !complete 95322
++  task "Open the Bloodsail Trunk among the tents." @29.85,71.00 era
+   tip Look among the tents as you leave town. Skip the trunk if the mercenaries are packed together.
+
 diff --git a/guides/chapters/27-searing-gorge.guide b/guides/chapters/27-searing-gorge.guide
 --- a/guides/chapters/27-searing-gorge.guide
 +++ b/guides/chapters/27-searing-gorge.guide
-@@ -32,6 +32,7 @@
-   when zone "Riverglades"
-   zone Riverglades
-+  keep boarding Fly to Aerie Peak.
-   goto 60.59,81.57 "Farholde Keep flight master" live
--  fly "Aerie Peak"
-+  enter "The Hinterlands" -- Fly to Aerie Peak.
-
- step Thelsamar to Aerie Peak
-@@ -182,6 +183,7 @@
+@@ -35,6 +35,7 @@
    when zone "Riverglades"
    zone Riverglades
 +  keep boarding Fly to Thelsamar.
@@ -299,7 +199,7 @@ diff --git a/guides/chapters/27-searing-gorge.guide b/guides/chapters/27-searing
 +  enter "Loch Modan" -- Fly to Thelsamar.
 
  step Stormwind to Thelsamar
-@@ -325,6 +327,7 @@
+@@ -178,6 +179,7 @@
    when zone "Riverglades"
    zone Riverglades
 +  keep boarding Fly to Thorium Point.
@@ -308,22 +208,10 @@ diff --git a/guides/chapters/27-searing-gorge.guide b/guides/chapters/27-searing
 +  enter "Searing Gorge" -- Fly to Thorium Point.
 
  step Thelsamar to Thorium Point
-diff --git a/guides/chapters/28-nethergarde.guide b/guides/chapters/28-nethergarde.guide
---- a/guides/chapters/28-nethergarde.guide
-+++ b/guides/chapters/28-nethergarde.guide
-@@ -167,6 +167,6 @@
-   when onquest 93679
-   zone Swamp of Sorrows
--  complete 93679 @24.69,31.48 era
--  tip Speak to Magtoor and stay for the vision. Do not attack the exiles.
-+  task "Speak to Magtoor and watch Onku’s vision until the quest is ready." @24.69,31.48 era
-+  tip Do not attack the exiles.
-
- step The vision for Magtoor
 diff --git a/guides/chapters/30-azshara.guide b/guides/chapters/30-azshara.guide
 --- a/guides/chapters/30-azshara.guide
 +++ b/guides/chapters/30-azshara.guide
-@@ -113,37 +113,29 @@
+@@ -108,37 +108,29 @@
    tip Look left before you reach the bridge. The first stone is on this side.
 
 -step Battlemasters before the bridge
@@ -383,7 +271,7 @@ diff --git a/guides/chapters/30-azshara.guide b/guides/chapters/30-azshara.guide
 diff --git a/guides/chapters/33-hyjal.guide b/guides/chapters/33-hyjal.guide
 --- a/guides/chapters/33-hyjal.guide
 +++ b/guides/chapters/33-hyjal.guide
-@@ -266,13 +266,22 @@
+@@ -267,13 +267,22 @@
    use 269944 quest 93747.2 @62.9,82.9 map 2482 live -- Plant seeds beside the ruined catapult.
    use 269944 quest 93747.3 @66.1,83.5 map 2482 live -- Plant seeds beside the ruined flying machine.
 -  use 269998 quest 95611.1 @66.76,83.51 map 2482 live -- Bury the remains at the shrine.
@@ -408,7 +296,7 @@ diff --git a/guides/chapters/33-hyjal.guide b/guides/chapters/33-hyjal.guide
 +  talk 260626 @55.10,82.55 map 2482 live -- Learn the Tainted Foothills flight path from Bluebell.
 
  step Hyacinth and Fraxinus
-@@ -429,5 +438,12 @@
+@@ -430,5 +439,12 @@
    turnin 96559
    accept 93383
 -  complete 93383 @25.66,74.26 live -- Wait for the safety countdown before opening the pack.
@@ -445,6 +333,21 @@ diff --git a/guides/chapters/34-silithus.guide b/guides/chapters/34-silithus.gui
 +  enter "Un'Goro Crater" -- Fly to Marshal's Refuge.
 
  step Quixxil at the refuge
+diff --git a/guides/chapters/53-sorrow-hill.guide b/guides/chapters/53-sorrow-hill.guide
+--- a/guides/chapters/53-sorrow-hill.guide
++++ b/guides/chapters/53-sorrow-hill.guide
+@@ -76,8 +76,9 @@
+
+ step Onku’s vision beside Magtoor
++  when !complete 93679
+   when onquest 93679
+   zone Swamp of Sorrows
+-  complete 93679 @24.69,31.48 era
+-  tip Speak to Magtoor and stay for the vision. Do not attack the exiles.
++  task "Speak to Magtoor and watch Onku’s vision until the quest is ready." @24.69,31.48 era
++  tip Do not attack the exiles.
+
+ step The vision for Magtoor
 diff --git a/guides/chapters/66-barkskin.guide b/guides/chapters/66-barkskin.guide
 --- a/guides/chapters/66-barkskin.guide
 +++ b/guides/chapters/66-barkskin.guide
@@ -524,34 +427,7 @@ diff --git a/guides/chapters/67-western-post.guide b/guides/chapters/67-western-
 diff --git a/guides/chapters/68-winterfall.guide b/guides/chapters/68-winterfall.guide
 --- a/guides/chapters/68-winterfall.guide
 +++ b/guides/chapters/68-winterfall.guide
-@@ -62,6 +62,8 @@
-   when !turnedin 84211
-   zone Mount Hyjal
-+  when zone "Mount Hyjal"
-+  keep boarding Fly to Gadgetzan.
-   goto 55.10,82.55 "Tainted Foothills flight master" live
--  fly "Gadgetzan"
-+  enter "Tanaris" -- Fly to Gadgetzan.
-
- step The mech at the south end of Tanaris
-@@ -107,7 +109,14 @@
-   when onquest 84137
-   zone Tanaris
--  turnin 84137 npc 228956 @59.20,99.60 era
-+  keep safety Swim to the rig and take the ramp before talking to Sebastian.
-+  goto 59.20,99.60 "Sebastian Jurgens on the oil rig" era
-+  tip Swim toward the light and continue past the island to the rig. Take the ramp up.
-+
-+step Sebastian’s message on the platform
-+  when onquest 84137
-+  zone Tanaris
-+  turnin 84137 npc 228956
-   accept 84138
--  tip Swim toward the light and continue past the island to the rig. Take the ramp up. Use the hearth after accepting the message.
-+  tip Stay on the rig. Take the message from Sebastian before you hearth.
-
- step From the rig directly to Everlook
-@@ -136,6 +145,7 @@
+@@ -63,6 +63,7 @@
    when zone "Mount Hyjal"
    zone Mount Hyjal
 +  keep boarding Fly to Everlook.
@@ -559,7 +435,7 @@ diff --git a/guides/chapters/68-winterfall.guide b/guides/chapters/68-winterfall
 -  fly "Everlook"
 +  enter "Winterspring" -- Fly to Everlook.
 
- step Nami in Everlook
+ step The near side of Winterfall Village
 diff --git a/guides/chapters/69-summit.guide b/guides/chapters/69-summit.guide
 --- a/guides/chapters/69-summit.guide
 +++ b/guides/chapters/69-summit.guide
