@@ -39716,7 +39716,7 @@ do
 			next = "lions-road/alliance/human-solo/thandol",
 			author = "Michael Pearce",
 			version = 14,
-			names = { ["area:1022"] = "Bluegill Marsh", ["area:108"] = "Sentinel Hill", ["area:11"] = "Wetlands", ["area:144"] = "Thelsamar", ["area:146"] = "Stonewrought Dam", ["area:148"] = "Darkshore", ["area:150"] = "Menethil Harbor", ["area:205"] = "Dun Modr", ["area:2103"] = "Menethil Keep", ["area:2104"] = "Deepwater Tavern", ["area:271"] = "Southshore", ["area:331"] = "Ashenvale", ["area:38"] = "Loch Modan", ["area:415"] = "Astranaar", ["area:42"] = "Darkshire", ["area:442"] = "Auberdine", ["area:69"] = "Lakeshire", ["area:71"] = "Stonewatch Falls", ["area:836"] = "Dun Algaz", ["area:94"] = "Raven Hill", ["item:279915"] = "Nord'el", ["item:4371"] = "Bronze Tube", ["item:5177"] = "Water Totem", ["item:6637"] = "Water Sapta", ["npc:1040"] = "Fen Creeper", ["npc:1076"] = "Merrin Rockweaver", ["npc:1078"] = "Ormer Ironbraid", ["npc:1217"] = "Glorin Steelbrow", ["npc:1239"] = "First Mate Fitzsimmons", ["npc:1242"] = "Karl Boran", ["npc:1259"] = "Gobbler", ["npc:1340"] = "Mountaineer Kadrell", ["npc:1418"] = "Bluegill Raider", ["npc:1448"] = "Neal Allen", ["npc:1480"] = "Caitlin Grassman", ["npc:2096"] = "Tarrel Rockweaver", ["npc:2104"] = "Captain Stoutfist", ["npc:2111"] = "Sida", ["npc:258043"] = "Norric Lochthane", ["npc:258203"] = "Hervdana Saegrund", ["npc:270589"] = "Nightveiled Rotheap", ["npc:270844"] = "Sylessa Duskwhisper", ["npc:270892"] = "Goaz Warder", ["quest:464"] = "War Banners", ["quest:98221"] = "From the Ashes", ["zone:1436"] = "Westfall", ["zone:1453"] = "Stormwind" },
+			names = { ["area:1022"] = "Bluegill Marsh", ["area:108"] = "Sentinel Hill", ["area:11"] = "Wetlands", ["area:144"] = "Thelsamar", ["area:146"] = "Stonewrought Dam", ["area:148"] = "Darkshore", ["area:150"] = "Menethil Harbor", ["area:2103"] = "Menethil Keep", ["area:2104"] = "Deepwater Tavern", ["area:271"] = "Southshore", ["area:331"] = "Ashenvale", ["area:38"] = "Loch Modan", ["area:415"] = "Astranaar", ["area:42"] = "Darkshire", ["area:442"] = "Auberdine", ["area:69"] = "Lakeshire", ["area:71"] = "Stonewatch Falls", ["area:836"] = "Dun Algaz", ["area:94"] = "Raven Hill", ["item:279915"] = "Nord'el", ["item:4371"] = "Bronze Tube", ["item:5177"] = "Water Totem", ["item:6637"] = "Water Sapta", ["npc:1040"] = "Fen Creeper", ["npc:1076"] = "Merrin Rockweaver", ["npc:1078"] = "Ormer Ironbraid", ["npc:1217"] = "Glorin Steelbrow", ["npc:1239"] = "First Mate Fitzsimmons", ["npc:1242"] = "Karl Boran", ["npc:1259"] = "Gobbler", ["npc:1340"] = "Mountaineer Kadrell", ["npc:1418"] = "Bluegill Raider", ["npc:1448"] = "Neal Allen", ["npc:1480"] = "Caitlin Grassman", ["npc:2096"] = "Tarrel Rockweaver", ["npc:2104"] = "Captain Stoutfist", ["npc:2111"] = "Sida", ["npc:258043"] = "Norric Lochthane", ["npc:258203"] = "Hervdana Saegrund", ["npc:270589"] = "Nightveiled Rotheap", ["npc:270844"] = "Sylessa Duskwhisper", ["npc:270892"] = "Goaz Warder", ["quest:464"] = "War Banners", ["quest:98221"] = "From the Ashes", ["zone:1436"] = "Westfall", ["zone:1453"] = "Stormwind" },
 			written = { ["Follow the giant crocolisks toward the shore. Return to {npc:2096} before the wrecks."] = "Follow the giant crocolisks toward the shore. Return to Tarrel before the wrecks.", ["Hollee's note for {npc:2096}"] = "Hollee's note for Tarrel", ["Llana’s message for {npc:1480}"] = "Llana’s message for Caitlin", ["Return to {npc:1078}"] = "Return to Ormer", ["Take a {item:4371} for {area:42} if {npc:1448} has one in stock."] = "Take a Bronze Tube for Darkshire if Neal has one in stock.", ["The flight master on the way to {npc:1242}"] = "The flight master on the way to Karl", ["Walk down from {npc:258203}’s cave and wade into the pool at the foot of the falls."] = "Walk down from Hervdana’s cave and wade into the pool at the foot of the falls.", ["Whelgar and {npc:1078} on the quarry ramp"] = "Whelgar and Ormer on the quarry ramp", ["{npc:1076} at the excavation"] = "Merrin at the excavation", ["{npc:1078} if you already have Sarltooth's talon"] = "Ormer if you already have Sarltooth's talon", ["{npc:1078} if you arrive before level 26"] = "Ormer if you arrive before level 26", ["{npc:1217} at the tavern if you have the eye"] = "Glorin at the tavern if you have the eye", ["{npc:1217} at {area:2104}"] = "Glorin at Deepwater Tavern", ["{npc:1217}'s delivery for {zone:1453}"] = "Glorin's delivery for Stormwind", ["{npc:1242} before taking the road east"] = "Karl before taking the road east", ["{npc:1242} if you still have the statuette"] = "Karl if you still have the statuette", ["{npc:1242}'s statuette for {npc:2104}"] = "Karl's statuette for Captain Stoutfist", ["{npc:1480} if you have the gland"] = "Caitlin if you have the gland", ["{npc:2096} on the harbor road"] = "Tarrel on the harbor road", ["{npc:2096} on the way out of Menethil"] = "Tarrel on the way out of Menethil", ["{npc:258043} and the remaining drops"] = "Norric and the remaining drops", ["{npc:258043} beneath {area:146}"] = "Norric beneath Stonewrought Dam", ["{npc:258043}’s {item:5177}"] = "Norric’s Water Totem", ["{npc:258203} and the red waterskin"] = "Hervdana and the red waterskin", ["{npc:270844} before the Flying Osprey"] = "Sylessa before the Flying Osprey", ["{npc:270844} if you already have {item:279915}"] = "Sylessa if you already have Nord'el", ["{npc:270844} on the way back to the tavern"] = "Sylessa on the way back to the tavern" },
 			fresh = { from = "lions-road/alliance/human-solo/duskwood", share = 23, xp = 56735, needs = { 94494, 270 } },
 			steps = {
@@ -39739,12 +39739,14 @@ do
 				},
 				{
 					title = "Chief Engineer Hinderweir at the dam",
+					when = { { k = "zone", neg = true, name = "Wetlands", area = 11 }, { k = "turnedin", neg = true, q = 455 }, { k = "onquest", neg = true, q = { 279 } } },
 					goals = {
 						{ t = "accept", quest = 250, title = "A Dark Threat Looms", npc = 1093, npcName = "Chief Engineer Hinderweir VII", minLevel = 16, qlvl = 18, map = 1432, x = 46.05, y = 13.61, z = 310.3, f = "e" },
 					},
 				},
 				{
 					title = "The suspicious barrel at {area:146}",
+					when = { { k = "onquest", q = { 250 } }, { k = "zone", neg = true, name = "Wetlands", area = 11 } },
 					goals = {
 						{ t = "turnin", quest = 250, title = "A Dark Threat Looms", object = 257, objName = "Suspicious Barrel", map = 1432, x = 56.05, y = 13.24, z = 302.7, f = "e" },
 						{ t = "accept", quest = 199, title = "A Dark Threat Looms", object = 257, objName = "Suspicious Barrel", minLevel = 16, qlvl = 18, pre = { 250 }, preTitles = { [250] = "A Dark Threat Looms" }, map = 1432, x = 56.05, y = 13.24, z = 302.7, f = "e" },
@@ -39752,6 +39754,7 @@ do
 				},
 				{
 					title = "Hinderweir's warning",
+					when = { { k = "onquest", q = { 199 } }, { k = "zone", neg = true, name = "Wetlands", area = 11 } },
 					goals = {
 						{ t = "turnin", quest = 199, title = "A Dark Threat Looms", npc = 1093, npcName = "Chief Engineer Hinderweir VII", map = 1432, x = 46.05, y = 13.61, z = 310.3, f = "e" },
 						{ t = "accept", quest = 161, title = "A Dark Threat Looms", npc = 1093, npcName = "Chief Engineer Hinderweir VII", minLevel = 16, qlvl = 18, pre = { 199 }, preTitles = { [199] = "A Dark Threat Looms" }, map = 1432, x = 46.05, y = 13.61, z = 310.3, f = "e", carriedTo = "lions-road/alliance/human-solo/thandol" },
@@ -39759,6 +39762,7 @@ do
 				},
 				{
 					title = "The north road",
+					when = { { k = "zone", neg = true, name = "Wetlands", area = 11 }, { k = "onquest", neg = true, q = { 279 } } },
 					goals = {
 						{ t = "turnin", quest = 468, title = "Report to Mountaineer Rockgar", npc = 1342, npcName = "Mountaineer Rockgar", map = 1432, x = 25.44, y = 10.38, z = 319.6, f = "e" },
 						{ t = "accept", quest = 455, title = "The Algaz Gauntlet", npc = 1342, npcName = "Mountaineer Rockgar", minLevel = 19, qlvl = 21, crumbs = { 468 }, preTitles = { [468] = "Report to Mountaineer Rockgar" }, map = 1432, x = 25.44, y = 10.38, z = 319.6, f = "e" },
@@ -39774,6 +39778,8 @@ do
 				{
 					title = "The Dragonmaw pass",
 					note = "Take the tunnels north of {area:144}. Kill Dragonmaw scouts and grunts as you descend toward the {area:11}.",
+					when = { { k = "onquest", q = { 455 } }, { k = "onquest", neg = true, q = { 279 } } },
+					skipto = { { to = "waterfall", when = { k = "subzone", name = "Menethil Harbor", area = 150 } } },
 					goals = {
 						{ t = "kill", quest = 455, title = "The Algaz Gauntlet", target = "Dragonmaw Scout", npc = 2103, count = 8, oi = 1, map = 1437, x = 48.85, y = 77.09, f = "e", spots = { { x = 50, y = 76.7, z = 259.8, r = 30, n = 3 }, { x = 47.9, y = 75.7, z = 204.1, r = 48, n = 8 }, { x = 49.2, y = 79.1, z = 210.3, r = 47, n = 5 }, { x = 51.2, y = 79.5, z = 252.2, r = 15, n = 1, alt = true } }, lvl = 20 },
 						{ t = "kill", quest = 455, title = "The Algaz Gauntlet", target = "Dragonmaw Grunt", npc = 2102, count = 6, oi = 2, map = 1437, x = 48.72, y = 77.26, z = 234.1, f = "e", spots = { { x = 47.68, y = 76.2, z = 204.3, r = 29, n = 3 }, { x = 49.98, y = 79.7, z = 228.4, r = 36, n = 1 }, { x = 49.9, y = 69.6, z = 153.2, r = 15, n = 1, alt = true }, { x = 48.1, y = 66.2, z = 161.2, r = 22, n = 2, alt = true } }, lvl = 21 },
@@ -39782,6 +39788,7 @@ do
 				},
 				{
 					title = "The waterfall cave",
+					label = "waterfall",
 					only = { classes = { "SHAMAN" }, races = { "Dwarf" } },
 					when = { { k = "onquest", q = { 94495 } } },
 					goals = {
@@ -39816,7 +39823,7 @@ do
 				},
 				{
 					title = "{area:150}",
-					note = "Follow the road into town. Finish both harbor loops before leaving for {area:205}. Stay out of the Dragonmaw camps.",
+					note = "Stay on the coast if you are already here. Skip the Dragonmaw camps. At each leveling stop, leave as soon as you hit the target.",
 					goals = {
 						{ t = "accept", quest = 484, title = "Young Crocolisk Skins", npc = 2094, npcName = "James Halloran", minLevel = 18, qlvl = 22, crumbs = { 469 }, preTitles = { [469] = "Daily Delivery" }, map = 1437, x = 8.55, y = 55.74, z = 10.1, f = "e" },
 					},
@@ -39921,7 +39928,7 @@ do
 				{
 					title = "{area:2103} if you still have the report",
 					note = "Leave {quest:464} and {quest:98221} at the keep.",
-					when = { { k = "onquest", q = { 455 } } },
+					when = { { k = "complete", q = 455 } },
 					goals = {
 						{ t = "turnin", quest = 455, title = "The Algaz Gauntlet", npc = 2086, npcName = "Valstag Ironjaw", map = 1437, x = 10.1, y = 56.9, z = 10.1, f = "e", only = { factions = { "Alliance" } } },
 						{ t = "accept", quest = 98197, title = "Spoils of War", npc = 2086, npcName = "Valstag Ironjaw", minLevel = 18, qlvl = 22, map = 1437, x = 10.1, y = 56.9, z = 10.1, f = "e", only = { factions = { "Alliance" } } },

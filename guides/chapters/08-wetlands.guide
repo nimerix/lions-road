@@ -23,18 +23,27 @@ step Norric beneath Stonewrought Dam
   accept 94495
 
 step Chief Engineer Hinderweir at the dam
+  when !zone "Wetlands"
+  when !turnedin 455
+  when !onquest 279
   zone Loch Modan
   accept 250
 
 step The suspicious barrel at Stonewrought Dam
+  when onquest 250
+  when !zone "Wetlands"
   turnin 250
   accept 199
 
 step Hinderweir's warning
+  when onquest 199
+  when !zone "Wetlands"
   turnin 199
   accept 161
 
 step The north road
+  when !zone "Wetlands"
+  when !onquest 279
   zone Loch Modan
   turnin 468
   accept 455
@@ -44,6 +53,9 @@ step Dun Algaz
   enter "Wetlands"
 
 step The Dragonmaw pass
+  when onquest 455
+  skipto waterfall when subzone "Menethil Harbor"
+  when !onquest 279
   zone Wetlands
   tip Take the tunnels north of Thelsamar. Kill Dragonmaw scouts and grunts as you descend toward the Wetlands.
   kill 2103 x8 quest 455.1
@@ -51,6 +63,7 @@ step The Dragonmaw pass
   complete 455 @53.72,70.33 era
 
 step The waterfall cave
+  label waterfall
   only Dwarf,Shaman
   when onquest 94495
   zone Wetlands
@@ -78,7 +91,7 @@ step James if you brought Einar's delivery
 
 step Menethil Harbor
   accept 484
-  tip Follow the road into town. Finish both harbor loops before leaving for Dun Modr. Stay out of the Dragonmaw camps.
+  tip Stay on the coast if you are already here. Skip the Dragonmaw camps. At each leveling stop, leave as soon as you hit the target.
 
 # Earlier versions picked up 279 before the Water Totem trip.
 
@@ -158,7 +171,7 @@ step Karl Boran
 # A 3.0.1 save on the Water Totem trip can still have the Algaz report.
 
 step Menethil Keep if you still have the report
-  when onquest 455
+  when complete 455
   turnin 455 only Alliance
   accept 98197 only Alliance
   accept 473 only Alliance
