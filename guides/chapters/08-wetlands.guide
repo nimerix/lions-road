@@ -254,6 +254,12 @@ step Karl's statuette for Captain Stoutfist
   when !turnedin 305
   accept 98189
   turnin 98189
+
+step A delivery if you still need Cathedral Square
+  when turnedin 98189
+  when !turnedin 269
+  when !onquest 270
+  when level<28
   accept 98190
 
 step Hollee's note for Tarrel
@@ -888,7 +894,7 @@ step Defias on the road to Raven Hill
   when onquest 79363
   kill 909 x7 quest 79363.1 @19.93,70.78 era
   kill 910 x7 quest 79363.2 @21.27,71.96 era
-  tip Pull from outside the farm. Use a wall to bring the enchanters closer. Leave any packed groups for the return to Addle's Stead.
+  tip Pull from outside the farm. Use a wall to bring the enchanters closer. Skip tight packs.
 
 step The outside of Addle’s Stead
   zone Duskwood
@@ -1012,20 +1018,6 @@ step The cemetery path west of the hermit
   level 26.72 grind 787
   tip Use the western graves on the way to Sven. Interrupt heals and stay clear of Mor’Ladim.
 
-step The ogre mound south of Raven Hill
-  when level>=28
-  when onquest 134
-  zone Duskwood
-  collect 1349 quest 134.1
-  tip Leave the crate for the trip to Addle's Stead if the camp is crowded.
-
-step Back with the crate
-  when level>=28
-  when complete 134
-  zone Duskwood
-  turnin 134
-  accept 160
-
 step The western burial plots
   when onquest 323
   zone Duskwood
@@ -1049,6 +1041,67 @@ step Return to Sven
   zone Duskwood
   turnin 323
   accept 269
+
+step The graves along the west road
+  zone Duskwood
+  when level<27.5
+  level 27.5 grind 604
+  tip Stay on open ground by the graves. Leave the crypt alone and watch for Mor’Ladim.
+
+step Raiders on the path to the grave
+  zone Duskwood
+  when level<28
+  level 28 grind 1110
+  tip Sweep back through the raiders and healers toward the headstone. Skip warders and stay clear of Commander Felstrom and Mor'Ladim.
+
+step The grave on the path to the hermit
+  when level>=28
+  when level<29.5
+  when !turnedin 225
+  zone Duskwood
+  accept 225
+  tip Read the headstone as you pass the cemetery. Stay clear of Mor'Ladim and skip it if he is nearby.
+
+step The hermit's path above the cemetery
+  when level<29
+  when onquest 133
+  zone Duskwood
+  collect 884 x7 quest 133.1 npc 3 @25.37,39.03 era
+  tip Check the ghouls along the path once. If you're short at the turnoff, skip straight to the cemetery.
+
+step The hermit's ribs on the way to the mound
+  when complete 133
+  turnin 133
+  accept 134
+
+step The Lost Watcher on the ogre road
+  when level>=28
+  when level<29
+  when !turnedin 96138
+  when !onquest 96138
+  zone Duskwood
+  collect 281142 x1 npc 272273 @29.42,65.82 era
+  tip Look for the ghost west of the mound. If he's gone, skip the bow. Don't wait for a respawn.
+  accept 96138 item 281142
+
+step The western edge of the ogre mound
+  when level>=28
+  when onquest 96138
+  zone Duskwood
+  kill 892 x4 quest 96138.2 @33.84,70.49 era
+  kill 212 x8 quest 96138.1 @33.08,75.21 era
+  tip Stay outside the cave. Pull ogres away from the fire weavers. Skip the camp if it won't split.
+
+step Abercrombie's crate on the mound
+  when level>=28
+  when onquest 134
+  zone Duskwood
+  collect 1349 quest 134.1
+
+step The crate for the hermit
+  when complete 134
+  turnin 134
+  accept 160
 
 step Agent Kearnen across the Westfall bridge
   only Rogue
@@ -1199,6 +1252,27 @@ step An Old History Book from Duskwood
   when !onquest 337
   accept 337 item 2794
 
+step Leaving Raven Hill
+  when onquest 79362
+  when !complete 79362
+  abandon 79362 -- Only if you still need the mace. Skip to keep the order if you plan to return.
+
+step The inscription for Sirra
+  when onquest 225
+  zone Duskwood
+  turnin 225
+  accept 227
+
+step The story for Althea
+  when onquest 227
+  turnin 227
+  tip Leave Mor'Ladim for a group.
+
+step Merrick's bow for Sirra
+  when complete 96138
+  zone Duskwood
+  turnin 96138
+
 step Follow the letter through Goldshire
   when onquest 69
   zone Elwynn Forest
@@ -1214,8 +1288,6 @@ step Folsom and the crate
   turnin 70
   accept 72
   turnin 72
-  accept 74
-  tip Keep the next letter. You'll pass Eastvale on the way back to Darkshire.
 
 step Stormwind from Darkshire
   when zone "Duskwood"
@@ -1256,16 +1328,6 @@ step Cathedral Square
   turnin 269
   accept 270
   train class optional only !Shaman
-
-step Thomas in Cathedral Square
-  zone Stormwind City
-  when onquest 270
-  when level>=28
-  when !turnedin 1274
-  when !onquest 1274
-  level 28
-  accept 1274 only Alliance
-  tip Keep the message for the visit to Stormwind Keep after Southshore.
 
 step The journal for Mathias Shaw
   only Rogue
@@ -1339,7 +1401,7 @@ step Sylessa on the way back to the tavern
 step Glorin at Deepwater Tavern
   when complete 324
   turnin 324
-  accept 322
+  accept 322 only Warrior
 
 step First Mate Fitzsimmons before the southern wreck
   zone Wetlands

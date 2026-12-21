@@ -315,11 +315,11 @@ step The foreman's report at Farholde
   zone Riverglades
   turnin 95943
 
-step Before the cathedral and den
-  when level<37
+step The pasture below Farholde
   zone Riverglades
-  level 37
-  tip Check that the river, gnolls and supplies are handed in. Leave the belfry and Sootfur until 37.
+  when level<37
+  level 37 grind 259263
+  tip Take lone coyotes along the pasture. Stop at 37 and enter the cathedral.
 
 step Inside Farholde Cathedral
   zone Riverglades

@@ -1,5 +1,5 @@
 guide lions-road/alliance/human-solo/thandol
-title Thandol Span, the diplomat and Southshore
+title Dun Modr, the span and Southshore
 folder Lion's Road 3.0 - Alliance solo 1-60
 version 15
 faction Alliance
@@ -19,7 +19,7 @@ step Glorin at the tavern if you still need the delivery
   when !onquest 293
   when !turnedin 472
   zone Wetlands
-  accept 293
+  accept 293 only Warrior
 
 step Valstag and the captain on your way out
   when !turnedin 473
@@ -141,7 +141,7 @@ step Snellig before leaving Menethil
   kill 1158 x5 quest 289.2 @13.95,29.96 era
   tip Clear sailors from shore before approaching Snellig. Avoid Nightveiled Rotheap. Skip the wreck if the crew won't split.
 
-step Fitzsimmons before the boat
+step Fitzsimmons before leaving the harbor
   when complete 289
   turnin 289
 
@@ -185,7 +185,7 @@ step The Eye of Paleth
 step The eye for Glorin at Deepwater Tavern
   when onquest 292
   turnin 292
-  accept 293
+  accept 293 only Warrior
 
 step Ormer if you brought Sarltooth's talon
   when complete 296
@@ -347,402 +347,11 @@ step Southshore market
   accept 98463
   buy 3713 x4 npc 2381 -- One for Chef Jessen. Save three for Swamplight Manor.
 
-step Bind at Southshore before the flight
-  skipto river when level>=30
-  skipto river when turnedin 536
-  when !bound "Southshore"
+step The eastern bank below Southshore
   zone Hillsbrad Foothills
-  sethome "Southshore"
-  tip Use this bind after reporting to Elling in Stormwind.
-
-step Stormwind from Southshore
-  when zone "Hillsbrad Foothills"
-  zone Hillsbrad Foothills
-  goto 49.44,52.10 "Southshore flight master" era
-  fly "Stormwind"
-
-step The scroll from the logging camp
-  when onquest 1075
-  zone Stormwind City
-  turnin 1075
-
-step Bolvar at Stormwind Keep
-  when onquest 98190
-  zone Stormwind City
-  turnin 98190
-  accept 98191
-
-step Lord Grayson at the cathedral
-  when onquest 98191
-  turnin 98191
-  accept 98219
-
-step Glorin's delivery if you lifted the curse after Raven Hill
-  zone Stormwind City
-  when onquest 293
-  turnin 293
-
-step The Stormwind blacksmith
-  zone Stormwind City
-  turnin 322
-
-step The report from Southshore if you have it
-  when onquest 563
-  zone Stormwind City
-  turnin 563
-
-step Before the Missing Diplomat
-  when level<28
-  zone Stormwind City
-  level 28
-  tip Finish the blacksmith's delivery and your reports before speaking to Thomas.
-
-step Thomas if you missed him in Cathedral Square
-  zone Stormwind City
-  when !turnedin 1274
-  when !onquest 1274
-  accept 1274 only Alliance
-
-step Sven's weapon
-  when turnedin 322
-  when !turnedin 1244
-  when !turnedin 325
-  when !onquest 325
-  accept 325
-
-step The missing diplomat
-  zone Stormwind City
-  note "Finish the Keep deliveries before flying to Darkshire."
-  turnin 1274
-  accept 1241
-  turnin 1241
-  accept 1242
-  turnin 1242
-  accept 1243
-
-step Eastvale instead of the Darkshire flight
-  when onquest 74
-  zone Elwynn Forest
-  goto 32.33,49.86 "Leave Stormwind through the main gate" era
-  turnin 74
-  accept 75
-  collect 921 quest 75.1
-  turnin 75
-  accept 78
-
-step Back across the river for Smitts
-  when onquest 78
-  zone Elwynn Forest
-  goto 73.30,89.20 "Cross the river south to Darkshire" era
-  enter "Duskwood"
-
-step Smitts and the town hall
-  when onquest 78
-  zone Duskwood
-  turnin 78
-  accept 79
-  turnin 79
-  accept 80
-  turnin 80
-  accept 97
-  turnin 97
-  tip Leave the fight at Mistmantle Manor until the return from Stranglethorn.
-
-step The flight to Darkshire
-  when zone "Stormwind City"
-  zone Stormwind City
-  fly "Darkshire"
-
-step Watcher Backus
-  zone Duskwood
-  turnin 1243
-  accept 1244
-
-step The Lost Watcher on the ogre road
-  when level>=28
   when level<29
-  when onquest 1244
-  when !turnedin 96138
-  when !onquest 96138
-  zone Duskwood
-  collect 281142 x1 npc 272273 @29.42,65.82 era
-  tip Look for the ghost west of the mound. If he's gone, skip the bow. Don't wait for a respawn.
-  accept 96138 item 281142
-
-step The western edge of the ogre mound
-  when level>=28
-  when onquest 96138
-  zone Duskwood
-  kill 892 x4 quest 96138.2 @33.84,70.49 era
-  kill 212 x8 quest 96138.1 @33.08,75.21 era
-  tip Stay outside the cave. Pull ogres away from the fire weavers. Skip the camp if it won't split.
-
-step The hermit's path on the second visit
-  when level<29
-  when onquest 133
-  zone Duskwood
-  collect 884 x7 quest 133.1 npc 3 @25.37,39.03 era
-  tip Check the ghouls along the path once. If you're short at the turnoff, skip straight to the cemetery.
-
-step The hermit's ribs on the way to Sven
-  when complete 133
-  turnin 133
-  accept 134
-
-step Abercrombie's crate on the way to Addle's Stead
-  when level>=28
-  when onquest 134
-  zone Duskwood
-  collect 1349 quest 134.1
-
-step The crate for the hermit
-  when complete 134
-  turnin 134
-  accept 160
-
-step The path back past the hermit
-  zone Duskwood
-  when onquest 325
-  when level<28.51
-  level 28.51 grind 604
-  tip Use the outer graves by the hermit. Keep out of the mausoleum and watch for Mor’Ladim.
-
-step The grave on the path to Sven
-  when level>=28
-  when level<29.5
-  when onquest 325
-  when !turnedin 225
-  zone Duskwood
-  accept 225
-  tip Read the headstone as you pass the cemetery. Stay clear of Mor'Ladim and skip it if he is nearby.
-
-step Sven on the way to Addle's Stead
-  when onquest 325
-  turnin 325
-  tip Leave Morbent Fel for a group.
-
-step The western graves on the way to the farm
-  zone Duskwood
-  when turnedin 325
-  when level<28.67
-  level 28.67 grind 785
-  tip Work south past the warders near Sven. Avoid Commander Felstrom and Mor’Ladim.
-
-step The Lost Defender above Addle's Stead
-  when level<29.5
-  when onquest 1244
-  when !turnedin 79363
-  when !onquest 79363
-  zone Duskwood
-  collect 281145 x1 npc 272284 @21.37,67.91 era
-  tip Look for the ghost on your way into the farm. If she's gone, skip straight to the docket.
-  accept 79363 item 281145
-
-step The farmhands around the docket
-  when level>=28
-  when onquest 79363
-  kill 909 x7 quest 79363.1 @19.93,70.78 era
-  kill 910 x7 quest 79363.2 @21.27,71.96 era
-  tip Pull the Defias from the edge of the farm. Move behind a wall to draw enchanters out.
-
-step Addle's Stead
-  when onquest 1244
-  zone Duskwood
-  note "Take the docket before leaving the farm."
-  collect 5947 quest 1244.1
-
-step Hearth from Addle's Stead to Watcher Backus
-  zone Duskwood
-  when onquest 1244
-  when bound "Darkshire"
-  when has 6948
-  when !cooldown item 6948
-  hearth "Darkshire"
-
-step Return to Watcher Backus
-  zone Duskwood
-  turnin 1244
-  accept 1245
-
-step Madame Eva if the last fangs dropped
-  when complete 101
-  zone Duskwood
-  turnin 101
-
-step Grant’s mace if it dropped in the cemetery
-  when complete 79362
-  zone Duskwood
-  turnin 79362
-
-step Leaving Raven Hill
-  when onquest 79362
-  when !complete 79362
-  abandon 79362 -- Only if you still need the mace. Skip to keep the order if you plan to return.
-
-step The inscription for Sirra
-  when onquest 225
-  zone Duskwood
-  turnin 225
-  accept 227
-
-step The story for Althea
-  when onquest 227
-  turnin 227
-  tip Leave Mor'Ladim for a group.
-
-step Merrick's bow for Sirra
-  when complete 96138
-  zone Duskwood
-  turnin 96138
-
-step Silvia's sword for Sirra
-  when complete 79363
-  zone Duskwood
-  turnin 79363
-
-step The mayor's letter
-  when onquest 160
-  zone Duskwood
-  turnin 160
-  accept 251
-  turnin 251
-  accept 401
-  turnin 401
-  accept 252
-  turnin 252
-
-step Calor's last hunt
-  when turnedin 221
-  when !turnedin 222
-  when !onquest 222
-  accept 222
-
-step The Dark Runners below Darkshire
-  zone Duskwood
-  when level<29
-  level 29 grind 205
-  tip Pull singles near the road. Avoid Fenros and the dens until 29.
-
-step The near side of the dens
-  when level>=29
-  when level<29.345
-  when onquest 222
-  zone Duskwood
-  kill 533 x4 @67.33,70.77 era
-  tip Draw the shadow weavers out of the trees on the road to the dens. Avoid Nefaru.
-
-step The slope toward the vile fangs
-  when level>=29
-  when level<29.355
-  when onquest 222
-  zone Duskwood
-  kill 205 x7 @66.23,73.96 era
-  tip Clear the runners on the path between the two dens. Stay outside the caves.
-
-step The southern worgen dens
-  when level>=29
-  when onquest 222
-  tip Pull from the mouth of the dens. Avoid Nefaru.
-  kill 206 x8 quest 222.1 @71.06,71.49 era
-  kill 920 x8 quest 222.2 @63.60,84.20 era
-
-step The path out of the southern dens
-  zone Duskwood
-  when level<29.33
-  level 29.33 grind 206
-  tip Work out toward the road through the outer vile fangs. Leave the dens as soon as you hit the mark. Avoid Fenros.
-
-step North from the vile fangs
-  when level>=29
-  when level<29.44
-  when complete 222
-  zone Duskwood
-  kill 205 x7 @63.70,75.48 era
-  tip Come out on the northwest side. Pull the runners along the path to Darkshire and give Nefaru room.
-
-step Calor at the Carevin house
-  when complete 222
-  turnin 222
-
-step Calor's report to Jonathan Carevin
-  when turnedin 222
-  when !turnedin 223
-  accept 223
-  turnin 223
-
-# Only the level 30-31 animals along the river. Leave the adult cats for the next visit.
-
-step The flight back from Darkshire
-  zone Duskwood
-  goto 77.59,44.38 "Darkshire flight master" era
-  fly "Stormwind"
-
-step Kristy's package for Kimberly
-  when onquest 98156
-  zone Stormwind City
-  turnin 98156
-
-step The docket for Elling
-  when onquest 1245
-  zone Stormwind City
-  turnin 1245
-
-step The lead in Old Town
-  when turnedin 1245
-  when !turnedin 1447
-  zone Stormwind City
-  accept 1246
-  turnin 1246
-  accept 1447
-
-step Dashel in Old Town
-  when onquest 1447
-  zone Stormwind City
-  kill 4961 quest 1447.1
-  turnin 1447
-  accept 1247
-
-step Elling at the cheese shop
-  when onquest 1247
-  zone Stormwind City
-  turnin 1247
-
-step Elling's lead in Menethil
-  when turnedin 1247
-  when !turnedin 1248
-  when !onquest 1248
-  zone Stormwind City
-  accept 1248
-
-step Back to the Southshore inn
-  when bound "Southshore"
-  when has 6948
-  when !cooldown item 6948
-  hearth "Southshore"
-
-step The flight north from Stormwind
-  when zone "Stormwind City"
-  zone Stormwind City
-  goto 66.30,62.67 "Stormwind flight master" era
-  fly "Southshore"
-
-step Return to Southshore from Darkshire
-  when zone "Duskwood"
-  zone Duskwood
-  goto 77.59,44.38 "Darkshire flight master" era
-  fly "Southshore"
-
-step The market if you arrived before level 28
-  label river
-  when level>=28
-  when !turnedin 555
-  when !onquest 555
-  zone Hillsbrad Foothills
-  accept 555
-
-step Lord Grayson's message for Lieutenant Farren
-  when onquest 98219
-  turnin 98219
+  level 29 grind 2385
+  tip Take lone lions between town and the river. Switch to the turtles at 29.
 
 step The river turtles
   when level>=29
@@ -754,8 +363,8 @@ step The river turtles
 
 step The banks on the way back to Southshore
   zone Hillsbrad Foothills
-  when level<29.62
-  level 29.62 grind 2385
+  when level<29.46
+  level 29.46 grind 2385
   tip Look for single lions on the way back west from the river. Leave the gnoll camps alone.
 
 step Chef Jessen

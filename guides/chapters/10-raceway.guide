@@ -16,7 +16,7 @@ step Elling's letter at the Deepwater Tavern
   when onquest 1248
   zone Wetlands
   turnin 1248
-  tip Slim is level 34 and calls for help. Leave him for the return from Alterac.
+  tip Slim is level 34 and calls for help. Leave Slim and his guards alone.
 
 step Vincent Hyal in Menethil
   when onquest 1301
@@ -835,7 +835,7 @@ step Scorpashi on the eastern trail
   when onquest 1459
   zone Desolace
   collect 6248 x7 quest 1459.1 npc 4696 @73.91,31.35 era
-  tip Loot the Snappers along the ridge. Leave the kodos for the return from the jungle.
+  tip Loot the snappers on the ridge. Take the aged kodos at the graveyard after the fortress.
 
 step Ears from the north side of the village
   when onquest 1387
@@ -874,7 +874,7 @@ step Azore by the wreck
   when level>=31
   zone Desolace
   accept 5741
-  tip Leave the seer until 32. The tower is on the way to the kodos on your return.
+  tip Take the seer at 32 on the way to the kodos.
 
 step The outer wall of Thunder Axe Fortress
   only Alliance
@@ -930,6 +930,12 @@ step The shipwreck report
   when onquest 1455
   zone Desolace
   turnin 1455
+
+step The camp beside the eastern road
+  zone Desolace
+  when level<33
+  level 33 grind 4675
+  tip Take one satyr at a time on the edge of the camp. Head south for the kodos at 33.
 
 step Optional Magram alliance
   label pick-magram
@@ -1168,7 +1174,6 @@ step Krazek and the other patrons
   zone Stranglethorn Vale
   accept 616
   turnin 616
-  accept 578
   accept 213
   accept 605
 

@@ -257,8 +257,8 @@ step The north path above the valley
 step Along the edge of the valley
   zone Desolace
   when level<41
-  level 41 grind 11561
-  tip Stay above the valley with the ravagers. Leave as soon as the road into Shen’dralas opens up.
+  level 41 grind 253360
+  tip Stay on the upper edge of the valley. Take single ravagers with scorpids along the rim. Stop at 41.
 
 step The Valley of Bones
   zone Desolace

@@ -3,7 +3,7 @@ title Darkshire, Raven Hill and Cathedral Square
 folder Lion's Road 3.0 - Alliance solo 1-60
 version 14
 faction Alliance
-levels 23-27
+levels 23-29
 zone Duskwood
 next lions-road/alliance/human-solo/wetlands
 
@@ -78,7 +78,7 @@ step Shadow weavers on the way to Watcher Dodds
 
 step Watcher Dodds
   label dodds
-  tip Keep Calor's quest for your return from Menethil if you're below 26.
+  tip Keep Calor's quest until 26.
   accept 245
 
 step Black widow hatchlings on the road to Jitters
@@ -295,7 +295,7 @@ step The hermit's thread
   accept 158
 
 step Sven's book before crossing to Westfall
-  tip Loot Flesh Eaters for fangs. Save the plague spreaders for the return from Menethil. After Westfall, take The Shadowy Figure to Madame Eva.
+  tip Loot Flesh Eaters for fangs. Save the plague spreaders for the western graves. After Westfall, take The Shadowy Figure to Madame Eva.
   turnin 230
   accept 262
 
@@ -675,7 +675,7 @@ step Ravagers near the road
 
 step Jitters' journal
   label jitters
-  tip Save the shadow weavers until level 26. The next chapter brings you back to this road.
+  tip Save the shadow weavers until level 26.
   turnin 453
   accept 268
 
@@ -705,7 +705,7 @@ step Remaining fingers at Raven Hill
 step Sven's camp
   turnin 268
   accept 323
-  tip Keep Proving Your Worth for the return from Menethil in the next chapter. The skeletons for this quest are level 26 to 29.
+  tip Keep Proving Your Worth for the western graves. The skeletons for this quest are level 26 to 29.
 
 step Hearth from Sven's camp
   when !onquest 141
@@ -737,7 +737,7 @@ step Darkshire flight after Gryan
 step Rot Blossoms at the Scarlet Raven Tavern
   zone Duskwood
   turnin 156
-  tip Leave Juice Delivery for the trip back from Menethil. Keep any unfinished hunts in your log.
+  tip Finish Juice Delivery on your next stop in Darkshire. Keep any unfinished hunts in your log.
 
 step Grant's mace for Sirra
   when complete 79362
@@ -891,7 +891,7 @@ step Defias on the road to Raven Hill
   when onquest 79363
   kill 909 x7 quest 79363.1 @19.93,70.78 era
   kill 910 x7 quest 79363.2 @21.27,71.96 era
-  tip Pull from outside the farm. Use a wall to bring the enchanters closer. Leave any packed groups for the return to Addle's Stead.
+  tip Pull from outside the farm. Use a wall to bring the enchanters closer. Skip tight packs.
 
 step The outside of Addle’s Stead
   zone Duskwood
@@ -1032,6 +1032,67 @@ step Return to Sven
   zone Duskwood
   turnin 323
   accept 269
+
+step The graves along the west road
+  zone Duskwood
+  when level<27.5
+  level 27.5 grind 604
+  tip Stay on open ground by the graves. Leave the crypt alone and watch for Mor’Ladim.
+
+step Raiders on the path to the grave
+  zone Duskwood
+  when level<28
+  level 28 grind 1110
+  tip Sweep back through the raiders and healers toward the headstone. Skip warders and stay clear of Commander Felstrom and Mor'Ladim.
+
+step The grave on the path to the hermit
+  when level>=28
+  when level<29.5
+  when !turnedin 225
+  zone Duskwood
+  accept 225
+  tip Read the headstone as you pass the cemetery. Stay clear of Mor'Ladim and skip it if he is nearby.
+
+step The hermit's path above the cemetery
+  when level<29
+  when onquest 133
+  zone Duskwood
+  collect 884 x7 quest 133.1 npc 3 @25.37,39.03 era
+  tip Check the ghouls along the path once. If you're short at the turnoff, skip straight to the cemetery.
+
+step The hermit's ribs on the way to the mound
+  when complete 133
+  turnin 133
+  accept 134
+
+step The Lost Watcher on the ogre road
+  when level>=28
+  when level<29
+  when !turnedin 96138
+  when !onquest 96138
+  zone Duskwood
+  collect 281142 x1 npc 272273 @29.42,65.82 era
+  tip Look for the ghost west of the mound. If he's gone, skip the bow. Don't wait for a respawn.
+  accept 96138 item 281142
+
+step The western edge of the ogre mound
+  when level>=28
+  when onquest 96138
+  zone Duskwood
+  kill 892 x4 quest 96138.2 @33.84,70.49 era
+  kill 212 x8 quest 96138.1 @33.08,75.21 era
+  tip Stay outside the cave. Pull ogres away from the fire weavers. Skip the camp if it won't split.
+
+step Abercrombie's crate on the mound
+  when level>=28
+  when onquest 134
+  zone Duskwood
+  collect 1349 quest 134.1
+
+step The crate for the hermit
+  when complete 134
+  turnin 134
+  accept 160
 
 step Agent Kearnen across the Westfall bridge
   only Rogue
@@ -1177,6 +1238,27 @@ step An Old History Book from Duskwood
   when !onquest 337
   accept 337 item 2794
 
+step Leaving Raven Hill
+  when onquest 79362
+  when !complete 79362
+  abandon 79362 -- Only if you still need the mace. Skip to keep the order if you plan to return.
+
+step The inscription for Sirra
+  when onquest 225
+  zone Duskwood
+  turnin 225
+  accept 227
+
+step The story for Althea
+  when onquest 227
+  turnin 227
+  tip Leave Mor'Ladim for a group.
+
+step Merrick's bow for Sirra
+  when complete 96138
+  zone Duskwood
+  turnin 96138
+
 step Follow the letter through Goldshire
   when onquest 69
   zone Elwynn Forest
@@ -1192,8 +1274,6 @@ step Folsom and the crate
   turnin 70
   accept 72
   turnin 72
-  accept 74
-  tip Keep the next letter. You'll pass Eastvale on the way back to Darkshire.
 
 step Stormwind from Darkshire
   when zone "Duskwood"

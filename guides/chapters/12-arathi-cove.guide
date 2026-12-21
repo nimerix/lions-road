@@ -91,21 +91,6 @@ step Kristy's package for Kimberly
   zone Stormwind City
   turnin 98156
 
-step Brother Crowley in Cathedral Square
-  when level>=34
-  when level<37
-  when !turnedin 6141
-  zone Stormwind City
-  accept 6141
-
-step Angus Stern on the way to the harbor
-  when level<37
-  when !turnedin 1204
-  when !turnedin 1260
-  when !onquest 1260
-  zone Stormwind City
-  accept 1260
-
 step A message for Refuge Pointe
   when level>=30
   when !turnedin 690
@@ -653,11 +638,6 @@ step The southern pass above Hammertoe's dig
   zone Loch Modan
   goto 47.19,80.82 "Badlands pass" era
   enter "Badlands"
-
-step Dorgaron just below the pass
-  zone Badlands
-  accept 97617
-  tip Stay east of the Uldaman entrance. Get the helmet and artifacts now. Leave the mattock until the next visit.
 
 step The approach to the excavation
   when level>=36

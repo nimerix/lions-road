@@ -30,11 +30,6 @@ step Ratchet flight master
   goto 63.12,37.11 "Flight master"
   fly "Theramore"
 
-step The legs for Morgan at the inn
-  when complete 1258
-  zone Dustwallow Marsh
-  turnin 1258
-
 step Theramore's harbor and barracks
   zone Dustwallow Marsh
   when onquest 623

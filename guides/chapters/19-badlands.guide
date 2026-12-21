@@ -337,6 +337,12 @@ step The northern road
   goto 58.29,41.44 "Stay on the northern road to the Swamp of Sorrows" era
   enter "Swamp of Sorrows"
 
+step Swampwalkers along the western bank
+  when onquest 1364
+  zone Swamp of Sorrows
+  along until essays
+  collect 6065 quest 1364.1 npc 764 @14.92,38.73 era
+
 step Watcher Biggs
   when level>=34
   zone Swamp of Sorrows
@@ -369,17 +375,6 @@ step Biggs's lost caravan
   zone Swamp of Sorrows
   accept 1421
 
-step The insect kit if you took the flight to Angus
-  when complete 93176
-  zone Swamp of Sorrows
-  turnin 93176
-  tip Give the specimens to Amaryllis Webb before heading north from Biggs.
-
-step The kit if a specimen was missing
-  when onquest 93176
-  when !complete 93176
-  abandon 93176 -- Skip this step to keep the kit. Leave the other zones for later.
-
 step Driftwood if Biggs has the caravan supplies
   when level>=42
   when turnedin 1421
@@ -391,6 +386,7 @@ step Driftwood if Biggs has the caravan supplies
   accept 1398
 
 step The Harborage
+  label essays
   zone Swamp of Sorrows
   accept 93430
 

@@ -32,12 +32,6 @@ step Gizzards and fangs on the way to Martek
   collect 7847 x5 quest 2500.1 npc 2829 @57.46,28.59 era
   collect 7846 x10 quest 2500.2 npc 2727 @50.26,40.01 era
 
-step Dorgaron at the north end of the road
-  when !turnedin 97617
-  when !onquest 97617
-  zone Badlands
-  accept 97617
-
 step Ryedol's pick
   when level>=35
   when onquest 719
@@ -138,15 +132,14 @@ step The east side of Agmond's End
   when onquest 1108
   zone Badlands
   collect 5797 x10 quest 1108.1 npc 2893 @52.48,69.61 era
-  tip Approach from the east, well outside the tents. Keep to the scattered bonesnappers. Leave Murdaloc and the camp for later.
+  tip Approach from the east, well outside the tents. Keep to the scattered bonesnappers. Stay out of Murdaloc’s camp.
 
 step The skeleton on the north edge of Agmond's End
   when level>=38
   when onquest 738
   zone Badlands
   turnin 738
-  accept 739
-  tip Approach the skeleton from the north. Leave if Murdaloc is in the way. Keep the report for the return trip.
+  tip Approach the skeleton from the north. Leave if Murdaloc is in the way.
 
 step Indurium for Martek on the north road
   when complete 1108
@@ -195,16 +188,6 @@ step The circles of binding
   zone Arathi Highlands
   collect 4484 quest 651.2
   tip Take the key at the water circle. Pull one elemental at a time from the edge. Leave if Fozruk approaches.
-
-step The weevil on the way to the outer circle
-  when level>=38
-  when onquest 651
-  when has 213567
-  when !has 213568
-  when onquest 93176
-  zone Arathi Highlands
-  use 213562 quest 93176.2 @54.01,38.34 era
-  tip Use the net on a Hay Weevil at the farm. Stay west of the Dark Rider. Leave the other farms alone if none are up.
 
 step The thunder circle on the way back to Refuge Pointe
   when level>=38
@@ -1265,14 +1248,6 @@ step The footlocker south of the camp
   zone Stranglethorn Vale
   collect 5852 quest 1182.1 @43.33,20.33 era
 
-step The tarantula between the hut and the panthers
-  when has 213567
-  when !has 213566
-  when onquest 93176
-  zone Stranglethorn Vale
-  use 213562 quest 93176.1 @45.15,19.54 era
-  tip Target an Arbor Tarantula on the east side of the mill. Use your net before climbing toward the panthers. Skip it if the ground is clear.
-
 step Shadowmaws on the ridge east of Cozzle
   when onquest 192
   zone Stranglethorn Vale
@@ -1448,6 +1423,12 @@ step The jungle stalkers
   kill 687 x10 quest 196.1 @27.45,48.11 era
   tip Take the west side of the trail and watch for Tethis. Continue east to the miners once the path is clear.
 
+step The basilisk ridge on the way to the mine
+  zone Stranglethorn Vale
+  when level<39.95
+  level 39.95 grind 690
+  tip Kill lone basilisks across the ridge. Leave the last five percent for your reports. Avoid Tethis.
+
 step Basilisks on the way to the mine
   when level>=38
   when onquest 212
@@ -1463,233 +1444,6 @@ step The mining camp
 step Nesingwary's expedition
   when complete 196
   turnin 196
-
-step The eastern road beyond the expedition
-  skipto backbay when level>=40
-  skipto backbay when level<39
-  zone Stranglethorn Vale
-  keep safety Follow the road through Rebel Camp to Darkshire. Finish any orders for Biggs and Morgan in one crossing.
-  note "Follow the road through Rebel Camp to Darkshire. Finish any orders for Biggs and Morgan in one crossing."
-  enter "Duskwood"
-
-step Make space before crossing the pass
-  skipto easternpass when !complete 212
-  skipto easternpass when !complete 600
-  skipto angus when level>=39.92
-  zone Duskwood
-  vendor nearest
-  tip Keep 20 Mageweave Cloth for the infirmary. Sell the rest of your spare loot before the crossing.
-
-step Deadwind Pass
-  label easternpass
-  zone Duskwood
-  goto 89.88,41.25 "Take the eastern road into Deadwind Pass" era
-
-step The northern road
-  zone Deadwind Pass
-  goto 58.29,41.44 "Stay on the northern road to the Swamp of Sorrows" era
-  enter "Swamp of Sorrows"
-
-step Swampwalkers on the way to the Harborage
-  when onquest 1364
-  when !complete 1364
-  zone Swamp of Sorrows
-  along until fronds
-  collect 6065 quest 1364.1 npc 764 @14.92,38.73 era
-
-step Whelps just inside the swamp
-  when onquest 1116
-  when level>=34
-  zone Swamp of Sorrows
-  loop
-  goto 12.71,64.75 era
-  goto 14.31,61.27 era
-  collect 5803 x10 quest 1116.1 npc 740
-  tip Approach the western pools from the road. Take adolescent and dreaming whelps along the bank. Leave the rest for the return trip.
-
-step Watcher Biggs
-  when level>=34
-  zone Swamp of Sorrows
-  accept 1396
-
-step Crocolisks by the western road
-  when level>=34
-  when onquest 1396
-  zone Swamp of Sorrows
-  kill 1084 x8 quest 1396.1 @24.10,50.33 era
-  tip Work the pools near the road. At 34, take only young crocolisks. Stay clear of Molt Thorn.
-
-step The western swamp
-  when onquest 1396
-  when level>=35
-  zone Swamp of Sorrows
-  kill 767 x10 quest 1396.3 @23.06,42.36 era
-  kill 858 x10 quest 1396.2 @19.79,52.86 era
-  tip Work south through the trees to the road. Stay out of the water near Misty Valley. Avoid Molt Thorn.
-
-step Return to Biggs
-  when level>=35
-  when complete 1396
-  zone Swamp of Sorrows
-  turnin 1396
-
-step Biggs's lost caravan
-  when turnedin 1396
-  when level>=36
-  zone Swamp of Sorrows
-  accept 1421
-
-step The specimens for Amaryllis Webb
-  when complete 93176
-  zone Swamp of Sorrows
-  turnin 93176
-  tip Give Webb the three specimens on the way north. The route passes her again after the port if you still need the reward.
-
-step Any missing specimens
-  when onquest 93176
-  when !complete 93176
-  abandon 93176 -- Skip this step to keep the kit. Do not travel back to the other zones for a missing insect.
-
-step The Harborage
-  label fronds
-  zone Swamp of Sorrows
-  accept 93430
-
-step Magtoor and Karana
-  when level>=35
-  zone Swamp of Sorrows
-  accept 1389
-  accept 93429
-
-step The lure among the Lost Ones
-  along until lure
-  collect 258530 quest 93430.1 npc 757 @48.66,30.44 era
-
-step Crystals and Lost Ones on the way to Noboru
-  when onquest 93429
-  when level>=35
-  along until huts
-  collect 6071 x6 quest 1389.1 @55.09,30.08 era
-  kill 759 x10 quest 93429.1 @55.13,30.32 era
-
-step Noboru on the trail to the huts
-  when !turnedin 1392
-  when !onquest 1392
-  zone Swamp of Sorrows
-  collect 6196 x1 npc 5477 @54.90,34.10 era
-  tip Check the road once. Skip him if he is gone or if you cannot separate him from his guards.
-
-step Noboru's cudgel from your bags
-  when has 6196
-  when !turnedin 1392
-  when !onquest 1392
-  zone Swamp of Sorrows
-  accept 1392 item 6196
-
-step Clear a path to Galen
-  label huts
-  when onquest 93429
-  when level>=35
-  zone Swamp of Sorrows
-  kill 759 x10 quest 93429.1 @55.78,29.12 era
-  tip Pull the hunters away from the huts. Leave the seers and riftseekers alone.
-
-step Crystals among the huts
-  when level>=35
-  when onquest 1389
-  zone Swamp of Sorrows
-  collect 6071 x6 quest 1389.1 @55.73,28.94 era
-
-step The missing caravan supplies
-  when level>=36
-  when onquest 1421
-  zone Swamp of Sorrows
-  collect 6170 quest 1421.1 @64.46,18.30 era
-  tip Approach from the south. Skip the supplies and escort if the Lost One Chieftain is near the cage.
-
-step Crawler legs for Morgan
-  when level>=39
-  when onquest 1258
-  zone Swamp of Sorrows
-  collect 5938 x12 quest 1258.1 npc 922 @81.16,9.25 era
-  tip Start with the silt crawlers on the northern beach. Work east on the sand and leave the snappers and Gilmorian alone. Turn back at the bend even if you are short.
-
-step Galen Goodward
-  when level>=36
-  when complete 1421
-  zone Swamp of Sorrows
-  accept 1393
-
-step Galen's escape
-  when onquest 1393
-  when level>=36
-  zone Swamp of Sorrows
-  complete 1393 @53.08,29.55 era
-  tip Clear the first stretch before Galen sets off. If the escort fails, take the reagents back to Biggs.
-
-step Galen's strongbox
-  when complete 1393
-  zone Swamp of Sorrows
-  turnin 1393
-
-step Lost One fishermen on the way back to the Harborage
-  label lure
-  zone Swamp of Sorrows
-  when onquest 93430
-  collect 258530 quest 93430.1 npc 757 @48.66,30.44 era
-  tip Take fishermen near the first pool. Leave the lure behind at the west bank. Avoid Molt Thorn.
-
-step Pelluk's lure
-  when complete 93430
-  zone Swamp of Sorrows
-  turnin 93430
-
-step Magtoor with the crystals
-  when complete 1389
-  zone Swamp of Sorrows
-  turnin 1389
-
-step Noboru's cudgel for Magtoor
-  when onquest 1392
-  zone Swamp of Sorrows
-  turnin 1392
-
-step Karana at the Harborage
-  when complete 93429
-  zone Swamp of Sorrows
-  turnin 93429
-
-step Biggs at the western camp
-  when complete 1421
-  zone Swamp of Sorrows
-  turnin 1421
-
-step Last whelps on the road back toward the pass
-  when onquest 1116
-  when !complete 1116
-  when level<40
-  zone Swamp of Sorrows
-  collect 5803 x10 quest 1116.1 npc 740 @14.31,61.27 era
-  tip Loot the whelps on the western bank. If you reach the pass before the last speck drops, leave the rest.
-
-step The road back through Deadwind Pass
-  zone Swamp of Sorrows
-  goto 58.29,41.44 "Return along the north road" map 1430 era
-  goto 89.88,41.25 "Cross into Duskwood" map 1431 era
-  keep safety Retrace the northern road to Darkshire. Stay out of the ravine.
-  note "Retrace the northern road to Darkshire. Stay out of the ravine."
-
-step Back to Stormwind for Angus
-  label angus
-  when complete 212
-  zone Duskwood
-  goto 77.59,44.38 "Darkshire flight master" era
-  fly "Stormwind"
-
-step Angus in the Mage Quarter
-  when complete 212
-  zone Stormwind City
-  turnin 212
 
 step Return to Booty Bay
   label backbay
@@ -1753,5 +1507,5 @@ step The next contract
 
 step Before your riding lesson
   when level<40
-  level 40
-  tip Return any outstanding reports before making the mount trip.
+  level 40 grind 1557
+  tip Only if the reports fell short, pull single level 40 gorillas north of the bay. Skip the higher ones. Stop at 40.
