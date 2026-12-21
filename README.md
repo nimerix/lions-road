@@ -16,9 +16,9 @@ Start at the first stop for your character and follow the chapter links.
 | Night Elf | Shadowglen in Teldrassil |
 | High Order Skyborne | Zephras Isle |
 
-If you're level 24 in Duskwood, finish the Darkshire and Raven Hill route
-before heading north. If you're already in Menethil, start **Dun Algaz and
-Menethil after Darkshire**. Stay on the harbor route and skip any leveling
-stop you've already reached.
+At 24, follow **Darkshire, Raven Hill and Cathedral Square** before heading
+north. If you're already in Menethil, choose **Dun Algaz and Menethil after
+Darkshire**. Leave the Dragonmaw camps alone. The harbor route takes more
+hunting if you arrive early. Move on as soon as you reach each XP target.
 
 [Report a problem](https://github.com/nimerix/lions-road/issues) · [CC-BY-4.0](LICENSE)
