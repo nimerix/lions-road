@@ -1,10 +1,10 @@
 guide lions-road/alliance/human-solo/farholde
-title Farholde and the return to Arathi
+title The road to Farholde and Sleebo’s machine
 levels 36-39
 zone Redridge Mountains
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 13
+version 14
 next lions-road/alliance/human-solo/gurubashi
 
 step Before the pass to Farholde
@@ -479,161 +479,8 @@ step Demar at Farholde
   zone Riverglades
   turnin 95066
 
-step Refuge Pointe for the gorge and the cove
-  skipto port when level<37
-  zone Riverglades
-  goto 60.59,81.57 "Farholde flight master" live
-  fly "Refuge Pointe"
-
-step Shards of Myzrael
-  when level>=37
-  zone Arathi Highlands
-  accept 642
-
-step Drywhisker Gorge
-  when onquest 642
-  when level>=37
-  zone Arathi Highlands
-  collect 4435 x12 quest 642.1 npc 2572 @78.48,34.46 era
-  tip Stay south of Hammerfall and approach from the east side. Loot kobolds up the gorge and avoid Geomancer Flintdagger. Skip the shards if the cave is crowded.
-
-step The tunnel beyond the shards
-  when level>=37
-  when level<37.56
-  when complete 642
-  zone Arathi Highlands
-  kill 2574 x4 @84.58,31.43 era
-  tip Pull diggers back down the tunnel. Avoid Geomancer Flintdagger and keep a clear path out.
-
-step The last bend before the crystal
-  when level>=37
-  when level<37.56
-  when complete 642
-  zone Arathi Highlands
-  kill 2573 x2 @84.35,30.75 era
-  tip Draw the surveyors away from the crystal. Stay clear of Geomancer Flintdagger. Go straight to the crystal if the way is clear.
-
-step The shards at the back of the cave
-  when level>=37
-  when complete 642
-  zone Arathi Highlands
-  turnin 642
-  accept 651
-
-step The circles of binding
-  when level>=38
-  when onquest 651
-  zone Arathi Highlands
-  collect 4484 quest 651.2
-  collect 4485 quest 651.3
-  tip Start with the water circle, then turn southwest to the thunder circle. Pull one elemental at a time from the edge. Leave if Fozruk approaches.
-
-step Skuerto back at Refuge Pointe
-  when level>=38
-  when turnedin 691
-  zone Arathi Highlands
-  accept 693
-
-step The western circle and the inner binding stone
-  when level>=38
-  when onquest 651
-  zone Arathi Highlands
-  collect 4483 quest 651.1
-  turnin 651
-  tip Work around the outer edge of the fire circle. Use the inner stone when the path opens. Leave the giant alone.
-
-step The Boulderfist camp
-  when level>=38
-  when onquest 693
-  zone Arathi Highlands
-  collect 4525 quest 693.1 npc 2793 @54.75,81.87 era
-  tip Clear the approach in small pulls. Skip the wand if Molok the Crusher is near Kor'gresh Coldrage.
-
-step Faldir's Cove
-  when !turnedin 664
-  when level>=38
-  zone Arathi Highlands
-  tip The tunnel southwest of Stromgarde leads down to the cove.
-  accept 663
-  turnin 663
-  accept 665
-  accept 662
-  accept 664
-
-step The professor's dive
-  when level>=38
-  when onquest 665
-  zone Arathi Highlands
-  complete 665 @33.87,80.6 era
-  tip Skip the defense if the professor is already away or the adds overwhelm you.
-
-step The professor's report
-  when level>=38
-  when complete 665
-  zone Arathi Highlands
-  turnin 665
-  accept 666
-
-step The two shipwrecks
-  when onquest 662,664,666
-  when level>=38
-  zone Arathi Highlands
-  collect 4487 quest 662.1
-  collect 4489 quest 662.2
-  collect 4488 quest 662.3
-  collect 4490 quest 662.4
-  kill 2595 x10 quest 664.1 @20.07,86.93 era
-  kill 2596 x3 quest 664.2 @18.16,87.01 era
-  tip Watch your breath between dives. Stay away from Prince Nazjak. Skip leftover naga when you finish the wrecks.
-  collect 4492 x10 quest 666.1 optional
-
-step The charts and logs for Nilzlix
-  when complete 662
-  zone Arathi Highlands
-  turnin 662
-
-step The gems if you defended the professor
-  when level>=38
-  when onquest 666
-  zone Arathi Highlands
-  collect 4492 x10 quest 666.1
-  tip Check the wrecks on the way back and leave any gems you can't reach safely.
-
-step Captain Steelgut after the dive
-  when level>=38
-  when complete 664
-  zone Arathi Highlands
-  turnin 664
-
-step The gems for Doctor Draxlegauge
-  when level>=38
-  when complete 666
-  zone Arathi Highlands
-  turnin 666
-  accept 668
-  turnin 668
-  accept 669
-
-step The wand for Skuerto
-  when level>=38
-  when complete 693
-  zone Arathi Highlands
-  turnin 693
-
-step Return to Booty Bay
-  label port
-  when bound "Booty Bay"
-  when has 6948
-  when !cooldown item 6948
-  hearth "Booty Bay"
-
-step Return flight to Booty Bay
+step From Farholde to the valley
   when zone "Riverglades"
-  goto 60.59,81.57 "Farholde flight master" live
-  fly "Booty Bay"
-
-step Booty Bay from Refuge Pointe
-  when zone "Arathi Highlands"
-  zone Arathi Highlands
-  goto 45.79,46.13 "Refuge Pointe flight master" era
-  fly "Booty Bay"
+  zone Riverglades
+  goto 60.59,81.57 "Farholde Keep flight master" live
+  fly "Thelsamar"

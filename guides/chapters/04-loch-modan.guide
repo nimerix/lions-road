@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/loch-modan
 title Auberdine and Loch Modan
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 11
+version 12
 faction Alliance
 levels 11-17
 zone Stormwind City
@@ -18,135 +18,7 @@ step Stormwind Harbor to Auberdine
   enter "Darkshore"
   goto 30.53,40.88 "Auberdine pier" map 1439 era
 
-step The north pier for the glade
-  skipto tharnariun when level>=12.55
-  skipto tharnariun when turnedin 940
-  skipto tharnariun when turnedin 2518
-  zone Darkshore
-  keep boarding At the pier, take the north boat for Rut'theran Village.
-  note "At the pier, take the north boat for Rut'theran Village."
-  goto 33.31,39.82 "Rut'theran boat" era
-  enter "Teldrassil"
-  goto 54.79,97.17 "Rut'theran landing" map 1438 era
-
-step The portal up to the city
-  zone Teldrassil
-  getfp "Rut'theran Village"
-  goto 55.87,89.34 "Portal to Darnassus" era
-  enter "Darnassus"
-
-step Aquinne on the way to the temple
-  when !turnedin 2519
-  zone Darnassus
-  accept 2519
-  turnin 2519
-
-step A'moora at the Temple of the Moon
-  zone Darnassus
-  accept 2518
-
-step Dalia on the way out of the temple
-  when !turnedin 98067
-  zone Darnassus
-  accept 98067
-
-step Owls on the road through Darnassus
-  when onquest 98067
-  zone Darnassus
-  use 279378 quest 98067.2 @41.04,43.55 era -- At the bank.
-  use 279378 quest 98067.1 @33.39,16.77 era -- By the entrance to the depths.
-  use 279378 quest 98067.3 @66.46,15.35 era -- By the inn.
-  use 279378 quest 98067.4 @89.14,34.76 era -- Beside the city gate.
-
-step The forest north of the road
-  zone Teldrassil
-  enter "Teldrassil"
-  tip Turn north after leaving the city gate. Head for the moonwell by the Oracle Tree.
-  accept 937
-
-step Bloodfeathers south of the moonwell
-  when onquest 937
-  zone Teldrassil
-  collect 5204 x6 quest 937.1 npc 2015 @37.32,43.68 era
-  tip Take the belts from harpies on the edge. Leave the named harpies for Arynia's next request.
-
-step The belts for Arynia
-  when complete 937
-  turnin 937
-
-step Arynia's three amulets
-  when turnedin 937
-  when !turnedin 98392
-  zone Teldrassil
-  accept 98392
-
-step West through the harpy camps
-  when onquest 98392
-  zone Teldrassil
-  collect 280831 quest 98392.1 npc 272034 @35.05,39.29 era
-  collect 280832 quest 98392.2 npc 272044 @33.18,36.13 era
-  collect 280834 quest 98392.3 npc 272046 @34.22,27.94 era
-  tip Circle north from Hatescreech to Gaedress and Arysa. Pull the guards back first. Skip anyone already dead.
-
-step Lady Sathrah beside the pools
-  when onquest 2518
-  zone Teldrassil
-  collect 8344 quest 2518.1 npc 7319 @39.40,25.40 era
-  tip Head east along the water. Check both banks as you go, then cut south to Arynia. Don't wait if someone killed her.
-
-step The amulets for Arynia
-  when complete 98392
-  turnin 98392
-  accept 98398
-
-step The message in the bark
-  when onquest 98398
-  zone Teldrassil
-  turnin 98398
-  accept 940 object 673378
-
-step The road back through the city gate
-  zone Darnassus
-  enter "Darnassus"
-  keep boarding Return south to the road. Follow it west through the gate.
-  note "Return south to the road. Follow it west through the gate."
-
-step Fandral in the Cenarion Enclave
-  when onquest 940
-  zone Darnassus
-  turnin 940
-  accept 952
-  tip Carry this to Onu on your next trip down the Darkshore road.
-
-step The spinnerets for A'moora
-  when complete 2518
-  zone Darnassus
-  turnin 2518
-  accept 2520
-
-step The fountain inside the temple
-  when onquest 2520
-  zone Darnassus
-  interact 138498 quest 2520.1 @39.18,85.59 era
-  turnin 2520
-
-step Dalia beside the temple
-  when complete 98067
-  turnin 98067
-
-step Back down to Rut'theran
-  zone Darnassus
-  goto 29.13,41.21 "Portal to Rut'theran Village" era
-  enter "Teldrassil"
-
-step The return boat before the beach
-  zone Teldrassil
-  goto 54.79,97.17 "Auberdine boat" era
-  enter "Darkshore"
-  goto 33.31,39.82 "North pier" map 1439 era
-
 step The south end of Auberdine
-  label tharnariun
   zone Darkshore
   getfp "Auberdine"
   accept 3524
@@ -663,6 +535,7 @@ step Bingles east of the loch
   accept 2038
 
 # A 3.0.1 save with the wrench is already on the islands.
+
 step Marek at Farstrider Lodge before the islands
   when onquest 2038
   when !has 7343
@@ -758,6 +631,13 @@ step Marek after the timed hunts
 step Ironband's excavation
   turnin 436
   accept 298
+
+step The ridge beside the excavation
+  zone Loch Modan
+  when level>=15.73
+  when level<16
+  level 16 grind 1194
+  tip Take single buzzards on the way down to the dig. Save the deeper pit until 16.
 
 step Magmar's idol hunt
   when level>=16

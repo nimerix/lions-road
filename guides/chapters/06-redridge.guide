@@ -1,9 +1,9 @@
 guide lions-road/alliance/human-solo/redridge
-title The lighthouse and the road to Astranaar
+title Ashenvale, Stonetalon and Lakeshire
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 11
+version 12
 faction Alliance
-levels 17-22
+levels 17-24
 zone Redridge Mountains
 next lions-road/alliance/human-solo/duskwood
 
@@ -765,6 +765,14 @@ step Raene in Astranaar
 step Pelturas at the east end of town
   when onquest 1020
   turnin 1020
+  accept 1033
+
+step Pelturas if you already delivered the cure
+  when turnedin 1020
+  when !turnedin 1033
+  when !onquest 1033
+  zone Ashenvale
+  accept 1033 only Alliance
 
 step Teronis on the lakeshore
   when onquest 991
@@ -830,6 +838,13 @@ step Raene if the gem dropped
   when complete 1023
   turnin 1023
 
+step Raene after the first visit to the beach
+  when turnedin 1023
+  when !onquest 1025
+  when !turnedin 1025
+  zone Ashenvale
+  accept 1025 only Alliance
+
 step Delgren if the gem is still missing
   when onquest 970
   when !complete 970
@@ -845,11 +860,15 @@ step The Saltspittle gem if it never dropped
   when !complete 1023
   abandon 1023
 
-step Thenysil on the way out of Astranaar
-  skipto homeward when level>=21.75
-  skipto homeward when turnedin 1071
+step The two Stonetalon reports
   zone Ashenvale
   accept 1070
+  accept 1056
+
+step Shindrell's Pridewing hunt
+  when turnedin 1008
+  when !turnedin 1134
+  accept 1134
 
 step Through Talondeep Path to Kaela and Gaxim
   when onquest 1070
@@ -922,186 +941,206 @@ step The missing blueprints if unfinished
   when !complete 1093
   abandon 1093
 
-step The east end of the Stonetalon pass
-  when turnedin 1071
-  skipto homeward when level>=21.65
-  skipto homeward when taxi "Ratchet"
+step The courier below Stonetalon Peak
+  when turnedin 1070
+  accept 86574
+
+step Venom sacs on the climb
+  when onquest 1134
+  along until peak
+  collect 5808 x12 anywhere
+
+step Wyverns by the egg trail
+  when onquest 1134
+  when level<25.57
+  when !has 5808 x12
   zone Stonetalon Mountains
-  keep safety Take the southeastern pass. Stay on the north side as the cliffs open up. The guards on the main road are level 40.
-  note "Take the southeastern pass. Stay on the north side as the cliffs open up. The guards on the main road are level 40."
-  goto 82.78,96.94 "Southeastern pass" era
-  enter "The Barrens"
+  kill 4012 x5 @51.83,43.16 era either
+  collect 5808 x12 anywhere either
+  tip Check the slope above the eggs. Loot the wyverns for both orders as you pass.
 
-step North of the Barrens guards
-  zone The Barrens
-  keep safety Stay against the northern hillside. Cut northeast across the grass before the road bends south to the guards.
-  note "Stay against the northern hillside. Cut northeast across the grass before the road bends south to the guards."
-  goto 38.30,26.06 "Northern hillside" era
-  goto 40.15,24.10 "Grass above the road" era
+step Supplies on the climb
+  when onquest 86574
+  collect 277917 x6 quest 86574.1 npc 4014 @49.02,40.22 era
+  tip Loot Pridewings as you climb toward the peak. Avoid Sorrow Wing. If you're short at the top, skip the supplies.
 
-step The plain north of the Crossroads
-  zone The Barrens
-  keep safety Stay north of the Crossroads. Turn northeast toward the Venture Co. site.
-  note "Stay north of the Crossroads. Turn northeast toward the Venture Co. site."
-  goto 49.13,17.63 "Northern plain" era
-
-step Wizzlecrank at the Sludge Fen
-  zone The Barrens
-  accept 858
-  tip If the shredder is away, skip the key and turn south for Ratchet.
-
-step The supervisor on the rig
-  when onquest 858
-  zone The Barrens
-  collect 5050 quest 858.1 npc 3445 @56.27,8.58 era
-
-step The ignition key
-  when complete 858
-  zone The Barrens
-  turnin 858
-  accept 863
-
-step A way out for Wizzlecrank
-  when onquest 863
-  zone The Barrens
-  complete 863 @55.36,7.68 era -- Protect the shredder until the pilot is clear. If the escort fails, head south.
-
-step East of the Crossroads
-  zone The Barrens
-  keep safety Stay west of the river and east of the Horde town. Approach Ratchet from the west.
-  note "Stay west of the river and east of the Horde town. Approach Ratchet from the west."
-  goto 59.52,10.59 "East of the Sludge Fen" era
-  goto 62.85,29.47 "Above Ratchet" era
-
-step The ignition key if unfinished
-  when onquest 858
-  when !complete 858
-  abandon 858
-
-step The escort if unfinished
-  when onquest 863
-  when !complete 863
-  abandon 863
-
-step Bragok at Ratchet
-  zone The Barrens
-  getfp "Ratchet"
-
-step The shredder for Sputtervalve
-  when complete 863
-  zone The Barrens
-  turnin 863
-
-step Ziz's envelope on the way to the dock
-  when onquest 1094
-  zone The Barrens
-  turnin 1094
-  accept 1095
-  tip Save the return to Ziz for the next trip through Stonetalon.
-
-step Wrenix above the docks
+step Wyverns on the climb to Stonetalon Peak
+  zone Stonetalon Mountains
   when level<22
-  zone The Barrens
-  accept 97253
+  level 22 grind 4012
+  tip Use the wyverns along the egg trail. Leave at 22 even if you are short on sacs. Avoid Sorrow Wing.
 
-step The wanted poster and Mebok
-  zone The Barrens
-  accept 895
-  accept 865
-  accept 1069
-  tip Keep the eggs quest for Stonetalon. Leave the northern mine alone.
+step Skyhunters above the trail
+  when onquest 1134
+  when level<25.57
+  when !has 5808 x12
+  zone Stonetalon Mountains
+  kill 4013 x6 @52.69,37.42 era either
+  collect 5808 x12 anywhere either
+  tip Stay on the ridge as you turn toward the peak. Leave any missing venom behind.
 
-step Parts at the upper pirate camp
-  when onquest 97253
-  zone The Barrens
-  collect 277331 x5 quest 97253.1 @61.35,44.24 era
-  tip Check the piles in the upper camp as you go south. Leave missing parts if they’ve been picked clean.
+step Any remaining bundles as the path turns north
+  when onquest 86574
+  when !complete 86574
+  when level<25.36
+  zone Stonetalon Mountains
+  collect 277917 x6 quest 86574.1 npc 4014 @42.88,38.49 era
+  tip Check the consorts on the way to the peak. Leave any missing supplies at the bend. Stay clear of Sorrow Wing.
 
-step Baron Longshore
-  when onquest 895
-  zone The Barrens
-  collect 5084 quest 895.1 npc 3467 @62.60,49.80 era
-  tip Look between the tents before you turn inland. Skip the bounty if he’s gone.
+step Venom for Shindrell on the same ridge
+  when onquest 1134
+  when !complete 1134
+  when level<25.36
+  zone Stonetalon Mountains
+  collect 5808 x12 quest 1134.1 npc 4014 @42.88,38.49 era
+  tip The same Pridewings drop venom. Take what you find before the road turns north and leave any missing sacs behind.
 
-step Raptor horns on the way back
-  when onquest 865
-  zone The Barrens
-  collect 5055 x5 quest 865.1 npc 3256 @60.89,50.02 era
-  tip Take Sunscale Scytheclaws on the way back north. Skip any missing horns at Ratchet.
+step Stonetalon Peak
+  label peak
+  when turnedin 1070
+  getfp "Stonetalon Peak"
 
-step Horns for Mebok
-  when complete 865
-  zone The Barrens
-  turnin 865
+step The courier's supplies for Faralia
+  when complete 86574
+  turnin 86574
 
-step The bounty for Gazlowe
-  when complete 895
-  zone The Barrens
-  turnin 895
+step Keeper Albagorm on the peak
+  when onquest 1056
+  turnin 1056
 
-step Parts for Wrenix
-  when complete 97253
-  zone The Barrens
-  turnin 97253
+step The flight from the peak
+  when zone "Stonetalon Mountains"
+  zone Stonetalon Mountains
+  goto 36.54,7.23 "Stonetalon Peak flight master" era
+  fly "Astranaar"
 
-step Gagsprocket above the docks
-  only !Rogue
-  when !has 4371
-  zone The Barrens
-  buy 4371 npc 3495 optional -- Pick up one Bronze Tube for Darkshire if the vendor has it.
+step Shindrell if you have all twelve sacs
+  when complete 1134
+  turnin 1134
 
-step The horns if unfinished
-  when onquest 865
-  when !complete 865
-  abandon 865
+step The near side of the island
+  zone Ashenvale
+  when level<25.30
+  when onquest 1033
+  zone Ashenvale
+  kill 3780 x3 @45.88,48.06 era
+  tip Take the moss eaters where you come ashore. Go straight to the tear if the water's edge is clear.
 
-step The pirate bounty if unfinished
-  when onquest 895
-  when !complete 895
-  abandon 895
+step The bank beside the tear
+  when level<25.03
+  when onquest 1033
+  zone Ashenvale
+  kill 3780 x4 @45.86,46.93 era
+  tip Cross the island toward the tear. Clear the moss eaters by the water as you go.
 
-step The pirate parts if unfinished
-  when onquest 97253
-  when !complete 97253
-  abandon 97253
+step Elune's Tear on the island
+  zone Ashenvale
+  when onquest 1033
+  collect 5493 quest 1033.1 @46.07,46.56 era
 
-step Booty Bay from Ratchet
-  zone The Barrens
-  goto 63.80,38.75 "Booty Bay boat" era
-  enter "Stranglethorn Vale"
-  goto 25.67,73.08 "Booty Bay landing" map 1434 era
+step Pelturas and the ruins south of town
+  when complete 1033
+  turnin 1033
+  accept 1034
 
-step The gryphon at Booty Bay
-  zone Stranglethorn Vale
-  getfp "Booty Bay"
+step The north wall of the ruins
+  when level<25.35
+  when onquest 1034
+  zone Ashenvale
+  kill 3781 x4 @34.08,65.73 era
+  tip Check the bushes as you pass the wood shapers. Keep to the outside of the wall.
 
-step The flight for Gaxim's scroll
-  when level<22.4
-  when onquest 1075
-  zone Stranglethorn Vale
-  fly "Stormwind"
+step The bushes at the edge of the ruins
+  when onquest 1034
+  when level<25.65
+  zone Ashenvale
+  kill 3783 x6 @33.64,66.23 era
+  tip Clear the raincallers along the ruined wall as you search for stardust. Stay out of the center.
 
-step Collin before the return to Lakeshire
-  when level<22.4
-  when onquest 1075
-  zone Stormwind City
-  turnin 1075
-  accept 1076
-  tip Save this for the road through Moonbrook. Skip the dust devils if the fields are empty.
+step Stardust on the way back to Astranaar
+  when onquest 1034
+  collect 5494 x5 quest 1034.1 @33.94,66.57 era
+  tip Search the bushes in the ruins as you head back to Astranaar.
 
-step The eastbound flight from Stormwind
-  when onquest 1076
-  when turnedin 1075
-  zone Stormwind City
-  goto 66.30,62.67 "Stormwind flight master" era
-  fly "Lakeshire"
+step The path from the ruins to Silverwind
+  zone Ashenvale
+  when level<22.68
+  level 22.68 grind 3783
+  tip Pull single raincallers near the ruins as you work toward Silverwind.
 
-step Flight from Booty Bay if your hearthstone is cooling
-  when zone "Stranglethorn Vale"
-  when cooldown item 6948
-  zone Stranglethorn Vale
-  goto 27.53,77.67 "Booty Bay flight master" era
-  fly "Lakeshire"
+step Foulweald camps on the south road
+  when onquest 1025
+  kill 3750 x10 quest 1025.3
+  kill 3743 x12 quest 1025.4
+  tip Stay outside the camps. Avoid Oakpaw and pull warriors and totemics from the edge.
+
+step The outer Foulweald camps
+  zone Ashenvale
+  when level<23
+  level 23 grind 3817
+  tip Pull stags in the open between the camps. Avoid Oakpaw.
+
+step The den watcher and the ursas
+  when onquest 1025
+  kill 3746 quest 1025.1
+  kill 3749 x2 quest 1025.2
+  tip Pull from the edges. Take the Den Watcher and Ursas when you see them. Avoid Oakpaw. Skip any missing kills if the camp is crowded.
+
+step Velene at Silverwind Refuge
+  zone Ashenvale
+  accept 1016
+
+step The shore below Silverwind
+  when onquest 1016
+  when !has 5455
+  collect 12220 x5 npc 3917 @46.97,70.61 era
+  tip Stay clear of Tideress. Make one pass along the shore. If you're short, skip the rest and head for the stardust.
+
+step The Divining Scroll
+  when onquest 1016
+  when has 12220 x5
+  use 5456 quest 1016.1 @46.97,70.61 era -- Use the scroll with all five bracers in your bags.
+
+step The divined scroll for Velene
+  when complete 1016
+  turnin 1016
+
+step Stardust for Pelturas
+  when complete 1034
+  turnin 1034
+
+step Raene after the Foulweald camps
+  when complete 1025
+  turnin 1025
+
+step Raene before the north trail
+  when level<25
+  when !turnedin 1054
+  zone Ashenvale
+  accept 1054
+
+step The camp entrance below Dal
+  when level<24.94
+  when onquest 1054
+  zone Ashenvale
+  kill 3925 x4 @39.06,36.85 era
+  tip Go up the slope north of town. Split off the guards below Dal and pull them down the trail.
+
+step Shamans beside the camp
+  when level<24.94
+  when onquest 1054
+  zone Ashenvale
+  kill 3924 x4 @38.52,35.40 era
+  tip Use the slope to bring the casters out of camp. Keep out of the cave.
+
+step Dal Bloodclaw north of Astranaar
+  when onquest 1054
+  collect 5544 quest 1054.1
+  tip Pull the guards away first. Skip Dal if you can't get him alone.
+
+step Dal's skull for Raene
+  when complete 1054
+  turnin 1054
 
 step Hearth to Lakeshire
   label homeward

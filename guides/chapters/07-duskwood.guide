@@ -1,9 +1,9 @@
 guide lions-road/alliance/human-solo/duskwood
-title Darkshire and Raven Hill
+title Darkshire, Raven Hill and Cathedral Square
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 13
+version 14
 faction Alliance
-levels 20-24
+levels 23-27
 zone Duskwood
 next lions-road/alliance/human-solo/wetlands
 
@@ -32,6 +32,7 @@ step The Carevin house
   accept 165
 
 # This floor belongs only to the early pickup. Keep moving below 23.
+
 step Calor by the Carevin house
   when level>=23
   when !turnedin 173
@@ -136,14 +137,6 @@ step Lars's report
 step Last spiders along the river
   label spiders
   kill 539 x15 quest 245.1 @7.86,40.81 era
-
-step Recluses on the walk to the shack
-  when onquest 101
-  when level<22.83
-  when !has 1130 x5
-  zone Duskwood
-  kill 569 x5 @11.04,41.94 era
-  tip Pick off the green recluses near the river. Loot venom and legs for town. Move on as soon as you have both.
 
 step Any missing venom east of the river
   collect 1130 x5 quest 101.2 npc 569 @11.04,41.94 era
@@ -459,7 +452,6 @@ step The dust devil debris in the Mage Quarter
   when complete 1076
   zone Stormwind City
   turnin 1076
-  accept 1077
 
 step Leave the dust devils
   when onquest 1076
@@ -470,14 +462,6 @@ step The scroll for Collin
   when onquest 1075
   zone Stormwind City
   turnin 1075
-
-step Collin's basilisk hunt
-  when turnedin 1075
-  when !onquest 1078
-  when !turnedin 1078
-  zone Stormwind City
-  accept 1078
-  tip Loot basilisks on the harpy hunt. Leave any missing scales behind.
 
 step Laurena's lesson in the cathedral
   only Human,Priest
@@ -605,6 +589,7 @@ step The tavern and the town hall
 
 # The muddy page is in hand only on this visit. Later kills on the road
 # to Raven Hill must not call the player back to town.
+
 step Madame Eva if the totem is ready
   when onquest 79
   when complete 101
@@ -754,23 +739,6 @@ step Rot Blossoms at the Scarlet Raven Tavern
   turnin 156
   tip Leave Juice Delivery for the trip back from Menethil. Keep any unfinished hunts in your log.
 
-step Madame Eva if the totem is ready after Raven Hill
-  when complete 101
-  turnin 101
-
-step Calor after Raven Hill
-  when complete 173
-  turnin 173
-
-step Calor if the dark runners are done after Raven Hill
-  when complete 221
-  turnin 221
-
-step Ira's dagger at the town hall
-  when complete 96137
-  zone Duskwood
-  turnin 96137
-
 step Grant's mace for Sirra
   when complete 79362
   zone Duskwood
@@ -780,13 +748,528 @@ step Report the Raven Hill skeletons to Althea
   when onquest 57
   turnin 57
 
-step Report any finished plague spreader hunt to Althea
-  when complete 58
-  turnin 58
+step Smitts if you already delivered the blossoms
+  zone Duskwood
+  accept 159
+
+step Althea if you left the last page with Daltry
+  when turnedin 97
+  when !onquest 98
+  when !turnedin 98
+  zone Duskwood
+  accept 98
+  tip Keep the ring request for the return from Stranglethorn. Stay away from the manor for now.
+
+step Herble near Viktori
+  only !Rogue
+  when !has 4371
+  when !turnedin 174
+  when level<27.5
+  zone Duskwood
+  buy 4371 npc 3133 optional -- Last chance for a Bronze Tube. Skip the errand if he has none.
+
+step A Bronze Tube for Viktori
+  only !Rogue
+  when has 4371
+  when level>=25
+  when level<29
+  when !turnedin 174
+  zone Duskwood
+  accept 174
+  collect 4371 x1 anywhere optional
+  turnin 174
+
+step Viktori's errand for Blind Mary
+  when turnedin 174
+  when !turnedin 175
+  accept 175
+
+step Blind Mary on the road south
+  when onquest 175
+  turnin 175
+  accept 177
+
+step The Insane Ghoul at Tranquil Gardens
+  when level>=25
+  when onquest 177
+  collect 1946 quest 177.1
+  tip If the ghoul is dead, skip the wait and head back to town.
+
+step The Lost Knight in Tranquil Gardens
+  when level>=25
+  when level<27
+  when !onquest 79362
+  when !turnedin 79362
+  when !has 281147
+  zone Duskwood
+  collect 281147 x1 npc 272291 @79.26,56.94 era
+  tip Look for the ghost as you leave the cemetery. If he's gone or the shield doesn't drop, skip it.
+
+step Grant's shield
+  when has 281147
+  when !onquest 79362
+  when !turnedin 79362
+  accept 79362 item 281147
+
+step Mary's looking glass for Viktori
+  when complete 177
+  turnin 177
+
+step The mausoleum hunt
+  when turnedin 57
+  when !turnedin 58
+  when !onquest 58
+  accept 58 only Alliance
+
+step The next hunt before heading west
+  when turnedin 173
+  when !turnedin 221
+  accept 221 only Alliance
+
+step Sirra’s request for the Raven Hill tome
+  when level<26.72
+  when !turnedin 96139
+  when !onquest 96139
+  zone Duskwood
+  accept 96139
+
+step Jitters on the west road
+  when level<26.79
+  when !turnedin 163
+  when !onquest 163
+  zone Duskwood
+  accept 163
+
+step Elaine’s delivery beside the town hall
+  when level<26.72
+  when !turnedin 164
+  when !onquest 164
+  zone Duskwood
+  accept 164
+
+step The Lost Stalker on the west road
+  when level<27.5
+  when !turnedin 96137
+  when !onquest 96137
+  zone Duskwood
+  collect 281143 x1 npc 272260 @59.13,59.18 era
+  tip Look for the Lost Stalker as you pass the ravagers. If she isn't here, skip the dagger and keep moving.
+  accept 96137 item 281143
+
+step Ravagers near the road
+  when onquest 96137
+  kill 628 x7 quest 96137.2 @59.33,58.84 era
+  kill 923 x10 quest 96137.1 @55.95,64.34 era
+  tip Work west along the road. Stay clear of the buildings at the top of the hill.
+
+step Ravagers on the west road
+  zone Duskwood
+  when level<25.78
+  level 25.78 grind 628
+  tip Pick off wolves beside the road toward Raven Hill. Keep moving west.
+
+step The Lost Defender on the way to Raven Hill
+  when level>=25
+  when level<27
+  when !onquest 79363
+  when !turnedin 79363
+  zone Duskwood
+  collect 281145 x1 npc 272284 @21.37,67.91 era
+  tip Approach the farm from the east. Check for the Lost Defender, then turn north for Raven Hill if she's gone.
+  accept 79363 item 281145
+
+step The approach to Addle's Stead
+  when onquest 79363
+  when level>=25
+  when level<26.65
+  zone Duskwood
+  kill 215 x5 @22.86,68.35 era
+  tip Take the night runners between the road and the farm. Count the ones you pulled getting to the sword.
+
+step Defias on the road to Raven Hill
+  when level>=25
+  when onquest 79363
+  kill 909 x7 quest 79363.1 @19.93,70.78 era
+  kill 910 x7 quest 79363.2 @21.27,71.96 era
+  tip Pull from outside the farm. Use a wall to bring the enchanters closer. Leave any packed groups for the return to Addle's Stead.
+
+step The outside of Addle’s Stead
+  zone Duskwood
+  when level<26
+  level 26 grind 909
+  tip Pull night blades from the edge of the field. Leave the buildings and casters alone.
+
+step The book in Raven Hill village
+  when onquest 96139
+  zone Duskwood
+  collect 281046 quest 96139.1
+  tip Use single-target attacks near the book. Avoid the invisible Unseen. Skip the book if you cannot reach it safely.
+
+step Jitters on the way through Raven Hill
+  when onquest 163
+  zone Duskwood
+  turnin 163
+  accept 5
+
+step Grant's mace on the river road
+  when onquest 79362
+  when !has 281146
+  when level<26.77
+  zone Duskwood
+  kill 202 x4 @14.53,47.91 era either
+  collect 281146 x1 anywhere either
+  tip Check the skeletons on the way to Sven. The healers in the cemetery can also drop the mace.
+
+step Sven on the river road
+  when onquest 164
+  zone Duskwood
+  turnin 164
+
+step Lars beside Sven
+  when level<26.88
+  when !turnedin 226
+  when !onquest 226
+  zone Duskwood
+  accept 226
+
+step The wolves between the river and the graves
+  when !complete 226
+  when onquest 226
+  zone Duskwood
+  kill 213 x12 quest 226.1 @10.69,47.85 era
+  kill 565 x8 quest 226.2 @10.04,46.42 era
+  tip Take the riverbank south from Sven. Stay west of the graves. Skip any missing wolves at the village, then head to the hermit.
+
+step The river wolves for Lars
+  when complete 226
+  zone Duskwood
+  turnin 226
+
+step Fangs for Madame Eva
+  when onquest 101
+  along until fangs
+  collect 1129 x10 quest 101.1 npc 3 @25.37,39.03 era
+
+step The hermit above Raven Hill
+  zone Duskwood
+  tip Take the rib quest before heading down to the mausoleum. Finish the eastern graves before heading west to Sven.
+  turnin 159
+  accept 133
+
+step Ghoul ribs at the eastern mausoleum
+  when onquest 133
+  along until fangs
+  collect 884 x7 anywhere
+
+step Plague spreaders outside the mausoleum
+  when onquest 58
+  zone Duskwood
+  kill 604 x20 quest 58.1 @24.11,27.52 era only Alliance
+  tip Start north of the mausoleum and pull single ghouls outside. Loot them for ribs and fangs. Avoid Lord Malathrom.
+
+step Bone chewers on the path to the hermit
+  zone Duskwood
+  when level<26.47
+  level 26.47 grind 210
+  tip Pull singles outside the graves. Keep any ribs and fangs from this sweep. Watch for Mor’Ladim.
+
+step Flesh Eaters below the hermit
+  label fangs
+  when onquest 133
+  when level<26.99
+  when !has 884 x7
+  zone Duskwood
+  kill 3 x6 @25.37,39.03 era either
+  collect 884 x7 anywhere either
+  tip Check for ribs and fangs as you pass the graves beneath the shack. Skip ahead when you reach the path.
+
+step Fangs and ribs from the same Flesh Eaters
+  when onquest 101
+  zone Duskwood
+  collect 1129 x10 quest 101.1 npc 3 @25.37,39.03 era
+  collect 884 x7 quest 133.1 npc 3 @25.37,39.03 era
+  tip Make one sweep toward the hermit. Skip any missing drops at his path.
+
+step Last ribs on the way back to the hermit
+  when !onquest 101
+  zone Duskwood
+  when onquest 133
+  collect 884 x7 quest 133.1 npc 3 @25.37,39.03 era
+  tip Check the Flesh Eaters on the way back. Skip the ribs at the hermit's path if you're short.
+
+step Ribs for the hermit
+  when complete 133
+  zone Duskwood
+  turnin 133
+  accept 134
+
+step The cemetery path west of the hermit
+  zone Duskwood
+  when level<26.72
+  level 26.72 grind 787
+  tip Use the western graves on the way to Sven. Interrupt heals and stay clear of Mor’Ladim.
+
+step The western burial plots
+  when onquest 323
+  zone Duskwood
+  kill 1110 x15 quest 323.1 @14.37,36.21 era
+  kill 787 x3 quest 323.2 @13.96,36.42 era
+  tip Stay on the west edge by Sven's road. Avoid Mor'Ladim and Commander Felstrom. Check the healers for Grant's Mace.
+
+step The western plots before the warders
+  zone Duskwood
+  when level<27
+  level 27 grind 787
+  tip Finish with healers along the western path. Wait until 27 for warders. Avoid Commander Felstrom and Mor’Ladim.
+
+step Warders on the north edge of Raven Hill
+  when onquest 323
+  kill 785 x3 quest 323.3 @16.83,28.59 era
+  tip Pull single warders away from the healers. Stay clear of Mor'Ladim.
+
+step Return to Sven
+  when complete 323
+  zone Duskwood
+  turnin 323
+  accept 269
+
+step Agent Kearnen across the Westfall bridge
+  only Rogue
+  when onquest 2360
+  zone Westfall
+  enter "Westfall"
+  turnin 2360
+  accept 2359
+
+step Klaven's Tower
+  only Rogue
+  when onquest 2359
+  zone Westfall
+  tip Stay in stealth. Sap the drone before you pick its pocket, and avoid Klaven on the top floor.
+  collect 7923 quest 2359.2 -- Pick the Malformed Defias Drone's pocket for the key.
+  collect 7908 quest 2359.1 -- The Duskwood Chest is upstairs and needs Lockpicking.
+  note The chest poisons you with the Touch of Zanzil. Stormwind has the cure.
+  note If you can't hearth to Darkshire, the flight from Sentinel Hill costs up to 3s 30c.
+
+step Darkshire hearth
+  only !Rogue
+  zone Duskwood
+  when bound "Darkshire"
+  when has 6948
+  when !cooldown item 6948
+  hearth "Darkshire"
+
+step Hearth from Klaven's Tower to Darkshire
+  only Rogue
+  when zone "Westfall"
+  when bound "Darkshire"
+  when has 6948
+  when !cooldown item 6948
+  hearth "Darkshire"
+  enter "Duskwood"
+
+step Sentinel Hill flight if you are still in Westfall
+  label towerflight
+  when zone "Westfall"
+  when taxi "Sentinel Hill"
+  when taxi "Darkshire"
+  when money>=3s30c
+  zone Westfall
+  goto 56.57,52.67 "Sentinel Hill flight master" era
+  fly "Darkshire"
+
+step The road back from Westfall
+  when zone "Westfall"
+  when !done towerflight
+  zone Duskwood
+  goto 10.60,63.80 "Cross the bridge to Raven Hill" era
+
+step The schoolhouse report
+  when onquest 68
+  zone Duskwood
+  turnin 68
+  accept 69
+
+step The mayor's letter
+  when onquest 160
+  zone Duskwood
+  turnin 160
+  accept 251
+  turnin 251
+  accept 401
+  turnin 401
+  accept 252
+  turnin 252
+
+step Grual’s message from Jitters
+  when onquest 5
+  zone Duskwood
+  turnin 5
+
+step The Raven Hill tome for Sirra
+  when complete 96139
+  zone Duskwood
+  turnin 96139
+
+step Silvia's sword at the town hall
+  when complete 79363
+  zone Duskwood
+  turnin 79363
+
+step Ira's dagger for Sirra
+  when complete 96137
+  zone Duskwood
+  turnin 96137
+
+step Grant's mace for Sirra
+  when complete 79362
+  collect 281146 x1 anywhere optional
+  turnin 79362
+
+step Althea's report
+  when onquest 58
+  zone Duskwood
+  turnin 58 only Alliance
+
+step Madame Eva's totem
+  when complete 101
+  zone Duskwood
+  turnin 101
+
+step Calor's request if you missed him before Raven Hill
+  when !turnedin 173
+  when !onquest 173
+  accept 173 only Alliance
+
+step Shadow weavers outside Darkshire
+  when onquest 173
+  kill 533 x6 quest 173.1 @64.95,45.75 era only Alliance
+
+step Calor
+  when onquest 173
+  turnin 173 only Alliance
+  accept 221 only Alliance
+
+step Finish the dark runners outside Darkshire
+  when level>=27
+  when onquest 221
+  kill 205 x12 quest 221.1 @66.31,44.84 era only Alliance
+  tip Take single runners along the road. Avoid Fenros.
+
+step Dark runners for Calor
+  when level>=27
+  when complete 221
+  turnin 221 only Alliance
+
+step Calor if you already cleared the dens
+  when complete 222
+  turnin 222
+
+step Calor's report if you already finished his hunts
+  when turnedin 222
+  when !turnedin 223
+  accept 223
+  turnin 223
+
+step An Old History Book from Duskwood
+  when has 2794
+  when !turnedin 337
+  when !onquest 337
+  accept 337 item 2794
+
+step Follow the letter through Goldshire
+  when onquest 69
+  zone Elwynn Forest
+  goto 73.30,89.20 "Cross the river north of Darkshire and follow the road west" era
+  turnin 69
+  accept 70
+  collect 910 quest 70.1
+
+step Folsom and the crate
+  when onquest 70
+  zone Stormwind City
+  goto 73.34,90.73 "Valley of Heroes" era
+  turnin 70
+  accept 72
+  turnin 72
+  accept 74
+  tip Keep the next letter. You'll pass Eastvale on the way back to Darkshire.
+
+step Stormwind from Darkshire
+  when zone "Duskwood"
+  zone Duskwood
+  fly "Stormwind"
+
+step Collin in the Mage Quarter
+  when onquest 1075
+  zone Stormwind City
+  turnin 1075
+
+step Bolvar at Stormwind Keep
+  when onquest 98190
+  zone Stormwind City
+  turnin 98190
+  accept 98191
+
+step Milton in the library
+  when onquest 337
+  zone Stormwind City
+  turnin 337
+  accept 538
+
+step Lord Grayson at the cathedral
+  when onquest 98191
+  turnin 98191
+  accept 98219
+
+step Glorin's errand at Cathedral Square
+  zone Stormwind City
+  when onquest 293
+  turnin 293
+
+step Cathedral Square
+  when onquest 269
+  zone Stormwind City
+  turnin 269
+  accept 270
+  train class optional only !Shaman
+
+step The journal for Mathias Shaw
+  only Rogue
+  when onquest 2359
+  zone Stormwind City
+  tip For the cure, turn off "Skip grey quests" before giving Shaw the journal. Keep it off through Doc Mixilpixil's shopping list.
+  turnin 2359 -- This hand-in teaches Poisons.
+  accept 2607
+
+step Doc Mixilpixil below SI:7
+  only Rogue
+  when onquest 2607
+  zone Stormwind City
+  turnin 2607
+  accept 2608
+  complete 2608 -- Wait while the doctor examines you.
+  turnin 2608
+  accept 2609
+  collect 3372 quest 2609.2 npc 1326 -- Sloan McCoy sells the vial upstairs.
+
+step The doctor's shopping list
+  only Rogue
+  when onquest 2609
+  zone Stormwind City
+  collect 3421 quest 2609.1 npc 1302 -- Bernard Gump sells the flowers.
+  collect 8431 quest 2609.4 -- The spool lies in The Finest Thread on the canals.
+  collect 4371 quest 2609.3 npc 5519 -- Billibub stocks one tube at a time. The Auction House is the fallback.
+
+step The cure for the Touch of Zanzil
+  only Rogue
+  when onquest 2609
+  zone Stormwind City
+  turnin 2609
 
 step The water totem journey
   only Dwarf,Shaman
-  zone Duskwood
+  zone Stormwind City
   label pick-water
   task "Earn the Water Totem during the Wetlands circuit" -- Check this task to take this route.
   note "If you skip this step, choose between training and flying straight to Thelsamar."
@@ -798,11 +1281,11 @@ step Training or Thelsamar
   label pick-train
   task "Train with Eldrun and skip the Water Totem trip" -- Skip this step to fly straight to Thelsamar.
 
-step Darkshire to the water totem trainer
+step Stormwind to the water totem trainer
   only Dwarf,Shaman
   when done pick-water
-  zone Duskwood
-  goto 77.59,44.38 "Darkshire flight master" era
+  zone Stormwind City
+  goto 66.30,62.67 "Stormwind flight master" era
   fly "Ironforge"
 
 step Eldrun’s call of water
@@ -814,11 +1297,11 @@ step Eldrun’s call of water
   goto 55.89,47.87 "Ironforge flight master" era
   fly "Thelsamar"
 
-step Darkshire to the shaman trainer
+step Stormwind to the shaman trainer
   only Dwarf,Shaman
   when done pick-train
-  zone Duskwood
-  goto 77.59,44.38 "Darkshire flight master" era
+  zone Stormwind City
+  goto 66.30,62.67 "Stormwind flight master" era
   fly "Ironforge"
 
 step Eldrun’s training stop
@@ -829,16 +1312,16 @@ step Eldrun’s training stop
   goto 55.89,47.87 "Ironforge flight master" era
   fly "Thelsamar"
 
-step Thelsamar from Darkshire
+step Thelsamar from Stormwind
   only Dwarf,Shaman
   when !done pick-water
   when !done pick-train
-  zone Duskwood
-  goto 77.59,44.38 "Darkshire flight master" era
+  zone Stormwind City
+  goto 66.30,62.67 "Stormwind flight master" era
   fly "Thelsamar"
 
-step Thelsamar from Darkshire
+step Thelsamar from Stormwind
   only !Shaman
-  zone Duskwood
-  goto 77.59,44.38 "Darkshire flight master" era
+  zone Stormwind City
+  goto 66.30,62.67 "Stormwind flight master" era
   fly "Thelsamar"
