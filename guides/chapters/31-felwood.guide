@@ -1,19 +1,17 @@
 guide lions-road/alliance/human-solo/felwood
 title The ruins and the moonwell
-levels 50-51
-zone Azshara
+levels 49-51
+zone Felwood
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 11
-next lions-road/alliance/human-solo/northern-pylon
+version 12
+next lions-road/alliance/human-solo/nethergarde
 
-step The road west from Talrendis Point
-  goto 10.72,75.27 "Road into Ashenvale"
-  enter "Ashenvale"
-
-step The north road out of Ashenvale
-  zone Ashenvale
-  goto 55.85,31.70 "Road into Felwood"
+step The glen before Jaedenar
+  zone Felwood
+  when level<50
+  level 50 grind 7105
+  tip Stay near the glen and pull the satyrs at its edge. At 50 leave for the sanctuary.
 
 step Greta at Emerald Sanctuary
   when level>=50
@@ -297,3 +295,11 @@ step Islen Waterseer south of Ratchet
   turnin 5158
   accept 5159
   tip Follow the coast south from Ratchet. Stay near Islen for the cleansing, then take the water back on the next visit to Felwood.
+
+step Liv on the way to the flight master
+  when level>=49
+  when !turnedin 4502
+  when !onquest 4502
+  zone The Barrens
+  accept 4502
+  tip Hold the ash order for the later climb on Fire Plume Ridge.

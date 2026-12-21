@@ -1,10 +1,10 @@
 guide lions-road/alliance/human-solo/burning-steppes
 title The binding stones and Blackrock Stronghold
-levels 56-57
+levels 56-59
 zone Stranglethorn Vale
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 8
+version 9
 next lions-road/alliance/human-solo/chillwind
 
 step Booty Bay to Stormwind for Shaw

@@ -1,11 +1,11 @@
 guide lions-road/alliance/human-solo/blackthorne
 title The Blackthorne Pact
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 4
+version 5
 faction Alliance
 levels 58-59
 zone Winterspring
-next lions-road/alliance/human-solo/northpass
+next lions-road/alliance/human-solo/burning-steppes
 
 step Everlook to the summit
   zone Winterspring

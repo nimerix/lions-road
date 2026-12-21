@@ -1,106 +1,11 @@
 guide lions-road/alliance/human-solo/fungal-rock
 title Fungal Rock and the southern hive
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 4
+version 5
 faction Alliance
-levels 51-53
-zone Azshara
-next lions-road/alliance/human-solo/irontree
-
-step The insect report before the southern hive
-  skipto direct when turnedin 4496
-  skipto direct when onquest 4496
-  skipto desert when onquest 4493
-  skipto direct when turnedin 4493
-  skipto island when turnedin 162
-  skipto direct when !turnedin 162
-  zone Azshara
-  vendor nearest
-
-step Talrendis Point to Rut’theran Village
-  label island
-  when taxi "Rut'theran Village"
-  zone Azshara
-  goto 11.90,77.48 "Talrendis Point flight master" era
-  fly "Rut'theran Village"
-
-step Auberdine if you still need the boat
-  when !taxi "Rut'theran Village"
-  zone Azshara
-  goto 11.90,77.48 "Talrendis Point flight master" era
-  fly "Auberdine"
-
-step The north pier at Auberdine
-  when !taxi "Rut'theran Village"
-  zone Darkshore
-  goto 33.31,39.82 "Rut’theran Village ship" era
-  keep boarding This ship crosses to Teldrassil.
-  note "This ship crosses to Teldrassil."
-  enter "Teldrassil"
-
-step The flight path at the landing
-  zone Teldrassil
-  getfp "Rut'theran Village"
-
-step The portal beside the dock
-  zone Teldrassil
-  goto 55.87,89.34 "Portal above the landing" era
-  enter "Darnassus"
-
-step The report from Gracina
-  when level>=50
-  when turnedin 162
-  when !turnedin 4493
-  when !onquest 4493
-  zone Darnassus
-  accept 4493
-  tip The alchemist in Gadgetzan can use samples from the same hive as Hol’anyee.
-
-step The village portal behind the bank
-  when zone "Darnassus"
-  zone Darnassus
-  goto 29.13,41.21 "Portal behind the bank to Rut’theran Village" era
-  enter "Teldrassil"
-
-step To Gadgetzan with Gracina’s letter
-  label desert
-  when zone "Azshara"
-  zone Azshara
-  goto 11.90,77.48 "Talrendis Point flight master" era
-  fly "Gadgetzan"
-
-step From the landing to Gadgetzan
-  when zone "Teldrassil"
-  zone Teldrassil
-  goto 58.40,93.93 "Rut'theran Village flight master" era
-  fly "Gadgetzan"
-
-step Gracina’s report for Pestlezugg
-  when onquest 4493
-  zone Tanaris
-  turnin 4493
-  tip Keep five soil. Take the scent gland while you are looking for the hatchery. Leave the queen job.
-
-step Pestlezugg’s gland order if you missed it
-  when turnedin 4493
-  when level>=50
-  when !turnedin 4496
-  when !onquest 4496
-  zone Tanaris
-  accept 4496
-
-step Gadgetzan to the refuge
-  when zone "Tanaris"
-  zone Tanaris
-  goto 50.95,29.33 "Gadgetzan flight master" era
-  fly "Marshal's Refuge"
-
-step Straight to the refuge without an insect report
-  label direct
-  when zone "Azshara"
-  zone Azshara
-  goto 11.90,77.48 "Talrendis Point flight master" era
-  fly "Marshal's Refuge"
+levels 52-54
+zone Un'Goro Crater
+next lions-road/alliance/human-solo/western-pylon
 
 step Karna on the path below camp
   when level>=51
@@ -475,6 +380,12 @@ step The last workers at the exit
   kill 6552 x4 @44.56,78.46 era
   tip Head back outside. Turn north before the bend toward the queen.
 
+step The scent gland on the path out
+  when onquest 4496
+  when !complete 4496
+  zone Un'Goro Crater
+  collect 11837 quest 4496.1 npc 6552 @51.25,73.98 era
+
 step The north bank beyond the ravine
   when level>=51
   when level<52.9
@@ -547,21 +458,3 @@ step The bones on the way back to the refuge
   when complete 3882
   zone Un'Goro Crater
   turnin 3882
-
-step The refuge flight to Gadgetzan
-  zone Un'Goro Crater
-  goto 45.30,5.97 "Marshal's Refuge flight master" era
-  fly "Gadgetzan"
-
-step The last tar for Tran’rek
-  when has 11834 x12
-  when onquest 4504
-  zone Tanaris
-  turnin 4504
-
-step The gland for Pestlezugg
-  when onquest 4496
-  when has 11837
-  when has 11018 x5
-  zone Tanaris
-  turnin 4496

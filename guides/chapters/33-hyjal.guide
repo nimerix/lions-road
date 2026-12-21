@@ -4,13 +4,14 @@ levels 54-56
 zone Winterspring
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 11
+version 12
 next lions-road/alliance/human-solo/barkskin
 
-step Evie’s shroud requires 55. Finish the patrol and the western den watchers before you leave.
+step Before the road south from Everlook
+  zone Winterspring
   when level<55
-  level 55
-  tip Before the road south from Everlook
+  level 55 grind 7457
+  tip Use the rogue yetis outside the cave until 55. Evie’s shroud needs 55.
 
 step Evie near the bank in Everlook
   when level>=55

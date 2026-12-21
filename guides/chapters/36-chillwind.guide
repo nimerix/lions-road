@@ -1,10 +1,10 @@
 guide lions-road/alliance/human-solo/chillwind
 title Andorhal and the last cauldron
-levels 56-58
+levels 56-59
 zone Western Plaguelands
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 9
+version 10
 next lions-road/alliance/human-solo/lights-hope
 
 step Gregor’s report for the Argent Dawn

@@ -1,172 +1,29 @@
 guide lions-road/alliance/human-solo/serpent-coil
 title Felstone Field, Serpent’s Coil and Dalaran
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 3
+version 4
 faction Alliance
-levels 51-53
-zone Dustwallow Marsh
-next lions-road/alliance/human-solo/constellas
+levels 53-55
+zone Burning Steppes
+next lions-road/alliance/human-solo/dalsons-tears
 
-step Theramore docks
-  zone Dustwallow Marsh
-  keep boarding Take the ferry across to the Wetlands.
-  note "Take the ferry across to the Wetlands."
-  goto 71.73,56.66 "Menethil ferry" era r 25
-  enter "Wetlands"
-  goto 4.74,63.76 "Menethil landing" map 1437 era
+step Morgan’s Vigil to Nethergarde
+  when zone "Burning Steppes"
+  when zone "Burning Steppes"
+  zone Burning Steppes
+  goto 84.38,68.30 "Morgan's Vigil flight master" era
+  fly "Nethergarde Keep"
 
-step Menethil to Ironforge
-  when complete 4512
-  zone Wetlands
-  goto 9.52,59.66 "Menethil Harbor flight master" era
-  fly "Ironforge"
-
-step The paired samples for Laris
-  when complete 4512
-  zone Ironforge
-  turnin 4512
-
-step From Laris to Chillwind Camp
+step Ironforge to Nethergarde
   when zone "Ironforge"
   zone Ironforge
   goto 55.89,47.87 "Ironforge flight master" era
-  fly "Chillwind Camp"
-
-step Straight to Chillwind without samples
-  when zone "Wetlands"
-  zone Wetlands
-  goto 9.52,59.66 "Menethil Harbor flight master" era
-  fly "Chillwind Camp"
-
-step The western road to the farmhouse
-  when level>=52
-  when level<53.7
-  when !turnedin 5021
-  zone Western Plaguelands
-  kill 1783 x5 @37.28,59.38 era
-  tip Stay on the western approach to Felstone. Avoid Andorhal. Leave the cauldron for your trip back.
-
-step The bend before the farm
-  when level>=52
-  when level<53.7
-  when !turnedin 5021
-  zone Western Plaguelands
-  kill 1791 x4 @37.08,57.55 era
-  tip Approach from the west. Check for the Fallen Hero before entering the field.
-
-step The western fence line
-  when level>=52
-  when level<53.7
-  when !turnedin 5021
-  zone Western Plaguelands
-  kill 1784 x4 @35.74,56.20 era
-  tip Move north along the outside of the field, clear of the cauldron. Pull casters behind the fence.
-
-step The lane by the Felstone cottage
-  when level>=52
-  when level<53.97
-  when !turnedin 5021
-  zone Western Plaguelands
-  kill 1791 x4 @37.78,53.96 era
-  tip Work north along the outside of the farm. The house is on the far side of the lane.
-
-step The door to the farmhouse
-  when level>=52
-  when level<53.97
-  when !turnedin 5021
-  zone Western Plaguelands
-  kill 1784 x4 @37.99,54.17 era
-  tip Keep clear of the center of the field. Use the doorway to bring casters around the corner.
-
-step Janice inside the farmhouse
-  when level>=52
-  when !turnedin 5022
-  when !onquest 5022
-  when !turnedin 5021
-  when !onquest 5021
-  zone Western Plaguelands
-  accept 5021
-  tip Go upstairs to speak to Janice. The package she needs is in the barn next door.
-
-step The yard between house and barn
-  when level>=52
-  when level<53.97
-  when onquest 5021
-  zone Western Plaguelands
-  kill 1783 x5 @38.88,54.93 era
-  tip Cross to the barn after the patrol moves away. Pull the stragglers one at a time.
-
-step The package at the barn
-  when onquest 5021
-  zone Western Plaguelands
-  turnin 5021
-  accept 5022
-  tip Use the parcel again for the Stormwind delivery. You can deliver it before the flight to Nethergarde.
-
-step The lower yard beyond the barn
-  when level>=52
-  when level<53.7
-  when onquest 5022
-  zone Western Plaguelands
-  kill 1783 x5 @38.35,54.13 era
-  tip Head back around the barn. Follow your cleared path and watch for patrols.
-
-step The road back from the house
-  when level>=52
-  when level<53.7
-  when onquest 5022
-  zone Western Plaguelands
-  kill 1784 x4 @37.36,56.33 era
-  tip Stay on the western road toward camp. Draw casters to cover.
-
-step The path back to the bridge
-  when level>=52
-  when level<53.7
-  when onquest 5022
-  zone Western Plaguelands
-  kill 1783 x5 @37.65,58.05 era
-  tip Leave the field by the southwest road. Follow the river back to camp.
-
-step From Chillwind to Stormwind
-  when onquest 5022,5048
-  zone Western Plaguelands
-  goto 42.95,84.95 "Chillwind Camp flight master" era
-  fly "Stormwind"
-
-step The package for Bathrilor
-  when onquest 5022
-  zone Stormwind City
-  turnin 5022
-  accept 5048
-
-step Ol’ Emma’s good luck charm
-  when onquest 5048
-  zone Stormwind City
-  turnin 5048
-  accept 5050
-  tip Hold this for Janice on the next trip to the farms.
-
-step Stormwind to Nethergarde Keep
-  when zone "Stormwind City"
-  zone Stormwind City
-  goto 66.30,62.67 "Stormwind flight master" era
-  fly "Nethergarde Keep"
-
-step Direct to Nethergarde without the parcel
-  when zone "Western Plaguelands"
-  zone Western Plaguelands
-  goto 42.95,84.95 "Chillwind Camp flight master" era
   fly "Nethergarde Keep"
 
 step Aria’s letter if still in your log
   when onquest 96797
   zone Blasted Lands
   turnin 96797
-
-step Before Serpent’s Coil
-  when level<52
-  level 52
-  tip The tunnel has packs of level 53 cultists and adepts. Stay near the keep until 52.
 
 step Connar’s missing sergeant
   when turnedin 96797
@@ -496,26 +353,3 @@ step The stones for Pureheart
   zone Western Plaguelands
   collect 12840 x20 anywhere
   turnin 5402
-
-step Use the Ratchet hearth if it is ready
-  when bound "Ratchet"
-  when has 6948
-  when !cooldown item 6948
-  when zone "Western Plaguelands"
-  zone Western Plaguelands
-  hearth "Ratchet"
-
-step From the flight master to Booty Bay
-  when zone "Western Plaguelands"
-  zone Western Plaguelands
-  goto 42.95,84.95 "Chillwind Camp flight master" era
-  fly "Booty Bay"
-
-step The east pier at Booty Bay
-  when zone "Stranglethorn Vale"
-  when !zone "The Barrens"
-  zone Stranglethorn Vale
-  goto 25.67,73.08 "Boat to Ratchet" era
-  keep boarding Board the Ratchet boat. Stay aboard until it docks in Kalimdor.
-  note "Board the Ratchet boat. Stay aboard until it docks in Kalimdor."
-  enter "The Barrens"

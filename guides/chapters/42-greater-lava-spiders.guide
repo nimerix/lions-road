@@ -1,134 +1,23 @@
 guide lions-road/alliance/human-solo/greater-lava-spiders
-title The Slag Pit and the western ridge
+title The Slag Pit, the western ridge and Ironforge
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 4
+version 5
 faction Alliance
-levels 47-48
-zone Hillsbrad Foothills
-next lions-road/alliance/human-solo/equinex
+levels 46-48
+zone Searing Gorge
+next lions-road/alliance/human-solo/talrendis
 
-step The orphan matron in Dalaran
-  when !turnedin 96797
-  when !onquest 96797
-  when !onquest 96798
-  when !turnedin 96798
-  zone Alterac Mountains
-  goto 23.50,86.00 "Lake shore path from Southshore up to Dalaran" era r 30
-  enter "Alterac Mountains"
-  accept 96797
-  tip Take Aria’s message for the keep. Save the rescue for level 52.
-
-step Arille’s request while you are in Dalaran
-  when zone "Alterac Mountains"
-  when level>=44
-  when !turnedin 96609
-  when !onquest 96609
-  zone Alterac Mountains
-  accept 96609
-  tip Save the order for the trip to the Thalassian camp in Azshara. Loot the bottles while opening crates for Kim’jael.
-
-step The road from Dalaran to Southshore
-  when zone "Alterac Mountains"
-  zone Alterac Mountains
-  goto 23.50,86.00 "Lake shore road to Southshore" era r 30
-  enter "Hillsbrad Foothills"
-
-step The stop at Aerie Peak
-  skipto peak when onquest 626
-  skipto peak when onquest 2641
-  skipto peak when complete 1452
-  skipto peak when complete 2877
-  skipto peak when complete 86616
-  skipto south when !onquest 626,2641
-  zone Hillsbrad Foothills
-  vendor nearest
-
-step Southshore to Aerie Peak
-  label peak
-  zone Hillsbrad Foothills
-  goto 49.44,52.10 "Southshore flight master" era
-  fly "Aerie Peak"
-
-step Sprinkle’s violet tragan
-  when onquest 2641
-  zone The Hinterlands
-  collect 8526 quest 2641.1 @40.54,59.76 live
-  tip Check the water at the edge of the pool. Pick the mushroom before turning northeast.
-
-step Cortello’s treasure at the waterfall
-  when onquest 626
-  zone The Hinterlands
-  turnin 626 @80.79,46.82 era
-  tip Take the east road past Skulk Rock and descend to the sea. Follow the beach north. Check the water below the falls. Stay clear of Ironback and leave if it is guarding the pool.
-
-step Rhapsody on the west road
-  when complete 1452
-  zone The Hinterlands
-  turnin 1452
-
-step The story if you stopped at the bunker
-  when turnedin 1452
-  when !turnedin 1469
-  when !onquest 1469
-  zone The Hinterlands
-  accept 1469
-
-step Both counts for Fraggar
-  when complete 2877
-  zone The Hinterlands
-  turnin 2877
-
-step Any remaining totems for Maret
-  when complete 86616
-  zone The Hinterlands
-  turnin 86616
-
-step The flight to the Cauldron
-  label south
-  skipto rim when zone "Searing Gorge"
-  skipto flight when taxi "Thorium Point"
-  zone The Hinterlands
-  vendor nearest
-
-step Aerie Peak to Thelsamar
-  when zone "The Hinterlands"
-  zone The Hinterlands
-  goto 11.11,46.09 "Aerie Peak flight master" era
-  fly "Thelsamar"
-
-step Southshore to Thelsamar
-  when zone "Hillsbrad Foothills"
-  zone Hillsbrad Foothills
-  goto 49.44,52.10 "Southshore flight master" era
-  fly "Thelsamar"
-
-step The southern pass above Hammertoe's dig
-  zone Loch Modan
-  goto 47.19,80.82 "Badlands pass" era
-  enter "Badlands"
-
-step The western pass to Searing Gorge
-  goto 1.09,62.92 "Searing Gorge pass"
-  enter "Searing Gorge"
-
-step Southshore to Thorium Point
-  label flight
-  when zone "Hillsbrad Foothills"
-  zone Hillsbrad Foothills
-  goto 49.44,52.10 "Southshore flight master" era
-  fly "Thorium Point"
-
-step Aerie Peak to Thorium Point
-  when zone "The Hinterlands"
-  zone The Hinterlands
-  goto 11.11,46.09 "Aerie Peak flight master" era
-  fly "Thorium Point"
-
-step Thorium Point above the gorge
-  label rim
+step The steamsmiths and the workers
   zone Searing Gorge
-  getfp "Thorium Point"
-  tip Follow the north rim.
+  when level<46.82
+  level 46.82 grind 5843
+  tip Use the workers on the outer path, away from the forge. Take single pulls between patrols.
+
+step The patrol outside the pit
+  zone Searing Gorge
+  when level<47
+  level 47 grind 5844
+  tip Keep to the upper road until 47. Take the lone slavers on the way back to the point.
 
 step Heavy golems for Hansel
   when level>=47
@@ -356,3 +245,93 @@ step The climb to Thorium Point
   kill 5843 x5 @41.58,33.72 era
   kill 5846 x6 @43.29,28.24 era
   tip Use the northern exit. Take only lone workers away from Skarresh. If the exit is clear, ride straight to Hansel.
+
+step The golems for Hansel
+  when complete 7723
+  zone Searing Gorge
+  turnin 7723
+
+step The spiders for Hansel
+  when complete 7724
+  zone Searing Gorge
+  turnin 7724
+
+step The cave for Hansel
+  when complete 7727
+  zone Searing Gorge
+  turnin 7727
+
+step The last patrols for Scrange
+  when complete 7729
+  zone Searing Gorge
+  turnin 7729
+
+step The two tools for Scrange
+  when complete 7728
+  zone Searing Gorge
+  turnin 7728
+
+step If you are still missing a tool
+  when onquest 7728
+  when !complete 7728
+  abandon 7728 -- Skip this if you want to keep the hunt. There is no need to farm the towers or forge.
+
+step The letter for Ironforge
+  zone Searing Gorge
+  goto 37.89,30.43 "Thorium Point flight master" era
+  fly "Ironforge"
+
+step The letter in the Hall of Explorers
+  when onquest 3368
+  zone Ironforge
+  turnin 3368
+  tip Deliver the letter to Thorius. Leave the search for the archaeologist in the Slag Pit.
+
+step Karnik in the Hall of Explorers
+  when level>=45
+  when !turnedin 3449
+  when !onquest 3449
+  when !turnedin 3448
+  when !onquest 3448
+  zone Ironforge
+  accept 3448
+
+step Tymor in the Mystic Ward
+  when onquest 3448
+  zone Ironforge
+  turnin 3448
+
+step The Azshara rubbings for Tymor
+  when turnedin 3448
+  when !turnedin 3449
+  when !onquest 3449
+  zone Ironforge
+  accept 3449
+
+step The flare gun request
+  when turnedin 3448
+  when !turnedin 3451
+  when !onquest 3451
+  when !turnedin 3450
+  when !onquest 3450
+  zone Ironforge
+  accept 3450
+
+step Xiggs in the Military Ward
+  when onquest 3450
+  zone Ironforge
+  turnin 3450
+  accept 3451
+
+step The signal for Xiggs
+  when onquest 3451
+  zone Ironforge
+  turnin 3451
+
+step The flare gun before leaving Ironforge
+  when turnedin 3451
+  when onquest 3449
+  when !has 10444
+  zone Ironforge
+  collect 10444 x1 npc 8517 -- Ask Xiggs for the flare gun.
+  tip Save the gun and rubbings for the eastern cliffs in Azshara.

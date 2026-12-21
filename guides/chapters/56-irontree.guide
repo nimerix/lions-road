@@ -1,26 +1,11 @@
 guide lions-road/alliance/human-solo/irontree
 title The road to Irontree Woods
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 5
+version 6
 faction Alliance
 levels 51-53
-zone Tanaris
-next lions-road/alliance/human-solo/serpent-coil
-
-step The unfinished scent gland
-  when onquest 4496
-  when !complete 4496
-  abandon 4496 -- Skip this step to keep the quest. Do not go back to the hive for a drop.
-
-step The unfinished tar order
-  when onquest 4504
-  when !complete 4504
-  abandon 4504 -- Leave the pits behind. You can skip this step to keep your order.
-
-step Gadgetzan to Astranaar
-  zone Tanaris
-  goto 50.95,29.33 "Gadgetzan flight master" era
-  fly "Astranaar"
+zone Ashenvale
+next lions-road/alliance/human-solo/constellas
 
 step The north road out of Ashenvale
   zone Ashenvale
@@ -376,6 +361,12 @@ step The western edge of the vale
   kill 7099 x5 @38.23,42.02 era
   tip Check the patrols before you cross. If you are below 52, stay on the road all the way past the craters.
 
+step The open pools at Shatter Scar Vale
+  zone Felwood
+  when level<52
+  level 52 grind 9878
+  tip Use the beasts along the outside of the pools. Avoid the horrors until 52.
+
 step The two craters in Shatter Scar Vale
   when level>=52
   when onquest 5156
@@ -437,16 +428,3 @@ step The blood amber at the southern border
   when complete 4101
   zone Felwood
   turnin 4101
-
-step The south road to Astranaar
-  when zone "Felwood"
-  zone Felwood
-  enter "Ashenvale"
-  goto 55.85,31.70 "West toward Astranaar" map 1440 era
-  keep safety Leave Felwood by the same road. Return to Astranaar for the flight to Theramore.
-  note "Leave Felwood by the same road. Return to Astranaar for the flight to Theramore."
-
-step The flight to Theramore
-  zone Ashenvale
-  goto 34.50,48.02 "Astranaar flight master" era
-  fly "Theramore"

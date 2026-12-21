@@ -1,11 +1,11 @@
 guide lions-road/alliance/human-solo/dredge-strikers
 title The northern road to Cenarion Hold
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 4
+version 5
 faction Alliance
 levels 54-55
 zone Silithus
-next lions-road/alliance/human-solo/flame-crest
+next lions-road/alliance/human-solo/azshara
 
 step The road from the crater
   zone Silithus
@@ -131,25 +131,19 @@ step The northern patrol for Proudhorn
   turnin 8280
   tip Leave the next order until your return. The crushers reach level 58.
 
+step Scorpids and skitterers on the north slope
+  when onquest 8277
+  when !complete 8277
+  zone Silithus
+  collect 20373 x8 quest 8277.1 npc 11735 @56.06,30.24 era
+  collect 20376 x8 quest 8277.2 npc 11738 @51.05,30.29 era
+
 step Any complete venom order for Beetix
   when complete 8277
   zone Silithus
   turnin 8277
 
-step Leave the missing venom
-  when onquest 8277
-  when !complete 8277
-  when !has 20373 x5
-  abandon 8277 -- Leave this order unless you already have five stingers and five fangs.
-
-step Check the skitterer fangs before leaving
-  when onquest 8277
-  when !complete 8277
-  when !has 20376 x5
-  zone Silithus
-  abandon 8277 -- Keep a nearly complete pair of stacks for the next trip.
-
-step The flight from Cenarion Hold to Theramore
+step Cenarion Hold to Talrendis Point
   zone Silithus
   goto 50.68,34.59 "Cenarion Hold flight master" era
-  fly "Theramore"
+  fly "Talrendis Point"

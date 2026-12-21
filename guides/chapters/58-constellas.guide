@@ -1,22 +1,11 @@
 guide lions-road/alliance/human-solo/constellas
-title The ruins of Constellas and Jadefire Run
+title Constellas and the road to Talonbranch
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 4
+version 5
 faction Alliance
 levels 52-54
-zone The Barrens
-next lions-road/alliance/human-solo/western-pylon
-
-step Ratchet to Astranaar
-  zone The Barrens
-  goto 63.12,37.11 "Ratchet flight master" era
-  fly "Astranaar"
-
-step The north road out of Ashenvale
-  zone Ashenvale
-  goto 55.85,31.70 "Road into Felwood" era
-  keep safety Leave the east road before the Horde outpost. Take the north road into Felwood.
-  note "Leave the east road before the Horde outpost. Take the north road into Felwood."
+zone Felwood
+next lions-road/alliance/human-solo/northern-pylon
 
 step Arathandris before the ruins
   when turnedin 4101
@@ -266,8 +255,3 @@ step The east road to Talonbranch
   zone Felwood
   kill 8961 x5 @61.98,19.01 era
   tip Follow the road southeast and take the ramp up to the flight master.
-
-step Talonbranch to the refuge
-  zone Felwood
-  goto 62.46,24.19 "Talonbranch Glade flight master" era
-  fly "Marshal's Refuge"

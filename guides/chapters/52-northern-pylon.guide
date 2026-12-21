@@ -1,22 +1,44 @@
 guide lions-road/alliance/human-solo/northern-pylon
 title The northern pylon and the tar pits
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 6
+version 7
 faction Alliance
-levels 50-52
-zone The Barrens
-next lions-road/alliance/human-solo/sorrow-hill
+levels 52-54
+zone Felwood
+next lions-road/alliance/human-solo/fungal-rock
 
-step Ratchet to Gadgetzan
-  zone The Barrens
-  goto 63.12,37.11 "Ratchet flight master" era
+step Talonbranch Glade to Gadgetzan
+  zone Felwood
+  goto 62.46,24.19 "Talonbranch Glade flight master" era
   fly "Gadgetzan"
+
+step Tar for Tran’rek
+  when level>=48
+  when !turnedin 4504
+  when !onquest 4504
+  zone Tanaris
+  accept 4504
+  tip Save this for the tar pits in the crater.
 
 step Tar from the last circuit
   when has 11834 x12
   when onquest 4504
   zone Tanaris
   turnin 4504
+
+step Gracina’s report for Pestlezugg
+  when onquest 4493
+  zone Tanaris
+  turnin 4493
+  tip Keep five soil. Take the scent gland while you are looking for the hatchery. Leave the queen job.
+
+step Pestlezugg’s gland order if you missed it
+  when turnedin 4493
+  when level>=50
+  when !turnedin 4496
+  when !onquest 4496
+  zone Tanaris
+  accept 4496
 
 step The western Tanaris ramp
   zone Tanaris
@@ -47,37 +69,11 @@ step The damaged crystal
   accept 87492 npc 9619 @71.64,75.96 era
   tip The crystal is west of camp, just below the nests. Approach from the water.
 
-step The raptors between the trail and the water
-  when level>=50
-  when level<51.64
-  when onquest 87492
-  when !complete 87492
-  zone Un'Goro Crater
-  kill 6505 x5 @67.65,72.14 era
-  tip Follow the bank west below the nests. Watch for the large patrols.
-
-step Runners by the crystal
-  when level>=50
-  when level<51.64
-  when onquest 87492
-  when !complete 87492
-  zone Un'Goro Crater
-  kill 6506 x4 @66.77,71.13 era
-  tip Pull the runners away from the eggs before crossing to the islet.
-
 step The blue crystal at the water
   when onquest 87492
   zone Un'Goro Crater
   collect 280417 quest 87492.1 @66.28,75.16 live
   tip Look for the damaged crystal on the small rise. Stay clear of the nests.
-
-step The short bank back to Torwa
-  when level>=50
-  when level<51.64
-  when complete 87492
-  zone Un'Goro Crater
-  kill 6505 x2 @68.07,74.95 era
-  tip Check the raptors on the path back to camp for a Crystal Infused Scale. Hand it in with the crystal if it drops. Do not wait for one.
 
 step The crystal for Torwa
   when complete 87492
@@ -96,31 +92,6 @@ step The crystal inside the scale
   zone Un'Goro Crater
   turnin 87494
 
-step The open edge of the southern pools
-  when level>=50
-  when level<51.64
-  when onquest 3882,4503,4504,4289
-  zone Un'Goro Crater
-  kill 6505 x3 @64.01,77.47 era
-  tip Work west from the camp past the south shore. Keep the hive well to the south.
-
-step The fork in the river
-  when level>=50
-  when level<51.64
-  when onquest 87492,4289
-  zone Un'Goro Crater
-  kill 6506 x4 @60.88,73.44 era
-  tip Follow the water to the first adult herd. Pull the runners back to the river.
-
-step The first crossing below Torwa
-  when level>=50
-  when level<50.62
-  when onquest 4289
-  when !onquest 3882,4503
-  zone Un'Goro Crater
-  kill 9163 x4 @58.26,72.54 era
-  tip Follow the stream toward Fire Plume Ridge. Watch the west bank for devilsaurs.
-
 step The first herd in the southern water
   when onquest 3882
   when !complete 3882
@@ -138,15 +109,6 @@ step Scales from the second herd
   kill 9163 x4 @56.27,72.51 era either
   collect 11830 x8 anywhere either
   tip Take the scales while looking for bones. Leave the oozes alone.
-
-step The channel below Fire Plume Ridge
-  when level>=50
-  when level<50.62
-  when onquest 4289
-  when !onquest 3882,4503
-  zone Un'Goro Crater
-  kill 9163 x4 @54.29,63.88 era
-  tip Keep the volcano on your left, then turn east with the current.
 
 step The first scales below Fire Plume Ridge
   when onquest 4503
@@ -172,15 +134,6 @@ step The bend below the eastern trail
   collect 11830 x6 anywhere either
   tip Turn north along the channel. Stop at the next fork even if the scales did not drop.
 
-step The eastern bend below the tents
-  when level>=50
-  when level<50.62
-  when onquest 4289
-  when !onquest 3882,4503
-  zone Un'Goro Crater
-  kill 9163 x2 @58.32,46.28 era
-  tip Keep to the stream until it bends toward the tents.
-
 step The stream north of the fork
   when onquest 4503
   when !has 11830 x8
@@ -188,29 +141,6 @@ step The stream north of the fork
   kill 9163 x2 @58.32,46.28 era either
   collect 11830 x8 anywhere either
   tip Look for the last adults in the water. Continue toward the tar pits.
-
-step The shallow pools above the tents
-  when level>=50
-  when level<51.64
-  when onquest 87492,4289
-  zone Un'Goro Crater
-  kill 6509 x5 @65.96,33.45 era
-  tip Skirt the stream and head west along the grass. Look for tar beasts below the ridge.
-
-step The water below the eastern tar pits
-  when level>=50
-  when level<51.64
-  when onquest 87492,4289
-  zone Un'Goro Crater
-  kill 6511 x5 @69.25,31.91 era
-  tip Clear the gap between the pools. Leave the lurkers and the deep tar alone.
-
-step The north bank below Fungal Rock
-  when level<51.61
-  when onquest 4289
-  zone Un'Goro Crater
-  kill 6511 x4 @68.93,24.90 era
-  tip Follow the bank west. Leave the gorilla cave for the next visit.
 
 step A pass at the eastern tar pits
   when onquest 4504
@@ -297,15 +227,6 @@ step The first pools by the eastern stream
   collect 11834 x12 anywhere either
   tip Take creepers and the smaller tar beasts. Stay well away from lurkers and lords.
 
-step Below the ledge after the pylon
-  when level>=50
-  when level<50.77
-  when complete 4285
-  when !onquest 3882,4503,4504
-  zone Un'Goro Crater
-  kill 6517 x4 @59.98,24.95 era
-  tip Come down from the ramp to the edge of the pits. Stay out of the tar.
-
 step The pool below the north bank
   when onquest 4504
   when !complete 4504
@@ -314,23 +235,6 @@ step The pool below the north bank
   kill 6517 x4 @59.98,24.95 era either
   collect 11834 x12 anywhere either
   tip Pull out of the tar and loot on the bank. Stop as soon as the stack is full.
-
-step The river crossing on the return
-  when level>=50
-  when level<50.77
-  when complete 4285
-  when !onquest 3882,4503,4504
-  zone Un'Goro Crater
-  kill 6510 x4 @56.27,22.40 era
-  tip Follow the outer edge of the pools west to the next bend.
-
-step The north side of the tar pits
-  when level>=50
-  when level<51.95
-  when onquest 4504,4503,3882
-  zone Un'Goro Crater
-  kill 6510 x4 @56.27,22.40 era
-  tip Cross below the ledge toward the river. Pull the plants away from the tar pits.
 
 step The lower pool near the herd
   when onquest 4504
@@ -341,23 +245,6 @@ step The lower pool near the herd
   collect 11834 x12 anywhere either
   tip Check the little pools to the south. Keep the volcano on your left as you head west.
 
-step The bend between the pools
-  when level>=50
-  when level<51.95
-  when onquest 4504,4503,3882
-  zone Un'Goro Crater
-  kill 6510 x5 @56.08,30.47 era
-  tip Take the flayers on the bank and look for the adult diemetradons in the water.
-
-step The way past the volcano
-  when level>=50
-  when level<50.77
-  when complete 4285
-  when !onquest 3882,4503,4504
-  zone Un'Goro Crater
-  kill 9163 x5 @54.54,28.45 era
-  tip Keep north of the volcano. Follow the river west toward the refuge.
-
 step Bones on the west bank
   when onquest 3882
   when !complete 3882
@@ -366,23 +253,6 @@ step Bones on the west bank
   kill 9163 x5 @54.54,28.45 era either
   collect 11114 x8 anywhere either
   tip Loot both bones and scales. Avoid the elite dinosaurs crossing the water.
-
-step The grass north of the ridge
-  when level>=50
-  when level<51.95
-  when onquest 4504,4503,3882
-  zone Un'Goro Crater
-  kill 6511 x4 @56.63,35.98 era
-  tip Keep north of the volcano. Leave the fire elementals on their side of the ridge.
-
-step The last crossing before the refuge
-  when level>=50
-  when level<50.77
-  when complete 4285
-  when !onquest 3882,4503,4504
-  zone Un'Goro Crater
-  kill 6517 x4 @47.08,34.57 era
-  tip Pass the smaller tar beasts on the bank. Head north toward the refuge.
 
 step The small pit to the west
   when onquest 4504
@@ -411,13 +281,6 @@ step Diemetradon scales below the refuge
   collect 11830 x8 anywhere either
   tip Look between the small pools on the climb back toward camp.
 
-step The last river bend before camp
-  when level<51.69
-  when onquest 4501
-  zone Un'Goro Crater
-  kill 9163 x4 @46.50,27.97 era
-  tip Keep the last stretch of the river to your left. Check for scales and bones as you approach camp.
-
 step The second herd near the trail
   when onquest 3882
   when !complete 3882
@@ -435,6 +298,12 @@ step Last scales near the rim
   kill 9163 x4 @50.78,19.90 era either
   collect 11830 x8 anywhere either
   tip Check the north end of the water on the way back to camp. No need to wait for a new herd.
+
+step Tar on the northern bank
+  when onquest 4504
+  when !complete 4504
+  zone Un'Goro Crater
+  collect 11834 x12 quest 4504.1 npc 6517 @47.08,34.57 era
 
 step Bones from the last few adults
   when !complete 3882
@@ -468,16 +337,3 @@ step The scales for Shizzle
   when complete 4503
   zone Un'Goro Crater
   turnin 4503
-
-step The short flight for the tar
-  when onquest 4504
-  when has 11834 x12
-  zone Un'Goro Crater
-  goto 45.30,5.97 "Marshal's Refuge flight master" era
-  fly "Gadgetzan"
-
-step Tar for Tran’rek
-  when onquest 4504
-  when has 11834 x12
-  zone Tanaris
-  turnin 4504

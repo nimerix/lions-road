@@ -1,22 +1,11 @@
 guide lions-road/alliance/human-solo/dunemaul-return
-title Dunemaul and the road to Southshore
+title Sandsorrow Watch and the last Dunemaul camp
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 4
+version 5
 faction Alliance
-levels 47-48
-zone Feralas
-next lions-road/alliance/human-solo/greater-lava-spiders
-
-step The flight back to Gadgetzan
-  when zone "Feralas"
-  zone Feralas
-  goto 30.26,43.32 "Feathermoon flight master" era
-  fly "Gadgetzan"
-
-step The ledger and supplies for Goodsteel
-  when complete 4450
-  zone Tanaris
-  turnin 4450
+levels 48-49
+zone Tanaris
+next lions-road/alliance/human-solo/gaping-chasm
 
 step The compound for Andi Lynn
   when level>=45
@@ -34,56 +23,42 @@ step Marin and the dew collectors
   accept 2605
   tip Check the outside of the valley after the compound. Save the rootshapers for the survey trip.
 
-step Angelas’s report for Marvon
-  when onquest 3445
+step The water survey in Gadgetzan
+  when level>=46
+  when !onquest 82
+  when !turnedin 82
+  when !turnedin 992
+  when !onquest 992
   zone Tanaris
-  turnin 3445
+  accept 992
+  tip Clear a retreat path before you take the sample. Two insects can appear together.
 
-step Marvon’s circle in Ratchet
-  when turnedin 3445
-  when !turnedin 3444
-  when !onquest 3444
+step The pool at Sandsorrow Watch
+  when level>=46
+  when onquest 992
   zone Tanaris
-  accept 3444
+  use 8584 quest 992.1 @39.00,29.00 era -- Take the sample from the edge and immediately head back the way you came.
+  tip Two level 47 or 48 insects can appear. Face your escape route before using the sampler. You do not need to kill either one. Skip it if the way back is blocked.
 
-step The circle if you already checked the chest
-  when complete 3444
-  when has 10556
+step The water sample for Fizzledowser
+  when complete 992
   zone Tanaris
-  turnin 3444
+  turnin 992
 
-step Rocs on the western approach
-  when onquest 1452
-  when !has 6257 x3
-  when level<48.16
+step The Noxious Lair for Pestlezugg
+  when level>=46
+  when turnedin 992
+  when !turnedin 82
+  when !onquest 82
   zone Tanaris
-  kill 5429 x8 @49.34,43.12 era either
-  collect 6257 x3 quest 1452.1 either
-  tip Look for gizzards between the pillar and the northern tents. Stay north of the ogres.
+  accept 82
 
-step Gazers on the south road
-  when level<47.96
-  when onquest 5863
-  when !complete 5863
+step Wasps and tunnelers at the north edge
+  when level>=46
+  when onquest 82
   zone Tanaris
-  kill 5420 x4 @48.34,50.42 era
-  tip Follow the road southwest to the compound. Take the gazers between the dunes.
-
-step The turn toward the ruined wall
-  when level<47.96
-  when onquest 5863
-  when !complete 5863
-  zone Tanaris
-  kill 5424 x4 @47.27,52.70 era
-  tip Keep going west toward the wall. Give the packs by the southern pillar room.
-
-step The ruins before the cave
-  when level<48.16
-  when onquest 5863
-  zone Tanaris
-  kill 5473 x3 @39.56,53.78 era
-  kill 5475 x3 @40.08,55.95 era
-  tip Take the casters one by one. Use the wall to pull them away from the tents.
+  collect 8587 x5 quest 82.1 npc 5459 @34.75,42.34 era
+  tip Pull tunnelers and wasps out of the hive from the north. At 46, avoid swarmers, stingers and sandreavers. Stop at five parts or the first tunnel.
 
 step Brutes between the tents
   when level>=46
@@ -93,15 +68,6 @@ step Brutes between the tents
   kill 5472 x10 quest 5863.2 @38.72,58.13 era
   tip Pull north to the sand. Work south outside the wall for the last enforcers. Clear the path to the cave.
 
-step The entrance to Gor’marok’s cave
-  when level<48.17
-  when onquest 5863
-  when !complete 5863
-  zone Tanaris
-  kill 5474 x3 @41.36,56.66 era
-  kill 5472 x3 @38.72,58.13 era
-  tip Only clear the approach if needed. Pull back from the opening as soon as you have a clear line to Gor’marok.
-
 step A clear cave at 47
   when level>=47
   when onquest 5863
@@ -109,272 +75,28 @@ step A clear cave at 47
   kill 12046 quest 5863.3 @41.39,57.72 era
   tip Wait for the patrol to leave the entrance. Pull Gor’marok out of the cave. If he has company, leave him until the survey trip.
 
-step The western edge of Thistleshrub Valley
-  when level>=47
-  when onquest 2605
-  when !complete 2605
-  zone Tanaris
-  kill 5481 x8 @28.97,67.51 era either
-  collect 8428 quest 2605.1 npc 5481 @28.97,67.51 era either
-  tip Go west from the compound. Pull lone dew collectors from the edge and leave the rootshapers alone. Stop at the first gland or the end of the pass. If you miss it, carry on to Gadgetzan.
-
-step The north exit from the compound
-  when !onquest 2605
-  when level<48
-  when complete 5863
-  zone Tanaris
-  kill 5426 x4 @39.70,46.96 era
-  tip Leave by the north gap and turn northeast toward the rocs.
-
-step The trail back to the northern dunes
-  when onquest 1452
-  when !has 6257 x3
-  when level<48.23
-  zone Tanaris
-  kill 5429 x8 @44.02,41.04 era either
-  collect 6257 x3 quest 1452.1 either
-  tip Check the rocs north of the compound as you go back to Gadgetzan. Leave any missing gizzards for the next visit.
-
 step The compound report if the cave is done
   when complete 5863
   zone Tanaris
   turnin 5863
 
-step The gland for Marin
-  when complete 2605
+step The parts for Pestlezugg
+  label dew
+  when complete 82
   zone Tanaris
-  turnin 2605
+  turnin 82
 
-step Marin’s sample for Sprinkle
-  when turnedin 2605
-  when !turnedin 2606
-  when !onquest 2606
+step The missing surveyor
+  when turnedin 82
+  when !turnedin 110
+  when !onquest 110
+  when !turnedin 10
+  when !onquest 10
   zone Tanaris
-  accept 2606
+  accept 10
+  tip Save the gear search for a later trip to the southern hive.
 
-step Sprinkle by the bank
-  when onquest 2606
+step Angelas’s report for Marvon
+  when onquest 3445
   zone Tanaris
-  turnin 2606
-  accept 2641
-
-step The bangle at Steamwheedle Port
-  when complete 97530
-  zone Tanaris
-  turnin 97530
-
-step The trip north from Gadgetzan
-  skipto marsh when onquest 625,1187
-  skipto ratchet when onquest 3444
-  skipto north when !onquest 3444
-  zone Tanaris
-  vendor nearest
-
-step Theramore for the scroll
-  label marsh
-  zone Tanaris
-  goto 50.95,29.33 "Gadgetzan flight master" era
-  fly "Theramore"
-
-step The wreck near the southern road
-  when zone "Dustwallow Marsh"
-  when level>=39
-  when onquest 1187
-  zone Dustwallow Marsh
-  collect 5862 quest 1187.1 @54.07,56.49 era
-  tip Look for the booster in the wreck. Pass it by if The Rot or the bubbling oozes are at the wreck. Do not stop to hunt oozes.
-
-step Cortello’s scroll in the cave
-  when onquest 625
-  zone Dustwallow Marsh
-  turnin 625 @31.11,66.14 era
-  accept 626
-  tip Ride southwest to the cave. The scroll is on the ground inside. Turn back after reading it.
-
-step The hearth for Marvon’s chest
-  label ratchet
-  when bound "Ratchet"
-  when has 6948
-  when !cooldown item 6948
-  zone Tanaris
-  hearth "Ratchet"
-
-step Theramore to Ratchet
-  when zone "Dustwallow Marsh"
-  zone Dustwallow Marsh
-  goto 67.46,51.20 "Theramore flight master" era
-  fly "Ratchet"
-
-step Gadgetzan to Ratchet
-  when zone "Tanaris"
-  zone Tanaris
-  goto 50.95,29.33 "Gadgetzan flight master" era
-  fly "Ratchet"
-
-step The chest at Ratchet
-  when onquest 3444
-  zone The Barrens
-  collect 10556 quest 3444.1 @62.50,38.54 era
-  tip Check Marvon’s chest near the dock. Keep the circle for the next visit to the pillar.
-
-step Gadgetzan to Talrendis Point
-  label north
-  when zone "Tanaris"
-  zone Tanaris
-  goto 50.95,29.33 "Gadgetzan flight master" era
-  fly "Talrendis Point"
-
-step Ratchet to Talrendis Point
-  when zone "The Barrens"
-  zone The Barrens
-  goto 63.12,37.11 "Ratchet flight master" era
-  fly "Talrendis Point"
-
-step Berdun and the pellet gun
-  when turnedin 89001
-  when level>=47
-  when !turnedin 89013
-  when !onquest 89013
-  zone Azshara
-  accept 89013
-  tip Keep the pellet gun handy. Look in the trees north of the satyrs.
-
-step The edge of Shadowsong on the way north
-  when onquest 89013
-  when level<48.27
-  zone Azshara
-  kill 6116 x5 @16.55,72.73 era
-  kill 6117 x5 @17.11,66.61 era
-  tip Use the west wall to pull the casters. Stay left of Haldarr and look for the first nests.
-
-step The west edge of Haldarr
-  when onquest 89013
-  when level<48.31
-  zone Azshara
-  kill 6126 x4 @20.27,62.23 era
-  kill 6127 x4 @20.16,60.57 era
-  tip Work up the western slope and turn toward the trees. Stay clear of the satyrs in the middle.
-
-step Honey from the hanging nests
-  when onquest 89013
-  zone Azshara
-  use 238501 @17.98,58.01 live optional
-  collect 238503 x5 quest 89013.1 npc 236028 @17.98,58.01 live
-  tip Use the pellet gun on one nest at a time and loot the wasps. Check the trees to the east if a nest is gone.
-
-step The honey for Berdun
-  when complete 89013
-  zone Azshara
-  turnin 89013
-
-step The flight with Shandris’s report
-  skipto village when onquest 4267,162
-  skipto harbor when !onquest 4267,162
-  zone Azshara
-  vendor nearest
-
-step The flight to Rut’theran
-  label village
-  when taxi "Rut'theran Village"
-  zone Azshara
-  goto 11.90,77.48 "Talrendis Point flight master" era
-  fly "Rut'theran Village"
-
-step Auberdine if you need the ship
-  when !taxi "Rut'theran Village"
-  zone Azshara
-  goto 11.90,77.48 "Talrendis Point flight master" era
-  fly "Auberdine"
-
-step The north pier at Auberdine
-  when !taxi "Rut'theran Village"
-  zone Darkshore
-  goto 33.31,39.82 "Rut’theran Village ship" era
-  keep boarding This ship crosses to Teldrassil.
-  note "This ship crosses to Teldrassil."
-  enter "Teldrassil"
-
-step The flight path at the landing
-  zone Teldrassil
-  getfp "Rut'theran Village"
-
-step The portal beside the dock
-  when onquest 4267,162
-  zone Teldrassil
-  goto 55.87,89.34 "Portal above the landing" era
-  enter "Darnassus"
-
-step The report on Raschal for Gracina
-  when onquest 4267
-  zone Darnassus
-  turnin 4267
-
-step The insect report if you have it
-  when onquest 162
-  zone Darnassus
-  turnin 162
-
-step Innkeeper Saelienne on the way to the arch druid
-  when level>=47
-  when !turnedin 3764
-  when !onquest 3764
-  when !turnedin 3789
-  when !turnedin 3790
-  when !onquest 3789,3790
-  when !turnedin 3763
-  when !onquest 3763
-  zone Darnassus
-  accept 3763
-
-step The introduction to Fandral
-  when onquest 3763
-  zone Darnassus
-  turnin 3763
-
-step Allison’s note for the arch druid
-  when onquest 3789
-  zone Darnassus
-  turnin 3789
-
-step Firebrew’s introduction for the arch druid
-  when onquest 3790
-  zone Darnassus
-  turnin 3790
-
-step Soil from the crater
-  when level>=47
-  when !turnedin 3764
-  when !onquest 3764
-  zone Darnassus
-  accept 3764
-  tip Keep the order for the crater. Pick up soil as you go and leave it for your next trip to Darnassus.
-
-step The village portal behind the bank
-  when zone "Darnassus"
-  zone Darnassus
-  goto 29.13,41.21 "Portal behind the bank to Rut’theran Village" era
-  enter "Teldrassil"
-
-step The flight south to Auberdine
-  when zone "Teldrassil"
-  zone Teldrassil
-  goto 58.40,93.93 "Rut'theran Village flight master" era
-  fly "Auberdine"
-
-step The direct flight to Auberdine
-  label harbor
-  when zone "Azshara"
-  zone Azshara
-  goto 11.90,77.48 "Talrendis Point flight master" era
-  fly "Auberdine"
-
-step The ship to Southshore
-  zone Darkshore
-  goto 32.34,44.13 "Menethil Harbor ship" era
-  keep boarding Take the Menethil ship. Stay aboard at Menethil Harbor. Get off at Southshore.
-  note "Take the Menethil ship. Stay aboard at Menethil Harbor. Get off at Southshore."
-  enter "Hillsbrad Foothills"
-
-step Step off at Southshore
-  zone Hillsbrad Foothills
-  goto 50.67,70.44 "Southshore dock" era
+  turnin 3445

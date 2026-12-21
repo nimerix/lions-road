@@ -1,62 +1,62 @@
 guide lions-road/alliance/human-solo/eldarath
 title The Shattered Strand and Eldarath
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 7
+version 8
 faction Alliance
-levels 49-51
-zone Un'Goro Crater
-next lions-road/alliance/human-solo/felwood
+levels 50-52
+zone Burning Steppes
+next lions-road/alliance/human-solo/thalassian-camp
 
-step The tar shipment on the way north
-  label tarflight
-  when level<49.85
-  when onquest 4504
-  when has 11834 x12
-  when taxi "Gadgetzan"
-  when taxi "Talrendis Point"
-  zone Un'Goro Crater
-  keep boarding Stop at Gadgetzan for Tran’rek before flying to Talrendis Point.
-  note "Stop at Gadgetzan for Tran’rek before flying to Talrendis Point."
-  goto 45.30,5.97 "Marshal's Refuge flight master" era
-  fly "Gadgetzan"
+step Use the Ratchet hearth if it is ready
+  when bound "Ratchet"
+  when has 6948
+  when !cooldown item 6948
+  when zone "Burning Steppes"
+  zone Burning Steppes
+  hearth "Ratchet"
 
-step Tran’rek near the flight master
-  when done tarflight
-  when onquest 4504
-  when has 11834 x12
-  zone Tanaris
-  turnin 4504
+step From the flight master to Booty Bay
+  when zone "Burning Steppes"
+  zone Burning Steppes
+  goto 84.38,68.30 "Morgan's Vigil flight master" era
+  fly "Booty Bay"
 
-step North from Gadgetzan
-  when done tarflight
-  when taxi "Talrendis Point"
-  zone Tanaris
-  keep boarding Fly north from Gadgetzan after delivering the tar.
-  note "Fly north from Gadgetzan after delivering the tar."
-  goto 50.95,29.33 "Gadgetzan flight master" era
+step The east pier at Booty Bay
+  when zone "Stranglethorn Vale"
+  when !zone "The Barrens"
+  zone Stranglethorn Vale
+  goto 25.67,73.08 "Boat to Ratchet" era
+  keep boarding Board the Ratchet boat. Stay aboard until it docks in Kalimdor.
+  note "Board the Ratchet boat. Stay aboard until it docks in Kalimdor."
+  enter "The Barrens"
+  goto 63.80,38.75 "Ratchet wharf" map 1413 era
+
+step Ratchet to Talrendis Point
+  when zone "The Barrens"
+  zone The Barrens
+  goto 63.12,37.11 "Ratchet flight master" era
   fly "Talrendis Point"
 
-step Marshal’s Refuge to Talrendis Point
-  skipto border when done tarflight
-  when taxi "Talrendis Point"
-  zone Un'Goro Crater
-  goto 45.30,5.97 "Marshal's Refuge flight master" era
-  fly "Talrendis Point"
+step Berdun and the pellet gun
+  when turnedin 89001
+  when level>=47
+  when !turnedin 89013
+  when !onquest 89013
+  zone Azshara
+  accept 89013
+  tip Keep the pellet gun handy. Look in the trees north of the satyrs.
 
-step Return by Astranaar if you missed the flight path
-  when !taxi "Talrendis Point"
-  zone Un'Goro Crater
-  goto 45.30,5.97 "Marshal's Refuge flight master" era
-  fly "Astranaar"
+step Honey from the hanging nests
+  when onquest 89013
+  zone Azshara
+  use 238501 @17.98,58.01 live optional
+  collect 238503 x5 quest 89013.1 npc 236028 @17.98,58.01 live
+  tip Use the pellet gun on one nest at a time and loot the wasps. Check the trees to the east if a nest is gone.
 
-step The bridge into Azshara
-  label east
-  when !taxi "Talrendis Point"
-  zone Ashenvale
-  goto 94.56,47.60 "Bridge into Azshara" era
-  keep safety Stay clear of the guards at Splintertree Post. Cross the river by the eastern bridge.
-  note "Stay clear of the guards at Splintertree Post. Cross the river by the eastern bridge."
-  enter "Azshara"
+step The honey for Berdun
+  when complete 89013
+  zone Azshara
+  turnin 89013
 
 step Talrendis Point
   label border
@@ -113,50 +113,6 @@ step Relics on the way to Saria
   along until stones
   collect 280608 x12 quest 88809.1 npc 6194 @39.76,58.60 era
 
-step The first rise east of Talrendis
-  when level>=49
-  when level<49.9
-  when onquest 88809,88821
-  zone Azshara
-  kill 6375 x5 @17.98,61.85 era
-  tip Head east from the bridge. Pull from the road and stay south of the satyrs.
-
-step Hippogryphs at the bend
-  when level<49.9
-  when onquest 88809,88821
-  zone Azshara
-  kill 6375 x5 @19.91,58.10 era
-  tip Turn east before the climb to the satyr camp. Stay on this side of the ridge.
-
-step The lower trail through the warriors
-  when level<49.9
-  when onquest 88809,88821
-  zone Azshara
-  kill 6190 x5 @25.60,54.93 era
-  tip Stay on the edge of the stream. Take the warriors on dry ground, away from the screamers.
-
-step The stream below Talrendis
-  when level<49.888
-  when onquest 88809,88821
-  zone Azshara
-  kill 6190 x4 @25.85,61.60 era
-  tip Pass east of the satyrs and follow the stream toward Eldarath. Stay south of the furbolgs.
-
-step The south bank on the way to Eldarath
-  when level<49.888
-  when onquest 88809,88821
-  zone Azshara
-  kill 6193 x5 @27.68,59.79 era
-  tip Head east to the south side of the ruins. Watch for runners.
-
-step Warriors before the broken wall
-  when level>=49
-  when level<49.888
-  when onquest 88809,88821
-  zone Azshara
-  kill 6190 x4 @31.92,59.18 era
-  tip Follow the south side of the stream. Leave the ruins to the north.
-
 step Serpent guards below the ruins
   when level<50.55
   when onquest 88809
@@ -184,87 +140,12 @@ step Myrmidons above the southern shore
   collect 280608 x12 anywhere either
   tip Take the slope east to the beach. Pull the myrmidons uphill away from the water.
 
-step Down to the strand with the relics
-  when level<49.969
-  when onquest 88821
-  when has 280608 x12
-  zone Azshara
-  kill 6196 x6 @48.73,57.02 era
-  tip Follow the shore north to Saria. Stay off the upper terraces until 50.
-
-step The south end of the beach
-  when level<50
-  when onquest 88809
-  when !has 280608 x12
-  zone Azshara
-  kill 6196 x6 @48.73,57.02 era either
-  collect 280608 x12 anywhere either
-  tip Turn north along the shore. Keep a path clear up the slope.
-
-step The first rocks along the beach
-  when level>=49
-  when level<50
-  when onquest 88809,88821
-  zone Azshara
-  kill 247470 x5 @48.04,59.99 era
-  tip Work around the rocks toward the narrow stretch of beach. Avoid the sirens on the terraces.
-
-step The waterline on the way to Saria
-  when level<49.969
-  when onquest 88821
-  when has 280608 x12
-  zone Azshara
-  kill 6196 x6 @48.76,50.97 era
-  tip Take the beach toward the scout. Keep the cliffs on your left.
-
-step Myrmidons by the waterline
-  when level<50
-  when onquest 88809
-  when !has 280608 x12
-  zone Azshara
-  kill 6196 x6 @48.76,50.97 era either
-  collect 280608 x12 anywhere either
-  tip Follow the beach toward the camp. Take a single myrmidon at a time.
-
-step The path up to the scout
-  when level<49.969
-  when onquest 88821
-  when has 280608 x12
-  zone Azshara
-  kill 6196 x5 @49.36,43.68 era
-  tip Follow the north end of the beach up to Saria.
-
-step The north end of the beach
-  when level<50
-  when onquest 88809
-  when !has 280608 x12
-  zone Azshara
-  kill 6196 x5 @49.36,43.68 era either
-  collect 280608 x12 anywhere either
-  tip Keep to the beach. Approach the camp from the water.
-
 step Saria above the Shattered Strand
   when onquest 88821
   zone Azshara
   turnin 88821
   accept 88917
   tip Take the job for the staff. You need Lady Sesspira’s key before you can open her hoard.
-
-step The beach below Saria
-  when level>=49
-  when level<50
-  when onquest 88917,3449
-  zone Azshara
-  kill 247470 x5 @46.32,44.88 era
-  tip Follow the shore southwest. Pull burrowers toward the water and avoid the sirens on the rise.
-
-step The west ridge with the staff order
-  when level<49.98
-  when onquest 88917
-  when has 280608 x12
-  zone Azshara
-  kill 6196 x5 @45.43,43.92 era
-  tip Head west from Saria. Keep the myrmidons away from the stairs.
 
 step The ridge west of Saria
   when level<50.55
@@ -274,22 +155,6 @@ step The ridge west of Saria
   kill 6196 x5 @45.43,43.92 era either
   collect 280608 x12 anywhere either
   tip Look for the last relics above the shore. Stop at the edge of the ruins.
-
-step The rocks on the turn toward Eldarath
-  when level>=49
-  when level<50
-  when onquest 88917,3449
-  zone Azshara
-  kill 247470 x5 @45.27,48.89 era
-  tip Take the burrowers around the rocks as you turn west. Stay below the terraces and leave the sirens until 50.
-
-step The north approach with the staff order
-  when level<50
-  when onquest 88917
-  when has 280608 x12
-  zone Azshara
-  kill 6194 x6 @40.80,49.16 era
-  tip Keep to the outer wall until 50. Leave Lady Sesspira alone for now.
 
 step Serpent guards at the north entrance
   when level<50.55
@@ -308,13 +173,8 @@ step The path to the northern wall
   kill 6194 x4 @41.58,46.42 era
   tip Pull the guards onto the grass. Stay clear of Lady Sesspira and the sirens. Once you reach 50, take the steps toward the first rubbing.
 
-step Before entering Eldarath
-  label stones
-  when level<50
-  level 50
-  tip The two named naga and the sirens inside Eldarath are level 52. Stay outside the walls until 50.
-
 step The top of the stairs
+  label stones
   when level>=50
   when level<51.22
   when onquest 3449,88809,88917

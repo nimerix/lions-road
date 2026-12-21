@@ -1,9 +1,9 @@
 guide lions-road/alliance/human-solo/dalsons-tears
 title Dalson’s Tears and the Writhing Haunt
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 4
+version 5
 faction Alliance
-levels 54-55
+levels 53-55
 zone Western Plaguelands
 next lions-road/alliance/human-solo/thondroril
 
@@ -114,6 +114,12 @@ step The sample from Dalson’s Tears
   zone Western Plaguelands
   turnin 5220
   accept 5222
+
+step Fields between the farms
+  zone Western Plaguelands
+  when level<54
+  level 54 grind 1817
+  tip Pick off the diseased wolves along the farm road. Leave the freezing ghouls until 54.
 
 step Marlene at Sorrow Hill
   accept 5142

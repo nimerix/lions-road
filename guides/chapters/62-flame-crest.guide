@@ -1,11 +1,53 @@
 guide lions-road/alliance/human-solo/flame-crest
-title Broodling essence and the eastern ruins
+title Shaw’s contact and the Burning Steppes
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 4
+version 5
 faction Alliance
-levels 54-55
-zone Dustwallow Marsh
-next lions-road/alliance/human-solo/dalsons-tears
+levels 53-55
+zone The Barrens
+next lions-road/alliance/human-solo/serpent-coil
+
+step Shaw’s assignment in Theramore
+  label contact
+  zone The Barrens
+  goto 63.12,37.11 "Ratchet flight master" era
+  fly "Theramore"
+
+step Sully near the barracks
+  when onquest 95194
+  zone Dustwallow Marsh
+  talk 260146 quest 95194.1 @66.24,45.11 live
+  tip Speak to Sully and follow his directions to the next meeting point.
+
+step Find out where to meet Sully
+  when complete 95194
+  zone Dustwallow Marsh
+  turnin 95194
+  accept 95196
+
+step Meet Sully away from the docks
+  when onquest 95196
+  zone Dustwallow Marsh
+  talk 260271 quest 95196.1 @63.46,42.40 live
+
+step Sully and the disguise
+  when complete 95196
+  zone Dustwallow Marsh
+  turnin 95196
+  accept 95198
+
+step The sentry inside the tower
+  when onquest 95198
+  zone Dustwallow Marsh
+  use 269000 @66.39,49.41 live
+  complete 95198 @66.39,49.41 live
+  tip Use the disguise kit, relieve the guard and stay close enough to hear the conversation. Wait for credit.
+
+step The report for Sully
+  when complete 95198
+  zone Dustwallow Marsh
+  turnin 95198
+  tip Leave the follow-up for a dungeon group.
 
 step Theramore docks
   zone Dustwallow Marsh
@@ -15,27 +57,20 @@ step Theramore docks
   enter "Wetlands"
   goto 4.74,63.76 "Menethil landing" map 1437 era
 
-step The report for Tymor
-  when onquest 3461
+step Menethil to Ironforge
   zone Wetlands
   goto 9.52,59.66 "Menethil Harbor flight master" era
   fly "Ironforge"
 
-step Tymor in the Mystic Ward
+step The paired samples for Laris
+  when complete 4512
   zone Ironforge
-  when onquest 3461
-  turnin 3461
+  turnin 4512
 
 step The southeast flight to Morgan’s Vigil
   when zone "Ironforge"
   zone Ironforge
   goto 55.89,47.87 "Ironforge flight master" era
-  fly "Morgan's Vigil"
-
-step Direct from the harbor without the report
-  when zone "Wetlands"
-  zone Wetlands
-  goto 9.52,59.66 "Menethil Harbor flight master" era
   fly "Morgan's Vigil"
 
 step The east shoulder of Dreadmaul Rock
@@ -121,7 +156,7 @@ step The north exit from Thaurissan
   tip Stay below the ridge and go around to the camp entrance.
 
 step Tinkee at Flame Crest
-  when level>=54
+  when level>=53
   when !turnedin 4726
   when !onquest 4726
   zone Burning Steppes
@@ -187,15 +222,3 @@ step The royal historian’s report
   when complete 3701
   zone Ironforge
   turnin 3701
-
-step Morgan’s Vigil to Chillwind without a report
-  when zone "Burning Steppes"
-  zone Burning Steppes
-  goto 84.38,68.30 "Morgan's Vigil flight master" era
-  fly "Chillwind Camp"
-
-step Ironforge to Chillwind Camp
-  when zone "Ironforge"
-  zone Ironforge
-  goto 55.89,47.87 "Ironforge flight master" era
-  fly "Chillwind Camp"

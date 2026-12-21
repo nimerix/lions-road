@@ -1,26 +1,26 @@
 guide lions-road/alliance/human-solo/shendralas
-title Desolace and the pylons of Shen'dralas
+title Desolace, Shen’dralas and the raceway
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 12
+version 13
 faction Alliance
 levels 40-43
-zone Tanaris
+zone Dustwallow Marsh
 next lions-road/alliance/human-solo/riverglades
 
-step The Desolace flight from Gadgetzan
+step The Desolace flight from Theramore
   when taxi "Nijel's Point"
   when !zone "Feralas"
   when !zone "Desolace"
   when !zone "Shen'dralas"
-  zone Tanaris
-  goto 50.95,29.33 "Gadgetzan flight master" era
+  zone Dustwallow Marsh
+  goto 67.46,51.20 "Theramore flight master" era
   fly "Nijel's Point"
 
 step The mountain pass if you need the flight path
   when !taxi "Nijel's Point"
-  when zone "Tanaris"
-  zone Tanaris
-  goto 50.95,29.33 "Gadgetzan flight master" era
+  when zone "Dustwallow Marsh"
+  zone Dustwallow Marsh
+  goto 67.46,51.20 "Theramore flight master" era
   fly "Stonetalon Peak"
 
 step The Charred Vale
@@ -254,10 +254,11 @@ step The north path above the valley
   kill 11561 x6 @63.97,81.50 era
   tip Keep to the north road past the scattered ravagers. Stay well above the skeletons. Turn toward the pass when the path is clear.
 
-step Before entering Shen’dralas
+step Along the edge of the valley
+  zone Desolace
   when level<41
-  level 41
-  tip Check the book for Azore and the reagents on your way back from Gimashi. Leave the upper centaur camp alone.
+  level 41 grind 11561
+  tip Stay above the valley with the ravagers. Leave as soon as the road into Shen’dralas opens up.
 
 step The Valley of Bones
   zone Desolace
@@ -501,62 +502,146 @@ step Leave any missing reagents
   when !complete 1466
   abandon 1466 -- Skip to keep the reagents. Do not wait at the portals.
 
-step A stop at Theramore for the whelp hunt
-  when level<42.18
-  when !turnedin 98205
-  zone Desolace
-  goto 64.67,10.44 "Nijel's Point flight master" era
-  fly "Theramore"
-
-step The fork to the dragon nests
-  when level<42.18
-  when !turnedin 98205
-  zone Dustwallow Marsh
-  keep safety Take the south trail to Drazzit. Stick to the path. Pass the den to reach the camp.
-  note "Take the south trail to Drazzit. Stick to the path. Pass the den to reach the camp."
-  goto 41.01,75.73 "Drazzit Dripvalve" era
-
-step Drazzit’s whelp hunt
-  when level<42.18
-  when level>=41
-  when !turnedin 98205
-  when !onquest 98205
-  zone Dustwallow Marsh
-  accept 98205
-
-step Searing hatchlings east of camp
-  when onquest 98205
-  zone Dustwallow Marsh
-  kill 4323 x8 quest 98205.1 @44.80,78.40 era
-  tip Start with the hatchlings. Watch for the older whelps and avoid the den.
-
-step Searing whelps west of camp
-  when level>=41
-  when onquest 98205
-  zone Dustwallow Marsh
-  kill 4324 x8 quest 98205.2 @41.40,73.80 era
-  tip Fight at the edge of the nests. Leave the dragons at the den alone.
-
-step The west edge of the nests
-  when level<41.64
-  when complete 98205
-  zone Dustwallow Marsh
-  kill 4324 x8 @42.60,79.40 era
-  tip Return along the edge of the nests. Check whelps blocking your path for scales. Leave at the fork to Drazzit.
-
-step The nests for Drazzit
-  when complete 98205
-  zone Dustwallow Marsh
-  turnin 98205
-
-step Theramore to Gadgetzan
-  when zone "Dustwallow Marsh"
-  zone Dustwallow Marsh
-  goto 67.46,51.20 "Theramore flight master" era
-  fly "Gadgetzan"
-
-step The flight back to Gadgetzan
+step From Nijel’s Point to Gadgetzan
   when zone "Desolace"
   zone Desolace
   goto 64.67,10.44 "Nijel's Point flight master" era
   fly "Gadgetzan"
+
+step Gadgetzan
+  zone Tanaris
+  getfp "Gadgetzan"
+  turnin 2864
+  accept 1690
+  accept 1707
+  accept 95144
+
+step The raceway on the way out of Gadgetzan
+  when onquest 1112,1117,1119,1137,1183,1186,1187,1188,1190,1194,2769
+  zone Tanaris
+  goto 50.68,24.29 "Thousand Needles pass" era
+  enter "Thousand Needles"
+
+step Wizzle at Mirage Raceway
+  when onquest 2769
+  zone Thousand Needles
+  turnin 2769
+
+step Dizzywig's parts for Kravel
+  when onquest 1112
+  zone Thousand Needles
+  turnin 1112
+  accept 1114
+  turnin 1114
+  accept 1115
+
+step Kravel beside the track
+  when onquest 1117
+  zone Thousand Needles
+  turnin 1117
+  accept 1118
+
+step Indurium for Fizzle
+  when onquest 1137
+  zone Thousand Needles
+  turnin 1137
+
+step Baron Revilgaz's sponsorship
+  when onquest 1183
+  zone Thousand Needles
+  turnin 1183
+  accept 1186
+
+step Razzeric on the far side of the stands
+  when onquest 1186
+  zone Thousand Needles
+  turnin 1186
+  accept 1187
+
+step Pozzik's request
+  when turnedin 1137
+  when !turnedin 1190
+  when !onquest 1190
+  zone Thousand Needles
+  accept 1190
+
+step The distraction at the stands
+  when onquest 1190
+  zone Thousand Needles
+  goto 79.81,77.03 "Zamek by the racetrack" era
+  keep safety Ask Zamek for a distraction. Go to the hut while Rizzle is outside.
+  note "Ask Zamek for a distraction. Go to the hut while Rizzle is outside."
+
+step Rizzle's unguarded plans
+  when onquest 1190
+  zone Thousand Needles
+  turnin 1190
+  accept 1194
+  tip Use the plans in the hut while Rizzle is away. Ask Zamek again if he returns.
+
+step The sample for Pozzik
+  when onquest 1194
+  zone Thousand Needles
+  turnin 1194
+
+step The booster from the marsh
+  when complete 1187
+  zone Thousand Needles
+  turnin 1187
+
+step The delivery for Shreev
+  when turnedin 1187
+  when !turnedin 1189
+  when !onquest 1189
+  when !turnedin 1188
+  when !onquest 1188
+  zone Thousand Needles
+  accept 1188
+
+step The southern pass back to Gadgetzan
+  zone Thousand Needles
+  goto 74.24,93.62 "Tanaris pass" era
+  enter "Tanaris"
+
+step Shreev back in Gadgetzan
+  when onquest 1188
+  zone Tanaris
+  turnin 1188
+
+step The reply for Razzeric
+  when turnedin 1188
+  when !turnedin 1189
+  when !onquest 1189
+  zone Tanaris
+  accept 1189
+  tip Keep the reply for the next trip through the flats.
+
+step The north wells east of Gadgetzan
+  when onquest 1707
+  zone Tanaris
+  along until pouches
+  collect 8483 x5 quest 1707.1 npc 5616 @59.96,23.42 era
+
+step Bandits and thieves at the first two wells
+  when onquest 1690
+  zone Tanaris
+  kill 5618 x10 quest 1690.1 @60.79,24.20 era
+  kill 5616 x10 quest 1690.2 @59.96,23.42 era
+  tip Stay north of the south camp. Take pouches as you clear the wells. Save 20 Mageweave Cloth for Brother Lowley.
+
+step The last pouches by the road
+  label pouches
+  when onquest 1707
+  zone Tanaris
+  collect 8483 x5 quest 1707.1 npc 5616 @59.96,23.42 era
+  tip Hand in what you have in town. No need to wait for more thieves.
+
+step The water for Spigot
+  when complete 1707
+  zone Tanaris
+  turnin 1707
+
+step The first wells for Bilgewhizzle
+  when complete 1690
+  zone Tanaris
+  turnin 1690

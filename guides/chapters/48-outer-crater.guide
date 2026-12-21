@@ -1,123 +1,13 @@
 guide lions-road/alliance/human-solo/outer-crater
-title Darnassus and the Deadwood village
+title Deadwood village and the Jadefire glen
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 3
+version 4
 faction Alliance
-levels 48-50
+levels 49-51
 zone Un'Goro Crater
-next lions-road/alliance/human-solo/nethergarde
+next lions-road/alliance/human-solo/felwood
 
-step The mail for Darnassus
-  skipto village when onquest 162,4267,3763,3789,3790
-  skipto village when complete 3764
-  skipto village when onquest 3781
-  skipto forest when !complete 3764
-  zone Un'Goro Crater
-  vendor nearest
-
-step The refuge to Rut’theran
-  label village
-  when taxi "Rut'theran Village"
-  zone Un'Goro Crater
-  goto 45.30,5.97 "Marshal's Refuge flight master" era
-  fly "Rut'theran Village"
-
-step The flight to the ferry
-  when !taxi "Rut'theran Village"
-  zone Un'Goro Crater
-  goto 45.30,5.97 "Marshal's Refuge flight master" era
-  fly "Auberdine"
-
-step The north pier at Auberdine
-  when !taxi "Rut'theran Village"
-  zone Darkshore
-  goto 33.31,39.82 "Rut’theran Village ship" era
-  keep boarding This ship crosses to Teldrassil.
-  note "This ship crosses to Teldrassil."
-  enter "Teldrassil"
-
-step The flight path at the landing
-  zone Teldrassil
-  getfp "Rut'theran Village"
-
-step The portal beside the dock
-  zone Teldrassil
-  goto 55.87,89.34 "Portal above the landing" era
-  enter "Darnassus"
-
-step The insect report if you have it
-  when onquest 162
-  zone Darnassus
-  turnin 162
-
-step The report on Raschal for Gracina
-  when onquest 4267
-  zone Darnassus
-  turnin 4267
-
-step The introduction to Fandral
-  when onquest 3763
-  zone Darnassus
-  turnin 3763
-
-step Allison’s note for the arch druid
-  when onquest 3789
-  zone Darnassus
-  turnin 3789
-
-step Firebrew’s introduction for the arch druid
-  when onquest 3790
-  zone Darnassus
-  turnin 3790
-
-step The soil for Jenal
-  when complete 3764
-  zone Darnassus
-  turnin 3764
-
-step The arch druid’s research
-  when turnedin 3764
-  when !onquest 3785
-  when !turnedin 3785
-  when !turnedin 3781
-  when !onquest 3781
-  zone Darnassus
-  accept 3781
-
-step The research for Mathrengyl
-  when onquest 3781
-  zone Darnassus
-  turnin 3781
-
-step Morrowgrain you already have
-  when turnedin 3781
-  when has 11040 x10
-  when !turnedin 3785
-  when !onquest 3785
-  zone Darnassus
-  accept 3785
-  tip Only use grain already in your bags. Do not wait for seeds to grow.
-
-step The ten grains in your bags
-  when has 11040 x10
-  when onquest 3785
-  zone Darnassus
-  collect 11040 x10 anywhere
-  turnin 3785
-
-step The village portal behind the bank
-  when zone "Darnassus"
-  zone Darnassus
-  goto 29.13,41.21 "Portal behind the bank to Rut’theran Village" era
-  enter "Teldrassil"
-
-step Rut’theran to Astranaar
-  when zone "Teldrassil"
-  zone Teldrassil
-  goto 58.40,93.93 "Rut'theran Village flight master" era
-  fly "Astranaar"
-
-step From the refuge if you skipped Darnassus
+step From the refuge to Astranaar
   label forest
   when zone "Un'Goro Crater"
   zone Un'Goro Crater

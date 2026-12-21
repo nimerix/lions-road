@@ -4,8 +4,8 @@ levels 48-50
 zone Tanaris
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 12
-next lions-road/alliance/human-solo/outer-crater
+version 13
+next lions-road/alliance/human-solo/fledglings
 
 step The western Tanaris ramp
   zone Tanaris

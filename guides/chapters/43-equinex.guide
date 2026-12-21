@@ -1,87 +1,11 @@
 guide lions-road/alliance/human-solo/equinex
 title Rockbiter and the Equinex Monolith
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 6
+version 7
 faction Alliance
 levels 47-49
-zone Searing Gorge
-next lions-road/alliance/human-solo/gaping-chasm
-
-step The golems for Hansel
-  when complete 7723
-  zone Searing Gorge
-  turnin 7723
-
-step The spiders for Hansel
-  when complete 7724
-  zone Searing Gorge
-  turnin 7724
-
-step The cave for Hansel
-  when complete 7727
-  zone Searing Gorge
-  turnin 7727
-
-step The last patrols for Scrange
-  when complete 7729
-  zone Searing Gorge
-  turnin 7729
-
-step The two tools for Scrange
-  when complete 7728
-  zone Searing Gorge
-  turnin 7728
-
-step If you are still missing a tool
-  when onquest 7728
-  when !complete 7728
-  abandon 7728 -- Skip this if you want to keep the hunt. There is no need to farm the towers or forge.
-
-step The return to Feralas
-  skipto island when zone "Feralas"
-  skipto kalimdor when zone "The Barrens"
-  skipto kalimdor when zone "Dustwallow Marsh"
-  skipto iron when !bound "Ratchet"
-  skipto iron when cooldown item 6948
-  skipto iron when !has 6948
-  zone Searing Gorge
-  vendor nearest
-
-step The hearth to the Ratchet inn
-  when has 6948
-  when bound "Ratchet"
-  when !cooldown item 6948
-  zone Searing Gorge
-  hearth "Ratchet"
-
-step The flight to Menethil if the hearth is down
-  label iron
-  when zone "Searing Gorge"
-  zone Searing Gorge
-  goto 37.89,30.43 "Thorium Point flight master" era
-  fly "Menethil Harbor"
-
-step The southern dock at Menethil
-  when zone "Wetlands"
-  keep boarding Take the southern ferry to Theramore.
-  note "Take the southern ferry to Theramore."
-  zone Wetlands
-  goto 4.74,63.76 "Theramore ferry" era r 25
-  enter "Dustwallow Marsh"
-  goto 71.73,56.66 "Theramore landing" map 1445 era
-
-step Theramore to Feathermoon
-  label kalimdor
-  when zone "Dustwallow Marsh"
-  zone Dustwallow Marsh
-  goto 67.46,51.20 "Theramore flight master" era
-  fly "Feathermoon"
-
-step Ratchet to Feathermoon
-  when zone "The Barrens"
-  zone The Barrens
-  goto 63.12,37.11 "Ratchet flight master" era
-  fly "Feathermoon"
+zone Feralas
+next lions-road/alliance/human-solo/dunemaul-return
 
 step Troyas and the four flames
   label island
@@ -150,9 +74,10 @@ step A pristine hide during the hunt
   tip A bonus hide starts this quest. Do not wait for one to drop.
 
 step Before the northern ruins
+  zone Feralas
   when level<48
-  level 48
-  tip The thunderers and harpies reach 50. Check the three reports for Hansel and the hides for Pratt before going north.
+  level 48 grind 5296
+  tip Stay at the edge of Rage Scar Vale. Leave the thunderers and harpies for 48.
 
 step The bears along the east trail
   when level>=48

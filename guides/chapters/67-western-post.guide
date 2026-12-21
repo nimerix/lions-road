@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/western-post
 title The Ashen Reign and the western post
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 5
+version 6
 faction Alliance
 levels 55-57
 zone Mount Hyjal
@@ -14,11 +14,11 @@ step The last stretch to the cage
   kill 244530 x4 @46.58,86.51 live
   tip Turn north from the crow. Leave the slime pools alone.
 
-step Before the warlock camp
+step The last stretch before the warlocks
+  zone Mount Hyjal
   when level<56
-  level 56
-  tip The four named warlocks are level 58. Finish the burrow reports and Ketharas’s orders before approaching the camp.
-  tip Before the four warlocks
+  level 56 grind 248395
+  tip Take the shrubs on the approach to the cage. Leave the four level 58 warlocks for 56.
 
 step Felflick’s crystal for Brashann
   when turnedin 95319

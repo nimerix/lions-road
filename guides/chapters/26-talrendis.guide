@@ -1,11 +1,11 @@
 guide lions-road/alliance/human-solo/talrendis
 title Talrendis Point and the Isle of Dread
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 9
+version 10
 faction Alliance
-levels 45-47
+levels 47-48
 zone Ironforge
-next lions-road/alliance/human-solo/dunemaul
+next lions-road/alliance/human-solo/forgotten-coast
 
 step The crossing to Kalimdor
   skipto border when zone "Azshara"
@@ -162,16 +162,6 @@ step Lichlings along the wall
   kill 6117 x6 quest 5535.2 @17.85,69.96 era
   tip Use the corners to separate the casters. Stay out of the middle of the ruins.
 
-step The north end of Shadowsong
-  when onquest 89001
-  when !complete 89001
-  when complete 5535
-  when level<45.65
-  zone Azshara
-  kill 6116 x4 @17.89,68.85 era
-  kill 6117 x3 @17.11,66.61 era
-  tip Take the northern exit toward the runners. Step back around a wall to draw the remaining casters out.
-
 step The slope east of Shadowsong
   label hides
   when level>=45
@@ -275,9 +265,11 @@ step The message for Bearwalker
   zone Azshara
   accept 92345
 
-step The next delivery
-  skipto village when onquest 92345,2972,3022,2939,2940
+step The flight from Talrendis Point
+  skipto village when complete 2944
   skipto village when complete 3661
+  skipto village when onquest 3022,92345,2972
+  skipto village when !taxi "Feathermoon"
   skipto stronghold when taxi "Feathermoon"
   zone Azshara
   vendor nearest
@@ -307,24 +299,6 @@ step The flight path at the landing
   zone Teldrassil
   getfp "Rut'theran Village"
 
-step Daryn in the village
-  when onquest 2939
-  zone Teldrassil
-  turnin 2939
-
-step The history beside Daryn
-  when turnedin 2939
-  when !turnedin 2940
-  when !onquest 2940
-  zone Teldrassil
-  accept 2940
-
-step The book for Daryn
-  when onquest 2940
-  zone Teldrassil
-  turnin 2940
-  accept 2941
-
 step Curgle's crate for Erelas
   when onquest 3022
   zone Teldrassil
@@ -334,6 +308,12 @@ step Feathers for Erelas on the landing
   when complete 3661
   zone Teldrassil
   turnin 3661
+
+step Daryn’s snapshot at the landing
+  when complete 2944
+  zone Teldrassil
+  turnin 2944
+  accept 2943
 
 step The portal beside the dock
   when onquest 92345,2972
@@ -350,6 +330,31 @@ step The report for Tyrande
   when onquest 2972
   zone Darnassus
   turnin 2972
+
+step Innkeeper Saelienne on the way to the arch druid
+  when level>=47
+  when !turnedin 3764
+  when !onquest 3764
+  when !turnedin 3789
+  when !turnedin 3790
+  when !onquest 3789,3790
+  when !turnedin 3763
+  when !onquest 3763
+  zone Darnassus
+  accept 3763
+
+step The introduction to Fandral
+  when onquest 3763
+  zone Darnassus
+  turnin 3763
+
+step Soil from the crater
+  when level>=47
+  when !turnedin 3764
+  when !onquest 3764
+  zone Darnassus
+  accept 3764
+  tip Keep the order for the crater. Pick up soil as you go and leave it for your next trip to Darnassus.
 
 step The village portal behind the bank
   when zone "Darnassus"
@@ -401,14 +406,6 @@ step Feathermoon Stronghold
   zone Feralas
   getfp "Feathermoon"
 
-step Pratt and the northern yetis
-  when turnedin 2821
-  when !turnedin 7733
-  when !onquest 7733
-  zone Feralas
-  accept 7733
-  tip Take the hide request before leaving the island.
-
 step The relic for Latronicus
   when level>=45
   when turnedin 2869
@@ -417,46 +414,6 @@ step The relic for Latronicus
   zone Feralas
   accept 2870
   tip The cave is on the Isle of Dread. Follow the east side of the smaller island to the south.
-
-step The path to the island cave
-  when onquest 2870
-  when !complete 2870
-  when level>=45
-  when level<45.78
-  zone Feralas
-  kill 5334 x4 @24.40,62.77 era
-  kill 5336 x4 @24.87,63.44 era
-  tip Land at the north end and work south along the shore. Take the outside path through the ruins to avoid the middle of the camp.
-
-step The shore of the Isle of Dread
-  when level>=45
-  when onquest 2870
-  when !complete 2870
-  when level<45.78
-  zone Feralas
-  kill 5334 x3 @26.57,65.14 era
-  kill 5333 x4 @25.72,66.40 era
-  tip Take the casters from the shore. Pull back toward the water so runners cannot bring the next pack.
-
-step The path through the naga
-  when level>=45
-  when onquest 2870
-  when !complete 2870
-  when level<45.78
-  zone Feralas
-  kill 5333 x4 @27.93,69.90 era
-  kill 5336 x4 @28.12,69.48 era
-  tip Work toward the cave. Clear the tunnel in short pulls. Leave before the entrance fills back in.
-
-step The last bend before Shalzaru
-  when onquest 2870
-  when !complete 2870
-  when level>=45
-  when level<45.78
-  zone Feralas
-  kill 5333 x4 @27.18,70.38 era
-  kill 5336 x3 @26.84,69.54 era
-  tip Stop before the chamber. Pull the guards back into the bend and interrupt the casters. If the passage has filled up, leave by the same route.
 
 step The chamber at the end of the tunnel
   when level>=45
@@ -481,196 +438,3 @@ step Vestia at the stronghold
   when onquest 2871
   zone Feralas
   turnin 2871
-
-step The ferry back to the mainland
-  zone Feralas
-  keep boarding The ferry returns to the Forgotten Coast. Stay on the road inland and leave the giants and the courier’s boat for later.
-  note "The ferry returns to the Forgotten Coast. Stay on the road inland and leave the giants and the courier’s boat for later."
-  goto 31.01,39.51 "Mainland ferry" era
-
-step Rage Scar Vale from the southern end
-  when level>=45
-  when onquest 7733
-  zone Feralas
-  collect 18947 x10 quest 7733.1 npc 5296 @54.39,33.10 era
-  tip Ride north up the road, then turn east. Start outside in the south and work toward the cave. At 45, stay away from the ferocious yetis. Leave after one pass.
-
-step A pristine hide during the hunt
-  when turnedin 2821
-  when has 18969
-  when !turnedin 7735
-  when !onquest 7735
-  zone Feralas
-  accept 7735 item 18969
-  tip A bonus hide starts this quest. Do not wait for one to drop.
-
-step The road back from Rage Scar Vale
-  when onquest 1452
-  when !has 6258 x3
-  when level<45.91
-  zone Feralas
-  kill 5272 x8 @51.53,46.64 era either
-  collect 6258 x3 quest 1452.2 either
-  tip Head south past the turn for the ferry. Take the first bears you see on the inland slope.
-
-step The inland trail to the vale
-  when onquest 1452
-  when !complete 1452
-  when level<45.89
-  zone Feralas
-  kill 5287 x6 @51.56,46.92 era
-  tip Use the road inland to avoid the giants on the shore. Pass the howlers and turn south toward the cave.
-
-step The beacon on the way to the vale
-  when has 8705
-  when !turnedin 2766
-  when !onquest 2766
-  zone Feralas
-  accept 2766 item 8705
-
-step The path up to the homing robot
-  when onquest 2766
-  when level<46.16
-  zone Feralas
-  kill 5295 x5 @51.45,57.94 era
-  kill 5293 x6 @52.24,60.07 era
-  tip Clear the entrance first. Only go inside if you have the beacon and can get back out.
-
-step The homing robot if the cave is clear
-  when onquest 2766
-  zone Feralas
-  turnin 2766
-  tip Leave the escort. Skip the cave if the passage is crowded.
-
-step The lower trail above the apes
-  when onquest 1452
-  when !has 6259 x3
-  when level<46.01
-  zone Feralas
-  kill 5260 x7 @56.87,54.49 era either
-  collect 6259 x3 quest 1452.3 either
-  tip Look for the last livers on the path east of Feral Scar Vale. Turn south when you reach the road.
-
-step The ridge before the return ferry
-  skipto nest when onquest 51
-  skipto homeward when has 8564
-  skipto homeward when turnedin 2741
-  skipto homeward when level>=45.87
-  zone Feralas
-  vendor nearest
-
-step The entrance to Frayfeather Highlands
-  label nest
-  zone Feralas
-  goto 55.29,64.79 "Northern approach to the nests" era
-  keep safety Pass west of the ogre ruins. Avoid Antilus and stay on the west side of the nests. Look for a single egg. Do not wait for another spawn.
-  note "Pass west of the ogre ruins. Avoid Antilus and stay on the west side of the nests. Look for a single egg. Do not wait for another spawn."
-
-step The path past the first nests
-  when !has 8564
-  when !turnedin 2741
-  when level<46.21
-  zone Feralas
-  kill 5300 x6 @55.29,64.79 era
-  kill 5304 x7 @54.02,68.72 era
-  tip Follow the west slope to the nesting grounds. Take an egg if you see one on the way.
-
-step The western nesting grounds
-  when !has 8564
-  when !turnedin 2741
-  when level<46.11
-  zone Feralas
-  kill 5305 x6 @54.08,71.65 era
-  kill 5306 x4 @53.67,72.37 era
-  tip Follow the row of nests south. Look for eggs below the ledge and stay west of Antilus.
-
-step The nest below the western ridge
-  when !has 8564
-  when !turnedin 2741
-  when level<46.23
-  zone Feralas
-  kill 5305 x7 @54.99,74.45 era either
-  interact 141931 @53.66,74.37 era either -- Take one Hippogryph Egg.
-  tip Look for the egg at the west end of the nests. Leave after one sweep.
-
-step One egg from the western nest
-  when !has 8564
-  when !turnedin 2741
-  when level<45.94
-  zone Feralas
-  collect 8564 x1 @53.66,74.37 era
-  tip Take the egg at the west end of the highlands. If another player has taken it, skip this and turn back.
-
-step Grimbooze’s sycamore
-  when level>=45
-  when onquest 51
-  zone Feralas
-  collect 742 quest 51.1 npc 5881 @56.82,74.86 era
-  tip Pull the tree away from the hippogryphs. If Antilus is on the path, keep west and skip the branch.
-
-step The egg near the sycamore
-  when onquest 51
-  when !has 8564
-  when !turnedin 2741
-  zone Feralas
-  collect 8564 x1 @56.65,75.89 era optional
-  tip Check beside the tree on the way out.
-
-step The northbound trail past the nests
-  when !has 8564
-  when !turnedin 2741
-  when !onquest 51
-  when level<46.12
-  zone Feralas
-  kill 5306 x3 @54.99,71.97 era
-  kill 5304 x5 @55.64,68.29 era
-  tip Check the last nests on the road back. Do not wait for an egg to spawn.
-
-step Apes on the way out of the highlands
-  when onquest 1452
-  when !has 6259 x3
-  when level<46.17
-  zone Feralas
-  kill 5260 x6 @56.30,54.93 era either
-  collect 6259 x3 quest 1452.3 either
-  tip Take the apes on the path west if you still need livers. Do not wait for more spawns.
-
-step The turn down toward the ferry
-  when onquest 1452
-  when !has 6258 x3
-  when level<46.13
-  zone Feralas
-  kill 5272 x5 @51.53,46.64 era either
-  collect 6258 x3 quest 1452.2 either
-  tip Check for bears as you turn toward the ferry. Head straight to the dock after the bend.
-
-step Back toward the ferry
-  label homeward
-  zone Feralas
-  goto 43.13,42.76 "Feathermoon ferry" era
-  keep boarding Retrace the pass by the cave. Stay off the beach until you reach the dock. Take the ferry to the stronghold.
-  note "Retrace the pass by the cave. Stay off the beach until you reach the dock. Take the ferry to the stronghold."
-
-step The hides for Pratt
-  when complete 7733
-  zone Feralas
-  turnin 7733
-
-step The pristine hide for Pratt
-  when onquest 7735
-  zone Feralas
-  turnin 7735
-
-step Angelas before Tanaris
-  when level>=46
-  when !turnedin 3444
-  when !onquest 3444
-  when !turnedin 3445
-  when !onquest 3445
-  zone Feralas
-  accept 3445
-
-step Feathermoon to Gadgetzan
-  zone Feralas
-  goto 30.26,43.32 "Feathermoon flight master" era
-  fly "Gadgetzan"

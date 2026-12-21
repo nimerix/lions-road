@@ -1,116 +1,11 @@
 guide lions-road/alliance/human-solo/fledglings
-title The eastern pylon and the two flocks
+title The eastern pylon and the fledglings
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 3
+version 4
 faction Alliance
 levels 49-51
-zone Blasted Lands
-next lions-road/alliance/human-solo/eldarath
-
-step The return to Ratchet
-  skipto crater when zone "Un'Goro Crater"
-  skipto inn when zone "The Barrens"
-  skipto boat when zone "Stranglethorn Vale"
-  skipto fly when !bound "Ratchet"
-  skipto fly when cooldown item 6948
-  skipto fly when !has 6948
-  zone Blasted Lands
-  vendor nearest
-
-step The hearth from the keep
-  when bound "Ratchet"
-  when has 6948
-  when !cooldown item 6948
-  zone Blasted Lands
-  hearth "Ratchet"
-
-step Nethergarde Keep to Booty Bay
-  label fly
-  when zone "Blasted Lands"
-  zone Blasted Lands
-  goto 65.49,24.43 "Nethergarde Keep flight master" era
-  fly "Booty Bay"
-
-step The east pier at Booty Bay
-  label boat
-  when !zone "The Barrens"
-  zone Stranglethorn Vale
-  goto 25.67,73.08 "Boat to Ratchet" era
-  keep boarding Board the Ratchet boat. Stay aboard until it docks in Kalimdor.
-  note "Board the Ratchet boat. Stay aboard until it docks in Kalimdor."
-  enter "The Barrens"
-  goto 63.80,38.75 "Ratchet wharf" map 1413 era
-
-step Liv on the way to the flight master
-  label inn
-  when level>=49
-  when !turnedin 4502
-  when !onquest 4502
-  zone The Barrens
-  accept 4502
-  tip Hold the ash order for the later climb on Fire Plume Ridge.
-
-step The flight south
-  skipto contact when onquest 95194,95196,95198
-  skipto direct when !onquest 95194,95196,95198
-  zone The Barrens
-  vendor nearest
-
-step Shaw’s assignment in Theramore
-  label contact
-  zone The Barrens
-  goto 63.12,37.11 "Ratchet flight master" era
-  fly "Theramore"
-
-step Sully near the barracks
-  when onquest 95194
-  zone Dustwallow Marsh
-  talk 260146 quest 95194.1 @66.24,45.11 live
-  tip Speak to Sully and follow his directions to the next meeting point.
-
-step Find out where to meet Sully
-  when complete 95194
-  zone Dustwallow Marsh
-  turnin 95194
-  accept 95196
-
-step Meet Sully away from the docks
-  when onquest 95196
-  zone Dustwallow Marsh
-  talk 260271 quest 95196.1 @63.46,42.40 live
-
-step Sully and the disguise
-  when complete 95196
-  zone Dustwallow Marsh
-  turnin 95196
-  accept 95198
-
-step The sentry inside the tower
-  when onquest 95198
-  zone Dustwallow Marsh
-  use 269000 @66.39,49.41 live
-  complete 95198 @66.39,49.41 live
-  tip Use the disguise kit, relieve the guard and stay close enough to hear the conversation. Wait for credit.
-
-step The report for Sully
-  when complete 95198
-  zone Dustwallow Marsh
-  turnin 95198
-  tip Leave the follow-up for a dungeon group.
-
-step Theramore to Marshal’s Refuge
-  when zone "Dustwallow Marsh"
-  zone Dustwallow Marsh
-  goto 67.46,51.20 "Theramore flight master" era
-  fly "Marshal's Refuge"
-
-step From Ratchet to the refuge
-  label direct
-  when !zone "Dustwallow Marsh"
-  when !zone "Un'Goro Crater"
-  zone The Barrens
-  goto 63.12,37.11 "Ratchet flight master" era
-  fly "Marshal's Refuge"
+zone Un'Goro Crater
+next lions-road/alliance/human-solo/outer-crater
 
 step J.D. Collie’s eastern pylon
   label crater
@@ -338,6 +233,13 @@ step Tar beasts on the northern bank
   kill 6517 x2 @47.90,30.09 era either
   collect 11834 x12 anywhere either
   tip Take the last two on your way north to the refuge. Leave any missing tar for the next visit.
+
+step The last bones and scales on the way to camp
+  when onquest 3882,4503
+  zone Un'Goro Crater
+  collect 11114 x8 quest 3882.1 npc 9162 @64.79,35.40 era
+  collect 11830 x8 quest 4503.1 npc 9162 @64.79,35.40 era
+  collect 11831 x8 quest 4503.2 npc 9165 @78.70,39.55 era
 
 step The bones if you have eight
   label back

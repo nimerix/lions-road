@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/jaedenar
 title Jadefire Run and the Timbermaw passage
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 5
+version 6
 faction Alliance
 levels 53-55
 zone Azshara
@@ -652,5 +652,4 @@ step Linken’s sword at Frostfire Hot Springs
   when onquest 3908
   zone Winterspring
   turnin 3908
-  accept 3909
-  tip Take the elixir request before visiting Everlook. Gregan is in Feralas.
+  tip Hand in the sword here. Leave the elixir request behind to skip the flight back to Feralas.

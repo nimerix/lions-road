@@ -1,94 +1,16 @@
 guide lions-road/alliance/human-solo/silver-heart
 title The silver heart and Shadow Hold
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 5
+version 6
 faction Alliance
 levels 53-55
 zone Winterspring
-next lions-road/alliance/human-solo/torwa
+next lions-road/alliance/human-solo/winterspring
 
-step The graveyard detour is optional
-  label elixir
-  when onquest 3912
-  when has 11243
-  zone Winterspring
-  task "Take the elixir route through Gadgetzan" -- Check this only if you accept a deliberate death.
-  tip Drinking the elixir kills you. Skip this step on Hardcore or to stay alive. The route continues in Felwood either way.
-
-step Everlook to Gadgetzan
-  when done elixir
-  when onquest 3912
-  when has 11243
-  zone Winterspring
-  goto 62.33,36.64 "Everlook flight master" era
-  fly "Gadgetzan"
-
-step The graveyard beside Gadgetzan
-  when done elixir
-  when has 11243
-  when onquest 3912
-  zone Tanaris
-  use 11243 @53.81,29.06 era -- Only drink if you accept a deliberate death.
-  tip The elixir kills you. Never use it on Hardcore. Release and stay in ghost form. Run north to Gaeriyan before you resurrect.
-
-step Gaeriyan north of the graveyard
-  when done elixir
-  when onquest 3912
-  zone Tanaris
-  turnin 3912
-  accept 3913
-  tip Speak to him as a ghost. Return to your body and resurrect before using the gravestone.
-
-step The conspicuous grave by your body
-  when onquest 3913
-  zone Tanaris
-  turnin 3913
-  accept 3914
-  tip Examine the grave after returning to life. Take the sword back to Linken.
-
-step Gadgetzan to Marshal’s Refuge
-  when onquest 3914,3941,3942
-  when zone "Tanaris"
-  zone Tanaris
-  goto 50.95,29.33 "Gadgetzan flight master" era
-  fly "Marshal's Refuge"
-
-step The sword for Linken
-  when onquest 3914
-  zone Un'Goro Crater
-  turnin 3914
-  accept 3941
-
-step J.D. Collie in the cave
-  when onquest 3941
-  zone Un'Goro Crater
-  turnin 3941
-  accept 3942
-
-step Leave the graveyard errand here
-  when !done elixir
-  when onquest 3912
-  zone Winterspring
-  abandon 3912
-  tip Leave the elixir route if you skipped the graveyard.
-
-step Everlook to Astranaar without the graveyard
-  when !done elixir
+step Everlook to Astranaar
   when zone "Winterspring"
   zone Winterspring
   goto 62.33,36.64 "Everlook flight master" era
-  fly "Astranaar"
-
-step Gadgetzan to Astranaar without the sword
-  when zone "Tanaris"
-  zone Tanaris
-  goto 50.95,29.33 "Gadgetzan flight master" era
-  fly "Astranaar"
-
-step Marshal’s Refuge to Astranaar
-  when zone "Un'Goro Crater"
-  zone Un'Goro Crater
-  goto 45.30,5.97 "Marshal's Refuge flight master" era
   fly "Astranaar"
 
 step The north road out of Ashenvale
@@ -416,7 +338,6 @@ step The silver heart for Eridan
   when complete 4084
   zone Felwood
   turnin 4084
-  accept 4005
 
 step The Book of Aquor
   when !has 11169
@@ -426,15 +347,16 @@ step The Book of Aquor
   collect 11169 x1 npc 9116
   tip Open Eridan’s Supplies now. Keep the book, heart and claws until you reach the circle in Tanaris.
 
+step Finish in Felwood before the road south
+  zone Felwood
+  when level<54
+  level 54 grind 8960
+  tip Clear lone scavengers on the way out if you still need 54. Head for Astranaar when you level.
+
 step The south road to Astranaar
   when zone "Felwood"
   zone Felwood
   enter "Ashenvale"
   goto 55.85,31.70 "West toward Astranaar" map 1440 era
-  keep safety Leave Felwood by the same road. Return to Astranaar for the southbound flight.
-  note "Leave Felwood by the same road. Return to Astranaar for the southbound flight."
-
-step Before the final trip to Torwa
-  when level<54
-  level 54
-  tip The bait summons a level 56 ravasaur. Leave it in the pouch until 54.
+  keep safety Leave Felwood by the same road. Return to Astranaar for the flight to the village.
+  note "Leave Felwood by the same road. Return to Astranaar for the flight to the village."

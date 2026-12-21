@@ -1,10 +1,10 @@
 guide lions-road/alliance/human-solo/riverglades
-title Powderfuse Port and the western front
+title Powderfuse, the Twilight camp and the watch
 levels 41-43
 zone Tanaris
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 11
+version 12
 next lions-road/alliance/human-solo/badlands
 
 step Stoley at Steamwheedle Port
@@ -51,6 +51,7 @@ step The southern shore
   collect 268345 x6 quest 95121.2 npc 255901 @73.56,61.13 live
 
 # Keep the new shore work ahead of Argo when loading a save at the hide.
+
 step Argo at Powderfuse Port
   turnin 95260
 
@@ -203,6 +204,12 @@ step Trapclaw’s pincer for Fimbo
   zone Riverglades
   turnin 95254
 
+step The Eastsea camp on the way back to the wharf
+  zone Riverglades
+  when level<41.9
+  level 41.9 grind 257901
+  tip Clear the buccaneers closest to the wharf. Stay south of the gun crews.
+
 step The package for Bentcoin
   when level>=43
   when turnedin 95288
@@ -305,14 +312,6 @@ step The bargain for Friz
   when onquest 95294
   zone Riverglades
   turnin 95294
-
-step The delivery for Tanaris
-  when level>=43
-  when turnedin 95294
-  when !turnedin 95296
-  when !onquest 95296
-  zone Riverglades
-  accept 95296
 
 step The delivery for Booty Bay
   when level>=43
@@ -561,6 +560,12 @@ step Sergeant Riftan at the western front
   zone Riverglades
   turnin 94886
 
+step On the way from the mine to the tents
+  zone Riverglades
+  when level<42
+  level 42 grind 260996
+  tip Pull subjugators from the mine entrance. Leave the champions for 42.
+
 step The missing scouts
   when turnedin 94886
   when level>=42
@@ -748,13 +753,6 @@ step Cornelius and the trainees
   accept 95064
   accept 95426
 
-step Cornelius before the training camps
-  when turnedin 94925
-  when !turnedin 94928
-  when !onquest 94928
-  zone Riverglades
-  accept 94928
-
 step Sleebo on the way north
   when complete 96063
   zone Riverglades
@@ -870,13 +868,6 @@ step The pelts for Tessa
   when complete 95913
   zone Riverglades
   turnin 95913
-
-step Tessa's note for Gray
-  when turnedin 95913
-  when !turnedin 95961
-  when !onquest 95961
-  zone Riverglades
-  accept 95961
 
 step Demar and the trainees
   when onquest 95066

@@ -1,39 +1,11 @@
 guide lions-road/alliance/human-solo/gaping-chasm
 title The Gaping Chasm and Thistleshrub Valley
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 6
+version 7
 faction Alliance
 levels 48-49
 zone Tanaris
 next lions-road/alliance/human-solo/ungoro
-
-step The ledger and supplies for Goodsteel
-  when complete 4450
-  zone Tanaris
-  turnin 4450
-
-step Goodsteel’s missing parts
-  when onquest 4450
-  when !complete 4450
-  abandon 4450 -- Skip this step to keep the order. The route leaves the spider shafts here.
-
-step The tragan from the Hinterlands
-  when complete 2641
-  zone Tanaris
-  turnin 2641
-  accept 2661
-
-step The delivery to Marin
-  when onquest 2661
-  zone Tanaris
-  turnin 2661
-  accept 2662
-
-step Marin’s finished elixir
-  when onquest 2662
-  zone Tanaris
-  turnin 2662
-  tip Let Marin finish mixing the potion before talking to him again.
 
 step The parts for Pestlezugg
   when complete 82
@@ -58,14 +30,6 @@ step The rootshapers for Tran’rek
   accept 3362
   tip Take both jobs from Tran’rek. Look for the dew gland on the same circuit.
 
-step Tar for Tran’rek
-  when level>=48
-  when !turnedin 4504
-  when !onquest 4504
-  zone Tanaris
-  accept 4504
-  tip Save this for the tar pits in the crater.
-
 step The gland for Marin
   when level>=48
   when !turnedin 2605
@@ -73,12 +37,6 @@ step The gland for Marin
   zone Tanaris
   accept 2605
   tip Check dew collectors between the rootshapers. Leave if the gland does not drop.
-
-step The stone circle for Marvon
-  when complete 3444
-  zone Tanaris
-  turnin 3444
-  tip Ride south to the pillar. Turn in the stone circle from Ratchet. Leave the temple job.
 
 step The desert distress beacon
   when has 8623
@@ -242,10 +200,11 @@ step The last dew collectors near Tooga
   collect 8428 quest 2605.1 npc 5481 @28.97,67.51 era either
   tip Leave after this pass, even without a gland. Do not wait for respawns.
 
-step If the gland did not drop
+step A gland before leaving the valley
   when onquest 2605
   when !complete 2605
-  abandon 2605 -- Leave this hunt here. Keep the quest only if you plan to return.
+  zone Tanaris
+  collect 8428 quest 2605.1 npc 5481 @28.97,67.51 era
 
 step Tooga if you see him
   when level>=48

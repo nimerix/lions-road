@@ -1,16 +1,11 @@
 guide lions-road/alliance/human-solo/azshara
 title Ravencrest and the island landing pad
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 10
+version 11
 faction Alliance
-levels 53-55
-zone The Barrens
+levels 54-56
+zone Azshara
 next lions-road/alliance/human-solo/jaedenar
-
-step Ratchet to Talrendis Point
-  zone The Barrens
-  goto 63.12,37.11 "Ratchet flight master" era
-  fly "Talrendis Point"
 
 step Commander Truesong’s ward
   when level>=53
@@ -168,8 +163,7 @@ step The four rubbings for Xiggs
   when complete 3449
   zone Azshara
   turnin 3449
-  accept 3461
-  tip Wait for the pilot to land. Keep the report for Ironforge. If he does not arrive, skip this stop.
+  tip Use the flare on the landing pad. If the pilot does not arrive, skip this stop.
 
 step The strand below the bridge
   when level>=53

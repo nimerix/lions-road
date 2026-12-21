@@ -1,11 +1,11 @@
 guide lions-road/alliance/human-solo/lights-hope
-title The road to Light’s Hope
+title Light’s Hope Chapel and Chillwind
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 4
+version 5
 faction Alliance
-levels 57-58
+levels 57-60
 zone Western Plaguelands
-next lions-road/alliance/human-solo/summit
+next lions-road/alliance/human-solo/northpass
 
 step The bridge back to the Eastern Plaguelands
   zone Western Plaguelands
@@ -353,137 +353,3 @@ step Flint’s report if the farm was clear
   zone Western Plaguelands
   turnin 6185
   accept 6186
-
-step The flight to Stormwind for Bolvar
-  when onquest 6186
-  zone Western Plaguelands
-  goto 42.95,84.95 "Chillwind Camp flight master" era
-  fly "Stormwind"
-
-step Bolvar at Stormwind Keep
-  when onquest 6186
-  zone Stormwind City
-  turnin 6186
-  tip Leave the group assignment at the keep.
-
-step The short flight from Stormwind to the Steppes
-  when onquest 84146
-  when level>=58
-  when zone "Stormwind City"
-  zone Stormwind City
-  goto 66.30,62.67 "Stormwind flight master" era
-  fly "Morgan's Vigil"
-
-step Chillwind to the Steppes without Bolvar
-  when onquest 84146
-  when level>=58
-  when zone "Western Plaguelands"
-  zone Western Plaguelands
-  goto 42.95,84.95 "Chillwind Camp flight master" era
-  fly "Morgan's Vigil"
-
-step The fallen tree below the camp
-  when level>=58
-  when onquest 84146
-  zone Burning Steppes
-  goto 56.96,26.93 "Approach the fallen tree from the east. Avoid the elite Firesworn below the slope." era
-
-step The path above the tree
-  when level>=58
-  when onquest 84146
-  zone Burning Steppes
-  kill 228609 x3 @56.86,25.07 era
-  tip Take the path beside the fallen tree. Stay above the elite Firesworn. Pull the smugglers down the path one by one.
-
-step The tents above the ledge
-  when level>=58
-  when onquest 84146
-  zone Burning Steppes
-  kill 228610 x3 @54.66,23.56 era
-  tip Work west along the upper path. The bag is on a table.
-
-step The Red Bag on the table
-  when level>=58
-  when onquest 84146
-  zone Burning Steppes
-  turnin 84146 npc 218236 @53.00,24.40 era
-  accept 84211 object 457056 @53.00,24.22 era
-  tip Leave a free bag slot for the reward. Check the table again for the next order.
-
-step Both parts for Nami
-  when level>=58
-  when !complete 84211
-  when onquest 84211
-  zone Burning Steppes
-  collect 226698 quest 84211.1 @52.83,25.94 era
-  collect 226699 quest 84211.2 @53.12,26.85 era
-  tip Stay at the south edge. Draw a single guard out before opening a container. Smugglers and bootleggers can also drop both parts. Skip the camp if the pack stays together.
-
-step Leave an occupied camp
-  when onquest 84211
-  when !complete 84211
-  abandon 84211 -- Take the bag and leave if the group blocks the supplies.
-
-step Everlook from the poachers’ camp
-  when zone "Burning Steppes"
-  when bound "Everlook"
-  when has 6948
-  when !cooldown item 6948
-  zone Burning Steppes
-  hearth "Everlook"
-
-step The flight to the Ratchet ship from the Steppes
-  when zone "Burning Steppes"
-  zone Burning Steppes
-  goto 84.38,68.30 "Morgan's Vigil flight master" era
-  fly "Booty Bay"
-
-step Everlook from Stormwind
-  when zone "Stormwind City"
-  when bound "Everlook"
-  when has 6948
-  when !cooldown item 6948
-  zone Stormwind City
-  hearth "Everlook"
-
-step Everlook directly from Chillwind
-  when zone "Western Plaguelands"
-  when bound "Everlook"
-  when has 6948
-  when !cooldown item 6948
-  zone Western Plaguelands
-  hearth "Everlook"
-
-step Stormwind to the Ratchet ship
-  when zone "Stormwind City"
-  zone Stormwind City
-  goto 66.30,62.67 "Stormwind flight master" era
-  fly "Booty Bay"
-
-step Chillwind to the Ratchet ship
-  when zone "Western Plaguelands"
-  zone Western Plaguelands
-  goto 42.95,84.95 "Chillwind Camp flight master" era
-  fly "Booty Bay"
-
-step The east pier at Booty Bay
-  when zone "Stranglethorn Vale"
-  when !zone "The Barrens"
-  zone Stranglethorn Vale
-  goto 25.67,73.08 "Boat to Ratchet" era
-  keep boarding Board the Ratchet boat. Stay aboard until it docks in Kalimdor.
-  note "Board the Ratchet boat. Stay aboard until it docks in Kalimdor."
-  enter "The Barrens"
-  goto 63.80,38.75 "Ratchet wharf" map 1413 era
-
-step Ratchet to Everlook if the hearth is cooling
-  when zone "The Barrens"
-  zone The Barrens
-  goto 63.12,37.11 "Ratchet flight master" era
-  fly "Everlook"
-
-step The recovered parts for Nami
-  when complete 84211
-  zone Winterspring
-  turnin 84211
-  tip Leave the book delivery. The next flight goes straight to the foothills.

@@ -1,52 +1,11 @@
 guide lions-road/alliance/human-solo/nethergarde
-title Nethergarde and the northern flats
-levels 48-50
-zone Felwood
+title The reports, Dalaran and Sorrow Hill
+levels 50-52
+zone The Barrens
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 13
-next lions-road/alliance/human-solo/fledglings
-
-step Back to the Eastern Kingdoms
-  skipto arrive when zone "Blasted Lands"
-  skipto bay when zone "Stranglethorn Vale"
-  skipto wharf when zone "The Barrens"
-  skipto south when !bound "Ratchet"
-  skipto south when cooldown item 6948
-  skipto south when !has 6948
-  zone Felwood
-  vendor nearest
-
-step The hearth to Ratchet
-  when bound "Ratchet"
-  when has 6948
-  when !cooldown item 6948
-  zone Felwood
-  hearth "Ratchet"
-
-step The south road if the hearth is down
-  label south
-  when zone "Felwood"
-  zone Felwood
-  enter "Ashenvale"
-  goto 55.85,31.70 "West toward Astranaar" map 1440 era
-  keep safety Leave Felwood by the same road. Return to Astranaar for the flight to Ratchet.
-  note "Leave Felwood by the same road. Return to Astranaar for the flight to Ratchet."
-
-step Astranaar to Ratchet
-  when zone "Ashenvale"
-  zone Ashenvale
-  goto 34.50,48.02 "Astranaar flight master" era
-  fly "Ratchet"
-
-step Liv Rizzlefix by the inn
-  label wharf
-  when level>=49
-  when !turnedin 4502
-  when !onquest 4502
-  zone The Barrens
-  accept 4502
-  tip Keep the errand for the later climb on Fire Plume Ridge.
+version 14
+next lions-road/alliance/human-solo/sorrow-hill
 
 step The ship back to Booty Bay
   zone The Barrens
@@ -56,49 +15,14 @@ step The ship back to Booty Bay
   enter "Stranglethorn Vale"
   goto 25.67,73.08 "Booty Bay landing" map 1434 era
 
-step The order finished in Feralas
-  label bay
-  when complete 1452
+step The bottles at the inn
+  when has 3900 x12
+  when onquest 580
   zone Stranglethorn Vale
-  goto 27.53,77.67 "Booty Bay flight master" era
-  fly "Aerie Peak"
-
-step The last livers for Rhapsody
-  when complete 1452
-  zone The Hinterlands
-  turnin 1452
-  accept 1469
-
-step Aerie Peak to Stormwind
-  when onquest 1469
-  when zone "The Hinterlands"
-  zone The Hinterlands
-  goto 11.11,46.09 "Aerie Peak flight master" era
-  fly "Stormwind"
-
-step The flight out of Booty Bay
-  when !zone "Stormwind City"
-  skipto city when onquest 1469
-  skipto onward when onquest 95194,95196,95198
-  skipto onward when turnedin 95194
-  skipto onward when turnedin 95196
-  skipto onward when turnedin 95198
-  skipto city when level>=48
-  zone Stranglethorn Vale
-  vendor nearest
-
-step Direct from Booty Bay with the assignment
-  label onward
-  when !zone "Stormwind City"
-  skipto bog when onquest 93678
-  skipto bog when turnedin 93678
-  skipto bog when !taxi "Nethergarde Keep"
-  skipto keep when taxi "Nethergarde Keep"
-  zone Stranglethorn Vale
-  vendor nearest
+  turnin 580
+  tip Whiskey Slim is in the inn. Hand in all twelve bottles.
 
 step Booty Bay to Stormwind
-  label city
   when !zone "Stormwind City"
   zone Stranglethorn Vale
   goto 27.53,77.67 "Booty Bay flight master" era
@@ -120,379 +44,326 @@ step Shaw’s contact in Theramore
   accept 95194
   tip Take the errand for Theramore. Stay in the Eastern Kingdoms until the return crossing.
 
-step The road to the keep
-  skipto bog when onquest 93678
-  skipto bog when turnedin 93678
-  skipto keep when taxi "Nethergarde Keep"
-  zone Stormwind City
-  vendor nearest
-
-step Booty Bay to Darkshire
-  label bog
-  when zone "Stranglethorn Vale"
-  zone Stranglethorn Vale
-  goto 27.53,77.67 "Booty Bay flight master" era
-  fly "Darkshire"
-
-step Stormwind to Darkshire
-  when zone "Stormwind City"
+step Stormwind to Ironforge
   zone Stormwind City
   goto 66.30,62.67 "Stormwind flight master" era
-  fly "Darkshire"
+  fly "Ironforge"
 
-step Deadwind Pass
-  zone Duskwood
-  goto 89.88,41.25 "Take the eastern road into Deadwind Pass" era
+step Courier Hammerfall by the gates
+  when level>=50
+  when !turnedin 5092
+  when !onquest 5092
+  when !onquest 5066,5091
+  when !turnedin 5066
+  when !turnedin 5091
+  when !turnedin 5090
+  when !onquest 5090
+  zone Ironforge
+  accept 5090
+  tip Pick up the call to Chillwind before visiting the historian.
 
-step The northern road
-  zone Deadwind Pass
-  goto 58.29,41.44 "Stay on the northern road to the Swamp of Sorrows" era
-  enter "Swamp of Sorrows"
+step The royal historian in Ironforge
+  when level>=50
+  when !turnedin 3701
+  when !onquest 3701
+  when !turnedin 3702
+  when !onquest 3702
+  zone Ironforge
+  accept 3702
 
-step Azore's notes for Magtoor
-  when onquest 93678
-  zone Swamp of Sorrows
-  turnin 93678
+step The story of Thaurissan
+  when onquest 3702
+  zone Ironforge
+  talk 8879 quest 3702.1
+  tip Ask about Thaurissan and follow the conversation through the last page.
 
-step Magtoor at the western camp
-  when level>=45
-  when turnedin 93678
-  when !turnedin 93679
-  when !onquest 93679
-  zone Swamp of Sorrows
-  accept 93679
+step The historian’s account
+  when complete 3702
+  zone Ironforge
+  turnin 3702
 
-step Onku’s vision beside Magtoor
-  when !complete 93679
-  when onquest 93679
-  zone Swamp of Sorrows
-  complete 93679 @24.69,31.48 era
-  tip Speak to Magtoor and stay for the vision. Do not attack the exiles.
+step The relic order if you have heard the story
+  when turnedin 3702
+  when level>=50
+  when !turnedin 3701
+  when !onquest 3701
+  zone Ironforge
+  accept 3701
 
-step The vision for Magtoor
-  when complete 93679
-  zone Swamp of Sorrows
-  turnin 93679
-  accept 93684
-  tip Hold the note for a later visit to Kum’isha. The southern road to him has helboars up to level 53.
+step The sample kit from Laris
+  when level>=50
+  when !turnedin 4513
+  when !onquest 4513
+  when !turnedin 4512
+  when !onquest 4512
+  zone Ironforge
+  accept 4512
+  tip Take the containers while you are in the city. In Felwood each filled jar comes from using the right empty jar on a corpse. You need six of each.
 
-step The south road
-  when level>=40
-  zone Swamp of Sorrows
-  keep safety Stay on the road until you reach the pass above the bloodmages.
-  note "Stay on the road until you reach the pass above the bloodmages."
-  goto 33.83,66.07 "Road to the Blasted Lands" era
-  enter "Blasted Lands"
-  goto 52.03,5.60 "South road to Nethergarde" map 1419 era
+step Ironforge to Chillwind Camp
+  when taxi "Chillwind Camp"
+  zone Ironforge
+  goto 55.89,47.87 "Ironforge flight master" era
+  fly "Chillwind Camp"
 
-step Drazial beside the road from the swamp
-  when level>=49
-  when level<49.62
-  when !turnedin 2585
-  when !onquest 2585
-  zone Blasted Lands
-  accept 2585
-  tip Take The Decisive Striker before riding east. You need one lung below the keep, then two gizzards and three pincers on the way back here.
+step Southshore for the mountain pass
+  when !taxi "Chillwind Camp"
+  zone Ironforge
+  goto 55.89,47.87 "Ironforge flight master" era
+  fly "Southshore"
 
-step Nethergarde Keep
-  when level>=40
-  zone Blasted Lands
-  getfp "Nethergarde Keep"
-  tip Stay on the road. Avoid the beasts on both sides.
+step The orphan matron in Dalaran
+  when !turnedin 96797
+  when !onquest 96797
+  when !onquest 96798
+  when !turnedin 96798
+  zone Alterac Mountains
+  goto 23.50,86.00 "Lake shore path from Southshore up to Dalaran" era r 30
+  enter "Alterac Mountains"
+  accept 96797
+  tip Take Aria’s message for the keep. Save the rescue for level 52.
 
-step The direct flight from Booty Bay
-  label keep
-  when taxi "Nethergarde Keep"
-  when zone "Stranglethorn Vale"
-  zone Stranglethorn Vale
-  goto 27.53,77.67 "Booty Bay flight master" era
-  fly "Nethergarde Keep"
+step Arille’s request while you are in Dalaran
+  when zone "Alterac Mountains"
+  when level>=44
+  when !turnedin 96609
+  when !onquest 96609
+  zone Alterac Mountains
+  accept 96609
+  tip Save the order for the trip to the Thalassian camp in Azshara. Loot the bottles while opening crates for Kim’jael.
 
-step The flight from Stormwind
-  when taxi "Nethergarde Keep"
-  when zone "Stormwind City"
-  zone Stormwind City
-  goto 66.30,62.67 "Stormwind flight master" era
-  fly "Nethergarde Keep"
+step The road from Dalaran to Southshore
+  when zone "Alterac Mountains"
+  zone Alterac Mountains
+  goto 23.50,86.00 "Lake shore road to Southshore" era r 30
+  enter "Hillsbrad Foothills"
 
-step Lieutenant Connar in the keep
-  label arrive
-  when onquest 96797
-  zone Blasted Lands
-  turnin 96797
-  tip Stay out of the caves. The rescue goes through level 53 enemies and is saved for the return trip.
+step The pass above Southshore
+  when !taxi "Chillwind Camp"
+  zone Alterac Mountains
+  goto 80.66,36.42 "Pass to Chillwind Camp"
 
-step The quartermaster in the keep
-  when level>=48
-  when !turnedin 87295
-  when !onquest 87295
-  zone Blasted Lands
-  accept 87295
-  tip Take the scales only from ordinary redstone basilisks on this trip. Leave the crystalhides and the rest of the scales until later.
+step The road to Chillwind
+  when !taxi "Chillwind Camp"
+  zone Western Plaguelands
+  enter "Western Plaguelands"
 
-step The first birds below the keep
-  when level<50.25
-  zone Blasted Lands
-  kill 5982 x4 @60.40,27.00 era
-  tip Stay below the keep. Avoid Grunter and the cave to the east. Save the gizzards for the bloodmages.
+step The gryphon at the south end of camp
+  when !taxi "Chillwind Camp"
+  zone Western Plaguelands
+  getfp "Chillwind Camp"
 
-step The first scales near the road
-  when level<50.25
-  when onquest 87295
-  when !has 280181 x10
-  zone Blasted Lands
-  kill 5990 x3 @61.82,26.17 era either
-  collect 280181 x10 anywhere either
-  tip Check the redstone basilisks. Watch the sky for Spiteflayer. Keep any basilisk brains.
+step The call to arms for Commander Valorfist
+  when onquest 5090
+  zone Western Plaguelands
+  turnin 5090
 
-step A lung for Drazial below the keep
-  when onquest 2585
-  when !has 8392
-  zone Blasted Lands
-  collect 8392 quest 2585.3 npc 5992 @58.25,27.28 era
-  tip Stop at one lung. Check the Ashmane Boars either side of the road. Avoid Grunter and the higher level helboars.
+step The Stormwind letter if you took it
+  when onquest 5066
+  zone Western Plaguelands
+  turnin 5066
 
-step The boars along the road
-  when level<50.25
-  when !onquest 2585
-  when !has 8392 x3
-  zone Blasted Lands
-  kill 5992 x3 @58.25,27.28 era
-  tip Loot lungs on the way northwest. Avoid Grunter and the larger helboars.
+step The Darnassus letter if you took it
+  when onquest 5091
+  zone Western Plaguelands
+  turnin 5091
 
-step The road west of the keep
-  when level<50.25
-  zone Blasted Lands
-  kill 5984 @56.04,17.57 era
-  tip Check the hyenas for jowls on the way to the two bloodmages. Keep north of the scorpids.
+step Argent Officer Pureheart before the graveyard
+  when level>=50
+  when !turnedin 5401
+  when !onquest 5401
+  zone Western Plaguelands
+  accept 5401
+  tip If you can get the commission, equip it before the graveyard. Save the scourgestones you find.
 
-step The ridge above the bloodmages
-  when level<50.25
-  zone Blasted Lands
-  kill 5982 x3 @50.00,18.60 era
-  kill 5984 x3 @48.30,17.84 era
-  tip Keep the jowls and gizzards. If you took The Decisive Striker, save two gizzards for Drazial. Leave the scorpids for 49.
+step The Argent Dawn Commission
+  when onquest 5401
+  zone Western Plaguelands
+  turnin 5401
 
-step The birds on the path back to Lynnore
-  when level<49.5
-  when !turnedin 2603
-  when !has 8396 x10
-  zone Blasted Lands
-  kill 5982 x3 @50.20,17.80 era -- Stop at 10 gizzards.
-  tip Pull the birds back up the slope. Leave the stingers alone.
+step The road east to Sorrow Hill
+  when level>=50
+  when !turnedin 5092
+  when !onquest 5092
+  zone Western Plaguelands
+  accept 5092
+  tip Both targets are in the graveyard east of camp. Avoid the road north to Andorhal.
 
-step Check the first orders by the ridge
-  when level<49
-  when has 8391 x2
-  when has 8396 x10
-  when !turnedin 2603
-  zone Blasted Lands
-  collect 8391 x2 anywhere
-  collect 8396 x10 anywhere
+step The western verge of the cemetery
+  when level<51.56
+  when onquest 5092
+  zone Western Plaguelands
+  kill 1783 x10 quest 5092.1 upto 4 @47.30,80.50 era
+  tip Take the flayers on the way in. Do not pass through the center of the graves.
 
-step Lynnore if you have ten gizzards
-  when level<49
-  when has 8396 x10
-  when has 8391 x2
-  when !turnedin 2603
-  when !onquest 2603
-  zone Blasted Lands
-  accept 2603
+step The western gravestones
+  when level>=50
+  when !complete 5092
+  when onquest 5092
+  zone Western Plaguelands
+  kill 1783 x10 quest 5092.1 upto 5 @48.15,78.60 era
+  kill 1791 x10 quest 5092.2 upto 5 @49.89,78.04 era
+  tip Take the loose skeletons from the outer graves. Pull the ghouls back into cleared ground.
 
-step The first bundle for Lynnore
-  when level<49
-  when onquest 2603
-  when has 8396 x10
-  when has 8391 x2
-  zone Blasted Lands
-  turnin 2603
+step The turn past the first crypt
+  when level<51.61
+  when onquest 5092
+  zone Western Plaguelands
+  kill 1791 x10 quest 5092.2 upto 8 @49.61,82.77 era
+  tip Bring the ghouls back toward the western fence. Watch the path behind the crypt.
 
-step Before the scorpids
-  when level<49
-  level 49
-  tip The stingers reach 51. Finish the message for Connar and the first stretch above the flats.
+step The southern graves
+  when level>=50
+  when !complete 5092
+  when onquest 5092
+  zone Western Plaguelands
+  kill 1783 x10 quest 5092.1 @50.77,80.55 era
+  kill 1791 x10 quest 5092.2 @50.36,80.05 era
+  tip Sweep south along the stones. Stay west of the casters on the hill and turn back when both counts are full.
 
-step Jowls from the first hyenas
-  when has 8391
-  zone Blasted Lands
-  along until parts
-  collect 8391 x5 anywhere
+step The foot of the hill on the way back
+  when level<51.65
+  when complete 5092
+  zone Western Plaguelands
+  kill 1791 x5 @48.70,80.40 era
+  tip Turn west toward camp. Pull the ghouls away from the tents.
 
-step Lungs from the first boars
-  when has 8392
-  along until parts
-  collect 8392 x3 anywhere
+step The southern path back to camp
+  when level<51.65
+  when complete 5092
+  zone Western Plaguelands
+  kill 1783 x5 @48.12,82.81 era
+  tip Use the southern track. Stay well away from the road north.
 
-step Gizzards from the first slayers
-  when has 8396
-  along until parts
-  collect 8396 x12 anywhere
+step The cleared road for Valorfist
+  when complete 5092
+  zone Western Plaguelands
+  turnin 5092
+  accept 5215
 
-step Black slayers for Drazial below the camp
-  when onquest 2585
-  when level>=49
-  when !has 8396 x2
-  zone Blasted Lands
-  kill 5982 x5 @50.00,18.60 era either
-  collect 8396 x2 anywhere either
-  tip Stop at two gizzards. Save any extras for Lynnore on the return trip.
+step MacDonnell’s first bottle
+  when onquest 5215
+  zone Western Plaguelands
+  turnin 5215
+  tip The first cauldron is surrounded by level 54 ghouls. Leave the bottle for your return to camp.
 
-step Black slayers below the camp
-  when level>=49
-  when !onquest 2585
-  when !has 8396 x12
-  zone Blasted Lands
-  kill 5982 x5 @50.00,18.60 era -- Stop at 12 gizzards.
-  tip Keep up to five jowls, three lungs, four pincers and twelve gizzards. Take one pass. Hand in full sets at the ridge before heading back to the keep.
+step The first minion stones for Pureheart
+  when turnedin 5401
+  when has 12840 x20
+  when !turnedin 5402
+  when !onquest 5402
+  zone Western Plaguelands
+  accept 5402
+  tip Hand in one full stack from the road. Keep the commission equipped for the next stop.
 
-step Two gizzards for the striker order
-  when onquest 2585
-  when !has 8396 x2
-  zone Blasted Lands
-  collect 8396 x2 quest 2585.2 npc 5982 @50.00,18.60 era
-  tip Finish the pair from the black slayers before moving west. Leave the larger order for another visit.
+step Hand in the first minion stones for Pureheart
+  when onquest 5402
+  when has 12840 x20
+  zone Western Plaguelands
+  collect 12840 x20 anywhere
+  turnin 5402
 
-step The northern hyenas
-  skipto parts when complete 2585
-  when level>=49
-  when !has 8391 x5
-  zone Blasted Lands
-  kill 5984 x5 @48.30,17.84 era -- Stop at 5 jowls.
-  tip Work west along the outside of the packs. Give Deatheye room if he is up.
+step The first invader stones for Pureheart
+  when turnedin 5401
+  when has 12841 x10
+  when !turnedin 5403
+  when !onquest 5403
+  zone Western Plaguelands
+  accept 5403
+  tip Hand in one full stack from the road. Keep the commission equipped for the next stop.
 
-step Stingers for Drazial on the north ridge
-  when onquest 2585
-  when level>=49
-  when !has 8393 x3
-  zone Blasted Lands
-  kill 5988 x6 @47.20,18.60 era either
-  collect 8393 x3 anywhere either
-  tip Pull one stinger at a time. Stop at three pincers. Stay away from Clack the Reaver.
+step Hand in the first invader stones for Pureheart
+  when onquest 5403
+  when has 12841 x10
+  zone Western Plaguelands
+  collect 12841 x10 anywhere
+  turnin 5403
 
-step The scorpids below the ridge
-  when level>=49
-  when !onquest 2585
-  when !has 8393 x4
-  zone Blasted Lands
-  kill 5988 x6 @47.20,18.60 era -- Stop at 4 pincers.
-  tip Pick off stingers one at a time. Stop at four pincers. Leave Clack the Reaver alone.
+step The western road to the farmhouse
+  when level>=50
+  when level<53.7
+  when !turnedin 5021
+  zone Western Plaguelands
+  kill 1783 x5 @37.28,59.38 era
+  tip Stay on the western approach to Felstone. Avoid Andorhal. Leave the cauldron for your trip back.
 
-step Three pincers for the striker order
-  when onquest 2585
-  when !has 8393 x3
-  zone Blasted Lands
-  collect 8393 x3 quest 2585.1 npc 5988 @47.20,18.60 era
-  tip Follow the ridge east to Drazial. Loot any missing pincers from lone stingers on the way. If the ridge is crowded, skip ahead and finish on your return.
+step The bend before the farm
+  when level>=50
+  when level<53.7
+  when !turnedin 5021
+  zone Western Plaguelands
+  kill 1791 x4 @37.08,57.55 era
+  tip Approach from the west. Check for the Fallen Hero before entering the field.
 
-step Pincers from the first stingers
-  when has 8393
-  along until parts
-  collect 8393 x4 anywhere
+step The western fence line
+  when level>=50
+  when level<53.7
+  when !turnedin 5021
+  zone Western Plaguelands
+  kill 1784 x4 @35.74,56.20 era
+  tip Move north along the outside of the field, clear of the cauldron. Pull casters behind the fence.
 
-step Hyenas along the western edge
-  skipto parts when complete 2585
-  when level>=49
-  when has 8391 x2
-  when !has 8391 x5
-  zone Blasted Lands
-  kill 5984 x3 @47.77,23.53 era either
-  collect 8391 x5 anywhere either
-  tip Stay north of the larger hyenas. Head back east after this group.
+step The lane by the Felstone cottage
+  when level>=50
+  when level<53.97
+  when !turnedin 5021
+  zone Western Plaguelands
+  kill 1791 x4 @37.78,53.96 era
+  tip Work north along the outside of the farm. The house is on the far side of the lane.
 
-step The eastern turn on the flats
-  when level>=49
-  when has 8393 x2
-  when !has 8393 x4
-  zone Blasted Lands
-  kill 5988 x3 @47.80,23.40 era either
-  collect 8393 x4 anywhere either
-  tip Sweep back toward the road and leave the scorpids as soon as the four pincers are in your bags.
+step The door to the farmhouse
+  when level>=50
+  when level<53.97
+  when !turnedin 5021
+  zone Western Plaguelands
+  kill 1784 x4 @37.99,54.17 era
+  tip Keep clear of the center of the field. Use the doorway to bring casters around the corner.
 
-step The birds above the western road
-  when level>=49
-  when has 8396 x2
-  when !has 8396 x12
-  zone Blasted Lands
-  kill 5982 x3 @50.60,18.20 era either
-  collect 8396 x12 anywhere either
-  tip Follow the ridge east to the bloodmages. Loot birds on the way and leave any missing drops for your next visit.
+step Janice inside the farmhouse
+  when level>=50
+  when !turnedin 5022
+  when !onquest 5022
+  when !turnedin 5021
+  when !onquest 5021
+  zone Western Plaguelands
+  accept 5021
+  tip Go upstairs to speak to Janice. The package she needs is in the barn next door.
 
-step Pincers for Drazial
-  label parts
-  when has 8393 x3
-  when has 8396 x2
-  when has 8392
-  when !turnedin 2585
-  when !onquest 2585
-  zone Blasted Lands
-  accept 2585
-  tip Hand in only the supplies you have. Save any leftovers for the return to Nethergarde.
+step The yard between house and barn
+  when level>=50
+  when level<53.97
+  when onquest 5021
+  zone Western Plaguelands
+  kill 1783 x5 @38.88,54.93 era
+  tip Cross to the barn after the patrol moves away. Pull the stragglers one at a time.
 
-step Drazial’s striker ingredients
-  when onquest 2585
-  when has 8393 x3
-  when has 8396 x2
-  when has 8392
-  zone Blasted Lands
-  turnin 2585
+step The package at the barn
+  when onquest 5021
+  zone Western Plaguelands
+  turnin 5021
+  accept 5022
+  tip Use the parcel again for the Stormwind delivery. You can deliver it before the flight to Nethergarde.
 
-step Jowls and lungs for Drazial
-  when has 8391 x3
-  when has 8392 x2
-  when has 8393
-  when !turnedin 2581
-  when !onquest 2581
-  zone Blasted Lands
-  accept 2581
+step The lower yard beyond the barn
+  when level>=50
+  when level<53.7
+  when onquest 5022
+  zone Western Plaguelands
+  kill 1783 x5 @38.35,54.13 era
+  tip Head back around the barn. Follow your cleared path and watch for patrols.
 
-step The first jowl order
-  when onquest 2581
-  when has 8391 x3
-  when has 8392 x2
-  when has 8393
-  zone Blasted Lands
-  turnin 2581
+step The road back from the house
+  when level>=50
+  when level<53.7
+  when onquest 5022
+  zone Western Plaguelands
+  kill 1784 x4 @37.36,56.33 era
+  tip Stay on the western road toward camp. Draw casters to cover.
 
-step Gizzards for Lynnore
-  when has 8396 x10
-  when has 8391 x2
-  when !turnedin 2603
-  when !onquest 2603
-  zone Blasted Lands
-  accept 2603
-
-step The gizzards and two jowls
-  when onquest 2603
-  when has 8396 x10
-  when has 8391 x2
-  zone Blasted Lands
-  turnin 2603
-
-step Ashmane boars below the keep
-  when level>=49
-  when has 8392
-  when !has 8392 x3
-  zone Blasted Lands
-  kill 5992 x3 @58.25,27.28 era either
-  collect 8392 x3 anywhere either
-  tip Head east to the keep. Loot Ashmane Boars on the way for your next visit. Avoid Grunter, the red helboars and the caves.
-
-step Redstone basilisks near the road
-  when level>=49
-  when onquest 87295
-  when !has 280181 x10
-  zone Blasted Lands
-  kill 5990 x3 @61.82,26.17 era either
-  collect 280181 x10 anywhere either
-  tip Avoid Spiteflayer. Loot scales and save brains. Do not go south for more. The crystalhides are harder than the basilisks.
-
-step The scales if you have ten
-  when complete 87295
-  when has 280181 x10
-  zone Blasted Lands
-  turnin 87295
-
-step Unfinished ingredients for Rhapsody
-  when onquest 1452
-  when !complete 1452
-  abandon 1452 -- Leave the incomplete order here. The last visit to Aerie Peak is behind you.
+step The path back to the bridge
+  when level>=50
+  when level<53.7
+  when onquest 5022
+  zone Western Plaguelands
+  kill 1783 x5 @37.65,58.05 era
+  tip Leave the field by the southwest road. Follow the river back to camp.

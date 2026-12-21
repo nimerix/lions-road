@@ -1,158 +1,11 @@
 guide lions-road/alliance/human-solo/searing-gorge
-title The Badlands and Thorium Point
+title Thorium Point and the eastern dig
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 9
+version 10
 faction Alliance
-levels 44-46
+levels 46-47
 zone The Hinterlands
-next lions-road/alliance/human-solo/talrendis
-
-step The high road before Thorium Point
-  skipto gorge when level<45
-  skipto gorge when level>=45.4
-  skipto gorge when turnedin 86616
-  skipto gorge when zone "Searing Gorge"
-  skipto gorge when !taxi "Aerie Peak"
-  zone The Hinterlands
-  vendor nearest
-
-step Stormwind to Aerie Peak
-  when zone "Stormwind City"
-  zone Stormwind City
-  goto 66.30,62.67 "Stormwind flight master" era
-  fly "Aerie Peak"
-
-step Sentinel Hill to Aerie Peak
-  when zone "Westfall"
-  zone Westfall
-  goto 56.57,52.67 "Sentinel Hill flight master" era
-  fly "Aerie Peak"
-
-step Farholde Keep to Aerie Peak
-  when zone "Riverglades"
-  zone Riverglades
-  goto 60.59,81.57 "Farholde Keep flight master" live
-  fly "Aerie Peak"
-
-step Thelsamar to Aerie Peak
-  when zone "Loch Modan"
-  zone Loch Modan
-  goto 33.94,50.79 "Thelsamar flight master" era
-  fly "Aerie Peak"
-
-step Maret at the edge of Aerie Peak
-  when level>=45
-  when !turnedin 86616
-  when !onquest 86616
-  zone The Hinterlands
-  accept 86616
-  tip Only take the low camps at the foot of the altar. Keep any spare necklaces for Fraggar.
-
-step Feathers along the north road
-  when onquest 3661
-  when !complete 3661
-  zone The Hinterlands
-  along until maret
-  collect 10819 x15 quest 3661.1 @25.90,53.72 era
-
-step The north trail to the lower camps
-  when onquest 86616
-  when !complete 86616
-  when !onquest 3661
-  when level<45.4
-  zone The Hinterlands
-  kill 2928 x6 @39.09,52.64 era
-  kill 2925 x5 @40.95,55.09 era
-  tip Approach from the north through the wood. Follow the road around the wolves and turn south toward the first tents.
-
-step The road beyond the bunker
-  when onquest 86616
-  when onquest 3661
-  when level<45.45
-  zone The Hinterlands
-  kill 2928 x7 @39.09,52.64 era
-  kill 2925 x4 @40.95,55.09 era
-  tip Look for feathers east of the lodge. Head south as the road turns up the slope.
-
-step Totems around the lower huts
-  when onquest 86616
-  zone The Hinterlands
-  along until last
-  collect 279225 x12 quest 86616.1 @46.74,66.30 era
-
-step Wolf pups on the northern approach
-  when onquest 86616
-  when !complete 86616
-  when level<45.46
-  zone The Hinterlands
-  kill 2680 x4 @44.65,65.40 era either
-  collect 279225 x12 quest 86616.1 either
-  tip Take the wolves on the way to the huts. Stay off the southern steps.
-
-step The west approach to the Vilebranch
-  when onquest 86616
-  when !complete 86616
-  when level<45.54
-  zone The Hinterlands
-  kill 2639 x4 @43.35,65.38 era
-  kill 4466 x4 @45.29,62.74 era
-  tip Start on the ground west of the steps. Loot the wooden totems as you work east around the outside.
-
-step At the foot of the altar
-  when onquest 86616
-  when !complete 86616
-  when level<45.56
-  zone The Hinterlands
-  kill 4467 x7 @45.34,66.67 era either
-  collect 279225 x12 quest 86616.1 either
-  tip Pull the soothsayers from the north side. Loot them and check the huts. Do not climb the stairs.
-
-step The last totems by the lower huts
-  label last
-  when !complete 86616
-  when onquest 86616
-  zone The Hinterlands
-  collect 279225 x12 quest 86616.1 @47.59,65.41 era
-  tip Avoid the altar and the path south to Jintha’Alor. End at the eastern huts. Keep missing totems for the next visit.
-
-step The track north of the altar
-  when onquest 86616
-  when !has 9259 x5
-  when level<45.59
-  zone The Hinterlands
-  kill 4466 x5 @49.45,65.46 era either
-  collect 9259 x5 anywhere either
-  tip Take the scalpers on the way out. Use any five spare necklaces at the lodge.
-
-step Feathers in the eastern woods
-  when onquest 3661
-  when !complete 3661
-  when level<45.59
-  zone The Hinterlands
-  kill 2929 x7 @51.40,58.40 era either
-  collect 10819 x15 quest 3661.1 either
-  tip Sweep the grass between the owlbeasts once. Follow the road west and leave the next ridge alone.
-
-step Maret after the lower camps
-  label maret
-  when complete 86616
-  zone The Hinterlands
-  turnin 86616
-
-step Spare necklaces in the lodge
-  when turnedin 2880
-  when has 9259 x5
-  when !turnedin 2881
-  when !onquest 2881
-  zone The Hinterlands
-  accept 2881
-
-step Spare necklaces in the lodge from your bags
-  when has 9259 x5
-  when onquest 2881
-  zone The Hinterlands
-  collect 9259 x5 anywhere
-  turnin 2881
+next lions-road/alliance/human-solo/thorium-point
 
 step The route past the excavation
   label gorge
@@ -363,11 +216,6 @@ step Hearts and oil for Windblade
   zone Searing Gorge
   accept 3442
 
-step Before the high ridge
-  when level<45
-  level 45
-  tip Return the grain in Westfall and the cage report at Aerie Peak before fighting on the ridge.
-
 step The trail east from Windblade
   when onquest 3442
   when !complete 3442
@@ -469,29 +317,6 @@ step The silk and the dig for Grimesilt
   zone Searing Gorge
   turnin 4449
 
-step The ledger next to Grimesilt
-  when turnedin 4449
-  when !turnedin 4450
-  when !onquest 4450
-  zone Searing Gorge
-  accept 4450
-  tip Take the ledger from beside the outhouse before you leave. The other pieces are in the gorge, the marsh and the swamp.
-
-step Goodsteel’s ledger
-  when !has 11727
-  when onquest 4450
-  zone Searing Gorge
-  collect 11727 quest 4450.1 @65.50,62.19 era
-
-step The spider trail north of the outhouse
-  when onquest 4450
-  when !has 11725 x20
-  when level<47.1
-  zone Searing Gorge
-  kill 5856 x5 @63.53,50.79 era either
-  collect 11725 x20 quest 4450.2 npc 5856 @63.53,50.79 era either
-  tip Collect shafts from glassweb spiders on the westward trail. Save the rest for the next trip.
-
 step The flame for Windblade
   label flame
   when complete 3442
@@ -505,62 +330,3 @@ step Daggers on the next descent
   zone Searing Gorge
   accept 3443
   tip Keep the request for the later trip through the Cauldron.
-
-step Thorium Point to Ironforge
-  zone Searing Gorge
-  goto 37.89,30.43 "Thorium Point flight master" era
-  fly "Ironforge"
-
-step Karnik in the Hall of Explorers
-  when level>=45
-  when !turnedin 3449
-  when !onquest 3449
-  when !turnedin 3448
-  when !onquest 3448
-  zone Ironforge
-  accept 3448
-
-step Tymor in the Mystic Ward
-  when onquest 3448
-  zone Ironforge
-  turnin 3448
-
-step The Azshara rubbings for Tymor
-  when turnedin 3448
-  when !turnedin 3449
-  when !onquest 3449
-  zone Ironforge
-  accept 3449
-
-step The flare gun request
-  when turnedin 3448
-  when !turnedin 3451
-  when !onquest 3451
-  when !turnedin 3450
-  when !onquest 3450
-  zone Ironforge
-  accept 3450
-
-step Xiggs in the Military Ward
-  when onquest 3450
-  zone Ironforge
-  turnin 3450
-  accept 3451
-
-step The signal for Xiggs
-  when onquest 3451
-  zone Ironforge
-  turnin 3451
-
-step The flare gun before leaving Ironforge
-  when turnedin 3451
-  when onquest 3449
-  when !has 10444
-  zone Ironforge
-  collect 10444 x1 npc 8517 -- Ask Xiggs for the flare gun.
-  tip Save the gun and rubbings for the eastern cliffs in Azshara.
-
-step Before the trip to Kalimdor
-  zone Ironforge
-  vendor nearest
-  train class optional

@@ -4,7 +4,7 @@ levels 58-60
 zone Eastern Plaguelands
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 9
+version 10
 
 step The river path south of Tirion
   when level<60
@@ -83,6 +83,18 @@ step Tirion's cottage
   turnin 5781
   accept 5845
 
+step The lake at Northdale
+  when onquest 5845
+  zone Eastern Plaguelands
+  collect 14625 quest 5845.1 -- The symbol lies in the lake.
+  tip The undead around the lake are regular level 57-59 enemies.
+
+step Tirion's cottage
+  when onquest 5845
+  zone Eastern Plaguelands
+  turnin 5845 npc 1855 @5.16,35.57 live
+  accept 5846 npc 1855 @5.16,35.57 live
+
 step The cemetery wall on the way out
   when level<59.79
   when onquest 5903
@@ -93,9 +105,21 @@ step The cemetery wall on the way out
   tip Leave along the edge of the cemetery. Head northwest outside the farm to reach the river crossing.
 
 step The bridge back to the western farms
-  when onquest 5903
   zone Western Plaguelands
   goto 69.67,50.24 "Western bridgehead" era
+
+step Artist Renfray on Caer Darrow
+  when onquest 5846
+  zone Western Plaguelands
+  goto 69.67,50.24 "Western bridgehead"
+  turnin 5846
+  tip Renfray is in a building on the western side of the island, outside the Scholomance.
+
+step The visions around Gahrron’s Withering
+  zone Western Plaguelands
+  when level<59.75
+  level 59.75 grind 4472
+  tip Clear single visions while passing the farm. Save the last quarter of the level for the orders at Chillwind and the mill.
 
 step The first stretch west of the river
   when level<60
@@ -291,91 +315,53 @@ step Nathaniel at Chillwind Camp
   zone Western Plaguelands
   turnin 6389
 
-step Chillwind to Light’s Hope for Alen
-  when onquest 6021
+step The last few pulls at Sorrow Hill
   zone Western Plaguelands
-  goto 42.95,84.95 "Chillwind Camp flight master" era
-  fly "Light's Hope Chapel"
+  when level>=59.98
+  when level<60
+  level 60 grind 1789
+  tip With less than two percent left, finish here. Skip the flight to the keep.
 
-step Zaeldarr’s head for Alen
-  when complete 6021
-  zone Eastern Plaguelands
-  turnin 6021
-
-step The last minion stones for the Duke
-  when turnedin 5401
-  when has 12840 x20
-  when !turnedin 5510
-  when !onquest 5510
-  zone Eastern Plaguelands
-  accept 5510
-  tip Hand in one full stack from the road. Keep the commission equipped for the next stop.
-
-step Hand in the last minion stones for the Duke
-  when onquest 5510
-  when has 12840 x20
-  zone Eastern Plaguelands
-  collect 12840 x20 anywhere
-  turnin 5510
-
-step The last invader stones for the Duke
-  when turnedin 5401
-  when has 12841 x10
-  when !turnedin 5509
-  when !onquest 5509
-  zone Eastern Plaguelands
-  accept 5509
-  tip Hand in one full stack from the road. Keep the commission equipped for the next stop.
-
-step Hand in the last invader stones for the Duke
-  when onquest 5509
-  when has 12841 x10
-  zone Eastern Plaguelands
-  collect 12841 x10 anywhere
-  turnin 5509
-
-step The lake at Northdale
-  when onquest 5845
-  zone Eastern Plaguelands
-  collect 14625 quest 5845.1 -- The symbol lies in the lake.
-  tip The undead around the lake are regular level 57-59 enemies.
-
-step Tirion's cottage
-  when onquest 5845
-  zone Eastern Plaguelands
-  turnin 5845 npc 1855 @5.16,35.57 live
-  accept 5846 npc 1855 @5.16,35.57 live
-
-step Artist Renfray on Caer Darrow
-  when onquest 5846
+step Both reports for Stormwind
   zone Western Plaguelands
-  goto 69.67,50.24 "Western bridgehead"
-  turnin 5846
-  tip Renfray is in a building on the western side of the island, outside the Scholomance.
-
-step Chillwind to Stormwind after visiting Renfray
-  when turnedin 5846
+  when onquest 6186
   when onquest 97987
+  when level<59.941
+  level 59.941 grind 1789
+  tip Pull acolytes by the outer wall. The two reports together cover the last stretch.
+
+step Bolvar’s report alone
   zone Western Plaguelands
-  goto 42.95,84.95 "Chillwind Camp flight master" era
-  fly "Stormwind"
-
-step Light’s Hope to Stormwind
-  when !turnedin 5846
-  when onquest 97987
-  zone Eastern Plaguelands
-  goto 81.52,59.23 "Light's Hope Chapel flight master" era
-  fly "Stormwind"
-
-step The eastern flight for Bolvar alone
   when onquest 6186
   when !onquest 97987
-  when zone "Eastern Plaguelands"
-  zone Eastern Plaguelands
-  goto 81.52,59.23 "Light's Hope Chapel flight master" era
+  when level<59.969
+  level 59.969 grind 1789
+  tip Leave the outer wall once the report for Bolvar will finish the level.
+
+step Saera’s report alone
+  zone Western Plaguelands
+  when onquest 97987
+  when !onquest 6186
+  when level<59.972
+  level 59.972 grind 1789
+  tip Leave the outer wall once Saera’s report will finish the level.
+
+step The last kills without a report
+  zone Western Plaguelands
+  when !onquest 6186,97987
+  when level<60
+  level 60 grind 1789
+  tip Use single acolytes on the south side of Sorrow Hill. Stop as soon as you hit 60.
+
+step Chillwind to Stormwind with Saera’s report
+  when level<60
+  when onquest 97987
+  zone Western Plaguelands
+  goto 42.95,84.95 "Chillwind Camp flight master" era
   fly "Stormwind"
 
 step The western flight for Bolvar alone
+  when level<60
   when onquest 6186
   when !onquest 97987
   when zone "Western Plaguelands"
@@ -384,12 +370,14 @@ step The western flight for Bolvar alone
   fly "Stormwind"
 
 step The report from Flint for Bolvar
+  when level<60
   when onquest 6186
   zone Stormwind City
   turnin 6186
   tip Stop after handing in the report. Leave Nathanos alone.
 
 step The report for Saera Wirraway
+  when level<60
   when onquest 97987
   zone Stormwind City
   turnin 97987

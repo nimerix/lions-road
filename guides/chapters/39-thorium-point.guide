@@ -1,38 +1,11 @@
 guide lions-road/alliance/human-solo/thorium-point
 title The Cauldron and the Suntara Stones
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 3
+version 4
 faction Alliance
 levels 46-47
-zone The Hinterlands
-next lions-road/alliance/human-solo/forgotten-coast
-
-step The flight to the gorge
-  skipto rim when zone "Searing Gorge"
-  skipto flight when taxi "Thorium Point"
-  zone The Hinterlands
-  vendor nearest
-
-step Aerie Peak to Thelsamar if you missed Thorium Point
-  zone The Hinterlands
-  goto 11.11,46.09 "Aerie Peak flight master" era
-  fly "Thelsamar"
-
-step The southern pass above Hammertoe's dig
-  zone Loch Modan
-  goto 47.19,80.82 "Badlands pass" era
-  enter "Badlands"
-
-step The western pass to Searing Gorge
-  goto 1.09,62.92 "Searing Gorge pass"
-  enter "Searing Gorge"
-
-step Back to Thorium Point
-  label flight
-  when zone "The Hinterlands"
-  zone The Hinterlands
-  goto 11.11,46.09 "Aerie Peak flight master" era
-  fly "Thorium Point"
+zone Searing Gorge
+next lions-road/alliance/human-solo/greater-lava-spiders
 
 step Thorium Point above the gorge
   label rim
@@ -122,13 +95,6 @@ step Both parts of the flame
   collect 10511 x4 quest 3442.2 npc 5855 @52.24,50.37 era
   tip Magma elementals drop both. Sweep the east side of the pit, starting by the oak. Give Scald a wide berth. If the camp is empty, save the rest for the return trip.
 
-step Spider legs along the wall
-  when onquest 4450
-  when !has 11725 x20
-  zone Searing Gorge
-  along until pass
-  collect 11725 x20 quest 4450.2 npc 5856 @63.85,51.21 live
-
 step The path from the east wall to the dig
   when level<47.1
   zone Searing Gorge
@@ -190,12 +156,6 @@ step The silk and the dig for Grimesilt
   zone Searing Gorge
   turnin 4449
 
-step Goodsteel’s ledger
-  when !has 11727
-  when onquest 4450
-  zone Searing Gorge
-  collect 11727 quest 4450.1 @65.50,62.19 era
-
 step Dorius at the edge of the dig
   when level>=46
   when !onquest 3368
@@ -223,15 +183,6 @@ step If the ambush got through
   when onquest 3367
   when !complete 3367
   abandon 3367 -- Leave the escort if he died before dropping the letter. Do not wait at the camp.
-
-step The upper pass north of the dig
-  label pass
-  when level<47.19
-  when onquest 3368,4450
-  zone Searing Gorge
-  kill 5856 x3 @71.13,18.40 era
-  kill 5856 x4 @66.01,34.46 era
-  tip Follow the cliff west from the letter and turn south down the path. Check your spider count before you leave.
 
 step The smaller excavation on the return
   when !complete 4449
@@ -348,175 +299,3 @@ step Scrange at Thorium Point
   when complete 7729
   zone Searing Gorge
   turnin 7729
-
-step The reports on the way to Booty Bay
-  skipto city when onquest 3368,3448,3450,3451
-  skipto storm when onquest 1469
-  skipto hill when complete 53
-  skipto bay when !onquest 3368,3448,3450,3451,1469
-  zone Searing Gorge
-  vendor nearest
-
-step The letter for Ironforge
-  label city
-  zone Searing Gorge
-  goto 37.89,30.43 "Thorium Point flight master" era
-  fly "Ironforge"
-
-step The letter in the Hall of Explorers
-  when onquest 3368
-  zone Ironforge
-  turnin 3368
-  tip Deliver the letter to Thorius. Leave the search for the archaeologist in the Slag Pit.
-
-step Karnik in the Hall of Explorers
-  when level>=45
-  when !turnedin 3449
-  when !onquest 3449
-  when !turnedin 3448
-  when !onquest 3448
-  zone Ironforge
-  accept 3448
-
-step Tymor in the Mystic Ward
-  when onquest 3448
-  zone Ironforge
-  turnin 3448
-
-step The Azshara rubbings for Tymor
-  when turnedin 3448
-  when !turnedin 3449
-  when !onquest 3449
-  zone Ironforge
-  accept 3449
-
-step The flare gun request
-  when turnedin 3448
-  when !turnedin 3451
-  when !onquest 3451
-  when !turnedin 3450
-  when !onquest 3450
-  zone Ironforge
-  accept 3450
-
-step Xiggs in the Military Ward
-  when onquest 3450
-  zone Ironforge
-  turnin 3450
-  accept 3451
-
-step The signal for Xiggs
-  when onquest 3451
-  zone Ironforge
-  turnin 3451
-
-step The flare gun before leaving Ironforge
-  when turnedin 3451
-  when onquest 3449
-  when !has 10444
-  zone Ironforge
-  collect 10444 x1 npc 8517 -- Ask Xiggs for the flare gun.
-  tip Save the gun and rubbings for the eastern cliffs in Azshara.
-
-step The flight south with Rhapsody’s story
-  label storm
-  when onquest 1469
-  when zone "Ironforge"
-  zone Ironforge
-  goto 55.89,47.87 "Ironforge flight master" era
-  fly "Stormwind"
-
-step The story from Thorium Point
-  when onquest 1469
-  when zone "Searing Gorge"
-  zone Searing Gorge
-  goto 37.89,30.43 "Thorium Point flight master" era
-  fly "Stormwind"
-
-step The report in Stormwind
-  when onquest 1469
-  zone Stormwind City
-  turnin 1469
-
-step The flight south with Grimbooze’s oak
-  label hill
-  when complete 53
-  when zone "Stormwind City"
-  zone Stormwind City
-  goto 66.30,62.67 "Stormwind flight master" era
-  fly "Sentinel Hill"
-
-step The oak from Ironforge
-  when complete 53
-  when zone "Ironforge"
-  zone Ironforge
-  goto 55.89,47.87 "Ironforge flight master" era
-  fly "Sentinel Hill"
-
-step The oak from Thorium Point
-  when complete 53
-  when zone "Searing Gorge"
-  zone Searing Gorge
-  goto 37.89,30.43 "Thorium Point flight master" era
-  fly "Sentinel Hill"
-
-step The charred oak for Grimbooze
-  when complete 53
-  zone Westfall
-  turnin 53
-
-step Sentinel Hill to Booty Bay
-  label bay
-  when zone "Westfall"
-  zone Westfall
-  goto 56.57,52.67 "Sentinel Hill flight master" era
-  fly "Booty Bay"
-
-step Stormwind to Booty Bay
-  when zone "Stormwind City"
-  zone Stormwind City
-  goto 66.30,62.67 "Stormwind flight master" era
-  fly "Booty Bay"
-
-step Ironforge to Booty Bay
-  when zone "Ironforge"
-  zone Ironforge
-  goto 55.89,47.87 "Ironforge flight master" era
-  fly "Booty Bay"
-
-step Thorium Point to Booty Bay
-  when zone "Searing Gorge"
-  zone Searing Gorge
-  goto 37.89,30.43 "Thorium Point flight master" era
-  fly "Booty Bay"
-
-step The bottles at the inn
-  when has 3900 x12
-  when onquest 580
-  zone Stranglethorn Vale
-  turnin 580
-  tip Whiskey Slim is in the inn. Hand in all twelve bottles.
-
-step Crank’s last report
-  when onquest 1122
-  zone Stranglethorn Vale
-  turnin 1122
-
-step The hearth to Ratchet
-  when bound "Ratchet"
-  when !cooldown item 6948
-  when has 6948
-  zone Stranglethorn Vale
-  hearth "Ratchet"
-
-step The Ratchet ship
-  label ratchetship
-  when zone "Stranglethorn Vale"
-  zone Stranglethorn Vale
-  goto 25.67,73.08 "Ratchet boat" era
-  enter "The Barrens"
-
-step Step off at Ratchet
-  when done ratchetship
-  zone The Barrens
-  goto 63.80,38.75 "Ratchet landing" era

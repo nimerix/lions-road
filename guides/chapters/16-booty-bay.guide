@@ -1,10 +1,10 @@
 guide lions-road/alliance/human-solo/booty-bay
-title Riding, the eastern roads and Booty Bay
+title Riding, the dig and the port
 levels 40-42
 zone Stranglethorn Vale
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 14
+version 15
 next lions-road/alliance/human-solo/steamwheedle
 
 step Booty Bay before the riding trip
@@ -362,73 +362,9 @@ step Brohann's map of the Pool of Tears
   accept 1448
   tip Keep this until you return for the driftwood. Stay out of the temple.
 
-step Stormwind to Darkshire
+step Stormwind to Ironforge
   zone Stormwind City
   goto 66.30,62.67 "Stormwind flight master" era
-  fly "Darkshire"
-
-step Watchmaster Sorigal in Darkshire
-  when onquest 1477
-  zone Duskwood
-  turnin 1477
-  accept 1395
-  tip The powerstones expire. Take the road straight to Nethergarde. Leave the swamp quests for later.
-
-step Deadwind Pass
-  zone Duskwood
-  goto 89.88,41.25 "Take the eastern road into Deadwind Pass" era
-
-step The northern road
-  zone Deadwind Pass
-  goto 58.29,41.44 "Stay on the northern road to the Swamp of Sorrows" era
-  enter "Swamp of Sorrows"
-
-step Swampwalkers west of the path to Nethergarde
-  when !onquest 1395
-  when onquest 1364
-  when !complete 1364
-  zone Swamp of Sorrows
-  along until blroad
-  collect 6065 quest 1364.1 npc 764 @14.92,38.73 era
-
-step The south road
-  label blroad
-  when level>=40
-  zone Swamp of Sorrows
-  goto 33.83,66.07 "Road to the Blasted Lands" era
-  enter "Blasted Lands"
-
-step Nethergarde Keep
-  when level>=40
-  zone Blasted Lands
-  goto 52.03,5.60 "South road to Nethergarde" era
-  getfp "Nethergarde Keep"
-  tip Stay on the road. Avoid the beasts on both sides.
-
-step The powerstones for Lungertz
-  when onquest 1395
-  zone Blasted Lands
-  turnin 1395
-  tip If the crate expired, skip this delivery. Learn the flight path before leaving.
-
-step The driftwood for Lungertz
-  when onquest 1425
-  zone Blasted Lands
-  turnin 1425
-
-step Essays for Mahar Ba if you found them
-  when complete 1364
-  zone Blasted Lands
-  turnin 1364
-
-step Leave the essays if you are short on room
-  when onquest 1364
-  when !complete 1364
-  abandon 1364 -- Skip to keep the search in your log. There is no need to farm the trees.
-
-step Nethergarde Keep to Ironforge
-  zone Blasted Lands
-  goto 65.49,24.43 "Nethergarde Keep flight master" era
   fly "Ironforge"
 
 step Stormpike's message for Ironband
@@ -716,168 +652,9 @@ step Return the reagents to Ghak
   zone Loch Modan
   turnin 2500
 
-step Thelsamar to Southshore
+step Thelsamar to Farholde Keep
   zone Loch Modan
   goto 33.94,50.79 "Thelsamar flight master" era
-  fly "Southshore"
-
-step Raleigh at the inn
-  when level>=39
-  when onquest 1052
-  zone Hillsbrad Foothills
-  turnin 1052
-
-step Maleb on the road north
-  when level>=39
-  when turnedin 525
-  when !turnedin 537
-  when !onquest 537
-  zone Hillsbrad Foothills
-  accept 537
-
-step The main road into Alterac
-  when level>=39
-  when onquest 537
-  zone Hillsbrad Foothills
-  goto 55.50,16.60 "Pass into the mountains" era
-  enter "Alterac Mountains"
-
-step Shadow mages outside Strahnbrad
-  when level>=39
-  when onquest 537
-  zone Alterac Mountains
-  kill 2318 x4 quest 537.1 @60.26,43.98 era
-  tip Work around the edge of the village. Look for a Singed Note and leave the jailor alone.
-
-step The singed note in your bags
-  when has 213421
-  when !turnedin 95534
-  when !onquest 95534
-  zone Alterac Mountains
-  accept 95534 item 213421
-
-step The bellows in Strahnbrad
-  when onquest 95534
-  zone Alterac Mountains
-  complete 95534 @60.03,45.65 live -- Inspect the bellows in the village.
-  tip Check once. If the event is busy, keep moving.
-
-step Nagaz in the house
-  when level>=39
-  when onquest 537
-  zone Alterac Mountains
-  collect 3672 quest 537.2 npc 2320 @39.22,14.31 era
-  tip Stay on the ground floor and leave Lord Aliden Perenolde alone. Skip the house if you cannot pull Nagaz by himself.
-
-step The chest behind Nagaz
-  when complete 537
-  when !turnedin 551
-  when !onquest 551
-  zone Alterac Mountains
-  collect 3706 x1 @39.18,14.66 era -- Check the chest behind Nagaz.
-  accept 551 item 3706
-  tip Skip if the chest is gone. Do not wait for it.
-
-step The south road from the mountains
-  when zone "Alterac Mountains"
-  zone Alterac Mountains
-  enter "Hillsbrad Foothills"
-  goto 55.50,16.60 "Road to Southshore" map 1424 era
-
-step Maleb at Southshore
-  when complete 537
-  zone Hillsbrad Foothills
-  turnin 537
-
-step Kundric near the inn
-  when complete 95534
-  zone Hillsbrad Foothills
-  turnin 95534
-
-step Dibbs and the parchment
-  when onquest 551
-  zone Hillsbrad Foothills
-  turnin 551
-  accept 554
-
-step The Hinterlands pass
-  goto 85.06,31.27 "Pass to Aerie Peak"
-
-step The aviary at Aerie Peak
-  zone The Hinterlands
-  getfp "Aerie Peak"
-  accept 86620
-  accept 86615
-  accept 2880
-  train class optional only Warrior,Hunter
-
-step The satchel in Wildhammer Keep
-  collect 279171 quest 86615.1 @13.53,42.59 map 1425 era
-  turnin 86615
-
-step Talonaxe’s search at the aviary
-  when level>=40
-  when level<40.22
-  when onquest 2880
-  when !turnedin 2988
-  when !onquest 2988
-  zone The Hinterlands
-  accept 2988
-  tip Check the two cages beside the necklace hunt. Leave the eastern village for the next visit.
-
-step Gryphon eggs below the peak
-  when onquest 86620
-  zone The Hinterlands
-  collect 279229 x6 quest 86620.1 @12.17,51.32 map 1425 era
-  tip Search the grass below the keep on your way southeast. Avoid the wolf packs and give Old Cliff Jumper room.
-
-step Witherbark scalpers at the first village
-  when onquest 2880
-  zone The Hinterlands
-  collect 9259 x5 quest 2880.1 npc 2649 @23.02,57.88 era
-  tip Pull scalpers and zealots to the north as you cross the edge of the camp. Leave missing necklaces for the trip to the cages.
-
-step The slope below the first cages
-  when level>=40
-  when level<40.27
-  when onquest 2988
-  when complete 2880
-  zone The Hinterlands
-  kill 2650 x3 @21.79,56.70 era
-  tip Approach from the west. Draw the zealots out of the village.
-
-step The steps at the Witherbark huts
-  when level>=40
-  when level<40.27
-  when onquest 2988
-  when complete 2880
-  zone The Hinterlands
-  kill 2649 x3 @23.02,57.88 era
-  kill 2650 x2 @22.82,58.34 era
-  tip Clear the steps one troll at a time. Go straight to the cages if the steps are clear.
-
-step Both cages in the first village
-  when level>=40
-  when onquest 2988
-  zone The Hinterlands
-  interact 144066 quest 2988.1 @23.28,58.81 era
-  interact 144067 quest 2988.2 @23.13,58.82 era
-  tip Check both cages together. Head back to Aerie Peak. Save the third cage for the return trip.
-
-step The necklaces for Fraggar
-  when !turnedin 2880
-  when complete 2880
-  zone The Hinterlands
-  turnin 2880
-
-step The eggs for Talonaxe
-  when complete 86620
-  zone The Hinterlands
-  turnin 86620
-
-step Aerie Peak to Farholde Keep
-  zone The Hinterlands
-  goto 11.11,46.09 "Aerie Peak flight master" era
   fly "Farholde Keep"
 
 step The west road from Farholde
@@ -1457,7 +1234,15 @@ step Back north to Argo
   zone Riverglades
   turnin 95267
 
+step Hearth to the bay from Riverglades
+  when bound "Booty Bay"
+  when has 6948
+  when !cooldown item 6948
+  zone Riverglades
+  hearth "Booty Bay"
+
 step Back to the bay for the crossing
+  when !zone "Stranglethorn Vale"
   zone Riverglades
   goto 60.59,81.57 "Farholde Keep flight master" live
   fly "Booty Bay"
@@ -1602,6 +1387,7 @@ step The last mixture before leaving the ruins
   tip Check the ruins once. Leave any missing mixture when you reach the east road.
 
 # The cooldown can start before the game reports the new location.
+
 step Hearthstone for Booty Bay
   when level>=42
   label ready

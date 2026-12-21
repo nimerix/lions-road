@@ -4,7 +4,7 @@ levels 57-59
 zone Mount Hyjal
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 12
+version 13
 next lions-road/alliance/human-solo/twilight-keepers
 
 step The flight south for Sprinkle
@@ -301,6 +301,12 @@ step Pincers before the cave
   kill 11736 x4 @62.41,63.97 era either
   collect 20374 x3 anywhere either
   tip Stay on the open ground east of the hive.
+
+step Crushers along the western ridge
+  zone Silithus
+  when level<58
+  level 58 grind 11741
+  tip Stay on the edge of the hive and pull single crushers. Leave the Twilight camps for 58.
 
 step Hermit Ortell in the eastern cave
   when onquest 8285

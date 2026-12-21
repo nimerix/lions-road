@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/badlands
-title The temple and the Badlands
+title Booty Bay, the temple and Ironforge
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 14
+version 15
 faction Alliance
 levels 41-43
 zone Riverglades
@@ -96,12 +96,11 @@ step The last pirates on the south coast
   when onquest 604,576,587
   label swashbucklers
   kill 1563 x10 quest 604.1 @26.53,83.51 era
-  collect 3910 x15 quest 587.1 npc 1563 @26.53,83.51 era optional
-  collect 3897 quest 576.1 npc 1563 @26.53,83.51 era optional
+  collect 3910 x15 quest 587.1 npc 1563 @26.53,83.51 era
   tip Take the swashbucklers between the charts and orders. Hand in any completed requests when you reach the docks.
 
 step The path back through the Bloodsail camps
-  when level<42.25
+  when level<42.91
   when complete 604
   when onquest 587
   when !complete 587
@@ -251,6 +250,7 @@ step The last mixture before leaving the ruins
   tip Check the ruins once. Leave any missing mixture when you reach the east road.
 
 # The cooldown can start before the game reports the new location.
+
 step Hearthstone for Booty Bay
   when level>=42
   label ready
@@ -315,39 +315,18 @@ step The temple map from Brohann
   zone Stormwind City
   accept 1448
 
-step The Westfall road if you missed Sentinel Hill
-  when level>=40
-  when level<43.3
-  when !turnedin 48
-  when !onquest 48
-  when !taxi "Sentinel Hill"
-  zone Westfall
-  getfp "Sentinel Hill"
-  tip Leave Stormwind through the main gate. Follow the road past Goldshire to Westfall, then take the first turn south to Sentinel Hill.
-
-step Grimbooze before the eastbound flight
-  when level>=40
-  when level<43.3
-  when !turnedin 48
-  when !onquest 48
-  when zone "Westfall"
-  when !turnedin 48
-  when !onquest 48
-  zone Westfall
-  accept 48
-  tip Ride south from the tower and take the spring order. Keep it for the naga beach.
-
-step Sentinel Hill to Darkshire
-  when zone "Westfall"
-  zone Westfall
-  goto 56.57,52.67 "Sentinel Hill flight master" era
-  fly "Darkshire"
-
 step Stormwind to Darkshire
   when !zone "Duskwood"
   zone Stormwind City
   goto 66.30,62.67 "Stormwind flight master" era
   fly "Darkshire"
+
+step Watchmaster Sorigal in Darkshire
+  when onquest 1477
+  zone Duskwood
+  turnin 1477
+  accept 1395
+  tip The powerstones expire. Take the road straight to Nethergarde. Leave the swamp quests for later.
 
 step Deadwind Pass
   zone Duskwood
@@ -506,6 +485,11 @@ step The surface above the Sunken Temple
   complete 1448 @66.10,45.90 live -- Swim on the surface until the temple search counts.
   tip Approach from the north bank. Stay at the surface and turn back as soon as you get credit. Skip if the dragons block the water. Do not dive into the ruins.
 
+step Azore's notes for Magtoor
+  when onquest 93678
+  zone Swamp of Sorrows
+  turnin 93678
+
 step Lost One fishermen on the way back to the Harborage
   label lure
   zone Swamp of Sorrows
@@ -591,6 +575,11 @@ step Essays for Mahar Ba if you found them
   zone Blasted Lands
   turnin 1364
 
+step Leave the essays if you are short on room
+  when onquest 1364
+  when !complete 1364
+  abandon 1364 -- Skip to keep the search in your log. There is no need to farm the trees.
+
 step Nethergarde Keep to Stormwind
   zone Blasted Lands
   goto 65.49,24.43 "Nethergarde Keep flight master" era
@@ -627,444 +616,3 @@ step Dibbs's parchment for Stormpike
   when onquest 554
   zone Ironforge
   turnin 554
-
-step Stormpike's message for Ironband
-  when !turnedin 738
-  when !onquest 738
-  when !turnedin 707
-  when !onquest 707
-  zone Ironforge
-  accept 707
-
-step Ironforge to Thelsamar
-  zone Ironforge
-  goto 55.89,47.87 "Ironforge flight master" era
-  fly "Thelsamar"
-
-step Ghak before the Badlands pass
-  when !turnedin 2500
-  when !onquest 2500
-  zone Loch Modan
-  accept 2500
-
-step Ironband east of the pass
-  when onquest 707
-  zone Loch Modan
-  turnin 707
-  accept 738
-
-step The southern pass above Hammertoe's dig
-  zone Loch Modan
-  goto 47.19,80.82 "Badlands pass" era
-  enter "Badlands"
-
-step Dorgaron just below the pass
-  when !turnedin 97617
-  when !onquest 97617
-  zone Badlands
-  accept 97617
-  tip Stay east of the Uldaman entrance. The mattock is at Agmond’s End. Take the helmet from the dig first.
-
-step The approach to the excavation
-  when level>=36
-  when onquest 2500
-  zone Badlands
-  along until camp
-  collect 7846 x10 quest 2500.2 npc 2727 @50.26,40.01 era
-  collect 7847 x5 quest 2500.1 npc 2829 @57.46,28.59 era
-
-step Ryedol and Sigrun first
-  when !turnedin 718
-  label camp
-  zone Badlands
-  accept 719
-  accept 718
-  tip Keep east of Uldaman, then follow the rim of the dig south to the camp. Take both orders before entering.
-
-step Artifacts on the way through the dig
-  when level>=35
-  when onquest 97617
-  zone Badlands
-  along until map
-  collect 278402 x8 quest 97617.1 npc 2739 @52.32,32.71 era
-
-step Ryedol's pick
-  when level>=35
-  when onquest 719
-  zone Badlands
-  collect 4616 quest 719.1 npc 2739 @52.32,32.71 era
-  tip Pull tunnelers to the rim. Darkweavers drop the pick too. Leave it if it hasn't dropped by the map.
-
-step The crumpled map
-  when !turnedin 720
-  label map
-  zone Badlands
-  accept 720
-
-step The mining helmet by the map
-  when level>=35
-  when onquest 97617
-  zone Badlands
-  collect 278403 quest 97617.2 @53.07,34.48 era
-
-step Artifacts between the helmet and the crate
-  when level>=35
-  when onquest 97617
-  zone Badlands
-  collect 278402 x8 quest 97617.1 npc 2739 @53.43,33.44 era
-  tip Loot the tunnelers by the helmet as you go east. Keep any missing artifacts for the bonesnappers.
-
-step The crate in the northeast camp
-  when level>=35
-  when onquest 718
-  zone Badlands
-  collect 4629 quest 718.1 @66.60,22.00 era
-  tip Pull the mystics and warriors one at a time. If the crate is guarded by several at once, leave it for the next visit.
-
-step Sigrun at the camp
-  when complete 718
-  zone Badlands
-  turnin 718
-  accept 733
-
-step The map for Ryedol
-  when onquest 720
-  zone Badlands
-  turnin 720
-
-step The pick for Ryedol
-  when complete 719
-  zone Badlands
-  turnin 719
-
-step Sigrun before going east
-  when turnedin 718
-  when !turnedin 733
-  when !onquest 733
-  zone Badlands
-  accept 733
-
-step Sigrun's whelps
-  when level>=41
-  when level<42.38
-  when !turnedin 706
-  when !onquest 706
-  zone Badlands
-  accept 706
-  tip Treat the heart as a bonus. You will pass the west end of the ravine on your way to Garek.
-
-step Scrap at the camp by the supply crate
-  when onquest 733
-  zone Badlands
-  collect 4630 x7 quest 733.1 npc 2906 @65.52,22.05 era
-  tip Loot warriors and mystics around the crate. Leave any missing scrap for the south camp.
-
-step The rise beyond the troggs
-  when onquest 706
-  when !complete 706
-  when level<42.51
-  zone Badlands
-  kill 2730 x5 @72.68,33.39 era
-  tip Stay above the ravine. Stop at the first whelps.
-
-step The whelps on the northern shelf
-  when onquest 706
-  zone Badlands
-  kill 2725 x8 @83.71,30.51 era either
-  collect 4612 quest 706.1 npc 2725 @83.71,30.51 era either
-  tip Sweep the north edge once. Stay out of the ravine and away from the elite drakes. Head back to Sigrun even if the heart never drops.
-
-step Leave the whelps behind
-  when onquest 706
-  when !complete 706
-  abandon 706 -- No second pass. Leave the northern shelf and return to the camp.
-
-step The heart for Sigrun
-  when complete 706
-  zone Badlands
-  turnin 706
-
-step The scrap for Sigrun
-  when complete 733
-  zone Badlands
-  turnin 733
-
-step Martek in the ravine
-  when onquest 1106
-  zone Badlands
-  turnin 1106
-  accept 1108
-
-step Rigglefuzz beside Martek
-  when !turnedin 703
-  when !onquest 703
-  zone Badlands
-  accept 703
-
-step Starving buzzards east of Martek
-  label wings
-  when onquest 703
-  zone Badlands
-  collect 3404 x4 quest 703.1 npc 2829 @60.75,39.65 era
-  tip Take starving buzzards only. Keep their gizzards for Ghak.
-
-step The last reagents by the dig
-  when onquest 2500
-  zone Badlands
-  collect 7846 x10 quest 2500.2 npc 2727 @50.26,40.01 era
-  collect 7847 x5 quest 2500.1 npc 2829 @60.21,30.10 era
-  tip Leave any missing fangs or gizzards for the next visit. Avoid the eastern ravine.
-
-step Rigglefuzz on the return through the camp
-  when complete 703
-  zone Badlands
-  turnin 703
-
-step Rock fragments on the western hills
-  when onquest 2500
-  zone Badlands
-  along until slabs
-  collect 7848 x5 quest 2500.3 npc 2735 @21.20,45.88 era
-
-step The skeleton on the north edge of Agmond's End
-  when level>=38
-  when onquest 738
-  zone Badlands
-  turnin 738
-  accept 739
-  tip Stay north of the tents while you take the order for Murdaloc.
-
-step Indurium while clearing the tents
-  when onquest 1108
-  zone Badlands
-  along until mattock
-  collect 5797 x10 quest 1108.1 npc 2893 @50.93,67.70 era
-
-step Artifacts on the way to the mattock
-  when onquest 97617
-  zone Badlands
-  along until mattock
-  collect 278402 x8 quest 97617.1 npc 2893 @50.93,67.70 era
-
-step Bonesnappers east of the tents
-  when onquest 739
-  zone Badlands
-  kill 2893 x12 quest 739.2 @50.93,67.70 era
-  kill 2945 quest 739.1 @49.63,66.31 era
-  tip Pull single troggs out to the east. Wait for Murdaloc to separate or leave him for the next visit.
-
-step The mattock on the way north
-  label mattock
-  when onquest 97617
-  zone Badlands
-  collect 278404 quest 97617.3 @49.25,68.36 era
-  tip Check the ground while the path is clear. Leave if the camp starts to refill.
-
-step The east side of Agmond's End
-  when level>=38
-  when onquest 1108
-  zone Badlands
-  collect 5797 x10 quest 1108.1 npc 2893 @52.48,69.61 era
-  tip Approach from the east, well outside the tents. Keep to the scattered bonesnappers.
-
-step Indurium for Martek on the north road
-  when complete 1108
-  zone Badlands
-  turnin 1108
-  accept 1137
-
-step The guarded patrol if you took the old route
-  when onquest 732
-  when !complete 732
-  abandon 732 -- Leave the patrol to a group. Skip this step to keep the quest.
-
-step Return the tools at the pass
-  when complete 97617
-  zone Badlands
-  turnin 97617
-
-step Lotwil on the west road
-  label west
-  when !turnedin 710
-  when !onquest 710
-  zone Badlands
-  accept 710
-
-step The rocks west of Lotwil
-  when onquest 710
-  zone Badlands
-  collect 4626 x10 quest 710.1 npc 2735 @21.20,45.88 era
-  tip Keep any shards for Ghak. Take the lesser elementals first and stay outside the Horde camp.
-
-step Ghak's shards with the rock fragments
-  when onquest 2500
-  when !complete 2500
-  zone Badlands
-  collect 7848 x5 quest 2500.3 npc 2735 @18.81,42.99 era
-  tip Check the lesser elementals on the path back to Lotwil. Skip any missing shards at the end of that pass.
-
-step Lotwil's first test
-  when complete 710
-  zone Badlands
-  turnin 710
-  accept 711
-
-step The northwestern slope
-  label slabs
-  when level>=38
-  when onquest 711
-  zone Badlands
-  collect 4627 x3 quest 711.1 npc 92 @14.80,33.85 era
-  tip Take the slope north of Lotwil. Leave the greater elementals for the return.
-
-step Stone slabs for Lotwil
-  when complete 711
-  zone Badlands
-  turnin 711
-
-step Lotwil’s greater elementals
-  when level>=42
-  when turnedin 711
-  when !turnedin 712
-  when !onquest 712
-  zone Badlands
-  accept 712
-
-step The southern path into the ravine
-  when level>=42
-  when onquest 712
-  when !complete 712
-  when level<42.81
-  zone Badlands
-  kill 2718 x4 @9.53,77.84 era
-  tip Use the path on the western edge of the ogres for the last test. Pull shamans out of camp before turning southeast.
-
-step Bracers south of the ogres
-  when level>=42
-  when onquest 712
-  zone Badlands
-  collect 4628 x5 quest 712.1 npc 2736 @16.16,85.47 era
-  tip Sweep the southern edge once for the bracers. If you reach the west pass short, skip the rest and keep moving.
-
-step Lotwil on the way out
-  when complete 712
-  zone Badlands
-  turnin 712
-
-step Bracers at the west pass
-  when onquest 712
-  when !complete 712
-  abandon 712 -- Skip to keep the bracers. Move on even if the last few did not drop.
-
-step Frost Oil at the camp
-  when level>=42
-  when has 3829
-  when !turnedin 713
-  when !onquest 713
-  zone Badlands
-  accept 713 optional
-
-step Frost Oil at the camp from your bags
-  when level>=42
-  when has 3829 x1
-  when onquest 713
-  zone Badlands
-  collect 3829 x1 anywhere
-  turnin 713
-
-step The Gyrochronatom
-  when level>=42
-  when turnedin 713
-  when has 4389
-  when !turnedin 714
-  when !onquest 714
-  zone Badlands
-  accept 714
-
-step The Gyrochronatom from your bags
-  when level>=42
-  when has 4389 x1
-  when onquest 714
-  zone Badlands
-  collect 4389 x1 anywhere
-  turnin 714
-
-step Bronze bracers for Lucien
-  when level>=42
-  when turnedin 712
-  when has 2868
-  when !turnedin 716
-  when !onquest 716
-  zone Badlands
-  accept 716
-
-step Bronze bracers for Lucien from your bags
-  when level>=42
-  when has 2868 x1
-  when onquest 716
-  zone Badlands
-  collect 2868 x1 anywhere
-  turnin 716
-
-step Lotwil's binding
-  when level>=43
-  when level>=42
-  when turnedin 712
-  when turnedin 714
-  when !turnedin 734
-  when !onquest 734
-  zone Badlands
-  accept 734
-
-step Lucien by the wagon
-  when level>=42
-  when onquest 734
-  zone Badlands
-  turnin 734
-  accept 777
-
-step Lotwil's experiment
-  when level>=43
-  when level>=42
-  when onquest 777
-  zone Badlands
-  turnin 777
-  accept 778
-  tip Finish your preparations before you accept. The elemental appears at the camp.
-
-step The elemental at the camp
-  when level>=43
-  when level>=42
-  when onquest 778
-  zone Badlands
-  collect 4847 quest 778.1 npc 2919 @26.01,45.78 era
-  tip Kill the summoned guardian and loot the shackles.
-
-step The shackles for Lotwil
-  when level>=42
-  when complete 778
-  zone Badlands
-  turnin 778
-
-step The western pass to Searing Gorge
-  goto 1.09,62.92 "Searing Gorge pass"
-  enter "Searing Gorge"
-
-step The road to Thorium Point
-  zone Searing Gorge
-  getfp "Thorium Point"
-  fly "Thelsamar"
-
-step Ironband at the excavation site
-  when complete 739
-  zone Loch Modan
-  turnin 739
-
-step Return the reagents to Ghak
-  when complete 2500
-  zone Loch Modan
-  turnin 2500
-
-step Thelsamar flight master
-  zone Loch Modan
-  goto 33.94,50.79 "Thelsamar flight master"

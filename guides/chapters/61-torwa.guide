@@ -1,54 +1,19 @@
 guide lions-road/alliance/human-solo/torwa
 title Aquementas and Torwa’s final hunts
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 3
+version 4
 faction Alliance
 levels 54-55
-zone Ashenvale
+zone The Barrens
 next lions-road/alliance/human-solo/dredge-strikers
 
-step The Gadgetzan flight for the silver totem
-  when onquest 4005
-  when has 11169
-  zone Ashenvale
-  goto 34.50,48.02 "Astranaar flight master" era
-  fly "Gadgetzan"
-
-step The circle at Lost Rigger Cove
-  only Alliance
-  when has 11169
-  when level>=54
-  when onquest 4005
-  zone Tanaris
-  use 11169 quest 4005.1 @70.40,49.90 era
-  collect 11522 quest 4005.1 @70.40,49.90 era
-  tip Keep the claws and heart with the Book of Aquor. Use the book inside the stone circle. When Aquementas reaches you, check for the totem. You can leave with it.
-
-step Gadgetzan to Marshal’s Refuge
-  when zone "Tanaris"
-  zone Tanaris
-  goto 50.95,29.33 "Gadgetzan flight master" era
+step From Ratchet to the refuge
+  label direct
+  when !zone "Dustwallow Marsh"
+  when !zone "Un'Goro Crater"
+  zone The Barrens
+  goto 63.12,37.11 "Ratchet flight master" era
   fly "Marshal's Refuge"
-
-step Direct to the refuge without the book
-  when zone "Ashenvale"
-  zone Ashenvale
-  goto 34.50,48.02 "Astranaar flight master" era
-  fly "Marshal's Refuge"
-
-step J.D. Collie inside the cave
-  only Alliance
-  when complete 4005
-  zone Un'Goro Crater
-  turnin 4005
-  accept 3961
-
-step The totem for Linken
-  only Alliance
-  when onquest 3961
-  zone Un'Goro Crater
-  turnin 3961
-  tip Stop with Linken. Leave Blazerunner alone.
 
 step The northern path east from camp
   when level>=54

@@ -1,37 +1,17 @@
 guide lions-road/alliance/human-solo/winterspring
 title The western dens and Timbermaw Hold
 levels 54-56
-zone Western Plaguelands
+zone Ashenvale
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 10
+version 11
 next lions-road/alliance/human-solo/hyjal
 
-step Chillwind to the westbound ship
-  zone Western Plaguelands
-  goto 42.95,84.95 "Chillwind Camp flight master" era
-  fly "Menethil Harbor"
-
-step The ship at Menethil Harbor
-  zone Wetlands
-  goto 4.49,56.66 "Auberdine ship" era
-  keep boarding Stay aboard at Southshore. Get off at Auberdine.
-  note "Stay aboard at Southshore. Get off at Auberdine."
-  enter "Darkshore"
-
-step The flight from Auberdine to Rut’theran Village
-  when taxi "Rut'theran Village"
-  zone Darkshore
-  goto 36.40,45.62 "Auberdine flight master" era
+step Astranaar to Rut’theran Village
+  when zone "Ashenvale"
+  zone Ashenvale
+  goto 34.50,48.02 "Astranaar flight master" era
   fly "Rut'theran Village"
-
-step The north pier at Auberdine
-  when !taxi "Rut'theran Village"
-  zone Darkshore
-  goto 33.31,39.82 "Rut’theran Village ship" era
-  keep boarding This ship crosses to Teldrassil.
-  note "This ship crosses to Teldrassil."
-  enter "Teldrassil"
 
 step The flight path at the landing
   zone Teldrassil
@@ -81,6 +61,11 @@ step The village portal behind the bank
   zone Darnassus
   goto 29.13,41.21 "Portal behind the bank to Rut’theran Village" era
   enter "Teldrassil"
+
+step The feathers for Erelas
+  when complete 978
+  zone Teldrassil
+  turnin 978
 
 step Erelas beside the flight master
   only Alliance

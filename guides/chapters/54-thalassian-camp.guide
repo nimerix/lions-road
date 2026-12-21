@@ -1,41 +1,11 @@
 guide lions-road/alliance/human-solo/thalassian-camp
 title Kim’jael and the Tower of Eldara
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 3
+version 4
 faction Alliance
 levels 51-53
-zone Burning Steppes
-next lions-road/alliance/human-solo/fungal-rock
-
-step Use the Ratchet hearth if it is ready
-  when bound "Ratchet"
-  when has 6948
-  when !cooldown item 6948
-  when zone "Burning Steppes"
-  zone Burning Steppes
-  hearth "Ratchet"
-
-step From the flight master to Booty Bay
-  when zone "Burning Steppes"
-  zone Burning Steppes
-  goto 84.38,68.30 "Morgan's Vigil flight master" era
-  fly "Booty Bay"
-
-step The east pier at Booty Bay
-  when zone "Stranglethorn Vale"
-  when !zone "The Barrens"
-  zone Stranglethorn Vale
-  goto 25.67,73.08 "Boat to Ratchet" era
-  keep boarding Board the Ratchet boat. Stay aboard until it docks in Kalimdor.
-  note "Board the Ratchet boat. Stay aboard until it docks in Kalimdor."
-  enter "The Barrens"
-  goto 63.80,38.75 "Ratchet wharf" map 1413 era
-
-step Ratchet to Talrendis Point
-  when zone "The Barrens"
-  zone The Barrens
-  goto 63.12,37.11 "Ratchet flight master" era
-  fly "Talrendis Point"
+zone Azshara
+next lions-road/alliance/human-solo/irontree
 
 step The order for Razorgill if you left it
   when turnedin 88884
@@ -156,6 +126,12 @@ step The Thalassian supply crates
   collect 10722 quest 3601.3
   collect 10718 quest 3601.4
   tip Open the scattered crates for each of the four belongings.
+
+step The bottles for Arille
+  when onquest 96609
+  when !complete 96609
+  zone Azshara
+  collect 274966 x10 quest 96609.1 npc 6198 @55.46,29.50 era
 
 step The four belongings for Kim’jael
   when complete 3601
@@ -305,6 +281,12 @@ step The turn back toward Ekkal
   collect 13815 x1 anywhere either
   tip Head back toward Ekkal after this pass, even without a rune. You can check Ravencrest later.
 
+step The rune by the inlet
+  when onquest 5534
+  when !complete 5534
+  zone Azshara
+  collect 13815 quest 5534.1 npc 6196 @43.69,50.93 era
+
 step The Legashi report for Ekkal
   when complete 86746
   zone Azshara
@@ -315,7 +297,113 @@ step The rune for Kim’jael
   zone Azshara
   turnin 5534
 
-step The missing rune
-  when onquest 5534
-  when !complete 5534
-  abandon 5534 -- Leave the tower behind. Skip this step if you want to keep searching on your own.
+step The flight to Rut’theran
+  label village
+  when taxi "Rut'theran Village"
+  zone Azshara
+  goto 11.90,77.48 "Talrendis Point flight master" era
+  fly "Rut'theran Village"
+
+step Auberdine if you need the ship
+  when !taxi "Rut'theran Village"
+  zone Azshara
+  goto 11.90,77.48 "Talrendis Point flight master" era
+  fly "Auberdine"
+
+step The north pier at Auberdine
+  when !taxi "Rut'theran Village"
+  zone Darkshore
+  goto 33.31,39.82 "Rut’theran Village ship" era
+  keep boarding This ship crosses to Teldrassil.
+  note "This ship crosses to Teldrassil."
+  enter "Teldrassil"
+
+step The flight path at the landing
+  zone Teldrassil
+  getfp "Rut'theran Village"
+
+step The portal beside the dock
+  zone Teldrassil
+  goto 55.87,89.34 "Portal above the landing" era
+  enter "Darnassus"
+
+step The insect report if you have it
+  when onquest 162
+  zone Darnassus
+  turnin 162
+
+step The report on Raschal for Gracina
+  when onquest 4267
+  zone Darnassus
+  turnin 4267
+
+step The introduction to Fandral
+  when onquest 3763
+  zone Darnassus
+  turnin 3763
+
+step Allison’s note for the arch druid
+  when onquest 3789
+  zone Darnassus
+  turnin 3789
+
+step Firebrew’s introduction for the arch druid
+  when onquest 3790
+  zone Darnassus
+  turnin 3790
+
+step The soil for Jenal
+  when complete 3764
+  zone Darnassus
+  turnin 3764
+
+step The arch druid’s research
+  when turnedin 3764
+  when !onquest 3785
+  when !turnedin 3785
+  when !turnedin 3781
+  when !onquest 3781
+  zone Darnassus
+  accept 3781
+
+step The research for Mathrengyl
+  when onquest 3781
+  zone Darnassus
+  turnin 3781
+
+step Morrowgrain you already have
+  when turnedin 3781
+  when has 11040 x10
+  when !turnedin 3785
+  when !onquest 3785
+  zone Darnassus
+  accept 3785
+  tip Only use grain already in your bags. Do not wait for seeds to grow.
+
+step The ten grains in your bags
+  when has 11040 x10
+  when onquest 3785
+  zone Darnassus
+  collect 11040 x10 anywhere
+  turnin 3785
+
+step The report from Gracina
+  when level>=50
+  when turnedin 162
+  when !turnedin 4493
+  when !onquest 4493
+  zone Darnassus
+  accept 4493
+  tip The alchemist in Gadgetzan can use samples from the same hive as Hol’anyee.
+
+step The village portal behind the bank
+  when zone "Darnassus"
+  zone Darnassus
+  goto 29.13,41.21 "Portal behind the bank to Rut’theran Village" era
+  enter "Teldrassil"
+
+step Rut’theran to Astranaar
+  when zone "Teldrassil"
+  zone Teldrassil
+  goto 58.40,93.93 "Rut'theran Village flight master" era
+  fly "Astranaar"

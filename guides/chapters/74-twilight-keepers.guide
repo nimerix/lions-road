@@ -1,16 +1,11 @@
 guide lions-road/alliance/human-solo/twilight-keepers
 title The Twilight keepers
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 3
+version 4
 faction Alliance
 levels 57-59
 zone Silithus
 next lions-road/alliance/human-solo/blackthorne
-
-step Before the keepers
-  when level<58
-  level 58
-  tip Check Layo’s tower and the two orders at Cenarion Hold before fighting a keeper.
 
 step The commander’s search for Natalia
   when level>=58

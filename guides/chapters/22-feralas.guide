@@ -1,68 +1,11 @@
 guide lions-road/alliance/human-solo/feralas
-title Thalanaar and Feathermoon
-levels 42-44
+title Thalanaar, Feathermoon and the Forgotten Coast
+levels 43-45
 zone Tanaris
 faction Alliance
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 12
-next lions-road/alliance/human-solo/lost-rigger
-
-step Jhordy at the east gate
-  when level<43.40
-  when !turnedin 97536
-  when !onquest 97536
-  zone Tanaris
-  accept 97536
-
-step Out of Gadgetzan with the crate
-  when onquest 97536
-  zone Tanaris
-  along until refuse
-  use 278194 quest 97536.1 @58.08,25.81 live -- Use the crate five times in open sand. Move away from each load.
-
-step Rocs below the northern wells
-  when onquest 1452
-  when onquest 97536
-  zone Tanaris
-  along until refuse
-  collect 6257 x3 quest 1452.1 npc 5428 @56.09,25.38 era
-
-step Sand between the east gate and the wells
-  when onquest 97536
-  when level<43.06
-  zone Tanaris
-  kill 5422 x5 @55.80,26.99 era
-  kill 5425 x7 @57.16,25.56 era
-  tip Use the crate as you ride past the scorpids. Check rocs for gizzards if you have Rhapsody’s order. Stop at the first well.
-
-step The rocs along the refuse route
-  when level>=42
-  when onquest 1452
-  when onquest 97536
-  when !has 6257 x3
-  when level<43.39
-  zone Tanaris
-  kill 5428 x7 @56.09,25.38 era either
-  collect 6257 x3 quest 1452.1 npc 5428 @56.09,25.38 era either
-  tip Pick up gizzards as you spread out the loads. Ride back to town when the crate is empty.
-
-step The last load before returning to town
-  when onquest 97536
-  label refuse
-  zone Tanaris
-  use 278194 quest 97536.1 @58.08,25.81 live -- Discard the last loads on the way west. Stay clear of other people's refuse.
-
-step Back at the east gate with the empty crate
-  when complete 97536
-  zone Tanaris
-  turnin 97536
-
-step Curgle’s crate for the village
-  when level>=42
-  when !turnedin 3022
-  when !onquest 3022
-  zone Tanaris
-  accept 3022
+version 13
+next lions-road/alliance/human-solo/dunemaul
 
 step From Tanaris into Thousand Needles
   goto 50.68,24.29 "Road to the Shimmering Flats"
@@ -133,8 +76,20 @@ step Razzeric by the stands
   when onquest 1186
   zone Thousand Needles
   turnin 1186
-  accept 1187
-  tip Keep the booster request for your next trip to Theramore.
+
+step The booster from the marsh
+  when complete 1187
+  zone Thousand Needles
+  turnin 1187
+
+step The delivery for Shreev
+  when turnedin 1187
+  when !turnedin 1189
+  when !onquest 1189
+  when !turnedin 1188
+  when !onquest 1188
+  zone Thousand Needles
+  accept 1188
 
 step Scouts at the border
   zone Feralas
@@ -324,6 +279,19 @@ step The ogres of the High Wilderness
   zone Feralas
   accept 2982
 
+step The news from Latronicus
+  when level>=43
+  when !turnedin 4124
+  when !onquest 4124
+  zone Feralas
+  accept 4124
+  tip Fly straight to Feathermoon if Angelas already has the ogre report. Take the ferry west from the Forgotten Coast if you still need the flight path.
+
+step Ginro at the stronghold
+  when onquest 4124
+  zone Feralas
+  turnin 4124
+
 step The ferry for Feral Scar Vale
   zone Feralas
   keep boarding The ferry returns to the Forgotten Coast. Stay on the road inland and leave the giants and the courier’s boat for later.
@@ -337,13 +305,28 @@ step Yetis outside the cave
   collect 8973 x10 quest 2821.1 npc 5292 @55.55,56.47 era
   tip Hunt the yetis in the open at the mouth of the vale. Avoid the enraged ones farther west. Leave if the cave starts to refill.
 
-step The route from the hides to the ogres
-  when level<43.49
-  when complete 2821
-  when onquest 2982
+step The trail east from the cave
+  when level>=43
+  when onquest 2821
+  when onquest 1452
+  when !has 6259 x3
+  when level<43.83
   zone Feralas
-  kill 5292 x7 @55.55,56.47 era
-  tip Turn east for the ogres and clear the last stretch of the valley as you leave. Do not go inside the cave.
+  kill 5260 x8 @57.53,54.33 era either
+  collect 6259 x3 quest 1452.3 npc 5260 @57.53,54.33 era either
+  tip Ride straight west at the last hut. Check apes for livers once on the way back to the ferry.
+
+step Livers on the east road
+  when onquest 1452
+  zone Feralas
+  collect 6259 x3 quest 1452.3 npc 5260 @56.87,54.49 era
+  collect 6258 x3 quest 1452.2 npc 5268 @58.01,55.80 era
+
+step The clearing below Feral Scar Vale
+  zone Feralas
+  when level<43.96
+  level 43.96 grind 5292
+  tip Stay near the mouth of the cave. The hides and the road to the ogres are on the same side of the valley.
 
 step The first two groups of ogres
   when level>=42
@@ -360,16 +343,100 @@ step Shamans south of the ruins
   kill 5236 x8 quest 2982.2 @60.03,66.38 era
   tip Pull single shamans away from the ruins. Leave the ogres on the southern ridge alone.
 
-step The path north from the ogres
-  when level>=43
-  when complete 2982
+step The path east of the cave
   when onquest 1452
-  when !has 6259 x3
-  when level<43.83
+  when !complete 1452
+  when level<45.13
   zone Feralas
-  kill 5260 x8 @57.53,54.33 era either
-  collect 6259 x3 quest 1452.3 npc 5260 @57.53,54.33 era either
-  tip Ride straight west at the last hut. Check apes for livers once on the way back to the ferry.
+  kill 5260 x8 @56.87,54.49 era
+  kill 5268 x8 @58.01,55.80 era
+  tip Take apes along the north edge of the vale, then bears on the path to Kindal. Stop at the hill even if you are missing livers.
+
+step The grassy path above the ruins
+  when level>=44
+  when onquest 1452
+  when !has 6258 x3
+  when level<45.17
+  zone Feralas
+  kill 5272 x6 @60.44,51.05 era either
+  collect 6258 x3 quest 1452.2 either
+  tip Loot bears only until the turn for Kindal. Skip the rest if you reach the ogres.
+
+step Through the lower nests
+  zone Feralas
+  when level<44
+  level 44 grind 5300
+  tip Follow the ridge south from the ogres. Take only the lower nests until 44.
+
+step The entrance to Frayfeather Highlands
+  zone Feralas
+  goto 55.29,64.79 "Northern approach to the nests" era
+  keep safety Pass west of the ogre ruins. Avoid Antilus and stay on the west side of the nests. Look for a single egg. Do not wait for another spawn.
+  note "Pass west of the ogre ruins. Avoid Antilus and stay on the west side of the nests. Look for a single egg. Do not wait for another spawn."
+
+step The path past the first nests
+  when !has 8564
+  when !turnedin 2741
+  when level<46.21
+  zone Feralas
+  kill 5300 x6 @55.29,64.79 era
+  kill 5304 x7 @54.02,68.72 era
+  tip Follow the west slope to the nesting grounds. Take an egg if you see one on the way.
+
+step Eggs on the west side
+  zone Feralas
+  when level<44.2
+  level 44.2 grind 5304
+  tip Take stagwings between nests. Leave the upper slope to avoid the patrol.
+
+step The nest below the western ridge
+  when !has 8564
+  when !turnedin 2741
+  when level<46.23
+  zone Feralas
+  kill 5305 x7 @54.99,74.45 era either
+  interact 141931 @53.66,74.37 era either -- Take one Hippogryph Egg.
+  tip Look for the egg at the west end of the nests. Leave after one sweep.
+
+step One egg from the western nest
+  when !has 8564
+  when !turnedin 2741
+  when level<45.94
+  zone Feralas
+  collect 8564 x1 @53.66,74.37 era
+  tip Take the egg at the west end of the highlands. If another player has taken it, skip this and turn back.
+
+step Bears above the dock
+  when onquest 1452
+  when !has 6258 x3
+  when level>=44
+  when level<45.11
+  zone Feralas
+  kill 5272 x7 @51.53,46.64 era either
+  collect 6258 x3 quest 1452.2 either
+  tip Hunt along the north side of the pass for the last livers. Stay below the ridge and leave the flying screamers alone.
+
+step Screechers above the Forgotten Coast
+  when level>=44
+  when onquest 3520
+  zone Feralas
+  kill 5308 @46.55,47.61 era
+  use 10699 @46.55,47.61 map 1444 era -- Use Yeh'kinya's Bramble on the fresh corpse.
+  talk 8612 quest 3520.1 @46.55,47.61 era -- Speak to the spirit. Repeat on two more screechers.
+  tip Stay east of the coast. Finish each spirit before fighting the next screecher.
+
+step The beacon on the way to the vale
+  when has 8705
+  when !turnedin 2766
+  when !onquest 2766
+  zone Feralas
+  accept 2766 item 8705
+
+step The homing robot if the cave is clear
+  when onquest 2766
+  zone Feralas
+  turnin 2766
+  tip Leave the escort. Skip the cave if the passage is crowded.
 
 step Return ferry from the Forgotten Coast
   keep boarding The next stop is Feathermoon Stronghold.
@@ -490,8 +557,3 @@ step The camera for the Hinterlands
   zone Tanaris
   accept 2944
   tip Keep the camera. You will use it on the next trip to the coast of the Hinterlands.
-
-step Before the southern wells
-  when level<43
-  level 43
-  tip Turn in the hides, the reports from the Grimtotem camp and the letter from Daryn before leaving for the southern wells.
