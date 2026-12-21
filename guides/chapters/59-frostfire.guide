@@ -348,7 +348,7 @@ step The trees along the fur trail
   tip Cross the main road and look for lone bears among the yetis. Stay out of the camp.
 
 step The low hills on the way east
-  when !complete 3783
+  when !has 12366 x10
   when onquest 3783
   zone Winterspring
   collect 12366 x10 quest 3783.1 npc 7457 @39.64,39.74 live

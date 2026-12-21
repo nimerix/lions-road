@@ -556,7 +556,6 @@ step Razzeric on the far side of the stands
   when onquest 1186
   zone Thousand Needles
   turnin 1186
-  accept 1187
 
 step Pozzik's request
   when turnedin 1137
@@ -585,6 +584,7 @@ step The sample for Pozzik
   turnin 1194
 
 step The booster from the marsh
+  when has 5862
   when complete 1187
   zone Thousand Needles
   turnin 1187

@@ -104,15 +104,6 @@ step The road back to the basin
   kill 6004 x5 @64.85,32.53 era
   tip Take the north road out of the cave. Keep away from the southern ritual circle.
 
-step Helboars on the edge of the basin
-  when level>=52
-  when onquest 93684
-  when !has 8392 x6
-  zone Blasted Lands
-  kill 5993 x7 @51.80,35.40 era either
-  collect 8392 x6 anywhere either
-  tip Approach Kum’isha from the north. Split the helboars from the hounds. Leave if the infernal blocks your path.
-
 step Kum’isha below the rise
   when level>=52
   when onquest 93684
@@ -297,7 +288,7 @@ step The yard under the farmhouse
 step The other half of Janice’s charm
   when level>=52
   when !has 12722
-  when !complete 5051
+  when !has 12723
   when onquest 5051
   zone Western Plaguelands
   collect 12722 x1 npc 10801 @37.88,55.71 live
@@ -305,7 +296,7 @@ step The other half of Janice’s charm
 
 step Join the two halves
   when has 12722
-  when !complete 5051
+  when !has 12723
   when onquest 5051
   zone Western Plaguelands
   use 12722 quest 5051.1 @37.88,55.71 live

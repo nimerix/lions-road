@@ -994,6 +994,7 @@ step The Kolkar village from south to north
   tip Take centaurs and scouts on the west side, then maulers to the east. Finish on the way back south. Skip any short counts if the village is empty.
 
 step Warug after the Kolkar
+  when level>=33
   when complete 1386
   when rep "Magram Clan Centaur" Friendly
   zone Desolace
@@ -1070,6 +1071,7 @@ step Bibbly's hut
   accept 79235
 
 step Reagents for Kreldig
+  when level>=33
   when complete 1459
   zone Desolace
   turnin 1459

@@ -1220,6 +1220,7 @@ step Folsom and the crate
 step Stormwind from Darkshire
   when zone "Duskwood"
   zone Duskwood
+  goto 77.59,44.38 "Darkshire flight master" era
   fly "Stormwind"
 
 step Collin in the Mage Quarter

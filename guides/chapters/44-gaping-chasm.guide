@@ -242,6 +242,7 @@ step The compound report if the cave is done
   turnin 5863
 
 step The gland from the valley
+  when has 8428
   when complete 2605
   zone Tanaris
   turnin 2605

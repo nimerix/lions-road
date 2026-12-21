@@ -75,7 +75,6 @@ step Magtoor at the western camp
   accept 93679
 
 step Onku’s vision beside Magtoor
-  when !complete 93679
   when onquest 93679
   zone Swamp of Sorrows
   complete 93679 @24.69,31.48 era

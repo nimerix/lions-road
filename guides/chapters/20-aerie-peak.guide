@@ -288,6 +288,7 @@ step Privateer Bloads at the docks
   accept 617
 
 step Akiris reeds on the way north
+  when onquest 617
   when level>=42
   collect 4029 x10 quest 617.1 npc 1907 @25.67,61.32 era
   tip Follow the beach north and leave at the bend. Avoid Lord Sakrasis. Skip any missing reeds.
@@ -308,6 +309,7 @@ step The spring above the naga beach
   tip Turn inland from the reeds. Approach the spring from the west. If Lord Sakrasis is on the water, skip the spring and head for the ruins.
 
 step Zanzil's mixture from both camps
+  when onquest 621
   when level>=42
   along until mixture
   collect 4016 x12 quest 621.1 npc 1488 @34.65,51.78 era
@@ -323,16 +325,19 @@ step The west wall of the ruins
   tip Use the gap between the buildings. Loot the first zombies for Zanzil’s Mixture before pulling the two named pirates.
 
 step Maury and Jon-Jon in the western ruins
+  when onquest 609
   when level>=42
   collect 3924 quest 609.1
   collect 3925 quest 609.2
   tip Pull the named pirates away from the zombies. Loot both for mixture.
 
 step Chucky in the eastern ruins
+  when onquest 609
   when level>=42
   collect 3926 quest 609.3
 
 step The last mixture before leaving the ruins
+  when onquest 621
   when level>=42
   label mixture
   collect 4016 x12 quest 621.1 npc 1488 @38.62,58.54 era

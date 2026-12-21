@@ -473,7 +473,7 @@ step The portal beside the dock
   enter "Darnassus"
 
 step The pool inside the Temple of the Moon
-  when !complete 4441
+  when !has 5646
   when onquest 4441
   zone Darnassus
   use 11682 quest 4441.1 @39.46,84.52 live

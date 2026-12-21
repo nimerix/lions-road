@@ -218,7 +218,6 @@ step Hearts and oil for Windblade
 
 step The trail east from Windblade
   when onquest 3442
-  when !complete 3442
   zone Searing Gorge
   along until flame
   collect 10509 x4 quest 3442.1

@@ -1755,10 +1755,3 @@ step Before your riding lesson
   when level<40
   level 40
   tip Return any outstanding reports before making the mount trip.
-
-step Curly at the fallen tree
-  tip Watch for Ghostmaw and Mad Marrius along the river. Leave the water if either approaches.
-  accept 94857
-
-step Back to Booty Bay
-  enter "Booty Bay"

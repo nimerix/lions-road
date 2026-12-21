@@ -1325,3 +1325,7 @@ step Thelsamar from Stormwind
   zone Stormwind City
   goto 66.30,62.67 "Stormwind flight master" era
   fly "Thelsamar"
+
+step The road into Thelsamar
+  zone Loch Modan
+  enter "Loch Modan"

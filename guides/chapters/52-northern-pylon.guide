@@ -182,9 +182,14 @@ step Scales if you missed Shizzle
   zone Un'Goro Crater
   accept 4503
 
+step Bones from the same diemetradons
+  when onquest 3882
+  zone Un'Goro Crater
+  along until settle
+  collect 11114 x8 quest 3882.1 npc 9163 @46.18,24.73 era
+
 step The last scales for Shizzle
   when onquest 4503
-  when !complete 4503
   zone Un'Goro Crater
   along until settle
   collect 11831 x8 quest 4503.2 npc 9166 @56.40,11.40 era
@@ -306,7 +311,6 @@ step Tar on the northern bank
   collect 11834 x12 quest 4504.1 npc 6517 @47.08,34.57 era
 
 step Bones from the last few adults
-  when !complete 3882
   when has 11114 x6
   when onquest 3882
   zone Un'Goro Crater
