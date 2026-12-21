@@ -462,6 +462,7 @@ step Granite while you're still at Southshore
   tip Check the walls at the mouth of the yeti cave. Pull one yeti at a time. If the entrance is crowded, leave the rest for Alterac.
 
 step Phin Odelic
+  when !onquest 323
   zone Hillsbrad Foothills
   accept 659
 
@@ -585,6 +586,7 @@ step Stormwind Keep
 
 step A message for Refuge Pointe
   only Warrior
+  when !onquest 323
   when level>=30
   when !turnedin 690
   zone Stormwind City

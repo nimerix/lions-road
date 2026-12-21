@@ -478,9 +478,3 @@ step Demar at Farholde
   when onquest 95066
   zone Riverglades
   turnin 95066
-
-step From Farholde to the valley
-  when zone "Riverglades"
-  zone Riverglades
-  goto 60.59,81.57 "Farholde Keep flight master" live
-  fly "Thelsamar"

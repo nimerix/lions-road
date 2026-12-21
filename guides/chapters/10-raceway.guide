@@ -7,12 +7,16 @@ levels 30-34
 zone Wetlands
 next lions-road/alliance/human-solo/rebel-camp
 
-step Elling's letter at the Deepwater Tavern
+step Menethil before the crossing
+  when level>=32
   skipto rebel when turnedin 187
   skipto firstport when turnedin 616
-  skipto stands when zone "Thousand Needles"
-  skipto stands when onquest 5762
   skipto restored when turnedin 79229
+  skipto stands when onquest 5762
+  zone Wetlands
+  enter "Wetlands"
+
+step Elling's letter at the Deepwater Tavern
   when onquest 1248
   zone Wetlands
   turnin 1248
@@ -84,11 +88,15 @@ step The wreck if you left the captain
   abandon 290 -- Only if you need the slot for Theramore. Skip to keep your progress.
 
 step Red Jack at the docks
+  when !onquest 5762
+  when !zone "Thousand Needles"
   when !turnedin 616
   zone Wetlands
   accept 1132
 
 step The Theramore ferry
+  skipto stands when onquest 5762
+  skipto stands when zone "Thousand Needles"
   when !turnedin 616
   zone Wetlands
   keep boarding The southern dock serves Theramore.
@@ -374,7 +382,6 @@ step The pass to Gadgetzan
 
 step Gadgetzan
   when !turnedin 616
-  skipto restored when turnedin 79229
   zone Tanaris
   getfp "Gadgetzan"
 
@@ -429,14 +436,6 @@ step Ratchet flight master
   getfp "Ratchet"
   tip Stay east of Camp Taurajo and the Crossroads.
 
-step Ratchet if you already crossed Desolace
-  label restored
-  when turnedin 79229
-  when zone "Desolace"
-  zone Desolace
-  goto 64.67,10.44 "Nijel's Point flight master" era
-  fly "Ratchet"
-
 step Gazlowe in Ratchet
   when onquest 1178
   zone The Barrens
@@ -484,13 +483,26 @@ step Ratchet after the island
   zone The Barrens
   goto 63.80,38.75 "Ratchet docks" era r 25
 
+step The westbound flight from Ratchet
+  when zone "The Barrens"
+  when level>=31
+  skipto forest when onquest 1017
+  skipto forest when onquest 1140
+  skipto westbound when taxi "Stonetalon Peak"
+  zone The Barrens
+  goto 63.12,37.11 "Ratchet flight master" era
+
 step Sputtervalve before leaving Ratchet
+  skipto forest when onquest 1017
+  skipto forest when onquest 1140
+  skipto westbound when level>=31
   when turnedin 1094
   when level<32
   zone The Barrens
   accept 1095
 
 step Sarilus north of the Crossroads
+  label forest
   when onquest 1017
   zone The Barrens
   collect 5537 quest 1017.1 npc 3986 @48.22,19.15 era
@@ -730,7 +742,26 @@ step The two circles for Delgren
   zone Ashenvale
   turnin 1140
 
+step From Ratchet to Stonetalon Peak
+  label westbound
+  when zone "The Barrens"
+  when !onquest 1095
+  when taxi "Stonetalon Peak"
+  zone The Barrens
+  goto 63.12,37.11 "Ratchet flight master" era
+  fly "Stonetalon Peak"
+  keep boarding Head for the Charred Vale. If the flight is unavailable, take the road to Talondeep Path.
+
+step The northern road if you missed the flight
+  when zone "The Barrens"
+  zone The Barrens
+  keep safety Stay east of the Crossroads. Use the gap east of the Horde guards at Mor'shan.
+  note "Stay east of the Crossroads. Use the gap east of the Horde guards at Mor'shan."
+  goto 48.44,11.33 "Pass to Ashenvale" era
+  enter "Ashenvale"
+
 step The flight to the peak from Astranaar
+  when zone "Ashenvale"
   when !onquest 1095
   when taxi "Stonetalon Peak"
   zone Ashenvale
@@ -1071,6 +1102,7 @@ step Smeed at the camp
   turnin 5561
 
 step Bibbly's hut
+  label restored
   only Alliance
   zone Desolace
   turnin 79229
@@ -1091,6 +1123,23 @@ step The Ratchet flight from Nijel's Point
   zone Desolace
   goto 64.67,10.44 "Nijel's Point flight master" era
   fly "Ratchet"
+
+step Gazlowe if you came straight from Desolace
+  when onquest 1178
+  zone The Barrens
+  turnin 1178
+  accept 1180
+
+step Kravel's letter if you missed the first Ratchet stop
+  when onquest 1111
+  zone The Barrens
+  turnin 1111
+  accept 1112
+
+step Sputtervalve if you missed the first Ratchet stop
+  when onquest 1094
+  zone The Barrens
+  turnin 1094
 
 step Dizzywig after the western forest
   when onquest 1039

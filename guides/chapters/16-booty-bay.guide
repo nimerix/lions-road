@@ -971,7 +971,9 @@ step The baron upstairs
 
 step Revilgaz if you already have the plans
   when complete 1182
+  when has 5852
   zone Stranglethorn Vale
+  collect 5852 x1 anywhere optional
   turnin 1182
   accept 1183
 

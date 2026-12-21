@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/rebel-camp
 title The northern river and Booty Bay
 folder Lion's Road 3.0 - Alliance solo 1-60
-version 12
+version 13
 faction Alliance
 levels 34-35
 zone Stranglethorn Vale
@@ -590,6 +590,13 @@ step Krazek's order for the western swamp
   zone Stranglethorn Vale
   accept 1116
   tip Keep this for the whelps just east of Deadwind Pass.
+
+step The regulator for the baron
+  when turnedin 1181
+  when !turnedin 1182
+  when !onquest 1182
+  zone Stranglethorn Vale
+  accept 1182
 
 step The Salty Sailor Tavern
   zone Stranglethorn Vale

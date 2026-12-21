@@ -26,6 +26,12 @@ step Whelps just inside the swamp
   collect 5803 x10 quest 1116.1 npc 740
   tip Approach the western pools from the road. Take adolescent and dreaming whelps along the bank. Leave the rest for the return trip.
 
+step The west bank on the way to Biggs
+  zone Swamp of Sorrows
+  when level<35.48
+  level 35.48 grind 741
+  tip Take dreaming and adolescent whelps along the bank. Keep moving east as you clear the road.
+
 step Watcher Biggs
   when level>=34
   zone Swamp of Sorrows
@@ -50,7 +56,7 @@ step The pools on the way back to Biggs
   zone Swamp of Sorrows
   when level<36
   level 36 grind 1084
-  tip Take young crocolisks along the bank. Stop at 36 and head back to Biggs. Avoid Molt Thorn.
+  tip Take young crocolisks along the bank. At 36, take the report to Biggs. Avoid Molt Thorn.
 
 step Return to Biggs
   when level>=35
@@ -60,7 +66,7 @@ step Return to Biggs
 
 step Biggs's lost caravan
   when turnedin 1396
-  when level>=36
+  when level>=35
   zone Swamp of Sorrows
   accept 1421
 
@@ -264,6 +270,39 @@ step Kaleb's letter before the expedition
   zone Stranglethorn Vale
   turnin 622
 
+step Wendel by the compound
+  when level>=36
+  when level<38
+  when !turnedin 97047
+  when !onquest 97047
+  zone Stranglethorn Vale
+  accept 97047
+  tip Pull the commandos out of the camp one at a time. Check the cage before heading inside.
+
+step The bend inside Kurzen's cave
+  when level>=36
+  when level<38
+  when onquest 97047
+  zone Stranglethorn Vale
+  collect 216616 quest 97047.1 npc 939 @46.69,6.21 era
+  collect 216617 quest 97047.2 @49.60,7.80 era
+  tip Take the key from Kurzen Elites on the way to the supply crate. Stay out of the northern chamber with the colonel. Skip the cave if the casters won't split.
+
+step Wendel on the way out
+  when level>=36
+  when level<38
+  when complete 97047
+  zone Stranglethorn Vale
+  turnin 97047
+  accept 97048
+
+step Leave the key if the cave was occupied
+  when level>=36
+  when level<38
+  when onquest 97047
+  when !complete 97047
+  abandon 97047
+
 step The last tiger contract
   when level>=36
   when level<38
@@ -295,6 +334,23 @@ step Shadowmaws east of the lumber camp
   zone Stranglethorn Vale
   kill 684 x10 quest 192.1 @48.69,22.22 era
   tip Watch for stealthed panthers. Pull them away from the tigers.
+  note Leave Cozzle until 37. You can collect his key on the later visit for the agents.
+
+step Foreman Cozzle's key
+  when level>=37
+  when level<38
+  when onquest 1182
+  zone Stranglethorn Vale
+  collect 5851 x1 npc 4723 @42.64,18.35 era
+  tip Pull his mechanics and geologists back toward the river.
+
+step The footlocker south of the camp
+  when level>=37
+  when level<38
+  when onquest 1182
+  when has 5851
+  zone Stranglethorn Vale
+  collect 5852 quest 1182.1 @43.33,20.33 era
 
 step The panther report
   when level>=36

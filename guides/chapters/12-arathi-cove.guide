@@ -1,5 +1,5 @@
 guide lions-road/alliance/human-solo/arathi-cove
-title Witherbark Village, Southshore and the Badlands
+title Witherbark Village, Southshore and Ironforge
 folder Lion's Road 3.0 - Alliance solo 1-60
 version 15
 faction Alliance
@@ -568,7 +568,7 @@ step The bellows while the path is open
   when onquest 95534
   zone Alterac Mountains
   complete 95534 @60.03,45.65 live -- Inspect the bellows in the village.
-  tip Keep away from Jailor Borhuin. If the forge is busy you can try again on the return through Strahnbrad.
+  tip Keep away from Jailor Borhuin. Skip the bellows if the forge is busy.
 
 step Maleb after the spies
   when complete 512
@@ -595,7 +595,6 @@ step The letter for Stormpike
   when onquest 514
   zone Ironforge
   turnin 514
-  accept 525
 
 step The king's memorial
   when complete 689
@@ -615,193 +614,7 @@ step Stormpike's request for Ironband
   zone Ironforge
   accept 707
 
-step Thelsamar from Ironforge after the letter
-  when zone "Ironforge"
+step South to Darkshire from the Great Forge
   zone Ironforge
   goto 55.89,47.87 "Ironforge flight master" era
-  fly "Thelsamar"
-
-step Ghak on the way out of Thelsamar
-  when level>=36
-  zone Loch Modan
-  accept 2500
-  tip Gather fangs and gizzards on the way. Save the stone shards for Lotwil on the next visit.
-
-step Ironband east of the pass
-  when onquest 707
-  zone Loch Modan
-  turnin 707
-  accept 738
-  tip Save the skeleton at Agmond's End for the second trip.
-
-step The southern pass above Hammertoe's dig
-  zone Loch Modan
-  goto 47.19,80.82 "Badlands pass" era
-  enter "Badlands"
-
-step The approach to the excavation
-  when level>=36
-  when onquest 2500
-  zone Badlands
-  along until camp
-  collect 7846 x10 quest 2500.2 npc 2727 @50.26,40.01 era
-  collect 7847 x5 quest 2500.1 npc 2829 @57.46,28.59 era
-
-step Ryedol and Sigrun first
-  label camp
-  zone Badlands
-  accept 719
-  accept 718
-  tip Keep east of Uldaman, then follow the rim of the dig south to the camp. Take both orders before entering.
-
-step Artifacts on the way through the dig
-  when level>=35
-  when onquest 97617
-  zone Badlands
-  along until map
-  collect 278402 x8 quest 97617.1 npc 2739 @52.32,32.71 era
-
-step Ryedol's pick
-  when level>=35
-  when onquest 719
-  zone Badlands
-  collect 4616 quest 719.1 npc 2739 @52.32,32.71 era
-  tip Pull tunnelers to the rim. Darkweavers drop the pick too. Leave it if it hasn't dropped by the map.
-
-step The crumpled map
-  label map
-  zone Badlands
-  accept 720
-
-step The mining helmet by the map
-  when level>=35
-  when onquest 97617
-  zone Badlands
-  collect 278403 quest 97617.2 @53.07,34.48 era
-
-step Artifacts between the helmet and the crate
-  when level>=35
-  when onquest 97617
-  zone Badlands
-  collect 278402 x8 quest 97617.1 npc 2739 @53.43,33.44 era
-  tip Loot the tunnelers by the helmet as you go east. Keep any missing artifacts for the bonesnappers.
-
-step The ridge east of Hammertoe’s dig
-  when level<36.28
-  when level>=35
-  when onquest 718
-  when !complete 718
-  zone Badlands
-  kill 2731 x3 @60.61,30.48 era
-  tip Watch for prowling cats as you go northeast. Stay on the near side of the ogre camp.
-
-step The space to pull the mystics
-  when level<36.28
-  when level>=35
-  when onquest 718
-  when !complete 718
-  zone Badlands
-  kill 2906 x3 @65.52,22.05 era
-  tip Pull the warriors down the hill before approaching the crate. Do not fight the whole camp.
-
-step The mystics by the supply crate
-  when level<36.28
-  when level>=35
-  when onquest 718
-  when !complete 718
-  zone Badlands
-  kill 2907 x2 @66.33,22.05 era
-  tip Use the slope to break line of sight. Skip the crate if the mystics are still together.
-
-step The crate in the northeast camp
-  when level>=35
-  when onquest 718
-  zone Badlands
-  collect 4629 quest 718.1 @66.60,22.00 era
-  tip Pull the mystics and warriors one at a time. If the crate is guarded by several at once, leave it for the next visit.
-
-step The way back from the crate
-  when level<36.28
-  when level>=35
-  when complete 718
-  zone Badlands
-  kill 2731 x2 @59.09,25.58 era
-  tip Return west along the north rim. Leave the excavation and head south to Sigrun.
-
-step The last slope back to Sigrun
-  when level<36.3
-  when level>=35
-  when complete 718
-  when !onquest 2500
-  zone Badlands
-  kill 2727 x4 @50.26,40.01 era
-  tip Skirt the south side of the dig and work back to the camp.
-
-step Sigrun at the camp
-  when complete 718
-  when has 4629
-  zone Badlands
-  turnin 718
-  accept 733
-
-step The map for Ryedol
-  when onquest 720
-  zone Badlands
-  turnin 720
-
-step The pick for Ryedol
-  when complete 719
-  when has 4616
-  zone Badlands
-  turnin 719
-
-step Coyotes between camp and the dig
-  when level>=36
-  when onquest 2500
-  zone Badlands
-  along until scrap
-  collect 7846 x10 quest 2500.2 npc 2727 @50.26,40.01 era
-  collect 7847 x5 quest 2500.1 npc 2829 @60.21,30.10 era
-
-step The western rim on the second pass
-  when level<36.28
-  when level>=35
-  when onquest 733
-  when !onquest 2500
-  when !onquest 703
-  zone Badlands
-  kill 2727 x4 @50.97,38.08 era
-  tip Follow the rim northeast. Keep clear of the cave on the north side of the dig.
-
-step Scrap on the eastern ridge
-  when level>=35
-  label scrap
-  when onquest 733
-  zone Badlands
-  collect 4630 x7 quest 733.1 npc 2906 @64.36,23.75 era
-  tip Stay outside the tents. Warriors and mystics both carry scrap. If the camp is clear, bring the rest on your next trip.
-
-step Back with Sigrun's scrap
-  when complete 733
-  when has 4630 x7
-  zone Badlands
-  turnin 733
-
-step The northern road back to the pass
-  when level>=36
-  when onquest 2500
-  zone Badlands
-  along until back
-  collect 7846 x10 quest 2500.2 npc 2727 @48.85,42.42 era
-  collect 7847 x5 quest 2500.1 npc 2829 @48.91,27.41 era
-
-step Back through the pass
-  label back
-  zone Badlands
-  goto 47.19,80.82 "Return north into Loch Modan" map 1432 era
-  enter "Loch Modan"
-
-step Fly south to Darkshire
-  zone Loch Modan
-  goto 33.94,50.79 "Thelsamar flight master" era
   fly "Darkshire"

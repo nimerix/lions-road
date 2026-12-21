@@ -1,312 +1,37 @@
 guide lions-road/alliance/human-solo/gurubashi
-title The Badlands, Farholde and the cape
+title Sunnyglade, Powderfuse Port and the Badlands
 folder Lion's Road 3.0 - Alliance solo 1-60
 version 15
 faction Alliance
 levels 37-40
-zone Loch Modan
+zone Riverglades
 next lions-road/alliance/human-solo/booty-bay
 
-step Booty Bay to Thelsamar
-  skipto pirates when level>=39.86
-  when zone "Stranglethorn Vale"
-  zone Stranglethorn Vale
-  goto 27.53,77.67 "Booty Bay flight master" era
-  fly "Thelsamar"
-
-step Ghak before the Badlands pass
-  when !turnedin 2500
-  when !onquest 2500
-  zone Loch Modan
-  accept 2500
-
-step South through the pass
-  zone Loch Modan
-  goto 47.19,80.82 "Badlands pass" era
-  enter "Badlands"
-
-step Gizzards and fangs on the way to Martek
-  when onquest 2500
-  zone Badlands
-  along until wings
-  collect 7847 x5 quest 2500.1 npc 2829 @57.46,28.59 era
-  collect 7846 x10 quest 2500.2 npc 2727 @50.26,40.01 era
-
-step Ryedol's pick
-  when level>=35
-  when onquest 719
-  zone Badlands
-  collect 4616 quest 719.1 npc 2739 @52.32,32.71 era
-  tip Pull tunnelers to the rim. Darkweavers drop the pick too. Leave it if it hasn't dropped by the map.
-
-step The pick for Ryedol
-  when complete 719
-  zone Badlands
-  turnin 719
-
-step Martek in the ravine
-  when onquest 1106
-  zone Badlands
-  turnin 1106
-  accept 1108
-
-step Rigglefuzz beside Martek
-  when !turnedin 703
-  when !onquest 703
-  zone Badlands
-  accept 703
-
-step Starving buzzards east of Martek
-  label wings
-  when onquest 703
-  zone Badlands
-  collect 3404 x4 quest 703.1 npc 2829 @60.75,39.65 era
-  tip Take starving buzzards only. Keep their gizzards for Ghak.
-
-step The last reagents by the dig
-  when onquest 2500
-  zone Badlands
-  collect 7846 x10 quest 2500.2 npc 2727 @50.26,40.01 era
-  collect 7847 x5 quest 2500.1 npc 2829 @60.21,30.10 era
-  tip Leave any missing fangs or gizzards for the next visit. Avoid the eastern ravine.
-
-step Rigglefuzz on the return through the camp
-  when complete 703
-  zone Badlands
-  turnin 703
-
-step Rock fragments on the western hills
-  when onquest 2500
-  zone Badlands
-  along until slabs
-  collect 7848 x5 quest 2500.3 npc 2735 @21.20,45.88 era
-
-step Ridge stalkers on the approach to Lotwil
-  zone Badlands
-  when level<38
-  level 38 grind 2731
-  tip Follow the north rim toward Lotwil. Take single cats on the way to the elementals.
-
-step Lotwil on the west road
-  label west
-  when !turnedin 710
-  when !onquest 710
-  zone Badlands
-  accept 710
-
-step The rocks west of Lotwil
-  when onquest 710
-  zone Badlands
-  collect 4626 x10 quest 710.1 npc 2735 @21.20,45.88 era
-  tip Keep any shards for Ghak. Take the lesser elementals first and stay outside the Horde camp.
-
-step Ghak's shards with the rock fragments
-  when onquest 2500
-  when !complete 2500
-  zone Badlands
-  collect 7848 x5 quest 2500.3 npc 2735 @18.81,42.99 era
-  tip Check the lesser elementals on the path back to Lotwil. Skip any missing shards at the end of that pass.
-
-step Lotwil's first test
-  when complete 710
-  zone Badlands
-  turnin 710
-  accept 711
-
-step The northwestern slope
-  label slabs
-  when level>=38
-  when onquest 711
-  zone Badlands
-  collect 4627 x3 quest 711.1 npc 92 @14.80,33.85 era
-  tip Take the slope north of Lotwil. Leave the greater elementals for the return.
-
-step Stone slabs for Lotwil
-  when complete 711
-  when has 4627 x3
-  zone Badlands
-  turnin 711
-
-step The east side of Agmond's End
-  when level>=38
-  when onquest 1108
-  zone Badlands
-  collect 5797 x10 quest 1108.1 npc 2893 @52.48,69.61 era
-  tip Approach from the east, well outside the tents. Keep to the scattered bonesnappers. Stay out of Murdaloc’s camp.
-
-step The skeleton on the north edge of Agmond's End
-  when level>=38
-  when onquest 738
-  zone Badlands
-  turnin 738
-  tip Approach the skeleton from the north. Leave if Murdaloc is in the way.
-
-step Indurium for Martek on the north road
-  when complete 1108
-  when has 5797 x10
-  zone Badlands
-  turnin 1108
-  accept 1137
-
-step The road back to Thelsamar
-  zone Badlands
-  enter "Loch Modan"
-
-step Ghak's reagents
-  when complete 2500
-  zone Loch Modan
-  turnin 2500
-
-step Refuge Pointe before crossing the highlands
-  skipto village when level>=39.35
-  zone Loch Modan
-  goto 33.94,50.79 "Thelsamar flight master" era
-  fly "Refuge Pointe"
-
-step Shards of Myzrael
-  when level>=37
-  zone Arathi Highlands
-  accept 642
-
-step Drywhisker Gorge
-  when onquest 642
-  when level>=37
-  zone Arathi Highlands
-  collect 4435 x12 quest 642.1 npc 2572 @78.48,34.46 era
-  tip Stay south of Hammerfall and approach from the east side. Loot kobolds up the gorge and avoid Geomancer Flintdagger. Skip the shards if the cave is crowded.
-
-step The shards at the back of the cave
-  when level>=37
-  when complete 642
-  zone Arathi Highlands
-  turnin 642
-  accept 651
-
-step The circles of binding
-  when level>=38
-  when onquest 651
-  zone Arathi Highlands
-  collect 4484 quest 651.2
-  tip Take the key at the water circle. Pull one elemental at a time from the edge. Leave if Fozruk approaches.
-
-step The thunder circle on the way back to Refuge Pointe
-  when level>=38
-  when onquest 651
-  zone Arathi Highlands
-  collect 4485 quest 651.3
-  tip Go south from the farm. Pull a single elemental away from the stone. Avoid Fozruk.
-
-step Skuerto back at Refuge Pointe
-  when level>=38
-  when turnedin 691
-  zone Arathi Highlands
-  accept 693
-
-step The western circle and the inner binding stone
-  when level>=38
-  when onquest 651
-  zone Arathi Highlands
-  collect 4483 quest 651.1
-  turnin 651
-  tip Work around the outer edge of the fire circle. Use the inner stone when the path opens. Leave the giant alone.
-
-step The Boulderfist camp
-  when level>=38
-  when onquest 693
-  zone Arathi Highlands
-  collect 4525 quest 693.1 npc 2793 @54.75,81.87 era
-  tip Clear the approach in small pulls. Skip the wand if Molok the Crusher is near Kor'gresh Coldrage.
-
-step Faldir's Cove
-  when level>=38
-  zone Arathi Highlands
-  tip The tunnel southwest of Stromgarde leads down to the cove.
-  accept 663
-  turnin 663
-  accept 665
-  accept 662
-  accept 664
-
-step The professor's dive
-  when level>=38
-  when onquest 665
-  zone Arathi Highlands
-  complete 665 @33.87,80.6 era
-  tip Skip the defense if the professor is already away or the adds overwhelm you.
-
-step The professor's report
-  when level>=38
-  when complete 665
-  zone Arathi Highlands
-  turnin 665
-  accept 666
-
-step The two shipwrecks
-  when onquest 662,664,666
-  when level>=38
-  zone Arathi Highlands
-  collect 4487 quest 662.1
-  collect 4489 quest 662.2
-  collect 4488 quest 662.3
-  collect 4490 quest 662.4
-  kill 2595 x10 quest 664.1 @20.07,86.93 era
-  kill 2596 x3 quest 664.2 @18.16,87.01 era
-  tip Watch your breath between dives. Stay away from Prince Nazjak. Skip leftover naga when you finish the wrecks.
-  collect 4492 x10 quest 666.1 optional
-
-step The charts and logs for Nilzlix
-  when complete 662
-  zone Arathi Highlands
-  turnin 662
-
-step The gems if you defended the professor
-  when level>=38
-  when onquest 666
-  zone Arathi Highlands
-  collect 4492 x10 quest 666.1
-  tip Check the wrecks on the way back and leave any gems you can't reach safely.
-
-step Captain Steelgut after the dive
-  when level>=38
-  when complete 664
-  zone Arathi Highlands
-  turnin 664
-
-step The gems for Doctor Draxlegauge
-  when level>=38
-  when complete 666
-  zone Arathi Highlands
-  turnin 666
-  accept 668
-  turnin 668
-  accept 669
-
-step The wand for Skuerto
-  when level>=38
-  when complete 693
-  zone Arathi Highlands
-  turnin 693
-
-step Farholde from the highlands
-  label village
-  skipto homestretch when level<38
-  skipto homestretch when turnedin 94886
-  skipto homestretch when level>=40
-  when zone "Arathi Highlands"
-  zone Arathi Highlands
-  goto 45.79,46.13 "Refuge Pointe flight master" era
-  fly "Farholde Keep"
-
 step Farholde if you stayed at Thelsamar
-  skipto homestretch when level<38
-  skipto homestretch when turnedin 94886
-  skipto homestretch when level>=40
+  skipto homestretch when level>=39.86
+  skipto valley when turnedin 94886
+  skipto valley when turnedin 95118
+  skipto valley when level>=39.48
   when zone "Loch Modan"
   zone Loch Modan
   goto 33.94,50.79 "Thelsamar flight master" era
   fly "Farholde Keep"
 
+step Booty Bay to Farholde Keep
+  skipto homestretch when level>=39.86
+  skipto valley when turnedin 94886
+  skipto valley when turnedin 95118
+  skipto valley when level>=39.48
+  when zone "Stranglethorn Vale"
+  zone Stranglethorn Vale
+  goto 27.53,77.67 "Booty Bay flight master" era
+  fly "Farholde Keep"
+
 step The west road from Farholde
+  skipto homestretch when level>=39.86
+  skipto valley when turnedin 94886
+  skipto valley when turnedin 95118
+  skipto valley when level>=39.48
   zone Riverglades
   accept 94877
   accept 94879
@@ -318,6 +43,12 @@ step The empty stakes by the keep
   when !onquest 96009
   zone Riverglades
   accept 96009
+
+step The riverbank on the way to Sunnyglade
+  zone Riverglades
+  when level<38
+  level 38 grind 263343
+  tip Pull buzzards and vipers as you head west from the keep. Avoid the occupied camps until 38.
 
 step Curly at the fallen tree
   tip Watch for Ghostmaw and Mad Marrius along the river. Leave the water if either approaches.
@@ -779,173 +510,367 @@ step The water for Sister Rowland
   zone Riverglades
   turnin 96084
 
-step From the keep to the foothills
+step From Farholde to the valley
+  label valley
+  skipto homestretch when level>=39.86
+  when zone "Riverglades"
+  zone Riverglades
+  goto 60.59,81.57 "Farholde Keep flight master" live
+  fly "Thelsamar"
+
+step Booty Bay to Thelsamar
+  when zone "Stranglethorn Vale"
+  zone Stranglethorn Vale
+  goto 27.53,77.67 "Booty Bay flight master" era
+  fly "Thelsamar"
+
+step Ghak before the Badlands pass
+  when !turnedin 2500
+  when !onquest 2500
+  zone Loch Modan
+  accept 2500
+
+step Ironband east of the pass
+  when onquest 707
+  zone Loch Modan
+  turnin 707
+  accept 738
+  tip Visit the skeleton after Lotwil’s tests.
+
+step South through the pass
+  zone Loch Modan
+  goto 47.19,80.82 "Badlands pass" era
+  enter "Badlands"
+
+step Gizzards and fangs on the way to Martek
+  when onquest 2500
+  zone Badlands
+  along until wings
+  collect 7847 x5 quest 2500.1 npc 2829 @57.46,28.59 era
+  collect 7846 x10 quest 2500.2 npc 2727 @50.26,40.01 era
+
+step Ryedol and Sigrun first
+  zone Badlands
+  accept 719
+  accept 718
+  tip Keep east of Uldaman, then follow the rim of the dig south to the camp. Take both orders before entering.
+
+step Ryedol's pick
+  when level>=35
+  when onquest 719
+  zone Badlands
+  collect 4616 quest 719.1 npc 2739 @52.32,32.71 era
+  tip Pull tunnelers to the rim. Darkweavers drop the pick too. Leave it if it hasn't dropped by the map.
+
+step The crumpled map
+  label map
+  zone Badlands
+  accept 720
+
+step The crate in the northeast camp
+  when level>=35
+  when onquest 718
+  zone Badlands
+  collect 4629 quest 718.1 @66.60,22.00 era
+  tip Pull the mystics and warriors one at a time. If the crate is guarded by several at once, leave it for the next visit.
+
+step Sigrun at the camp
+  when complete 718
+  when has 4629
+  zone Badlands
+  turnin 718
+  accept 733
+
+step The map for Ryedol
+  when onquest 720
+  zone Badlands
+  turnin 720
+
+step The pick for Ryedol
+  when complete 719
+  when has 4616
+  zone Badlands
+  turnin 719
+
+step Scrap on the eastern ridge
+  when level>=35
+  when onquest 733
+  zone Badlands
+  collect 4630 x7 quest 733.1 npc 2906 @64.36,23.75 era
+  tip Stay outside the tents. Warriors and mystics both carry scrap. If the camp is clear, bring the rest on your next trip.
+
+step Back with Sigrun's scrap
+  when complete 733
+  when has 4630 x7
+  zone Badlands
+  turnin 733
+
+step Martek in the ravine
+  when onquest 1106
+  zone Badlands
+  turnin 1106
+  accept 1108
+
+step Rigglefuzz beside Martek
+  when !turnedin 703
+  when !onquest 703
+  zone Badlands
+  accept 703
+
+step Starving buzzards east of Martek
+  label wings
+  when onquest 703
+  zone Badlands
+  collect 3404 x4 quest 703.1 npc 2829 @60.75,39.65 era
+  tip Take starving buzzards only. Keep their gizzards for Ghak.
+
+step The last reagents by the dig
+  when onquest 2500
+  zone Badlands
+  collect 7846 x10 quest 2500.2 npc 2727 @50.26,40.01 era
+  collect 7847 x5 quest 2500.1 npc 2829 @60.21,30.10 era
+  tip Loot buzzards and coyotes on the rim. Avoid the eastern ravine.
+
+step Rigglefuzz on the return through the camp
+  when complete 703
+  zone Badlands
+  turnin 703
+
+step Rock fragments on the western hills
+  when onquest 2500
+  zone Badlands
+  along until slabs
+  collect 7848 x5 quest 2500.3 npc 2735 @21.20,45.88 era
+
+step Ridge stalkers on the approach to Lotwil
+  zone Badlands
+  when level<38
+  level 38 grind 2731
+  tip Follow the north rim toward Lotwil. Take single cats on the way to the elementals.
+
+step Lotwil on the west road
+  label west
+  when !turnedin 710
+  when !onquest 710
+  zone Badlands
+  accept 710
+
+step The rocks west of Lotwil
+  when onquest 710
+  zone Badlands
+  collect 4626 x10 quest 710.1 npc 2735 @21.20,45.88 era
+  tip Keep any shards for Ghak. Take the lesser elementals first and stay outside the Horde camp.
+
+step Ghak's shards with the rock fragments
+  when onquest 2500
+  when !complete 2500
+  zone Badlands
+  collect 7848 x5 quest 2500.3 npc 2735 @18.81,42.99 era
+  tip Check the lesser elementals on the path back to Lotwil. Skip any missing shards at the end of that pass.
+
+step Lotwil's first test
+  when complete 710
+  zone Badlands
+  turnin 710
+  accept 711
+
+step The northwestern slope
+  label slabs
+  when level>=38
+  when onquest 711
+  zone Badlands
+  collect 4627 x3 quest 711.1 npc 92 @14.80,33.85 era
+  tip Take the slope north of Lotwil. Leave the greater elementals for the return.
+
+step Stone slabs for Lotwil
+  when complete 711
+  when has 4627 x3
+  zone Badlands
+  turnin 711
+
+step The east side of Agmond's End
+  when level>=38
+  when onquest 1108
+  zone Badlands
+  collect 5797 x10 quest 1108.1 npc 2893 @52.48,69.61 era
+  tip Approach from the east, well outside the tents. Keep to the scattered bonesnappers. Stay out of Murdaloc’s camp.
+
+step The skeleton on the north edge of Agmond's End
+  when level>=38
+  when onquest 738
+  zone Badlands
+  turnin 738
+  tip Approach the skeleton from the north. Leave if Murdaloc is in the way.
+
+step Indurium for Martek on the north road
+  when complete 1108
+  when has 5797 x10
+  zone Badlands
+  turnin 1108
+  accept 1137
+
+step The road back to Thelsamar
+  zone Badlands
+  enter "Loch Modan"
+
+step Ghak's reagents
+  when complete 2500
+  zone Loch Modan
+  turnin 2500
+
+step Refuge Pointe before crossing the highlands
+  skipto homestretch when level>=39.48
+  zone Loch Modan
+  goto 33.94,50.79 "Thelsamar flight master" era
+  fly "Refuge Pointe"
+
+step Shards of Myzrael
+  when level>=37
+  zone Arathi Highlands
+  accept 642
+
+step Drywhisker Gorge
+  when onquest 642
+  when level>=37
+  zone Arathi Highlands
+  collect 4435 x12 quest 642.1 npc 2572 @78.48,34.46 era
+  tip Stay south of Hammerfall and approach from the east side. Loot kobolds up the gorge and avoid Geomancer Flintdagger. Skip the shards if the cave is crowded.
+
+step The shards at the back of the cave
+  when level>=37
+  when complete 642
+  zone Arathi Highlands
+  turnin 642
+  accept 651
+
+step The circles of binding
+  when level>=38
+  when onquest 651
+  zone Arathi Highlands
+  collect 4484 quest 651.2
+  tip Take the key at the water circle. Pull one elemental at a time from the edge. Leave if Fozruk approaches.
+
+step The thunder circle on the way back to Refuge Pointe
+  when level>=38
+  when onquest 651
+  zone Arathi Highlands
+  collect 4485 quest 651.3
+  tip Go south from the farm. Pull a single elemental away from the stone. Avoid Fozruk.
+
+step Skuerto back at Refuge Pointe
+  when level>=38
+  when turnedin 691
+  zone Arathi Highlands
+  accept 693
+
+step The western circle and the inner binding stone
+  when level>=38
+  when onquest 651
+  zone Arathi Highlands
+  collect 4483 quest 651.1
+  turnin 651
+  tip Work around the outer edge of the fire circle. Use the inner stone when the path opens. Leave the giant alone.
+
+step The Boulderfist camp
+  when level>=38
+  when onquest 693
+  zone Arathi Highlands
+  collect 4525 quest 693.1 npc 2793 @54.75,81.87 era
+  tip Clear the approach in small pulls. Skip the wand if Molok the Crusher is near Kor'gresh Coldrage.
+
+step Faldir's Cove
+  when level>=38
+  zone Arathi Highlands
+  tip The tunnel southwest of Stromgarde leads down to the cove.
+  accept 663
+  turnin 663
+  accept 665
+  accept 662
+  accept 664
+
+step The professor's dive
+  when level>=38
+  when onquest 665
+  zone Arathi Highlands
+  complete 665 @33.87,80.6 era
+  tip Skip the defense if the professor is already away or the adds overwhelm you.
+
+step The professor's report
+  when level>=38
+  when complete 665
+  zone Arathi Highlands
+  turnin 665
+  accept 666
+
+step The two shipwrecks
+  when onquest 662,664,666
+  when level>=38
+  zone Arathi Highlands
+  collect 4487 quest 662.1
+  collect 4489 quest 662.2
+  collect 4488 quest 662.3
+  collect 4490 quest 662.4
+  kill 2595 x10 quest 664.1 @20.07,86.93 era
+  kill 2596 x3 quest 664.2 @18.16,87.01 era
+  tip Watch your breath between dives. Stay away from Prince Nazjak. Skip leftover naga when you finish the wrecks.
+  collect 4492 x10 quest 666.1 optional
+
+step The charts and logs for Nilzlix
+  when complete 662
+  zone Arathi Highlands
+  turnin 662
+
+step The gems if you defended the professor
+  when level>=38
+  when onquest 666
+  zone Arathi Highlands
+  collect 4492 x10 quest 666.1
+  tip Check the wrecks on the way back and leave any gems you can't reach safely.
+
+step Captain Steelgut after the dive
+  when level>=38
+  when complete 664
+  zone Arathi Highlands
+  turnin 664
+
+step The gems for Doctor Draxlegauge
+  when level>=38
+  when complete 666
+  zone Arathi Highlands
+  turnin 666
+  accept 668
+  turnin 668
+  accept 669
+
+step Back to Refuge Pointe after the dive
+  when level<39
+  zone Arathi Highlands
+  level 39 grind 2561
+  tip Only if the wrecks left you short, take lone Highland Fleshstalkers on the way north. Stop at 39 before flying to the bay.
+
+step The wand for Skuerto
+  when level>=38
+  when complete 693
+  zone Arathi Highlands
+  turnin 693
+
+step From the keep to Booty Bay
   label homestretch
   when zone "Riverglades"
   zone Riverglades
   goto 60.59,81.57 "Farholde Keep flight master" live
-  fly "Southshore"
+  fly "Booty Bay"
 
-step The flight from the loch to the foothills
+step The flight from the loch to Booty Bay
   when zone "Loch Modan"
   zone Loch Modan
   goto 33.94,50.79 "Thelsamar flight master" era
-  fly "Southshore"
+  fly "Booty Bay"
 
-step Southshore from Refuge Pointe
+step Booty Bay from Refuge Pointe
   when zone "Arathi Highlands"
   zone Arathi Highlands
   goto 45.79,46.13 "Refuge Pointe flight master" era
-  fly "Southshore"
-
-step Maleb's reply from Stormpike
-  when onquest 525
-  zone Hillsbrad Foothills
-  turnin 525
-
-step Raleigh at the inn
-  when level>=39
-  when onquest 1052
-  zone Hillsbrad Foothills
-  turnin 1052
-
-step Maleb on the road north
-  when level>=39
-  when level<39.57
-  when turnedin 525
-  when !turnedin 537
-  when !onquest 537
-  zone Hillsbrad Foothills
-  accept 537
-
-step The main road into Alterac
-  when level>=39
-  when onquest 537
-  zone Hillsbrad Foothills
-  goto 55.50,16.60 "Pass into the mountains" era
-  enter "Alterac Mountains"
-
-step Shadow mages outside Strahnbrad
-  when level>=39
-  when onquest 537
-  zone Alterac Mountains
-  kill 2318 x4 quest 537.1 @60.26,43.98 era
-  tip Work around the edge of the village. Look for a Singed Note and leave the jailor alone.
-
-step The singed note in your bags
-  when has 213421
-  when !turnedin 95534
-  when !onquest 95534
-  zone Alterac Mountains
-  accept 95534 item 213421
-
-step The bellows in Strahnbrad
-  when onquest 95534
-  zone Alterac Mountains
-  complete 95534 @60.03,45.65 live -- Inspect the bellows in the village.
-  tip Check once. If the event is busy, keep moving.
-
-step The road toward Perenolde's house
-  when level>=39
-  when level<40
-  when onquest 537
-  zone Alterac Mountains
-  kill 2247 x3 @41.26,17.92 era
-  kill 2246 x4 @38.91,15.43 era
-  tip Pull the patrols out onto the road. Take the door once you have room. Skip the house if several mobs follow.
-
-step Nagaz in the house
-  when level>=39
-  when onquest 537
-  zone Alterac Mountains
-  collect 3672 quest 537.2 npc 2320 @39.22,14.31 era
-  tip Stay on the ground floor and leave Lord Aliden Perenolde alone. Skip the house if you cannot pull Nagaz by himself.
-
-step The chest behind Nagaz
-  when complete 537
-  when !turnedin 551
-  when !onquest 551
-  zone Alterac Mountains
-  collect 3706 x1 @39.18,14.66 era -- Check the chest behind Nagaz.
-  accept 551 item 3706
-  tip Skip if the chest is gone. Do not wait for it.
-
-step The south road from the mountains
-  when zone "Alterac Mountains"
-  zone Alterac Mountains
-  enter "Hillsbrad Foothills"
-  goto 55.50,16.60 "Road to Southshore" map 1424 era
-
-step Maleb at Southshore
-  when complete 537
-  zone Hillsbrad Foothills
-  turnin 537
-
-step Kundric near the inn
-  when complete 95534
-  zone Hillsbrad Foothills
-  turnin 95534
-
-step Dibbs and the parchment
-  when onquest 551
-  zone Hillsbrad Foothills
-  turnin 551
-  accept 554
-
-step The Hall of Explorers
-  zone Hillsbrad Foothills
-  goto 49.44,52.10 "Southshore flight master" era
-  fly "Ironforge"
-
-step Roetten in the Hall of Explorers
-  when onquest 1457
-  zone Ironforge
-  turnin 1457
-
-step Prospector Stormpike in the Hall of Explorers
-  when onquest 554
-  zone Ironforge
-  turnin 554
-
-step Stormwind from the Hall of Explorers
-  when zone "Ironforge"
-  zone Ironforge
-  goto 55.89,47.87 "Ironforge flight master" era
-  fly "Stormwind"
-
-step Direct to Stormwind if you missed the chest
-  when zone "Hillsbrad Foothills"
-  zone Hillsbrad Foothills
-  goto 49.44,52.10 "Southshore flight master" era
-  fly "Stormwind"
-
-step Mazen on the way to the kitchen
-  when turnedin 537
-  when !turnedin 1364
-  when !onquest 1364
-  when !turnedin 1363
-  when !onquest 1363
-  zone Stormwind City
-  accept 1363
-
-step Dellis beside Mazen
-  when onquest 1363
-  zone Stormwind City
-  turnin 1363
-  accept 1364
-
-step Angus Stern in the Mage Quarter
-  when turnedin 537
-  when level>=38
-  when !turnedin 212
-  when !onquest 212
-  zone Stormwind City
-  accept 212
-
-step Back to the bay with the cooking order
-  when zone "Stormwind City"
-  zone Stormwind City
-  goto 66.30,62.67 "Stormwind flight master" era
   fly "Booty Bay"
 
 step The cove report for Fleet Master Seahorn
@@ -971,11 +896,23 @@ step Catelyn if you missed the blade contract
   zone Stranglethorn Vale
   accept 610
 
-step The north road before the Bloodsail camps
-  skipto pirates when level>=39.86
+step The message from Wendel on arrival
+  when onquest 97048
+  zone Stranglethorn Vale
+  turnin 97048
+
+step Revilgaz before leaving the docks
+  when complete 1182
+  when has 5852
+  zone Stranglethorn Vale
+  collect 5852 x1 anywhere optional
+  turnin 1182
+  accept 1183
+  tip Keep the sponsorship for the next stop at the raceway.
+
+step The Salty Sailor Tavern before the coast
   zone Stranglethorn Vale
   sethome "Booty Bay"
-  tip Save the Bloodsail camps and Mistvale for the return. Take the road north and stay clear of the arena.
 
 step The regulator for the baron
   when turnedin 1181
@@ -983,326 +920,19 @@ step The regulator for the baron
   when !onquest 1182
   zone Stranglethorn Vale
   accept 1182
-
-step Crank before a first visit to the river
-  when level<39.25
-  when !turnedin 605
-  when !onquest 605
-  zone Stranglethorn Vale
-  accept 605
-
-step Kebok's contracts on the way upstairs
-  when level<39.25
-  when !turnedin 213
-  when !onquest 213
-  zone Stranglethorn Vale
-  accept 213
-
-step Gnaz in the hills above the road
-  when !turnedin 97420
-  when !onquest 97420
-  zone Stranglethorn Vale
-  accept 97420
-  tip Approach his workshop from the road. Take the oil request before going to the lumber camp.
-
-step Barnil and Hemet if you missed the expedition
-  when !turnedin 583
-  zone Stranglethorn Vale
-  accept 583
-  turnin 583
-
-step Hemet's first raptor hunt
-  when turnedin 583
-  when !turnedin 194
-  when !onquest 194
-  zone Stranglethorn Vale
-  accept 194
-
-step Basilisks on the western ridge
-  when onquest 605
-  zone Stranglethorn Vale
-  along until spines
-  collect 3918 x10 quest 605.1 npc 689 @24.19,17.72 era
-
-step Raptors west of the river
-  when level>=32
-  when onquest 194
-  zone Stranglethorn Vale
-  kill 685 x10 quest 194.1 @26.55,16.03 era
-
-step The ridge before returning to Hemet
-  label spines
-  when !complete 605
-  when onquest 605
-  zone Stranglethorn Vale
-  collect 3918 x10 quest 605.1 npc 689 @24.19,17.72 era
-  tip Use the basilisks just south of the raptors. Leave the last shards if the ridge is empty.
-
-step Hemet by the river
-  when complete 194
-  zone Stranglethorn Vale
-  turnin 194
-
-step Lashtails east of the river
-  when turnedin 194
-  when !turnedin 195
-  when !onquest 195
-  zone Stranglethorn Vale
-  accept 195
-
-step Stalkers if you missed the third contract
-  when turnedin 195
-  when !turnedin 196
-  when !onquest 196
-  zone Stranglethorn Vale
-  accept 196
-
-step The last tiger contract
-  zone Stranglethorn Vale
-  when turnedin 187
-  accept 188
-
-step The next panther hunt
-  zone Stranglethorn Vale
-  when turnedin 191
-  accept 192
-
-step Sin'Dall west of the camp
-  when onquest 188
-  zone Stranglethorn Vale
-  collect 3879 quest 188.1 npc 729 @31.47,15.50 era
-  tip Check the hill once. If Sin'Dall is dead, keep going.
-
-step Sin'Dall's paw
-  when complete 188
-  zone Stranglethorn Vale
-  turnin 188
-
-step The letter for Corporal Kaleb
-  when onquest 622
-  zone Stranglethorn Vale
-  turnin 622
-
-step Private Thorsen's message
-  when !turnedin 200
-  when !turnedin 215
-  when !onquest 215
-  zone Stranglethorn Vale
-  accept 215
-  tip Only stop if you just saved him from the ambush. If he isn't offering the message, carry on.
-
-step The ambush report for Doren
-  when onquest 215
-  zone Stranglethorn Vale
-  turnin 215
-  accept 200
-
-step Yohwa's orders if you came straight to the river
-  when !turnedin 203
-  when !onquest 203
-  zone Stranglethorn Vale
-  accept 203
-
-step Medicine for the patrol
-  when !turnedin 204
-  when !onquest 204
-  zone Stranglethorn Vale
-  accept 204
-
-step Remedies on the way to the fighters
-  when onquest 204
-  when onquest 203
-  zone Stranglethorn Vale
-  along until fighters
-  collect 2633 x7 quest 204.1 npc 940 @43.89,9.79 era
-
-step The outer patrols
-  label fighters
-  when onquest 203
-  zone Stranglethorn Vale
-  kill 937 x15 quest 203.1 @45.30,11.27 era
-  tip Draw the fighters away from the huts. Stay out of the cave.
-
-step Remedies by the road into the compound
-  when onquest 204
-  zone Stranglethorn Vale
-  collect 2633 x7 quest 204.1 npc 940 @43.89,9.79 era
-  collect 2634 quest 204.2 @44.49,9.72 era
-  tip Pull fighters and medicine men away from the huts. Check the supply crate for the fern extract. Stay outside the cave and skip any remaining remedies after one circuit.
-
-step The patrol report
-  when complete 203
-  zone Stranglethorn Vale
-  turnin 203
-
-step Medicine for the Rebel Camp
-  when complete 204
-  zone Stranglethorn Vale
-  turnin 204
-
-step The camp's second patrol
-  when !onquest 574
-  when !turnedin 574
-  when turnedin 203
-  when turnedin 204
-  zone Stranglethorn Vale
-  accept 574
-
-step Herod's records outside the cave
-  when onquest 200
-  zone Stranglethorn Vale
-  turnin 200
-
-step The key in the records
-  when turnedin 200
-  when !turnedin 329
-  when !turnedin 328
-  when !onquest 328
-  zone Stranglethorn Vale
-  accept 328
-
-step Wendel by the compound
-  when !turnedin 97047
-  when !onquest 97047
-  zone Stranglethorn Vale
-  accept 97047
-  tip Pull the commandos out of the camp one at a time. Check the cage before heading inside.
-
-step Commandos outside Kurzen's cave
-  when onquest 574
-  when level>=33
-  zone Stranglethorn Vale
-  kill 938 x10 quest 574.1 @45.96,8.66 era
-  kill 941 x6 quest 574.2 @46.43,7.87 era
-  tip Fight at the entrance. Pull one at a time. Stop before the bend and check the cave before continuing. Skip the rest if the patrols won't split.
-
-step The bend inside Kurzen's cave
-  when onquest 97047
-  zone Stranglethorn Vale
-  collect 216616 quest 97047.1 npc 939 @46.69,6.21 era
-  collect 216617 quest 97047.2 @49.60,7.80 era
-  tip Take the key from Kurzen Elites on the way to the supply crate. Stay out of the northern chamber with the colonel. Skip the cave if the casters won't split.
-
-step Herod's strongbox by the supplies
-  when onquest 328
-  zone Stranglethorn Vale
-  turnin 328
-  accept 329
-
-step Wendel on the way out
-  when complete 97047
-  zone Stranglethorn Vale
-  turnin 97047
-  accept 97048
-
-step Special Forces report
-  when complete 574
-  zone Stranglethorn Vale
-  turnin 574
-
-step Doren at the Rebel Camp
-  when onquest 329
-  zone Stranglethorn Vale
-  turnin 329
-  accept 330
-  turnin 330
-  accept 331
-  turnin 331
-
-step Leave the key if the cave was occupied
-  when onquest 97047
-  when !complete 97047
-  abandon 97047
-
-step Oil drums by the lumber mill
-  when onquest 97420
-  zone Stranglethorn Vale
-  along until oil
-  collect 277986 x4 quest 97420.1 @42.33,18.46 era
-
-step Foreman Cozzle's key
-  when onquest 1182
-  zone Stranglethorn Vale
-  collect 5851 x1 npc 4723 @42.64,18.35 era
-  tip Pull his mechanics and geologists back toward the river. Look for oil as you clear the building.
-
-step The last drums before the footlocker
-  label oil
-  when onquest 97420
-  zone Stranglethorn Vale
-  collect 277986 x4 quest 97420.1 npc 1097 @42.17,18.70 era
-  tip Check the mechanics and drums outside. Leave missing oil once you have the blueprints.
-
-step Geologists east of the river
-  when onquest 213
-  zone Stranglethorn Vale
-  loop
-  goto 42.35,22.22 era
-  goto 44.67,22.17 era
-  collect 4106 x8 quest 213.1 npc 1096
-  tip Cross the river south of the mill. Loot geologists on the lower slopes. Skip any missing crystals after one pass. Stay away from Foreman Cozzle.
-
-step The footlocker south of the camp
-  when onquest 1182
-  when has 5851
-  zone Stranglethorn Vale
-  collect 5852 quest 1182.1 @43.33,20.33 era
-
-step Shadowmaws on the ridge east of Cozzle
-  when onquest 192
-  zone Stranglethorn Vale
-  kill 684 x10 quest 192.1 @47.67,22.32 era
-  tip Pull stealthed panthers away from the tigers. Avoid Bhag'thera. Leave missing kills if the ridge is empty.
-
-step Lashtails on the bank back north
-  when onquest 195
-  zone Stranglethorn Vale
-  kill 686 x10 quest 195.1 @38.24,20.49 era
-  tip Cross west from the mill and follow the river back to camp.
-
-step Lashtails for Hemet
-  when complete 195
-  zone Stranglethorn Vale
-  turnin 195
-  accept 196
-
-step The panther report
-  when complete 192
-  zone Stranglethorn Vale
-  turnin 192
-
-step Gnaz on the road back south
-  when complete 97420
-  zone Stranglethorn Vale
-  turnin 97420
-
-step Home after the lumber camp
-  when bound "Booty Bay"
-  when has 6948
-  when !cooldown item 6948
-  hearth "Booty Bay"
+  tip Keep this for the agents at the lumber camp. Stay south of the arena for now.
 
 step Shards for Crank
   when complete 605
   zone Stranglethorn Vale
+  collect 3918 x10 anywhere optional
   turnin 605
 
 step Kebok with the crystals
   when complete 213
   zone Stranglethorn Vale
+  collect 4106 x8 anywhere optional
   turnin 213
-
-step The cook’s message for the captain
-  when onquest 97048
-  zone Stranglethorn Vale
-  turnin 97048
-
-step Cozzle's blueprints for Revilgaz
-  when complete 1182
-  zone Stranglethorn Vale
-  turnin 1182
-  accept 1183
-  tip Keep the sponsorship for the next stop at the raceway.
 
 step Lozgil at the Booty Bay docks
   when onquest 1180
@@ -1328,9 +958,6 @@ step Kravel's scheme for Crank
   turnin 1118
 
 step Before the Mistvale gorillas
-  label pirates
-  zone Stranglethorn Vale
-  tip Check the bay for the cove report and the regulator before heading out.
   zone Stranglethorn Vale
   getfp "Booty Bay"
 
@@ -1483,11 +1110,6 @@ step Krazek and the dream dust
   zone Stranglethorn Vale
   turnin 1116
   accept 1117
-
-step The regulator for the baron
-  when complete 1182
-  zone Stranglethorn Vale
-  turnin 1182
 
 step Crank Fizzlebub
   when complete 600

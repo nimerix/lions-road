@@ -8,49 +8,58 @@ diff --git a/guides/chapters/14-farholde.guide b/guides/chapters/14-farholde.gui
 +  talk 257087 @60.59,81.57 map 2548 live -- Learn the Farholde Keep flight path from Gretchen Mayberry.
    accept 95943
    accept 95156
-@@ -481,6 +481,7 @@
-
- step From Farholde to the valley
-+  keep boarding Fly to Thelsamar.
-   when zone "Riverglades"
-   zone Riverglades
-   goto 60.59,81.57 "Farholde Keep flight master" live
--  fly "Thelsamar"
-+  enter "Loch Modan" -- Fly to Thelsamar.
 diff --git a/guides/chapters/15-gurubashi.guide b/guides/chapters/15-gurubashi.guide
 --- a/guides/chapters/15-gurubashi.guide
 +++ b/guides/chapters/15-gurubashi.guide
-@@ -295,6 +295,7 @@
-   when zone "Arathi Highlands"
-   zone Arathi Highlands
-+  keep boarding Fly to Farholde Keep.
-   goto 45.79,46.13 "Refuge Pointe flight master" era
--  fly "Farholde Keep"
-+  enter "Riverglades" -- Fly to Farholde Keep.
+@@ -9,4 +9,5 @@
 
  step Farholde if you stayed at Thelsamar
-@@ -304,6 +305,7 @@
-   when zone "Loch Modan"
-   zone Loch Modan
 +  keep boarding Fly to Farholde Keep.
+   skipto homestretch when level>=39.86
+   skipto valley when turnedin 94886
+@@ -16,7 +17,8 @@
+   zone Loch Modan
    goto 33.94,50.79 "Thelsamar flight master" era
 -  fly "Farholde Keep"
 +  enter "Riverglades" -- Fly to Farholde Keep.
 
- step The west road from Farholde
-@@ -781,9 +783,10 @@
+ step Booty Bay to Farholde Keep
++  keep boarding Fly to Farholde Keep.
+   skipto homestretch when level>=39.86
+   skipto valley when turnedin 94886
+@@ -26,5 +28,5 @@
+   zone Stranglethorn Vale
+   goto 27.53,77.67 "Booty Bay flight master" era
+-  fly "Farholde Keep"
++  enter "Riverglades" -- Fly to Farholde Keep.
 
- step From the keep to the foothills
-+  keep boarding Fly to Southshore.
+ step The west road from Farholde
+@@ -512,4 +514,5 @@
+
+ step From Farholde to the valley
++  keep boarding Fly to Thelsamar.
+   label valley
+   skipto homestretch when level>=39.86
+@@ -517,5 +520,5 @@
+   zone Riverglades
+   goto 60.59,81.57 "Farholde Keep flight master" live
+-  fly "Thelsamar"
++  enter "Loch Modan" -- Fly to Thelsamar.
+
+ step Booty Bay to Thelsamar
+@@ -856,9 +859,10 @@
+
+ step From the keep to Booty Bay
++  keep boarding Fly to Booty Bay.
    label homestretch
    when zone "Riverglades"
    zone Riverglades
    goto 60.59,81.57 "Farholde Keep flight master" live
--  fly "Southshore"
-+  enter "Hillsbrad Foothills" -- Fly to Southshore.
+-  fly "Booty Bay"
++  enter "Stranglethorn Vale" -- Fly to Booty Bay.
 
- step The flight from the loch to the foothills
-@@ -1476,6 +1479,7 @@
+ step The flight from the loch to Booty Bay
+@@ -1103,6 +1107,7 @@
    when zone "Riverglades"
    zone Riverglades
 +  keep boarding Fly to Booty Bay.
