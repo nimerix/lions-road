@@ -1,0 +1,579 @@
+guide lions-road/alliance/home-zones/darkshore
+title Home zones: Darkshore
+folder Lion's Road 3.1 - Alliance solo 1-60
+version 1
+faction Alliance
+race NightElf
+levels 11-20
+zone Darkshore
+next lions-road/alliance/home-zones/ashenvale
+
+# Darkshore as one zone: three loops north of Auberdine, two loops south and
+# the road to Maestra's Post. The hearthstone stays in Auberdine.
+
+step Auberdine
+  sethome "Auberdine"
+  accept 6343
+  accept 98025
+  accept 983
+  accept 2118
+  accept 984
+
+step Scout the first Blackwood huts
+  complete 984 @39.34,52.24 era -- Approach the camp from the north until you get credit.
+  tip Stop at the edge. Save the camp for the kill orders.
+
+step The bear by the road
+  use 7586 quest 2118.1 @38.21,52.59 era -- Set Tharnariun's trap and pull a living Rabid Thistle Bear across it.
+  tip Leave the trapped bear alive.
+
+step The first beached creature
+  collect 12242 quest 3524.1 @36.37,50.92 era
+  tip Pull the nearest murlocs onto dry sand one at a time.
+
+step The crawlers on the beach
+  collect 5385 x6 quest 983.1 npc 2231 @35.39,47.51 era
+
+step A few more crawlers
+  level 10.95 grind 2231
+
+step The buzzbox by the shore
+  turnin 983
+  accept 1001
+
+step Bones for Gwennyth
+  turnin 3524
+  accept 4681
+
+step The turtle off the pier
+  collect 12289 quest 4681.1 @31.82,46.31 era
+  tip Start at the pier. Surface before diving to the skeleton.
+
+step The Shade of Elura
+  only Warrior
+  when onquest 1686
+  collect 6809 quest 1686.2 npc 6133 @31.60,44.90 era
+  collect 6808 x8 quest 1686.1 @31.10,44.60 era -- Open the Crates of Elunite under the water.
+  tip Come up for air between crates.
+
+step Back on shore
+  turnin 4681
+
+step Tharnariun and Terenthis at the east end of town
+  turnin 2118
+  accept 2138
+  turnin 984
+  accept 985
+  accept 4761
+
+step Rabid bears on the forest roads
+  along until bears
+  background
+  kill 2164 x20 quest 2138.1 @38.98,61.50 era
+
+step Thundris at the north end of town
+  turnin 4761
+  accept 4762
+  accept 954
+  accept 958
+
+step Asterion in the blue light
+  complete 954 @44.28,36.37 era
+  turnin 954
+  accept 955
+
+step Sprites at the outer ruins
+  collect 5336 x8 quest 955.1 npc 2189 @44.41,38.11 era
+
+step Asterion's seal
+  turnin 955
+  accept 956
+
+step Grells on the way to the satyrs
+  kill 2190 x6 @45.80,39.00 era
+
+step Satyrs east of the ruins
+  collect 5338 quest 956.1 npc 2212 @47.95,37.08 era
+  tip The seal is on the satyrs.
+
+step The seal for the ancient flame
+  turnin 956
+  accept 957
+
+step Murlocs on the north beach
+  accept 4723
+  level 12 grind 2202
+
+step Threshers off Buzzbox 411
+  collect 5412 x3 quest 1001.1 npc 2185 @37.00,28.00 era
+  tip Pull from the surface and come up for air between fights.
+
+step Buzzbox 411
+  turnin 1001
+  accept 1002
+
+step Moonstalkers on the forest roads
+  along until fangs
+  background
+  collect 5413 x6 quest 1002.1 npc 2069 @52.00,26.00 era
+
+step Glynda and the finds for Gwennyth
+  accept 4811
+  turnin 4723
+
+step The Blackwood camp
+  kill 2167 x8 quest 985.1 @39.34,52.24 era
+  kill 2324 x5 quest 985.2 @39.92,54.37 era
+  tip Pull pathfinders back towards the road. Break the windtalkers' line of sight behind the huts.
+
+step Tysha at the crossroads
+  accept 953
+
+step The turtle west of the crossroads
+  accept 4722
+  tip Approach the turtle from the road and pull the nearest murlocs onto land.
+
+step Bears between the beach and the ruins
+  label bears
+  kill 2164 x20 quest 2138.1 @38.98,61.50 era
+
+step Relics on the way through Ameth'Aran
+  along until relics
+  collect 5360 x7 quest 958.1 npc 2176 @41.70,59.20 era
+
+step The south tablet and the flame
+  interact 17189 quest 953.2
+  interact 16393 quest 957.1
+
+step The north tablet
+  interact 17188 quest 953.1
+
+step Relics on the way out
+  label relics
+  collect 5360 x7 quest 958.1 npc 2176 @41.70,59.20 era
+
+step Jai'vhanel in the owl grove
+  collect 281038 quest 98025.1 npc 270196 @43.76,58.13 era
+
+step Moonkin below the crystal
+  kill 10158 x8 @46.00,51.00 era
+
+step The red crystal in the eastern hills
+  complete 4811 @47.32,48.68 era -- Approach the red crystal and inspect it.
+  tip Clear a single path through the moonkin.
+
+step Lunaclaw at the Moonkin Stone
+  only Druid
+  when onquest 6001
+  use 15208 @43.50,45.97 "Sprinkle the Cenarion Moondust on the Moonkin Stone"
+  kill 12138
+  talk 12144 quest 6001.1
+  tip The stone sits in the nearer moonkin cave east of Auberdine; the spirit appears once Lunaclaw falls.
+
+step Terenthis, Tharnariun and Glynda
+  turnin 985
+  accept 986
+  turnin 2138
+  accept 2139
+  turnin 4811
+  accept 4812
+  turnin 98025
+
+step The western turtle for Gwennyth
+  turnin 4722
+
+step The moonwell and the inn
+  collect 14339 quest 4812.1 @37.78,44.03 era
+  accept 947
+
+step Thundris and Gorbold
+  turnin 958
+  accept 982
+
+step Elissa before the north road
+  accept 965
+
+step Water on the crystal
+  turnin 4812
+  accept 4813
+
+step Asterion in Bashal'Aran
+  turnin 957
+
+step The two lockboxes
+  collect 12191 quest 982.1 @38.24,28.80 era
+  collect 12192 quest 982.2 @39.63,27.46 era
+  tip Pull murlocs to the surface. Start each dive with a full breath and leave if you lose sight of the way out.
+
+step The turtle west of Cliffspring
+  accept 4725
+  tip Pull the murlocs back before you touch the turtle.
+
+step The Cliffspring waterfall
+  collect 12349 quest 4762.1 @50.84,25.63 era -- Fill the tube at the foot of the first waterfall.
+
+step The last fangs by the river
+  label fangs
+  collect 5413 x6 quest 1002.1 npc 2069 @52.00,26.00 era
+
+step Buzzbox 323
+  turnin 1002
+  accept 1003
+
+step Moonstalkers along the river
+  level 14 grind 2069
+
+step Balthule on the road north
+  turnin 965
+  accept 966
+
+step Wave riders by the mushroom ledges
+  level 14.5 grind 2179
+
+step The cave above Cliffspring Falls
+  collect 5271 x5 quest 947.1 @55.28,34.00 era
+  collect 5270 quest 947.2 @56.29,34.91 era
+  tip Look on the north side of the cave. Keep away from Lady Sedorax and leave any mushroom she guards.
+
+step Striders between the cave and the tower
+  level 15 grind 2322
+
+step Parchments outside the tower
+  collect 5348 x4 quest 966.1 npc 2336 @56.07,27.37 era
+  tip Stay outside. The tower itself is for higher levels.
+
+step Balthule's report for Maestra's Post
+  turnin 966
+  accept 967
+
+step The eastern turtle
+  accept 4727
+  tip Pull the crawlers back before you touch the turtle.
+
+step Hearth from the north road
+  when bound "Auberdine"
+  when !cooldown item 6948
+  hearth "Auberdine"
+
+step The bounty board, Barithras and Glynda
+  accept 4740
+  turnin 947
+  accept 948
+  turnin 4813
+
+step Gorbold and Thundris after the river
+  turnin 982
+  turnin 4762
+  accept 4763
+
+step Cerellean and Gubber on the waterfront
+  accept 963
+  accept 1138
+
+step The northern turtles for Gwennyth
+  turnin 4725
+  turnin 4727
+
+step The flight to Darnassus
+  goto 36.40,45.62 "Auberdine flight master"
+  fly "Rut'theran Village"
+
+step Laird's answer for Nessa
+  when onquest 6343
+  zone Teldrassil
+  turnin 6343
+
+step The portal to Darnassus
+  zone Teldrassil
+  keep door The glowing tree in Rut'theran lifts you to the city.
+  note "The glowing tree in Rut'theran lifts you to the city."
+  goto 55.87,89.34 "Portal to Darnassus"
+
+step Chief Archaeologist Greywhisker
+  zone Darnassus
+  accept 730
+
+step Elunite for Elanaria
+  only Warrior
+  when complete 1686
+  zone Darnassus
+  turnin 1686
+  accept 1692
+
+step Smith Mathiel
+  only Warrior
+  when onquest 1692
+  zone Darnassus
+  turnin 1692
+  accept 1693
+  turnin 1693
+
+step Bear Form from Mathrengyl
+  only Druid
+  when onquest 6001
+  zone Darnassus
+  turnin 6001
+
+step Training in Darnassus
+  zone Darnassus
+  train class
+
+step The portal back to the coast
+  zone Darnassus
+  keep door The portal at the city's western edge drops you to the coast.
+  note "The portal at the city's western edge drops you to the coast."
+  goto 29.13,41.21 "Portal to Rut'theran Village"
+
+step The flight back to Auberdine
+  zone Teldrassil
+  goto 58.40,93.93 "Rut'theran flight master"
+  fly "Auberdine"
+
+step Hollee and the coastal dig
+  zone Darkshore
+  turnin 730
+  accept 729
+
+step Tysha on the south road
+  turnin 953
+
+step Anaya in the ruins of Ameth'Aran
+  collect 5382 quest 963.1 npc 3667 @41.81,60.73 era
+
+step Onu in the Grove of the Ancients
+  turnin 952
+  turnin 948
+  accept 944
+
+step The grizzled bears south of the grove
+  collect 5414 x4 quest 1003.1 npc 2165 @41.06,81.28 era
+
+step The buzzbox south of the grove
+  turnin 1003
+
+step The Master's Glaive
+  complete 944 @38.48,86.45 era
+  tip Use the Phial of Scrying in the camp and speak to the bowl beside the book.
+
+step The bowl and the Twilight Tome
+  turnin 944
+  accept 949
+  turnin 949
+  accept 950
+  accept 98042
+
+step The Twilight camp
+  collect 279279 quest 98042.1 npc 2338 @38.17,85.70 era
+
+step Therylune in the camp
+  accept 945
+
+step Walk Therylune out of the camp
+  when onquest 945
+  complete 945 @40.51,87.08 era -- Stay with Therylune until she is clear of the Master's Glaive.
+
+step More disciples by the camp
+  when level<16
+  level 16 grind 2338
+
+step Sires in the southern woods
+  collect 5386 x5 quest 986.1 npc 2237 @38.50,91.50 era
+
+step More sires in the southern woods
+  level 17 grind 2237
+
+step Remtravel at the excavation
+  turnin 729
+  accept 731
+
+step The prospector's fossil
+  when onquest 731
+  complete 731 @35.67,84.03 era -- Stay with Remtravel while he searches.
+
+step The southern strand
+  accept 4733
+  accept 4732
+  accept 4731
+  accept 4730
+  tip Approach from the dig and work north, keeping the water on your left. Pull the oracles away from the turtles.
+
+step Murkdeep on the beach
+  kill 10323 quest 4740.1 @36.44,76.51 era
+  tip Clear the murlocs by the huts. Kill the waves coming out of the water.
+
+step Crawlers north of the huts
+  collect 12237 x6 quest 1138.1 npc 2235 @34.90,72.30 era
+
+step Bones on the long beach
+  accept 4728
+  tip Stay on the landward side. Pull the netters back from the bones one at a time.
+
+step Back to Onu
+  turnin 950
+  accept 951
+  accept 98013
+
+step Hearth from the grove
+  when bound "Auberdine"
+  when !cooldown item 6948
+  hearth "Auberdine"
+
+step The waterfront
+  turnin 963
+  turnin 1138
+  turnin 4728
+  turnin 4730
+  turnin 4731
+  turnin 4732
+  turnin 4733
+  accept 87760
+
+step The moonwell and Glynda
+  collect 12347 x1 @37.78,44.03 era -- Use the Empty Cleansing Bowl at the water.
+  turnin 4740
+
+step The fossil for Hollee
+  when complete 731
+  turnin 731
+  accept 741
+
+step The Peerless Eye for Thundris
+  turnin 98042
+
+step The Den Mother
+  kill 6788 quest 2139.1 @51.48,38.26 era
+  tip Pull the Den Mother out of the cave.
+
+step Three samples above the river
+  collect 12341 x1 @52.86,33.42 era
+  collect 12343 x1 @51.83,33.50 era
+  collect 12342 x1 @50.66,34.94 era
+  tip Clear the approach to each store first. Back out between pulls.
+
+step The bonfire at the northern camp
+  use 12347 quest 4763.1 @52.48,33.39 era -- Use the bowl at the Blackwood bonfire.
+  collect 12355 quest 4763.1 @52.48,33.39 era
+  tip Clear the fire before using the filled bowl. Kill Xabraxxis and open his bag on the ground.
+
+step Relics among the Stormscale ruins
+  along until mathystra
+  collect 5273 x6 quest 951.1 @58.53,24.25 era
+
+step Myrmidons in the outer ruins
+  kill 2181 x12 quest 98013.1 @57.99,20.48 era
+  tip Work the outer ruins. Leave the elite Baron Marinous alone.
+
+step Another pass through the outer ruins
+  level 19 grind 2181
+
+step Sorceresses among the pillars
+  kill 2182 x8 quest 98013.2 @58.35,24.40 era
+
+step The last relics among the pillars
+  label mathystra
+  collect 5273 x6 quest 951.1 @58.53,24.25 era
+
+step Warriors east of the ruins
+  kill 2183 x6 quest 98013.3 @61.28,20.81 era
+
+step More warriors east of the ruins
+  level 19.44 grind 2183
+
+step Gelkak on the north shore
+  accept 2098
+
+step The three pieces of the key
+  collect 7499 quest 2098.2 npc 2207 @55.00,13.00 era
+  collect 7498 quest 2098.1 npc 2323 @59.00,13.00 era
+  collect 7500 quest 2098.3 npc 2236 @56.00,15.00 era
+
+step Gelkak's key
+  turnin 2098
+
+step The rod on the north coast
+  collect 280686 quest 87760.1 npc 271903 @47.34,13.42 era
+  tip Take the beastmistresses on the edge of the pack.
+
+step Hearth from the north coast
+  when bound "Auberdine"
+  when !cooldown item 6948
+  hearth "Auberdine"
+
+step Gwennyth, Hollee and Thundris
+  turnin 87760
+  accept 98461
+  turnin 4763
+
+step The fossil flight to Darnassus
+  only !Druid
+  goto 36.40,45.62 "Auberdine flight master"
+  fly "Rut'theran Village"
+
+step Up to the city with the fossil
+  only !Druid
+  zone Teldrassil
+  keep door The glowing tree in Rut'theran lifts you to the city.
+  note "The glowing tree in Rut'theran lifts you to the city."
+  goto 55.87,89.34 "Portal to Darnassus"
+
+step The fossil for Greywhisker at 20
+  only !Druid
+  when onquest 741
+  zone Darnassus
+  turnin 741
+  accept 942
+
+step The trainers at 20
+  only !Druid
+  zone Darnassus
+  train class
+
+step Down to the coast again
+  only !Druid
+  zone Darnassus
+  keep door The portal at the city's western edge drops you to the coast.
+  note "The portal at the city's western edge drops you to the coast."
+  goto 29.13,41.21 "Portal to Rut'theran Village"
+
+step The last flight back to Auberdine
+  only !Druid
+  zone Teldrassil
+  goto 58.40,93.93 "Rut'theran flight master"
+  fly "Auberdine"
+
+step Tharnariun, Terenthis and Selarin
+  zone Darkshore
+  turnin 2139
+  turnin 986
+  accept 993
+  accept 990
+
+step Arbal and Onu at the grove
+  turnin 98013
+  turnin 951
+
+step Volcor above the grove
+  turnin 993
+
+step Kerlonian in the grove
+  accept 5321
+
+step The Horn of Awakening
+  when onquest 5321
+  collect 13536 x1 @44.39,76.31 era -- Open the chest beside Kerlonian.
+  tip Keep the horn handy and use it when he falls asleep.
+
+step Escort along the road south
+  when onquest 5321
+  complete 5321 @41.60,89.90 era -- Follow Kerlonian into Ashenvale.
+
+step Aynasha by the south road
+  accept 5713
+
+step Protect Aynasha
+  when onquest 5713
+  complete 5713 @45.87,90.42 era -- Stay beside her and intercept the attackers.
+
+step The south road from Auberdine
+  goto 43.69,94.70 "Road south into Ashenvale" era
+  enter "Ashenvale"

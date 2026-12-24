@@ -1,11 +1,14 @@
 guide lions-road/alliance/human-solo/wetlands
-title Dun Algaz and Menethil after Darkshire
-folder Lion's Road 3.0 - Alliance solo 1-60
-version 14
+title Menethil Harbor and the marsh
+folder Lion's Road 3.1 - Alliance solo 1-60
+version 15
 faction Alliance
-levels 24-29
+levels 24-28
 zone Wetlands
 next lions-road/alliance/human-solo/thandol
+
+# The road from Duskwood comes up through Dun Algaz. Night Elves who stayed in
+# Kalimdor land in Menethil.
 
 step Mountaineer Kadrell
   skipto harbor when zone "Wetlands"
@@ -13,19 +16,17 @@ step Mountaineer Kadrell
   skipto harbor when onquest 279
   zone Loch Modan
   accept 468
-  tip If you are south of the mountains and below 27, finish Darkshire and Raven Hill first.
 
 step Norric beneath Stonewrought Dam
   only Dwarf,Shaman
   when onquest 94494
+  when !zone "Wetlands"
   zone Loch Modan
   turnin 94494
   accept 94495
 
 step Chief Engineer Hinderweir at the dam
   when !zone "Wetlands"
-  when !turnedin 455
-  when !onquest 279
   zone Loch Modan
   accept 250
 
@@ -43,7 +44,6 @@ step Hinderweir's warning
 
 step The north road
   when !zone "Wetlands"
-  when !onquest 279
   zone Loch Modan
   turnin 468
   accept 455
@@ -54,8 +54,7 @@ step Dun Algaz
 
 step The Dragonmaw pass
   when onquest 455
-  skipto waterfall when subzone "Menethil Harbor"
-  when !onquest 279
+  skipto james when subzone "Menethil Harbor"
   zone Wetlands
   tip Take the tunnels north of Thelsamar. Kill Dragonmaw scouts and grunts as you descend toward the Wetlands.
   kill 2103 x8 quest 455.1
@@ -63,7 +62,6 @@ step The Dragonmaw pass
   complete 455 @53.72,70.33 era
 
 step The waterfall cave
-  label waterfall
   only Dwarf,Shaman
   when onquest 94495
   zone Wetlands
@@ -83,36 +81,69 @@ step The full brown waterskin
   turnin 94497
   accept 94499
 
-step James if you brought Einar's delivery
-  label harbor
+step Rethiel in the Green Belt
+  when onquest 455
   zone Wetlands
+  accept 276
+  tip Follow the road north from the pass.
+
+step Einar at the crossroads
+  when onquest 455
+  zone Wetlands
+  accept 469
+
+step Flagongut at the harbor
+  label harbor
+  only NightElf
+  when turnedin 942
+  zone Wetlands
+  accept 943
+
+step Einar's delivery for James
   when onquest 469
+  zone Wetlands
   turnin 469
 
-step Menethil Harbor
+step James in Menethil Harbor
+  label james
+  zone Wetlands
   accept 484
-  tip Stay on the coast if you are already here. Skip the Dragonmaw camps. At each leveling stop, leave as soon as you hit the target.
-
-# Earlier versions picked up 279 before the Water Totem trip.
 
 step The Algaz report on the way into the keep
   when complete 455
   turnin 455
 
-step Menethil Keep
-  skipto harborflight when onquest 279
-  accept 98197
+step Valstag's report for Stoutfist
+  when turnedin 455
   accept 473
   turnin 473
-  buy 4371 x1 npc 1448 optional only !Rogue -- Take a Bronze Tube for Darkshire if Neal has one in stock.
-  tip Stop after the report. Skip War Banners and From the Ashes.
 
-step The Menethil flight path for the Water Totem
-  label harborflight
-  only Dwarf,Shaman
-  when onquest 94499
-  when !onquest 279
-  zone Wetlands
+step Menethil Keep
+  accept 98197
+  accept 464
+  accept 98221
+
+step Llana's message for Caitlin
+  when onquest 95737
+  turnin 95737
+
+step Caitlin and Sida in the harbor
+  accept 98282
+  accept 470
+
+step Deepwater Tavern
+  sethome "Deepwater Tavern"
+  accept 288
+  buy 2594 x1 nearest
+  turnin 288
+
+step The Greenwarden at the tavern
+  only NightElf
+  when !onquest 276
+  when !turnedin 276
+  accept 463
+
+step The Menethil flight path
   getfp "Menethil Harbor"
 
 step The gryphon for Stonewatch Falls
@@ -145,269 +176,82 @@ step Hervdana and the red waterskin
   turnin 94499
   accept 94500
 
-# Keep this reminder distinct from the old two-item stores step on saved routes.
+step Karl Boran
+  accept 279
 
 step Timber, iron and crocolisks around Menethil
-  zone Wetlands
   along until stores
   collect 279821 x6 quest 98197.1
   collect 279822 x30 quest 98197.2
   collect 3397 x4 quest 484.1 npc 1417 @13.35,54.72 era
 
-step Deepwater Tavern
-  accept 288
-  buy 2594 x1 nearest
-  turnin 288
-
-step The flight master on the way to Karl
-  when !taxi "Menethil Harbor"
-  getfp "Menethil Harbor"
-
-# Taking 279 on the old route does not put a Shaman past the Water Totem trip.
-
-step Karl Boran
-  accept 279 only Alliance
-
-# A 3.0.1 save on the Water Totem trip can still have the Algaz report.
-
-step Menethil Keep if you still have the report
-  when complete 455
-  turnin 455 only Alliance
-  accept 98197 only Alliance
-  accept 473 only Alliance
-  turnin 473 only Alliance
-  tip Leave War Banners and From the Ashes at the keep.
-
-step The last harbor stores on the way to the marsh
-  label stores
-  collect 279822 x30 quest 98197.2
-  collect 279821 x6 quest 98197.1
-
-step Crocolisks along the water
-  collect 3397 x4 quest 484.1 npc 1417 @14.39,51.59 era
-
-step The pools south of Gobbler
-  when level<24.43
-  when onquest 279
-  zone Wetlands
-  kill 1025 x4 @13.62,41.18 era
-  tip Pull the puddlejumpers in front of Gobbler as you work north. Keep an eye out for the last supplies.
+step Hollee's note for Tarrel
+  when onquest 98461
+  turnin 98461
 
 step Bluegill Marsh
   kill 1024 x12 quest 279.1
   collect 3618 quest 279.2
 
-step Quartermaster supplies on the way back into Menethil
-  turnin 98197
+step Crocolisks along the water
+  collect 3397 x4 quest 484.1 npc 1417 @14.39,51.59 era
 
-step Back at Menethil
+step The last harbor stores
+  label stores
+  collect 279822 x30 quest 98197.2
+  collect 279821 x6 quest 98197.1
+
+step James' young crocolisk skins
   turnin 484
   accept 471
+
+step The stores for Valstag
+  turnin 98197
+
+step Karl's murloc orders
   turnin 279
   accept 281
+
+step Tarrel on the way back to the marsh
+  accept 305
 
 step The murloc camp containers
   turnin 281
   accept 284
 
-step The barrel above the first huts
-  when onquest 284
-  when level<25.15
-  zone Wetlands
-  kill 1025 x5 @13.28,38.18 era
-  tip Pull the puddlejumpers between the crate and barrel. Count only the ones on your way north and skip if the beach is clear.
-
 step The sealed barrel
   turnin 284
   accept 285
-
-step The bend between the barrels
-  when onquest 285
-  when level<25.08
-  zone Wetlands
-  kill 1028 x4 @16.00,36.34 era
-  tip Pull the muckdwellers guarding the path as you cross between the huts. Go directly to the barrel if they're gone.
-
-step The last two huts
-  when onquest 285
-  when level<25
-  zone Wetlands
-  kill 1027 x2 @13.90,35.09 era
-  tip Take the two warriors between you and the half-buried barrel. Leave the wreck alone.
 
 step The half-buried barrel
   turnin 285
   accept 286
 
-step Bluegills along the barrels
-  zone Wetlands
-  when level<24.62
-  level 24.62 grind 1027
-  tip Stay on the strip between the huts. Pull warriors and muckdwellers as you go south. Leave the wreck alone.
-
 step Giant crocolisks just east of the harbor
   collect 3348 x6 quest 471.1 npc 2089 @16.79,59.70 era
-  tip Go south past the harbor entrance. Hunt along the bank east of town, clear of the wrecks.
+  tip Hunt along the bank south of the road, clear of the wrecks.
 
-step The crocolisks on the south bank
-  zone Wetlands
-  when level<24.88
-  level 24.88 grind 1400
-  tip Follow the lower bank toward James. Take single crocolisks on your way in. Stay east of the wreck.
-
-step James at the harbor
-  turnin 471
-
-step Karl before taking the road east
-  when !turnedin 305
+step Karl's statuette
   turnin 286
-
-step Karl's statuette for Captain Stoutfist
-  when turnedin 286
-  when !onquest 305
-  when !turnedin 305
   accept 98189
+
+step James and the giant skins
+  turnin 471
+  accept 98072
+
+step Captain Stoutfist and the statuette
   turnin 98189
 
-step Hollee's note for Tarrel
-  when onquest 98461
-  turnin 98461
+step Stoutfist's word to Stormwind
+  when turnedin 98189
+  when !taxi "Stormwind"
+  accept 98190
 
-step Tarrel on the way out of Menethil
-  accept 305 only Alliance
-
-step Merrin at the excavation
-  turnin 305
-  accept 306
-
-step Ormer if you arrive before level 26
-  when level<26
-  accept 294
-
-step Whelgar and Ormer on the quarry ramp
-  when level>=26
-  accept 294
-
-step Raptors below the excavation
-  kill 1020 x10 quest 294.1
-  kill 1021 x10 quest 294.2
-
-step Screechers on the quarry approach
-  zone Wetlands
-  when level<25.56
-  level 25.56 grind 1021
-  tip Stay on the open ground below the ramp. Circle back through the scattered raptors.
-
-step The open ground beside the dig
-  zone Wetlands
-  when level<26
-  level 26 grind 1022
-  tip Pull single scytheclaws along the road. Leave the pit and the razormaws alone.
-
-step The quarry ramp
-  when level>=26
-  turnin 294
-  accept 295 optional
-  accept 299 optional
-  tip Take the second hunt only if the north rim is clear. Keep moving if the raptors are gone. Stay away from the warders in the pit.
-
-step Relics along the raptor trail
-  when level>=26
-  when onquest 299
-  along until ormer
-  collect 2658 x1 anywhere
-  collect 2659 x1 anywhere
-  collect 2660 x1 anywhere
-  collect 2661 x1 anywhere
-
-step Raptors on the north edge of the excavation
-  when level>=26
-  when onquest 295
-  zone Wetlands
-  kill 1022 x10 quest 295.1 @34.43,43.67 era optional
-  kill 1023 x10 quest 295.2 @33.31,46.95 era optional
-  tip Keep to the north rim. Open any containers in reach and skip missing kills. Do not wait for respawns or go down to the Goaz Warders.
-
-step Return to Ormer
-  label ormer
-  when complete 295
-  turnin 295
-
-step Whelgar if you have all four fragments
-  when complete 299
-  turnin 299
-
-step Ormer if you already have Sarltooth's talon
-  when complete 296
-  collect 3638 x1 anywhere optional
-  turnin 296
-
-step The trail north of the excavation
-  zone Wetlands
-  when !turnedin 306
-  when level<26.48
-  level 26.48 grind 1022
-  tip Follow the scytheclaws north. Use the outer rim if the dig is occupied. Leave the pit alone.
-
-step The bank on the way back to the coast
-  zone Wetlands
-  when level<27
-  level 27 grind 2089
-  tip Follow the giant crocolisks toward the shore. Return to Tarrel before the wrecks.
-
-step Tarrel on the harbor road
-  when onquest 306
-  turnin 306
-  tip Go straight back to Menethil. If your log is full, you can drop unfinished attack plans, banners, oozes and Fen Creepers.
-
-step James if you have all eight scales
-  when complete 98072
-  collect 279385 x8 anywhere optional
-  turnin 98072
-
-step Banners for Captain Stoutfist
-  when complete 464
-  collect 3337 x8 anywhere optional
-  turnin 464
-
-step The attack plans at Menethil Keep
-  when complete 98221
-  turnin 98221
-
-# A saved route can still have Karl's statuette or Sida's bag.
-
-step Karl if you still have the statuette
-  when onquest 286
-  turnin 286
-
-step Sida if you already have her bag
-  when complete 470
-  collect 3349 x1 anywhere optional
-  turnin 470
-
-step Caitlin if you have the gland
-  when complete 98282
-  collect 280319 x1 anywhere optional
-  turnin 98282
-
-step Fitzsimmons if you already have the snuffbox
-  when !turnedin 159
-  when complete 289
-  collect 3619 x1 anywhere optional
-  turnin 289
-
-step Glorin at the tavern if you have the eye
-  when onquest 292
-  turnin 292
-
-step Glorin's delivery for Stormwind
-  when turnedin 292
-  accept 293
-
-step Sylessa if you already have Nord'el
-  when complete 98208
-  collect 279915 x1 anywhere optional
-  turnin 98208
+step Stoutfist's word on the way to the Command Center
+  only Warrior
+  when turnedin 98189
+  when taxi "Stormwind"
+  accept 98190
 
 step The ship for Darkshore
   only Dwarf,Shaman
@@ -419,12 +263,14 @@ step The ship for Darkshore
   enter "Darkshore"
 
 step Auberdine landing
+  only Dwarf,Shaman
   when onquest 94500
   zone Darkshore
   goto 32.34,44.13 "Auberdine ship landing" era
   getfp "Auberdine"
 
 step The south road from Auberdine
+  only Dwarf,Shaman
   when onquest 94500
   zone Darkshore
   goto 43.69,94.70 "Road south into Ashenvale" era
@@ -438,12 +284,14 @@ step The lake at Astranaar
   use 265772 quest 94500.1 @32.7,50.6 live -- Fill the blue waterskin in the lake beside the island.
 
 step Return by ship for the water trial
+  only Dwarf,Shaman
   when onquest 94500
   zone Ashenvale
   goto 34.50,48.02 "Astranaar flight master" era
   fly "Auberdine"
 
 step Menethil for the water trial
+  only Dwarf,Shaman
   when onquest 94500
   zone Darkshore
   goto 32.34,44.13 "Menethil ship" era
@@ -451,10 +299,6 @@ step Menethil for the water trial
   note "Leave the ship in Menethil Harbor."
   enter "Wetlands"
   goto 4.49,56.66 "Menethil ship landing" map 1437 era
-
-step Llana’s message for Caitlin
-  when onquest 95737
-  turnin 95737
 
 step The finished waterskins
   only Dwarf,Shaman
@@ -506,81 +350,178 @@ step Norric’s Water Totem
   goto 33.94,50.79 "Thelsamar flight master" era
   fly "Menethil Harbor"
 
-step The tavern's shipment
-  when onquest 270
+step Merrin and Ormer at the excavation
   zone Wetlands
-  turnin 270
-  accept 321
+  turnin 305
+  accept 306
+  accept 294
 
-step Sylessa before the Flying Osprey
-  when onquest 321
-  when !turnedin 98208
+step The fossil beside Whelgar
+  only NightElf
+  when onquest 943
+  collect 5234 quest 943.2
+
+step The Stone of Relu on the raptors
+  only NightElf
+  when onquest 943
+  along until ormer
+  collect 5233 quest 943.1 npc 1020 optional
+
+step Raptors below the excavation
+  kill 1020 x10 quest 294.1
+  kill 1021 x10 quest 294.2
+
+step Screechers on the western trails
+  when level<25
+  level 25 grind 1021
+  tip Stay on the open ground between the harbor and the excavation.
+
+step Ormer's hunt
+  label ormer
+  turnin 294
+  tip Leave the pit and its elite warders alone. Ormer's next hunt sends you in among them.
+
+step Rethiel in the Green Belt if you came by ship
+  only NightElf
+  when onquest 463
+  turnin 463
+
+step Rethiel if you started at the harbor
+  accept 276
+
+step Thelgen Rock
+  collect 280319 quest 98282.1 npc 1111 @47.51,63.31 era
+  tip Go straight into the cave. Elder Crocolisks and the elite Highland Horror roam the ground around the rock.
+
+step Gnolls and mongrels south of the Green Belt
+  kill 1007 x15 quest 276.1
+  kill 1008 x10 quest 276.2
+  tip Work north through the camps between the falls and the Green Belt. Watch for Nightveiled Rotheap, an elite on patrol.
+
+step Rethiel's second task
+  turnin 276
+  accept 277
+
+step Flints from the northern Mosshide camps
+  collect 2611 x9 quest 277.1 npc 1010 @45.29,34.10 era
+  tip Take the fenrunners and mistweavers around the camps west of Kixxle. Sell to Kixxle by the crossroads when your bags fill.
+
+step Fire Taboo
+  turnin 277
+  accept 275
+
+step Oozes near the Green Belt
+  collect 3349 quest 470.1 npc 1032 @59.52,40.08 era
+  tip Any black, crimson or monstrous ooze can carry Sida's bag.
+
+step Fen Creepers around the Green Belt
+  kill 1040 x12 quest 275.1 @53.20,36.50 era
+  tip They rise out of the shallow water. Start beside Rethiel and follow the pools west.
+
+step Blisters on the land
+  turnin 275
+
+step Howin off the road
+  accept 98245
+  accept 98246
+
+step Crimson scales in the eastern marsh
+  collect 279385 x8 quest 98072.1 npc 1043 @61.32,38.28 era
+  tip Hunt north of Dragonmaw Retreat. The orcs around it are elite.
+
+step Crimson whelps around the eastern marsh
+  when level<26
+  level 26 grind 1069
+  tip Take any whelps between the scales and the hills. Keep out of Dragonmaw Retreat.
+
+step Razormaw nests above the marsh
+  collect 280103 x10 quest 98245.1 npc 1018 @67.23,38.03 era
+  collect 280132 x12 quest 98246.1 @67.33,37.10 map 1437 era
+  tip Loot eggs as you hunt. Stay on the southern nests. Carnage is an elite in the hills to the north.
+
+step Eggs and incisors for Howin
+  turnin 98245
+  turnin 98246
+
+step Attack plans and banners
+  along until plans
+  collect 3337 x8 quest 464.1 npc 1034 @47.76,46.26 era
+
+step The Dragonmaw camps on the road west
+  interact 671486 quest 98221.2
+  interact 671483 quest 98221.3
+  interact 671481 quest 98221.1
+  interact 671487 quest 98221.4
+  tip Clear each camp from the edge. A few centurions and shadowwarders reach level 29. Avoid Garneg Charskull and the Dragonmaw Battlemaster.
+
+step The last war banners
+  label plans
+  collect 3337 x8 quest 464.1 npc 1034 @42.42,43.52 era
+
+step Raiders in the Dragonmaw camps
+  when level<27
+  level 27 grind 1034
+  tip Work the outer raiders and move between the camps as they thin out.
+
+step Hearth to Menethil
+  when bound "Deepwater Tavern"
+  when has 6948
+  when !cooldown item 6948
+  hearth "Deepwater Tavern"
+
+step Merrin's note for Tarrel
+  turnin 306
+
+step Scales for James and Sylessa's flower
+  turnin 98072
   accept 98208
 
-step The Flying Osprey
-  when onquest 321
-  turnin 321
-  accept 324
+step Flagongut if a raptor dropped the stone
+  only NightElf
+  when complete 943
+  turnin 943
 
-step Nord'el beside the waterlogged chest
-  when onquest 98208
-  when onquest 324
+step Banners and plans at the keep
+  turnin 464
+  turnin 98221
+  accept 465
+
+step The gland and the bag
+  turnin 98282
+  turnin 470
+
+step Nord'el below the harbor
   collect 279915 quest 98208.1 @12.17,63.76 map 1437 era
-
-step The ingots at the wreck
-  when onquest 324
-  collect 2702 x5 quest 324.1 npc 1418 @11.76,64.38 era
-  tip Pull single Bluegill Raiders from the edge of the water.
+  tip Swim out from the docks. The Bluegill Raiders nearby reach level 29.
 
 step Sylessa on the way back to the tavern
-  when complete 98208
   turnin 98208
 
-step Glorin at Deepwater Tavern
-  when complete 324
-  turnin 324
-  accept 322 only Warrior
+step Sylessa's bloom for Auberdine
+  when turnedin 98208
+  when !taxi "Auberdine"
+  accept 98209
 
-step First Mate Fitzsimmons before the southern wreck
-  zone Wetlands
-  when level>=27
-  when turnedin 288
-  when !turnedin 289
-  when !onquest 289
+step First Mate Fitzsimmons and the wreck
   accept 289
 
-step The outer deck on the way north
-  when level>=27
-  when level<28
-  when onquest 289
-  zone Wetlands
+step The Cursed Crew on the shore
   kill 1157 x13 quest 289.1 @13.89,29.26 era
   kill 1158 x5 quest 289.2 @14.52,29.04 era
-  tip Take sailors and marines along the shore and outer deck on one pass. Stay away from Snellig and Nightveiled Rotheap. Keep missing kills for the return at 28.
+  tip Pull sailors and marines off the outer deck. Leave Snellig until 28 and stay away from Nightveiled Rotheap.
 
-step Sailors on the southern shore
-  zone Wetlands
-  when level<27.5
-  level 27.5 grind 1157
-  tip Pull sailors off the beach and take lone marines between them. Keep away from the named enemies.
-
-step The cursed crew on the outside deck
-  zone Wetlands
+step Marines along the northern beach
   when level<28
   level 28 grind 1158
-  tip Pull marines and sailors back to the bank. Stay clear of Nightveiled Rotheap. Leave Snellig until 28.
+  tip Take marines off the beach and the outer deck. Pull sailors away as you go. Keep away from the named enemies.
 
 step Snellig at the southern wreck
   when level>=28
-  when onquest 289
   collect 3619 quest 289.3
-  kill 1157 x13 quest 289.1
-  kill 1158 x5 quest 289.2 @13.95,29.96 era
-  tip Clear sailors from shore before approaching Snellig. Avoid Nightveiled Rotheap. Skip the wreck if the crew won't split.
+  tip Clear sailors from shore before approaching Snellig. Avoid Nightveiled Rotheap.
 
-step Fitzsimmons if you already cleared the wreck
+step Fitzsimmons and the snuffbox
   when complete 289
-  when has 3619
   turnin 289
 
 step The road north

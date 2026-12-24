@@ -1,7 +1,7 @@
 guide lions-road/alliance/solo-starts/coldridge
-title Lion's Road 3.0 - Coldridge Valley
-folder Lion's Road 3.0 - Alliance solo 1-60
-version 6
+title Lion's Road 3.1 - Coldridge Valley
+folder Lion's Road 3.1 - Alliance solo 1-60
+version 7
 faction Alliance
 race Dwarf, Gnome
 levels 1-5
@@ -169,6 +169,7 @@ step Felix's belongings
   turnin 3361
 
 step Training before the pass
+  accept 5626 only Priest
   train class optional
 
 step Mountaineer Thalos at the pass

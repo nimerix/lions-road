@@ -1,0 +1,411 @@
+guide lions-road/alliance/home-zones/ashenvale
+title Home zones: Ashenvale and Stonetalon
+folder Lion's Road 3.1 - Alliance solo 1-60
+version 1
+faction Alliance
+race NightElf
+levels 20-24
+zone Ashenvale
+next lions-road/alliance/human-solo/wetlands
+
+# Maestra's Post, the Zoram Strand, one trip through Stonetalon and two loops
+# around Astranaar. The hearthstone stays in Astranaar until the Menethil ship.
+
+step Liladris at Maestra's Post
+  when complete 5321
+  turnin 5321
+
+step Onaeya at Maestra's Post
+  when complete 5713
+  turnin 5713
+
+step Delgren and Orendil at Maestra's Post
+  turnin 967
+  accept 970
+  accept 1010
+
+step A soul gem among the cultists
+  along until bathran
+  collect 5366 quest 970.1
+
+step Plant bundles in Bathran's Haunt
+  collect 5437 x5 quest 1010.1 @30.44,25.49 era
+  tip Open the plant bundles on the ground among the ruins.
+
+step Cultists on the way back
+  label bathran
+  collect 5366 quest 970.1 npc 3725 @30.38,31.76 era
+
+step Delgren and Orendil again
+  turnin 970
+  accept 973
+  turnin 1010
+  accept 1020
+
+step The Astranaar flight path
+  getfp "Astranaar"
+  accept 1008
+
+step Thenysil and Faldreas in Astranaar
+  accept 1070
+  accept 1056
+
+step Raene and Pelturas in Astranaar
+  sethome "Astranaar"
+  turnin 990
+  accept 991
+  turnin 1020
+  accept 1033
+
+step Teronis on the lakeshore
+  turnin 991
+  accept 1023
+
+step The Saltspittle camp by Teronis
+  collect 5463 quest 1023.1 npc 3742 @20.48,43.25 era
+
+step Talen on the Zoram Strand
+  accept 1007
+
+step Wrathtails along the beach
+  along until wrathtails
+  collect 5490 x20 quest 1008.1
+
+step The statuette on the beach
+  collect 5424 quest 1007.1 @14.20,20.64 era
+
+step The statuette for Talen
+  turnin 1007
+  accept 1009
+
+step Ruuzel off the north end of the beach
+  collect 5445 quest 1009.1 npc 3943 @7.22,13.06 era
+  tip Clear the guards before approaching Ruuzel.
+
+step Wrathtails on the way back to Talen
+  label wrathtails
+  collect 5490 x20 quest 1008.1 npc 3713 @15.29,26.50 era
+  tip Any Wrathtail here counts.
+
+step Talen's ring
+  turnin 1009
+
+step Therysil at the Shrine of Aessina
+  when complete 945
+  turnin 945
+
+step Shindrell by the flight master
+  turnin 1008
+  accept 1134
+
+step Teronis' gem for Raene
+  turnin 1023
+  accept 1024
+  accept 1025
+
+step The Cenarion excursion
+  only Druid
+  label pick-claws
+  task "Learn Cat Form in Moonglade" -- Check this task to take this route.
+  note "If you skip this step, continue to Stonetalon."
+  note "The excursion uses Teleport: Moonglade and your Astranaar hearthstone."
+
+step Teleport from Astranaar
+  only Druid
+  when done pick-claws
+  zone Ashenvale
+  cast 18960 "Teleport: Moonglade"
+  enter "Moonglade"
+
+step Silva at Nighthaven
+  only Druid
+  when done pick-claws
+  zone Moonglade
+  goto 56.26,32.46 "Nighthaven teleport landing" era
+  talk 11800 -- Ask for the druid flight to Rut'theran Village.
+  enter "Teldrassil"
+
+step The portal to the Cenarion Enclave
+  only Druid
+  when done pick-claws
+  zone Teldrassil
+  goto 55.87,89.34 "Portal to Darnassus above the landing" era
+  enter "Darnassus"
+
+step Mathrengyl at the Cenarion Enclave
+  only Druid
+  when done pick-claws
+  zone Darnassus
+  accept 98393
+  train class optional
+  cast 18960 "Teleport: Moonglade"
+  enter "Moonglade"
+
+step Dendrite in Nighthaven
+  only Druid
+  when done pick-claws
+  zone Moonglade
+  turnin 98393
+  accept 98394
+
+step The Great Cat Spirit
+  only Druid
+  when done pick-claws
+  turnin 98394
+  accept 98396
+
+step The statue at the entrance to the dens
+  only Druid
+  when done pick-claws
+  task "Leave Bear Form before using the statue."
+  interact 673394 -- Take the stealth blessing and pass the spirit patrols.
+
+step The three relics in Stormrage Barrow Dens
+  only Druid
+  when done pick-claws
+  collect 280679 quest 98396.2 -- Cross the middle bridge to the small room.
+  collect 280680 quest 98396.3 -- Descend to the railing overlooking the next level.
+  collect 280502 quest 98396.1 -- Follow the passage to the lowest relic.
+
+step The blessing of the Great Cat Spirit
+  only Druid
+  when done pick-claws
+  turnin 98396
+  accept 98731
+
+step Dendrite's return letter
+  only Druid
+  when done pick-claws
+  turnin 98731
+  accept 98397
+
+step The druid flight back to the city
+  only Druid
+  when done pick-claws
+  zone Moonglade
+  talk 11800 -- Ask for the flight to Rut'theran Village.
+  enter "Teldrassil"
+
+step The portal from Rut'theran Village
+  only Druid
+  when done pick-claws
+  zone Teldrassil
+  goto 55.87,89.34 "Portal to Darnassus" era
+  enter "Darnassus"
+
+step Mathrengyl's last lesson
+  only Druid
+  when done pick-claws
+  zone Darnassus
+  turnin 98397
+  hearth "Astranaar"
+  tip Your hearthstone is bound in Astranaar.
+
+step Through Talondeep Path to Kaela and Gaxim
+  zone Stonetalon Mountains
+  goto 42.34,70.96 "Talondeep Path to Stonetalon" map 1440 era
+  enter "Stonetalon Mountains"
+  turnin 1070
+  accept 1085
+  turnin 1085
+  accept 1071
+
+step Ziz on the way down to the mill
+  accept 1093
+
+step Blueprints from the operators
+  along until mill
+  collect 5734 quest 1093.1
+
+step The logging crews at Windshear Crag
+  kill 3989 x10 quest 1071.1 @66.30,51.12 era
+  kill 3991 x10 quest 1071.2 @65.84,50.57 era
+  tip Loot Venture Co. Operators for the blueprints as you go.
+
+step Piznik at the mine
+  accept 1090
+
+step Guard Piznik while he mines
+  when onquest 1090
+  complete 1090 @71.90,60.00 era -- Keep the tunnel clear until Piznik finishes.
+
+step Piznik's report
+  turnin 1090
+  accept 1092
+
+step The operators by the logging crews
+  label mill
+  collect 5734 quest 1093.1 npc 3988 @61.47,51.36 era
+
+step The ore and the blueprints for Ziz
+  turnin 1092
+  turnin 1093
+  accept 1094
+
+step Back up to Gaxim
+  turnin 1071
+
+step The courier below Stonetalon Peak
+  accept 86574
+
+step Venom sacs and supplies on the climb
+  along until peak
+  collect 5808 x12 quest 1134.1
+  collect 277917 x6 quest 86574.1
+
+step Wyverns by the egg trail
+  kill 4012 x5 @51.83,43.16 era
+  tip Loot the wyverns for both orders as you pass.
+
+step Supplies and venom on the ridge
+  label peak
+  collect 277917 x6 quest 86574.1 npc 4014 @49.02,40.22 era
+  collect 5808 x12 quest 1134.1 npc 4014 @42.88,38.49 era
+  tip The same Pridewings drop both. Stay clear of Sorrow Wing.
+
+step Stonetalon Peak
+  getfp "Stonetalon Peak"
+  turnin 86574
+  turnin 1056
+
+step The flight from the peak
+  goto 36.54,7.23 "Stonetalon Peak flight master" era
+  fly "Astranaar"
+
+step Shindrell and the venom sacs
+  zone Ashenvale
+  turnin 1134
+
+step Elune's Tear on the island
+  collect 5493 quest 1033.1 @46.07,46.56 era
+
+step Moss Eaters near Elune's Tear
+  zone Ashenvale
+  level 22 grind 3780
+
+step Shael'dryn at the moonwell
+  turnin 1024
+
+step Foulweald camps on the south road
+  kill 3750 x10 quest 1025.3
+  kill 3743 x12 quest 1025.4
+  tip Stay outside the camps. Avoid Oakpaw and pull warriors and totemics from the edge.
+
+step More Foulwealds along the camps
+  level 23 grind 3743
+
+step The den watcher and the ursas
+  kill 3746 quest 1025.1
+  kill 3749 x2 quest 1025.2
+  tip Pull from the edges. Avoid Oakpaw.
+
+step Maliynn's pendant east of Silverwind
+  accept 98027
+
+step Velene at Silverwind Refuge
+  accept 1016
+  train 3963 optional only Hunter
+
+step The shore below Silverwind
+  collect 12220 x5 npc 3917 @46.97,70.61 era
+  tip Stay clear of Tideress.
+
+step The Divining Scroll
+  use 5456 quest 1016.1 @46.97,70.61 era -- Use the scroll with all five bracers in your bags.
+
+step The divined scroll for Velene
+  turnin 1016
+
+step Hearth from Silverwind
+  when bound "Astranaar"
+  when !cooldown item 6948
+  hearth "Astranaar"
+
+step Raene, Maliynn and Pelturas
+  turnin 1025
+  accept 1054
+  turnin 98027
+  turnin 1033
+  accept 1034
+
+step Stardust in the ruins south of town
+  collect 5494 x5 quest 1034.1 @33.94,66.57 era
+  tip Search the bushes in the ruins. Stay out of the center.
+
+step Ilkrud Magthrull at Fire Scar Shrine
+  collect 5533 quest 973.1 npc 3664 @25.28,60.69 era
+
+step The tome for Delgren
+  turnin 973
+
+step Feero Ironhand at Maestra's Post
+  accept 976
+
+step The road with Feero
+  when onquest 976
+  complete 976 @29.50,16.80 era -- Stay with Feero and fight off the ambushes.
+
+step Delgren after the supply run
+  when complete 976
+  turnin 976
+
+step Avengers around the Thistlefur village
+  level 23.87 grind 3925
+
+step Dal Bloodclaw north of Astranaar
+  collect 5544 quest 1054.1 npc 3987 @39.61,36.31 era
+  tip Pull the guards away first.
+
+step Dal's skull and the stardust
+  turnin 1054
+  turnin 1034
+
+step Llana by the flight master
+  accept 95737
+
+step The flight to Rut'theran Village
+  goto 34.50,48.02 "Astranaar flight master" era
+  fly "Rut'theran Village"
+
+step The portal to Darnassus
+  zone Teldrassil
+  keep door The glowing tree in Rut'theran lifts you to the city.
+  note "The glowing tree in Rut'theran lifts you to the city."
+  goto 55.87,89.34 "Portal to Darnassus"
+
+step The fossil for Greywhisker
+  when onquest 741
+  zone Darnassus
+  turnin 741
+  accept 942
+
+step The last training in Darnassus
+  zone Darnassus
+  train class
+
+step The portal down to the coast
+  zone Darnassus
+  keep door The portal at the city's western edge drops you to the coast.
+  note "The portal at the city's western edge drops you to the coast."
+  goto 29.13,41.21 "Portal to Rut'theran Village"
+
+step The flight to Auberdine
+  zone Teldrassil
+  goto 58.40,93.93 "Rut'theran flight master"
+  fly "Auberdine"
+
+step The ship to Menethil Harbor
+  zone Darkshore
+  keep boarding Leave the ship in Menethil Harbor.
+  note "Leave the ship in Menethil Harbor."
+  goto 32.34,44.13 "Boat to Menethil Harbor" era
+
+step Menethil Harbor
+  zone Wetlands
+  goto 4.49,56.66 "Arrive from Auberdine" era
+  enter "Wetlands"
+
+step Archaeologist Flagongut in Menethil
+  when onquest 942
+  zone Wetlands
+  turnin 942

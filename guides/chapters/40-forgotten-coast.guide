@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/forgotten-coast
 title The Forgotten Coast and the missing courier
-folder Lion's Road 3.0 - Alliance solo 1-60
-version 5
+folder Lion's Road 3.1 - Alliance solo 1-60
+version 6
 faction Alliance
 levels 47-49
 zone Feralas
@@ -61,37 +61,13 @@ step The cores for Zorbin
   when !onquest 7721
   zone Feralas
   accept 7721
-  tip Go south from the dock after reaching 47. Both kinds of water elemental drop cores.
-
-step The shrinker for the striders
-  when level>=45
-  when !turnedin 7003
-  when !onquest 7003
-  zone Feralas
-  accept 7003
-  tip Keep Zorbin’s device handy. Use it before pulling and wait for the giant to shrink. Walk away from any giant that stays full size.
+  tip Go south from the dock. Both kinds of water elemental drop cores. Leave the giants alone.
 
 step Water cores along the surf
   when onquest 7721
   zone Feralas
   along until cores
   collect 18958 x10 quest 7721.1 npc 5462 @44.97,46.29 era
-
-step Residue on the way to the wreck
-  when onquest 7003
-  zone Feralas
-  along until cores
-  collect 18956 x15 quest 7003.1 npc 14638 @44.34,46.61 era
-
-step The first striders below the dock
-  when onquest 7003
-  when !complete 7003
-  when level>=47
-  zone Feralas
-  goto 44.34,46.61 "Wave Strider" era
-  keep safety Use Zorbin’s device on each giant before pulling.
-  note "Use Zorbin’s device on each giant before pulling."
-  tip Shrink each strider first. Check the name starts with Zapped before you attack. Work south along the water, looting elementals between striders.
 
 step The rowboat at the south end
   when level>=47
@@ -109,23 +85,10 @@ step Cores on the northbound pass
   collect 18958 x10 quest 7721.1 npc 5462 @46.54,54.54 live
   tip Follow the surf north. Loot both Sea Sprays and Sea Elementals. Skip the remaining cores if the beach is empty.
 
-step The last striders toward Zorbin
-  when !complete 7003
-  when onquest 7003
-  zone Feralas
-  use 18904 @46.78,57.88 era optional
-  collect 18956 x15 quest 7003.1 npc 14638 @44.75,50.71 live
-  tip Move north through the striders to Zorbin. Zap first, then pull one at a time. Leave the shore if the next stretch is empty.
-
 step The cores at the dock
   when complete 7721
   zone Feralas
   turnin 7721
-
-step The residue for Zorbin
-  when complete 7003
-  zone Feralas
-  turnin 7003
 
 step The ferry back with the knife
   zone Feralas

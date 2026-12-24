@@ -1,10 +1,10 @@
 guide lions-road/alliance/human-solo/elwynn
 title Goldshire and eastern Elwynn
-folder Lion's Road 3.0 - Alliance solo 1-60
-version 7
+folder Lion's Road 3.1 - Alliance solo 1-60
+version 8
 faction Alliance
 race Human
-levels 5-11
+levels 5-10
 zone Elwynn Forest
 next lions-road/alliance/human-solo/westfall-farms
 
@@ -12,6 +12,12 @@ step Work around Fargodeep
   accept 60
   accept 47
   accept 62
+
+step Guard Roberts on the lake road
+  only Priest
+  when onquest 5624
+  kill 12423 quest 5624.1 "Heal and fortify Guard Roberts"
+  tip Cast Lesser Heal (Rank 2) on him, then Power Word: Fortitude. Train with Josetta first.
 
 step The fishing families at Crystal Lake
   accept 99127
@@ -112,6 +118,11 @@ step Dughan's book collection
   when complete 91775
   turnin 91775
 
+step Josetta and Guard Roberts's report
+  only Priest
+  when complete 5624
+  turnin 5624
+
 step William Pestle at the inn
   turnin 60
   accept 61
@@ -141,6 +152,9 @@ step Guard Thomas at the bridge
   turnin 35
   accept 37
   accept 52
+
+step Ormin by the logging camp road
+  accept 91733
 
 step Wildlife around the logging camp
   along until wildlife
@@ -190,6 +204,16 @@ step Guard Thomas's report
 
 step The letter for Marshal Dughan
   accept 39
+
+step Ormin's tools in the river
+  when onquest 91733
+  collect 247813 quest 91733.2 @74.30,76.40 era
+  collect 247817 quest 91733.1 @76.70,82.50 era
+  collect 247818 quest 91733.3 @77.30,86.80 era
+
+step Ormin's tools
+  when complete 91733
+  turnin 91733
 
 step Eastvale deliveries
   turnin 5545
@@ -316,9 +340,11 @@ step Stormwind supplies
   turnin 61
   getfp "Stormwind"
 
+step Baros on the way to the Dwarven District
+  accept 399
+
 step Grimand in the Dwarven District
   turnin 1097
-  accept 353
 
 step High Priestess Laurena
   only Priest

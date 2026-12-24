@@ -1,16 +1,25 @@
 guide lions-road/alliance/solo-starts/shadow-voyage
 title Darnassus, Auberdine and the boat to Stormwind
-folder Lion's Road 3.0 - Alliance solo 1-60
-version 7
+folder Lion's Road 3.1 - Alliance solo 1-60
+version 8
 faction Alliance
 race NightElf
 levels 10-11
 zone Teldrassil
 next lions-road/alliance/human-solo/westfall-farms
+pitch Sail to Stormwind for Westfall, Redridge and Duskwood.
+pro Fastest road to 60 in testing
+pro Less hunting between quests
+con Leaves the Night Elf zones at 10
 
 # The bridge from Dolanaar to the Westfall border: Darnassus, the Rut'theran
 # and Auberdine boats, Forever's Stormwind Harbor ship, Stormwind's flight
 # path and Marshal Dughan's Westfall report.
+
+step The road west from Dolanaar
+  when zone "Teldrassil"
+  zone Teldrassil
+  goto 54.67,58.53 "Huntress Nhemai"
 
 step Mydrannul at the Darnassus gates
   zone Darnassus
@@ -37,6 +46,11 @@ step Class trainers in Darnassus
   turnin 6103 only Hunter
   turnin 935
   train class optional
+
+step Dalia at the Temple of the Moon
+  when complete 98067
+  zone Darnassus
+  turnin 98067
 
 step Hearth to Dolanaar for Vorlus
   only Warrior
@@ -90,13 +104,18 @@ step Back to Dendrite
   turnin 5929
   accept 5931
 
-step Back to Dolanaar
+step The druid flight to Rut'theran Village
   only Druid
-  hearth "Dolanaar"
+  zone Moonglade
+  talk 11800 -- Ask for the flight to Rut'theran Village.
+  enter "Teldrassil"
 
-step Darnassus for Mathrengyl
+step The portal up to Darnassus
   only Druid
-  zone Darnassus
+  zone Teldrassil
+  keep door The glowing tree in Rut'theran lifts you to the city.
+  note "The glowing tree in Rut'theran lifts you to the city."
+  goto 55.87,89.34 "Portal to Darnassus"
   enter "Darnassus"
 
 step Mathrengyl's next lesson

@@ -1,7 +1,7 @@
 guide lions-road/alliance/solo-starts/shadowglen
-title Lion's Road 3.0 - Shadowglen
-folder Lion's Road 3.0 - Alliance solo 1-60
-version 6
+title Lion's Road 3.1 - Shadowglen
+folder Lion's Road 3.1 - Alliance solo 1-60
+version 7
 faction Alliance
 race NightElf
 levels 1-5
@@ -22,6 +22,10 @@ step Young nightsabers and boars
   kill 2031 x7 quest 456.1
   kill 1984 x4 quest 456.2
   tip Both roam the meadow around Aldrassil.
+
+step Dirania beside the meadow
+  level 2 grind 2031
+  accept 4495
 
 step Ilthalaine's next count
   turnin 456
@@ -70,9 +74,8 @@ step The rest of Ilthalaine's boars
   kill 1985 x7 quest 457.2 @56.33,38.36 era
   tip Finish the boars in the glade before heading up to Gilshalan.
 
-step Gilshalan and Dirania
+step Gilshalan at the foot of Aldrassil
   accept 916
-  accept 4495
 
 step The last nightsabers and boars on the way to the spiders
   label hunt
@@ -105,8 +108,8 @@ step Ilthalaine and Dirania
 
 step Mushrooms and lilies on the way north
   along until spidercave
-  collect 10639 x7 quest 3521.1
-  collect 10641 x4 quest 3521.2
+  collect 10639 x7 quest 3521.1 @57.61,36.52 era
+  collect 10641 x4 quest 3521.2 @57.78,37.03 era
 
 step Shadowthread Cave
   collect 5167 quest 917.1
@@ -117,7 +120,7 @@ step Shadowthread Cave
 step Mushrooms and lilies
   label spidercave
   collect 10639 x7 quest 3521.1 @57.16,35.07 era
-  collect 10641 x4 quest 3521.2
+  collect 10641 x4 quest 3521.2 @57.78,37.03 era
 
 step Githyiss's fang
   when has 277190

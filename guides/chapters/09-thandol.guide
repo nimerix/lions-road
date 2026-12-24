@@ -1,106 +1,11 @@
 guide lions-road/alliance/human-solo/thandol
 title Dun Modr, the span and Southshore
-folder Lion's Road 3.0 - Alliance solo 1-60
-version 15
+folder Lion's Road 3.1 - Alliance solo 1-60
+version 16
 faction Alliance
 levels 27-30
 zone Wetlands
 next lions-road/alliance/human-solo/raceway
-
-step Caitlin before the bridge
-  zone Wetlands
-  when !turnedin 95737
-  when onquest 95737
-  turnin 95737
-
-step Glorin at the tavern if you still need the delivery
-  when turnedin 292
-  when !turnedin 293
-  when !onquest 293
-  when !turnedin 472
-  zone Wetlands
-  accept 293 only Warrior
-
-step Valstag and the captain on your way out
-  when !turnedin 473
-  when !turnedin 472
-  when !onquest 472
-  zone Wetlands
-  accept 473
-  turnin 473
-  tip Leave the Dragonmaw camps alone.
-
-step Harlo Barnaby before leaving the harbor
-  when !onquest 472
-  when !turnedin 472
-  zone Wetlands
-  accept 472
-
-step Tarrel on the way out of Menethil
-  skipto crew when turnedin 472
-  skipto crew when turnedin 294
-  skipto crew when level>=28
-  accept 305 only Alliance
-
-step Merrin at the excavation
-  turnin 305
-  accept 306
-
-step Whelgar and Ormer on the quarry ramp
-  when level>=26
-  accept 299 optional
-  accept 294
-
-step Raptors below the excavation
-  kill 1020 x10 quest 294.1
-  kill 1021 x10 quest 294.2
-
-step The quarry ramp
-  when level>=26
-  turnin 294
-  accept 295 optional
-  tip Head back to Merrin. Only take the second hunt if you want to work the north rim for relics. Stay away from the warders in the pit.
-
-step Relics along the raptor trail
-  when level>=26
-  when onquest 299
-  along until ormer
-  collect 2658 x1 anywhere
-  collect 2659 x1 anywhere
-  collect 2660 x1 anywhere
-  collect 2661 x1 anywhere
-
-step Raptors on the north edge of the excavation
-  when level>=26
-  when onquest 295
-  zone Wetlands
-  kill 1022 x10 quest 295.1 @34.43,43.67 era optional
-  kill 1023 x10 quest 295.2 @33.31,46.95 era optional
-  tip Keep to the north rim. Open any containers in reach and skip missing kills. Do not wait for respawns or go down to the Goaz Warders.
-
-step Return to Ormer
-  label ormer
-  when complete 295
-  turnin 295
-
-step Whelgar if you have all four fragments
-  when complete 299
-  turnin 299
-
-step Tarrel on the harbor road
-  when onquest 306
-  turnin 306
-  tip Go straight back to Menethil. If your log is full, you can drop unfinished attack plans, banners, oozes and Fen Creepers.
-
-step First Mate Fitzsimmons before the southern wreck
-  label crew
-  when level<28
-  zone Wetlands
-  when level>=27
-  when turnedin 288
-  when !turnedin 289
-  when !onquest 289
-  accept 289
 
 step The outer deck on the way north
   when level>=27
@@ -117,21 +22,11 @@ step The outer deck before Snellig
   level 27.52 grind 1158
   tip Pull sailors and marines back to the bank. Leave Snellig alone and watch for Nightveiled Rotheap.
 
-step Sailors between the wreck and the shore
+step Marines between the wreck and the shore
   zone Wetlands
   when level<28
-  level 28 grind 1157
-  tip Use the sailors and marines on the beach. Leave the northern ship and Nightveiled Rotheap alone.
-
-step The southern wreck if you arrived too early
-  zone Wetlands
-  when level>=28
-  when turnedin 288
-  when !turnedin 289
-  when !onquest 289
-  accept 289
-
-# The snuffbox comes first so older saves that skipped the crew still see this step.
+  level 28 grind 1158
+  tip Use the marines and sailors on the beach. Leave the northern ship and Nightveiled Rotheap alone.
 
 step Snellig before leaving Menethil
   when level>=28
@@ -144,6 +39,22 @@ step Snellig before leaving Menethil
 step Fitzsimmons before leaving the harbor
   when complete 289
   turnin 289
+
+step Stoutfist's word to Stormwind
+  when turnedin 98189
+  when !turnedin 98190
+  when !onquest 98190
+  when !taxi "Darkshire"
+  zone Wetlands
+  accept 98190
+
+step Sylessa's bloom for Auberdine
+  when turnedin 98208
+  when !turnedin 98209
+  when !onquest 98209
+  when !taxi "Auberdine"
+  zone Wetlands
+  accept 98209
 
 step Optional stop at the northern wreck
   when !turnedin 472
@@ -185,44 +96,12 @@ step The Eye of Paleth
 step The eye for Glorin at Deepwater Tavern
   when onquest 292
   turnin 292
-  accept 293 only Warrior
+  accept 293
 
-step Ormer if you brought Sarltooth's talon
-  when complete 296
-  collect 3638 x1 anywhere optional
-  turnin 296
-
-step Optional razormaw hunt
-  label pick-nests
-  when level>=29
-  when !turnedin 472
-  when !turnedin 98245
-  when !turnedin 98246
-  task "Hunt razormaws for Howin" -- Check for a detour to the western nests. Skip to go straight to Dun Modr.
-
-step Howin on the road to Dun Modr
-  when level>=29
-  when done pick-nests
-  when !turnedin 472
-  accept 98245
-  accept 98246
-
-step The western razormaw nests
-  when done pick-nests
-  when !turnedin 472
-  when level>=29
-  when onquest 98245,98246
-  collect 280103 x10 quest 98245.1 npc 1018 @35.17,20.42 era
-  collect 280132 x12 quest 98246.1 @35.49,20.12 map 1437 era
-  tip Stay west of Dun Modr. Loot eggs as you hunt. After one pass, skip anything unfinished. Avoid the eastern nests and Carnage.
-
-step Perfect eggs for Howin
-  when complete 98246
-  turnin 98246
-
-step Incisors for Howin
-  when complete 98245
-  turnin 98245
+step The Dragonmaw catapult on the road north
+  when onquest 465
+  turnin 465
+  tip Pull the orcs away from the edge of the camp first. Leave Defeat Nek'rosh. The chieftain is elite.
 
 step Dun Modr
   turnin 472
@@ -297,6 +176,11 @@ step The road to Southshore
   goto 81.96,56.91 "Follow the west road from Arathi into Hillsbrad" era
   getfp "Southshore"
 
+step Micha Yance's spices
+  zone Hillsbrad Foothills
+  when level>=28
+  buy 3713 x4 npc 2381 -- One for Chef Jessen. Save three for Swamplight Manor.
+
 step MacKreel's delivery
   when onquest 647
   zone Hillsbrad Foothills
@@ -306,18 +190,11 @@ step Bilger’s brewing supplies
   zone Hillsbrad Foothills
   accept 98071
 
-step Lord Grayson's message for Lieutenant Farren
-  when onquest 98219
-  turnin 98219
-
-step The library's letter for Dibbs
-  when onquest 538
+step Chef Jessen and Barkeep Kelly
   zone Hillsbrad Foothills
-  turnin 538
-
-step Tom at the docks
-  zone Hillsbrad Foothills
-  accept 98459
+  when level>=28
+  accept 555
+  accept 98463
 
 step Captain McManus near the West Road
   zone Hillsbrad Foothills
@@ -336,22 +213,18 @@ step Dun Garok
   complete 98071 @72.03,80.43 era -- Deliver the case of Fallrook Varietal at Dun Garok.
   collect 279389 quest 98071.2 @72.03,80.43 map 1424 era
 
-step Brewmeister Bilger
-  zone Hillsbrad Foothills
-  turnin 98071
-
-step Southshore market
-  zone Hillsbrad Foothills
-  when level>=28
-  accept 555
-  accept 98463
-  buy 3713 x4 npc 2381 -- One for Chef Jessen. Save three for Swamplight Manor.
-
-step The eastern bank below Southshore
+step The strand below Dun Garok
   zone Hillsbrad Foothills
   when level<29
-  level 29 grind 2385
-  tip Take lone lions between town and the river. Switch to the turtles at 29.
+  level 29 grind 2368
+  tip Hunt the shorestalkers on the eastern strand. Avoid Lady Zephris, and stay east of the sirens near town.
+
+step Screamers on the strand
+  zone Hillsbrad Foothills
+  when level>=29
+  when level<29.35
+  level 29.35 grind 2370
+  tip Pull one naga at a time from the outer edge. Avoid Lady Zephris.
 
 step The river turtles
   when level>=29
@@ -359,13 +232,11 @@ step The river turtles
   when !has 3712 x10
   zone Hillsbrad Foothills
   collect 3712 x10 quest 555.1 npc 2408 @55.94,53.95 era
-  tip Clear the river once. If you still need meat, pick off the singles on your way back to Chef Jessen.
+  tip Go north from the strand before you turn west. Stronger naga hold the beach by town. Clear the river once, then pick off singles on your way back.
 
-step The banks on the way back to Southshore
+step Brewmeister Bilger
   zone Hillsbrad Foothills
-  when level<29.46
-  level 29.46 grind 2385
-  tip Look for single lions on the way back west from the river. Leave the gnoll camps alone.
+  turnin 98071
 
 step Chef Jessen
   when complete 555
@@ -378,6 +249,10 @@ step Lieutenant Farren's first orders
   when !onquest 536
   zone Hillsbrad Foothills
   accept 536
+
+step Tom at the docks
+  zone Hillsbrad Foothills
+  accept 98459
 
 step Oracles at the west end of Southshore
   when level>=29
@@ -486,8 +361,61 @@ step Refuge Pointe
   turnin 681
 
 step Ironforge flight
+  when taxi "Ironforge"
   zone Arathi Highlands
   fly "Ironforge"
+
+# Night Elves reach the capitals on foot once, for training and the flight paths.
+
+step Hearth to Menethil for the road to Ironforge
+  only NightElf
+  when !taxi "Ironforge"
+  when bound "Deepwater Tavern"
+  when has 6948
+  when !cooldown item 6948
+  hearth "Deepwater Tavern"
+  enter "Menethil Harbor"
+
+step The gryphon to Menethil if your hearthstone is cooling
+  only NightElf
+  when !taxi "Ironforge"
+  when zone "Arathi Highlands"
+  zone Arathi Highlands
+  goto 45.79,46.13 "Refuge Pointe flight master" era
+  fly "Menethil Harbor"
+
+step The road up through Dun Algaz
+  only NightElf
+  when !taxi "Ironforge"
+  zone Wetlands
+  goto 53.97,70.33 "Tunnel to Loch Modan" era
+  enter "Loch Modan"
+
+step Thelsamar
+  only NightElf
+  when !taxi "Ironforge"
+  zone Loch Modan
+  getfp "Thelsamar"
+
+step South Gate Pass to Dun Morogh
+  only NightElf
+  when !taxi "Ironforge"
+  zone Loch Modan
+  goto 19.61,62.81 "Southern pass to Dun Morogh" era
+  enter "Dun Morogh"
+
+step The road up to Ironforge
+  only NightElf
+  when !taxi "Ironforge"
+  zone Dun Morogh
+  goto 53.40,35.01 "Road up to Ironforge" era
+  enter "Ironforge"
+
+step The Great Forge
+  only NightElf
+  when !taxi "Ironforge"
+  zone Ironforge
+  getfp "Ironforge"
 
 step Sara Balloo
   when onquest 637
@@ -500,23 +428,23 @@ step An older letter for Stormpike
   zone Ironforge
   turnin 514
 
-step Master Mechanic Castpipe on the later visit
-  when onquest 2931
-  zone Ironforge
-  turnin 2931
-
-step Gaxim's colleague on the later visit
-  when onquest 1072
-  zone Ironforge
-  turnin 1072
-
 step The Hall of Explorers
   zone Ironforge
   accept 1453
   train class optional
   train 2489 optional only Mage -- Milstaff teaches Teleport: Ironforge.
-  note "Turn off Skip grey quests for A Lack of Fear from High Priest Rohan in the Mystic Ward." only Dwarf,Priest
-  note "Turn off Skip grey quests for Contingency Plan from High Priestess Mims in the Mystic Ward." only Gnome,Priest
+
+step High Priest Rohan's lesson
+  only Dwarf,Priest
+  when !turnedin 5641
+  zone Ironforge
+  task "Turn off Skip grey quests for A Lack of Fear from High Priest Rohan in the Mystic Ward."
+
+step High Priestess Mims's lesson
+  only Gnome,Priest
+  when !turnedin 94818
+  zone Ironforge
+  task "Turn off Skip grey quests for Contingency Plan from High Priestess Mims in the Mystic Ward."
 
 step The priests in the Mystic Ward
   only Dwarf,Gnome,Priest
@@ -542,55 +470,33 @@ step King Magni and Grand Mason Marblesten
 step Pilot Longbeard on the way back to the Great Forge
   accept 1179
 
-step The flight to Refuge Pointe
-  only Dwarf,Shaman
+step The tram to Stormwind
+  when !taxi "Stormwind"
   zone Ironforge
-  goto 55.89,47.87 "Ironforge flight master" era
-  fly "Refuge Pointe"
+  keep boarding Board the tram in Tinker Town for Stormwind.
+  note "Board the tram in Tinker Town for Stormwind."
+  enter "Deeprun Tram"
 
-step The mountain path to Veyric
-  only Dwarf,Shaman
-  zone Arathi Highlands
-  turnin 94789
-  tip The path to Veyric climbs to the left of the floating Shards of Myzrael and continues over the rocky ledge.
+step Dungar Longdrink in Stormwind
+  when !taxi "Stormwind"
+  zone Stormwind City
+  enter "Stormwind City"
+  getfp "Stormwind"
 
-step The Stormwind flight
-  only Warrior
+step The Stormwind flight on the way to Darkshire
+  when taxi "Stormwind"
+  when !taxi "Darkshire"
+  when zone "Ironforge"
   zone Ironforge
   goto 55.89,47.87 "Ironforge flight master"
   fly "Stormwind"
 
-step Kimberly if you kept the pelts
+step The Stormwind flight for Wu Shen
   only Warrior
-  when onquest 98156
-  zone Stormwind City
-  turnin 98156
-
-step Glorin's delivery on the later visit
-  only Warrior
-  when onquest 293
-  zone Stormwind City
-  turnin 293
-
-step The blacksmith if you still have the ingots
-  only Warrior
-  when onquest 322
-  zone Stormwind City
-  turnin 322
-
-step Stormwind Keep
-  only Warrior
-  when onquest 563
-  zone Stormwind City
-  turnin 563
-
-step A message for Refuge Pointe
-  only Warrior
-  when !onquest 323
-  when level>=30
-  when !turnedin 690
-  zone Stormwind City
-  accept 690
+  when zone "Ironforge"
+  zone Ironforge
+  goto 55.89,47.87 "Ironforge flight master"
+  fly "Stormwind"
 
 step Wu Shen in the Command Center
   only Warrior
@@ -598,20 +504,275 @@ step Wu Shen in the Command Center
   accept 1718
   tip Klannoc waits on Fray Island off Ratchet. You reach it from the Ratchet docks later.
 
+step Glorin's delivery on the later visit
+  when zone "Stormwind City"
+  when onquest 293
+  zone Stormwind City
+  turnin 293
+
+step Stormwind Keep on the way to Darkshire
+  when !taxi "Darkshire"
+  when onquest 563
+  zone Stormwind City
+  turnin 563
+
+step Stormwind Keep
+  when zone "Stormwind City"
+  when onquest 563
+  zone Stormwind City
+  turnin 563
+
+step High Priestess Laurena in the Cathedral of Light
+  only NightElf,Priest
+  when zone "Stormwind City"
+  when onquest 94775
+  zone Stormwind City
+  task "Turn in Divine Grace to High Priestess Laurena." @49.53,44.60 map 1453 live
+
+step Bolvar in the throne room
+  when onquest 98190
+  zone Stormwind City
+  turnin 98190
+  accept 98191
+
+step Lord Grayson Shadowbreaker in the Cathedral of Light
+  when onquest 98191
+  zone Stormwind City
+  turnin 98191
+
+step A message for Refuge Pointe
+  when zone "Stormwind City"
+  when !onquest 323
+  when level>=30
+  when !turnedin 690
+  zone Stormwind City
+  accept 690
+
+step Poisons from SI:7
+  only Dwarf,Gnome,NightElf,Rogue
+  when zone "Stormwind City"
+  when !turnedin 2359
+  zone Stormwind City
+  label pick-poisons
+  task "Learn Poisons in Westfall" -- Check this task to take this route.
+  note "If you skip this step, fly to Menethil without Poisons."
+  note "The trip visits Klaven's Tower and ends with a cure in Stormwind. Turn off Skip grey quests first."
+
+step Shaw's Westfall lead
+  only Dwarf,Gnome,NightElf,Rogue
+  when done pick-poisons
+  zone Stormwind City
+  accept 2360
+
+step The road through Elwynn to Westfall
+  only Dwarf,Gnome,NightElf,Rogue
+  when done pick-poisons
+  when !taxi "Sentinel Hill"
+  zone Westfall
+  goto 60.90,19.00 "Westfall bridge" era
+  enter "Westfall"
+  getfp "Sentinel Hill"
+
+step The Sentinel Hill flight
+  only Dwarf,Gnome,NightElf,Rogue
+  when done pick-poisons
+  when zone "Stormwind City"
+  zone Stormwind City
+  goto 66.30,62.67 "Stormwind flight master" era
+  fly "Sentinel Hill"
+
+step Agent Kearnen south of the tower
+  only Dwarf,Gnome,NightElf,Rogue
+  when onquest 2360
+  zone Westfall
+  turnin 2360
+  accept 2359
+
+step Klaven's Tower
+  only Dwarf,Gnome,NightElf,Rogue
+  when onquest 2359
+  zone Westfall
+  tip Stay in stealth. Sap the drone before you pick its pocket, and avoid Klaven on the top floor.
+  collect 7923 quest 2359.2 -- Pick the Malformed Defias Drone's pocket for the key.
+  collect 7908 quest 2359.1 -- The Duskwood Chest is upstairs and needs Lockpicking.
+  note The chest poisons you with the Touch of Zanzil. Stormwind has the cure.
+
+step The flight back to Stormwind
+  only Dwarf,Gnome,NightElf,Rogue
+  when onquest 2359
+  zone Westfall
+  goto 56.57,52.67 "Sentinel Hill flight master" era
+  fly "Stormwind"
+
+step The journal for Mathias Shaw
+  only Dwarf,Gnome,NightElf,Rogue
+  when onquest 2359
+  zone Stormwind City
+  tip For the cure, turn off "Skip grey quests" before giving Shaw the journal. Keep it off through Doc Mixilpixil's shopping list.
+  turnin 2359 -- This hand-in teaches Poisons.
+  accept 2607
+
+step Doc Mixilpixil below SI:7
+  only Dwarf,Gnome,NightElf,Rogue
+  when onquest 2607
+  zone Stormwind City
+  turnin 2607
+  accept 2608
+  complete 2608 -- Wait while the doctor examines you.
+  turnin 2608
+  accept 2609
+  collect 3372 quest 2609.2 npc 1326 -- Sloan McCoy sells the vial upstairs.
+
+step The doctor's shopping list
+  only Dwarf,Gnome,NightElf,Rogue
+  when onquest 2609
+  zone Stormwind City
+  buy 3421 npc 1302 -- Bernard Gump sells the flowers.
+  collect 8431 quest 2609.4 -- The spool lies in The Finest Thread on the canals.
+  collect 4371 quest 2609.3 npc 5519 -- Billibub stocks one tube at a time. The Auction House is the fallback.
+
+step The cure for the Touch of Zanzil
+  only Dwarf,Gnome,NightElf,Rogue
+  when onquest 2609
+  zone Stormwind City
+  turnin 2609
+
+step The east road through Elwynn
+  when !taxi "Lakeshire"
+  zone Elwynn Forest
+  enter "Elwynn Forest"
+
+step Lakeshire's flight path
+  when !taxi "Lakeshire"
+  zone Redridge Mountains
+  tip The road forks in Goldshire. The east road runs past Eastvale Logging Camp to Redridge.
+  enter "Redridge Mountains"
+  getfp "Lakeshire"
+
+step The road south to Duskwood
+  when !taxi "Darkshire"
+  zone Redridge Mountains
+  goto 10.37,71.26 "Turn south at Three Corners" live
+
+step Darkshire's flight path
+  when !taxi "Darkshire"
+  zone Duskwood
+  enter "Duskwood"
+  getfp "Darkshire"
+
+step Refuge Pointe from Darkshire for the air totem
+  only Dwarf,Shaman
+  when zone "Duskwood"
+  when onquest 94789
+  zone Duskwood
+  goto 77.59,44.38 "Darkshire flight master" era
+  fly "Refuge Pointe"
+
+step Refuge Pointe from Stormwind for the air totem
+  only Dwarf,Shaman
+  when zone "Stormwind City"
+  when onquest 94789
+  zone Stormwind City
+  goto 66.30,62.67 "Stormwind flight master" era
+  fly "Refuge Pointe"
+
+step The flight to Refuge Pointe
+  only Dwarf,Shaman
+  when zone "Ironforge"
+  when onquest 94789
+  zone Ironforge
+  goto 55.89,47.87 "Ironforge flight master" era
+  fly "Refuge Pointe"
+
+step The mountain path to Veyric
+  only Dwarf,Shaman
+  when onquest 94789
+  zone Arathi Highlands
+  turnin 94789
+  tip The path to Veyric climbs to the left of the floating Shards of Myzrael and continues over the rocky ledge.
+
+step Darkshire to the Stormwind ship
+  when zone "Duskwood"
+  when !taxi "Auberdine"
+  zone Duskwood
+  goto 77.59,44.38 "Darkshire flight master" era
+  fly "Stormwind"
+
+step The Stormwind ship to Auberdine
+  when !zone "Ironforge"
+  when !zone "Arathi Highlands"
+  when !taxi "Auberdine"
+  zone Stormwind City
+  goto 21.78,56.86 "Auberdine ship" live
+  keep boarding This ship crosses to Darkshore.
+  note "This ship crosses to Darkshore."
+  enter "Darkshore"
+  goto 30.53,40.88 "Auberdine pier" map 1439 era
+
+step Darkshire to the harbor
+  when zone "Duskwood"
+  zone Duskwood
+  goto 77.59,44.38 "Darkshire flight master" era
+  fly "Menethil Harbor"
+
 step The flight to the harbor
-  only Warrior
+  when zone "Stormwind City"
   zone Stormwind City
   goto 66.30,62.67 "Stormwind flight master" era
   fly "Menethil Harbor"
 
 step Ironforge to the Menethil ship
   only Mage,Paladin,Priest,Druid,Hunter,Rogue,Warlock
+  when zone "Ironforge"
   zone Ironforge
   goto 55.89,47.87 "Ironforge flight master" era
   fly "Menethil Harbor"
 
 step Back to the dock with the air totem
   only Dwarf,Shaman
+  when zone "Arathi Highlands"
   zone Arathi Highlands
   goto 45.79,46.13 "Refuge Pointe flight master" era
   fly "Menethil Harbor"
+
+step The Menethil ship to Auberdine
+  when !zone "Darkshore"
+  when !taxi "Auberdine"
+  zone Wetlands
+  goto 4.49,56.66 "Auberdine ship" era
+  keep boarding Stay aboard at Southshore. Get off at Auberdine.
+  note "Stay aboard at Southshore. Get off at Auberdine."
+  enter "Darkshore"
+  goto 32.34,44.13 "Auberdine ship landing" map 1439 era
+
+step Auberdine's flight path
+  when !taxi "Auberdine"
+  zone Darkshore
+  getfp "Auberdine"
+
+step Thundris and the bloom
+  when zone "Darkshore"
+  when onquest 98209
+  zone Darkshore
+  turnin 98209
+
+step Hearth from Auberdine to Menethil
+  when zone "Darkshore"
+  when bound "Deepwater Tavern"
+  when has 6948
+  when !cooldown item 6948
+  hearth "Deepwater Tavern"
+  enter "Menethil Harbor"
+
+step The ship to Menethil Harbor if your hearthstone is cooling
+  when zone "Darkshore"
+  zone Darkshore
+  goto 32.34,44.13 "Menethil Harbor ship" era
+  keep boarding Leave the ship in Menethil Harbor.
+  note "Leave the ship in Menethil Harbor."
+  enter "Wetlands"
+  goto 4.49,56.66 "Arrive from Auberdine" map 1437 era
+
+step Menethil Harbor
+  zone Wetlands
+  enter "Wetlands"

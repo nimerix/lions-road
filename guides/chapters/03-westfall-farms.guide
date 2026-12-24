@@ -1,11 +1,11 @@
 guide lions-road/alliance/human-solo/westfall-farms
 title Sentinel Hill and the northern farms
-folder Lion's Road 3.0 - Alliance solo 1-60
-version 11
+folder Lion's Road 3.1 - Alliance solo 1-60
+version 12
 faction Alliance
-levels 10-13
+levels 10-12
 zone Westfall
-next lions-road/alliance/human-solo/loch-modan
+next lions-road/alliance/human-solo/westfall-coast
 
 step Westbrook Garrison
   only Human
@@ -123,6 +123,7 @@ step Oats on the way back to the Furlbrows
   label oats
   collect 1528 x8 quest 151.1
   turnin 151
+  accept 64
 
 step Ozwin’s springs on the return from the coast
   when onquest 92909
@@ -149,11 +150,16 @@ step Harvest watchers if you reached level 14
   when onquest 9
   when onquest 22,38
   skipto salma when level<14
-  kill 114 x20 quest 9.1 @53.15,30.63 era -- Keep five Flasks of Oil for the lighthouse. Leave when the watchers are done.
+  kill 114 x20 quest 9.1 @53.15,30.63 era -- Save five Flasks of Oil for the lighthouse.
+
+step The last of the oil for the lighthouse
+  when has 814
+  when onquest 22,38
+  collect 814 x5 npc 114 @53.15,30.63 era
 
 step Salma's stew and pie
   label salma
-  kill 114 x20 quest 9.1 @53.15,30.63 era optional -- From level 12, take lone watchers on the way south. Finish on the return from Loch Modan.
+  kill 114 x20 quest 9.1 @53.15,30.63 era optional -- From level 12, take lone watchers on the way south. Finish on the way back from Moonbrook.
   turnin 22
   turnin 38
 
@@ -228,6 +234,11 @@ step Alba's water samples on foot
   turnin 92744
   accept 92745
 
+step More smugglers west of Sentinel Hill
+  when level<12
+  level 12 grind 95
+  tip Reach 12 before you fly to Stormwind for training.
+
 # Keep a shared arrival after both sets of reports. Otherwise accepting
 # the mine quest at the inn can end this chapter before the tower.
 step Flight for Stormwind
@@ -235,6 +246,8 @@ step Flight for Stormwind
   when !turnedin 6281
   keep boarding Fly from Sentinel Hill to Stormwind after both sets of reports.
   note "Fly from Sentinel Hill to Stormwind after both sets of reports."
+  zone Westfall
+  goto 56.57,52.67 "Sentinel Hill flight master" era
   fly "Stormwind"
 
 step Osric in Old Town
@@ -252,6 +265,13 @@ step Dungar's return crate
   only Human
   turnin 6261
   accept 6285
+
+# Without this check a Human who already has the compass quest reads as done
+# here, and the route choice then ends the chapter back at Sentinel Hill.
+step Baros in Cathedral Square
+  when !onquest 399
+  zone Stormwind City
+  accept 399
 
 step Training in Stormwind
   zone Stormwind City

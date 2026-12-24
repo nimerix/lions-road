@@ -1,0 +1,237 @@
+guide lions-road/alliance/home-zones/darnassus
+title Home zones: Darnassus and Auberdine
+folder Lion's Road 3.1 - Alliance solo 1-60
+version 1
+faction Alliance
+race NightElf
+levels 10-11
+zone Teldrassil
+next lions-road/alliance/home-zones/darkshore
+pitch Stay in Kalimdor: Darkshore, Ashenvale and Stonetalon.
+pro Fewer trips between zones
+pro Stay in Kalimdor until about 24
+con More hunting between quests
+
+# The last loop north of the Oracle Glade, the level 10 class quests in
+# Darnassus and the flight from Rut'theran Village to Auberdine.
+
+step Byancie's letter for Eralya
+  accept 99073
+
+step Arynia at the moonwell
+  accept 98392
+
+step Two amulets west of the moonwell
+  collect 280831 quest 98392.1 npc 272034 @35.05,39.29 era
+  collect 280832 quest 98392.2 npc 272044 @33.18,36.13 era
+
+step Witchmother Arysa above the harpy camps
+  when onquest 98392
+  collect 280834 quest 98392.3 npc 272046 @34.22,27.94 era
+
+step Harpies around Witchmother Arysa
+  when level<10.4
+  level 10.4 grind 2019
+
+step Mist by the western shore
+  accept 938
+
+step Lead Mist to the moonwell
+  when onquest 938
+  complete 938 @38.33,34.39 era -- Stay with Mist until you reach the moonwell.
+
+step Arynia after the escort
+  when complete 938
+  turnin 938
+
+step The three amulets for Arynia
+  turnin 98392
+  accept 98398
+
+step The Oracle Tree
+  turnin 98398
+  accept 940
+
+step Eralya on the way to Darnassus
+  turnin 99073
+
+step Mydrannul at the Darnassus gates
+  zone Darnassus
+  enter "Darnassus"
+  accept 6344
+
+step The letter for Elanaria
+  only Warrior
+  when onquest 1684
+  zone Darnassus
+  turnin 1684
+
+step Elanaria
+  only Warrior
+  zone Darnassus
+  accept 1683
+  train class optional
+
+step Hearth to Dolanaar for Vorlus
+  only Warrior
+  when onquest 1683
+  when bound "Dolanaar"
+  when !cooldown item 6948
+  hearth "Dolanaar"
+
+step Vorlus Vilehoof
+  only Warrior
+  zone Teldrassil
+  tip If your hearth is ready, start from Dolanaar and head west. Otherwise leave Darnassus by the east gate.
+  enter "Teldrassil"
+  collect 6805 quest 1683.1 npc 6128 @47.25,63.60
+
+step Return for Defensive Stance
+  only Warrior
+  zone Darnassus
+  enter "Darnassus"
+  turnin 1683
+  accept 1686
+  train class optional
+
+step The tumors for Rellian
+  when onquest 923
+  zone Darnassus
+  turnin 923
+
+step The class letters in Darnassus
+  when onquest 2241,6103
+  zone Darnassus
+  turnin 2241 only Rogue
+  turnin 6103 only Hunter
+
+step Class trainers in Darnassus
+  zone Darnassus
+  train class optional
+
+step The vessel for Fandral Staghelm
+  when onquest 935
+  zone Darnassus
+  turnin 935
+
+step Arch Druid Fandral Staghelm
+  zone Darnassus
+  accept 98046
+  turnin 940
+  accept 952
+
+step The letter for Mathrengyl
+  only Druid
+  when onquest 5925
+  zone Darnassus
+  turnin 5925
+
+step Mathrengyl Bearwalker
+  only Druid
+  zone Darnassus
+  accept 5921
+  tip Taking Moonglade teaches Teleport: Moonglade.
+
+step Teleport: Moonglade
+  only Druid
+  cast 18960 "Teleport: Moonglade"
+  enter "Moonglade"
+
+step Dendrite Starblaze in Nighthaven
+  only Druid
+  zone Moonglade
+  turnin 5921
+  accept 5929
+  tip Dendrite stands upstairs beside where the teleport lands.
+
+step The Great Bear Spirit
+  only Druid
+  zone Moonglade
+  complete 5929 @39.11,27.50
+  tip Talk the spirit through every line: the talk is the objective.
+
+step Back to Dendrite
+  only Druid
+  zone Moonglade
+  turnin 5929
+  accept 5931
+
+step The druid flight to Rut'theran Village
+  only Druid
+  zone Moonglade
+  talk 11800 -- Ask for the flight to Rut'theran Village.
+  enter "Teldrassil"
+
+step The portal up to Darnassus
+  only Druid
+  zone Teldrassil
+  keep door The glowing tree in Rut'theran lifts you to the city.
+  note "The glowing tree in Rut'theran lifts you to the city."
+  goto 55.87,89.34 "Portal to Darnassus"
+  enter "Darnassus"
+
+step Mathrengyl's next lesson
+  only Druid
+  zone Darnassus
+  turnin 5931
+  accept 6001
+
+step The Temple of the Moon
+  zone Darnassus
+  turnin 98046
+  accept 98065
+
+step Reports at the temple
+  when onquest 5629,98067
+  zone Darnassus
+  turnin 5629 only Priest
+  turnin 98067
+
+step Tyrande in the temple
+  zone Darnassus
+  turnin 98065
+
+step The portal to Rut'theran Village
+  zone Darnassus
+  keep door The portal at the city's western edge drops you to the coast.
+  note "The portal at the city's western edge drops you to the coast."
+  goto 29.13,41.21 "Portal to Rut'theran Village"
+
+step Nessa Shadowsong
+  zone Teldrassil
+  turnin 6344
+  accept 6341
+
+step Vesprystus
+  zone Teldrassil
+  getfp "Rut'theran Village"
+  turnin 6341
+  accept 6342
+
+step The flight to Auberdine
+  when taxi "Auberdine"
+  zone Teldrassil
+  goto 58.40,93.93 "Rut'theran flight master"
+  fly "Auberdine"
+
+step The ship if Vesprystus has no flight
+  when zone "Teldrassil"
+  zone Teldrassil
+  keep boarding The ship crosses to Darkshore.
+  note "The ship crosses to Darkshore."
+  goto 54.79,97.17 "Boat to Auberdine" r 25
+
+step The Auberdine flight path
+  when !taxi "Auberdine"
+  zone Darkshore
+  getfp "Auberdine"
+
+step Gwennyth and Laird in Auberdine
+  zone Darkshore
+  accept 3524 only !Priest
+  turnin 6342
+
+step Gwennyth after Laird's reward
+  only Priest
+  zone Darkshore
+  accept 3524

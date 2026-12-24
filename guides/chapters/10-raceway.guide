@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/raceway
 title Mirage Raceway, Desolace and the river
-folder Lion's Road 3.0 - Alliance solo 1-60
-version 15
+folder Lion's Road 3.1 - Alliance solo 1-60
+version 16
 faction Alliance
 levels 30-34
 zone Wetlands
@@ -751,6 +751,7 @@ step From Ratchet to Stonetalon Peak
   goto 63.12,37.11 "Ratchet flight master" era
   fly "Stonetalon Peak"
   keep boarding Head for the Charred Vale. If the flight is unavailable, take the road to Talondeep Path.
+  note "Head for the Charred Vale. If the flight is unavailable, take the road to Talondeep Path."
 
 step The northern road if you missed the flight
   when zone "The Barrens"

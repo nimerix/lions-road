@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/gurubashi
 title Sunnyglade, Powderfuse Port and the Badlands
-folder Lion's Road 3.0 - Alliance solo 1-60
-version 15
+folder Lion's Road 3.1 - Alliance solo 1-60
+version 16
 faction Alliance
 levels 37-40
 zone Riverglades
@@ -524,12 +524,6 @@ step Booty Bay to Thelsamar
   goto 27.53,77.67 "Booty Bay flight master" era
   fly "Thelsamar"
 
-step Ghak before the Badlands pass
-  when !turnedin 2500
-  when !onquest 2500
-  zone Loch Modan
-  accept 2500
-
 step Ironband east of the pass
   when onquest 707
   zone Loch Modan
@@ -541,13 +535,6 @@ step South through the pass
   zone Loch Modan
   goto 47.19,80.82 "Badlands pass" era
   enter "Badlands"
-
-step Gizzards and fangs on the way to Martek
-  when onquest 2500
-  zone Badlands
-  along until wings
-  collect 7847 x5 quest 2500.1 npc 2829 @57.46,28.59 era
-  collect 7846 x10 quest 2500.2 npc 2727 @50.26,40.01 era
 
 step Ryedol and Sigrun first
   zone Badlands
@@ -622,25 +609,12 @@ step Starving buzzards east of Martek
   when onquest 703
   zone Badlands
   collect 3404 x4 quest 703.1 npc 2829 @60.75,39.65 era
-  tip Take starving buzzards only. Keep their gizzards for Ghak.
-
-step The last reagents by the dig
-  when onquest 2500
-  zone Badlands
-  collect 7846 x10 quest 2500.2 npc 2727 @50.26,40.01 era
-  collect 7847 x5 quest 2500.1 npc 2829 @60.21,30.10 era
-  tip Loot buzzards and coyotes on the rim. Avoid the eastern ravine.
+  tip Take starving buzzards only.
 
 step Rigglefuzz on the return through the camp
   when complete 703
   zone Badlands
   turnin 703
-
-step Rock fragments on the western hills
-  when onquest 2500
-  zone Badlands
-  along until slabs
-  collect 7848 x5 quest 2500.3 npc 2735 @21.20,45.88 era
 
 step Ridge stalkers on the approach to Lotwil
   zone Badlands
@@ -659,14 +633,7 @@ step The rocks west of Lotwil
   when onquest 710
   zone Badlands
   collect 4626 x10 quest 710.1 npc 2735 @21.20,45.88 era
-  tip Keep any shards for Ghak. Take the lesser elementals first and stay outside the Horde camp.
-
-step Ghak's shards with the rock fragments
-  when onquest 2500
-  when !complete 2500
-  zone Badlands
-  collect 7848 x5 quest 2500.3 npc 2735 @18.81,42.99 era
-  tip Check the lesser elementals on the path back to Lotwil. Skip any missing shards at the end of that pass.
+  tip Take the lesser elementals first and stay outside the Horde camp.
 
 step Lotwil's first test
   when complete 710
@@ -712,11 +679,6 @@ step Indurium for Martek on the north road
 step The road back to Thelsamar
   zone Badlands
   enter "Loch Modan"
-
-step Ghak's reagents
-  when complete 2500
-  zone Loch Modan
-  turnin 2500
 
 step Refuge Pointe before crossing the highlands
   skipto homestretch when level>=39.48

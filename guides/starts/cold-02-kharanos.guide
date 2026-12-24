@@ -1,12 +1,12 @@
 guide lions-road/alliance/solo-starts/kharanos
 title Kharanos and the Dun Morogh valleys
-folder Lion's Road 3.0 - Alliance solo 1-60
-version 6
+folder Lion's Road 3.1 - Alliance solo 1-60
+version 7
 faction Alliance
 race Dwarf, Gnome
 levels 5-10
 zone Dun Morogh
-next lions-road/alliance/solo-starts/cold-road-west
+next lions-road/alliance/solo-starts/cold-road-west, lions-road/alliance/home-zones/ironforge
 
 # Original route from the CI reference data and the public Forever catalog's
 # Dun Morogh quest list (https://www.wowhead.com/forever/zone=1).
@@ -18,13 +18,18 @@ step Kharanos
   accept 96608
   complete 96608 -- Sit beside Eric's campfire until you gain Boosted Rest.
   turnin 96608
+  accept 96629
   accept 98321
   accept 400
   accept 384
   turnin 2160
   accept 99158
+  turnin 5626 only Priest
+  accept 5625 only Priest
   buy 2894 npc 1247
   sethome "Thunderbrew Distillery"
+  talk 1699 quest 96629.1 -- Learn Cooking from Gremlock.
+  turnin 96629
   train class optional
 
 step Ribs on the way to Steelgrill's Depot
@@ -90,6 +95,12 @@ step Ragnar's ribs
   turnin 384
   accept 287
 
+step Mountaineer Dolf on the ridge south of Kharanos
+  only Priest
+  when onquest 5625
+  kill 12427 quest 5625.1 "Heal and fortify Mountaineer Dolf"
+  tip Cast Lesser Heal (Rank 2) on Dolf, then Power Word: Fortitude.
+
 step Mountaineer Gretchen and the ammo crate
   turnin 98322
   accept 98319
@@ -103,6 +114,7 @@ step Brewnall Village
   turnin 318
   accept 319
   accept 315
+  accept 310
 
 step Bears, boars and leopards west of Kharanos
   along until brewnallreturn
@@ -126,6 +138,14 @@ step Gretchen's report as you leave the den
   turnin 98319
   accept 98323
 
+step The Thunder Ale in the distillery basement
+  turnin 5625 only Priest
+  buy 2686 x1 npc 1247
+  turnin 403 direct
+  turnin 308 direct -- Hand Jarven the ale so he leaves the barrel.
+  turnin 310
+  accept 311
+
 step Flintfire's shipment on the way to Shimmer Ridge
   turnin 98321
 
@@ -145,10 +165,12 @@ step Hunting for Rejold
 
 step Brewnall again
   label brewnallreturn
+  turnin 98326
   turnin 319
   turnin 315
+  turnin 311
+  accept 413
   accept 320
-  turnin 98326
 
 step Leper gnomes north of Brewnall
   collect 3083 x8 quest 412.1
@@ -222,6 +244,20 @@ step The two quarry reports
   turnin 432
   turnin 433
 
+step The empty keg if a trogg dropped it
+  when has 268548
+  accept 95213 item 268548
+  turnin 95213
+  accept 95214
+
+step Powder from the troggs east of the quarry
+  when onquest 95214
+  collect 267415 x16 quest 95214.1 npc 1116 @70.41,53.27 era
+
+step Quarrymaster Thesten
+  when complete 95214
+  turnin 95214
+
 step Leopards east of the quarry
   collect 267414 x6 quest 95212.1 npc 260157 @76.29,56.82 era
   tip Stay on the ridge. Leave Vagash in his cave.
@@ -231,9 +267,17 @@ step Dark Iron spies south of the ridge
   kill 6123 x10 quest 96390.1 @77.36,61.31 era
   tip Take the scouts on the edge of the camp and return west over the quarry.
 
+step The map from the spy camp
+  when has 274268
+  accept 96391 item 274268
+
 step Back at Farsen's camp
   when onquest 96390
   turnin 96390
+
+step Farsen's map
+  when onquest 96391
+  turnin 96391
 
 step Amberstill Ranch
   turnin 95212

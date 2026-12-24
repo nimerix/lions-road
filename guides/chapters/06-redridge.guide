@@ -1,31 +1,311 @@
 guide lions-road/alliance/human-solo/redridge
-title Ashenvale, Stonetalon and Lakeshire
-folder Lion's Road 3.0 - Alliance solo 1-60
-version 12
+title Lakeshire and the Redridge camps
+folder Lion's Road 3.1 - Alliance solo 1-60
+version 13
 faction Alliance
-levels 17-24
+levels 14-20
 zone Redridge Mountains
 next lions-road/alliance/human-solo/duskwood
 
-step Lakeshire flight master
+step Flight to Lakeshire
+  when taxi "Lakeshire"
+  when zone "Westfall"
+  zone Westfall
+  goto 56.57,52.67 "Sentinel Hill flight master" era
+  fly "Lakeshire"
+
+step The flight toward the east road
   when !taxi "Lakeshire"
+  when zone "Westfall"
+  zone Westfall
+  goto 56.57,52.67 "Sentinel Hill flight master" era
+  fly "Stormwind"
+
+step The east road through Elwynn
+  when !taxi "Lakeshire"
+  zone Elwynn Forest
+  enter "Elwynn Forest"
+
+step Guard Parker as you enter Redridge
+  when !taxi "Lakeshire"
+  zone Redridge Mountains
+  tip The road forks in Goldshire. The east road runs past Eastvale Logging Camp to Redridge.
+  enter "Redridge Mountains"
+  accept 244
+
+step Deputy Feldon before crossing the bridge
+  when onquest 244
+  zone Redridge Mountains
+  turnin 244
+
+step Both gnoll hunts before entering Lakeshire
+  when turnedin 244
+  zone Redridge Mountains
+  accept 246
+  accept 98407
+
+step The first visit to Lakeshire
+  when !taxi "Lakeshire"
+  zone Redridge Mountains
   getfp "Lakeshire"
 
-step Osgood's forge
+step The inn at Lakeshire
+  zone Redridge Mountains
+  turnin 65
+  accept 132
+  accept 129
+  sethome "Lakeshire"
+
+step Lakeshire's town hall and smithy
+  accept 120
+  accept 118
+
+step Shawn by the dock
+  accept 3741
+
+step Mud patches near the dock
+  collect 10958 quest 3741.1
+
+step Hilary's necklace
+  turnin 3741
+
+step Gnolls on the way to Guard Parker
+  when onquest 98407
+  along until collars
+  kill 423 x10 quest 246.1 @10.48,66.59 live
+  collect 280911 x5 quest 98407.1 npc 712 @9.98,67.19 live
+
+step Guard Parker on the Elwynn road
+  turnin 129
+  accept 130
+  tip Follow the west shore south from the dock.
+
+# Walkers already spoke to both guards. Their early pickups must not
+# place a reloaded character past the inn and the dock.
+step Parker's warning if you flew to Lakeshire
+  when !turnedin 244
+  accept 244 only Alliance
+
+step Tarantulas beside the Elwynn road
+  when level<15
+  level 15 grind 442
+  tip Stay south of the road and work east toward Feldon.
+
+step Deputy Feldon near the flight master
+  when onquest 244
+  turnin 244 only Alliance
+
+step Feldon's two hunts
+  only Alliance
+  accept 246
+  accept 98407
+
+step The southern gnoll camps
+  kill 424 x6 quest 246.2 @26.21,81.14 live
+  kill 423 x10 quest 246.1 @25.26,81.20 live optional -- Take the mongrels and thrashers mixed in with the poachers. Finish both at the camp north of Parker.
+  collect 280911 x5 quest 98407.1 npc 712 @22.43,80.77 live optional
+
+step More gnolls at the southern camps
+  when level<15.5
+  level 15.5 grind 424
+  tip Finish the mongrels here if the camps stay busy.
+
+step The camp just north of Parker
+  label collars
+  collect 280911 x5 quest 98407.1 npc 712 @9.98,67.19 live
+  kill 423 x10 quest 246.1 @10.48,66.59 live
+
+step Martie's flowers
+  turnin 130
+  accept 131
+  tip Follow the west shore north from the gnoll camp to the farm.
+
+step Chef Breanna above the lake
+  accept 92
+
+step Boars beside the farm
+  when level<15.8
+  level 15.8 grind 547
+  tip Loot the snouts for Breanna's stew.
+
+step Darcy at the inn
+  turnin 131
+
+step The missing toolbox
+  accept 125
+
+step Deputy Feldon's report
+  turnin 246
+  turnin 98407
+
+step Flight to Stormwind
+  goto 30.43,58.99 "Lakeshire flight master" era
+  fly "Stormwind"
+
+step Sprite in the Dwarven District
+  zone Stormwind City
+  turnin 92748
+
+step Baros and his compass
+  when complete 399
+  zone Stormwind City
+  turnin 399
+
+step Train at level 16
+  only !Shaman
+  zone Stormwind City
+  train class optional
+
+step Renzik at SI:7
+  only Rogue
+  zone Stormwind City
+  accept 2281
+  buy 5060 npc 1326 optional -- Pick Lock needs Thieves' Tools.
+  tip Learn Pick Lock at level 16. The Redridge chests train it for the level 20 poison quest.
+
+step The city gate
+  zone Stormwind City
+  turnin 120
+  accept 121
+
+step Smith Argus in Goldshire
+  zone Elwynn Forest
+  enter "Elwynn Forest"
+  turnin 118
+  accept 119
+
+# Alliance Shamans have no trainer in Stormwind. The fire quests turn grey in
+# the early twenties, before the road passes Ironforge again.
+step Flight to the shaman trainer
+  only Dwarf,Shaman
+  zone Stormwind City
+  goto 66.30,62.67 "Stormwind flight master" era
+  fly "Ironforge"
+
+step Eldrun at level 16
+  only Dwarf,Shaman
+  zone Ironforge
+  train 258098 optional
+
+step The fire totem trip
+  only Dwarf,Shaman
+  when !turnedin 94468
+  zone Ironforge
+  label pick-fire
+  task "Earn the Fire Totem in Loch Modan" -- Check this task to take this route.
+  note "If you skip this step, return to Lakeshire. Polestar leaves these quests out once they turn grey in your early twenties."
+  note "Take Call of Fire from Eldrun before you leave, even if it already looks grey."
+
+step Eldrun’s call of fire
+  only Dwarf,Shaman
+  when done pick-fire
+  zone Ironforge
+  accept 94449 npc 258098
+
+step The gates of Ironforge
+  only Dwarf,Shaman
+  when done pick-fire
+  zone Dun Morogh
+  enter "Dun Morogh"
+
+step Barleybrew at South Gate Outpost
+  only Dwarf,Shaman
+  when done pick-fire
+  when onquest 413
+  zone Dun Morogh
+  turnin 413
+  accept 414
+
+step Bruegs at South Gate Outpost
+  only Dwarf,Shaman
+  when done pick-fire
+  zone Dun Morogh
+  turnin 94449 npc 257597
+  accept 94465 npc 257597
+
+step South Gate Pass to Loch Modan
+  only Dwarf,Shaman
+  when onquest 94465
+  zone Dun Morogh
+  goto 86.13,51.16 "South Gate Pass" era
+  enter "Loch Modan"
+
+step Braldir on the hill
+  only Dwarf,Shaman
+  when onquest 94465
+  zone Loch Modan
+  turnin 94465 npc 257808
+  accept 94466 npc 257808
+
+step A pouch from the Stonesplinter seers
+  only Dwarf,Shaman
+  when onquest 94466
+  zone Loch Modan
+  collect 6652 quest 94466.2 npc 1166 @34.37,81.78 era
+
+step The road into Thelsamar
+  only Dwarf,Shaman
+  when onquest 94466
+  zone Loch Modan
+  getfp "Thelsamar"
+
+step The stout for Thelsamar
+  only Dwarf,Shaman
+  when onquest 94466
+  when onquest 414
+  zone Loch Modan
+  turnin 414
+
+step Fire tar in Silver Stream Mine
+  only Dwarf,Shaman
+  when onquest 94466
+  zone Loch Modan
+  collect 5026 quest 94466.1 npc 1174 @35.55,27.92 era
+
+step Braldir’s fire sapta
+  only Dwarf,Shaman
+  when onquest 94466
+  zone Loch Modan
+  turnin 94466 npc 257808
+  accept 94467 npc 257808
+
+step The shrine above Braldir
+  only Dwarf,Shaman
+  when onquest 94467
+  zone Loch Modan
+  collect 6636 x1 anywhere -- Braldir gives you Fire Sapta when you hand him the pouch and tar.
+  use 6636 quest 94467.1 @31.96,64.42 era -- Drink the Fire Sapta at the shrine so you can see the elemental.
+  collect 6655 quest 94467.1 npc 5893 @31.96,64.42 era
+  turnin 94467 object 61934 @31.79,64.52 era
+  accept 94468 object 61934 @31.79,64.52 era
+
+step South Gate Pass to Bruegs
+  only Dwarf,Shaman
+  when onquest 94468
+  zone Loch Modan
+  goto 19.61,62.81 "Southern pass to Dun Morogh" era
+  enter "Dun Morogh"
+
+step The fire totem
+  only Dwarf,Shaman
+  when onquest 94468
+  zone Dun Morogh
+  turnin 94468 npc 257597
+
+step Back to the Lakeshire inn
+  hearth "Lakeshire"
+
+step Solomon at the town hall
+  zone Redridge Mountains
+  turnin 121
+  accept 143
+
+step Verner at the smithy
+  turnin 119
   accept 124
   accept 122
 
-step Murloc Poachers if you are already visiting Baren
-  when level>=20
-  when !turnedin 127
-  when !onquest 127
-  when !turnedin 150
-  when !onquest 150
-  accept 150
-
-step Selling Fish if you missed the dock
-  when !turnedin 127
-  when !onquest 127
+step Dockmaster Baren
   accept 127 only Alliance
 
 step Lucius by the lake
@@ -34,59 +314,136 @@ step Lucius by the lake
   turnin 2281
   accept 2282
 
-step Any missing condor meat from the south bank
-  when level>=17
+step Whelp scales along the south shore
+  when onquest 122
+  collect 1221 x6 quest 122.1 npc 441 @28.40,66.94 live
+
+step Boars on the south shore
+  when onquest 92
+  collect 2296 x5 quest 92.1 npc 547 @28.94,70.92 live
+
+step Spiders below the shore
+  when onquest 92
+  collect 1081 x5 quest 92.3 npc 442 @29.93,75.08 live
+
+step More whelps on the south shore
+  when level<17
+  level 17 grind 441
+  tip Leave the condors and murlocs until 17.
+
+step Condors above the southern shore
   when onquest 92
   collect 1080 x5 quest 92.2 npc 428 @30.37,70.23 live
-  tip Take the condors on the south bank as you pass the bridge. Keep the meat for Breanna.
-
-step Lakeshire bridge
-  accept 125
-
-step Spotted sunfish on both trips between the bridge and the toolbox
-  when onquest 127
-  along until dock
-  collect 1467 x10 npc 422 @35.67,55.64 live
-
-step Murloc fins for Dockmaster Baren
-  when onquest 150
-  along until dock
-  collect 1468 x8 npc 422 @35.67,55.64 live
-
-step Spare fins from the lake
-  when !onquest 150
-  when !turnedin 150
-  when has 1468
-  along until dock
-  collect 1468 x8 npc 422 @35.67,55.64 live
+  tip Work back toward the bridge.
 
 step The sunken toolbox
   collect 1309 quest 125.1
-  tip Loot murlocs on the way out and back. Keep eight fins. Finish any missing fish or fins after Stonewatch.
+  tip Kill the murlocs on the way out for sunfish. Keep eight fins.
 
-step Back at the bridge
+step Sunfish on the way back to the bridge
+  when onquest 127
+  collect 1467 x10 quest 127.1 npc 422 @35.67,55.64 live only Alliance
+
+step Spare fins for Baren's next order
+  when has 1468
+  collect 1468 x8 npc 422 @35.67,55.64 live
+
+step Oslow at the bridge
   turnin 125
   accept 89
 
-step Spotted sunfish on the way into town
-  label dock
-  when onquest 127
-  skipto fins when !complete 127
-  collect 1467 x10 quest 127.1 npc 422 @35.67,55.64 live only Alliance
+step Verner and the scales
+  turnin 122
+
+step Baren's fish
   turnin 127 only Alliance
 
-step Eight fins while passing the dock
-  label fins
-  when level>=20
-  when !turnedin 150
-  when has 1468 x8
-  accept 150
-  collect 1468 x8 quest 150.1
-  turnin 150
+step Flight to Sentinel Hill
+  when onquest 14,132,143
+  when taxi "Sentinel Hill"
+  goto 30.43,58.99 "Lakeshire flight master" era
+  fly "Sentinel Hill"
 
-step Breanna above the lake
-  when complete 92
-  when has 1080 x5
+step Solomon's and Wiley's letters for Gryan
+  when onquest 132,143
+  when taxi "Sentinel Hill"
+  zone Westfall
+  enter "Westfall"
+  turnin 143
+  accept 144
+  turnin 132
+  accept 135
+
+step The Dagger Hills
+  when onquest 14
+  when taxi "Sentinel Hill"
+  zone Westfall
+  enter "Westfall"
+  kill 122 x15 quest 14.1
+  kill 121 x5 quest 14.2
+  kill 449 x5 quest 14.3
+  tip Work west through the camps toward the lighthouse. Gryan's bounty can wait until you pass Sentinel Hill from Duskwood.
+
+step More highwaymen in the Dagger Hills
+  when zone "Westfall"
+  when level<18
+  zone Westfall
+  level 18 grind 122
+
+step The lighthouse keeper
+  when zone "Westfall"
+  when has 814 x5
+  zone Westfall
+  accept 103
+  turnin 103
+
+step Captain Grayson's bounty
+  when zone "Westfall"
+  zone Westfall
+  accept 104
+
+step Old Murk-Eye on the beach
+  when onquest 104
+  zone Westfall
+  collect 3636 quest 104.1 npc 391 @29.27,75.95 era
+  tip Watch the shoreline opposite the lighthouse for Old Murk-Eye. If he’s gone, skip this step and head back to Lakeshire.
+
+step Captain Grayson's reward
+  when complete 104
+  zone Westfall
+  turnin 104
+
+step The coastal bounty if unfinished
+  when onquest 104
+  when !complete 104
+  abandon 104
+
+step Hearth to Lakeshire
+  when zone "Westfall"
+  when bound "Lakeshire"
+  when !cooldown item 6948
+  hearth "Lakeshire"
+  enter "Redridge Mountains"
+
+step Gryan's bounty if you walk back to Sentinel Hill
+  when zone "Westfall"
+  when complete 14
+  zone Westfall
+  turnin 14
+
+step Flight to Lakeshire if the hearthstone is cooling
+  when zone "Westfall"
+  zone Westfall
+  goto 56.57,52.67 "Sentinel Hill flight master" era
+  fly "Lakeshire"
+
+step Gryan's letter for Solomon
+  when onquest 144
+  zone Redridge Mountains
+  turnin 144
+  accept 145
+
+step Breanna's stew
   turnin 92
 
 step The western gnoll camps
@@ -96,1120 +453,28 @@ step The western gnoll camps
   collect 2856 x5 quest 89.1 npc 426
   collect 1013 x5 quest 89.2 npc 430
 
+step Martie's boar hunt
+  accept 34
+  tip Leave Bellygrub until you come back from Duskwood.
+
 step Back to Osgood
-  when onquest 124
   turnin 124
   accept 126
-  accept 127 only Alliance
-  tip Save Yowler for the return from Eastvale Logging Camp.
+  tip Save Yowler for the return from Duskwood.
 
-step Foreman Oslow
-  turnin 89
-
-step The two letters for Gryan
-  when onquest 132,143,14
-  zone Redridge Mountains
-  goto 30.43,58.99 "Lakeshire flight master" era
-  fly "Sentinel Hill"
-
-step Solomon's letter
-  when onquest 143
-  zone Westfall
-  turnin 143
-  accept 144
-
-step Wiley's note
-  when onquest 132
-  zone Westfall
-  turnin 132
-  accept 135
-
-step Southern Defias camps
-  when onquest 14
-  zone Westfall
-  kill 122 x15 quest 14.1
-  kill 121 x5 quest 14.2
-  kill 449 x5 quest 14.3
-
-step The lighthouse keeper
-  when has 814 x5
-  zone Westfall
-  accept 103
-  collect 814 x5 quest 103.1
-  turnin 103
-
-step Captain Grayson's bounty
-  when level>=18
-  zone Westfall
-  accept 104
-
-step Old Murk-Eye on the beach
-  when onquest 104
-  when level>=18
-  zone Westfall
-  collect 3636 quest 104.1 npc 391 @29.27,75.95 era
-  tip Watch the shoreline opposite the lighthouse for Old Murk-Eye. If he’s gone, skip this step and head back to Sentinel Hill.
-
-step Captain Grayson's reward
-  when complete 104
-  turnin 104
-
-step The coastal bounty if unfinished
-  when onquest 104
-  when !complete 104
-  abandon 104
-
-step Return to Sentinel Hill
-  when complete 14
-  turnin 14
-
-step Flight to Old Town
-  when onquest 135
-  zone Westfall
-  goto 56.57,52.67 "Sentinel Hill flight master" era
-  fly "Stormwind"
-
-step Shaw's report
-  when onquest 135
-  zone Stormwind City
-  turnin 135
-  accept 141
-
-step Baros in Cathedral Square
-  when turnedin 97914
-  when !turnedin 97926
-  zone Stormwind City
-  accept 97926
-
-step Borgus in the Dwarven District
-  zone Stormwind City
-  accept 97894
-
-step The direct boat back to Auberdine
-  zone Stormwind City
-  keep boarding Keep your hearth in Lakeshire. Take the ship from the same berth as before.
-  note "Keep your hearth in Lakeshire. Take the ship from the same berth as before."
-  goto 21.78,56.86 "Ship to Auberdine" live
-  enter "Darkshore"
-  goto 30.53,40.88 "Auberdine pier" map 1439 era
-
-step Cerellean on the waterfront
-  zone Darkshore
-  getfp "Auberdine"
-  accept 963
-
-step Barithras at the inn
-  zone Darkshore
-  accept 947
-
-step Terenthis and the missing master
-  when turnedin 985
-  zone Darkshore
-  accept 986
-
-step Tharnariun's last bear
-  when turnedin 2138
-  zone Darkshore
-  accept 2139
-
-step The news from Baros
-  when onquest 97926
-  zone Darkshore
-  turnin 97926
-
-step Thundris and the cleansing bowl
-  when turnedin 4762
-  zone Darkshore
-  accept 4763
-
-step The delivery for Gorbold
-  when onquest 97894
-  zone Darkshore
-  turnin 97894
-
-step Gorbold and the wrecks
-  zone Darkshore
-  accept 982
-
-step The moonwell
-  when onquest 4763
-  zone Darkshore
-  collect 12347 x1 @37.78,44.03 era -- Use the Empty Cleansing Bowl at the water.
-
-step Moonstalkers on the north road
-  when onquest 1002
-  along until fangs
-  collect 5413 x6 quest 1002.1 npc 2069
-
-step The two lockboxes
-  when onquest 982
-  zone Darkshore
-  collect 12191 quest 982.1 @38.24,28.80 era
-  collect 12192 quest 982.2 @39.63,27.46 era
-  tip Pull murlocs to the surface. Start each dive with a full breath and leave if you lose sight of the way out.
-
-step Two turtles toward Cliffspring
-  when turnedin 4681
-  zone Darkshore
-  accept 4725
-  accept 4727
-  tip Pull the murlocs back before you touch each turtle.
-
-step Moonstalkers between the wrecks and the waterfall
-  when onquest 1002
-  when !complete 1002
-  zone Darkshore
-  collect 5413 x6 quest 1002.1 npc 2070 @44.31,27.66 era
-  tip Take runts and moonstalkers along the road east from the wrecks. If you're still short at the waterfall, skip the fangs.
-
-step The fangs by the waterfall
-  label fangs
-  when complete 1002
-  zone Darkshore
-  turnin 1002
-  accept 1003
-
-step Grizzled bears for the southern buzzbox
-  when onquest 1003
-  along until grizzled
-  collect 5414 x4 quest 1003.1 npc 2165
-
-step Clear the mushroom ledges
-  when onquest 947
-  when level<19.20
-  zone Darkshore
-  kill 2179 x4 @55.02,33.46 era
-  kill 2180 x3 @55.22,33.81 era
-  tip Take the wave riders and sirens by the mushrooms. Leave Lady Sedorax alone. Skip straight to the mushrooms if the entrance is clear.
-
-step The cave above Cliffspring Falls
-  when onquest 947
-  zone Darkshore
-  collect 5271 x5 quest 947.1 @55.28,34.00 era
-  collect 5270 quest 947.2 @56.29,34.91 era
-  tip Look on the north side of the cave. Keep away from Lady Sedorax and leave any mushroom she guards.
-
-step Three samples above the river
-  when onquest 4763
-  when has 12347
-  zone Darkshore
-  collect 12341 x1 @52.86,33.42 era
-  collect 12343 x1 @51.83,33.50 era
-  collect 12342 x1 @50.66,34.94 era
-  tip Clear the approach to each store first. Back out between pulls.
-
-step Through the Blackwood camp to the fire
-  when level<19
-  when onquest 4763
-  when has 12347
-  zone Darkshore
-  kill 2168 x5 @50.98,35.00 era
-  tip Count the warriors by the food samples and the fire. Skip if the path is already clear.
-
-step The bonfire at the northern camp
-  when onquest 4763
-  when has 12347
-  zone Darkshore
-  use 12347 quest 4763.1 @52.48,33.39 era -- Use the bowl at the Blackwood bonfire.
-  collect 12355 quest 4763.1 @52.48,33.39 era
-  tip Clear the fire before using the filled bowl. Kill Xabraxxis and open his bag on the ground.
-
-step The den on the way back to town
-  when onquest 2139
-  zone Darkshore
-  kill 6788 quest 2139.1 @51.48,38.26 era
-  tip Pull the Den Mother out of the cave.
-
-step The talisman for Thundris
-  when complete 4763
-  zone Darkshore
-  turnin 4763
-
-step The lockboxes for Gorbold
-  when complete 982
-  zone Darkshore
-  turnin 982
-
-step Hollee and the coastal dig
-  zone Darkshore
-  accept 729
-
-step The bear hunt for Tharnariun
-  when complete 2139
-  zone Darkshore
-  turnin 2139
-
-step The mushrooms for Barithras
-  when complete 947
-  zone Darkshore
-  turnin 947
-  accept 948
-
-step The bounty and the crab meat
-  zone Darkshore
-  accept 4740
-  accept 1138
-
-step The western turtle for Gwennyth
-  when onquest 4725
-  zone Darkshore
-  turnin 4725
-
-step The eastern turtle for Gwennyth
-  when onquest 4727
-  zone Darkshore
-  turnin 4727
-
-step Moonstalker sires along the south road
-  when onquest 986
-  along until pelts
-  collect 5386 x5 quest 986.1 npc 2237
-
-step Anaya in the ruins of Ameth'Aran
-  when onquest 963
-  zone Darkshore
-  collect 5382 quest 963.1 npc 3667 @41.81,60.73 era
-
-step Bears on the south road
-  when onquest 2138
-  zone Darkshore
-  kill 2164 x20 quest 2138.1 @38.98,61.50 era
-  tip Finish on the way to the grove. Leave the hunt if the road is empty.
-
-step Fandral's message at the grove
-  when onquest 952
-  zone Darkshore
-  turnin 952
-
-step Onu on the south road
-  when onquest 948
-  turnin 948
-  accept 944
-
-step The last grizzled bears on the way to the glaive
-  label grizzled
-  when onquest 1003
-  zone Darkshore
-  collect 5414 x4 quest 1003.1 npc 2165 @41.06,81.28 era
-  tip Loot the bears along the road to the box. Leave the rest if you don’t have four scalps there.
-
-step The buzzbox south of the grove
-  when complete 1003
-  zone Darkshore
-  turnin 1003
-
-step The Master's Glaive
-  when onquest 944
-  complete 944 @38.48,86.45 era
-  tip Use the Phial of Scrying in the camp and speak to the bowl beside the book.
-
-step The bowl and the Twilight Tome
-  when complete 944
-  turnin 944
-  accept 949
-  turnin 949
-  accept 950
-  accept 98042
-
-step Twilight camp on the way to the dig
-  when onquest 98042
-  collect 279279 quest 98042.1 npc 2338 @38.17,85.70 era
-  tip Loot the disciples and thugs on your way west. Skip the eye if it hasn't dropped by the edge of camp.
-
-step Moonstalkers before the dig
-  label pelts
-  when onquest 986
-  zone Darkshore
-  collect 5386 x5 quest 986.1 npc 2237 @40.39,90.82 era
-  tip Look for sires on the way west from the camp. If you’re short, take the matriarchs on the beach or move on.
-
-step Remtravel at the excavation
-  when onquest 729
-  turnin 729
-  accept 731
-  tip If the prospector is away, skip the escort and head for the shore.
-
-step The prospector's fossil
-  when onquest 731
-  complete 731 @35.67,84.03 era -- Stay with Remtravel while he searches. Skip if he dies.
-
-step The southern strand
-  when turnedin 4681
-  zone Darkshore
-  accept 4733
-  accept 4732
-  accept 4731
-  accept 4730
-  tip Approach from the dig and work north, keeping the water on your left. Pull the oracles away from the turtles.
-
-step Crawlers on the way to the murlocs
-  when onquest 1138
-  collect 12237 x6 quest 1138.1 npc 2233 @32.70,81.41 era
-  tip Take the crabs along the beach heading north. Skip any missing chunks when you reach the murlocs.
-
-step Murkdeep on the beach
-  when onquest 4740
-  kill 10323 quest 4740.1 @36.44,76.51 era
-  tip Clear the murlocs by the huts. Kill the waves coming out of the water. If the first wave doesn't appear, move on.
-
-step Bones on the way up the shore
-  when !turnedin 4728
-  when turnedin 4681
-  zone Darkshore
-  accept 4728
-
-step Back to Onu
-  when onquest 950
-  turnin 950
-  accept 951
-  accept 98013
-  tip Follow the beach inland to the grove. Take both northern hunts before going back to Auberdine.
-
-step Anaya's pendant
-  when complete 963
-  zone Darkshore
-  turnin 963
-
-step Gubber at the dock
-  when complete 1138
-  turnin 1138
-
-step The bounty in Auberdine
-  when complete 4740
-  turnin 4740
-
-step The fossil for Hollee
-  when complete 731
-  turnin 731
-
-step Thundris if the eye dropped
-  when complete 98042
-  turnin 98042
-
-step The rest of Tharnariun's bears
-  when complete 2138
-  zone Darkshore
-  turnin 2138
-
-step Tharnariun before the second trip north
-  when turnedin 2138
-  when !turnedin 2139
-  when !onquest 2139
-  zone Darkshore
-  accept 2139
-
-step The pelts for Terenthis
-  when complete 986
-  zone Darkshore
-  turnin 986
-  accept 993
-
-step Gwennyth and the southern creature
-  when onquest 4733
-  zone Darkshore
-  turnin 4733
-
-step Gwennyth and the southern turtle
-  when onquest 4732
-  zone Darkshore
-  turnin 4732
-
-step Gwennyth and the other turtle
-  when onquest 4731
-  zone Darkshore
-  turnin 4731
-
-step Gwennyth and the bones by the crawlers
-  when onquest 4730
-  zone Darkshore
-  turnin 4730
-
-step Gwennyth and the last set of bones
-  when onquest 4728
-  zone Darkshore
-  turnin 4728
-
-step The beach bounty if unfinished
-  when onquest 4740
-  when !complete 4740
-  abandon 4740
-
-step The eye from the Twilight camp if unfinished
-  when onquest 98042
-  when !complete 98042
-  abandon 98042
-
-step Gwennyth's last lead
-  when turnedin 4722
-  when turnedin 4723
-  when turnedin 4725
-  when turnedin 4727
-  when turnedin 4732
-  when turnedin 4733
-  zone Darkshore
-  accept 87760
-
-step Selarin on the way to Elissa
-  when !turnedin 990
-  when !onquest 990
-  zone Darkshore
-  accept 990
-  tip Check the inn as you pass. If Selarin is away, continue north.
-
-step Elissa before the north road
-  zone Darkshore
-  accept 965
-
-step Leave the fang hunt
-  when onquest 1002
-  when !complete 1002
-  abandon 1002
-
-step The fangs on the way back to the tower
-  when complete 1002
-  zone Darkshore
-  turnin 1002 only Alliance
-
-step The rod on the coast northwest of the tower
-  when onquest 87760
-  zone Darkshore
-  collect 280686 quest 87760.1 npc 271903 @47.34,13.42 era
-  tip Take the beastmistresses on the edge of the pack. If the rod doesn’t drop on this pass, move on to the tower.
-
-step Balthule on the road north
-  when onquest 965
-  turnin 965
-  accept 966
-
-step Parchments outside the tower
-  when onquest 966
-  collect 5348 x4 quest 966.1 npc 2336 @56.07,27.37 era
-  tip Stay outside. The tower itself is for higher levels.
-
-step Balthule's report for Maestra's Post
-  when complete 966
-  turnin 966
-  accept 967
-
-step Relics among the Stormscale ruins
-  when onquest 951
-  along until relics
-  collect 5273 x6 anywhere
-
-step Stormscale ruins
-  when onquest 98013
-  kill 2182 x8 quest 98013.2 @58.35,24.40 era
-  kill 2181 x12 quest 98013.1 @57.99,20.48 era
-  tip Work the outer ruins. Leave the elite Baron Marinous alone.
-
-step Warriors east of the ruins
-  when level>=19
-  when onquest 98013
-  zone Darkshore
-  kill 2183 x6 quest 98013.3 @61.28,20.81 era
-  tip Look for relics around the broken pillars. Start west, then pick up the warriors on the east side.
-
-step Last relics on the way out
-  label relics
-  when onquest 951
-  collect 5273 x6 quest 951.1 @58.53,24.25 era
-
-step The den between the ruins and Auberdine
-  when onquest 2139
-  when !complete 2139
-  zone Darkshore
-  kill 6788 quest 2139.1 @51.48,38.26 era
-  tip Pull the Den Mother toward the road. Skip if she is gone.
-
-step Tharnariun as you pass through town
-  when complete 2139
-  zone Darkshore
-  turnin 2139
-
-step The bounty if you missed Glynda at the dock
-  when complete 4740
-  zone Darkshore
-  turnin 4740
-
-step The rod for Gwennyth
-  when complete 87760
-  zone Darkshore
-  turnin 87760
-
-step The rod from the coast if unfinished
-  when onquest 87760
-  when !complete 87760
-  abandon 87760
-
-step Arbal at the grove
-  when complete 98013
-  when level>=19
-  turnin 98013
-
-step Onu's relics
-  when complete 951
-  turnin 951
-
-step Volcor above the grove
-  when onquest 993
-  zone Darkshore
-  turnin 993
-  tip Leave the escape quests. Head south to Aynasha if you still need the defense. Otherwise follow the road toward Maestra's Post.
-
-step Aynasha by the south road
-  when level<20.9
-  when !turnedin 5713
-  when !onquest 5713
-  zone Darkshore
-  accept 5713
-  tip Head south from Volcor. Skip if someone is already defending the sentinel.
-
-step Protect Aynasha
-  when onquest 5713
-  zone Darkshore
-  complete 5713 @45.87,90.42 era -- Stay beside her and intercept the attackers.
-
-step Leave the defense if Aynasha fell
-  when onquest 5713
-  when !complete 5713
-  abandon 5713
-
-step Kerlonian on the way to Maestra's Post
-  when !onquest 5713
-  when turnedin 950
-  when !turnedin 5321
-  accept 5321
-  tip Only take him if he's ready. Open the chest beside him before leaving.
-
-step The Horn of Awakening
-  when onquest 5321
-  collect 13536 x1 @44.39,76.31 era
-  tip Keep the horn handy and use it when Kerlonian falls asleep.
-
-step Escort along the road south
-  when onquest 5321
-  complete 5321 @41.60,89.90 era -- Follow Kerlonian into Ashenvale. If he dies, keep going.
-
-step The south road from Auberdine
-  zone Darkshore
-  goto 43.69,94.70 "Road south into Ashenvale" era
-  enter "Ashenvale"
-
-step Liladris at Maestra's Post
-  when complete 5321
-  zone Ashenvale
-  turnin 5321
-
-step Onaeya at Maestra's Post
-  when complete 5713
-  zone Ashenvale
-  turnin 5713
-
-step Delgren at Maestra's Post
-  when onquest 967
-  turnin 967
-  accept 970
-
-step Orendil at Maestra's Post
-  when level>=20
-  zone Ashenvale
-  accept 1010
-
-step A soul gem among the bundles
-  when onquest 970
-  along until bathran
-  collect 5366 x1 anywhere
-
-step The road through the cultists
-  when level<20.9
-  when onquest 970
-  when onquest 1010
-  zone Ashenvale
-  kill 3725 x4 @30.38,31.76 era
-  tip Check the cultists for the soul gem as you go north. Skip to the bundles if the path is open.
-
-step Plant bundles in Bathran's Haunt
-  when onquest 1010
-  collect 5437 x5 quest 1010.1 @30.44,25.49 era
-  tip Open the plant bundles on the ground among the ruins.
-
-step Cultists by the last bundles
-  when onquest 970
-  when !complete 970
-  collect 5366 quest 970.1 npc 3725 @30.99,30.89 era
-  tip Loot the cultists between the ruins and the road. If the gem hasn't dropped by the road, skip it.
-
-step Orendil's cure for Astranaar
-  when complete 1010
-  turnin 1010
-  accept 1020
-
-step Delgren if the gem dropped
-  label bathran
-  when complete 970
-  turnin 970
-
-step The Astranaar flight path
-  zone Ashenvale
-  getfp "Astranaar"
-  accept 1008
-
-step Selarin's message at the inn
-  when onquest 990
-  zone Ashenvale
-  turnin 990
-
-step Raene in Astranaar
-  accept 991
-
-step Pelturas at the east end of town
-  when onquest 1020
-  turnin 1020
-  accept 1033
-
-step Pelturas if you already delivered the cure
-  when turnedin 1020
-  when !turnedin 1033
-  when !onquest 1033
-  zone Ashenvale
-  accept 1033 only Alliance
-
-step Teronis on the lakeshore
-  when onquest 991
-  turnin 991
-  accept 1023
-
-step The Saltspittle camp by Teronis
-  when onquest 1023
-  collect 5463 quest 1023.1 npc 3742 @20.48,43.25 era
-  tip Kill the Saltspittles on your way out. If the gem doesn't drop, skip this step and continue to Talen.
-
-step Talen on the Zoram Strand
-  accept 1007
-
-step Wrathtails along the beach
-  when onquest 1008
-  along until wrathtails
-  collect 5490 x20 anywhere
-
-step The statuette on the beach
-  when onquest 1007
-  collect 5424 quest 1007.1 @14.20,20.64 era
-  tip Loot every Wrathtail on your way up the beach and back to Talen.
-
-step The statuette for Talen
-  when complete 1007
-  turnin 1007
-
-step Talen's ring hunt
-  when turnedin 1007
-  when level>=20
-  accept 1009
-
-step Ruuzel off the north end of the beach
-  when level>=20
-  when onquest 1009
-  collect 5445 quest 1009.1 npc 3943 @7.22,13.06 era
-  tip Clear the guards before approaching Ruuzel. If the island is crowded or she's dead, skip the ring.
-
-step Wrathtails on the way back to Talen
-  label wrathtails
-  when onquest 1008
-  collect 5490 x20 quest 1008.1 npc 3713 @15.29,26.50 era
-  tip Any Wrathtail here counts.
-
-step Talen's ring
-  when complete 1009
-  turnin 1009
-
-step West shore on the way back from Talen
-  when level<26.5
-  when onquest 1023
-  when !complete 1023
-  zone Ashenvale
-  collect 5463 quest 1023.1 npc 3740 @19.22,43.93 era
-  tip Check the west bank as you pass the lake. If the gem is still missing, skip it at the shrine.
-
-step Shindrell by the flight master
-  when complete 1008
-  turnin 1008
-
-step Raene if the gem dropped
-  when complete 1023
-  turnin 1023
-
-step Raene after the first visit to the beach
-  when turnedin 1023
-  when !onquest 1025
-  when !turnedin 1025
-  zone Ashenvale
-  accept 1025 only Alliance
-
-step Delgren if the gem is still missing
-  when onquest 970
-  when !complete 970
-  abandon 970
-
-step Talen if Ruuzel was away
-  when onquest 1009
-  when !complete 1009
-  abandon 1009
-
-step The Saltspittle gem if it never dropped
-  when onquest 1023
-  when !complete 1023
-  abandon 1023
-
-step The two Stonetalon reports
-  zone Ashenvale
-  accept 1070
-  accept 1056
-
-step Shindrell's Pridewing hunt
-  when turnedin 1008
-  when !turnedin 1134
-  accept 1134
-
-step Through Talondeep Path to Kaela and Gaxim
-  when onquest 1070
-  zone Stonetalon Mountains
-  goto 42.34,70.96 "Talondeep Path to Stonetalon" map 1440 era
-  enter "Stonetalon Mountains"
-  turnin 1070
-  accept 1085
-  turnin 1085
-  accept 1071
-
-step Ziz on the way down to the mill
-  when turnedin 1070
-  accept 1093
-
-step Blueprints from the operators
-  when onquest 1093
-  along until mill
-  collect 5734 x1 anywhere
-
-step The logging crews at Windshear Crag
-  when onquest 1071
-  kill 3989 x10 quest 1071.1 @66.30,51.12 era
-  kill 3991 x10 quest 1071.2 @65.84,50.57 era
-  tip Loot Venture Co. Operators for the blueprints as you go. Leave the mine if Piznik is busy.
-  tip Loot any operators mixed in with the loggers. Don't stay for the blueprints once both crews are done.
-
-step The operators by the logging crews
-  when onquest 1093
-  when !complete 1093
-  zone Stonetalon Mountains
-  collect 5734 quest 1093.1 npc 3988 @61.47,51.36 era
-  tip Take operators in the clearing. If you don’t find blueprints on this pass, go on to Piznik.
-
-step Piznik at the mine
-  when onquest 1071
-  when level>=21
-  accept 1090
-  tip Take the side path into the mine only if Piznik is free. Skip the defense if another player has already started it.
-
-step Guard Piznik while he mines
-  when onquest 1090
-  talk 4276 quest 1090.1
-  tip Keep the tunnel clear. If he dies, skip the ore and go straight back to Ziz.
-
-step The ore for Ziz
-  when complete 1090
-  turnin 1090
-  accept 1092
-
-step Piznik's report
-  when onquest 1092
-  turnin 1092
-
-step Blueprints for Ziz if they dropped
-  label mill
-  when complete 1093
-  turnin 1093
-  accept 1094
-
-step Back up to Gaxim
-  when complete 1071
-  turnin 1071
-  accept 1075
-  accept 1072
-  tip Keep the deliveries for the two capitals.
-
-step The missing blueprints if unfinished
-  when onquest 1093
-  when !complete 1093
-  abandon 1093
-
-step The courier below Stonetalon Peak
-  when turnedin 1070
-  accept 86574
-
-step Venom sacs on the climb
-  when onquest 1134
-  along until peak
-  collect 5808 x12 anywhere
-
-step Wyverns by the egg trail
-  when onquest 1134
-  when level<25.57
-  when !has 5808 x12
-  zone Stonetalon Mountains
-  kill 4012 x5 @51.83,43.16 era either
-  collect 5808 x12 anywhere either
-  tip Check the slope above the eggs. Loot the wyverns for both orders as you pass.
-
-step Supplies on the climb
-  when onquest 86574
-  collect 277917 x6 quest 86574.1 npc 4014 @49.02,40.22 era
-  tip Loot Pridewings as you climb toward the peak. Avoid Sorrow Wing. If you're short at the top, skip the supplies.
-
-step Wyverns on the climb to Stonetalon Peak
-  zone Stonetalon Mountains
-  when level<22
-  level 22 grind 4012
-  tip Use the wyverns along the egg trail. Leave at 22 even if you are short on sacs. Avoid Sorrow Wing.
-
-step Skyhunters above the trail
-  when onquest 1134
-  when level<25.57
-  when !has 5808 x12
-  zone Stonetalon Mountains
-  kill 4013 x6 @52.69,37.42 era either
-  collect 5808 x12 anywhere either
-  tip Stay on the ridge as you turn toward the peak. Leave any missing venom behind.
-
-step Any remaining bundles as the path turns north
-  when onquest 86574
-  when !complete 86574
-  when level<25.36
-  zone Stonetalon Mountains
-  collect 277917 x6 quest 86574.1 npc 4014 @42.88,38.49 era
-  tip Check the consorts on the way to the peak. Leave any missing supplies at the bend. Stay clear of Sorrow Wing.
-
-step Venom for Shindrell on the same ridge
-  when onquest 1134
-  when !complete 1134
-  when level<25.36
-  zone Stonetalon Mountains
-  collect 5808 x12 quest 1134.1 npc 4014 @42.88,38.49 era
-  tip The same Pridewings drop venom. Take what you find before the road turns north and leave any missing sacs behind.
-
-step Stonetalon Peak
-  label peak
-  when turnedin 1070
-  getfp "Stonetalon Peak"
-
-step The courier's supplies for Faralia
-  when complete 86574
-  turnin 86574
-
-step Keeper Albagorm on the peak
-  when onquest 1056
-  turnin 1056
-
-step The flight from the peak
-  when zone "Stonetalon Mountains"
-  zone Stonetalon Mountains
-  goto 36.54,7.23 "Stonetalon Peak flight master" era
-  fly "Astranaar"
-
-step Shindrell if you have all twelve sacs
-  when complete 1134
-  turnin 1134
-
-step The near side of the island
-  zone Ashenvale
-  when level<25.30
-  when onquest 1033
-  zone Ashenvale
-  kill 3780 x3 @45.88,48.06 era
-  tip Take the moss eaters where you come ashore. Go straight to the tear if the water's edge is clear.
-
-step The bank beside the tear
-  when level<25.03
-  when onquest 1033
-  zone Ashenvale
-  kill 3780 x4 @45.86,46.93 era
-  tip Cross the island toward the tear. Clear the moss eaters by the water as you go.
-
-step Elune's Tear on the island
-  zone Ashenvale
-  when onquest 1033
-  collect 5493 quest 1033.1 @46.07,46.56 era
-
-step Pelturas and the ruins south of town
-  when complete 1033
-  turnin 1033
-  accept 1034
-
-step The north wall of the ruins
-  when level<25.35
-  when onquest 1034
-  zone Ashenvale
-  kill 3781 x4 @34.08,65.73 era
-  tip Check the bushes as you pass the wood shapers. Keep to the outside of the wall.
-
-step The bushes at the edge of the ruins
-  when onquest 1034
-  when level<25.65
-  zone Ashenvale
-  kill 3783 x6 @33.64,66.23 era
-  tip Clear the raincallers along the ruined wall as you search for stardust. Stay out of the center.
-
-step Stardust on the way back to Astranaar
-  when onquest 1034
-  collect 5494 x5 quest 1034.1 @33.94,66.57 era
-  tip Search the bushes in the ruins as you head back to Astranaar.
-
-step The path from the ruins to Silverwind
-  zone Ashenvale
-  when level<22.68
-  level 22.68 grind 3783
-  tip Pull single raincallers near the ruins as you work toward Silverwind.
-
-step Foulweald camps on the south road
-  when onquest 1025
-  kill 3750 x10 quest 1025.3
-  kill 3743 x12 quest 1025.4
-  tip Stay outside the camps. Avoid Oakpaw and pull warriors and totemics from the edge.
-
-step The outer Foulweald camps
-  zone Ashenvale
-  when level<23
-  level 23 grind 3817
-  tip Pull stags in the open between the camps. Avoid Oakpaw.
-
-step The den watcher and the ursas
-  when onquest 1025
-  kill 3746 quest 1025.1
-  kill 3749 x2 quest 1025.2
-  tip Pull from the edges. Take the Den Watcher and Ursas when you see them. Avoid Oakpaw. Skip any missing kills if the camp is crowded.
-
-step Velene at Silverwind Refuge
-  zone Ashenvale
-  accept 1016
-
-step The shore below Silverwind
-  when onquest 1016
-  when !has 5455
-  collect 12220 x5 npc 3917 @46.97,70.61 era
-  tip Stay clear of Tideress. Make one pass along the shore. If you're short, skip the rest and head for the stardust.
-
-step The Divining Scroll
-  when onquest 1016
-  when has 12220 x5
-  use 5456 quest 1016.1 @46.97,70.61 era -- Use the scroll with all five bracers in your bags.
-
-step The divined scroll for Velene
-  when complete 1016
-  turnin 1016
-
-step Stardust for Pelturas
-  when complete 1034
-  turnin 1034
-
-step Raene after the Foulweald camps
-  when complete 1025
-  turnin 1025
-
-step Raene before the north trail
-  when level<25
-  when !turnedin 1054
-  zone Ashenvale
-  accept 1054
-
-step The camp entrance below Dal
-  when level<24.94
-  when onquest 1054
-  zone Ashenvale
-  kill 3925 x4 @39.06,36.85 era
-  tip Go up the slope north of town. Split off the guards below Dal and pull them down the trail.
-
-step Shamans beside the camp
-  when level<24.94
-  when onquest 1054
-  zone Ashenvale
-  kill 3924 x4 @38.52,35.40 era
-  tip Use the slope to bring the casters out of camp. Keep out of the cave.
-
-step Dal Bloodclaw north of Astranaar
-  when onquest 1054
-  collect 5544 quest 1054.1
-  tip Pull the guards away first. Skip Dal if you can't get him alone.
-
-step Dal's skull for Raene
-  when complete 1054
-  turnin 1054
-
-step Hearth to Lakeshire
-  label homeward
-  when !zone "Redridge Mountains"
-  when bound "Lakeshire"
-  when has 6948
-  when !cooldown item 6948
-  hearth "Lakeshire"
-
-step The road back to Astranaar if your hearth is down
-  when zone "Stonetalon Mountains"
-  zone Stonetalon Mountains
-  enter "Ashenvale"
-  keep safety Return through Talondeep Path and head north to Astranaar.
-  note "Return through Talondeep Path and head north to Astranaar."
-
-step From Astranaar to the Stormwind ship
-  when zone "Ashenvale"
-  zone Ashenvale
-  goto 34.50,48.02 "Astranaar flight master" era
-  fly "Auberdine"
-
-step The Stormwind ship if your hearth is down
-  when zone "Darkshore"
-  zone Darkshore
-  goto 30.53,40.88 "Stormwind ship" era
-  keep boarding Board the direct ship to Stormwind.
-  note "Board the direct ship to Stormwind."
-  enter "Stormwind City"
-  goto 21.78,56.86 "Stormwind Harbor" map 1453 live
-
-step Fly east from Stormwind Harbor
-  when zone "Stormwind City"
-  zone Stormwind City
-  goto 66.30,62.67 "Stormwind flight master" era
-  fly "Lakeshire"
-
-step Gryan's reply at the town hall
-  when onquest 144
-  zone Redridge Mountains
-  turnin 144
-  accept 145
-
-step Lakeshire town hall
-  when level>=20
+step Bailiff Conacher at the town hall
   accept 91
 
-step Oslow and Howe at the bridge
-  when level>=20
-  zone Redridge Mountains
+step Oslow and Marris at the bridge
+  turnin 89
+  accept 98386
   accept 20
   accept 98387
-  accept 98386
 
-step Whelp scales around the lake
-  along until axes
-  collect 1221 x6 quest 122.1
-
-step Axes on the road to Alther's Mill
+step Grunts on the road to the mill
   when onquest 20
   along until axes
   collect 3014 x10 quest 20.1 npc 440 @35.08,40.68 live
-
-step Outrunners by the road to the mill
-  when onquest 20
-  when level<21.75
-  zone Redridge Mountains
-  kill 485 x4 @35.08,40.68 live
-  tip Take the outrunners mixed in with the grunts. Loot their axes and head to the mill as soon as the road is clear.
 
 step The mill clearing
   when onquest 98386
@@ -1222,9 +487,10 @@ step The lockbox at Alther's Mill
   collect 7871 quest 2282.1 -- Pick the lock on Lucius's Lockbox.
   task "Train Lockpicking on the practice chests around the mill." optional
 
-step East of Stonewatch
-  when onquest 91
-  collect 1075 x10 quest 91.1 npc 434 -- Work the lower camps and leave Stonewatch Keep to the elites.
+step More tarantulas at Alther's Mill
+  when level<19
+  level 19 grind 505
+  tip Stay in the clearing around the mill.
 
 step The Blackrock camp southeast of Stonewatch
   when onquest 98387
@@ -1233,45 +499,30 @@ step The Blackrock camp southeast of Stonewatch
   tip Work south through the tents. Loot axes as you clear the sacks and weapon racks.
 
 step Axes on the southern road
+  label axes
   when onquest 20
   collect 3014 x10 quest 20.1 npc 440 @68.76,78.31 live
 
-step Whelp scales on the southern road
-  label axes
-  when onquest 122
-  collect 1221 x6 quest 122.1
+step More grunts at the southern camp
+  when level<20
+  level 20 grind 440
+  tip Pull single grunts from the outer tents.
 
-step Spotted sunfish on the south shore
-  when onquest 127
-  collect 1467 x10 quest 127.1 npc 422 @43.17,67.38 live only Alliance
-  tip Keep the fins from the same murlocs for Baren.
+step Gnolls east of Stonewatch
+  when onquest 91
+  collect 1075 x10 quest 91.1 npc 434 @67.92,54.48 live
+  tip Work the lower camps. Leave Stonewatch Keep to the elites.
 
-step Murloc fins before crossing the bridge
-  when onquest 150
-  collect 1468 x8 quest 150.1 npc 422 @43.17,67.38 live
-
-step Spare fins before crossing the bridge
-  when level>=20
-  when !onquest 150
-  when !turnedin 150
-  when has 1468
-  collect 1468 x8 npc 422 @43.17,67.38 live
-  tip Finish the stack here so you can hand it straight to Baren at the dock.
-
-step Guard Howe on the way back across the bridge
-  when level>=20
-  when onquest 20
-  when !onquest 128
-  when !turnedin 128
+step Guard Howe at the bridge
   accept 128
-  tip Save the Blackrock champions for the return from Eastvale.
+  tip Save the Blackrock champions for the return from Duskwood.
 
-step The return to Lakeshire
-  when level>=20
-  turnin 20
-  turnin 98387
+step Reports at the bridge
   turnin 98386
-  turnin 122
+  turnin 98387
+  turnin 20
+
+step Conacher's pendants
   turnin 91
 
 step The token for Lucius
@@ -1279,27 +530,21 @@ step The token for Lucius
   when onquest 2282
   turnin 2282
 
-step Baren’s fish at the dock
-  when onquest 127
-  turnin 127 only Alliance
-
-step Murloc Poachers at Baren’s dock
-  accept 127 only Alliance
+step Baren's murloc trouble
   accept 150
 
-step Any missing fish or fins
-  collect 1467 x10 quest 127.1 only Alliance
-  collect 1468 x8 quest 150.1
+step Murlocs off the dock if you are short of fins
+  when !has 1468 x8
+  collect 1468 x8 quest 150.1 npc 422 @35.67,55.64 live
 
-step Dockmaster Baren
-  turnin 127 only Alliance
+step Fins for Baren
   turnin 150
 
 step The Cenarion excursion
   only Druid
   label pick-claws
   task "Learn Cat Form in Moonglade" -- Check this task to take this route.
-  note "If you skip this step, continue the Redridge hunt."
+  note "If you skip this step, continue to Duskwood."
   note "The excursion uses Teleport: Moonglade and your Lakeshire hearthstone."
 
 step Teleport from Lakeshire
@@ -1337,6 +582,7 @@ step Dendrite in Nighthaven
   only Druid
   when done pick-claws
   zone Moonglade
+  turnin 94914 only Skyborne
   turnin 98393
   accept 98394 only NightElf
   accept 98341 only Skyborne
@@ -1414,14 +660,13 @@ step Mathrengyl’s last lesson
   hearth "Lakeshire"
   tip Your hearthstone is bound beside Lake Everstill.
 
-step Guard Howe if the town reports brought you to 20
-  zone Redridge Mountains
-  when level>=20
-  when !onquest 128
-  when !turnedin 128
-  accept 128
-  tip Hunt the champions after Yowler on the return from Eastvale.
+step Sheldras's errand if you skipped Moonglade
+  only Skyborne,Druid
+  when !done pick-claws
+  when onquest 94914
+  abandon 94914
 
-step Darkshire road
+step The road to Darkshire
+  zone Redridge Mountains
   goto 10.37,71.26 "Turn south at Three Corners" live
   enter "Duskwood"

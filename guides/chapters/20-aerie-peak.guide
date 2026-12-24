@@ -3,8 +3,8 @@ title Aerie Peak, the Bloodsail and Theramore
 levels 42-44
 zone Ironforge
 faction Alliance
-folder Lion's Road 3.0 - Alliance solo 1-60
-version 16
+folder Lion's Road 3.1 - Alliance solo 1-60
+version 17
 next lions-road/alliance/human-solo/lost-rigger
 
 step Southshore if you need the pass

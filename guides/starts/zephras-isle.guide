@@ -1,10 +1,10 @@
 guide lions-road/alliance/solo-starts/zephras-isle
-title Lion's Road 3.0 - Zephras Isle
-folder Lion's Road 3.0 - Alliance solo 1-60
-version 7
+title Lion's Road 3.1 - Zephras Isle
+folder Lion's Road 3.1 - Alliance solo 1-60
+version 8
 faction Alliance
 race Skyborne
-levels 1-10
+levels 1-11
 zone Zephras Isle
 coords live
 next lions-road/alliance/solo-starts/zephras-to-westfall
@@ -49,21 +49,6 @@ step Halaan Hawk-Eye
   talk 257554 quest 94414.1
   turnin 94414
 
-step Myriaal by the watchtower
-  accept 92474
-
-step The watchtower in Thendal Grove
-  complete 92474 -- Use Walk on Air as you jump from the top of the watchtower.
-  turnin 92474
-
-step Dalia and Falorne
-  accept 93552
-  accept 92597
-
-step Windstones along the way
-  along until stones
-  collect 258772 x15 quest 93552.1
-
 step The Cirrusfly Queen
   kill 251404 quest 92463.1
 
@@ -79,26 +64,22 @@ step Winds on the way through the grove
   along until grove
   kill 251160 x7 quest 92465.1
 
-step North of the village
-  interact 460002 quest 92597.1
-
 step Converts and winds around Yala
   label grove
   kill 251160 x7 quest 92465.1
   kill 251143 x6 quest 92465.2
 
+step Converts by Yala before Rorian
+  when level<3.6
+  level 3.6 grind 251143
+  tip The hand-ins that follow take you to level 4, which Rorian needs for his next quest.
+
 step Yala Windwatcher
   turnin 92465
   accept 92469
 
-step Windstones on the way back
-  label stones
-  collect 258772 x15 quest 93552.1
-
 step Back in Thendal
-  turnin 93552
   turnin 92463
-  turnin 92597
   turnin 92469
 
 step A message from Rorian
@@ -154,7 +135,6 @@ step Shen'dar Village
   accept 92517
   accept 92516
   accept 93319
-  accept 93951
   train class optional
 
 step Raan Wildwind
@@ -162,6 +142,7 @@ step Raan Wildwind
   accept 96101
   complete 96101 -- Sit beside Raan's campfire until you gain Boosted Rest.
   turnin 96101
+  accept 96646
 
 step Windshaper seers west of the village
   kill 257532 x6 quest 94413.1
@@ -170,12 +151,15 @@ step Hippogryph roosts southwest
   kill 251291 x8 quest 92516.1
   kill 251284 x6 quest 92516.2
   kill 251261 quest 92516.3
-  collect 263493 x8 quest 93951.1
+
+step Zerril Softbreeze
+  train Cooking npc 251905
+  talk 251905 quest 96646.1
+  turnin 96646
 
 step Shen'dar Village
   turnin 94413
   turnin 92516
-  turnin 93951
 
 step Bandits in the highlands northeast
   kill 251918 x10 quest 92517.1
@@ -257,9 +241,6 @@ step Valanaar errands
 step Skyhoppers by the town
   kill 251727 quest 93949.1
 
-step Valennia Stormfist
-  turnin 93949
-
 step The Bloodstained Satchel
   turnin 92727
   accept 92849
@@ -274,16 +255,6 @@ step Fillion Flamebreeze
 
 step The Shriekling Matriarch
   collect 257107 quest 92850.1
-
-step Fendaal Windstone
-  accept 98512
-
-step Crawlers and assassins by Fendaal
-  collect 257941 x6 quest 93317.1
-  kill 254626 x10 quest 98512.1
-
-step Fendaal Windstone
-  turnin 98512
 
 # Windfield Orchard
 
@@ -329,7 +300,6 @@ step Aamelia Windfield
 
 step Valanaar
   turnin 92703
-  turnin 93317
   turnin 92850 npc 253285
   accept 99260 npc 253285
 
@@ -337,28 +307,72 @@ step Elaadrin Evengale
   turnin 99260
   accept 92840
 
+step Belann Windwood before the formations
+  only Mage
+  when level>=10
+  accept 93791 npc 256507
+  turnin 93791
+  accept 93797
+
 step Quel'ana before the formations
   only Hunter
   when level>=10
   accept 94978
 
-step Windstone Formations west of Valanaar
-  use 254584 quest 92840.1 @48.6,68.5 live -- Use the Index Esoteria on six Windstone Formations.
+step Fendaal Windstone
+  accept 98512
 
-step The crawler on the way back
+step Assassins by Fendaal
+  kill 254626 x10 quest 98512.1
+
+step Fendaal Windstone
+  turnin 98512
+
+step Crawlers on the way to the formations
+  collect 257941 x6 quest 93317.1
+
+step The crawler for Quel'ana
   only Hunter
   when onquest 94978
   use 267272 quest 94978.1 @53.33,60.55 live -- Tame the Windsong Crawler with the rod.
+
+step Windstone Formations west of Valanaar
+  use 254584 quest 92840.1 @48.6,68.5 live -- Use the Index Esoteria on six Windstone Formations.
+
+step The Wind-Infused Bough by the formations
+  only Mage
+  when onquest 93797
+  collect 262668 quest 93797.1
+
+step Nyalah Brightfire
+  turnin 93317
+
+step Class training in Valanaar
+  train class optional
+
+step Belann Windwood takes the bough
+  only Mage
+  when complete 93797
+  turnin 93797
 
 step Elaadrin Evengale
   turnin 92840
   accept 92860
 
 step Valennia Stormfist
+  turnin 93949
   turnin 92860
-
-step Tower defense
   accept 93320
+
+step Level 10 for Lotheluum
+  only Druid
+  level 10 grind 251727
+
+step Lotheluum Starbreeze
+  only Druid
+  accept 94006
+
+step Yorana at the watchtower
   turnin 93320
   accept 92642
   accept 92645
@@ -374,94 +388,166 @@ step Commander Belguilos
 step Back at Yorana's tower
   turnin 92645
   turnin 92642
+  accept 92880
 
-step Class training in Valanaar
-  train class
+step Urs'endris by the falls
+  only Druid
+  turnin 94006
+  accept 94638
 
-step Warrior: Seena Skybreaker
-  only Warrior
-  accept 94003
+# The turncoat
 
-step Hunter: Quel'ana Quickgale
-  only Hunter
-  accept 94978
+step Valennia and Talaanis
+  turnin 92880
+  accept 92881
+  turnin 92881
+  accept 92643
 
-step Mage: Belann Windwood
+step Belann Windwood
   only Mage
   accept 93791 npc 256507
   turnin 93791
   accept 93797
 
-step Druid: Lotheluum Starbreeze
-  only Druid
-  accept 94006
+step Seena Skybreaker
+  only Warrior
+  accept 94003
+  train class optional
 
-step Druid: Urs'endris
-  only Druid
-  turnin 94006
-  accept 94638
+step Quel'ana Quickgale
+  only Hunter
+  accept 94978
 
-step Hunter: a Windsong Crawler
-  when onquest 94978
+step The secluded house in the highlands
+  complete 92643 @56.3,59.2 live -- Search the body inside.
+  turnin 92643
+  accept 92644
+
+step The crawler if you still need it
   only Hunter
   use 267272 quest 94978.1 @53.33,60.55 live -- Tame the Windsong Crawler with the rod.
 
-step Hunter: Quel'ana Quickgale
+step Quel'ana Quickgale
   only Hunter
   turnin 94978
   accept 94979
 
-step Hunter: an Ornery Galestrider
+step An Ornery Galestrider north of Quel'ana
   only Hunter
-  use 267298 quest 94979.1 @50.23,82.55 live -- Tame the Ornery Galestrider with the rod.
+  use 267298 quest 94979.1 @59.9,69.8 live -- Tame the Ornery Galestrider with the rod.
 
-step Hunter: Quel'ana Quickgale
+step Quel'ana Quickgale
   only Hunter
   turnin 94979
   accept 94013
 
-step Hunter: a Vuldren Alpha
+step A Vuldren Alpha in the same fields
   only Hunter
   use 264163 quest 94013.1 @60.54,70.21 live -- Tame the Vuldren Alpha with the rod.
 
-step Hunter: Quel'ana Quickgale
+step Quel'ana Quickgale
   only Hunter
   turnin 94013
   accept 94050
 
-step Hunter: Quel'dora Quickgale
+step Quel'dora Quickgale
   only Hunter
   turnin 94050
   task "Use Tame Beast on a beast of your level or lower to keep it as your pet."
 
-step Mage: the Wind-Infused Bough
+step The Wind-Infused Bough if you still need it
   only Mage
   collect 262668 quest 93797.1
-  tip Hearth back to Valanaar with the bough if you can.
 
-step Druid: Ur'endra
-  only Druid
-  kill 258443 quest 94638.1
-
-step Warrior: Zaal Stormshield at the Shrine of Akir
-  only Warrior
-  collect 263993 quest 94003.1
-  tip Hearth to Valanaar after looting Zaal if you can.
-
-step Hearth back to Valanaar
-  only Mage,Warrior
-  when bound "Valanaar"
-  when !cooldown item 6948
-  hearth "Valanaar"
-
-step Mage: Belann Windwood
+step Belann Windwood
   only Mage
   turnin 93797
 
-step Warrior: Seena Skybreaker
-  only Warrior
-  turnin 94003
+step Ur'endra in the highlands
+  only Druid
+  kill 258443 quest 94638.1
 
-step Druid: Urs'endris
+step Talaanis and the crystal
+  turnin 92644
+  accept 94568
+  talk 252476 quest 94568.1
+  turnin 94568
+  accept 92640
+  talk 252383 quest 92640.1
+
+step The leaders in Valanaar
+  talk 252475 quest 92640.3
+  talk 251968 quest 92640.2 @59.15,79.73 live
+  tip Ayessa Dawnsinger leads the Windshapers. She talks to you even with her name in red.
+
+step Lotheluum Starbreeze
+  accept 94484
+
+step Valennia Stormfist
+  turnin 92640
+  accept 93065
+
+step Valennia in the lowlands
+  talk 253844 quest 93065.1
+  turnin 93065 npc 253844
+  accept 92947 npc 253844
+
+step Urs'endris by the falls
   only Druid
   turnin 94638
+
+# Shadowgale Forest
+
+step Zaal Stormshield
+  only Warrior
+  collect 263993 quest 94003.1
+
+step The Strange Hermit
+  accept 93159
+  talk 251684 quest 93159.1
+  turnin 93159
+  accept 93160
+  accept 93172
+
+step Zephyrseed and Wind Hollows by the lake
+  collect 257128 quest 93160.1
+  complete 93172 @57.4,34.4 live -- Kill ten Wind Hollows east of the lake.
+  tip Turn back before the refugees' camp to the north, where Altairus, a level 63 elite, spawns. Watch for two rares: Mystmane (13) by the hollows and Den'dralass (12) by the lake.
+
+step The Strange Hermit
+  turnin 93160
+  turnin 93172
+
+step Elegael Thornpaw
+  turnin 94484
+  accept 94487
+
+step Stormchasers and Footsoldiers by Elegael
+  collect 265141 quest 94487.1
+
+step Elegael Thornpaw
+  turnin 94487
+
+# The Shrine of Akir
+
+step Break the defenses and find Hyusaa
+  kill 252762 x7 quest 92947.1
+  kill 252763 x7 quest 92947.2
+  kill 252765 x7 quest 92947.3
+  talk 253576 quest 92947.4
+  turnin 92947
+  accept 93958
+  tip Keep clear of Tel'daeor the Stormspeaker, a level 13 rare who roams the shrine.
+
+step Valennia inside the shrine
+  turnin 93958
+
+step Hearth back from the shrine
+  when bound "Valanaar"
+  when has 6948
+  when !cooldown item 6948
+  hearth "Valanaar"
+
+step Class training before you leave
+  train class optional
+  turnin 94003 only Warrior

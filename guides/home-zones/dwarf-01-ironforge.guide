@@ -1,0 +1,275 @@
+guide lions-road/alliance/home-zones/ironforge
+title Home zones: Ironforge and Dun Morogh
+folder Lion's Road 3.1 - Alliance solo 1-60
+version 1
+faction Alliance
+race Dwarf, Gnome
+levels 10-11
+zone Dun Morogh
+next lions-road/alliance/human-solo/loch-modan
+pitch Stay close to home: Loch Modan, then the Wetlands.
+pro Fewer trips between zones
+pro Shamans earn the Fire Totem on the way
+con Much more hunting between quests
+
+# The road from Kharanos to Loch Modan: Ironforge, its class trainers, the
+# last errands in eastern Dun Morogh and South Gate Pass.
+
+step The road up to Ironforge
+  zone Ironforge
+  enter "Ironforge"
+
+step The report for Senator Barin Redstone
+  when onquest 291
+  zone Ironforge
+  turnin 291
+
+step Gryth Thurden
+  zone Ironforge
+  getfp "Ironforge"
+
+step The class letters in Ironforge
+  when onquest 6086,1679,2218,1879
+  zone Ironforge
+  turnin 6086 only Hunter
+  turnin 1679 only Warrior
+  turnin 2218 only Rogue
+  turnin 1879 only Mage
+
+step Class trainers in Ironforge
+  zone Ironforge
+  accept 1678 only Warrior
+  accept 2238 only Rogue
+  accept 1715 only Warlock
+  accept 5639 only Dwarf,Priest
+  accept 94817 only Priest
+  accept 94449 npc 258098 only Dwarf,Shaman
+  train 258098 optional only Dwarf,Shaman
+  train class optional only !Shaman
+
+step Vejrek
+  only Warrior
+  zone Dun Morogh
+  enter "Dun Morogh"
+  collect 6799 quest 1678.1 npc 6113 @27.83,57.96
+
+step Return for Defensive Stance
+  only Warrior
+  zone Ironforge
+  enter "Ironforge"
+  turnin 1678
+  accept 1680
+  train class optional
+
+step Tormus Deepforge at the Great Forge
+  only Warrior
+  zone Ironforge
+  turnin 1680
+  accept 1681
+
+step Priest lessons
+  only Priest
+  zone Ironforge
+  turnin 5639 only Dwarf
+  turnin 94817
+
+step Jemma by the tram
+  only Rogue
+  zone Ironforge
+  accept 95041
+
+step Onin outside Gnomeregan
+  only Rogue
+  zone Dun Morogh
+  enter "Dun Morogh"
+  turnin 2238
+  accept 2239
+
+step Archival data around Gnomeregan
+  only Rogue
+  when onquest 95041
+  zone Dun Morogh
+  collect 267413 x7 quest 95041.1
+
+step Back to Hulfdan and Jemma
+  only Rogue
+  zone Ironforge
+  enter "Ironforge"
+  turnin 2239
+  turnin 95041
+  train class optional
+
+step Senator Barin Redstone if you still have the report
+  zone Ironforge
+  when onquest 291
+  turnin 291
+
+step The Tinker Town tram station
+  only Warlock
+  keep boarding Board the tram in Tinker Town for Stormwind.
+  note "Board the tram in Tinker Town for Stormwind."
+  tip Leave the tram in the Dwarven District.
+  enter "Deeprun Tram"
+
+step Stormwind
+  only Warlock
+  enter "Stormwind City"
+
+step Dungar Longdrink
+  only Warlock
+  zone Stormwind City
+  getfp "Stormwind"
+
+step Gakin in the Slaughtered Lamb
+  only Warlock
+  zone Stormwind City
+  turnin 1715
+  accept 1688
+
+step Surena at the pumpkin patch
+  only Warlock
+  zone Elwynn Forest
+  enter "Elwynn Forest"
+  collect 6810 quest 1688.1 @71.01,80.77
+
+step Gakin's choker
+  only Warlock
+  zone Stormwind City
+  enter "Stormwind City"
+  turnin 1688
+  accept 1689
+
+step The summoning circle below the Slaughtered Lamb
+  only Warlock
+  when onquest 1689
+  zone Stormwind City
+  use 6928 @39.09,84.37 map 1453 era
+  kill 5676 quest 1689.1 @25.38,77.57
+
+step Gakin's voidwalker lesson
+  only Warlock
+  when onquest 1689
+  zone Stormwind City
+  turnin 1689
+
+step The gryphon back to Ironforge
+  only Warlock
+  when zone "Stormwind City"
+  zone Stormwind City
+  goto 66.30,62.67 "Stormwind flight master" era
+  fly "Ironforge"
+
+step The road out of Ironforge
+  zone Dun Morogh
+  enter "Dun Morogh"
+
+step Steelgrill's Depot if you missed the quarry
+  when !turnedin 96390
+  when !turnedin 96408
+  zone Dun Morogh
+  accept 96408
+
+step Amberstill Ranch on the way east
+  when !turnedin 95212
+  zone Dun Morogh
+  accept 95212
+
+step Farsen above the quarry
+  when onquest 96408
+  zone Dun Morogh
+  turnin 96408
+
+step The view from Farsen's camp
+  when !turnedin 96390
+  zone Dun Morogh
+  accept 96392
+  talk 264936 quest 96392.1
+  turnin 96392
+  accept 96390
+
+step Gol'Bolar Quarry
+  when !turnedin 433
+  accept 432
+  accept 433
+
+step Rockjaws in the quarry
+  when !turnedin 433
+  kill 1115 x6 quest 432.1
+  kill 1117 x10 quest 433.1
+
+step The quarry foremen
+  when !turnedin 433
+  turnin 432
+  turnin 433
+
+step Leopards by the ridge
+  when onquest 95212
+  zone Dun Morogh
+  collect 267414 x6 quest 95212.1 npc 260157 @76.29,56.82 era
+
+step The spy camp
+  when onquest 96390
+  zone Dun Morogh
+  kill 6123 x10 quest 96390.1 @77.36,61.31 era
+  tip Keep the Dark Iron Map if it drops.
+
+step The map for Farsen
+  when has 274268
+  zone Dun Morogh
+  accept 96391
+
+step The Dark Iron report
+  when onquest 96390
+  zone Dun Morogh
+  turnin 96390
+
+step Farsen's map
+  when onquest 96391
+  zone Dun Morogh
+  turnin 96391
+
+step Finish at the ranch
+  when onquest 95212
+  zone Dun Morogh
+  turnin 95212
+
+step Umbral ore at Ironband's Compound
+  only Warrior
+  when onquest 1681
+  zone Dun Morogh
+  collect 6800 quest 1681.1
+  tip Keep the ore for Tormus. You will be back in Ironforge from Thelsamar.
+
+step Hammerfoot on the road east
+  zone Dun Morogh
+  accept 419
+
+step The pilot west of Hammerfoot
+  when onquest 419
+  zone Dun Morogh
+  turnin 419
+  accept 417
+
+step Mangeclaw by the trees
+  when onquest 417
+  zone Dun Morogh
+  collect 3183 quest 417.1 npc 1961 @78.31,37.76 era
+  turnin 417
+  tip Stay on this side of the ridge. Once you report, take the road south.
+
+step Barleybrew at South Gate Outpost
+  when onquest 413
+  zone Dun Morogh
+  turnin 413
+  accept 414
+
+step Bruegs at South Gate Outpost
+  only Dwarf,Shaman
+  when onquest 94449
+  zone Dun Morogh
+  turnin 94449 npc 257597
+  accept 94465 npc 257597
+
+step South Gate Pass to Loch Modan
+  zone Loch Modan
+  enter "Loch Modan"

@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/northshire
-title Lion's Road 3.0 - Northshire Abbey
-folder Lion's Road 3.0 - Alliance solo 1-60
-version 5
+title Lion's Road 3.1 - Northshire Abbey
+folder Lion's Road 3.1 - Alliance solo 1-60
+version 6
 faction Alliance
 race Human
 levels 1-5
@@ -155,6 +155,11 @@ step Brother Neals and Willem at the gate
   turnin 3905
   turnin 6
 
+step Anetta in the abbey
+  only Priest
+  when level>=5
+  accept 5623
+
 step McBride on the way out
   when turnedin 21
   when level>=4
@@ -173,6 +178,7 @@ step Sam's campfire
   accept 95998
   complete 95998 -- Sit beside Sam's campfire until you gain Boosted Rest.
   turnin 95998
+  accept 96626
 
 step Marshal Dughan
   turnin 54
@@ -181,6 +187,17 @@ step Dughan's missing books
   when onquest 91772
   turnin 91772
   accept 91775
+
+step Josetta above the inn
+  only Priest
+  when onquest 5623
+  turnin 5623
+  accept 5624
+
+step Tomas in the Lion's Pride kitchen
+  when onquest 96626
+  talk 1430 quest 96626.1
+  turnin 96626
 
 step The Lion's Pride Inn
   turnin 2158

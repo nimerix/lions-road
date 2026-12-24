@@ -1,0 +1,572 @@
+guide lions-road/alliance/home-zones/menethil
+title Home zones: Menethil and the Wetlands
+folder Lion's Road 3.1 - Alliance solo 1-60
+version 1
+faction Alliance
+race Dwarf, Gnome
+levels 19-27
+zone Wetlands
+next lions-road/alliance/human-solo/thandol
+pitch Continue north to Menethil and the marsh.
+
+step Mountaineer Rockgar if you missed the orders
+  when level>=19
+  when !turnedin 455
+  when zone "Loch Modan"
+  zone Loch Modan
+  accept 455
+
+step Dun Algaz
+  zone Loch Modan
+  goto 25.57,10.47 "Dun Algaz tunnel to the Wetlands" era
+  enter "Wetlands"
+
+step The Dragonmaw pass
+  zone Wetlands
+  kill 2103 x8 quest 455.1
+  kill 2102 x6 quest 455.2 @48.72,77.26 era
+  tip Take the tunnels one camp at a time as you descend.
+
+step Grunts at the lower camps
+  zone Wetlands
+  when level<19.5
+  level 19.5 grind 2102
+  tip Clear the camps between the two tunnels. Take the scouts too.
+
+step The end of Dun Algaz
+  complete 455 @53.72,70.33 era
+
+step Slimes and gnolls on the road north
+  zone Wetlands
+  when level<20.4
+  level 20.4 grind 1030
+  tip Follow the road north from the pass. Pull the slimes and Mosshide Gnolls beside it.
+
+step Rethiel in the Green Belt
+  accept 276
+
+step Einar at the crossroads
+  accept 469
+
+step Sida and Caitlin in Menethil Harbor
+  accept 470
+  accept 98282
+
+step Deepwater Tavern
+  sethome "Deepwater Tavern"
+
+step The Menethil flight path
+  getfp "Menethil Harbor"
+
+step Karl Boran
+  accept 279
+
+step James by the docks
+  turnin 469
+  accept 484
+
+step Valstag at Menethil Keep
+  turnin 455
+
+step Crocolisks on the way to the marsh
+  along until skins
+  collect 3397 x4 quest 484.1 npc 1417 @13.35,54.72 era
+
+step Bluegill Marsh
+  kill 1024 x12 quest 279.1
+  collect 3618 quest 279.2
+  tip Stay on the southern edge of the marsh. The muckdwellers by the northern huts reach level 24.
+
+step Crocolisks along the water
+  label skins
+  collect 3397 x4 quest 484.1 npc 1417 @14.39,51.59 era
+
+step James' young crocolisk skins
+  turnin 484
+  accept 471
+
+step Karl's murloc orders
+  turnin 279
+  accept 281
+
+step The water totem journey
+  only Dwarf,Shaman
+  zone Wetlands
+  label pick-water
+  task "Earn the Water Totem during the Wetlands circuit" -- Check this task to take this route.
+  note "If you skip this step, choose between training and going straight to Thelgen Rock."
+  note "The water trial teaches Healing Stream Totem. The trips to Redridge, Ashenvale and Westfall add more than an hour."
+
+step Training or Thelgen Rock
+  only Dwarf,Shaman
+  when !done pick-water
+  zone Wetlands
+  label pick-train
+  task "Train with Eldrun and skip the Water Totem trip" -- Skip this step to go straight to Thelgen Rock. You train next at 24.
+
+step Menethil to the water totem trainer
+  only Dwarf,Shaman
+  when done pick-water
+  zone Wetlands
+  goto 9.52,59.66 "Menethil flight master" era
+  fly "Ironforge"
+
+step Eldrun’s call of water
+  only Dwarf,Shaman
+  when done pick-water
+  zone Ironforge
+  accept 94494 npc 258098
+  train 258098 optional
+  goto 55.89,47.87 "Ironforge flight master" era
+  fly "Thelsamar"
+
+step Menethil to the shaman trainer
+  only Dwarf,Shaman
+  when done pick-train
+  zone Wetlands
+  goto 9.52,59.66 "Menethil flight master" era
+  fly "Ironforge"
+
+step Eldrun’s training stop
+  only Dwarf,Shaman
+  when done pick-train
+  zone Ironforge
+  train 258098
+  goto 55.89,47.87 "Ironforge flight master" era
+  fly "Thelsamar"
+
+step The gryphon to Ironforge
+  only !Shaman
+  zone Wetlands
+  goto 9.52,59.66 "Menethil flight master" era
+  fly "Ironforge"
+
+step Training at level 20
+  only !Shaman
+  zone Ironforge
+  train class optional
+  goto 55.89,47.87 "Ironforge flight master" era
+  fly "Thelsamar"
+
+step Norric beneath Stonewrought Dam
+  only Dwarf,Shaman
+  when onquest 94494
+  zone Loch Modan
+  turnin 94494
+  accept 94495
+
+step Through Dun Algaz from Thelsamar
+  when zone "Loch Modan"
+  zone Loch Modan
+  goto 25.57,10.47 "Dun Algaz tunnel to the Wetlands" era
+  enter "Wetlands"
+
+step The waterfall cave
+  only Dwarf,Shaman
+  when onquest 94495
+  zone Wetlands
+  turnin 94495
+  accept 94497
+
+step The pool below the waterfall cave
+  only Dwarf,Shaman
+  when onquest 94497
+  zone Wetlands
+  use 265732 quest 94497.1 @65.0,74.9 live -- Walk down from Hervdana’s cave and wade into the pool at the foot of the falls.
+
+step The full brown waterskin
+  only Dwarf,Shaman
+  when onquest 94497
+  zone Wetlands
+  turnin 94497
+  accept 94499
+
+step Gnolls and mongrels south of the Green Belt
+  zone Wetlands
+  kill 1007 x15 quest 276.1
+  kill 1008 x10 quest 276.2
+  tip Work north through the camps between the falls and the Green Belt. Watch for Nightveiled Rotheap, an elite on patrol.
+
+step Thelgen Rock
+  collect 280319 quest 98282.1 npc 1111 @47.51,63.31 era
+  tip Go straight into the cave. Elder Crocolisks and the elite Highland Horror roam the ground around the rock.
+
+step Stalkers inside Thelgen Rock
+  zone Wetlands
+  when level<21.9
+  level 21.9 grind 4040
+  tip Stay in the cave and circle the tunnels. Leave once you reach the target.
+
+step Rethiel's second task
+  turnin 276
+  accept 277
+
+step Flints from the northern Mosshide camps
+  collect 2611 x9 quest 277.1 npc 1010 @45.29,34.10 era
+  tip Take the fenrunners and mistweavers around the camps west of Kixxle. Sell to Kixxle by the crossroads when your bags fill.
+
+step Fenrunners between the camps
+  zone Wetlands
+  when level<23
+  level 23 grind 1010
+  tip Keep to the eastern camps. Gnawbone is an elite in the camps farther west.
+
+step Fire Taboo
+  turnin 277
+  accept 275
+
+step Oozes near the Green Belt
+  collect 3349 quest 470.1 npc 1032 @59.52,40.08 era
+  tip Any black, crimson or monstrous ooze can carry Sida's bag.
+
+step Fen Creepers around the Green Belt
+  kill 1040 x12 quest 275.1 @53.20,36.50 era
+  tip They rise out of the shallow water. Start beside Rethiel and follow the pools west.
+
+step Blisters on the land
+  turnin 275
+
+step Mosshide brutes on the way west
+  zone Wetlands
+  when level<23.5
+  level 23.5 grind 1012
+  tip Follow the camps west from the crossroads. Leave Gnawbone and the alphas alone.
+
+step Ormer at the excavation
+  accept 294
+
+step Raptors on the way to Menethil
+  kill 1020 x10 quest 294.1
+  kill 1021 x10 quest 294.2
+
+step Screechers on the road to the harbor
+  zone Wetlands
+  when level<24
+  level 24 grind 1021
+  tip Circle through the scattered raptors south of the road before you head into Menethil.
+
+step Giant crocolisks just east of the harbor
+  collect 3348 x6 quest 471.1 npc 2089 @16.79,59.70 era
+  tip Hunt along the bank south of the road, clear of the wrecks.
+
+step The gland and the bag
+  turnin 98282
+  turnin 470
+
+step Menethil Keep at level 24
+  accept 473
+  turnin 473
+  accept 464
+  accept 98221
+
+step James and the giant skins
+  turnin 471
+  accept 98072
+
+step Tarrel on the way out of Menethil
+  accept 305
+
+step The murloc camp containers
+  turnin 281
+  accept 284
+
+step The sealed barrel
+  turnin 284
+  accept 285
+
+step The half-buried barrel
+  turnin 285
+  accept 286
+
+step Karl's statuette
+  turnin 286
+  accept 98189
+
+step Captain Stoutfist and the statuette
+  turnin 98189
+
+step The gryphon to the trainers at 24
+  goto 9.52,59.66 "Menethil flight master" era
+  fly "Ironforge"
+
+step Training at level 24
+  zone Ironforge
+  train class optional
+
+step The flight back to Menethil
+  zone Ironforge
+  goto 55.89,47.87 "Ironforge flight master" era
+  fly "Menethil Harbor"
+
+step The crocolisk bank on the way out
+  zone Wetlands
+  when level<25
+  level 25 grind 2089
+  tip Take the giant crocolisks along the southern bank. The raiders on the road east reach level 27.
+
+step Merrin at the excavation
+  turnin 305
+  accept 306
+
+step Ormer's hunt
+  turnin 294
+  tip Leave the pit and its elite warders alone. Ormer's next hunt sends you in among them.
+
+step Attack plans and banners
+  along until plans
+  collect 3337 x8 quest 464.1 npc 1034 @42.42,43.52 era
+
+step The Dragonmaw camps on the road east
+  interact 671487 quest 98221.4
+  interact 671481 quest 98221.1
+  interact 671483 quest 98221.3
+  interact 671486 quest 98221.2
+  tip Clear each camp from the edge and work east. A few centurions and shadowwarders reach level 29. Avoid Garneg Charskull and the Dragonmaw Battlemaster.
+
+step The last war banners
+  label plans
+  collect 3337 x8 quest 464.1 npc 1034 @47.76,46.26 era
+
+step Raiders in the Dragonmaw camps
+  zone Wetlands
+  when level<25.5
+  level 25.5 grind 1034
+  tip Work the outer raiders and move between the camps as they thin out.
+
+step Howin off the road
+  accept 98245
+  accept 98246
+
+step Crimson scales in the eastern marsh
+  collect 279385 x8 quest 98072.1 npc 1043 @61.32,38.28 era
+  tip Hunt north of Dragonmaw Retreat. The orcs around it are elite.
+
+step Whelps along the marsh
+  zone Wetlands
+  when level<26
+  level 26 grind 1069
+  tip Keep to the whelps north of the retreat. The razormaws beside them reach level 28.
+
+step Razormaw nests above the marsh
+  collect 280103 x10 quest 98245.1 npc 1018 @67.23,38.03 era
+  collect 280132 x12 quest 98246.1 @67.33,37.10 map 1437 era
+  tip Loot eggs as you hunt. Stay on the southern nests. Carnage is an elite in the hills to the north.
+
+step Razormaws around the southern nests
+  zone Wetlands
+  when level<26.4
+  level 26.4 grind 1018
+
+step Eggs and incisors for Howin
+  turnin 98245
+  turnin 98246
+
+step Hearth to Menethil
+  when bound "Deepwater Tavern"
+  when has 6948
+  when !cooldown item 6948
+  hearth "Deepwater Tavern"
+
+step Scales for James and Sylessa's flower
+  turnin 98072
+  accept 98208
+
+step Banners and plans at the keep
+  turnin 464
+  turnin 98221
+  accept 465
+
+step The Third Fleet
+  accept 288
+  buy 2594 x1 nearest
+  turnin 288
+  accept 289
+
+step Nord'el below the harbor
+  collect 279915 quest 98208.1 @12.17,63.76 map 1437 era
+  tip Swim out from the docks. The Bluegill Raiders nearby reach level 29.
+
+step Sylessa's flower
+  turnin 98208
+
+step Harlo and the road north
+  accept 472
+
+step Merrin's note for Tarrel
+  turnin 306
+
+step The gryphon for the red waterskin
+  only Dwarf,Shaman
+  when onquest 94499
+  zone Wetlands
+  goto 9.52,59.66 "Menethil flight master" era
+  fly "Ironforge"
+
+step The tram to Stormwind
+  only Dwarf,Shaman
+  when onquest 94499
+  when !taxi "Stormwind"
+  keep boarding Board the tram in Tinker Town for Stormwind.
+  note "Board the tram in Tinker Town for Stormwind."
+  zone Ironforge
+  enter "Deeprun Tram"
+
+step Dungar Longdrink in Stormwind
+  only Dwarf,Shaman
+  when onquest 94499
+  zone Stormwind City
+  enter "Stormwind City"
+  getfp "Stormwind"
+
+step The east road through Elwynn
+  only Dwarf,Shaman
+  when onquest 94499
+  when !taxi "Lakeshire"
+  zone Redridge Mountains
+  enter "Redridge Mountains"
+  getfp "Lakeshire"
+
+step The waterfall east of Lakeshire
+  only Dwarf,Shaman
+  when onquest 94499
+  zone Redridge Mountains
+  use 265747 quest 94499.1 @68.6,60.6 live -- Wade into the water below Stonewatch Falls to fill the red waterskin.
+  goto 30.43,58.99 "Lakeshire flight master" era
+  fly "Thelsamar"
+
+step Dun Algaz back to the falls
+  only Dwarf,Shaman
+  when onquest 94499
+  zone Loch Modan
+  goto 25.57,10.47 "Dun Algaz tunnel to the Wetlands" era
+  enter "Wetlands"
+
+step Hervdana and the red waterskin
+  only Dwarf,Shaman
+  when onquest 94499
+  zone Wetlands
+  turnin 94499
+  accept 94500
+
+step Hearth to the harbor for the ship
+  only Dwarf,Shaman
+  when onquest 94500
+  when bound "Deepwater Tavern"
+  when !cooldown item 6948
+  hearth "Deepwater Tavern"
+
+step The ship for Darkshore
+  only Dwarf,Shaman
+  when onquest 94500
+  zone Wetlands
+  goto 4.49,56.66 "Auberdine ship" era
+  keep boarding Stay aboard at Southshore. Get off at Auberdine.
+  note "Stay aboard at Southshore. Get off at Auberdine."
+  enter "Darkshore"
+
+step Auberdine landing
+  only Dwarf,Shaman
+  when onquest 94500
+  zone Darkshore
+  goto 32.34,44.13 "Auberdine ship landing" era
+  getfp "Auberdine"
+
+step The south road from Auberdine
+  only Dwarf,Shaman
+  when onquest 94500
+  zone Darkshore
+  goto 43.69,94.70 "Road south into Ashenvale" era
+  enter "Ashenvale"
+
+step The lake at Astranaar
+  only Dwarf,Shaman
+  when onquest 94500
+  zone Ashenvale
+  getfp "Astranaar"
+  use 265772 quest 94500.1 @32.7,50.6 live -- Fill the blue waterskin in the lake beside the island.
+
+step Return by ship for the water trial
+  only Dwarf,Shaman
+  when onquest 94500
+  zone Ashenvale
+  goto 34.50,48.02 "Astranaar flight master" era
+  fly "Auberdine"
+
+step Menethil for the water trial
+  only Dwarf,Shaman
+  when onquest 94500
+  zone Darkshore
+  goto 32.34,44.13 "Menethil ship" era
+  keep boarding Leave the ship in Menethil Harbor.
+  note "Leave the ship in Menethil Harbor."
+  enter "Wetlands"
+  goto 4.49,56.66 "Menethil ship landing" map 1437 era
+
+step The finished waterskins
+  only Dwarf,Shaman
+  when onquest 94500
+  zone Wetlands
+  tip Stay on the road to the falls.
+  turnin 94500
+  accept 94501
+
+step The road up through Dun Algaz
+  only Dwarf,Shaman
+  when onquest 94501
+  zone Wetlands
+  goto 53.97,70.33 "Tunnel back to Loch Modan" era
+  enter "Loch Modan"
+
+step Norric and the remaining drops
+  only Dwarf,Shaman
+  when onquest 94501
+  zone Loch Modan
+  turnin 94501
+  accept 94502
+  goto 33.94,50.79 "Thelsamar flight master" era
+  fly "Stormwind"
+
+step The west road to Westfall
+  only Dwarf,Shaman
+  when onquest 94502
+  zone Westfall
+  enter "Westfall"
+  getfp "Sentinel Hill"
+
+step The forgotten water shrine
+  only Dwarf,Shaman
+  when onquest 94502
+  zone Westfall
+  use 7811 quest 94502.1 @45.70,60.10 live -- Drink the Water Sapta by Stendel’s Pond.
+  collect 7812 quest 94502.1 npc 5894 @45.70,60.10 live
+  turnin 94502 object 619896
+  accept 94503 object 619896
+  turnin 94503 npc 5895 @46.40,59.20 live
+  accept 94505 npc 5895 @46.40,59.20 live
+
+step Westfall to Thelsamar
+  only Dwarf,Shaman
+  when onquest 94505
+  zone Westfall
+  goto 56.57,52.67 "Sentinel Hill flight master" era
+  fly "Thelsamar"
+
+step Norric’s Water Totem
+  only Dwarf,Shaman
+  when onquest 94505
+  zone Loch Modan
+  turnin 94505
+  goto 33.94,50.79 "Thelsamar flight master" era
+  fly "Menethil Harbor"
+
+step The Cursed Crew on the shore
+  zone Wetlands
+  kill 1157 x13 quest 289.1 @13.89,29.26 era
+  kill 1158 x5 quest 289.2 @14.52,29.04 era
+  tip Pull sailors and marines off the outer deck. Leave Snellig until 28 and stay away from Nightveiled Rotheap.
+
+step Marines along the northern beach
+  zone Wetlands
+  when level<27
+  level 27 grind 1158
+  tip Take marines off the beach and the outer deck. Pull sailors away as you go. Keep away from the named enemies.

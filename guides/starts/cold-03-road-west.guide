@@ -1,12 +1,17 @@
 guide lions-road/alliance/solo-starts/cold-road-west
 title Ironforge, the tram and the road to Westfall
-folder Lion's Road 3.0 - Alliance solo 1-60
-version 6
+folder Lion's Road 3.1 - Alliance solo 1-60
+version 7
 faction Alliance
 race Dwarf, Gnome
 levels 10-11
 zone Dun Morogh
 next lions-road/alliance/human-solo/westfall-farms
+pitch Take the tram for Westfall, Redridge and Duskwood.
+pro Fastest road to 60 in testing
+pro About 60 more quests by 30
+pro Much less hunting between quests
+con Leaves the Dwarf and Gnome zones at 10
 
 # The bridge from Kharanos to the Westfall border: Ironforge, the Deeprun
 # Tram, Stormwind's flight path and Marshal Dughan's Westfall report.
