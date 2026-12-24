@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/redridge
 title Lakeshire and the Redridge camps
 folder Lion's Road 3.1 - Alliance solo 1-60
-version 13
+version 14
 faction Alliance
 levels 14-20
 zone Redridge Mountains
@@ -485,7 +485,7 @@ step The lockbox at Alther's Mill
   only Rogue
   when onquest 2282
   collect 7871 quest 2282.1 -- Pick the lock on Lucius's Lockbox.
-  task "Train Lockpicking on the practice chests around the mill." optional
+  task "Train Lockpicking to 70 on the practice chests around the mill." optional
 
 step More tarantulas at Alther's Mill
   when level<19

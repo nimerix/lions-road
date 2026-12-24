@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/thandol
 title Dun Modr, the span and Southshore
 folder Lion's Road 3.1 - Alliance solo 1-60
-version 16
+version 17
 faction Alliance
 levels 27-30
 zone Wetlands
@@ -556,7 +556,7 @@ step Poisons from SI:7
   label pick-poisons
   task "Learn Poisons in Westfall" -- Check this task to take this route.
   note "If you skip this step, fly to Menethil without Poisons."
-  note "The trip visits Klaven's Tower and ends with a cure in Stormwind. Turn off Skip grey quests first."
+  note "The trip visits Klaven's Tower and ends with a cure in Stormwind. The tower chest needs Lockpicking 70. Turn off Skip grey quests first."
 
 step Shaw's Westfall lead
   only Dwarf,Gnome,NightElf,Rogue
@@ -564,27 +564,58 @@ step Shaw's Westfall lead
   zone Stormwind City
   accept 2360
 
-step The road through Elwynn to Westfall
+step Thieves' Tools from Sloan McCoy
   only Dwarf,Gnome,NightElf,Rogue
-  when done pick-poisons
-  when !taxi "Sentinel Hill"
-  zone Westfall
-  goto 60.90,19.00 "Westfall bridge" era
-  enter "Westfall"
-  getfp "Sentinel Hill"
+  when onquest 2360
+  zone Stormwind City
+  buy 5060 npc 1326 -- Pick Lock needs Thieves' Tools.
 
 step The Sentinel Hill flight
   only Dwarf,Gnome,NightElf,Rogue
-  when done pick-poisons
+  when onquest 2360
   when zone "Stormwind City"
+  when taxi "Sentinel Hill"
   zone Stormwind City
   goto 66.30,62.67 "Stormwind flight master" era
   fly "Sentinel Hill"
+
+step The east road through Elwynn
+  when !taxi "Lakeshire"
+  zone Elwynn Forest
+  enter "Elwynn Forest"
+
+step Lakeshire's flight path
+  when !taxi "Lakeshire"
+  zone Redridge Mountains
+  tip The road forks in Goldshire. The east road runs past Eastvale Logging Camp to Redridge.
+  enter "Redridge Mountains"
+  getfp "Lakeshire"
+
+step The practice chests at Alther's Mill
+  only Dwarf,Gnome,NightElf,Rogue
+  when onquest 2360
+  when zone "Redridge Mountains"
+  zone Redridge Mountains
+  goto 46.65,44.92 "Practice chests" live
+  task "Train Lockpicking to 70 on the practice chests around the mill." -- Skip this step if you already have 70.
+
+step The road south to Duskwood
+  when !taxi "Darkshire"
+  zone Redridge Mountains
+  goto 10.37,71.26 "Turn south at Three Corners" live
+
+step Darkshire's flight path
+  when !taxi "Darkshire"
+  zone Duskwood
+  enter "Duskwood"
+  getfp "Darkshire"
 
 step Agent Kearnen south of the tower
   only Dwarf,Gnome,NightElf,Rogue
   when onquest 2360
   zone Westfall
+  enter "Westfall"
+  tip From Darkshire, take the west road past Raven Hill. The tower is just across the river.
   turnin 2360
   accept 2359
 
@@ -594,13 +625,14 @@ step Klaven's Tower
   zone Westfall
   tip Stay in stealth. Sap the drone before you pick its pocket, and avoid Klaven on the top floor.
   collect 7923 quest 2359.2 -- Pick the Malformed Defias Drone's pocket for the key.
-  collect 7908 quest 2359.1 -- The Duskwood Chest is upstairs and needs Lockpicking.
+  collect 7908 quest 2359.1 -- The Duskwood Chest is upstairs and needs Lockpicking 70.
   note The chest poisons you with the Touch of Zanzil. Stormwind has the cure.
 
 step The flight back to Stormwind
   only Dwarf,Gnome,NightElf,Rogue
   when onquest 2359
   zone Westfall
+  getfp "Sentinel Hill"
   goto 56.57,52.67 "Sentinel Hill flight master" era
   fly "Stormwind"
 
@@ -636,29 +668,6 @@ step The cure for the Touch of Zanzil
   when onquest 2609
   zone Stormwind City
   turnin 2609
-
-step The east road through Elwynn
-  when !taxi "Lakeshire"
-  zone Elwynn Forest
-  enter "Elwynn Forest"
-
-step Lakeshire's flight path
-  when !taxi "Lakeshire"
-  zone Redridge Mountains
-  tip The road forks in Goldshire. The east road runs past Eastvale Logging Camp to Redridge.
-  enter "Redridge Mountains"
-  getfp "Lakeshire"
-
-step The road south to Duskwood
-  when !taxi "Darkshire"
-  zone Redridge Mountains
-  goto 10.37,71.26 "Turn south at Three Corners" live
-
-step Darkshire's flight path
-  when !taxi "Darkshire"
-  zone Duskwood
-  enter "Duskwood"
-  getfp "Darkshire"
 
 step Refuge Pointe from Darkshire for the air totem
   only Dwarf,Shaman

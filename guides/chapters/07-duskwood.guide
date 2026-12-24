@@ -1,7 +1,7 @@
 guide lions-road/alliance/human-solo/duskwood
 title Darkshire, Raven Hill and Eastvale
 folder Lion's Road 3.1 - Alliance solo 1-60
-version 15
+version 16
 faction Alliance
 levels 20-25
 zone Duskwood
@@ -317,7 +317,7 @@ step Klaven's Tower
   zone Westfall
   tip Stay in stealth. Sap the drone before you pick its pocket, and avoid Klaven on the top floor.
   collect 7923 quest 2359.2 -- Pick the Malformed Defias Drone's pocket for the key.
-  collect 7908 quest 2359.1 -- The Duskwood Chest is upstairs and needs Lockpicking.
+  collect 7908 quest 2359.1 -- The Duskwood Chest is upstairs and needs Lockpicking 70.
   note The chest poisons you with the Touch of Zanzil. Stormwind has the cure.
 
 step Hearth to Darkshire

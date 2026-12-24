@@ -48,3 +48,7 @@ A faster road from 10 to 30, with an optional home road for Dwarves, Gnomes and 
 - Dwarf Shamans train in Ironforge at 16 and can earn the Fire Totem on the same trip.
 - Zapped Giants and Badlands Reagent Run are no longer part of the route.
 - Your progress carries over. If you were in Loch Modan, the guide leads you on to the right chapter.
+
+## Changelog for 3.1.1
+
+Rogues who took a home road can now finish the Poisons trip near level 30. The guide buys Thieves' Tools in Stormwind, trains Lockpicking to 70 at Alther's Mill and enters Westfall from Duskwood.

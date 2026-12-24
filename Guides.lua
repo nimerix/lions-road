@@ -11868,7 +11868,7 @@ do
 			zoneName = "Duskwood",
 			next = "lions-road/alliance/human-solo/wetlands",
 			author = "Michael Pearce",
-			version = 15,
+			version = 16,
 			names = { ["area:108"] = "Sentinel Hill", ["area:121"] = "Tranquil Gardens Cemetery", ["area:144"] = "Thelsamar", ["area:1617"] = "Valley of Heroes", ["area:20"] = "Moonbrook", ["area:38"] = "Loch Modan", ["area:40"] = "Westfall", ["area:42"] = "Darkshire", ["area:492"] = "Raven Hill Cemetery", ["area:69"] = "Lakeshire", ["area:70"] = "Stonewatch", ["area:805"] = "South Gate Pass", ["area:806"] = "South Gate Outpost", ["area:87"] = "Goldshire", ["area:88"] = "Eastvale Logging Camp", ["area:91"] = "Tower of Azora", ["area:998"] = "Render's Rock", ["item:1598"] = "Rot Blossom", ["item:2251"] = "Gooey Spider Leg", ["item:5177"] = "Water Totem", ["npc:1302"] = "Bernard Gump", ["npc:1326"] = "Sloan McCoy", ["npc:234"] = "Gryan Stoutmantle", ["npc:2485"] = "Larimaine Purdue", ["npc:258098"] = "Eldrun Stormbreaker", ["npc:265"] = "Madame Eva", ["npc:267"] = "Clerk Daltry", ["npc:268"] = "Sirra Von'Indi", ["npc:272"] = "Chef Grual", ["npc:272260"] = "Lost Stalker", ["npc:272291"] = "Lost Knight", ["npc:288"] = "Jitters", ["npc:3"] = "Flesh Eater", ["npc:302"] = "Blind Mary", ["npc:311"] = "Sven Yorgen", ["npc:313"] = "Theocritus", ["npc:342"] = "Martie Jainrose", ["npc:349"] = "Corporal Keeshan", ["npc:3527"] = "Healing Stream Totem", ["npc:382"] = "Marshal Marris", ["npc:415"] = "Verner Osgood", ["npc:518"] = "Yowler", ["npc:522"] = "Mor'Ladim", ["npc:5519"] = "Billibub Cogspinner", ["npc:569"] = "Green Recluse", ["npc:7024"] = "Agent Kearnen", ["npc:703"] = "Lieutenant Fangore", ["npc:7051"] = "Malformed Defias Drone", ["npc:7207"] = "Doc Mixilpixil", ["npc:888"] = "Watcher Dodds", ["npc:893"] = "Lars", ["npc:903"] = "Guard Howe", ["npc:947"] = "Rohh the Silent", ["object:123214"] = "Duskwood Chest", ["object:2100"] = "Old Town", ["object:2177"] = "The Finest Thread", ["object:32362"] = "Mystic Ward", ["object:32372"] = "The Great Forge", ["quest:163"] = "Raven Hill", ["quest:2359"] = "Klaven's Tower", ["spell:3561"] = "Teleport: Stormwind", ["spell:9810"] = "Touch of Zanzil", ["zone:1437"] = "Wetlands", ["zone:1440"] = "Ashenvale", ["zone:1453"] = "Stormwind", ["zone:1455"] = "Ironforge" },
 			written = { ["Any letters you still have for {npc:234}"] = "Any letters you still have for Gryan", ["Cross the river west of {npc:311}'s camp."] = "Cross the river west of Sven's camp.", ["Fiends on the way to {npc:311}"] = "Fiends on the way to Sven", ["From {npc:288}, head west to the river. Work north through the pygmy spiders and Green Recluses to {npc:311}."] = "From Jitters, head west to the river. Work north through the pygmy spiders and Green Recluses to Sven.", ["Grant's mace for {npc:268}"] = "Grant's mace for Sirra", ["Head up the west shore toward {npc:342}'s farm."] = "Head up the west shore toward Martie's farm.", ["Ira's dagger for {npc:268}"] = "Ira's dagger for Sirra", ["Spiders on the way to {npc:311}'s camp"] = "Spiders on the way to Sven's camp", ["{npc:234}'s bounty at {area:108}"] = "Gryan's bounty at Sentinel Hill", ["{npc:234}'s letter if you still have it"] = "Gryan's letter if you still have it", ["{npc:2485} teaches {spell:3561} from level 20."] = "Larimaine teaches Teleport: Stormwind from level 20.", ["{npc:258098} in the {object:32362}"] = "Eldrun in the Mystic Ward", ["{npc:258098}’s call of water"] = "Eldrun’s call of water", ["{npc:268}'s book at the town hall"] = "Sirra's book at the town hall", ["{npc:311} and {npc:893}"] = "Sven and Lars", ["{npc:311}'s book before crossing to {area:40}"] = "Sven's book before crossing to Westfall", ["{npc:311}'s camp"] = "Sven's camp", ["{npc:415} and Solomon"] = "Verner and Solomon", ["{npc:5519} stocks one tube at a time. The Auction House is the fallback."] = "Billibub stocks one tube at a time. The Auction House is the fallback." },
 			fresh = { from = "lions-road/alliance/human-solo/redridge", share = 20, xp = 61030, needs = { 126, 128, 34, 14, 132, 145, 413, 143 } },
@@ -12360,7 +12360,7 @@ do
 					when = { { k = "onquest", q = { 2359 } } },
 					goals = {
 						{ t = "collect", quest = 2359, title = "Klaven's Tower", item = 7923, itemName = "Defias Tower Key", count = 1, oi = 2, map = 1436, x = 69.47, y = 73.99, z = 34, f = "e", note = "Pick the {npc:7051}'s pocket for the key.", from = "Malformed Defias Drone", fromKind = "npc", fromId = 7051, fromNpcs = { { npc = 7051, npcName = "Malformed Defias Drone" } } },
-						{ t = "collect", quest = 2359, title = "Klaven's Tower", item = 7908, itemName = "Klaven Mortwake's Journal", count = 1, oi = 1, map = 1436, x = 70.41, y = 73.93, z = 70.4, f = "e", note = "The {object:123214} is upstairs and needs Lockpicking.", from = "Duskwood Chest", fromKind = "object", fromId = 123214, group = { kind = "elite", lvl = 26, near = true, rank = 1 } },
+						{ t = "collect", quest = 2359, title = "Klaven's Tower", item = 7908, itemName = "Klaven Mortwake's Journal", count = 1, oi = 1, map = 1436, x = 70.41, y = 73.93, z = 70.4, f = "e", note = "The {object:123214} is upstairs and needs Lockpicking 70.", from = "Duskwood Chest", fromKind = "object", fromId = 123214, group = { kind = "elite", lvl = 26, near = true, rank = 1 } },
 						{ t = "note", text = "The chest poisons you with the {spell:9810}. {zone:1453} has the cure." },
 					},
 				},
@@ -28747,7 +28747,7 @@ do
 			zoneName = "Redridge Mountains",
 			next = "lions-road/alliance/human-solo/duskwood",
 			author = "Michael Pearce",
-			version = 13,
+			version = 14,
 			names = { ["area:1"] = "Dun Morogh", ["area:10"] = "Duskwood", ["area:1002"] = "Three Corners", ["area:108"] = "Sentinel Hill", ["area:144"] = "Thelsamar", ["area:149"] = "Silver Stream Mine", ["area:1658"] = "Cenarion Enclave", ["area:2099"] = "Stonewatch Keep", ["area:2361"] = "Nighthaven", ["area:2363"] = "Stormrage Barrow Dens", ["area:38"] = "Loch Modan", ["area:42"] = "Darkshire", ["area:493"] = "Moonglade", ["area:68"] = "Lake Everstill", ["area:69"] = "Lakeshire", ["area:70"] = "Stonewatch", ["area:805"] = "South Gate Pass", ["area:806"] = "South Gate Outpost", ["area:87"] = "Goldshire", ["area:88"] = "Eastvale Logging Camp", ["area:920"] = "The Dagger Hills", ["item:5060"] = "Thieves' Tools", ["item:5176"] = "Fire Totem", ["item:6636"] = "Fire Sapta", ["npc:1070"] = "Deputy Feldon", ["npc:11800"] = "Silva Fil'naveth", ["npc:11802"] = "Dendrite Starblaze", ["npc:11957"] = "Great Cat Spirit", ["npc:1646"] = "Baros Alexston", ["npc:234"] = "Gryan Stoutmantle", ["npc:257597"] = "Bruegs Kindleborn", ["npc:257808"] = "Braldir Ashmantle", ["npc:258098"] = "Eldrun Stormbreaker", ["npc:272054"] = "Avatar of Saeyleenan", ["npc:342"] = "Martie Jainrose", ["npc:343"] = "Chef Breanna", ["npc:379"] = "Darcy", ["npc:381"] = "Dockmaster Baren", ["npc:391"] = "Old Murk-Eye", ["npc:392"] = "Captain Grayson", ["npc:415"] = "Verner Osgood", ["npc:4217"] = "Mathrengyl Bearwalker", ["npc:442"] = "Tarantula", ["npc:464"] = "Guard Parker", ["npc:514"] = "Smith Argus", ["npc:5504"] = "Sheldras Moontree", ["npc:6946"] = "Renzik \"The Shiv\"", ["npc:6966"] = "Lucius", ["npc:8962"] = "Hilary", ["npc:8965"] = "Shawn", ["npc:900"] = "Bailiff Conacher", ["npc:903"] = "Guard Howe", ["object:121264"] = "Lucius's Lockbox", ["object:176498"] = "Portal to Darnassus", ["object:28027"] = "Dwarven District", ["quest:2282"] = "Alther's Mill", ["quest:94449"] = "Call of Fire", ["quest:94914"] = "Moonglade", ["quest:98394"] = "The Great Cat Spirit", ["spell:1804"] = "Pick Lock", ["spell:18960"] = "Teleport: Moonglade", ["spell:499"] = "Cat Form", ["spell:5487"] = "Bear Form", ["zone:1453"] = "Stormwind", ["zone:1455"] = "Ironforge" },
 			written = { ["More highwaymen in the {area:920}"] = "More highwaymen in the Dagger Hills", ["Solomon's and Wiley's letters for {npc:234}"] = "Solomon's and Wiley's letters for Gryan", ["Take {quest:94449} from {npc:258098} before you leave, even if it already looks grey."] = "Take Call of Fire from Eldrun before you leave, even if it already looks grey.", ["The shrine above {npc:257808}"] = "The shrine above Braldir", ["Work west through the camps toward the lighthouse. {npc:234}'s bounty can wait until you pass {area:108} from {area:10}."] = "Work west through the camps toward the lighthouse. Gryan's bounty can wait until you pass Sentinel Hill from Duskwood.", ["{area:805} to {npc:257597}"] = "South Gate Pass to Bruegs", ["{npc:11800} at {area:2361}"] = "Silva at Nighthaven", ["{npc:11802} in {area:2361}"] = "Dendrite in Nighthaven", ["{npc:11802}’s return letter"] = "Dendrite’s return letter", ["{npc:1646} and his compass"] = "Baros and his compass", ["{npc:234}'s bounty if you walk back to {area:108}"] = "Gryan's bounty if you walk back to Sentinel Hill", ["{npc:234}'s letter for Solomon"] = "Gryan's letter for Solomon", ["{npc:257597} at {area:806}"] = "Bruegs at South Gate Outpost", ["{npc:257808} gives you {item:6636} when you hand him the pouch and tar."] = "Braldir gives you Fire Sapta when you hand him the pouch and tar.", ["{npc:257808} on the hill"] = "Braldir on the hill", ["{npc:257808}’s fire sapta"] = "Braldir’s fire sapta", ["{npc:258098} at level 16"] = "Eldrun at level 16", ["{npc:258098}’s call of fire"] = "Eldrun’s call of fire", ["{npc:342}'s boar hunt"] = "Martie's boar hunt", ["{npc:342}'s flowers"] = "Martie's flowers", ["{npc:415} and the scales"] = "Verner and the scales", ["{npc:415} at the smithy"] = "Verner at the smithy", ["{npc:4217} at the {area:1658}"] = "Mathrengyl at the Cenarion Enclave", ["{npc:4217}’s last lesson"] = "Mathrengyl’s last lesson", ["{npc:5504}'s errand if you skipped {quest:94914}"] = "Sheldras's errand if you skipped Moonglade", ["{npc:6946} at SI:7"] = "Renzik at SI:7" },
 			fresh = { from = "lions-road/alliance/human-solo/westfall-coast", share = 15, xp = 44010, needs = { 65, 14, 399, 413, 92748, 94914 } },
@@ -29447,7 +29447,7 @@ do
 					when = { { k = "onquest", q = { 2282 } } },
 					goals = {
 						{ t = "collect", quest = 2282, title = "Alther's Mill", item = 7871, itemName = "Token of Thievery", count = 1, oi = 1, map = 1433, x = 46.95, y = 44.69, z = 89.1, note = "Pick the lock on {object:121264}.", from = "Lucius's Lockbox", fromKind = "object", fromId = 121264 },
-						{ t = "task", text = "Train Lockpicking on the practice chests around the mill.", optional = true },
+						{ t = "task", text = "Train Lockpicking to 70 on the practice chests around the mill.", optional = true },
 					},
 				},
 				{
@@ -36226,8 +36226,8 @@ do
 			zoneName = "Wetlands",
 			next = "lions-road/alliance/human-solo/raceway",
 			author = "Michael Pearce",
-			version = 16,
-			names = { ["area:1"] = "Dun Morogh", ["area:10"] = "Duskwood", ["area:1002"] = "Three Corners", ["area:108"] = "Sentinel Hill", ["area:144"] = "Thelsamar", ["area:148"] = "Darkshore", ["area:150"] = "Menethil Harbor", ["area:1519"] = "Stormwind", ["area:1537"] = "Ironforge", ["area:205"] = "Dun Modr", ["area:2104"] = "Deepwater Tavern", ["area:271"] = "Southshore", ["area:287"] = "Hillsbrad", ["area:290"] = "Dun Garok", ["area:320"] = "Refuge Pointe", ["area:38"] = "Loch Modan", ["area:392"] = "Ratchet", ["area:40"] = "Westfall", ["area:42"] = "Darkshire", ["area:442"] = "Auberdine", ["area:497"] = "Swamplight Manor", ["area:69"] = "Lakeshire", ["area:720"] = "Fray Island", ["area:805"] = "South Gate Pass", ["area:836"] = "Dun Algaz", ["area:87"] = "Goldshire", ["area:88"] = "Eastvale Logging Camp", ["area:880"] = "Thandol Span", ["item:279386"] = "Sealed Company Request", ["npc:1073"] = "Ashlan Stonesmirk", ["npc:1075"] = "Rhag Garmason", ["npc:11406"] = "High Priest Rohan", ["npc:1160"] = "Captain Halyndor", ["npc:1217"] = "Glorin Steelbrow", ["npc:1302"] = "Bernard Gump", ["npc:1326"] = "Sloan McCoy", ["npc:14277"] = "Lady Zephris", ["npc:2092"] = "Pilot Longbeard", ["npc:2228"] = "Lieutenant Farren Orinelle", ["npc:2366"] = "Barkeep Kelly", ["npc:2381"] = "Micha Yance", ["npc:2430"] = "Chef Jessen", ["npc:2489"] = "Milstaff Stormeye", ["npc:251493"] = "Captain McManus", ["npc:258098"] = "Eldrun Stormbreaker", ["npc:258785"] = "High Priestess Mims", ["npc:259023"] = "Veyric Thunderhame", ["npc:2695"] = "Sara Balloo", ["npc:2700"] = "Captain Nials", ["npc:2705"] = "Brewmeister Bilger", ["npc:270589"] = "Nightveiled Rotheap", ["npc:270844"] = "Sylessa Duskwhisper", ["npc:2711"] = "Phin Odelic", ["npc:2790"] = "Grand Mason Marblesten", ["npc:352"] = "Dungar Longdrink", ["npc:3649"] = "Thundris Windweaver", ["npc:376"] = "High Priestess Laurena", ["npc:5479"] = "Wu Shen", ["npc:5519"] = "Billibub Cogspinner", ["npc:7024"] = "Agent Kearnen", ["npc:7051"] = "Malformed Defias Drone", ["npc:7207"] = "Doc Mixilpixil", ["npc:928"] = "Lord Grayson Shadowbreaker", ["object:123214"] = "Duskwood Chest", ["object:171524"] = "Tinker Town", ["object:179729"] = "Command Center", ["object:2117"] = "Stormwind Keep", ["object:2177"] = "The Finest Thread", ["object:2705"] = "Shards of Myzrael", ["object:32356"] = "Hall of Explorers", ["object:32362"] = "Mystic Ward", ["object:32372"] = "The Great Forge", ["quest:2359"] = "Klaven's Tower", ["quest:292"] = "The Eye of Paleth", ["quest:5641"] = "A Lack of Fear", ["quest:94818"] = "Contingency Plan", ["spell:3562"] = "Teleport: Ironforge", ["spell:9810"] = "Touch of Zanzil", ["zone:1453"] = "Stormwind", ["zone:1455"] = "Ironforge" },
+			version = 17,
+			names = { ["area:1"] = "Dun Morogh", ["area:10"] = "Duskwood", ["area:1002"] = "Three Corners", ["area:108"] = "Sentinel Hill", ["area:144"] = "Thelsamar", ["area:148"] = "Darkshore", ["area:150"] = "Menethil Harbor", ["area:1519"] = "Stormwind", ["area:1537"] = "Ironforge", ["area:205"] = "Dun Modr", ["area:2104"] = "Deepwater Tavern", ["area:271"] = "Southshore", ["area:287"] = "Hillsbrad", ["area:290"] = "Dun Garok", ["area:320"] = "Refuge Pointe", ["area:38"] = "Loch Modan", ["area:392"] = "Ratchet", ["area:40"] = "Westfall", ["area:42"] = "Darkshire", ["area:442"] = "Auberdine", ["area:497"] = "Swamplight Manor", ["area:69"] = "Lakeshire", ["area:720"] = "Fray Island", ["area:805"] = "South Gate Pass", ["area:836"] = "Dun Algaz", ["area:87"] = "Goldshire", ["area:88"] = "Eastvale Logging Camp", ["area:880"] = "Thandol Span", ["area:94"] = "Raven Hill", ["area:97"] = "Alther's Mill", ["item:279386"] = "Sealed Company Request", ["item:5060"] = "Thieves' Tools", ["npc:1073"] = "Ashlan Stonesmirk", ["npc:1075"] = "Rhag Garmason", ["npc:11406"] = "High Priest Rohan", ["npc:1160"] = "Captain Halyndor", ["npc:1217"] = "Glorin Steelbrow", ["npc:1302"] = "Bernard Gump", ["npc:1326"] = "Sloan McCoy", ["npc:14277"] = "Lady Zephris", ["npc:2092"] = "Pilot Longbeard", ["npc:2228"] = "Lieutenant Farren Orinelle", ["npc:2366"] = "Barkeep Kelly", ["npc:2381"] = "Micha Yance", ["npc:2430"] = "Chef Jessen", ["npc:2489"] = "Milstaff Stormeye", ["npc:251493"] = "Captain McManus", ["npc:258098"] = "Eldrun Stormbreaker", ["npc:258785"] = "High Priestess Mims", ["npc:259023"] = "Veyric Thunderhame", ["npc:2695"] = "Sara Balloo", ["npc:2700"] = "Captain Nials", ["npc:2705"] = "Brewmeister Bilger", ["npc:270589"] = "Nightveiled Rotheap", ["npc:270844"] = "Sylessa Duskwhisper", ["npc:2711"] = "Phin Odelic", ["npc:2790"] = "Grand Mason Marblesten", ["npc:352"] = "Dungar Longdrink", ["npc:3649"] = "Thundris Windweaver", ["npc:376"] = "High Priestess Laurena", ["npc:5479"] = "Wu Shen", ["npc:5519"] = "Billibub Cogspinner", ["npc:7024"] = "Agent Kearnen", ["npc:7051"] = "Malformed Defias Drone", ["npc:7207"] = "Doc Mixilpixil", ["npc:928"] = "Lord Grayson Shadowbreaker", ["object:123214"] = "Duskwood Chest", ["object:171524"] = "Tinker Town", ["object:179729"] = "Command Center", ["object:2117"] = "Stormwind Keep", ["object:2177"] = "The Finest Thread", ["object:2705"] = "Shards of Myzrael", ["object:32356"] = "Hall of Explorers", ["object:32362"] = "Mystic Ward", ["object:32372"] = "The Great Forge", ["quest:2359"] = "Klaven's Tower", ["quest:292"] = "The Eye of Paleth", ["quest:5641"] = "A Lack of Fear", ["quest:94818"] = "Contingency Plan", ["spell:1804"] = "Pick Lock", ["spell:3562"] = "Teleport: Ironforge", ["spell:9810"] = "Touch of Zanzil", ["zone:1453"] = "Stormwind", ["zone:1455"] = "Ironforge" },
 			written = { ["The eye for {npc:1217} at {area:2104}"] = "The eye for Glorin at Deepwater Tavern", ["The mountain path to {npc:259023}"] = "The mountain path to Veyric", ["The path to {npc:259023} climbs to the left of the floating {object:2705} and continues over the rocky ledge."] = "The path to Veyric climbs to the left of the floating Shards of Myzrael and continues over the rocky ledge.", ["{npc:1075} at the ruined span"] = "Rhag at the ruined span", ["{npc:1075}'s cache assignment"] = "Rhag's cache assignment", ["{npc:1217}'s delivery on the later visit"] = "Glorin's delivery on the later visit", ["{npc:2092} on the way back to the {object:32372}"] = "Pilot Longbeard on the way back to the Great Forge", ["{npc:2489} teaches {spell:3562}."] = "Milstaff teaches Teleport: Ironforge.", ["{npc:258098}’s air totem lesson"] = "Eldrun’s air totem lesson", ["{npc:270844}'s bloom for {area:442}"] = "Sylessa's bloom for Auberdine", ["{npc:3649} and the bloom"] = "Thundris and the bloom", ["{npc:5519} stocks one tube at a time. The Auction House is the fallback."] = "Billibub stocks one tube at a time. The Auction House is the fallback." },
 			fresh = { from = "lions-road/alliance/human-solo/wetlands", share = 23, xp = 62655, needs = { 289, 98189, 465, 161, 472, 98208 } },
 			steps = {
@@ -36928,7 +36928,7 @@ do
 					goals = {
 						{ t = "task", text = "Learn Poisons in {area:40}", note = "Check this task to take this route." },
 						{ t = "note", text = "If you skip this step, fly to Menethil without Poisons." },
-						{ t = "note", text = "The trip visits {quest:2359} and ends with a cure in {zone:1453}. Turn off Skip grey quests first." },
+						{ t = "note", text = "The trip visits {quest:2359} and ends with a cure in {zone:1453}. The tower chest needs Lockpicking 70. Turn off Skip grey quests first." },
 					},
 				},
 				{
@@ -36940,19 +36940,17 @@ do
 					},
 				},
 				{
-					title = "The road through Elwynn to {area:40}",
+					title = "{item:5060} from {npc:1326}",
 					only = { classes = { "ROGUE" }, races = { "Dwarf", "Gnome", "NightElf" } },
-					when = { { k = "done", label = "pick-poisons" }, { k = "taxi", neg = true, name = "Sentinel Hill", node = 4 } },
+					when = { { k = "onquest", q = { 2360 } } },
 					goals = {
-						{ t = "goto", text = "{area:40} bridge", map = 1436, x = 60.9, y = 19, f = "e" },
-						{ t = "enter", location = "Westfall", area = 40 },
-						{ t = "getfp", npc = 523, npcName = "Thor", location = "Sentinel Hill", node = 4, area = 108, map = 1436, x = 56.55, y = 52.64, z = 34.2, f = "e" },
+						{ t = "buy", npc = 1326, npcName = "Sloan McCoy", item = 5060, itemName = "Thieves' Tools", map = 1453, x = 78.63, y = 70.86, z = 100.7, note = "{spell:1804} needs {item:5060}." },
 					},
 				},
 				{
 					title = "The {area:108} flight",
 					only = { classes = { "ROGUE" }, races = { "Dwarf", "Gnome", "NightElf" } },
-					when = { { k = "done", label = "pick-poisons" }, { k = "zone", name = "Stormwind City", area = 1519 } },
+					when = { { k = "onquest", q = { 2360 } }, { k = "zone", name = "Stormwind City", area = 1519 }, { k = "taxi", name = "Sentinel Hill", node = 4 } },
 					via = true,
 					goals = {
 						{ t = "goto", text = "{zone:1453} flight master", map = 1453, x = 66.3, y = 62.67, f = "e" },
@@ -36960,10 +36958,54 @@ do
 					},
 				},
 				{
+					title = "The east road through Elwynn",
+					when = { { k = "taxi", neg = true, name = "Lakeshire", node = 5 } },
+					via = true,
+					goals = {
+						{ t = "enter", location = "Elwynn Forest", area = 12 },
+					},
+				},
+				{
+					title = "{area:69}'s flight path",
+					note = "The road forks in {area:87}. The east road runs past {area:88} to Redridge.",
+					when = { { k = "taxi", neg = true, name = "Lakeshire", node = 5 } },
+					goals = {
+						{ t = "enter", location = "Redridge Mountains", area = 44 },
+						{ t = "getfp", npc = 931, npcName = "Ariena Stormfeather", location = "Lakeshire", node = 5, area = 69, map = 1433, x = 25.5, y = 59.41, z = 69.2 },
+					},
+				},
+				{
+					title = "The practice chests at {area:97}",
+					only = { classes = { "ROGUE" }, races = { "Dwarf", "Gnome", "NightElf" } },
+					when = { { k = "onquest", q = { 2360 } }, { k = "zone", name = "Redridge Mountains", area = 44 } },
+					goals = {
+						{ t = "goto", text = "Practice chests", map = 1433, x = 46.65, y = 44.92 },
+						{ t = "task", text = "Train Lockpicking to 70 on the practice chests around the mill.", note = "Skip this step if you already have 70." },
+					},
+				},
+				{
+					title = "The road south to {area:10}",
+					when = { { k = "taxi", neg = true, name = "Darkshire", node = 12 } },
+					via = true,
+					goals = {
+						{ t = "goto", text = "Turn south at {area:1002}", map = 1433, x = 10.37, y = 71.26 },
+					},
+				},
+				{
+					title = "{area:42}'s flight path",
+					when = { { k = "taxi", neg = true, name = "Darkshire", node = 12 } },
+					goals = {
+						{ t = "enter", location = "Duskwood", area = 10 },
+						{ t = "getfp", npc = 2409, npcName = "Felicia Maline", location = "Darkshire", node = 12, area = 42, map = 1431, x = 77.49, y = 44.29, z = 41.5, f = "e" },
+					},
+				},
+				{
 					title = "{npc:7024} south of the tower",
+					note = "From {area:42}, take the west road past {area:94}. The tower is just across the river.",
 					only = { classes = { "ROGUE" }, races = { "Dwarf", "Gnome", "NightElf" } },
 					when = { { k = "onquest", q = { 2360 } } },
 					goals = {
+						{ t = "enter", location = "Westfall", area = 40 },
 						{ t = "turnin", quest = 2360, title = "Mathias and the Defias", npc = 7024, npcName = "Agent Kearnen", map = 1436, x = 68.49, y = 70.08, z = 35.4, f = "e" },
 						{ t = "accept", quest = 2359, title = "Klaven's Tower", npc = 7024, npcName = "Agent Kearnen", minLevel = 20, qlvl = 24, pre = { 2360 }, preTitles = { [2360] = "Mathias and the Defias" }, map = 1436, x = 68.49, y = 70.08, z = 35.4, f = "e" },
 					},
@@ -36975,7 +37017,7 @@ do
 					when = { { k = "onquest", q = { 2359 } } },
 					goals = {
 						{ t = "collect", quest = 2359, title = "Klaven's Tower", item = 7923, itemName = "Defias Tower Key", count = 1, oi = 2, map = 1436, x = 69.47, y = 73.99, z = 34, f = "e", note = "Pick the {npc:7051}'s pocket for the key.", from = "Malformed Defias Drone", fromKind = "npc", fromId = 7051, fromNpcs = { { npc = 7051, npcName = "Malformed Defias Drone" } } },
-						{ t = "collect", quest = 2359, title = "Klaven's Tower", item = 7908, itemName = "Klaven Mortwake's Journal", count = 1, oi = 1, map = 1436, x = 70.41, y = 73.93, z = 70.4, f = "e", note = "The {object:123214} is upstairs and needs Lockpicking.", from = "Duskwood Chest", fromKind = "object", fromId = 123214, group = { kind = "elite", lvl = 26, near = true, rank = 1 } },
+						{ t = "collect", quest = 2359, title = "Klaven's Tower", item = 7908, itemName = "Klaven Mortwake's Journal", count = 1, oi = 1, map = 1436, x = 70.41, y = 73.93, z = 70.4, f = "e", note = "The {object:123214} is upstairs and needs Lockpicking 70.", from = "Duskwood Chest", fromKind = "object", fromId = 123214, group = { kind = "elite", lvl = 26, near = true, rank = 1 } },
 						{ t = "note", text = "The chest poisons you with the {spell:9810}. {zone:1453} has the cure." },
 					},
 				},
@@ -36983,8 +37025,8 @@ do
 					title = "The flight back to {zone:1453}",
 					only = { classes = { "ROGUE" }, races = { "Dwarf", "Gnome", "NightElf" } },
 					when = { { k = "onquest", q = { 2359 } } },
-					via = true,
 					goals = {
+						{ t = "getfp", npc = 523, npcName = "Thor", location = "Sentinel Hill", node = 4, area = 108, map = 1436, x = 56.55, y = 52.64, z = 34.2, f = "e" },
 						{ t = "goto", text = "{area:108} flight master", map = 1436, x = 56.57, y = 52.67, f = "e" },
 						{ t = "fly", location = "Stormwind", node = 2 },
 					},
@@ -37028,39 +37070,6 @@ do
 					when = { { k = "onquest", q = { 2609 } } },
 					goals = {
 						{ t = "turnin", quest = 2609, title = "The Touch of Zanzil", npc = 7207, npcName = "Doc Mixilpixil", map = 1453, x = 80.06, y = 69.9, z = 95.1 },
-					},
-				},
-				{
-					title = "The east road through Elwynn",
-					when = { { k = "taxi", neg = true, name = "Lakeshire", node = 5 } },
-					via = true,
-					goals = {
-						{ t = "enter", location = "Elwynn Forest", area = 12 },
-					},
-				},
-				{
-					title = "{area:69}'s flight path",
-					note = "The road forks in {area:87}. The east road runs past {area:88} to Redridge.",
-					when = { { k = "taxi", neg = true, name = "Lakeshire", node = 5 } },
-					goals = {
-						{ t = "enter", location = "Redridge Mountains", area = 44 },
-						{ t = "getfp", npc = 931, npcName = "Ariena Stormfeather", location = "Lakeshire", node = 5, area = 69, map = 1433, x = 25.5, y = 59.41, z = 69.2 },
-					},
-				},
-				{
-					title = "The road south to {area:10}",
-					when = { { k = "taxi", neg = true, name = "Darkshire", node = 12 } },
-					via = true,
-					goals = {
-						{ t = "goto", text = "Turn south at {area:1002}", map = 1433, x = 10.37, y = 71.26 },
-					},
-				},
-				{
-					title = "{area:42}'s flight path",
-					when = { { k = "taxi", neg = true, name = "Darkshire", node = 12 } },
-					goals = {
-						{ t = "enter", location = "Duskwood", area = 10 },
-						{ t = "getfp", npc = 2409, npcName = "Felicia Maline", location = "Darkshire", node = 12, area = 42, map = 1431, x = 77.49, y = 44.29, z = 41.5, f = "e" },
 					},
 				},
 				{
